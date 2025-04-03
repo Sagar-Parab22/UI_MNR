@@ -1,0 +1,27 @@
+<svg width="247" height="265" viewBox="0 0 247 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g style="mix-blend-mode:overlay" opacity="0.25">
+<mask id="mask0_76_55" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="49" y="49" width="153" height="153">
+<path d="M192.146 161.601C212.28 124.829 198.839 78.6737 162.125 58.5088C125.412 38.3439 79.3282 51.8058 59.1948 88.5768C39.0613 125.348 52.5022 171.504 89.2158 191.669C125.929 211.833 172.013 198.372 192.146 161.601Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_76_55)">
+<path d="M97.8419 1.55118L2.31616 187.988" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M106.537 6.02307L11.011 192.46" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M115.232 10.495L19.7058 196.932" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M123.926 14.9669L28.4006 201.375" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M132.592 19.4094L37.0662 205.847" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M141.287 23.8813L45.761 210.319" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M149.982 28.3532L54.4558 214.791" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M158.676 32.8251L63.1506 219.262" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M167.342 37.297L71.8162 223.705" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M176.037 41.7395L80.511 228.177" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M184.732 46.2114L89.2058 232.649" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M193.426 50.6833L97.9006 237.121" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M202.121 55.1552L106.566 241.593" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M210.787 59.6271L115.261 246.035" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M219.482 64.0696L123.956 250.507" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M228.176 68.5415L132.651 254.979" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M236.871 73.0134L141.345 259.451" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+<path d="M245.536 77.4853L150.011 263.893" stroke="white" stroke-width="1.06" stroke-miterlimit="10"/>
+</g>
+</g>
+</svg>

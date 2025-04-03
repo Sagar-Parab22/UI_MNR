@@ -1,0 +1,169 @@
+<!-- <div class="flex h-screen w-full overflow-hidden">
+    <app-sidebar></app-sidebar>
+  
+    <div class="flex grow flex-col content-start overflow-hidden bg-card">
+      <app-navbar></app-navbar>
+      <div
+        id="main-content"
+        class="scrollbar-thumb-rounded scrollbar-track-rounded grow overflow-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-muted">
+        <div class="mx-auto px-4 py-4 sm:px-8 lg:container">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+  
+      <app-footer></app-footer>
+  
+      <app-bottom-navbar></app-bottom-navbar>
+    </div>
+  </div>
+   -->
+
+
+
+   <div class="bg-gray-100 flex flex-col min-h-screen">
+ 
+    <!-- Header -->
+    <header class="bg-white px-4 flex justify-between items-center relative h-12 md:h-8 shadow-md">
+        <img src="./assets/images/logo.png" alt="LogStar Appointment System" class="h-10 md:h-8">
+ 
+        <div
+            class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 bg-[#2262CC] text-white px-4 py-2 w-[30%] min-w-[150px] max-w-[280px] rounded-b-md shadow-md h-6 items-center justify-between">
+           
+            <div class="flex items-center space-x-2 ">
+                <span class="text-sm">Welcome, <span class="font-medium">username , Role</span></span>
+ 
+                <!-- Profile Dropdown -->
+ 
+                <div class="relative">
+                    <svg (click)="toggleDropdown('profile', $event)" xmlns="http://www.w3.org/2000/svg"
+                        class="w-4 h-4 cursor-pointer" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M5.23 7.21a.75.75 0 011.06-.02L10 10.585l3.71-3.396a.75.75 0 011.06 1.06l-4.24 3.884a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01.02-1.06z"
+                            clip-rule="evenodd" />
+                    </svg>
+ 
+                    <div *ngIf="profileDropdownVisible"
+                    class="absolute right-0 mt-2 w-48 bg-white shadow-md rounded-md py-2 z-[1000]"
+                    (click)="$event.stopPropagation()">
+                    <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Profile</a>
+                </div>
+                </div>
+ 
+                <div class="border-l border-white h-5 mx-3"></div>
+ 
+                <!-- Settings Dropdown -->
+                <div class="relative">
+ 
+                    <svg (click)="toggleDropdown('site', $event)" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6 cursor-pointer">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+ 
+                    <div *ngIf="siteDropdownVisible"
+                        class="absolute fixed right-0 mt-2 w-50 bg-white shadow-md rounded-md py-2 z-50 dropdown-content">
+                        <label class="block px-4 py-2 text-gray-700">Site:</label>
+                        <select class="block ml-2 mr-2 w-50 px-4 py-2 border rounded-md text-black"
+                            [(ngModel)]="selectedSite" name="site">
+                            <option value="" selected disabled>Select Site</option>
+                            <option *ngFor="let site of siteList" [value]=" site.DPsiteID">
+                                {{site.DPname}}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+       
+       
+       
+        </div>
+ 
+        <!-- Mobile Menu Toggle -->
+        <div class="relative w-full">
+            <button (click)="toggleDropdown('mobile', $event)"
+                class="md:hidden text-gray-700 focus:outline-none absolute right-4 mb-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+ 
+        <!-- Logout Button -->
+        <a (click)="logout()" class="cursor-pointer">
+            <img src="./assets/images/logout.png" alt="Logout" class="h-6 cursor-pointer hidden md:block" />
+        </a>
+    </header>
+ 
+    <!-- Mobile Dropdown Menu -->
+    <div *ngIf="mobileDropdownVisible"
+        class="absolute top-12 right-4 bg-white shadow-md rounded-md w-48 py-2 z-50 md:hidden">
+       
+        <div class="px-4 py-2 bg-[#2262CC] text-white rounded-t-md">
+            <span class="block text-sm">Welcome,</span>
+            <span class="block font-medium">User Name, Role</span>
+        </div>
+       
+        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 " >My Profile</a>
+        <label class="block px-4 py-2 text-gray-700">Site:</label>
+       
+        <select class="block ml-4 w-40 px-4 py-2 border rounded-md text-black" [(ngModel)]="selectedSite" name="site">
+            <option value="" selected disabled>Select Site</option>
+            <option *ngFor="let site of siteList" [value]=" site.DPsiteID">
+                {{ site.DPname}}
+            </option>
+        </select>
+ 
+        <a routerLink="/login" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
+    </div>
+ 
+    <!-- Navigation -->
+    <nav id="navbar2" class="bg-[#048AA8] text-white flex space-x-4 px-4 h-8 items-center sticky top-0 z-50 text-muted-foreground/50 text-xs font-semibold">
+        <a routerLink="/dashboard" routerLinkActive="active-tab" class="px-4 py-1 border-t-8 border-transparent transition-all">
+            Dashboard
+        </a>
+        <a routerLink="/appointments" routerLinkActive="active-tab" class="px-4 py-1 border-t-8 border-transparent transition-all ">
+            Appointments
+        </a>
+        <a routerLink="/master" routerLinkActive="active-tab" class="px-4 py-1 border-t-8 border-transparent transition-all">
+            Masters
+        </a>
+    </nav>
+ 
+ 
+    <router-outlet></router-outlet>
+ 
+    <!-- Footer -->
+    <footer
+        class="bg-[#D3E3F0] p-2 text-center text-gray-700 flex flex-col md:flex-row items-center justify-between h-auto md:h-9 w-full mt-auto shadow-md">
+       
+        <div class="text-xs">App Version - V35.04.000 R2.4</div>
+       
+        <div class="text-xs">Copyright &copy; 2025 Envecon Global Solutions. All Rights Reserved.
+            <a href="https://www.envecon.com" class="text-blue-600">www.envecon.com</a>
+        </div>
+       
+        <div class="text-xs flex flex-col items-center">
+            <p>Powered by</p>
+            <img src="assets/images/footer_Logo.png" alt="Envecon Logo" class="h-4">
+        </div>
+    </footer>
+</div>
+
+<script>
+    let lastScrollTop = 0;
+    window.addEventListener("scroll", function () {
+        let navbar1 = document.getElementById("navbar1");
+        let scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollTop > lastScrollTop) {
+            // Scrolling down - Hide navbar1
+            navbar1.style.transform = "translateY(-100%)";
+        } else {
+            // Scrolling up - Show navbar1
+            navbar1.style.transform = "translateY(0)";
+        }
+        lastScrollTop = scrollTop;
+    });
+</script>
