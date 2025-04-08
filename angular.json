@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "MNRUI": {
+    "MnRUI_Proj": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/mnrui",
+            "outputPath": "dist/mn-rui-proj",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -60,10 +60,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "MNRUI:build:production"
+              "buildTarget": "MnRUI_Proj:build:production"
             },
             "development": {
-              "buildTarget": "MNRUI:build:development"
+              "buildTarget": "MnRUI_Proj:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -94,8 +94,5 @@
         }
       }
     }
-  },
-  "cli": {
-    "analytics": "5e89bf3a-87cf-4afc-b52f-660b23c8f0e8"
   }
 }

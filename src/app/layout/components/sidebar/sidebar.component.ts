@@ -1,25 +1,12 @@
-import { NgClass, NgIf } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { AngularSvgIconModule, SvgIconRegistryService } from 'angular-svg-icon';
-import packageJson from '../../../../../package.json';
-import { MenuService } from '../../services/menu.service';
-import { SidebarMenuComponent } from './sidebar-menu/sidebar-menu.component';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
+  imports: [],
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.css'],
-  imports: [NgClass, NgIf, AngularSvgIconModule, SidebarMenuComponent],
+  styleUrl: './sidebar.component.css'
 })
-export class SidebarComponent implements OnInit {
-  public appJson: any = packageJson;
+export class SidebarComponent {
 
-  constructor(public menuService: MenuService) {}
-
-  ngOnInit(): void {}
-
-  public toggleSidebar() {
-    this.menuService.toggleSidebar();
-  }
 }

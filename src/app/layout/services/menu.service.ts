@@ -1,9 +1,8 @@
 import { Injectable, OnDestroy, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { MenuItem, SubMenuItem } from '../models/menu.model';
+import { MenuItem, SubMenuItem } from '../models/menu.models';
 import { Menu } from '../models/menu';
-
 
 @Injectable({
   providedIn: 'root',

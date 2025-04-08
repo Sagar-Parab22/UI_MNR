@@ -1,8 +1,7 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { environment } from '../../../environments/environment.prod';
 
 @Component({
   selector: 'app-login',
@@ -22,7 +21,7 @@ export class LoginComponent {
 
   login() {
     const body = { username: this.username, password: this.password };
-    this.router.navigate(['/dashbaord']);
+    this.router.navigate(['/dashboard']);
     // this.http.post<LoginResponse>("http://127.0.0.1:8000/login/", body).subscribe(
     //   (response) => {
     //     console.log('Login successful:', response);

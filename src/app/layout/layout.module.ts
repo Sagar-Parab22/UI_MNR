@@ -1,7 +1,7 @@
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { NgModule } from '@angular/core';
-import { AngularSvgIconModule } from 'angular-svg-icon';
+import { importProvidersFrom, NgModule } from '@angular/core';
 import { LayoutComponent } from './layout.component';
+import { FormsModule } from '@angular/forms';
 
-@NgModule({ imports: [LayoutComponent, AngularSvgIconModule.forRoot()], providers: [provideHttpClient(withInterceptorsFromDi())] })
+@NgModule({ imports: [], providers: [provideHttpClient(withInterceptorsFromDi()),importProvidersFrom(FormsModule)] })
 export class LayoutModule {}

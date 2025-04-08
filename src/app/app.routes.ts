@@ -1,24 +1,46 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './authentication/login/login.component';
-import { ForgotpasswordComponent } from './authentication/forgotpassword/forgotpassword.component';
+//import { ForgotpasswordComponent } from './authentication/forgotpassword/forgotpassword.component';
 import { provideHttpClient } from '@angular/common/http';
 import { LayoutComponent } from './layout/layout.component';
+import { ForgotPasswordComponent } from './authentication/forgotpassword/forgot-password.component';
 import { DashboardComponent } from './layout/dashboard/dashboard.component';
+import { NotFoundComponent } from './shared/components/not-found/not-found.component';
+
 
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent },
-    { path: 'forgotpassword', component: ForgotpasswordComponent },
+    { path: 'forgotpassword', component: ForgotPasswordComponent },
     {
         path: '', component: LayoutComponent,
         children:
             [
-                { path: 'dashbaord', component: DashboardComponent },
+                { path: 'dashboard', component: DashboardComponent },
+                {
+                    path: 'container',
+                    loadChildren: () => import('./modules/container/container.module').then(m => m.ContainerModule)
+                },
+                {
+                    path: 'masters',
+                    loadChildren: () => import('./modules/masters/masters.module').then(m => m.MastersModule)
+                },
+                {
+                    path: 'reports',
+                    loadChildren: () => import('./modules/reports/reports.module').then(m => m.ReportsModule)
+                },
+                {
+                    path: 'spares',
+                    loadChildren: () => import('./modules/spare-parts/spare-parts.module').then(m => m.SparePartsModule)
+                },
+                { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
             ]
     },
-
-
+    {
+        path: '*', component:NotFoundComponent
+    }
+   
 ];
 
 export const appConfig = {

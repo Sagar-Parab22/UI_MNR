@@ -1,24 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { AngularSvgIconModule, SvgIconRegistryService } from 'angular-svg-icon';
-import { MenuService } from '../../services/menu.service';
-import { NavbarMenuComponent } from './navbar-menu/navbar-menu.component';
-import { NavbarMobileComponent } from './navbar-mobile/navbar-mobilecomponent';
-import { ProfileMenuComponent } from './profile-menu/profile-menu.component';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
+  imports: [],
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.css'],
-  imports: [AngularSvgIconModule, NavbarMenuComponent, ProfileMenuComponent, NavbarMobileComponent],
-  providers: [SvgIconRegistryService]  
+  styleUrl: './navbar.component.css'
 })
-export class NavbarComponent implements OnInit {
-  constructor(private menuService: MenuService) {}
+export class NavbarComponent {
 
-  ngOnInit(): void {}
-
-  public toggleMobileMenu(): void {
-    this.menuService.showMobileMenu = true;
-  }
 }
