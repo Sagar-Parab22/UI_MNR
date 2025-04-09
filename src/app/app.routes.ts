@@ -35,10 +35,11 @@ export const routes: Routes = [
                     loadChildren: () => import('./modules/spare-parts/spare-parts.module').then(m => m.SparePartsModule)
                 },
                 { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+                { path: '**', component: NotFoundComponent}
             ]
     },
     {
-        path: '*', component:NotFoundComponent
+        path: '**', component:NotFoundComponent
     }
    
 ];

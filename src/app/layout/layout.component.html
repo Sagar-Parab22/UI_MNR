@@ -100,25 +100,103 @@
     <nav id="navbar2"
         class="bg-[#048AA8] text-white flex space-x-4 px-4 h-8 items-center sticky top-0 z-50 text-muted-foreground/50 text-xs font-semibold">
         <a routerLink="/dashboard" routerLinkActive="active-tab"
-            class="px-4 py-1 border-t-8 border-transparent transition-all">
+            class="px-4 py-1 border-t-8 border-transparent transition-all" (click)="toggleSidebar('dashboard')" >
             Dashboard
         </a>
         <a routerLink="/container" routerLinkActive="active-tab"
-            class="px-4 py-1 border-t-8 border-transparent transition-all ">
+            class="px-4 py-1 border-t-8 border-transparent transition-all " (click)="toggleSidebar('container')">
             Container
         </a>
         <a routerLink="/master" routerLinkActive="active-tab"
-            class="px-4 py-1 border-t-8 border-transparent transition-all">
+            class="px-4 py-1 border-t-8 border-transparent transition-all" (click)="toggleSidebar('masters')">
             Masters
         </a>
         <a routerLink="/spares" routerLinkActive="active-tab"
-            class="px-4 py-1 border-t-8 border-transparent transition-all">
+            class="px-4 py-1 border-t-8 border-transparent transition-all" (click)="toggleSidebar('spares')">
             Spare Parts
         </a>
     </nav>
 
+    <!-- Layout -->
+<div class="flex">
+    <!-- Dynamic Sidebar -->
+    <div *ngIf="showSidebar" >
+      <ng-container [ngSwitch]="activeMenu">
+  
+        <!-- Dashboard Sidebar -->
+        <ng-container *ngSwitchCase="'dashboard'">
+          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Overview</button>
+          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Analytics</button>
+        </ng-container>
+  
+        <!-- Container Sidebar -->
+        <ng-container *ngSwitchCase="'container'">
+     
+          <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
+            <button
+              *ngFor="let item of containerTabs"
+              (click)="setActiveSubTab(item)"
+              [ngClass]="{
+                'bg-white text-black font-semibold border-b border-[#009CB1]': activeSubTab === item,
+                'bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90]': activeSubTab !== item
+              }"
+              class="w-full text-left px-4 py-2 transition-colors duration-200"
+            >
+              {{ item.name }}
+            </button>
+          </div>
+        </ng-container>
+  
+        <!-- Masters Sidebar -->
+        <ng-container *ngSwitchCase="'masters'">
+            <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
+                <button
+                  *ngFor="let item of masterTab"
+                  (click)="setActiveSubTab(item)"
+                  [ngClass]="{
+                    'bg-white text-black font-semibold border-b border-[#009CB1]': activeSubTab === item,
+                    'bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90]': activeSubTab !== item
+                  }"
+                  class="w-full text-left px-4 py-2 transition-colors duration-200"
+                >
+                  {{ item.name }}
+                </button>
+              </div>
+        </ng-container>
+  
+        <!-- Spares Sidebar -->
+        <ng-container *ngSwitchCase="'spares'">
+            <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
+                <button
+                  *ngFor="let item of spareTab"
+                  (click)="setActiveSubTab(item)"
+                  [ngClass]="{
+                    'bg-white text-black font-semibold border-b border-[#009CB1]': activeSubTab === item,
+                    'bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90]': activeSubTab !== item
+                  }"
+                  class="w-full text-left px-4 py-2 transition-colors duration-200"
+                >
+                  {{ item.name }}
+                </button>
+              </div>
+        </ng-container>
+  
+        <!-- Reports Sidebar -->
+        <ng-container *ngSwitchCase="'reports'">
+          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Summary</button>
+          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Audit Logs</button>
+        </ng-container>
+  
+      </ng-container>
+    </div>
+  
+    <!-- Main Content -->
+    <div class="flex-1 p-4">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
 
-    <router-outlet></router-outlet>
+    <!-- <router-outlet></router-outlet> -->
 
     <!-- Footer -->
     <footer

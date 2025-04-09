@@ -2,12 +2,12 @@ import { CommonModule, } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, HostListener, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterModule, CommonModule,FormsModule],
+  imports: [RouterModule, CommonModule, FormsModule],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
 })
@@ -19,10 +19,68 @@ export class LayoutComponent {
   siteList: any[] = [];
   selectedSite: string = '';
   username: string | null = '';
+  showSidebar = false;
+  activeMenu: string | null = null;
+  containerTabs = [
+    { name: 'External Containers', link: '/external-containers' },
+    { name: 'Depot Containers', link: '/depot-containers' },
+    { name: 'Pending Estimations', link: '/pending-estimations' }
+  ];
+
+  spareTab = [
+    {
+      name: 'Spare Parts Inventory',
+      link: 'spares/inventory'
+    },
+    {
+      name: 'Inventory Debit & Credit',
+      link: 'spares/dac'
+    },
+    { name: 'Inventory Mapping', link: 'spares/mapping' },
+    { name: 'CERFA Certificate', link: 'spares/cerfa' },
+  ];
+
+  masterTab = [
+   {name:'Menu Code', link:'masters/menu-code'},
+   {name:'Repair Material & Stuff', link:'masters/repair-material'},
+   {name:'Contract', link:'masters/contract'},
+   {name:'EDI Configuration', link:'masters/edi-configuration'},
+   {name :'GAS Tools', link:'masters/gas-tools'}, 
+  ]
+
+  activeSubTab = this.containerTabs[0];
 
   http = inject(HttpClient);
 
-  constructor(private elRef: ElementRef, private router: Router) { }
+  constructor(private elRef: ElementRef, private router: Router, private route: ActivatedRoute) {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.showSidebar = false;
+        this.activeMenu = null;
+      }
+    });
+  }
+  setActiveSubTab(tab: { name: string, link: string }): void {
+
+    console.log('this.route', this.route.snapshot.url)
+
+    this.activeSubTab = tab;
+    this.router.navigate([tab.link], { relativeTo: this.route });
+    //this.router.navigateByUrl()
+    // Optionally load data or navigate here
+  }
+
+  toggleSidebar(menu: string): void {
+    if (this.activeMenu === menu && this.showSidebar) {
+      // Same menu clicked → toggle off
+      this.showSidebar = false;
+      this.activeMenu = null;
+    } else {
+      // Open new sidebar
+      this.activeMenu = menu;
+      this.showSidebar = true;
+    }
+  }
 
   ngOnInit(): void {
     this.getSite();

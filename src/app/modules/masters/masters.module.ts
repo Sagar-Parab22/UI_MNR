@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MastersRoutingModule } from './masters-routing.module';
+import { RouterModule } from '@angular/router';
+import { routes } from '../../app.routes';
 
 
 
@@ -8,7 +10,8 @@ import { MastersRoutingModule } from './masters-routing.module';
   declarations: [],
   imports: [
     CommonModule,
-    MastersRoutingModule
+    MastersRoutingModule,
+   
   ]
 })
 export class MastersModule { }
