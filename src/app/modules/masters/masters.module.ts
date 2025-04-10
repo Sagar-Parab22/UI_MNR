@@ -4,14 +4,8 @@ import { MastersRoutingModule } from './masters-routing.module';
 import { RouterModule } from '@angular/router';
 import { routes } from '../../app.routes';
 
-
-
 @NgModule({
   declarations: [],
-  imports: [
-    CommonModule,
-    MastersRoutingModule,
-   
-  ]
+  imports: [CommonModule, MastersRoutingModule],
 })
-export class MastersModule { }
+export class MastersModule {}

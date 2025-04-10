@@ -10,24 +10,40 @@ import { GasToolsComponent } from './pages/gas-tools/gas-tools.component';
 import { CodeCostViewComponent } from './pages/repair-material/code-cost/code-cost-view/code-cost-view.component';
 import { ModeCodeSetsViewComponent } from './pages/repair-material/mode-code-sets/mode-code-sets-view/mode-code-sets-view.component';
 import { StaffViewComponent } from './pages/repair-material/staff/staff-view/staff-view.component';
+import { AddLocationComponent } from './pages/menu-code/location-code/add-location/add-location.component';
+import { ListLocationComponent } from './pages/menu-code/location-code/list-location/list-location.component';
+import { AddComponentComponent } from './pages/menu-code/component-code/add-component/add-component.component';
+import { ListComponentComponent } from './pages/menu-code/component-code/list-component/list-component.component';
+import { ViewLocationComponent } from './pages/menu-code/location-code/view-location/view-location.component';
+import { ViewComponentComponent } from './pages/menu-code/component-code/view-component/view-component.component';
+import { AddGastoolComponent } from './pages/gas-tools/add-gastool/add-gastool.component';
+import { ListGastoolComponent } from './pages/gas-tools/list-gastool/list-gastool.component';
+import { ViewContainerListComponent } from '../container/pages/view-container-list/view-container-list.component';
+import { ViewGastoolComponent } from './pages/gas-tools/view-gastool/view-gastool.component';
+import { EditEdiComponent } from './pages/edi-config/edit-edi/edit-edi.component';
+import { ListEdiComponent } from './pages/edi-config/list-edi/list-edi.component';
+import { ViewEdiComponent } from './pages/edi-config/view-edi/view-edi.component';
 
 const routes: Routes = [
-  {path:'', component:MasterComponent},
-  {path:'menu-code',component:MenuCodeComponent},
-  {path:'repair-material',component:RepairMaterialComponent},
-  {path:'repair-material/code-cost/view/:id',component:CodeCostViewComponent},
-  {path:'repair-material/mode-code-sets/view/:id',component:ModeCodeSetsViewComponent},
-  {path:'repair-material/staff/view/:id',component:StaffViewComponent},
-  {path:'contract',component:ContractComponent},
-  {path:'edi-configuration',component:EdiConfigComponent},
-  {path:'gas-tools',component:GasToolsComponent},
-]
+  { path: '', component: MasterComponent },
+  { path: 'menu-code', component: MenuCodeComponent },
+  { path: 'repair-material', component: RepairMaterialComponent },
+  {
+    path: 'repair-material/code-cost/view/:id',
+    component: CodeCostViewComponent,
+  },
+  {
+    path: 'repair-material/mode-code-sets/view/:id',
+    component: ModeCodeSetsViewComponent,
+  },
+  { path: 'repair-material/staff/view/:id', component: StaffViewComponent },
+  { path: 'contract', component: ContractComponent },
+  { path: 'edi-configuration', component: EdiConfigComponent },
+  { path: 'gas-tools', component: GasToolsComponent },
+];
 
 @NgModule({
   declarations: [],
-  imports: [
-    CommonModule,
-    RouterModule.forChild(routes)
-  ]
+  imports: [CommonModule, RouterModule.forChild(routes)],
 })
-export class MastersRoutingModule { }
+export class MastersRoutingModule {}
