@@ -42,10 +42,10 @@ export class LayoutComponent {
 
   masterTab = [
    {name:'Menu Code', link:'masters/menu-code'},
-   {name:'Repair Material & Stuff', link:'masters/repair-material'},
+   {name:'Repair Material & Staff', link:'masters/repair-material'},
    {name:'Contract', link:'masters/contract'},
    {name:'EDI Configuration', link:'masters/edi-configuration'},
-   {name :'GAS Tools', link:'masters/gas-tools'}, 
+   {name:'GAS Tools', link:'masters/gas-tools'}, 
   ]
 
   activeSubTab = this.containerTabs[0];

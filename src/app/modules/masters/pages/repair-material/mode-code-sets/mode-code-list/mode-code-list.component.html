@@ -1,0 +1,86 @@
+<div class="border border-gray-300 rounded-md shadow-sm p-4 text-sm w-full mt-4">
+    <!-- Header -->
+    <h2 class="text-base font-semibold text-gray-800 mb-4">Mode + Code List</h2>
+  
+    <!-- Filter Row -->
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      <input type="text" placeholder="Search" class="border border-gray-300 rounded-md px-3 py-1 text-sm w-48" />
+  
+      <div class="flex items-center gap-2">
+        <label class="text-sm text-gray-700">Status</label>
+        <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+          <option>All</option>
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
+  
+      <div class="flex items-center gap-2 ml-auto">
+        <label class="text-sm text-gray-700">Show</label>
+        <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+          <option>10</option>
+          <option>25</option>
+          <option>50</option>
+        </select>
+        <span class="text-sm">Records per page</span>
+      </div>
+    </div>
+  
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm border border-gray-300">
+        <thead class="bg-gray-200 text-gray-700">
+          <tr>
+            <th class="w-8 text-center"></th>
+            <th class="px-2 py-1 text-left border">Repair Mode</th>
+            <th class="px-2 py-1 text-left border">Repair Code</th>
+            <th class="px-2 py-1 text-left border">Repair Mode + Code Description</th>
+            <th class="px-2 py-1 text-left border">Added On & By</th>
+            <th class="px-2 py-1 text-left border">Last Edited On & By</th>
+            <th class="px-2 py-1 text-left border">Status</th>
+            <th class="px-2 py-1 text-center border">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let row of rows; let i = index">
+            <!-- Main Row -->
+            <tr class="border-b">
+              <td class="text-center">
+                <button (click)="togglePanel(i)">
+                  <img
+                    src="assets/arrow-down.svg"
+                    [ngClass]="{ 'rotate-180': row.expanded }"
+                    class="mx-auto h-4 w-4 transition-transform duration-300"
+                  />
+                </button>
+              </td>
+              <td class="px-2 py-1 text-blue-700 underline cursor-pointer">03</td>
+              <td class="px-2 py-1">5121</td>
+              <td class="px-2 py-1">
+                Door Panel - Replace - 1954x943x2.0 mm <br />
+                (For 8'6" containers)
+              </td>
+              <td class="px-2 py-1">23 Nov 2020 11:31:08 <br />By John Doe</td>
+              <td class="px-2 py-1">23 Nov 2020 11:31:08 <br />By John Doe</td>
+              <td class="px-2 py-1 text-green-600 font-semibold">Active</td>
+              <td class="px-2 py-1 text-center">
+                <button>
+                  <img src="assets/delete-icon.svg" alt="Delete" class="h-4 w-4 inline" />
+                </button>
+              </td>
+            </tr>
+  
+            <!-- Expandable Panel -->
+            <tr *ngIf="row.expanded">
+              <td colspan="8" class="bg-gray-50 border-t px-4 py-3">
+                <!-- EMBED YOUR COMPONENT HERE -->
+                 <app-mode-code-item></app-mode-code-item>
+                <!-- <p class="text-gray-500 italic">Component goes here...</p> -->
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
