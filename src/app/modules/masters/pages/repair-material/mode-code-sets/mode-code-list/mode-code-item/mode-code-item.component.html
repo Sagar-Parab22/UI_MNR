@@ -1,0 +1,80 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+    <!-- Left Column -->
+    <div class="flex flex-col gap-4">
+      <!-- Repair Description -->
+      <div>
+        <label for="description" class="block text-sm font-medium text-gray-800 mb-1">
+          Repair Mode+Code Description
+        </label>
+        <input
+          id="description"
+          name="description"
+          type="text"
+          value="Door Panel - Replace - 1954x943x2.0 mm (For 8'6&quot; containers)"
+          class="w-full border border-gray-300 rounded-md px-2 py-1 text-sm"
+        />
+      </div>
+  
+      <!-- Status Dropdown -->
+      <div>
+        <label for="status" class="block text-sm font-medium text-gray-800 mb-1">Status</label>
+        <select
+          id="status"
+          name="status"
+          class="w-48 border border-gray-300 rounded-md px-2 py-1 text-sm"
+        >
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
+    </div>
+  
+    <!-- Right Column: Cost Multipliers + Buttons -->
+    <div class="grid grid-cols-5 gap-2 items-start">
+      <!-- Multiplier Rows: 4 columns -->
+      <div class="col-span-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <label for="trial" class="text-sm text-gray-800 flex-[0_0_65%]">00 / Trial Cost multiplier:</label>
+          <input type="number" name="trial" id="trial" value="100.0000"
+                 class="w-28 border border-gray-300 rounded-md px-2 py-1 text-right" />
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="irm" class="text-sm text-gray-800 flex-[0_0_65%]">IRM / Iron Raw Material Cost multiplier:</label>
+          <input type="number" name="irm" id="irm" value="20.0000"
+                 class="w-28 border border-gray-300 rounded-md px-2 py-1 text-right" />
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="gp" class="text-sm text-gray-800 flex-[0_0_65%]">GP / Gross Profit Margin Cost multiplier:</label>
+          <input type="number" name="gp" id="gp" value="1.0000"
+                 class="w-28 border border-gray-300 rounded-md px-2 py-1 text-right" />
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="n01" class="text-sm text-gray-800 flex-[0_0_65%]">N01 / Door Handle Cost multiplier:</label>
+          <input type="number" name="n01" id="n01" value="500.0000"
+                 class="w-28 border border-gray-300 rounded-md px-2 py-1 text-right" />
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="cl0" class="text-sm text-gray-800 flex-[0_0_65%]">CL0 / Maersk Cost multiplier:</label>
+          <input type="number" name="cl0" id="cl0" value="25.0000"
+                 class="w-28 border border-gray-300 rounded-md px-2 py-1 text-right" />
+        </div>
+      </div>
+  
+      <!-- Button Column: Save & Cancel -->
+      <div class="col-span-1 flex flex-col items-end justify-start gap-2 mt-1">
+        <button
+          type="submit"
+          class="px-4 py-1 bg-gray-700 text-white text-sm rounded-md hover:bg-gray-800"
+        >
+          Save
+        </button>
+        <button
+          type="button"
+          class="px-4 py-1 bg-gray-300 text-sm rounded-md hover:bg-gray-400"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+  
