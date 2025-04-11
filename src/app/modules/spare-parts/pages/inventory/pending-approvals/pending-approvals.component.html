@@ -1,0 +1,64 @@
+<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm">
+    <!-- Breadcrumb -->
+    <div class="text-xs text-blue-600 mb-2">
+      <a href="#" class="hover:underline">Spare Parts Inventory Files</a>
+      <span class="text-gray-500"> &gt;&gt; </span>
+      <span class="text-black">Spare Parts Files Pending for Approval</span>
+    </div>
+  
+    <!-- Title -->
+    <h2 class="text-base font-semibold mb-3">Spare Parts Files Pending for Approval (5)</h2>
+  
+    <!-- Search / Filter placeholder -->
+    <div class="bg-gray-100 h-10 rounded-md mb-4"></div>
+  
+    <!-- Action Buttons -->
+    <div class="border border-gray-300 rounded-md mb-4 px-4 py-2">
+        <div class="flex justify-end space-x-2">
+          <button class="px-4 py-1 rounded-md bg-gray-200 text-black hover:bg-gray-300">Cancel</button>
+          <button class="px-4 py-1 rounded-md bg-gray-200 text-black hover:bg-gray-300">Delete</button>
+          <button class="px-4 py-1 rounded-md bg-gray-200 text-black hover:bg-gray-300">Do not Repair</button>
+          <button class="px-4 py-1 rounded-md bg-gray-700 text-white hover:bg-gray-800">Approve</button>
+        </div>
+      </div>
+   
+  
+    <!-- Table -->
+    <div class="overflow-x-auto border border-gray-300 rounded">
+      <table class="min-w-full text-sm">
+        <thead class="bg-gray-200 text-gray-700">
+          <tr>
+            <th class="border px-2 py-1 text-center">
+              <input type="checkbox" />
+            </th>
+            <th class="border px-2 py-1 text-left">PO Number</th>
+            <th class="border px-2 py-1 text-left">GR Number</th>
+            <th class="border px-2 py-1 text-left">File Name</th>
+            <th class="border px-2 py-1 text-left">Remark</th>
+            <th class="border px-2 py-1 text-left">Status</th>
+            <th class="border px-2 py-1 text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let file of files" class="border-b">
+            <td class="text-center">
+              <input type="checkbox" />
+            </td>
+            <td class="text-blue-600 underline cursor-pointer">4234</td>
+            <td>34</td>
+            <td>
+              <a href="#" class="text-blue-600 hover:underline">SparePartStockList (1).xlsx</a>
+            </td>
+            <td class="text-red-600">sdfsdfsdfsd</td>
+            <td class="text-yellow-500 font-medium">Pending</td>
+            <td class="text-center">
+              <button>
+                <img src="assets/icons/delete-icon.svg" alt="delete" class="h-4 w-4 inline" />
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

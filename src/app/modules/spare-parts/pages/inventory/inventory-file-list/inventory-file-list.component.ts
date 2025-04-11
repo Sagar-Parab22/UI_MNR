@@ -1,0 +1,18 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-inventory-file-list',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './inventory-file-list.component.html',
+  styleUrl: './inventory-file-list.component.css'
+})
+export class InventoryFileListComponent {
+  files = [
+    { po: 4234, gr: 34, fileName: 'SparePartStockList (1).xlsx', remark: 'sdfsdfsdfsd', status: 'Approved', user: 'John Doe' },
+    { po: 4234, gr: 34, fileName: 'SparePartStockList (1).xlsx', remark: 'sdfsdfsdfsd', status: 'Pending', user: 'John Doe' },
+    { po: 4234, gr: 34, fileName: 'SparePartStockList (1).xlsx', remark: 'sdfsdfsdfsd', status: 'Rejected', user: 'John Doe' }
+  ];
+}
