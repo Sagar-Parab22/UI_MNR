@@ -1,0 +1,42 @@
+<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm">
+    <!-- Breadcrumb -->
+    <div class="text-xs text-blue-600 mb-2" *ngIf="isTableView">
+      <a href="#" class="hover:underline">Spare Parts Inventory Files</a>
+      <span class="text-gray-500"> &gt;&gt; </span>
+      <span class="text-black">SparePartStockList (1).xlsx</span>
+    </div>
+  
+    <!-- File name -->
+    <div class="border border-gray-300 rounded-md mb-4 px-3 py-2 text-sm font-medium" *ngIf="isTableView">
+      SparePartStockList (1).xlsx
+    </div>
+  
+    <!-- Data Table -->
+    <div class="overflow-x-auto border border-gray-300 rounded-md">
+      <table class="min-w-full border-collapse text-sm">
+        <thead>
+          <tr class="bg-gray-200 text-gray-700">
+            <th class="border border-gray-300 px-3 py-2 text-left">Part Code</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Part description</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Cedex Code</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Vendor</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Buying Price</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Currency</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Stock in Quality</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-300">
+            <td class="border border-gray-300 px-3 py-2">JK5555</td>
+            <td class="border border-gray-300 px-3 py-2">Machine Part</td>
+            <td class="border border-gray-300 px-3 py-2">58HD</td>
+            <td class="border border-gray-300 px-3 py-2">JIGAS</td>
+            <td class="border border-gray-300 px-3 py-2">5000</td>
+            <td class="border border-gray-300 px-3 py-2">EUR/EURO</td>
+            <td class="border border-gray-300 px-3 py-2">1000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

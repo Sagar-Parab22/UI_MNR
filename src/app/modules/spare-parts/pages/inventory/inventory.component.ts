@@ -1,11 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { InventoryListComponent } from "../../components/inventory-list/inventory-list.component";
+import { InventoryFilesComponent } from "./inventory-files/inventory-files.component";
+import { InventoryFileListComponent } from "./inventory-file-list/inventory-file-list.component";
 
 @Component({
   selector: 'app-inventory',
   standalone: true,
-  imports: [CommonModule, InventoryListComponent],
+  imports: [CommonModule, InventoryListComponent, InventoryFilesComponent, InventoryFileListComponent],
   templateUrl: './inventory.component.html',
   styleUrl: './inventory.component.css'
 })
