@@ -1,0 +1,40 @@
+<div
+  class="bg-white border border-border-grey p-4 rounded-md max-w-6xl mx-auto"
+>
+  <div class="flex items-center justify-between border-b border-gray-300 mb-4">
+    <!-- Header with title and dropdown toggle -->
+    <h2 class="text-700-title">Add Country Code</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+      />
+    </button>
+  </div>
+
+  <!-- Form content -->
+  <div *ngIf="showForm">
+    <!-- First Row -->
+    <div class="flex flex-row">
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Country Code</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Country Name </label>
+        <select class="textbox-180 w-[200px] text-400">
+          <option>Select</option>
+        </select>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-b border-gray-300 mb-4 mt-4"
+    ></div>
+    <!-- Footer Buttons -->
+    <div class="flex justify-between mt-4">
+      <button class="btn-cancel">Reset</button>
+      <button class="btn-add">Add</button>
+    </div>
+  </div>
+</div>

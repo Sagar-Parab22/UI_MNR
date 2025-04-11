@@ -4,8 +4,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "border-grey": "#D9D9D9",
-        "border-icon": "#000000",
+        "border-grey": "#B9B7B7",
+        "btn-cancel-bg": "#D9D9D9",
+        "btn-cancel-border": "#B9B7B7",
+        "btn-add-bg": "#2262CC",
+        "btn-add-text": "#FFFFFF",
+        "btn-add-border": "#0A2A7F",
         "bg-grey": "#EBEBEB",
         "text-black": "#000000",
         "text-blue": "#3C79DD",

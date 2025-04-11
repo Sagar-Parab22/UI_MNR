@@ -1,0 +1,88 @@
+<!-- inventory-form.component.html -->
+
+<!-- Main Container -->
+<div class="bg-white border border-border-grey p-4 w-full max-w-6xl mx-auto">
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-gray-300 py-2 mb-4"
+  >
+    <h2 class="text-700-title">Add New Inventory</h2>
+  </div>
+
+  <!-- Form Content -->
+  <div class="space-y-4">
+    <!-- Row 1 -->
+    <div class="flex flex-wrap -mx-2">
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">Part Code</label>
+        <input type="text" class="textbox-180 text" />
+      </div>
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">Part Name</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">Part Description</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">Cedex Code</label>
+        <input type="text" class="textbox-180" />
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="flex flex-wrap -mx-2">
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">Is Refrigerant?</label>
+        <div class="flex items-center gap-4 pt-1">
+          <label class="flex items-center text-400 gap-1">
+            <input type="radio" name="refrigerant" value="yes" />
+            Yes
+          </label>
+          <label class="flex items-center text-400 gap-1">
+            <input type="radio" name="refrigerant" value="no" />
+            No
+          </label>
+        </div>
+      </div>
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">GAS Type</label>
+        <select class="textbox-180 text-400">
+          <option>Select</option>
+        </select>
+      </div>
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">Minimum Quantity</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-1/4 px-2">
+        <label class="text-400 block mb-1">Is Consumable?</label>
+        <div class="flex items-center gap-4 pt-1">
+          <label class="flex items-center text-400 gap-1">
+            <input type="radio" name="consumable" value="yes" />
+            Yes
+          </label>
+          <label class="flex items-center text-400 gap-1">
+            <input type="radio" name="consumable" value="no" />
+            No
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-b border-gray-300 py-2 mb-4"
+    ></div>
+    <!-- Add Vendor Component -->
+    <div>
+      <app-add-vendor></app-add-vendor>
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-end mt-4">
+      <button class="btn-cancel mr-2">Cancel</button>
+      <button class="btn-add">Add</button>
+    </div>
+  </div>
+</div>

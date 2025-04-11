@@ -16,6 +16,14 @@
     @apply font-arial font-title text-s-custom tracking-normal text-text-black;
   }
 
+  .btn-add {
+    @apply w-[70px] h-[30px] px-4 py-1 rounded-[5px] border border-[1px] border-btn-add-border bg-btn-add-bg text-400 text-btn-add-text;
+  }
+
+  .btn-cancel {
+    @apply w-[70px] h-[30px] px-4 py-1 rounded-[5px] border border-[1px] border-btn-cancel-border bg-btn-cancel-bg text-400;
+  }
+  
   .textbox-150 {
     @apply w-[150px] h-[24px] rounded-[3px] border border-textbox-border px-[10px] py-[5px];
   }

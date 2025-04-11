@@ -1,1 +1,74 @@
-<p>add-vendor works!</p>
+<div class="border-b border-gray-300 mb-4">
+  <!-- First Row -->
+  <div class="flex flex-row flex-wrap">
+    <!-- Vendor -->
+    <div class="w-[25%] pr-2 mb-4">
+      <label class="text-400 block mb-1">Vendor</label>
+      <input type="text" class="textbox-180" />
+    </div>
+
+    <!-- Manufacturer Name -->
+    <div class="w-[25%] pr-2 mb-4">
+      <label class="text-400 block mb-1">Manufacturer Name</label>
+      <input type="text" class="textbox-180" />
+    </div>
+
+    <!-- Manufacturer Part No -->
+    <div class="w-[25%] pr-2 mb-4">
+      <label class="text-400 block mb-1">Manufacturer Part No</label>
+      <input type="text" class="textbox-180" />
+    </div>
+
+    <!-- Opening Quantity -->
+    <div class="w-[25%] mb-4">
+      <label class="text-400 block mb-1">Opening Quantity</label>
+      <input type="text" class="textbox-180" />
+    </div>
+  </div>
+
+  <!-- Second Row -->
+  <div class="flex flex-row flex-wrap">
+    <!-- Stock In Quantity -->
+    <div class="w-[25%] pr-2 mb-4">
+      <label class="text-400 block mb-1">Stock In Quantity</label>
+      <input type="text" class="bg-bg-grey textbox-180" disabled />
+    </div>
+
+    <!-- Buying Price -->
+    <div class="w-[25%] pr-2 mb-4">
+      <label class="text-400 block mb-1">Buying Price</label>
+      <input type="text" class="textbox-180" />
+    </div>
+
+    <!-- Currency -->
+    <div class="w-[25%] pr-2 mb-4">
+      <label class="text-400 block mb-1">Currency</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+
+    <!-- Active Status with Add Vendor Button -->
+    <div class="w-[25%] mb-4">
+      <label class="text-400 block mb-1">Active</label>
+      <div class="flex items-center gap-4">
+        <!-- Yes -->
+        <label class="flex items-center text-400 gap-1">
+          <input type="radio" formControlName="isActive" [value]="true" />
+          Yes
+        </label>
+
+        <!-- No -->
+        <label class="flex items-center text-400 gap-1">
+          <input type="radio" formControlName="isActive" [value]="false" />
+          No
+        </label>
+
+        <!-- Add Vendor Button -->
+        <button type="button" class="btn-cancel textbox-180 w-[100px]">
+          + Add Vendor
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

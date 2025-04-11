@@ -23,6 +23,8 @@ import { ViewGastoolComponent } from './pages/gas-tools/view-gastool/view-gastoo
 import { EditEdiComponent } from './pages/edi-config/edit-edi/edit-edi.component';
 import { ListEdiComponent } from './pages/edi-config/list-edi/list-edi.component';
 import { ViewEdiComponent } from './pages/edi-config/view-edi/view-edi.component';
+import { AddCountryComponent } from './pages/menu-code/country-code/add-country/add-country.component';
+import { ListCountryComponent } from './pages/menu-code/country-code/list-country/list-country.component';
 
 const routes: Routes = [
   { path: '', component: MasterComponent },
@@ -40,6 +42,20 @@ const routes: Routes = [
   { path: 'contract', component: ContractComponent },
   { path: 'edi-configuration', component: EdiConfigComponent },
   { path: 'gas-tools', component: GasToolsComponent },
+  { path: 'loc', component: AddLocationComponent },
+  { path: 'loc1', component: ListLocationComponent },
+  { path: 'loc2', component: ViewLocationComponent },
+  { path: 'loc3', component: AddComponentComponent },
+  { path: 'loc4', component: ListComponentComponent },
+  { path: 'loc5', component: ViewComponentComponent },
+  { path: 'loc6', component: AddGastoolComponent },
+  { path: 'loc7', component: ListGastoolComponent },
+  { path: 'loc8', component: ViewGastoolComponent },
+  { path: 'loc9', component: ListEdiComponent },
+  { path: 'loc10', component: EditEdiComponent },
+  { path: 'loc11', component: ViewEdiComponent },
+  { path: 'loc12', component: AddCountryComponent },
+  { path: 'loc13', component: ListCountryComponent },
 ];
 
 @NgModule({
