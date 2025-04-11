@@ -1,0 +1,74 @@
+<div
+  class="border border-border-grey rounded-md p-4 bg-white w-full max-w-6xl mx-auto"
+>
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-gray-300 pb-2 mb-4"
+  >
+    <div class="flex items-center gap-2">
+      <h2 class="text-700-title">MAERSK</h2>
+    </div>
+    <p class="text-400">Created On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
+  </div>
+
+  <!-- Grid layout for content -->
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <p class="text-400 mb-1">Operator Type</p>
+      <p class="text-700">Liner</p>
+    </div>
+    <div>
+      <p class="text-400 mb-1">Empty Type</p>
+      <p class="text-700">MSK</p>
+    </div>
+    <div>
+      <p class="text-400 mb-1">EDI Type</p>
+      <p class="text-700">MAERSK EDI</p>
+    </div>
+  </div>
+
+  <!-- Next row -->
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <p class="text-400 mb-1">Operator Geo Code Translation</p>
+      <p class="text-700 textbox-180">6BD</p>
+    </div>
+    <div>
+      <p class="text-400 mb-1">Communication Type</p>
+      <p class="text-700 textbox-180">Email</p>
+    </div>
+    <div>
+      <p class="text-400 mb-1">To Address</p>
+      <p class="text-700 textbox-180"></p>
+    </div>
+  </div>
+
+  <!-- Next row -->
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <label class="text-400">Frequency</label>
+      <select class="textbox-180 text-400 block">
+        <option>5 Minutes</option>
+      </select>
+    </div>
+    <div>
+      <label class="text-400">EDI Rule Status</label>
+      <select class="textbox-180 text-400 block">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="flex justify-between mt-4">
+    <!-- Left Side: Reset -->
+    <button class="btn-cancel">Reset</button>
+
+    <!-- Right Side: Cancel + Save -->
+    <div class="flex gap-2">
+      <button class="btn-cancel">Cancel</button>
+      <button class="btn-add">Save</button>
+    </div>
+  </div>
+</div>

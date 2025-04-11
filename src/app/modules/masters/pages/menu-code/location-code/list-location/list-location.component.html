@@ -1,0 +1,51 @@
+<div
+  class="border border-border-grey rounded-md p-4 bg-white w-full max-w-6xl mx-auto"
+>
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-gray-300 pb-2 mb-4"
+  >
+    <div class="text-700-title">Location Code List</div>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="flex flex-wrap items-center gap-4 mb-4">
+    <input
+      type="search"
+      placeholder="Search"
+      class="textbox-180 w-[200px] text-400"
+    />
+    <div class="flex items-center gap-2">
+      <label class="text-400">Status</label>
+      <select class="textbox-180 w-[200px] text-400">
+        <option>All</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table Controls -->
+  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
+    <div class="flex items-center gap-2">
+      <label class="text-400">Show</label>
+      <select class="textbox-180 w-[60px] text-400">
+        <option>10</option>
+        <option>25</option>
+        <option>50</option>
+      </select>
+      <span class="text-400">Records per page</span>
+    </div>
+    <!-- Settings Icon Placeholder -->
+    <div>
+      <button class="hover:bg-gray-100 p-1 rounded">
+        <nz-icon nzType="setting" nzTheme="outline" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Table goes here -->
+  <div class="overflow-x-auto">
+    <!-- Include your table component here -->
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div
+  class="bg-white border border-border-grey p-4 rounded-md w-full max-w-6xl mx-auto"
+>
+  <!-- Header with title and dropdown toggle -->
+  <div class="flex items-center justify-between border-b border-gray-300 mb-4">
+    <!-- Left: Title -->
+    <h2 class="text-700-title">Add Location Code</h2>
+
+    <!-- Right: Toggle Button -->
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+      />
+    </button>
+  </div>
+
+  <!-- Form content -->
+  <div *ngIf="showForm">
+    <!-- First Row -->
+    <div class="flex flex-row w-full">
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Code</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Name</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-[50%]">
+        <label class="text-400 block mb-1">Long Name</label>
+        <input type="text" class="textbox-420" />
+      </div>
+    </div>
+
+    <!-- Second Row - 3 columns -->
+    <div class="flex flex-row mt-2">
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Fr-Name</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Active</label>
+        <div class="flex items-center pt-[5px]">
+          <label class="text-400 flex items-center gap-1 mr-4">
+            <input type="radio" name="active" value="yes" />
+            Yes
+          </label>
+          <label class="text-400 flex items-center gap-1">
+            <input type="radio" name="active" value="no" />
+            No
+          </label>
+        </div>
+      </div>
+      <div class="w-[50%]">
+        <label class="text-400 block mb-1">Map Component Code</label>
+        <select class="textbox-420 text-400">
+          <option>Select</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Third Row - 3 columns -->
+    <div class="flex flex-row mt-2">
+      <div class="w-[50%]">
+        <label class="text-400 block mb-1"
+          >Map this code with Repair item</label
+        >
+        <select class="textbox-420 text-400">
+          <option>Select</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-between mt-4">
+      <button class="btn-cancel">Reset</button>
+      <button class="btn-add">Add</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div
+  class="border border-border-grey rounded-md p-4 bg-white w-full max-w-6xl mx-auto"
+>
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-gray-300 pb-2 mb-4"
+  >
+    <div class="text-700-title">Operator & EDI Set-Up List</div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+    <div class="flex items-center gap-2">
+      <label class="text-400">Select Operator</label>
+      <select class="textbox-180 text-400">
+        <option>MSK/Maerskline</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-2">
+      <p class="text-400 mb-1">Operator Type</p>
+      <input type="text" class="bg-bg-grey textbox-180" disabled />
+    </div>
+    <div class="flex items-center gap-2">
+      <p class="text-400 mb-1">Empty Pool</p>
+      <input type="text" class="bg-bg-grey textbox-180" disabled />
+    </div>
+  </div>
+
+  <!-- Settings Icon Placeholder -->
+  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
+    <div class="flex items-center gap-2">
+      <label class="text-400">Show</label>
+      <select class="textbox-180 w-[60px] text-400">
+        <option>10</option>
+        <option>25</option>
+        <option>50</option>
+      </select>
+      <span class="text-400">Records per page</span>
+    </div>
+    <!-- Settings Icon Placeholder -->
+    <div>
+      <button class="hover:bg-gray-100 p-1 rounded">
+        <nz-icon nzType="setting" nzTheme="outline" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Table goes here -->
+  <div class="overflow-x-auto">
+    <!-- Include your table component here -->
+  </div>
+</div>

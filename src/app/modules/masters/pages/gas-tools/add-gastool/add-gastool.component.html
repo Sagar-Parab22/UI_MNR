@@ -1,0 +1,61 @@
+<div
+  class="bg-white border border-border-grey p-4 rounded-md max-w-6xl mx-auto"
+>
+  <div class="flex items-center justify-between border-b border-gray-300 mb-4">
+    <!-- Header with title and dropdown toggle -->
+    <h2 class="text-700-title">Add GAS Tool</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+      />
+    </button>
+  </div>
+
+  <!-- Form content -->
+  <div *ngIf="showForm">
+    <!-- First Row -->
+    <div class="flex flex-row">
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Description</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">N’s Series </label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">N’Piece</label>
+        <select class="textbox-180 text-400">
+          <option>All</option>
+        </select>
+      </div>
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Role Models</label>
+        <input type="text" class="textbox-180" />
+      </div>
+    </div>
+
+    <!-- Second Row - 3 columns -->
+    <div class="flex flex-row w-full mt-2">
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Loud</label>
+        <input type="text" class="textbox-180" />
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Control Date of GAS Tool </label>
+        <input type="datetime" class="textbox-180" />
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block mb-1">Date of Purchase of GAS Tool </label>
+        <input type="datetime" class="textbox-180" />
+      </div>
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-between mt-4">
+      <button class="btn-cancel">Reset</button>
+      <button class="btn-add">Add</button>
+    </div>
+  </div>
+</div>
