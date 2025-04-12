@@ -30,7 +30,7 @@
 
   .textbox-180 {
     @apply w-[180px] h-[24px] rounded-[3px] border border-textbox-border px-[10px] py-[5px];
-  }
+  }  
   .textbox-420 {
     @apply w-[420px] h-[24px] rounded-[3px] border border-textbox-border px-[10px] py-[5px];
   }
