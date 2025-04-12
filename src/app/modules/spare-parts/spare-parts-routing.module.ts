@@ -7,6 +7,8 @@ import { InventoryMappingComponent } from './pages/inventory-mapping/inventory-m
 import { CerfaCertificateComponent } from './pages/cerfa-certificate/cerfa-certificate.component';
 import { AddVendorComponent } from './components/add-vendor/add-vendor.component';
 import { AddInventoryComponent } from './components/add-inventory/add-inventory.component';
+import { InventoryCreditComponent } from './pages/debit-credit/inventory-credit/inventory-credit.component';
+import { InventoryDebitComponent } from './pages/debit-credit/inventory-debit/inventory-debit.component';
 
 const routes: Routes = [
   { path: '', component: SparesComponent },
@@ -16,6 +18,9 @@ const routes: Routes = [
   { path: 'cerfa', component: CerfaCertificateComponent },
   { path: 'loc', component: AddVendorComponent },
   { path: 'loc1', component: AddInventoryComponent },
+  { path: 'loc2', component: InventoryCreditComponent },
+  { path: 'loc3', component: InventoryDebitComponent },
+  { path: 'loc4', component: CerfaCertificateComponent },
 ];
 
 @NgModule({

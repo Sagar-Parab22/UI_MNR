@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -19,8 +19,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 })
 export class RepairContractComponent {
   maerskForm: FormGroup;
-  fileName = '';
-
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  selectedFileName: string = '';
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
@@ -39,10 +39,14 @@ export class RepairContractComponent {
     );
   }
 
-  onFileSelected(event: Event): void {
+  triggerFileInput(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
-      this.fileName = input.files[0].name;
+      this.selectedFileName = input.files[0].name;
     }
   }
 

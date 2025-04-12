@@ -1,24 +1,24 @@
 <!-- Main Container -->
 <!-- Bordered Form Section -->
-<div class="bg-white border border-border-grey p-4">
+<div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
-    class="flex items-center justify-between border-b border-border-grey mb-2 py-2"
+    class="flex items-center justify-between border-b border-border-grey mb-4"
   >
-    <h2 class="text-700-title">Repair Code Contract</h2>
+    <h2 class="text-700-title py-2">Repair Code Contract</h2>
   </div>
 
   <!-- First Row -->
   <div class="flex flex-row py-2">
-    <div class="w-[25%] py-2">
+    <div class="w-[25%]">
       <label class="text-400 block mb-2">Contract Code</label>
       <input type="text" class="textbox-180 text-400" />
     </div>
-    <div class="w-[50%] py-2">
+    <div class="w-[50%]">
       <label class="text-400 block mb-2">Contract Name</label>
       <input type="text" class="textbox-420" />
     </div>
-    <div class="w-[25%] py-2">
+    <div class="w-[25%]">
       <label class="text-400 block mb-2">Operator Code</label>
       <input type="text" class="textbox-180" />
     </div>
@@ -45,12 +45,30 @@
   </div>
 
   <!-- Third Row: File Upload -->
-  <div class="flex flex-row mt-2">
-    <div class="w-[50%] py-2">
+  <div class="flex flex-row py-2">
+    <div class="w-[50%]">
       <label class="text-400 block mb-2">Select File</label>
       <div class="flex items-center gap-2">
-        <input type="text" class="textbox-420" />
-        <button class="btn-add">Browse</button>
+        <!-- Display selected file name -->
+        <input
+          type="text"
+          class="textbox-420"
+          [value]="selectedFileName"
+          readonly
+        />
+
+        <!-- Browse button -->
+        <button type="button" class="btn-add" (click)="triggerFileInput()">
+          Browse
+        </button>
+
+        <!-- Hidden file input -->
+        <input
+          #fileInput
+          type="file"
+          class="hidden"
+          (change)="handleFileInput($event)"
+        />
       </div>
     </div>
   </div>
