@@ -18,7 +18,7 @@ import { ViewLocationComponent } from './pages/menu-code/location-code/view-loca
 import { ViewComponentComponent } from './pages/menu-code/component-code/view-component/view-component.component';
 import { AddGastoolComponent } from './pages/gas-tools/add-gastool/add-gastool.component';
 import { ListGastoolComponent } from './pages/gas-tools/list-gastool/list-gastool.component';
-import { ViewContainerListComponent } from '../container/pages/view-container-list/view-container-list.component';
+import { ViewContainerListComponent } from '../container/pages/external-container/view-container-list/view-container-list.component';
 import { ViewGastoolComponent } from './pages/gas-tools/view-gastool/view-gastool.component';
 import { EditEdiComponent } from './pages/edi-config/edit-edi/edit-edi.component';
 import { ListEdiComponent } from './pages/edi-config/list-edi/list-edi.component';

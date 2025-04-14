@@ -1,0 +1,114 @@
+<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm">
+    <!-- Header Section -->
+    <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+            <button class="bg-[#048AA8] text-white px-2 py-1 rounded shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M6 10a.75.75 0 01.75-.75h6.5a.75.75 0 010 1.5h-6.5A.75.75 0 016 10z"
+                        clip-rule="evenodd" />
+                </svg>
+            </button>
+            <h2 class="text-base font-semibold">Depot Containers</h2>
+        </div>
+        <button class="bg-[#048AA8] text-white px-4 py-1 rounded hover:bg-blue-700 transition-all">
+            + New Container
+        </button>
+    </div>
+
+    <!-- Filter Section with Border and Settings -->
+    <!-- 🔲 Filter Section with Border and Settings Icon -->
+    <div class="border border-gray-300 rounded-md p-2 mb-3">
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap gap-2">
+            <input type="text" placeholder="Search" class="border border-gray-300 px-2 py-1 rounded w-40" />
+            <select class="border border-gray-300 px-2 py-1 rounded w-40 text-gray-700">
+                <option>Estimation Status</option>
+            </select>
+            <select class="border border-gray-300 px-2 py-1 rounded w-40 text-gray-700">
+                <option>Estimation Type</option>
+            </select>
+            <select class="border border-gray-300 px-2 py-1 rounded w-40 text-gray-700">
+                <option>WO/JO Status</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- 🔳 Records per Page Section (Separate) -->
+    <div class="border border-gray-300 rounded-md p-2 mb-3 text-sm text-gray-800">
+        <div class="flex justify-between items-center flex-wrap gap-4">
+          <!-- Left section: Show records -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="whitespace-nowrap">Show</label>
+            <select class="border border-gray-300 rounded px-2 py-1 w-16">
+              <option>10</option>
+              <option>25</option>
+              <option>50</option>
+            </select>
+            <span>Records per Page</span>
+          </div>
+      
+          <!-- Right section: Settings Icon -->
+          <div>
+            <img src="assets/icons/settings.svg" alt="Settings" class="w-5 h-5" />
+          </div>
+        </div>
+      </div>
+      
+
+
+    <!-- Table -->
+    <div class="overflow-x-auto rounded-md border border-gray-300">
+        <table class="min-w-[1100px] w-full text-sm">
+            <thead class="bg-gray-200 text-gray-700 text-left">
+                <tr>
+                    <th class="px-2 py-2">Container No.</th>
+                    <th class="px-2 py-2">Operator</th>
+                    <th class="px-2 py-2">Container ISO Size/Type</th>
+                    <th class="px-2 py-2">Estimation ID</th>
+                    <th class="px-2 py-2">Estimation Status</th>
+                    <th class="px-2 py-2">Condition Code</th>
+                    <th class="px-2 py-2">Quality Code</th>
+                    <th class="px-2 py-2">WO/JO Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of containerList" class="hover:bg-gray-100 border border-b-1">
+                    <td class="px-2 py-2 text-blue-700 underline cursor-pointer">{{ item.containerNo }}</td>
+                    <td class="px-2 py-2">{{ item.operator }}</td>
+                    <td class="px-2 py-2">{{ item.size }}</td>
+                    <td class="px-2 py-2">{{ item.estimationId }}</td>
+                    <td class="px-2 py-2">
+                        <span [ngClass]="{
+                'text-green-600': item.estimationStatus === 'Approved',
+                'text-gray-500': item.estimationStatus === '-'
+              }">
+                            {{ item.estimationStatus }}
+                        </span>
+                    </td>
+                    <td class="px-2 py-1">DAMAGE</td>
+                    <td class="px-2 py-1">DAMAGE</td>
+                    <td class="px-2 py-1">
+                        <span [ngClass]="{
+                'text-red-600': item.wojoStatus === 'Pending',
+                'text-gray-500': item.wojoStatus === '-'
+              }">
+                            {{ item.wojoStatus }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-between items-center mt-2">
+        <div class="text-sm text-gray-600">Showing 1 to 10</div>
+        <div class="flex gap-1">
+            <button class="px-2 border rounded">1</button>
+            <button class="px-2 border rounded">2</button>
+            <button class="px-2 border rounded">3</button>
+            <button class="px-2 border rounded">...</button>
+            <button class="px-2 border rounded">10</button>
+        </div>
+    </div>
+</div>
