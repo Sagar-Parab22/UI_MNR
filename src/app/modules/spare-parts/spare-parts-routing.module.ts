@@ -10,6 +10,8 @@ import { CatalogueComponent } from './pages/inventory/catalogue/catalogue.compon
 import { PendingApprovalsComponent } from './pages/inventory/pending-approvals/pending-approvals.component';
 import { InventoryFileViewComponent } from './pages/inventory/inventory-file-list/inventory-file-view/inventory-file-view.component';
 import { InventoryPoViewComponent } from './pages/inventory/inventory-file-list/inventory-po-view/inventory-po-view.component';
+import { UploadStockComponent } from './pages/inventory-mapping/upload-stock/upload-stock.component';
+import { NewMappingComponent } from './pages/inventory-mapping/new-mapping/new-mapping.component';
 
 const routes: Routes = [
   { path: '', component: SparesComponent },
@@ -20,6 +22,8 @@ const routes: Routes = [
   { path: 'inventory/po-view', component: InventoryPoViewComponent },
   { path: 'dac', component: DebitCreditComponent },
   { path: 'mapping', component: InventoryMappingComponent },
+  { path: 'mapping/add', component: NewMappingComponent },
+  { path: 'mapping/upload', component: UploadStockComponent },
   { path: 'cerfa', component: CerfaCertificateComponent },
 
 ]

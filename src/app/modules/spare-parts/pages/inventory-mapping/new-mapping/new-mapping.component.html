@@ -1,0 +1,100 @@
+<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm">
+    <!-- Breadcrumb -->
+    <div class="text-xs text-blue-600 mb-2">
+      <a href="#" class="hover:underline">Inventory Mapping List</a>
+      <span class="text-gray-500"> &gt;&gt; </span>
+      <span class="text-black">Add New</span>
+    </div>
+  
+    <!-- Title -->
+    <h2 class="text-base font-semibold mb-4">Add New Inventory Mapping</h2>
+  
+    <!-- Form Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <!-- Site -->
+      <div>
+        <label class="text-red-600 font-medium block mb-1">Site</label>
+        <select class="w-full border border-gray-400 bg-gray-300 text-white px-2 py-1 rounded-md cursor-not-allowed" disabled>
+          <option selected>FRLYNSC/Lyon</option>
+        </select>
+      </div>
+  
+      <!-- Operator -->
+      <div>
+        <label class="text-gray-700 font-medium block mb-1">Operator</label>
+        <select class="w-full border border-gray-300 px-2 py-1 rounded-md">
+          <option selected>MSK/MAERSKLINE</option>
+        </select>
+      </div>
+  
+      <!-- Part Code -->
+      <div>
+        <label class="text-gray-700 font-medium block mb-1">Part Code</label>
+        <select class="w-full border border-gray-300 px-2 py-1 rounded-md">
+          <option>DDLH96</option>
+        </select>
+      </div>
+  
+      <!-- Part Description -->
+      <div>
+        <label class="text-gray-700 font-medium block mb-1">Part Description</label>
+        <input type="text" value="Dry Door LH 9.6'MRP"
+          class="w-full border border-gray-300 px-2 py-1 bg-gray-200 text-gray-700 rounded-md cursor-not-allowed" readonly />
+      </div>
+  
+      <!-- Part Price -->
+      <div>
+        <label class="text-gray-700 font-medium block mb-1">Part Price</label>
+        <input type="text" value="4.83"
+          class="w-full border border-gray-300 px-2 py-1 bg-gray-200 text-gray-700 rounded-md cursor-not-allowed" readonly />
+      </div>
+  
+      <!-- Part Currency -->
+      <div>
+        <label class="text-gray-700 font-medium block mb-1">Part Currency</label>
+        <input type="text" value="EUR/EURO"
+          class="w-full border border-gray-300 px-2 py-1 bg-gray-200 text-gray-700 rounded-md cursor-not-allowed" readonly />
+      </div>
+  
+      <!-- Inventaire -->
+      <div>
+        <label class="text-red-600 font-medium block mb-1">Inventaire</label>
+        <select class="w-full border border-gray-300 px-2 py-1 rounded-md">
+          <option selected>89900/565675567877</option>
+        </select>
+      </div>
+    </div>
+  
+    <!-- Table -->
+    <div class="overflow-x-auto border border-gray-300 rounded mb-4">
+      <table class="min-w-full text-sm border-collapse">
+        <thead class="bg-gray-200 text-gray-700">
+          <tr>
+            <th class="border border-gray-300 px-3 py-2 text-left">Part Code</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Cedex Code</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Vendor</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Buying Price</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Closing Quality</th>
+            <th class="border border-gray-300 px-3 py-2 text-left">Currency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-300">
+            <td class="border border-gray-300 px-3 py-2">565675567877</td>
+            <td class="border border-gray-300 px-3 py-2">89900</td>
+            <td class="border border-gray-300 px-3 py-2">ARC</td>
+            <td class="border border-gray-300 px-3 py-2">10</td>
+            <td class="border border-gray-300 px-3 py-2">10</td>
+            <td class="border border-gray-300 px-3 py-2">USD/US Dollars</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <!-- Action Buttons -->
+    <div class="flex justify-between items-center border-t border-gray-300 pt-4">
+      <button class="bg-gray-200 text-black px-4 py-1 rounded-md hover:bg-gray-300">Reset</button>
+      <button class="bg-gray-700 text-white px-4 py-1 rounded-md hover:bg-gray-800">Add</button>
+    </div>
+  </div>
+  
