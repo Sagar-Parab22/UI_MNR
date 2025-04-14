@@ -14,6 +14,8 @@ import { AddVendorComponent } from './components/add-vendor/add-vendor.component
 import { AddInventoryComponent } from './components/add-inventory/add-inventory.component';
 import { InventoryCreditComponent } from './pages/debit-credit/inventory-credit/inventory-credit.component';
 import { InventoryDebitComponent } from './pages/debit-credit/inventory-debit/inventory-debit.component';
+import { NewMappingComponent } from './pages/inventory-mapping/new-mapping/new-mapping.component';
+import { UploadStockComponent } from './pages/inventory-mapping/upload-stock/upload-stock.component';
 
 const routes: Routes = [
   { path: '', component: SparesComponent },
@@ -24,6 +26,8 @@ const routes: Routes = [
   { path: 'inventory/po-view', component: InventoryPoViewComponent },
   { path: 'dac', component: DebitCreditComponent },
   { path: 'mapping', component: InventoryMappingComponent },
+  { path: 'mapping/add', component: NewMappingComponent },
+  { path: 'mapping/upload', component: UploadStockComponent },
   { path: 'cerfa', component: CerfaCertificateComponent },
   { path: 'loc', component: AddVendorComponent },
   { path: 'loc1', component: AddInventoryComponent },
