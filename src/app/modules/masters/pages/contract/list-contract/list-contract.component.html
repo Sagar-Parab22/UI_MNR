@@ -1,0 +1,66 @@
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <div class="text-700-title py-2">Contract List</div>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+    <!-- Search + Filter -->
+    <div class="flex flex-wrap items-center gap-4">
+      <input type="search" placeholder="Search" class="textbox-150 text-400" />
+
+      <div class="flex items-center gap-2">
+        <label class="text-400">Contract Type</label>
+        <select class="textbox-150 text-400">
+          <option>All</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Button Section -->
+    <div class="flex items-center gap-4">
+      <button
+        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+      >
+        + Repair Code Contract
+      </button>
+      <button
+        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+      >
+        + Parts Contract
+      </button>
+      <button
+        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+      >
+        + Hours Contract
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Controls -->
+  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
+    <!-- Records Per Page -->
+    <div class="flex items-center gap-2">
+      <label class="text-400">Show</label>
+      <select class="textbox-180 w-[60px] text-400">
+        <option>10</option>
+      </select>
+      <span class="text-400">Records per page</span>
+    </div>
+
+    <!-- Settings Icon -->
+    <div>
+      <button class="hover:bg-gray-100 p-1 rounded">
+        <nz-icon nzType="setting" nzTheme="outline" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Placeholder -->
+  <div class="overflow-x-auto">
+    <!-- Include your table component here -->
+  </div>
+</div>

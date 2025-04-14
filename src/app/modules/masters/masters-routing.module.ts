@@ -25,6 +25,10 @@ import { ListEdiComponent } from './pages/edi-config/list-edi/list-edi.component
 import { ViewEdiComponent } from './pages/edi-config/view-edi/view-edi.component';
 import { AddCountryComponent } from './pages/menu-code/country-code/add-country/add-country.component';
 import { ListCountryComponent } from './pages/menu-code/country-code/list-country/list-country.component';
+import { ListContractComponent } from './pages/contract/list-contract/list-contract.component';
+import { PartsContractComponent } from './pages/contract/parts-contract/parts-contract.component';
+import { RepairContractComponent } from './pages/contract/repair-contract/repair-contract.component';
+import { HoursContractComponent } from './pages/contract/hours-contract/hours-contract.component';
 
 const routes: Routes = [
   { path: '', component: MasterComponent },
@@ -56,6 +60,10 @@ const routes: Routes = [
   { path: 'loc11', component: ViewEdiComponent },
   { path: 'loc12', component: AddCountryComponent },
   { path: 'loc13', component: ListCountryComponent },
+  { path: 'loc14', component: ListContractComponent },
+  { path: 'loc15', component: RepairContractComponent },
+  { path: 'loc16', component: HoursContractComponent },
+  { path: 'loc17', component: PartsContractComponent },
 ];
 
 @NgModule({
