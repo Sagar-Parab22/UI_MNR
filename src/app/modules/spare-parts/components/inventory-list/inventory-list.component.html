@@ -1,0 +1,111 @@
+<div class="border border-gray-300 rounded-md shadow-sm p-4 text-sm w-full">
+    <!-- Toggle View -->
+    <div class="flex items-center mb-4">
+        <span class="mr-4 ">Table View</span>
+        <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" class="sr-only peer" [(ngModel)]="tableViewEnabled" />
+            <!-- Smaller Track -->
+            <div
+              class="w-9 h-5 bg-gray-300 rounded-full peer-checked:bg-blue-600 transition-colors duration-300"
+            ></div>
+            <!-- Smaller Thumb -->
+            <div
+              class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 peer-checked:translate-x-4"
+            ></div>
+          </label>
+        <span class="ml-4">Thumbnail View</span>
+
+        <!-- Buttons -->
+        <div class="ml-auto flex gap-2">
+            <button class="bg-blue-600 text-white text-sm px-3 py-1 rounded-md hover:bg-blue-700">
+                + New Inventory
+            </button>
+            <button class="bg-blue-600 text-white text-sm px-3 py-1 rounded-md hover:bg-blue-700">
+                Spare Parts Catalogue
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 mb-4">
+        <input type="text" placeholder="Search" class="border border-gray-300 rounded-md px-2 py-1 w-full" />
+        <select class="border border-gray-300 rounded-md px-2 py-1 w-full" disabled>
+            <option>Vendors</option>
+        </select>
+        <select class="border border-gray-300 rounded-md px-2 py-1 w-full" disabled>
+            <option>Refrigerant</option>
+        </select>
+        <select class="border border-gray-300 rounded-md px-2 py-1 w-full" disabled>
+            <option>Warranty</option>
+        </select>
+    </div>
+
+    <!-- Pagination Controls Top -->
+    <div class="flex items-center mb-2">
+        <label class="text-sm mr-2">Show</label>
+        <select class="border border-gray-300 rounded-md px-2 py-1 text-sm w-16 mr-2">
+            <option>10</option>
+            <option>25</option>
+        </select>
+        <span class="text-sm">Records per Page</span>
+        <button class="ml-auto">
+            <img src="assets/icons/gear-icon.svg" class="h-5 w-5" alt="Settings" />
+        </button>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+        <table class="w-full border border-gray-300 text-sm">
+            <thead class="bg-gray-200 text-gray-800">
+                <tr>
+                    <th class="px-2 py-1 border">Part Code</th>
+                    <th class="px-2 py-1 border">Part Name</th>
+                    <th class="px-2 py-1 border">Part Description</th>
+                    <th class="px-2 py-1 border">Cedex Code</th>
+                    <th class="px-2 py-1 border">Refrigerant</th>
+                    <th class="px-2 py-1 border">Opening Quantity</th>
+                    <th class="px-2 py-1 border">Stock in Quantity</th>
+                    <th class="px-2 py-1 border">Reserved Quantity</th>
+                    <th class="px-2 py-1 border">Issuance Quantity</th>
+                    <th class="px-2 py-1 border">Consumed Quantity</th>
+                    <th class="px-2 py-1 border">In Warranty</th>
+                    <th class="px-2 py-1 border">No Warranty</th>
+                    <th class="px-2 py-1 border text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b">
+                    <td class="px-2 py-1 text-blue-600 underline cursor-pointer">JK5555</td>
+                    <td class="px-2 py-1">Cooling Unit</td>
+                    <td class="px-2 py-1">Machine Part</td>
+                    <td class="px-2 py-1">58HD</td>
+                    <td class="px-2 py-1">Yes</td>
+                    <td class="px-2 py-1 text-right">1000</td>
+                    <td class="px-2 py-1 text-right">1008</td>
+                    <td class="px-2 py-1 text-right">0</td>
+                    <td class="px-2 py-1 text-right">0</td>
+                    <td class="px-2 py-1 text-right">8</td>
+                    <td class="px-2 py-1 text-right">250</td>
+                    <td class="px-2 py-1 text-right">750</td>
+                    <td class="px-2 py-1 text-center flex justify-center gap-2">
+                        <img src="assets/icons/cancel-icon.svg" class="h-4 cursor-pointer" alt="cancel" />
+                        <img src="assets/icons/edit-icon.svg" class="h-4 cursor-pointer" alt="edit" />
+                        <img src="assets/icons/add-icon.svg" class="h-4 cursor-pointer" alt="add" />
+                        <img src="assets/icons/delete-icon.svg" class="h-4 cursor-pointer" alt="delete" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-end items-center gap-1 mt-2 text-xs text-gray-600">
+        <button class="px-2 py-1 border border-gray-300 rounded">&lt;</button>
+        <button class="px-2 py-1 border border-gray-300 rounded bg-gray-200">1</button>
+        <button class="px-2 py-1 border border-gray-300 rounded">2</button>
+        <button class="px-2 py-1 border border-gray-300 rounded">3</button>
+        <span class="px-2">...</span>
+        <button class="px-2 py-1 border border-gray-300 rounded">10</button>
+        <button class="px-2 py-1 border border-gray-300 rounded">&gt;</button>
+    </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm">
+    <!-- Breadcrumb -->
+    <div class="text-xs text-blue-600 mb-2">
+        <a href="#" class="hover:underline">Inventory Mapping List</a>
+        <span class="text-gray-500"> &gt;&gt; </span>
+        <span class="text-black">Upload Stock</span>
+    </div>
+
+    <!-- Title -->
+    <h2 class="text-base font-semibold mb-4">Upload Stock</h2>
+
+    <!-- Form Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <!-- Site -->
+        <div>
+            <label class="text-red-600 font-medium block mb-1">Site</label>
+            <select class="w-full border border-gray-400 bg-gray-300 text-white px-2 py-1 rounded-md cursor-not-allowed"
+                disabled>
+                <option selected>FRLYNSC/Lyon</option>
+            </select>
+        </div>
+
+        <!-- Operator -->
+        <div>
+            <label class="text-gray-700 font-medium block mb-1">Operator</label>
+            <select class="w-full border border-gray-300 px-2 py-1 rounded-md">
+                <option>Select</option>
+            </select>
+        </div>
+
+        <!-- Download Template -->
+        <div>
+            <label class="flex items-center gap-1 text-gray-700 font-medium mb-1">
+                Download a Template
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" />
+                </svg>
+            </label>
+            <button class="bg-gray-300 text-black px-4 py-1 rounded-md hover:bg-gray-400">Download</button>
+        </div>
+    </div>
+
+    <!-- File Input -->
+    <div class="flex flex-col gap-1 mb-6">
+        <label class="text-gray-700 font-medium mb-1">Select File</label>
+        <div class="flex gap-2">
+            <input type="text"
+                class="w-1/2 border border-gray-300 rounded-md px-2 py-1 bg-gray-100 text-gray-500 cursor-not-allowed"
+                readonly placeholder="No file chosen" />
+            <button class="bg-gray-300 text-black px-4 py-1 rounded-md cursor-not-allowed" disabled>
+                Browse
+            </button>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-between items-center border-t border-gray-300 pt-4">
+        <button class="bg-gray-200 text-black px-4 py-1 rounded-md hover:bg-gray-300">Reset</button>
+        <button class="bg-gray-700 text-white px-4 py-1 rounded-md hover:bg-gray-800">Upload</button>
+    </div>
+</div>

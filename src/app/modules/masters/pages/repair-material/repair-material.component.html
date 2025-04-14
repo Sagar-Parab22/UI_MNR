@@ -4,7 +4,7 @@
     <div class="flex border-b border-gray-300 rounded-t-md">
         <button *ngFor="let tab of tabs; let i = index" (click)="activeTab = i" [ngClass]="{
           ' text-[#00000]  bg-white border border-b-0 border-[#009CB1]': activeTab === i,
-          'text-gray-600 hover:text-[#FFFFFF] text-[#FFFFFF]': activeTab !== i
+          'hover:text-[#FFFFFF] text-[#FFFFFF]': activeTab !== i
         }" class="px-6 py-2 text-sm transition-all bg-[#009CB1] mr-[5px] duration-150 rounded-t-md rounded-b-none font-normal text-sm ">
             {{ tab.label }}
         </button>

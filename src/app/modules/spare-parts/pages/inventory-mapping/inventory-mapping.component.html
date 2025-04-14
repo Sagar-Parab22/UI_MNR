@@ -1,1 +1,93 @@
-<p>inventory-mapping works!</p>
+<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-4 border border-1 p-2">
+      <h2 class="text-base font-semibold">Inventory Mapping List</h2>
+      <div class="flex gap-2 ">
+        <button class="bg-gray-300 text-black px-3 py-1 rounded hover:bg-gray-400">+New</button>
+        <button class="bg-gray-300 text-black px-3 py-1 rounded hover:bg-gray-400">Download Stock</button>
+        <button class="bg-gray-300 text-black px-3 py-1 rounded hover:bg-gray-400">Upload Stock</button>
+      </div>
+    </div>
+  
+    <!-- Top Control -->
+    <div class="flex items-center gap-2 mb-2">
+      <label class="text-sm">Show</label>
+      <select class="border border-gray-300 rounded px-2 py-1 w-16">
+        <option>10</option>
+      </select>
+      <span class="text-sm">Records per page</span>
+      <div class="ml-auto">
+        <img src="assets/icons/settings.svg" alt="settings" class="w-5 h-5" />
+      </div>
+    </div>
+  
+    <!-- Main Table -->
+    <div class="overflow-x-auto border border-gray-300 rounded">
+      <table class="min-w-full text-sm border-collapse">
+        <thead class="bg-gray-200 text-gray-700">
+          <tr>
+            <th class="border px-2 py-1 text-center w-6">#</th>
+            <th class="border px-2 py-1 text-left">Operator</th>
+            <th class="border px-2 py-1 text-left">MFG Code</th>
+            <th class="border px-2 py-1 text-left">Part code</th>
+            <th class="border px-2 py-1 text-left">Part Description</th>
+            <th class="border px-2 py-1 text-left">Stock Part Code</th>
+            <th class="border px-2 py-1 text-left">Closing Stock</th>
+            <th class="border px-2 py-1 text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let row of tableData; let i = index">
+            <!-- Parent Row -->
+            <tr>
+              <td class="border px-2 py-1 text-center cursor-pointer" (click)="toggleRow(i)">
+                <span class="text-blue-600 text-lg font-bold">
+                  {{ expandedRows[i] ? '−' : '+' }}
+                </span>
+              </td>
+              <td class="border px-2 py-1">MSK</td>
+              <td class="border px-2 py-1">All</td>
+              <td class="border px-2 py-1">DDRH96</td>
+              <td class="border px-2 py-1">Dry Door LH 9.6'MRP</td>
+              <td class="border px-2 py-1">MJ005</td>
+              <td class="border px-2 py-1">100</td>
+              <td class="border px-2 py-1 text-center">
+                <button class="text-gray-700 hover:text-black">
+                  <img src="assets/icons/edit.svg" class="inline w-4 h-4" />
+                </button>
+                <button class="text-red-600 hover:text-black ml-2">
+                  <img src="assets/icons/delete.svg" class="inline w-4 h-4" />
+                </button>
+              </td>
+            </tr>
+  
+            <!-- Expandable Child Row -->
+            <tr *ngIf="expandedRows[i]">
+              <td colspan="8" class="border-t px-2 py-2 bg-gray-50">
+                <!-- Inner Table -->
+                <table class="w-full border border-gray-300 text-sm">
+                  <thead class="bg-gray-200 text-gray-700">
+                    <tr>
+                      <th class="border px-2 py-1">Operator</th>
+                      <th class="border px-2 py-1">Repair Mode</th>
+                      <th class="border px-2 py-1">Repair Code</th>
+                      <th class="border px-2 py-1">Part Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="border px-2 py-1">MAERSKLINE</td>
+                      <td class="border px-2 py-1">03</td>
+                      <td class="border px-2 py-1">5123</td>
+                      <td class="border px-2 py-1">Door Panel - Replace – 1954x943x2.0 mm (For 8'6" containers)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

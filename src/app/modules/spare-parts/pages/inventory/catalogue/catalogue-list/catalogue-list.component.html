@@ -1,0 +1,49 @@
+<div class="flex items-center justify-between mb-2">
+    <div class="flex items-center gap-2">
+      <label for="perPage" class="text-sm">Show</label>
+      <select
+        id="perPage"
+        class="border border-gray-300 rounded-md px-2 py-1 text-sm"
+      >
+        <option>10</option>
+        <option>25</option>
+      </select>
+      <span class="text-sm">Records per page</span>
+    </div>
+
+    <button>
+      <img src="assets/icons/settings.svg" alt="settings" class="h-5 w-5" />
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto border border-gray-300 rounded">
+    <table class="min-w-full text-sm">
+      <thead class="bg-gray-200 text-gray-700">
+        <tr>
+          <th class="border px-2 py-1 text-left">Part Code</th>
+          <th class="border px-2 py-1 text-left">Part Name</th>
+          <th class="border px-2 py-1 text-left">Part Description</th>
+          <th class="border px-2 py-1 text-left">Reefer Part</th>
+          <th class="border px-2 py-1 text-left">Cedex Code</th>
+          <th class="border px-2 py-1 text-left">In Warranty</th>
+          <th class="border px-2 py-1 text-left">Price/Unit</th>
+          <th class="border px-2 py-1 text-left">Currency</th>
+          <th class="border px-2 py-1 text-left">In stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows" class="border-b">
+          <td class="px-2 py-1">JK5555</td>
+          <td class="px-2 py-1">Side Panel</td>
+          <td class="px-2 py-1">Outer walls of the container</td>
+          <td class="px-2 py-1">Yes</td>
+          <td class="px-2 py-1">58HD</td>
+          <td class="px-2 py-1">Yes</td>
+          <td class="px-2 py-1">50</td>
+          <td class="px-2 py-1">EUR/Euro</td>
+          <td class="px-2 py-1">Yes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
