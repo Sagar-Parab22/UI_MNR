@@ -7,6 +7,7 @@ import { ViewContainerComponent } from './pages/external-container/view-containe
 import { NotFoundComponent } from '../../shared/components/not-found/not-found.component';
 import { DepotContainerComponent } from './pages/depot-container/depot-container.component';
 import { AddDepotContainerComponent } from './pages/depot-container/add-depot-container/add-depot-container.component';
+import { PendingEstimationComponent } from './pages/pending-estimation/pending-estimation.component';
 
 const routes: Routes = [
   {path:'', component:ViewContainerListComponent},
@@ -16,6 +17,7 @@ const routes: Routes = [
   {path:'view/:id', component:ViewContainerComponent},
   {path:'depot',component:DepotContainerComponent},
   {path:'depot/add',component:AddDepotContainerComponent},
+  {path:'pending-est',component:PendingEstimationComponent},
   {path:'**', component:NotFoundComponent}
 ]
 
