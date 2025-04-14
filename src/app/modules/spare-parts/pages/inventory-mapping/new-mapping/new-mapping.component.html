@@ -1,100 +1,133 @@
-<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm">
-    <!-- Breadcrumb -->
-    <div class="text-xs text-blue-600 mb-2">
-      <a href="#" class="hover:underline">Inventory Mapping List</a>
-      <span class="text-gray-500"> &gt;&gt; </span>
-      <span class="text-black">Add New</span>
-    </div>
-  
-    <!-- Title -->
-    <h2 class="text-base font-semibold mb-4">Add New Inventory Mapping</h2>
-  
-    <!-- Form Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<div class="w-full bg-white">
+  <!-- Breadcrumb -->
+  <div class="text-400 text-blue-600 mb-2">
+    <a href="#" class="hover:underline">Inventory Mapping List</a>
+    <span class="text-gray-500"> &gt;&gt; </span>
+    <span class="text-400">Add New</span>
+  </div>
+</div>
+
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Title -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <!-- Left: Title -->
+    <h2 class="text-700-title">Add New Inventory Mapping</h2>
+
+    <!-- Right: Toggle Button -->
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+      />
+    </button>
+  </div>
+
+  <!-- Form Grid -->
+  <div *ngIf="showForm">
+    <div class="flex flex-row w-full">
       <!-- Site -->
-      <div>
-        <label class="text-red-600 font-medium block mb-1">Site</label>
-        <select class="w-full border border-gray-400 bg-gray-300 text-white px-2 py-1 rounded-md cursor-not-allowed" disabled>
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Site</label>
+        <select class="textbox-180 text-400" disabled>
           <option selected>FRLYNSC/Lyon</option>
         </select>
       </div>
-  
+
       <!-- Operator -->
-      <div>
-        <label class="text-gray-700 font-medium block mb-1">Operator</label>
-        <select class="w-full border border-gray-300 px-2 py-1 rounded-md">
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Operator</label>
+        <select class="textbox-180 text-400">
           <option selected>MSK/MAERSKLINE</option>
         </select>
       </div>
-  
+    </div>
+
+    <div class="flex flex-row mt-2">
       <!-- Part Code -->
-      <div>
-        <label class="text-gray-700 font-medium block mb-1">Part Code</label>
-        <select class="w-full border border-gray-300 px-2 py-1 rounded-md">
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Part Code</label>
+        <select class="textbox-180 text-400">
           <option>DDLH96</option>
         </select>
       </div>
-  
+
       <!-- Part Description -->
-      <div>
-        <label class="text-gray-700 font-medium block mb-1">Part Description</label>
-        <input type="text" value="Dry Door LH 9.6'MRP"
-          class="w-full border border-gray-300 px-2 py-1 bg-gray-200 text-gray-700 rounded-md cursor-not-allowed" readonly />
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Part Description</label>
+        <input
+          type="text"
+          value="Dry Door LH 9.6'MRP"
+          class="textbox-180 text-400"
+          readonly
+        />
       </div>
-  
+
       <!-- Part Price -->
-      <div>
-        <label class="text-gray-700 font-medium block mb-1">Part Price</label>
-        <input type="text" value="4.83"
-          class="w-full border border-gray-300 px-2 py-1 bg-gray-200 text-gray-700 rounded-md cursor-not-allowed" readonly />
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Part Price</label>
+        <input type="text" value="4.83" class="textbox-180 text-400" readonly />
       </div>
-  
+
       <!-- Part Currency -->
-      <div>
-        <label class="text-gray-700 font-medium block mb-1">Part Currency</label>
-        <input type="text" value="EUR/EURO"
-          class="w-full border border-gray-300 px-2 py-1 bg-gray-200 text-gray-700 rounded-md cursor-not-allowed" readonly />
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Part Currency</label>
+        <input
+          type="text"
+          value="EUR/EURO"
+          class="textbox-180 text-400"
+          readonly
+        />
       </div>
-  
+    </div>
+
+    <div class="flex flex-row mt-2">
       <!-- Inventaire -->
-      <div>
-        <label class="text-red-600 font-medium block mb-1">Inventaire</label>
-        <select class="w-full border border-gray-300 px-2 py-1 rounded-md">
+      <div class="w-[25%]">
+        <label class="text-400 block mb-1">Inventaire</label>
+        <select class="textbox-180 text-400">
           <option selected>89900/565675567877</option>
         </select>
       </div>
     </div>
-  
+
     <!-- Table -->
-    <div class="overflow-x-auto border border-gray-300 rounded mb-4">
-      <table class="min-w-full text-sm border-collapse">
-        <thead class="bg-gray-200 text-gray-700">
+    <div class="overflow-x-auto mt-2">
+      <table class="min-w-full text-400 border border-table-grey">
+        <thead class="bg-bg-grey">
           <tr>
-            <th class="border border-gray-300 px-3 py-2 text-left">Part Code</th>
-            <th class="border border-gray-300 px-3 py-2 text-left">Cedex Code</th>
-            <th class="border border-gray-300 px-3 py-2 text-left">Vendor</th>
-            <th class="border border-gray-300 px-3 py-2 text-left">Buying Price</th>
-            <th class="border border-gray-300 px-3 py-2 text-left">Closing Quality</th>
-            <th class="border border-gray-300 px-3 py-2 text-left">Currency</th>
+            <th class="border-r border-white px-2 py-2 text-left">Part Code</th>
+            <th class="border-r border-white px-2 py-2 text-left">
+              Cedex Code
+            </th>
+            <th class="border-r border-white px-2 py-2 text-left">Vendor</th>
+            <th class="border-r border-white px-2 py-2 text-left">
+              Buying Price
+            </th>
+            <th class="border-r border-white px-2 py-2 text-left">
+              Closing Quality
+            </th>
+            <th class="px-2 py-2 text-left">Currency</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="border-t border-gray-300">
-            <td class="border border-gray-300 px-3 py-2">565675567877</td>
-            <td class="border border-gray-300 px-3 py-2">89900</td>
-            <td class="border border-gray-300 px-3 py-2">ARC</td>
-            <td class="border border-gray-300 px-3 py-2">10</td>
-            <td class="border border-gray-300 px-3 py-2">10</td>
-            <td class="border border-gray-300 px-3 py-2">USD/US Dollars</td>
+          <tr class="border border-table-grey text-center">
+            <td class="px-2 py-2">565675567877</td>
+            <td class="px-2 py-2">89900</td>
+            <td class="px-2 py-2">ARC</td>
+            <td class="px-2 py-2">10</td>
+            <td class="px-2 py-2">10</td>
+            <td class="px-2 py-2">USD/US Dollars</td>
           </tr>
         </tbody>
       </table>
     </div>
-  
+
     <!-- Action Buttons -->
-    <div class="flex justify-between items-center border-t border-gray-300 pt-4">
-      <button class="bg-gray-200 text-black px-4 py-1 rounded-md hover:bg-gray-300">Reset</button>
-      <button class="bg-gray-700 text-white px-4 py-1 rounded-md hover:bg-gray-800">Add</button>
+    <div class="flex justify-between mt-4">
+      <button class="btn-cancel">Reset</button>
+      <button class="btn-add">Add</button>
     </div>
   </div>
-  
+</div>

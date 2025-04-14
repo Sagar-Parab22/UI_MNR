@@ -43,6 +43,49 @@
 
   <!-- Table goes here -->
   <div class="overflow-x-auto">
-    <!-- Include your table component here -->
+    <table class="min-w-full text-400 border border-table-grey">
+      <thead class="bg-bg-grey">
+        <tr>
+          <th class="px-2 py-2 w-[25%] border-r border-white">
+            Component Code
+          </th>
+          <th class="px-2 py-2 w-[25%] border-r border-white">Name</th>
+          <th class="px-2 py-2 w-[25%] border-r border-white">Long name</th>
+          <th class="px-2 py-2 w-[15%] border-r border-white">Status</th>
+          <th class="px-2 py-2 w-[10%] border border-table-grey text-center">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let row of rows; let i = index"
+          class="border border-table-grey"
+        >
+          <td class="px-2 py-2 text-text-blue cursor-pointer">
+            {{ row.componentCode }}
+          </td>
+          <td class="px-2 py-2">
+            {{ row.name }}
+          </td>
+          <td class="px-2 py-2">
+            {{ row.longName }}
+          </td>
+          <td class="px-2 py-2 text-text-green text-center">
+            {{ row.status }}
+          </td>
+          <td class="px-2 py-2 text-center align-middle">
+            <div class="flex justify-center items-center gap-2">
+              <button (click)="editRow(row)" class="p-1">
+                <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+              </button>
+              <button (click)="deleteRow(row)" class="p-1">
+                <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>

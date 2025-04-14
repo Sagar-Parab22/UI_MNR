@@ -59,8 +59,45 @@
     </div>
   </div>
 
-  <!-- Table Placeholder -->
+  <!-- Table -->
   <div class="overflow-x-auto">
-    <!-- Include your table component here -->
+    <table class="min-w-full text-400 border border-table-grey">
+      <thead class="bg-bg-grey">
+        <tr>
+          <th class="border-r border-white px-2 py-2">Contract Code</th>
+          <th class="border-r border-white px-2 py-2">Operator Name</th>
+          <th class="border-r border-white px-2 py-2">Contract Type</th>
+          <th class="border-r border-white px-2 py-2">Valid from</th>
+          <th class="border-r border-white px-2 py-2">Valid till</th>
+          <th class="border border-table-grey px-2 py-2 text-center">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let row of rows; let i = index"
+          class="border border-table-grey text-center"
+        >
+          <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
+            <a href="#">{{ row.contractCode }}</a>
+          </td>
+          <td class="px-2 py-2">{{ row.operatorName }}</td>
+          <td class="px-2 py-2">{{ row.contractType }}</td>
+          <td class="px-2 py-2">{{ row.validFrom }}</td>
+          <td class="px-2 py-2">{{ row.validTill }}</td>
+          <td class="px-2 py-2 text-center align-middle">
+            <div class="flex justify-center items-center gap-2">
+              <button (click)="editRow(i)">
+                <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+              </button>
+              <button (click)="deleteRow(row)" class="p-1">
+                <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>
