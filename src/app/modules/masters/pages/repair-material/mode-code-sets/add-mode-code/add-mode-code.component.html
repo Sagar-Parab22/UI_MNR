@@ -1,105 +1,118 @@
-<div class="border border-gray-300 rounded-md shadow-sm w-full text-sm">
-    <!-- Header -->
-    <div class="flex justify-between items-center border-b border-gray-300 px-4 py-2">
-      <h2 class="text-base font-semibold text-gray-800">Add New Mode + Code</h2>
-      <button (click)="togglePanel()">
-        <img
-          src="assets/arrow-icon.svg"
-          alt="Toggle"
-          class="h-5 w-5 transition-transform duration-300"
-          [ngClass]="{ 'rotate-180': isPanelOpen, 'rotate-0': !isPanelOpen }"
-        />
-      </button>
-    </div>
-  
-    <!-- Content Toggle -->
-    <div
-      [ngClass]="{
-        'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
-        'max-h-[1000px] opacity-100 overflow-visible': isPanelOpen
-      }"
-      class="transition-all duration-500 ease-in-out px-4 py-3"
-    >
-      <!-- Top Row -->
-      <div class="grid grid-cols-12 gap-4 mb-4">
-        <div class="col-span-2">
-          <label class="block text-xs font-semibold mb-1">Repair Mode + Code</label>
-          <input type="text" class="w-full border border-gray-300 rounded-md px-2 py-1" />
-        </div>
-  
-        <div class="col-span-3">
-          <label class="block text-xs font-semibold mb-1">Repair Mode+Code Description</label>
-          <input type="text" class="w-full border border-gray-300 rounded-md px-2 py-1" />
-        </div>
-  
-        <!-- Spacer -->
-        <div class="col-span-1"></div>
-  
-        <div class="col-span-6">
-            <div class="flex flex-col gap-2">
-              <!-- Row 1 -->
-              <div class="flex items-center">
-                <label class="text-sm text-gray-800 flex-[0_0_60%]">00 / Trial Cost multiplier:</label>
-                <input type="number" value="100.0000"
-                  class="w-28 ml-1 border border-gray-300 rounded-md px-2 py-1 text-sm text-right" />
-              </div>
-          
-              <!-- Row 2 -->
-              <div class="flex items-center">
-                <label class="text-sm text-gray-800 flex-[0_0_60%]">IRM / Iron Raw Material Cost multiplier:</label>
-                <input type="number" value="20.0000"
-                  class="w-28 ml-1 border border-gray-300 rounded-md px-2 py-1 text-sm text-right" />
-              </div>
-          
-              <!-- Row 3 -->
-              <div class="flex items-center">
-                <label class="text-sm text-gray-800 flex-[0_0_60%]">GP / Gross Profit Margin Cost multiplier:</label>
-                <input type="number" value="1.0000"
-                  class="w-28 ml-1 border border-gray-300 rounded-md px-2 py-1 text-sm text-right" />
-              </div>
-          
-              <!-- Row 4 -->
-              <div class="flex items-center">
-                <label class="text-sm text-gray-800 flex-[0_0_60%]">N01 / Door Handle Cost multiplier:</label>
-                <input type="number" value="500.0000"
-                  class="w-28 ml-1 border border-gray-300 rounded-md px-2 py-1 text-sm text-right" />
-              </div>
-          
-              <!-- Row 5 -->
-              <div class="flex items-center">
-                <label class="text-sm text-gray-800 flex-[0_0_60%]">CL0 / Maersk Cost multiplier:</label>
-                <input type="number" value="25.0000"
-                  class="w-28 ml-1 border border-gray-300 rounded-md px-2 py-1 text-sm text-right" />
-              </div>
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <h2 class="text-700-title">Add New Mode + Code</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+      />
+    </button>
+  </div>
+
+  <!-- Content Toggle -->
+  <div
+    [ngClass]="{
+      'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
+      'max-h-[1000px] opacity-100 overflow-visible': isPanelOpen
+    }"
+    class="transition-all duration-500 ease-in-out px-4 py-3"
+  >
+    <!-- Form content -->
+    <div *ngIf="showForm">
+      <div class="flex w-full items-start gap-4">
+        <!-- Column 1: Repair Mode + Code & Active -->
+        <div class="flex flex-col gap-2 w-[25%]">
+          <div>
+            <label class="text-400 block mb-1">Repair Mode + Code</label>
+            <input type="text" class="textbox-180" />
+          </div>
+
+          <div>
+            <label class="text-400 block mb-1">Active</label>
+            <div class="flex items-center pt-[5px]">
+              <label class="text-400 flex items-center gap-1 mr-4">
+                <input type="radio" name="active" value="yes" checked />
+                Yes
+              </label>
+              <label class="text-400 flex items-center gap-1">
+                <input type="radio" name="active" value="no" />
+                No
+              </label>
             </div>
           </div>
-          
-          
-          
-      </div>
-  
-      <!-- Active Radio -->
-      <div class="flex items-center mb-4">
-        <label class="block text-xs font-semibold mr-4">Active</label>
-        <label class="inline-flex items-center mr-6">
-          <input type="radio" name="active" checked class="accent-blue-600 mr-1" />
-          Yes
-        </label>
-        <label class="inline-flex items-center">
-          <input type="radio" name="active" class="accent-blue-600 mr-1" />
-          No
-        </label>
-      </div>
-  
-      <!-- Footer Buttons -->
-      <div class="flex justify-between mt-4">
-        <button class="px-4 py-1 rounded bg-gray-300 text-sm text-black shadow-sm hover:bg-gray-400">
-          Reset
-        </button>
-        <button class="px-4 py-1 rounded bg-gray-700 text-white text-sm shadow hover:bg-gray-800">
-          Add
-        </button>
+        </div>
+
+        <!-- Column 2: Description -->
+        <div class="w-[25%]">
+          <label class="text-400 block mb-1"
+            >Repair Mode+Code Description</label
+          >
+          <input type="text" class="textbox-180" />
+        </div>
+
+        <!-- Column 3: Multiplier Inputs -->
+        <div class="w-[50%] flex flex-col gap-2">
+          <div class="flex items-center">
+            <label class="text-400 block mb-1 w-[60%]"
+              >00 / Trial Cost multiplier:</label
+            >
+            <input
+              type="number"
+              value="100.0000"
+              class="textbox-180 w-28 text-400"
+            />
+          </div>
+          <div class="flex items-center">
+            <label class="text-400 block mb-1 w-[60%]"
+              >IRM / Iron Raw Material Cost multiplier:</label
+            >
+            <input
+              type="number"
+              value="20.0000"
+              class="textbox-180 w-28 text-400"
+            />
+          </div>
+          <div class="flex items-center">
+            <label class="text-400 block mb-1 w-[60%]"
+              >GP / Gross Profit Margin Cost multiplier:</label
+            >
+            <input
+              type="number"
+              value="1.0000"
+              class="textbox-180 w-28 text-400"
+            />
+          </div>
+          <div class="flex items-center">
+            <label class="text-400 block mb-1 w-[60%]"
+              >N01 / Door Handle Cost multiplier:</label
+            >
+            <input
+              type="number"
+              value="500.0000"
+              class="textbox-180 w-28 text-400"
+            />
+          </div>
+          <div class="flex items-center">
+            <label class="text-400 block mb-1 w-[60%]"
+              >CL0 / Maersk Cost multiplier:</label
+            >
+            <input
+              type="number"
+              value="25.0000"
+              class="textbox-180 w-28 text-400"
+            />
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-between mt-4">
+      <button class="btn-cancel">Reset</button>
+      <button class="btn-add">Add</button>
+    </div>
   </div>
-  
+</div>

@@ -1,18 +1,23 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { AddModeCodeComponent } from "./add-mode-code/add-mode-code.component";
+import { AddModeCodeComponent } from './add-mode-code/add-mode-code.component';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-mode-code-sets',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NzIconModule],
   templateUrl: './mode-code-sets.component.html',
-  styleUrl: './mode-code-sets.component.css'
+  styleUrl: './mode-code-sets.component.css',
 })
 export class ModeCodeSetsComponent {
-  isPanelOpen = true;
+  showForm: boolean = true;
 
-  togglePanel(): void {
-    this.isPanelOpen = !this.isPanelOpen;
+  toggleForm(): void {
+    this.showForm = !this.showForm;
+  }
+
+  get isPanelOpen(): boolean {
+    return this.showForm;
   }
 }
