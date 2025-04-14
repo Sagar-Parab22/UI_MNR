@@ -11,10 +11,10 @@
     class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
   >
     <!-- Left side label -->
-    <label class="text-400 font-medium">Filters</label>
+    <label class="text-400">Filters</label>
 
     <!-- Right side dropdown -->
-    <select class="border border-border-grey px-2 py-1 text-400"></select>
+    <select class="border border-border-grey px-2 py-2 text-400"></select>
   </div>
 
   <!-- Search Bar -->
@@ -35,39 +35,44 @@
 
   <!-- Table Section -->
   <div class="overflow-x-auto">
-    <table class="min-w-[1000px] w-full text-700 text-center">
-      <thead class="bg-bg-grey text-700 sticky top-0 z-10">
+    <table class="min-w-full text-400 border border-table-grey">
+      <thead class="bg-bg-grey">
         <tr>
-          <th class="border border-border-grey px-2 py-1">CERFA Number</th>
-          <th class="border border-border-grey px-2 py-1">Container Number</th>
-          <th class="border border-border-grey px-2 py-1">Estimation Number</th>
-          <th class="border border-border-grey px-2 py-1">Completion Date</th>
-          <th class="border border-border-grey px-2 py-1">Part code</th>
-          <th class="border border-border-grey px-2 py-1">Part Description</th>
-          <th class="border border-border-grey px-2 py-1">Consumed Quantity</th>
+          <th class="border-r border-white px-2 py-2">CERFA Number</th>
+          <th class="border-r border-white px-2 py-2">Container Number</th>
+          <th class="border-r border-white px-2 py-2">Estimation Number</th>
+          <th class="border-r border-white px-2 py-2">Completion Date</th>
+          <th class="border-r border-white px-2 py-2">Part code</th>
+          <th class="border-r border-white px-2 py-2">Part Description</th>
+          <th class="border border-border-tabel-grey px-2 py-1">
+            Consumed Quantity
+          </th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of certificateList">
-          <td class="border border-border-grey px-2 py-1 text-left">
+        <tr
+          *ngFor="let item of certificateList"
+          class="border border-table-grey text-center"
+        >
+          <td class="px-2 py-2 text-left">
             {{ item.cerfaNumber }}
           </td>
-          <td class="border border-border-grey px-2 py-1">
+          <td class="px-2 py-2">
             {{ item.containerNumber }}
           </td>
-          <td class="border border-border-grey px-2 py-1">
+          <td class="px-2 py-2">
             {{ item.estimationNumber }}
           </td>
-          <td class="border border-border-grey px-2 py-1">
+          <td class="px-2 py-2">
             {{ item.completionDate }}
           </td>
-          <td class="border border-border-grey px-2 py-1">
+          <td class="px-2 py-2">
             {{ item.partCode }}
           </td>
-          <td class="border border-border-grey px-2 py-1">
+          <td class="px-2 py-2">
             {{ item.partDescription }}
           </td>
-          <td class="border border-border-grey px-2 py-1">
+          <td class="px-2 py-2">
             {{ item.consumedQty }}
           </td>
         </tr>

@@ -13,6 +13,13 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 })
 export class AddGastoolComponent {
   showForm: boolean = true;
+  selectedDateTime: string = ''; // Variable to store the selected datetime
+
+  // Method to handle the change event when the datetime is modified
+  onChange(event: any): void {
+    console.log('Selected DateTime:', this.selectedDateTime);
+    // You can also perform any other logic you need when the datetime is changed.
+  }
 
   toggleForm(): void {
     this.showForm = !this.showForm;
