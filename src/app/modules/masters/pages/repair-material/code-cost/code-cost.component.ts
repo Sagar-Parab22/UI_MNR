@@ -1,17 +1,22 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-code-cost',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NzIconModule],
   templateUrl: './code-cost.component.html',
-  styleUrl: './code-cost.component.css'
+  styleUrl: './code-cost.component.css',
 })
 export class CodeCostComponent {
-  isPanelOpen = true;
+  showForm: boolean = true;
 
-  togglePanel(): void {
-    this.isPanelOpen = !this.isPanelOpen;
+  toggleForm(): void {
+    this.showForm = !this.showForm;
+  }
+
+  get isPanelOpen(): boolean {
+    return this.showForm;
   }
 }
