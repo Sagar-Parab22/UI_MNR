@@ -1,49 +1,59 @@
-<div class="flex items-center justify-between mb-2">
+<div>
+  <div
+    class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+  >
     <div class="flex items-center gap-2">
-      <label for="perPage" class="text-sm">Show</label>
-      <select
-        id="perPage"
-        class="border border-gray-300 rounded-md px-2 py-1 text-sm"
-      >
+      <label class="text-400">Show</label>
+      <select class="border border-border-grey px-2 py-1 text-400">
         <option>10</option>
-        <option>25</option>
+        <option>15</option>
+        <option>20</option>
       </select>
-      <span class="text-sm">Records per page</span>
+      <span class="text-400">Records per page</span>
     </div>
-
-    <button>
-      <img src="assets/icons/settings.svg" alt="settings" class="h-5 w-5" />
+    <button class="hover:bg-gray-100 p-1 rounded">
+      <nz-icon nzType="setting" nzTheme="outline"></nz-icon>
     </button>
   </div>
 
   <!-- Table -->
-  <div class="overflow-x-auto border border-gray-300 rounded">
-    <table class="min-w-full text-sm">
-      <thead class="bg-gray-200 text-gray-700">
+  <div class="overflow-x-auto">
+    <table
+      class="min-w-full text-400 border border-table-grey whitespace-nowrap"
+    >
+      <thead class="bg-bg-grey">
         <tr>
-          <th class="border px-2 py-1 text-left">Part Code</th>
-          <th class="border px-2 py-1 text-left">Part Name</th>
-          <th class="border px-2 py-1 text-left">Part Description</th>
-          <th class="border px-2 py-1 text-left">Reefer Part</th>
-          <th class="border px-2 py-1 text-left">Cedex Code</th>
-          <th class="border px-2 py-1 text-left">In Warranty</th>
-          <th class="border px-2 py-1 text-left">Price/Unit</th>
-          <th class="border px-2 py-1 text-left">Currency</th>
-          <th class="border px-2 py-1 text-left">In stock</th>
+          <th class="px-2 py-2 border-r border-white">Part Code</th>
+          <th class="px-2 py-2 border-r border-white">Part Name</th>
+          <th class="px-2 py-2 border-r border-white">Part Description</th>
+          <th class="px-2 py-2 border-r border-white">Reefer Part</th>
+          <th class="px-2 py-2 border-r border-white">Cedex Code</th>
+          <th class="px-2 py-2 border-r border-white">In Warranty</th>
+          <th class="px-2 py-2 border-r border-white">Price/Unit</th>
+          <th class="px-2 py-2 border-r border-white">Currency</th>
+          <th class="px-2 py-2">In stock</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let row of rows" class="border-b">
-          <td class="px-2 py-1">JK5555</td>
-          <td class="px-2 py-1">Side Panel</td>
-          <td class="px-2 py-1">Outer walls of the container</td>
-          <td class="px-2 py-1">Yes</td>
-          <td class="px-2 py-1">58HD</td>
-          <td class="px-2 py-1">Yes</td>
-          <td class="px-2 py-1">50</td>
-          <td class="px-2 py-1">EUR/Euro</td>
-          <td class="px-2 py-1">Yes</td>
+        <tr
+          *ngFor="let row of rows"
+          class="border border-table-grey text-center"
+        >
+          <td
+            class="px-2 py-2 text-text-blue underline cursor-pointer text-left"
+          >
+            JK5555
+          </td>
+          <td class="px-2 py-2">Side Panel</td>
+          <td class="px-2 py-2">Outer walls of the container</td>
+          <td class="px-2 py-2">Yes</td>
+          <td class="px-2 py-2">58HD</td>
+          <td class="px-2 py-2">Yes</td>
+          <td class="px-2 py-2">50</td>
+          <td class="px-2 py-2">EUR/Euro</td>
+          <td class="px-2 py-2">Yes</td>
         </tr>
       </tbody>
     </table>
   </div>
+</div>
