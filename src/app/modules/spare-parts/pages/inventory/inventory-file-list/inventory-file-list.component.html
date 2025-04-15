@@ -1,73 +1,79 @@
-<div class="w-full border border-gray-300 rounded-md p-4 text-sm bg-white mt-4">
-    <!-- Header -->
-    <div class="flex justify-between items-center mb-2">
-      <h2 class="text-base font-semibold">Spare Parts Inventory Files List (10)</h2>
-      <a  routerLink="pending-approvals" class="text-blue-600 hover:underline text-sm">
-        Spare Parts Files Pending for Approval (5)
-      </a>
-    </div>
-  
-    <!-- Filters -->
-    <div class="flex justify-between items-center bg-gray-100 px-3 py-2 rounded-md mb-2">
-      <span class="font-medium">Filters</span>
-      <button>
-        <img src="assets/icons/down-arrow.svg" alt="expand" class="h-4 w-4" />
-      </button>
-    </div>
-  
-    <!-- Top Controls -->
-    <div class="flex items-center justify-between mb-2">
-      <div class="flex items-center gap-2">
-        <label class="text-sm">Show</label>
-        <select class="border border-gray-300 rounded-md px-2 py-1 text-sm w-16">
-          <option>10</option>
-          <option>25</option>
-        </select>
-        <span class="text-sm">Records per page</span>
-      </div>
-      <button>
-        <img src="assets/icons/settings.svg" alt="settings" class="h-5 w-5" />
-      </button>
-    </div>
-  
-    <!-- Table -->
-    <div class="overflow-x-auto border border-gray-300 rounded">
-      <table class="min-w-full text-sm">
-        <thead class="bg-gray-200 text-gray-700">
-          <tr>
-            <th class="border px-2 py-1 text-left">PO Number</th>
-            <th class="border px-2 py-1 text-left">GR Number</th>
-            <th class="border px-2 py-1 text-left">File Name</th>
-            <th class="border px-2 py-1 text-left">Remark</th>
-            <th class="border px-2 py-1 text-left">Status</th>
-            <th class="border px-2 py-1 text-left">Approved/Rejected By</th>
-            <th class="border px-2 py-1 text-center">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let file of files" class="border-b">
-            <td class="px-2 py-1 text-blue-600 underline cursor-pointer">4234</td>
-            <td class="px-2 py-1">34</td>
-            <td class="px-2 py-1">
-              <a href="#" class="text-blue-600 hover:underline">SparePartStockList (1).xlsx</a>
-            </td>
-            <td class="px-2 py-1">sdfsdfsdfsd</td>
-            <td class="px-2 py-1">
-              <span [ngClass]="{
-                'text-green-600 font-semibold': file.status === 'Approved',
-                'text-yellow-500 font-semibold': file.status === 'Pending',
-                'text-red-600 font-semibold': file.status === 'Rejected'
-              }">{{ file.status }}</span>
-            </td>
-            <td class="px-2 py-1">John Doe</td>
-            <td class="px-2 py-1 text-center">
-              <button>
-                <img src="assets/icons/delete-icon.svg" alt="delete" class="h-4 w-4 inline" />
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+<!-- Header -->
+<div class="flex items-center justify-between border-b border-border-grey mb-4">
+  <h2 class="text-700-title py-2">Spare Parts Inventory Files List (10)</h2>
+  <a
+    routerLink="pending-approvals"
+    class="text-text-blue text-700-title hover:underline text-sm"
+  >
+    Spare Parts Files Pending for Approval (5)
+  </a>
+</div>
+
+<!-- Filters -->
+<div
+  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+>
+  <label class="text-400">Filters</label>
+  <select class="border border-border-grey px-2 py-2 text-400"></select>
+</div>
+
+<!-- Top Controls -->
+<div
+  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+>
+  <div class="flex items-center gap-2">
+    <label class="text-400">Show</label>
+    <select class="border border-border-grey px-2 py-1 text-400">
+      <option>10</option>
+      <option>15</option>
+      <option>20</option>
+    </select>
+    <span class="text-400">Records per page</span>
   </div>
-  
+  <nz-icon nzType="setting" nzTheme="outline" />
+</div>
+
+<!-- Table -->
+<div class="overflow-x-auto">
+  <table class="min-w-full text-400 border border-table-grey">
+    <thead class="bg-bg-grey">
+      <tr>
+        <th class="border-r border-white px-2 py-2">PO Number</th>
+        <th class="border-r border-white px-2 py-2">GR Number</th>
+        <th class="border-r border-white px-2 py-2">File Name</th>
+        <th class="border-r border-white px-2 py-2">Remark</th>
+        <th class="border-r border-white px-2 py-2">Status</th>
+        <th class="border-r border-white px-2 py-2">Approved/Rejected By</th>
+        <th class="px-2 py-1 text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let file of files" class="border border-table-grey">
+        <td class="px-2 py-1 text-text-blue underline cursor-pointer">4234</td>
+        <td class="px-2 py-1 text-center">34</td>
+        <td class="px-2 py-1">
+          <a href="#" class="text-blue-600 hover:underline"
+            >SparePartStockList (1).xlsx</a
+          >
+        </td>
+        <td class="px-2 py-1">sdfsdfsdfsd</td>
+        <td class="px-2 py-1 text-center">
+          <span
+            [ngClass]="{
+              'text-green-600 font-semibold': file.status === 'Approved',
+              'text-yellow-500 font-semibold': file.status === 'Pending',
+              'text-red-600 font-semibold': file.status === 'Rejected'
+            }"
+            >{{ file.status }}</span
+          >
+        </td>
+        <td class="px-2 py-1">John Doe</td>
+        <td class="px-2 py-1 text-center">
+          <button class="p-1">
+            <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

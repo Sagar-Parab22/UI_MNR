@@ -1,48 +1,61 @@
-<div class="border border-gray-300 rounded-md shadow-sm p-4 w-full text-sm bg-white">
-    <!-- Breadcrumb -->
-    <div class="text-xs text-blue-600 mb-2">
-      <a href="#" class="hover:underline">Spare Parts Inventory</a> &gt;&gt;
-      <span class="text-black">Spare Parts Catalogue</span>
-    </div>
-  
-    <!-- Heading -->
-    <h2 class="text-base font-semibold mb-4">Spare Parts Catalogue</h2>
-  
-    <!-- Toggle View -->
-    <div class="flex items-center gap-4 mb-3">
-      <span class="text-sm">Thumbnail View</span>
-  
-      <label class="relative inline-flex items-center cursor-pointer">
-        <input type="checkbox" [(ngModel)]="isTableView" class="sr-only peer" />
-        <div
-          class="w-9 h-5 rounded-full bg-blue-600 transition-colors duration-300"
-        ></div>
-        <div
-          class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-md transition-transform duration-300 peer-checked:translate-x-4"
-        ></div>
-      </label>
-  
-      <span class="text-sm">Table View</span>
-    </div>
-  
-    <!-- Filter Header -->
-    <div class="flex justify-between items-center bg-gray-100 px-3 py-2 rounded-md mb-3">
-      <span class="font-medium">Filters</span>
-      <button>
-        <img src="assets/icons/down-arrow.svg" alt="expand" class="h-4 w-4" />
-      </button>
-    </div>
-  
-    <!-- Top Controls -->
-     <ng-container *ngIf="isTableView">
-        <app-catalogue-list></app-catalogue-list>
-     </ng-container>
-
-     <ng-container *ngIf="!isTableView">
-        <app-catalogue-thumb></app-catalogue-thumb>
-     </ng-container>
-     
-    
-    
+<div>
+  <!-- Breadcrumb -->
+  <div class="text-400 text-text-blue mb-2">
+    <a href="#" class="hover:underline">Spare Parts Inventory</a> &gt;&gt;
+    <span class="text-400">Spare Parts Catalogue</span>
   </div>
-  
+</div>
+
+<div class="w-full border border-border-grey p-4 bg-white text-400 mb-3">
+  <div
+    class="flex justify-between items-center border-b border-border-grey pb-2 mb-4"
+  >
+    <!-- Heading -->
+    <h2 class="text-700-title">Spare Parts Catalogue</h2>
+  </div>
+  <!-- Toggle View -->
+  <div class="flex items-center gap-4 mb-3 text-s-custom">
+    <span class="mr-4">Thumbnail View</span>
+    <label class="relative inline-flex items-center cursor-pointer">
+      <input
+        type="checkbox"
+        class="sr-only peer"
+        [(ngModel)]="tableViewEnabled"
+      />
+      <div
+        class="w-9 h-5 bg-bg-grey rounded-full peer-checked:bg-blue-600 transition-colors duration-300"
+      ></div>
+      <div
+        class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 peer-checked:translate-x-4"
+      ></div>
+    </label>
+    <span class="ml-4">Table View</span>
+  </div>
+
+  <!-- Filter Header -->
+  <div
+    class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+  >
+    <div class="flex flex-wrap gap-2">
+      <input type="text" placeholder="Search" class="textbox-150 text-400" />
+      <select class="textbox-150 text-400" disabled>
+        <option>Vendors</option>
+      </select>
+      <select class="textbox-150 text-400" disabled>
+        <option>Refrigerant</option>
+      </select>
+      <select class="textbox-150 text-400" disabled>
+        <option>Warranty</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Top Controls -->
+  <ng-container *ngIf="isTableView">
+    <app-catalogue-list></app-catalogue-list>
+  </ng-container>
+
+  <ng-container *ngIf="!isTableView">
+    <app-catalogue-thumb></app-catalogue-thumb>
+  </ng-container>
+</div>
