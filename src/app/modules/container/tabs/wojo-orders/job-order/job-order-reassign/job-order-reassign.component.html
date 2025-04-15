@@ -1,1 +1,80 @@
-<p>job-order-reassign works!</p>
+<div class="space-y-2" *ngIf="showReassignPanel">
+    <!-- Loop over job orders -->
+    <!-- <div
+      *ngFor="let jo of jobOrders; let i = index"
+      class="flex justify-between items-center border rounded px-3 py-2"
+      [class.border-blue-300]="jo.selected"
+    >
+     
+      <div class="flex items-start gap-2">
+        <input
+          type="checkbox"
+          [(ngModel)]="jo.selected"
+          class="mt-1 accent-black w-5 h-5"
+        />
+        <div>
+          <div class="font-semibold">
+            Job Order ID - {{ jo.jobId }}
+          </div>
+          <div class="text-sm text-gray-600">
+            Updated on & by - {{ jo.updatedOn }}, {{ jo.updatedBy }}
+          </div>
+        </div>
+      </div>
+  
+      
+      <div class="flex items-center gap-4">
+        <div class="text-orange-500 font-medium">{{ jo.status }}</div>
+        <div class="font-semibold">{{ jo.foreman }}</div>
+        <button class="w-5 h-5">
+          <img src="assets/icons/delete.svg" alt="delete" />
+        </button>
+        <button class="w-5 h-5">
+          <img src="assets/icons/up-arrow.svg" alt="expand" />
+        </button>
+      </div>
+    </div> -->
+  
+    <!-- Re-Assign Panel -->
+    <div class="border border-blue-400 bg-blue-50 p-4 rounded relative">
+      <!-- Close -->
+      <button
+        class="absolute top-1 right-2 text-black text-sm"
+        (click)="hideReassignPanel()"
+      >
+        ✖
+      </button>
+  
+      <div class="grid md:grid-cols-3 items-end gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">
+            Assign the Job Order to Foreman -
+          </label>
+          <select
+            [(ngModel)]="selectedForeman"
+            class="w-full border border-gray-300 rounded px-3 py-1"
+          >
+            <option value="">Select</option>
+            <option *ngFor="let f of foremen" [value]="f">{{ f }}</option>
+          </select>
+        </div>
+  
+        <div>
+          <label class="block text-sm font-medium mb-1">Remarks (if any)</label>
+          <textarea
+            rows="1"
+            [(ngModel)]="reassignRemarks"
+            class="w-full border border-gray-300 rounded px-3 py-1"
+          ></textarea>
+        </div>
+  
+        <button
+          class="bg-gray-300 text-black rounded px-6 py-2 h-fit"
+          (click)="reassignJobOrders()"
+        >
+          Re-Assign
+        </button>
+      </div>
+    </div>
+  </div>
+  
