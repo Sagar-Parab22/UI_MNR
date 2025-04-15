@@ -1,0 +1,48 @@
+<div class="border border-gray-300 rounded-md p-4 text-sm">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-base font-semibold">Damage Reporting</h2>
+        <button (click)="isExpanded = !isExpanded"
+            class="border border-black rounded-full p-1 transition-transform duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform transition-transform duration-300"
+                [ngClass]="{ 'rotate-180': isExpanded, 'rotate-0': !isExpanded }" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Upload row -->
+    <div *ngIf="isExpanded" class="mt-4 border p-4 rounded shadow-sm">
+        <label class="block mb-2 text-sm font-medium">Upload CIR/images of Damage</label>
+        <div class="flex items-center gap-4 mb-4">
+            <input type="text" [value]="uploadedFiles.join(', ')" readonly
+                class="w-1/2 border border-gray-300 rounded px-2 py-1 bg-gray-100 text-gray-600 cursor-not-allowed" />
+
+            <input type="file" id="fileInput" class="hidden" (change)="onFileSelected($event)" multiple />
+
+            <button type="button" class="px-4 py-1 bg-gray-300 rounded text-sm font-semibold text-black"
+                (click)="browseFiles()">
+                Browse
+            </button>
+
+            <button type="button" class="px-4 py-1 bg-gray-300 rounded text-sm font-semibold text-black">
+                View Images of Damage
+            </button>
+        </div>
+
+        <!-- File tags -->
+        <div *ngFor="let file of uploadedFiles; let i = index"
+            class="flex items-center gap-4 w-1/2 text-sm text-blue-600 underline mb-1">
+            <span class="cursor-pointer">File Name</span>
+            <button type="button" (click)="removeFile(i)" class="text-red-600 text-lg leading-none font-bold">×</button>
+        </div>
+
+        <!-- Upload -->
+        <div class="mt-4">
+            <button type="button" class="bg-blue-600 text-white text-sm font-medium px-4 py-1 rounded">
+                Upload
+            </button>
+        </div>
+    </div>
+</div>

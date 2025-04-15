@@ -1,1 +1,48 @@
-<p>tabs works!</p>
+<div class="flex border-b">
+    <ng-container *ngFor="let step of steps; let i = index">
+      <button
+        class="flex-1 px-4 py-3 text-sm font-semibold text-center border border-b-0 rounded-t-md mr-2"
+        [ngClass]="{
+          'bg-blue-500 text-white border-blue-500': step.status === 'completed',
+          'bg-white text-black border-gray-300': step.status === 'active',
+          'bg-blue-100 text-gray-400 border-blue-100 cursor-not-allowed':
+            step.status === 'disabled'
+        }"
+        [disabled]="step.status === 'disabled'"
+        (click)="goToStep(i)"
+      >
+        {{ step.label }}
+      </button>
+    </ng-container>
+  </div>
+  
+  <!-- Content Section -->
+  <div class="p-4 border border-gray-200 rounded-b">
+    <h3 class="text-lg font-medium mb-2">Step {{ currentStep + 1 }}: {{ steps[currentStep].label }}</h3>
+    <div class="mt-4">
+        <ng-container [ngSwitch]="currentStep">
+          <app-damage-estimation *ngSwitchCase="0"></app-damage-estimation>
+          <app-approve-estimation *ngSwitchCase="1"></app-approve-estimation>
+          <app-wojo-orders *ngSwitchCase="2"></app-wojo-orders>
+          <app-closure *ngSwitchCase="3"></app-closure>
+        </ng-container>
+      </div>
+  
+    <div class="mt-4 flex justify-end gap-2">
+      <button
+        class="px-4 py-1 bg-gray-200 rounded"
+        (click)="prevStep()"
+        [disabled]="currentStep === 0"
+      >
+        Previous
+      </button>
+      <button
+        class="px-4 py-1 bg-blue-500 text-white rounded disabled:opacity-50"
+        (click)="completeStep()"
+        [disabled]="steps[currentStep].status === 'completed'"
+      >
+        Complete Step
+      </button>
+    </div>
+  </div>
+  
