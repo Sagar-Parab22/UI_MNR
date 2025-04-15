@@ -1,14 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { InventoryThumbComponent } from '../inventory-thumb/inventory-thumb.component';
 
 @Component({
   selector: 'app-inventory-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, NzIconModule, InventoryThumbComponent],
   templateUrl: './inventory-list.component.html',
-  styleUrl: './inventory-list.component.css'
+  styleUrl: './inventory-list.component.css',
 })
 export class InventoryListComponent {
-  tableViewEnabled = true;
+  tableViewEnabled: boolean = true; // default to Table View
+  isTableView = true;
 }

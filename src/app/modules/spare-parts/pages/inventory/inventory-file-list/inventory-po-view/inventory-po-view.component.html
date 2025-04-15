@@ -1,48 +1,56 @@
-<div class="w-full border border-gray-300 rounded-md p-4 bg-white text-sm mb-3">
-    <!-- Breadcrumb -->
-    <div class="text-xs text-blue-600 mb-2">
-      <a href="#" class="hover:underline">Spare Parts Inventory Files</a>
-      <span class="text-gray-500"> &gt;&gt; </span>
-      <span class="text-black">4234</span>
+<div>
+  <!-- Breadcrumb -->
+  <div class="text-400 text-text-blue mb-2">
+    <a href="#" class="hover:underline">Spare Parts Inventory Files</a>
+    <span class="text-gray-500"> &gt;&gt; </span>
+    <span class="text-400">4234</span>
+  </div>
+</div>
+
+<!-- PO Heading + Upload Info -->
+<div class="w-full border border-border-grey p-4 bg-white text-400 mb-3">
+  <div
+    class="flex justify-between items-center border-b border-border-grey pb-2 mb-4"
+  >
+    <h2 class="text-700-title">4234</h2>
+    <p class="text-400 text-gray-700">
+      Uploaded by – <span class="font-medium">John Doe</span>, Uploaded on –
+      <span class="font-medium">13 Jan 2025</span>
+    </p>
+  </div>
+
+  <!-- Detail Grid -->
+  <div
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6 mb-6"
+  >
+    <div>
+      <label class="font-medium block mb-1">GR Number</label>
+      <a href="#" class="text-blue-600 underline">Mearsk</a>
     </div>
-  
-    <!-- PO Heading + Upload Info -->
-    <div class="flex justify-between items-center border-b border-gray-300 pb-2 mb-4">
-      <h2 class="text-base font-semibold">4234</h2>
-      <p class="text-xs text-gray-700">
-        Uploaded by – <span class="font-medium">John Doe</span>, Uploaded on – <span class="font-medium">13 Jan 2025</span>
-      </p>
+    <div>
+      <label class="font-medium block mb-1">Status</label>
+      <span class="text-yellow-500 font-medium">Pending</span>
     </div>
-  
-    <!-- Detail Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6 mb-6">
-      <div>
-        <label class="font-medium block mb-1">GR Number</label>
-        <a href="#" class="text-blue-600 underline">Mearsk</a>
-      </div>
-      <div>
-        <label class="font-medium block mb-1">Status</label>
-        <span class="text-yellow-500 font-medium">Pending</span>
-      </div>
-      <div>
-        <label class="font-medium block mb-1">File Name</label>
-        <a href="#" class="text-blue-600 underline">SparePartStockList (1).xlsx</a>
-      </div>
-      <div>
-        <label class="font-medium block mb-1">Approved/ Rejected By</label>
-        <span class="text-gray-800">John Doe</span>
-      </div>
-      <div class="md:col-span-2 lg:col-span-3">
-        <label class="font-medium block mb-1">Remark</label>
-        <p class="text-red-600">sdfsdfsdfsd</p>
-      </div>
+    <div>
+      <label class="font-medium block mb-1">File Name</label>
+      <a href="#" class="text-blue-600 underline"
+        >SparePartStockList (1).xlsx</a
+      >
     </div>
-  
-    <!-- Action Buttons -->
-    <div class="flex justify-end gap-2">
-      <button class="px-4 py-1 rounded-md bg-gray-300 text-black hover:bg-gray-400">Reject</button>
-      <button class="px-4 py-1 rounded-md bg-gray-700 text-white hover:bg-gray-800">Approve</button>
+    <div>
+      <label class="font-medium block mb-1">Approved/ Rejected By</label>
+      <span class="text-gray-800">John Doe</span>
+    </div>
+    <div class="md:col-span-2 lg:col-span-3">
+      <label class="font-medium block mb-1">Remark</label>
+      <p class="text-red-600">sdfsdfsdfsd</p>
     </div>
   </div>
-  <app-inventory-file-view [isTableView]=false></app-inventory-file-view>
-  
+</div>
+<app-inventory-file-view [isTableView]="false"></app-inventory-file-view>
+
+<!-- Action Buttons -->
+<div class="flex justify-end mt-4 space-x-2">
+  <button class="btn-cancel">Reject</button>
+  <button class="btn-add">Approve</button>
+</div>
