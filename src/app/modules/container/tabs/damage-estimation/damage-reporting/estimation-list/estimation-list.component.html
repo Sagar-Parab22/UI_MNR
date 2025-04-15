@@ -1,0 +1,40 @@
+<div class="border border-gray-300 rounded-md overflow-hidden mt-2">
+    <div class=" text-sm font-semibold px-4 py-2 border border-1">
+      Estimation
+    </div>
+    <table class="w-full text-sm text-left border-separate border-spacing-0 mt-2">
+      <thead class="bg-cyan-500 text-white">
+        <tr>
+          <th class="px-4 py-2 border-r border-white">Mode + Code</th>
+          <th class="px-4 py-2 border-r border-white">Mode + Code Description</th>
+          <th class="px-4 py-2 border-r border-white">Location Code</th>
+          <th class="px-4 py-2 border-r border-white">Comp Code</th>
+          <th class="px-4 py-2 border-r border-white">Damage Type</th>
+          <th class="px-4 py-2 border-r border-white">Repair Type</th>
+          <th class="px-4 py-2 border-r border-white">Length</th>
+          <th class="px-4 py-2 border-r border-white">Width</th>
+          <th class="px-4 py-2 border-r border-white">Height</th>
+          <th class="px-4 py-2 text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of estimationList" class="bg-white border border-cyan-100">
+          <td class="px-4 py-2 align-top">{{ item.modeCode }}</td>
+          <td class="px-4 py-2 align-top whitespace-pre-line">{{ item.modeDescription }}</td>
+          <td class="px-4 py-2 align-top">{{ item.locationCode }}</td>
+          <td class="px-4 py-2 align-top">{{ item.compCode }}</td>
+          <td class="px-4 py-2 align-top">{{ item.damageType }}</td>
+          <td class="px-4 py-2 align-top">{{ item.repairType }}</td>
+          <td class="px-4 py-2 align-top">{{ item.length }}</td>
+          <td class="px-4 py-2 align-top">{{ item.width }}</td>
+          <td class="px-4 py-2 align-top">{{ item.height }}</td>
+          <td class="px-4 py-2 text-center">
+            <button (click)="removeItem(item)">
+              <span class="text-red-600 text-xl font-bold">✖</span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

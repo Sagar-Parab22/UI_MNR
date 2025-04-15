@@ -8,11 +8,13 @@ import { NotFoundComponent } from '../../shared/components/not-found/not-found.c
 import { DepotContainerComponent } from './pages/depot-container/depot-container.component';
 import { AddDepotContainerComponent } from './pages/depot-container/add-depot-container/add-depot-container.component';
 import { PendingEstimationComponent } from './pages/pending-estimation/pending-estimation.component';
+import { ContainerComponent } from './container.component';
+//import { ExternalContainerComponent } from './pages/external-container/external-container.component';
 
 const routes: Routes = [
-  {path:'', component:ViewContainerListComponent},
+  {path:'', component:ContainerComponent},
   {path:'add', component:AddContainerComponent},
- // {path:'list', component:ViewContainerListComponent},
+  {path:'list', component:ViewContainerListComponent},
   {path:'edit/:id', component:AddContainerComponent},
   {path:'view/:id', component:ViewContainerComponent},
   {path:'depot',component:DepotContainerComponent},
