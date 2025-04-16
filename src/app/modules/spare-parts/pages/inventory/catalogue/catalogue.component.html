@@ -6,7 +6,7 @@
   </div>
 </div>
 
-<div class="w-full border border-border-grey p-4 bg-white text-400 mb-3">
+<div class="border border-border-grey p-4 bg-white mb-3">
   <div
     class="flex justify-between items-center border-b border-border-grey pb-2 mb-4"
   >
@@ -14,8 +14,8 @@
     <h2 class="text-700-title">Spare Parts Catalogue</h2>
   </div>
   <!-- Toggle View -->
-  <div class="flex items-center gap-4 mb-3 text-s-custom">
-    <span class="mr-4">Thumbnail View</span>
+  <div class="flex items-center gap-4 mb-3 text-400-title">
+    <span class="mr-4">Table View</span>
     <label class="relative inline-flex items-center cursor-pointer">
       <input
         type="checkbox"
@@ -23,13 +23,13 @@
         [(ngModel)]="tableViewEnabled"
       />
       <div
-        class="w-9 h-5 bg-bg-grey rounded-full peer-checked:bg-blue-600 transition-colors duration-300"
+        class="w-9 h-5 bg-bg-grey rounded-full bg-blue-600 peer-checked:bg-blue-600 transition-colors duration-300"
       ></div>
       <div
         class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 peer-checked:translate-x-4"
       ></div>
     </label>
-    <span class="ml-4">Table View</span>
+    <span class="ml-4">Thumbnail View</span>
   </div>
 
   <!-- Filter Header -->
@@ -51,11 +51,11 @@
   </div>
 
   <!-- Top Controls -->
-  <ng-container *ngIf="isTableView">
+  <ng-container *ngIf="!tableViewEnabled">
     <app-catalogue-list></app-catalogue-list>
   </ng-container>
 
-  <ng-container *ngIf="!isTableView">
+  <ng-container *ngIf="tableViewEnabled">
     <app-catalogue-thumb></app-catalogue-thumb>
   </ng-container>
 </div>

@@ -4,16 +4,24 @@
 @tailwind utilities;
 
 @layer components {
+  .body {
+    @apply font-sansserif;
+  }
+  
   .text-400 {
-    @apply font-arial font-normal text-xs-custom tracking-normal text-text-black;
+    @apply font-sansserif font-normal text-xs-custom tracking-normal text-text-black;
+  }
+
+  .text-400-title {
+    @apply font-sansserif font-normal text-s-custom tracking-normal text-text-black;
   }
 
   .text-700 {
-    @apply font-arial font-title text-xs-custom tracking-normal text-text-black;
+    @apply font-sansserif font-title text-xs-custom tracking-normal text-text-black;
   }
 
   .text-700-title {
-    @apply font-arial font-title text-s-custom tracking-normal text-text-black;
+    @apply font-sansserif font-title text-s-custom tracking-normal text-text-black;
   }
 
   .btn-add {

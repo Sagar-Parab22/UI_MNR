@@ -10,7 +10,7 @@
           activeTab === i,
         'hover:text-[#FFFFFF] text-[#FFFFFF]': activeTab !== i
       }"
-      class="px-6 py-2 text-400 transition-all bg-[#009CB1] mr-[5px] duration-150 rounded-tl-lg rounded-tr-lg"
+      class="h-[40px] px-6 py-2 text-400-title transition-all bg-[#009CB1] mr-[5px] duration-150 rounded-tl-lg rounded-tr-lg"
     >
       {{ tab.label }}
     </button>
@@ -21,12 +21,15 @@
     class="p-4 border-1 border-[#009CB1] border-t-0 border-border-grey bg-white shadow-sm"
     style="border-width: 1px; border-color: #009cb1"
   >
-    <ng-container *ngIf="activeTab === 0">
-      <app-inventory-list></app-inventory-list>
-    </ng-container>
-    <ng-container *ngIf="activeTab === 1">
-      <app-inventory-files></app-inventory-files>
-      <app-inventory-file-list></app-inventory-file-list>
-    </ng-container>
+    <div class="w-full border border-border-grey p-4 bg-white">
+      <ng-container *ngIf="activeTab === 0">
+        <app-inventory-list></app-inventory-list>
+      </ng-container>
+      <ng-container *ngIf="activeTab === 1">
+        <app-inventory-files></app-inventory-files>
+        <div class="py-2"></div>
+        <app-inventory-file-list></app-inventory-file-list>
+      </ng-container>
+    </div>
   </div>
 </div>

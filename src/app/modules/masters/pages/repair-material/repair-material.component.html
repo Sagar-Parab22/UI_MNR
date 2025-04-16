@@ -1,7 +1,7 @@
 <!-- Tabs Wrapper -->
 <div class="w-full">
   <!-- Tabs Header -->
-  <div class="flex border-b border-border-grey text-400">
+  <div class="flex border-b border-border-grey">
     <button
       *ngFor="let tab of tabs; let i = index"
       (click)="activeTab = i"
@@ -10,7 +10,7 @@
           activeTab === i,
         'hover:text-[#FFFFFF] text-[#FFFFFF]': activeTab !== i
       }"
-      class="px-6 py-2 text-sm transition-all bg-[#009CB1] mr-[5px] duration-150 rounded-tl-lg rounded-tr-lg"
+      class="h-[40px] px-6 py-2 text-400-title transition-all bg-[#009CB1] mr-[5px] duration-150 rounded-tl-lg rounded-tr-lg"
     >
       {{ tab.label }}
     </button>

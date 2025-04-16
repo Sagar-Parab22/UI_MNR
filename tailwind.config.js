@@ -18,7 +18,8 @@ module.exports = {
         "textbox-border": "#D9D9D9",
       },
       fontFamily: {
-        arial: ["Arial", "sans-serif"],
+        arial: ["Arial"],
+        sansserif: ["sans-serif"],
       },
       fontSize: {
         "xs-custom": ["12px", "1"],
