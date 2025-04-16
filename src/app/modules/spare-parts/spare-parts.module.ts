@@ -4,6 +4,7 @@ import { SparePartsRoutingModule } from './spare-parts-routing.module';
 import { SparesComponent } from './spares.component';
 import { Router, RouterModule } from '@angular/router';
 import { routes } from '../../app.routes';
+import { HttpClient } from '@angular/common/http';
 
 
 

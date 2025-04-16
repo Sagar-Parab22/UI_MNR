@@ -1,35 +1,25 @@
-import { Injectable } from '@angular/core';
-import {
-  HttpEvent,
-  HttpHandler,
-  HttpInterceptor,
-  HttpRequest,
-  HttpErrorResponse
-} from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+// core/interceptors/error.interceptor.ts
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { catchError, throwError } from 'rxjs';
 
-@Injectable()
-export class ErrorInterceptor implements HttpInterceptor {
-  constructor(private router: Router) {}
+export const errorInterceptor: HttpInterceptorFn = (req, next) => {
+  const router = inject(Router); // Use inject to access Router
 
-  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    return next.handle(req).pipe(
-      catchError((error: HttpErrorResponse) => {
-        if (error.status === 401) {
-          // Unauthorized, redirect to login
-          this.router.navigate(['/auth/login']);
-        }
-        if (error.status === 403) {
-          // Forbidden
-          alert('Access denied.');
-        }
-        if (error.status === 500) {
-          console.error('Server error:', error);
-        }
-        return throwError(() => error);
-      })
-    );
-  }
-}
+  return next(req).pipe(
+    catchError((error: HttpErrorResponse) => {
+      if (error.status === 401) {
+        // Unauthorized
+        router.navigate(['/auth/login']);
+      } else if (error.status === 403) {
+        alert('Access denied.');
+      } else if (error.status === 500) {
+        console.error('Server error:', error);
+      }
+
+      return throwError(() => error);
+    })
+  );
+};

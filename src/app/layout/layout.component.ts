@@ -12,6 +12,8 @@ import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/ro
   styleUrl: './layout.component.css'
 })
 export class LayoutComponent {
+  currentRoute: string = '';
+
   profileDropdownVisible = false;
   siteDropdownVisible = false;
   mobileDropdownVisible = false;
@@ -54,6 +56,7 @@ export class LayoutComponent {
 
   constructor(private elRef: ElementRef, private router: Router, private route: ActivatedRoute) {
     this.router.events.subscribe(event => {
+      this.currentRoute = this.router.url;
       if (event instanceof NavigationEnd) {
         this.showSidebar = false;
         this.activeMenu = null;
