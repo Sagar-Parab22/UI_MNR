@@ -1,6 +1,6 @@
 <!-- View Toggle Switch -->
-<div class="flex items-center mb-4 text-400 text-s-custom">
-  <span class="mr-4">Thumbnail View</span>
+<div class="flex items-center mb-4 text-400-title">
+  <span class="mr-4">Table View</span>
   <label class="relative inline-flex items-center cursor-pointer">
     <input
       type="checkbox"
@@ -8,23 +8,23 @@
       [(ngModel)]="tableViewEnabled"
     />
     <div
-      class="w-9 h-5 bg-bg-grey rounded-full peer-checked:bg-blue-600 transition-colors duration-300"
+      class="w-9 h-5 bg-bg-grey rounded-full bg-blue-600 peer-checked:bg-blue-600 transition-colors duration-300"
     ></div>
     <div
       class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 peer-checked:translate-x-4"
     ></div>
   </label>
-  <span class="ml-4">Table View</span>
+  <span class="ml-4">Thumbnail View</span>
 
   <!-- Action Buttons -->
-  <div class="ml-auto flex gap-2">
+  <div class="ml-auto flex gap-1">
     <button
-      class="btn-add text-white textbox-150 text-400 px-3 py-1 hover:bg-blue-700"
+      class="btn-add text-white w-[75%] text-400 px-3 py-1 hover:bg-blue-700 whitespace-nowrap"
     >
       + New Inventory
     </button>
     <button
-      class="btn-add text-white textbox-150 text-400 px-3 py-1 hover:bg-blue-700"
+      class="btn-add text-white w-[75%] text-400 px-3 py-1 hover:bg-blue-700 whitespace-nowrap"
     >
       Spare Parts Catalogue
     </button>
@@ -68,12 +68,12 @@
 </div>
 
 <!-- Conditional Thumbnail View -->
-<ng-container *ngIf="!tableViewEnabled">
+<ng-container *ngIf="tableViewEnabled">
   <app-inventory-thumb></app-inventory-thumb>
 </ng-container>
 
 <!-- Conditional Table View -->
-<div *ngIf="tableViewEnabled" class="overflow-x-auto">
+<div *ngIf="!tableViewEnabled" class="overflow-x-auto">
   <table class="min-w-full text-400 border border-table-grey whitespace-nowrap">
     <thead class="bg-bg-grey">
       <tr>

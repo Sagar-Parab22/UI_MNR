@@ -1,79 +1,77 @@
-<div class="w-full border border-border-grey p-4 bg-white text-400">
-  <!-- Breadcrumb -->
-  <div class="text-400 text-text-blue mb-2">
-    <a href="#" class="hover:underline">Spare Parts Inventory Files</a>
-    <span class="mx-1"> &gt;&gt; </span>
-    <span class="text-400">Spare Parts Files Pending for Approval</span>
-  </div>
+<!-- Breadcrumb -->
+<div class="text-400 text-text-blue mb-2">
+  <a href="#" class="hover:underline">Spare Parts Inventory Files</a>
+  <span class="mx-1"> &gt;&gt; </span>
+  <span class="text-400">Spare Parts Files Pending for Approval</span>
+</div>
 
-  <!-- Title -->
-  <div class="border border-border-grey mb-2 px-3 py-2 text-700-title">
-    Spare Parts Files Pending for Approval (5)
-  </div>
+<!-- Title -->
+<div class="border border-border-grey mb-2 px-3 py-2 text-700-title">
+  Spare Parts Files Pending for Approval (5)
+</div>
 
-  <!-- Action Buttons -->
-  <div class="border border-border-grey mb-2 px-4 py-1 text-400">
-    <div class="flex justify-end space-x-2">
-      <button
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
-      >
-        Cancel
-      </button>
-      <button
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
-      >
-        Delete
-      </button>
-      <button
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
-      >
-        Do not Repair
-      </button>
-      <button
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
-      >
-        Approve
-      </button>
-    </div>
+<!-- Action Buttons -->
+<div class="border border-border-grey mb-2 px-4 py-1 text-400 bg-bg-grey">
+  <div class="flex justify-end space-x-2">
+    <button
+      class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+    >
+      Cancel
+    </button>
+    <button
+      class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+    >
+      Delete
+    </button>
+    <button
+      class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+    >
+      Do not Repair
+    </button>
+    <button
+      class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+    >
+      Approve
+    </button>
   </div>
+</div>
 
-  <!-- Table -->
-  <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
-      <thead class="bg-bg-grey">
-        <tr>
-          <th class="border px-2 py-1 text-center">
-            <input type="checkbox" />
-          </th>
-          <th class="border-r border-white px-2 py-2">PO Number</th>
-          <th class="border-r border-white px-2 py-2">GR Number</th>
-          <th class="border-r border-white px-2 py-2">File Name</th>
-          <th class="border-r border-white px-2 py-2">Remark</th>
-          <th class="border-r border-white px-2 py-2">Status</th>
-          <th class="border px-2 py-1 text-center">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let file of files" class="border border-table-grey">
-          <td class="text-center">
-            <input type="checkbox" />
-          </td>
-          <td class="text-text-blue underline cursor-pointer">4234</td>
-          <td class="text-center">34</td>
-          <td class="text-center">
-            <a href="#" class="text-text-blue hover:underline"
-              >SparePartStockList (1).xlsx</a
-            >
-          </td>
-          <td class="text-red-600">sdfsdfsdfsd</td>
-          <td class="text-yellow-500 text-center">Pending</td>
-          <td class="text-center">
-            <button class="p-1">
-              <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<!-- Table -->
+<div class="overflow-x-auto">
+  <table class="min-w-full text-400 border border-table-grey">
+    <thead class="bg-bg-grey">
+      <tr>
+        <th class="border px-2 py-1 text-center">
+          <input type="checkbox" />
+        </th>
+        <th class="border-r border-white px-2 py-2">PO Number</th>
+        <th class="border-r border-white px-2 py-2">GR Number</th>
+        <th class="border-r border-white px-2 py-2">File Name</th>
+        <th class="border-r border-white px-2 py-2">Remark</th>
+        <th class="border-r border-white px-2 py-2">Status</th>
+        <th class="border px-2 py-1 text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let file of files" class="border border-table-grey">
+        <td class="text-center">
+          <input type="checkbox" />
+        </td>
+        <td class="text-text-blue underline cursor-pointer">4234</td>
+        <td class="text-center">34</td>
+        <td class="text-center">
+          <a href="#" class="text-text-blue hover:underline"
+            >SparePartStockList (1).xlsx</a
+          >
+        </td>
+        <td class="text-red-600">sdfsdfsdfsd</td>
+        <td class="text-yellow-500 text-center">Pending</td>
+        <td class="text-center">
+          <button class="p-1">
+            <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 </div>
