@@ -1,0 +1,10 @@
+
+@tailwind components;
+
+@layer components{
+    .active-tab {
+        @apply bg-white text-black;
+      }
+
+}
+  
