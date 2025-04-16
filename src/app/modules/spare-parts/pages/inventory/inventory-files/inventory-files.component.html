@@ -1,5 +1,7 @@
 <!-- Header -->
-<div class="flex items-center justify-between border-b border-border-grey mb-4">
+<div
+  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+>
   <h2 class="text-700-title">Upload New Inventory File</h2>
   <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
     <nz-icon
@@ -52,26 +54,35 @@
   </div>
 
   <!-- Remark -->
-  <div class="flex flex-row mt-2">
-    <div class="w-[50%]">
+  <div class="flex flex-col md:flex-row gap-4 mt-2">
+    <!-- Remark Field -->
+    <div class="flex-1">
       <label class="block text-400 mb-1">Remark</label>
-      <textarea rows="2" class="textbox-420 h-[75%] text-400"></textarea>
+      <textarea
+        rows="5"
+        class="textbox-420 w-full h-[75%] resize-none text-400"
+        placeholder="Enter your remarks here..."
+      ></textarea>
     </div>
 
     <!-- File Upload -->
-    <div class="w-[50%]">
-      <label class="text-400 block mb-2">Select File</label>
+    <div class="flex-1">
+      <label class="block text-400 mb-1">Select File</label>
       <div class="flex items-center gap-2">
-        <!-- Display selected file name -->
+        <!-- File name display -->
         <input
           type="text"
-          class="textbox-420"
+          class="textbox-420 flex-1 text-400"
           [value]="selectedFileName"
           readonly
         />
 
         <!-- Browse button -->
-        <button type="button" class="btn-add" (click)="triggerFileInput()">
+        <button
+          type="button"
+          class="btn-add whitespace-nowrap"
+          (click)="triggerFileInput()"
+        >
           Browse
         </button>
 
@@ -85,6 +96,7 @@
       </div>
     </div>
   </div>
+
   <!-- Footer Actions -->
   <div class="flex justify-between mt-4 px-4">
     <button class="btn-cancel">Reset</button>

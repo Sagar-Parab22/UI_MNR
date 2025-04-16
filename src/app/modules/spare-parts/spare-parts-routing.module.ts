@@ -16,6 +16,7 @@ import { InventoryCreditComponent } from './pages/debit-credit/inventory-credit/
 import { InventoryDebitComponent } from './pages/debit-credit/inventory-debit/inventory-debit.component';
 import { NewMappingComponent } from './pages/inventory-mapping/new-mapping/new-mapping.component';
 import { UploadStockComponent } from './pages/inventory-mapping/upload-stock/upload-stock.component';
+import { InventoryViewComponent } from './components/inventory-list/inventory-view/inventory-view.component';
 
 const routes: Routes = [
   { path: '', component: SparesComponent },
@@ -34,8 +35,8 @@ const routes: Routes = [
   { path: 'loc2', component: InventoryCreditComponent },
   { path: 'loc3', component: InventoryDebitComponent },
   { path: 'loc4', component: CerfaCertificateComponent },
-
-]
+  { path: 'loc5', component: InventoryViewComponent },
+];
 
 @NgModule({
   declarations: [],

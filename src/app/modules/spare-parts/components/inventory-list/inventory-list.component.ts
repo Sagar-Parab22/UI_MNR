@@ -12,6 +12,6 @@ import { InventoryThumbComponent } from '../inventory-thumb/inventory-thumb.comp
   styleUrl: './inventory-list.component.css',
 })
 export class InventoryListComponent {
-  tableViewEnabled: boolean = true; // default to Table View
+  tableViewEnabled: boolean = false; // default to Table View
   isTableView = true;
 }

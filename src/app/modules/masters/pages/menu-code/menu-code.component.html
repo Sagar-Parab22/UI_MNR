@@ -1,1 +1,49 @@
-<p>menu-code works!</p>
+<!-- Tabs Wrapper -->
+<div class="w-full">
+  <!-- Tabs Header -->
+  <div class="flex border-b border-border-grey text-400-title">
+    <button
+      *ngFor="let tab of tabs; let i = index"
+      (click)="activeTab = i"
+      [ngClass]="{
+        'text-[#000000] bg-white border border-b-0 border-[#009CB1]':
+          activeTab === i,
+        'hover:text-[#FFFFFF] text-[#FFFFFF]': activeTab !== i
+      }"
+      class="h-[40px] px-6 py-2 text-400-title transition-all bg-[#009CB1] mr-[5px] duration-150 rounded-tl-lg rounded-tr-lg"
+    >
+      {{ tab.label }}
+    </button>
+  </div>
+
+  <!-- Tabs Content Area -->
+  <div
+    class="p-4 border-1 border-[#009CB1] border-t-0 border-border-grey bg-white shadow-sm"
+    style="border-width: 1px; border-color: #009cb1"
+  >
+    <ng-container *ngIf="activeTab === 0">
+      <!-- Tab 1 content -->
+      <app-location-code></app-location-code>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 1">
+      <!-- Tab 2 content -->
+      <app-component-code></app-component-code>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 2">
+      <!-- Tab 3 content -->
+      <app-country-code></app-country-code>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 3">
+      <!-- Tab 4 content -->
+      <p class="text-sm text-gray-700">📘 City Code...</p>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 4">
+      <!-- Tab 4 content -->
+      <p class="text-sm text-gray-700">📘 Currency Code...</p>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 5">
+      <!-- Tab 4 content -->
+      <p class="text-sm text-gray-700">📘 Exchange Rate...</p>
+    </ng-container>
+  </div>
+</div>

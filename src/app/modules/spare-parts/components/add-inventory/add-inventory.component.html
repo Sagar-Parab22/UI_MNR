@@ -1,12 +1,18 @@
 <!-- inventory-form.component.html -->
-
+<div>
+  <!-- Breadcrumb -->
+  <div class="text-400 text-text-blue mb-2">
+    <a href="#" class="hover:underline">Spare Parts Inventory</a> &gt;&gt;
+    <span class="text-400">Add New Inventory</span>
+  </div>
+</div>
 <!-- Main Container -->
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
-    <h2 class="text-700-title">Add New Inventory</h2>
+    <h2 class="text-700-title py-2">Add New Inventory</h2>
   </div>
 
   <!-- Form Content -->
@@ -37,7 +43,7 @@
         <label class="text-400 block mb-1">Is Refrigerant?</label>
         <div class="flex items-center gap-4 pt-1">
           <label class="flex items-center text-400 gap-1">
-            <input type="radio" name="refrigerant" value="yes" />
+            <input type="radio" name="refrigerant" value="yes" checked />
             Yes
           </label>
           <label class="flex items-center text-400 gap-1">
@@ -60,7 +66,7 @@
         <label class="text-400 block mb-1">Is Consumable?</label>
         <div class="flex items-center gap-4 pt-1">
           <label class="flex items-center text-400 gap-1">
-            <input type="radio" name="consumable" value="yes" />
+            <input type="radio" name="consumable" value="yes" checked />
             Yes
           </label>
           <label class="flex items-center text-400 gap-1">
