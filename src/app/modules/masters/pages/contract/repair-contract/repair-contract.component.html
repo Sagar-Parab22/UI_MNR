@@ -64,84 +64,170 @@
           <div class="flex flex-row py-2">
             <div class="w-[25%]">
               <label class="text-400 block">Contract Valid From</label>
-              <input
-                type="datetime-local"
-                class="border border-border-grey text-400 textbox-180"
-                formControlName="contractValidFrom"
-              />
-            </div>
-            <div class="w-[25%]">
-              <label class="text-400 block">Contract Valid Till</label>
-              <input
-                type="datetime-local"
-                class="border border-border-grey text-400 textbox-180"
-                formControlName="contractValidTill"
-              />
-            </div>
-          </div>
+              <!-- Second Row -->
+              <div class="flex flex-row py-2">
+                <div class="w-[25%]">
+                  <label class="text-400 block">Contract Valid From</label>
+                  <!-- First Row -->
+                  <div class="flex flex-row py-2">
+                    <div class="w-[25%]">
+                      <label class="text-400 block">Contract Code</label>
+                      <input type="text" class="textbox-180 text-400" />
+                    </div>
+                    <div class="w-[50%]">
+                      <label class="text-400 block">Contract Name</label>
+                      <input type="text" class="textbox-420" />
+                    </div>
+                    <div class="w-[25%]">
+                      <label class="text-400 block">Operator Code</label>
+                      <input type="text" class="textbox-180" />
+                    </div>
+                  </div>
 
-          <!-- Third Row: File Upload -->
-          <div class="flex flex-row py-2">
-            <div class="w-[50%]">
-              <label class="text-400 block">Select File</label>
-              <div class="flex items-center gap-2">
-                <!-- Display selected file name -->
-                >>>>>>> 001c257 (style: update UI styles and component templates
-                for consistency)
-                <input
-                  type="datetime-local"
-                  class="border border-border-grey text-400 textbox-180"
-                  formControlName="contractValidFrom"
-                />
-              </div>
-              <div class="w-[25%]">
-                <label class="text-400 block">Contract Valid Till</label>
-                <input
-                  type="datetime-local"
-                  class="border border-border-grey text-400 textbox-180"
-                  formControlName="contractValidTill"
-                />
-              </div>
-            </div>
+                  <!-- Second Row -->
+                  <div class="flex flex-row py-2">
+                    <div class="w-[25%]">
+                      <label class="text-400 block">Contract Valid From</label>
+                      <input
+                        type="datetime-local"
+                        class="border border-border-grey text-400 textbox-180"
+                        formControlName="contractValidFrom"
+                      />
+                    </div>
+                    <div class="w-[25%]">
+                      <label class="text-400 block">Contract Valid Till</label>
+                      <input
+                        type="datetime-local"
+                        class="border border-border-grey text-400 textbox-180"
+                        formControlName="contractValidTill"
+                      />
+                    </div>
+                  </div>
 
-            <!-- Third Row: File Upload -->
-            <div class="flex flex-row py-2">
-              <div class="w-[50%]">
-                <label class="text-400 block">Select File</label>
-                <div class="flex items-center gap-2">
-                  <!-- Display selected file name -->
-                  <input
-                    type="text"
-                    class="textbox-420"
-                    [value]="selectedFileName"
-                    readonly
-                  />
+                  <!-- Third Row: File Upload -->
+                  <div class="flex flex-row py-2">
+                    <div class="w-[50%]">
+                      <label class="text-400 block">Select File</label>
+                      <div class="flex items-center gap-2">
+                        <!-- Display selected file name -->
+                        <input
+                          type="datetime-local"
+                          class="border border-border-grey text-400 textbox-180"
+                          formControlName="contractValidFrom"
+                        />
+                      </div>
+                      <div class="w-[25%]">
+                        <label class="text-400 block"
+                          >Contract Valid Till</label
+                        >
+                        <input
+                          type="datetime-local"
+                          class="border border-border-grey text-400 textbox-180"
+                          formControlName="contractValidTill"
+                        />
+                      </div>
+                    </div>
 
-                  <!-- Browse button -->
-                  <button
-                    type="button"
-                    class="btn-add"
-                    (click)="triggerFileInput()"
-                  >
-                    Browse
-                  </button>
+                    <!-- Third Row: File Upload -->
+                    <div class="flex flex-row py-2">
+                      <div class="w-[50%]">
+                        <label class="text-400 block">Select File</label>
+                        <div class="flex items-center gap-2">
+                          <!-- Display selected file name -->
+                          <<<<<<< HEAD >>>>>>> 001c257 (style: update UI styles
+                          and component templates for consistency)
+                          <input
+                            type="datetime-local"
+                            class="border border-border-grey text-400 textbox-180"
+                            formControlName="contractValidFrom"
+                          />
+                        </div>
+                        <div class="w-[25%]">
+                          <label class="text-400 block"
+                            >Contract Valid Till</label
+                          >
+                          <input
+                            type="datetime-local"
+                            class="border border-border-grey text-400 textbox-180"
+                            formControlName="contractValidTill"
+                          />
+                        </div>
+                      </div>
 
-                  <!-- Hidden file input -->
-                  <input
-                    #fileInput
-                    type="file"
-                    class="hidden"
-                    (change)="handleFileInput($event)"
-                  />
+                      <!-- Third Row: File Upload -->
+                      <div class="flex flex-row py-2">
+                        <div class="w-[50%]">
+                          <label class="text-400 block">Select File</label>
+                          <div class="flex items-center gap-2">
+                            <!-- Display selected file name -->
+                            <input
+                              type="text"
+                              class="textbox-420"
+                              [value]="selectedFileName"
+                              readonly
+                            />
+
+                            <!-- Browse button -->
+                            <button
+                              type="button"
+                              class="btn-add"
+                              (click)="triggerFileInput()"
+                            >
+                              Browse
+                            </button>
+
+                            <!-- Hidden file input -->
+                            <input
+                              #fileInput
+                              type="file"
+                              class="hidden"
+                              (change)="handleFileInput($event)"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Buttons Outside but Aligned -->
+                    <div class="flex justify-between mt-4 px-4">
+                      <button class="btn-cancel">Reset</button>
+                      <button class="btn-add">Upload</button>
+                    </div>
+                    =======
+                    <input
+                      type="text"
+                      class="textbox-420"
+                      [value]="selectedFileName"
+                      readonly
+                    />
+
+                    <!-- Browse button -->
+                    <button
+                      type="button"
+                      class="btn-add"
+                      (click)="triggerFileInput()"
+                    >
+                      Browse
+                    </button>
+
+                    <!-- Hidden file input -->
+                    <input
+                      #fileInput
+                      type="file"
+                      class="hidden"
+                      (change)="handleFileInput($event)"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Buttons Outside but Aligned -->
-          <div class="flex justify-between mt-4 px-4">
-            <button class="btn-cancel">Reset</button>
-            <button class="btn-add">Upload</button>
+            <!-- Buttons Outside but Aligned -->
+            <div class="flex justify-between mt-4 px-4">
+              <button class="btn-cancel">Reset</button>
+              <button class="btn-add">Upload</button>
+              >>>>>>> a6502aea0cfbce1bb3e340715064dcc5867f735d
+            </div>
           </div>
         </div>
       </div>
