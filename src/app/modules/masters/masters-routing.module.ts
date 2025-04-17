@@ -31,7 +31,7 @@ import { RepairContractComponent } from './pages/contract/repair-contract/repair
 import { HoursContractComponent } from './pages/contract/hours-contract/hours-contract.component';
 
 const routes: Routes = [
-  { path: '', component: MasterComponent },
+  { path: '', redirectTo: 'menu-code', pathMatch: 'full'  },
   { path: 'menu-code', component: MenuCodeComponent },
   { path: 'repair-material', component: RepairMaterialComponent },
   {
@@ -46,18 +46,18 @@ const routes: Routes = [
   { path: 'contract', component: ContractComponent },
   { path: 'edi-configuration', component: EdiConfigComponent },
   { path: 'gas-tools', component: GasToolsComponent },
-  { path: 'loc2', component: ViewLocationComponent },
-  { path: 'loc5', component: ViewComponentComponent },
-  { path: 'loc6', component: AddGastoolComponent },
-  { path: 'loc7', component: ListGastoolComponent },
-  { path: 'loc8', component: ViewGastoolComponent },
-  { path: 'loc9', component: ListEdiComponent },
-  { path: 'loc10', component: EditEdiComponent },
-  { path: 'loc11', component: ViewEdiComponent },
-  { path: 'loc14', component: ListContractComponent },
-  { path: 'loc15', component: RepairContractComponent },
-  { path: 'loc16', component: HoursContractComponent },
-  { path: 'loc17', component: PartsContractComponent },
+  { path: 'location/view', component: ViewLocationComponent },
+  { path: 'component/view', component: ViewComponentComponent },
+ // { path: 'gas-tools/add', component: AddGastoolComponent },
+ // { path: 'loc7', component: ListGastoolComponent },
+  { path: 'gas-tools/view', component: ViewGastoolComponent },
+  //{ path: 'loc9', component: ListEdiComponent },
+  { path: 'edi-configuration/edit', component: EditEdiComponent },
+  { path: 'edi-configuration/view', component: ViewEdiComponent },
+ // { path: 'loc14', component: ListContractComponent },
+  { path: 'contract/repair', component: RepairContractComponent },
+  { path: 'contract/hour', component: HoursContractComponent },
+  { path: 'contract/part', component: PartsContractComponent },
 ];
 
 @NgModule({

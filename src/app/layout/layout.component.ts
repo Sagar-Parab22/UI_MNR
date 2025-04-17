@@ -12,6 +12,8 @@ import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/ro
   styleUrl: './layout.component.css'
 })
 export class LayoutComponent {
+  currentRoute: string = '';
+
   profileDropdownVisible = false;
   siteDropdownVisible = false;
   mobileDropdownVisible = false;
@@ -21,10 +23,19 @@ export class LayoutComponent {
   username: string | null = '';
   showSidebar = false;
   activeMenu: string | null = null;
+
+  navItems = [
+    { label: 'Dashboard', route: '/dashboard', key: 'dashboard' },
+    { label: 'Container', route: '/container', key: 'container' },
+    { label: 'Masters', route: '/masters', key: 'masters' },
+    { label: 'Spare Parts', route: '/spares', key: 'spares' },
+    { label: 'Reports', route: '/reports', key: 'reports' }
+  ];
+
   containerTabs = [
-    { name: 'External Containers', link: '/external-containers' },
-    { name: 'Depot Containers', link: '/depot-containers' },
-    { name: 'Pending Estimations', link: '/pending-estimations' }
+    { name: 'External Containers', link: 'container' },
+    { name: 'Depot Containers', link: 'container/depot' },
+    { name: 'Pending Estimations', link: 'container/pending-est' }
   ];
 
   spareTab = [
@@ -41,11 +52,11 @@ export class LayoutComponent {
   ];
 
   masterTab = [
-   {name:'Menu Code', link:'masters/menu-code'},
-   {name:'Repair Material & Staff', link:'masters/repair-material'},
-   {name:'Contract', link:'masters/contract'},
-   {name:'EDI Configuration', link:'masters/edi-configuration'},
-   {name:'GAS Tools', link:'masters/gas-tools'}, 
+    { name: 'Menu Code', link: 'masters/menu-code' },
+    { name: 'Repair Material & Staff', link: 'masters/repair-material' },
+    { name: 'Contract', link: 'masters/contract' },
+    { name: 'EDI Configuration', link: 'masters/edi-configuration' },
+    { name: 'GAS Tools', link: 'masters/gas-tools' },
   ]
 
   activeSubTab = this.containerTabs[0];
@@ -53,10 +64,16 @@ export class LayoutComponent {
   http = inject(HttpClient);
 
   constructor(private elRef: ElementRef, private router: Router, private route: ActivatedRoute) {
+    // this.router.events.subscribe(event => {
+    //   this.currentRoute = this.router.url;
+    //   if (event instanceof NavigationEnd) {
+    //     this.showSidebar = false;
+    //     this.activeMenu = null;
+    //   }
+    // });
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
-        this.showSidebar = false;
-        this.activeMenu = null;
+        this.currentRoute = event.urlAfterRedirects;
       }
     });
   }
@@ -70,13 +87,40 @@ export class LayoutComponent {
     // Optionally load data or navigate here
   }
 
-  toggleSidebar(menu: string): void {
-    if (this.activeMenu === menu && this.showSidebar) {
-      // Same menu clicked → toggle off
-      this.showSidebar = false;
-      this.activeMenu = null;
+  toggleSidebar(menu?: string) {
+    //debugger
+    if (menu) {
+      this.activeMenu = menu;
+      this.showSidebar = true;
+      this.setDefaultSubTab(menu);
     } else {
-      // Open new sidebar
+      this.showSidebar = !this.showSidebar;
+    }
+  }
+  setDefaultSubTab(menu: string) {
+    switch (menu) {
+      case 'container':
+        this.activeSubTab = this.containerTabs?.[0];
+        break;
+      case 'masters':
+        this.activeSubTab = this.masterTab?.[0];
+        break;
+      case 'spares':
+        this.activeSubTab = this.spareTab?.[0];
+        break;
+      // add others as needed
+    }
+  }
+
+  navigateWithSidebar(route: string, menu: string) {
+    // debugger
+    if (this.currentRoute !== route) {
+      this.router.navigate([route],{relativeTo:this.route}).then(() => {
+        this.activeMenu = menu; // set the sidebar section
+        this.showSidebar = true; // show sidebar
+      });
+    } else {
+      // Already on same route, just show the sidebar again
       this.activeMenu = menu;
       this.showSidebar = true;
     }

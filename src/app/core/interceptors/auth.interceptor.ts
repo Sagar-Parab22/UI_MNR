@@ -1,32 +1,27 @@
-import { Injectable } from '@angular/core';
-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { Observable } from 'rxjs';
+// core/interceptors/auth.interceptor.ts
+import { HttpInterceptorFn } from '@angular/common/http';
 
-@Injectable()
-export class AuthInterceptor implements HttpInterceptor {
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const excludedUrls = [
+    '/auth/login',
+    '/auth/forgot-password',
+    '/auth/reset-password'
+  ];
 
-    private excludedUrls = [
-        '/auth/login',
-        '/auth/forgot-password',
-        '/auth/reset-password'
-      ];
+  const shouldBypass = excludedUrls.some(url => req.url.includes(url));
+  if (shouldBypass) {
+    return next(req);
+  }
 
-      intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-        const shouldBypass = this.excludedUrls.some(url => req.url.includes(url));
-    
-        if (shouldBypass) {
-          // Skip attaching token
-          return next.handle(req);
-        }
-    
-        const token = sessionStorage.getItem('access_token');
-        if (token) {
-          const cloned = req.clone({
-            headers: req.headers.set('Authorization', `Bearer ${token}`)
-          });
-          return next.handle(cloned);
-        }
-    
-        return next.handle(req);
+  const token = sessionStorage.getItem('access_token');
+  if (token) {
+    const authReq = req.clone({
+      setHeaders: {
+        Authorization: `Bearer ${token}`
       }
-}
+    });
+    return next(authReq);
+  }
+
+  return next(req);
+};

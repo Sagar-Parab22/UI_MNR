@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import {
   AbstractControl,
@@ -18,10 +18,17 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   styleUrl: './repair-contract.component.css',
 })
 export class RepairContractComponent {
+
+
   maerskForm: FormGroup;
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   selectedFileName: string = '';
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private location: Location) { }
+
+  goBack(event: Event) {
+    event.preventDefault(); // ⛔ Prevents default anchor navigation
+    this.location.back();
+  }
 
   ngOnInit(): void {
     this.initForm();

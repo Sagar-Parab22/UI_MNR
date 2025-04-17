@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
@@ -10,6 +11,9 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   styleUrl: './list-contract.component.css',
 })
 export class ListContractComponent {
+
+  constructor(private route:Router) {}
+
   editingIndex: number | null = null;
   rows = Array.from({ length: 4 }, () => ({
     contractCode: 'DEVC',
@@ -31,4 +35,8 @@ export class ListContractComponent {
       this.rows = this.rows.filter((r) => r !== row);
     }
   }
-}
+
+  contractType(contract: string) {
+    this.route.navigate(['/masters/contract/'+contract]);
+  }
+} 

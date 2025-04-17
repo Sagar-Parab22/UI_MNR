@@ -1,0 +1,29 @@
+
+@tailwind components;
+
+@layer components{
+    .active-tab {
+        @apply bg-white text-black;
+      }
+      .anchor-tab {
+        @apply px-4 py-1 pb-[15px] border-t-8 border-transparent transition-all;
+      }
+      .sidebar-tab {
+        @apply w-full text-left px-4 py-2 transition-colors duration-200 border rounded-[5px];
+      }
+      .sidebar-tab-active{
+        @apply bg-white text-black  border-b border-[#009CB1];
+      }
+      .sidebar-tab-inactive{
+        @apply bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90];
+      }
+
+}
+
+.w-48 {
+    width: 9rem;
+    font-size: 12px;
+  }
+
+
+  
