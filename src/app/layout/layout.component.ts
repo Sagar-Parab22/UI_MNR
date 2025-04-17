@@ -31,11 +31,11 @@ export class LayoutComponent {
     { label: 'Spare Parts', route: '/spares', key: 'spares' },
     { label: 'Reports', route: '/reports', key: 'reports' }
   ];
-  
+
   containerTabs = [
-    { name: 'External Containers', link: '/external-containers' },
-    { name: 'Depot Containers', link: '/depot-containers' },
-    { name: 'Pending Estimations', link: '/pending-estimations' }
+    { name: 'External Containers', link: 'container' },
+    { name: 'Depot Containers', link: 'container/depot' },
+    { name: 'Pending Estimations', link: 'container/pending-est' }
   ];
 
   spareTab = [
@@ -52,11 +52,11 @@ export class LayoutComponent {
   ];
 
   masterTab = [
-   {name:'Menu Code', link:'masters/menu-code'},
-   {name:'Repair Material & Staff', link:'masters/repair-material'},
-   {name:'Contract', link:'masters/contract'},
-   {name:'EDI Configuration', link:'masters/edi-configuration'},
-   {name:'GAS Tools', link:'masters/gas-tools'}, 
+    { name: 'Menu Code', link: 'masters/menu-code' },
+    { name: 'Repair Material & Staff', link: 'masters/repair-material' },
+    { name: 'Contract', link: 'masters/contract' },
+    { name: 'EDI Configuration', link: 'masters/edi-configuration' },
+    { name: 'GAS Tools', link: 'masters/gas-tools' },
   ]
 
   activeSubTab = this.containerTabs[0];
@@ -113,17 +113,17 @@ export class LayoutComponent {
   }
 
   navigateWithSidebar(route: string, menu: string) {
-   // debugger
-   if (this.currentRoute !== route) {
-    this.router.navigate([route]).then(() => {
-      this.activeMenu = menu; // set the sidebar section
-      this.showSidebar = true; // show sidebar
-    });
-  } else {
-    // Already on same route, just show the sidebar again
-    this.activeMenu = menu;
-    this.showSidebar = true;
-  }
+    // debugger
+    if (this.currentRoute !== route) {
+      this.router.navigate([route],{relativeTo:this.route}).then(() => {
+        this.activeMenu = menu; // set the sidebar section
+        this.showSidebar = true; // show sidebar
+      });
+    } else {
+      // Already on same route, just show the sidebar again
+      this.activeMenu = menu;
+      this.showSidebar = true;
+    }
   }
 
   ngOnInit(): void {

@@ -19,7 +19,7 @@ import { UploadStockComponent } from './pages/inventory-mapping/upload-stock/upl
 import { InventoryViewComponent } from './components/inventory-list/inventory-view/inventory-view.component';
 
 const routes: Routes = [
-  { path: '', component: SparesComponent },
+   { path: '', redirectTo: 'inventory', pathMatch: 'full' },
   { path: 'inventory', component: InventoryComponent },
   { path: 'inventory/catalogue', component: CatalogueComponent },
   { path: 'inventory/pending-approvals', component: PendingApprovalsComponent },

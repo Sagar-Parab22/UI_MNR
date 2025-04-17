@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, ElementRef, ViewChild } from '@angular/core';
 
 @Component({
@@ -8,6 +9,13 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
   styleUrl: './parts-contract.component.css',
 })
 export class PartsContractComponent {
+
+  constructor(private location:Location) {}
+
+  goBack(event: Event) {
+    event.preventDefault(); // ⛔ Prevents default anchor navigation
+    this.location.back();
+  }
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   selectedFileName: string = '';
 
