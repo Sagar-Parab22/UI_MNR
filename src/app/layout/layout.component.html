@@ -97,48 +97,26 @@
 
   <!-- Navigation -->
   <nav id="navbar2"
-  class="bg-[#048AA8] text-white flex h-10 items-center sticky top-0 z-50 text-xs font-semibold">
+    class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold">
+    <ng-container *ngFor="let item of navItems; let i = index">
+      <button
+        class="h-full px-4 flex items-center justify-center transition-all"
+        [ngClass]="{
+          'bg-white text-black': currentRoute === item.route,
+          'border-r border-white': currentRoute !== item.route && i !== navItems.length - 1,
+          'text-white hover:bg-[#026b83]': currentRoute !== item.route
+        }"
+        (click)="navigateWithSidebar(item.route, item.key)">
+        {{ item.label }}
+      </button>
+    </ng-container>
+  </nav>
 
-  <a
-    routerLink="/dashboard"
-    routerLinkActive="active-tab"
-    class="h-full flex items-center px-4 transition-all"
-    [ngClass]="{ 'border-r border-white': currentRoute !== '/dashboard' }"
-    (click)="toggleSidebar('dashboard')">
-    Dashboard
-  </a>
-
-  <a
-    routerLink="/container"
-    routerLinkActive="active-tab"
-    class="h-full flex items-center px-4 transition-all"
-    [ngClass]="{ 'border-r border-white': currentRoute !== '/container' }"
-    (click)="toggleSidebar('container')">
-    Container
-  </a>
-
-  <a
-    routerLink="/masters"
-    routerLinkActive="active-tab"
-    class="h-full flex items-center px-4 transition-all"
-    [ngClass]="{ 'border-r border-white': currentRoute !== '/masters' }"
-    (mousedown)="toggleSidebar('masters')">
-    Masters
-  </a>
-
-  <a
-    routerLink="/spares"
-    routerLinkActive="active-tab"
-    class="h-full flex items-center px-4 transition-all"
-    (click)="toggleSidebar('spares')">
-    Spare Parts
-  </a>
-</nav>
-
-
+  
 
   <!-- Layout -->
-  <div class="flex">
+  <div class="flex flex-1">
+
     <!-- Dynamic Sidebar -->
     <div *ngIf="showSidebar">
       <ng-container [ngSwitch]="activeMenu">
@@ -152,11 +130,11 @@
         <!-- Container Sidebar -->
         <ng-container *ngSwitchCase="'container'">
 
-          <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
+          <div class="border-2 border-[#009CB1] rounded-sm w-48 shadow-md mt-2 ml-2 overflow-hidden">
             <button *ngFor="let item of containerTabs" (click)="setActiveSubTab(item)" [ngClass]="{
-                'bg-white text-black font-semibold border-b border-[#009CB1]': activeSubTab === item,
-                'bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90]': activeSubTab !== item
-              }" class="w-full text-left px-4 py-2 transition-colors duration-200">
+                'sidebar-tab-active': activeSubTab === item,
+                'sidebar-tab-inactive': activeSubTab !== item
+              }" class="sidebar-tab">
               {{ item.name }}
             </button>
           </div>
@@ -166,9 +144,9 @@
         <ng-container *ngSwitchCase="'masters'">
           <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
             <button *ngFor="let item of masterTab" (click)="setActiveSubTab(item)" [ngClass]="{
-                    'bg-white text-black font-semibold border-b border-[#009CB1]': activeSubTab === item,
-                    'bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90]': activeSubTab !== item
-                  }" class="w-full text-left px-4 py-2 transition-colors duration-200">
+                    'sidebar-tab-active': activeSubTab === item,
+                    'sidebar-tab-inactive': activeSubTab !== item
+                  }" class="sidebar-tab">
               {{ item.name }}
             </button>
           </div>
@@ -178,9 +156,9 @@
         <ng-container *ngSwitchCase="'spares'">
           <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
             <button *ngFor="let item of spareTab" (click)="setActiveSubTab(item)" [ngClass]="{
-                    'bg-white text-black font-semibold border-b border-[#009CB1]': activeSubTab === item,
-                    'bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90]': activeSubTab !== item
-                  }" class="w-full text-left px-4 py-2 transition-colors duration-200">
+                    'sidebar-tab-active': activeSubTab === item,
+                    'sidebar-tab-inactive': activeSubTab !== item
+                  }" class="sidebar-tab">
               {{ item.name }}
             </button>
           </div>
@@ -194,12 +172,36 @@
 
       </ng-container>
     </div>
+    <div>
+    </div>
+    <div class="flex-1">
+
+    
+    <div class="flex items-center space-x-2 px-4 py-2">
+      <!-- Toggle Button -->
+      <button
+        class="w-[28px] h-[28px] bg-[#048AA8] text-white rounded-r flex items-center justify-center hover:bg-[#026b83] shadow"
+        (click)="showSidebar = !showSidebar"
+        [attr.aria-label]="showSidebar ? 'Hide Sidebar' : 'Show Sidebar'">
+        <svg [ngClass]="{ 'rotate-180': !showSidebar }" xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+  
+      <!-- Div2 - Dynamic Title -->
+      <div class="text-lg font-semibold text-gray-800">
+        {{ activeSubTab?.name || 'External Containers' }}
+      </div>
+    </div>
+
 
     <!-- Main Content -->
-    <div class="flex-1 p-4">
+    <div class="p-4">
       <router-outlet></router-outlet>
     </div>
   </div>
+</div>
 
   <!-- <router-outlet></router-outlet> -->
 
