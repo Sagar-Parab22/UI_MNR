@@ -1,7 +1,8 @@
-<div class="flex border-b">
+<div class="w-full">
+  <div class="flex border-b border-border-grey text-400-title">
     <ng-container *ngFor="let step of steps; let i = index">
       <button
-        class="flex-1 px-4 py-3 text-sm font-semibold text-center border border-b-0 rounded-t-md mr-2"
+        class="flex-1 px-4 py-3 text-700 text-center border border-b-0 border-border-grey rounded-t-md mr-2"
         [ngClass]="{
           'bg-blue-500 text-white border-blue-500': step.status === 'completed',
           'bg-white text-black border-gray-300': step.status === 'active',
@@ -15,29 +16,28 @@
       </button>
     </ng-container>
   </div>
-  
+
   <!-- Content Section -->
-  <div class="p-4 border border-gray-200 rounded-b">
-    <h3 class="text-lg font-medium mb-2">Step {{ currentStep + 1 }}: {{ steps[currentStep].label }}</h3>
+  <div class="px-4 py-1 border border-t-0 border-border-grey rounded-b">
     <div class="mt-4">
-        <ng-container [ngSwitch]="currentStep">
-          <app-damage-estimation *ngSwitchCase="0"></app-damage-estimation>
-          <app-approve-estimation *ngSwitchCase="1"></app-approve-estimation>
-          <app-wojo-orders *ngSwitchCase="2"></app-wojo-orders>
-          <app-closure *ngSwitchCase="3"></app-closure>
-        </ng-container>
-      </div>
-  
+      <ng-container [ngSwitch]="currentStep">
+        <app-damage-estimation *ngSwitchCase="0"></app-damage-estimation>
+        <app-approve-estimation *ngSwitchCase="1"></app-approve-estimation>
+        <app-wojo-orders *ngSwitchCase="2"></app-wojo-orders>
+        <app-closure *ngSwitchCase="3"></app-closure>
+      </ng-container>
+    </div>
+
     <div class="mt-4 flex justify-end gap-2">
       <button
-        class="px-4 py-1 bg-gray-200 rounded"
+        class="btn-cancel"
         (click)="prevStep()"
         [disabled]="currentStep === 0"
       >
         Previous
       </button>
       <button
-        class="px-4 py-1 bg-blue-500 text-white rounded disabled:opacity-50"
+        class="btn-add"
         (click)="completeStep()"
         [disabled]="steps[currentStep].status === 'completed'"
       >
@@ -45,4 +45,4 @@
       </button>
     </div>
   </div>
-  
+</div>

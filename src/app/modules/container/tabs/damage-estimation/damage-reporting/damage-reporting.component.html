@@ -1,109 +1,153 @@
 <app-upload-image></app-upload-image>
-<div class="p-4 border border-gray-300 rounded-md space-y-4 mt-2">
+<div class="p-4 border border-border-grey space-y-4 mt-2">
+  <!-- Row 1 -->
+  <div class="grid grid-cols-3 gap-4">
     <!-- Row 1 -->
-    <div class="grid grid-cols-3 gap-4">
-        <div>
-          <label class="block font-medium text-gray-700 mb-1">Location Code</label>
-          <select class="w-full border rounded px-2 py-1">
-            <option>Select</option>
-          </select>
-        </div>
-        <div>
-          <label class="block font-medium text-gray-700 mb-1">Repair Mode + Code /Description</label>
-          <select class="w-full border rounded px-2 py-1">
-            <option>Select</option>
-          </select>
-        </div>
-        <div>
-          <label class="block font-medium text-gray-700 mb-1">Comp Code</label>
-          <select class="w-full border rounded px-2 py-1">
-            <option>Select</option>
-          </select>
-        </div>
-    
-        <div>
-          <label class="block font-medium text-gray-700 mb-1">Damage Mode</label>
-          <select class="w-full border rounded px-2 py-1">
-            <option>Select</option>
-          </select>
-        </div>
-        <div class="flex items-end gap-2">
-          <div class="w-1/2">
-            <label class="block font-medium text-gray-700 mb-1">Material Qty</label>
-            <input type="number" class="w-full border rounded px-2 py-1" value="0" />
-          </div>
-          <div class="w-1/2">
-            <label class="block font-medium text-gray-700 mb-1">Max Qty</label>
-            <input type="number" class="w-full border rounded px-2 py-1" value="0" />
-          </div>
-        </div>
-        <div>
-          <label class="block font-medium text-gray-700 mb-1">Repair Type</label>
-          <select class="w-full border rounded px-2 py-1">
-            <option>Select</option>
-          </select>
-        </div>
-    
-        <div>
-          <label class="block font-medium text-gray-700 mb-1">UOM</label>
-          <select class="w-full border rounded px-2 py-1">
-            <option>Select</option>
-          </select>
-        </div>
-        <div>
-          <label class="block font-medium text-gray-700 mb-1">Responsible</label>
-          <select class="w-full border rounded px-2 py-1" disabled>
-            <option>Select</option>
-          </select>
-        </div>
-        <div class="flex items-end gap-2">
-          <button class="border rounded px-4 py-1 bg-gray-300" (click)="addPartComponent()" >Add Parts</button>
-          <a href="#" class="text-blue-600 text-sm">View Spare Parts Catalogue</a>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-black" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M10.293 15.707a1 1 0 001.414 0l5.657-5.657a1 1 0 00-1.414-1.414L11 12.586V3a1 1 0 00-2 0v9.586L4.05 8.636a1 1 0 00-1.414 1.414l5.657 5.657z" />
-          </svg>
-        </div>
+    <div>
+      <label class="block text-400">Location Code</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-400">Repair Mode + Code /Description</label>
+      <select class="textbox-420 text-400 w-full">
+        <option>Select</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-400">Comp Code</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+
+    <!-- Row 2 -->
+    <div>
+      <label class="block text-400">Damage Mode</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+    <div class="flex gap-2">
+      <!-- Material Qty -->
+      <div class="w-[25%]">
+        <label class="block text-400">Material Qty</label>
+        <input type="number" class="textbox-150 w-full" value="0" />
       </div>
 
-    <!-- Dynamically Injected Part Component -->
+      <!-- Max Qty -->
+      <div class="w-[25%]">
+        <label class="block text-400">Max Qty</label>
+        <input type="number" class="textbox-150 w-full" value="0" />
+      </div>
 
+      <!-- Repair Type (takes 50% of the row) -->
+      <div class="flex-1 w-[50%]">
+        <label class="block text-400">Repair Type</label>
+        <select class="textbox-180 text-400 w-full">
+          <option>Select</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label class="block text-400">Damage Type</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
 
-    <div *ngFor="let part of parts; let i = index" class="border border-blue-300 rounded-md bg-blue-50 p-4 relative">
-        <app-add-part [partIndex]="i"></app-add-part>
-        <button class="absolute top-2 right-2 text-white bg-black rounded px-1" (click)="removePartComponent(i)">
-            ✖
+    <!-- Row 3 -->
+    <div>
+      <label class="block text-400">UOM</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+
+    <!-- Add Parts button in 2nd column -->
+    <div class="flex gap-2">
+      <div>
+        <label class="block text-400">Responsible</label>
+        <select class="textbox-180 text-400">
+          <option>Select</option>
+        </select>
+      </div>
+      <div class="ml-10">
+        <label class="block invisible">Add Parts</label>
+        <button class="btn-cancel" (click)="addPartComponent()">
+          Add Parts
         </button>
-    </div>
-
-    <!-- Row 4 (Length/Width/Height) -->
-    <div class="flex items-start gap-8">
-        <div class="flex flex-col">
-            <label class="mb-1 text-sm font-medium text-gray-800">Length</label>
-            <input type="text" class="w-40 border rounded px-3 py-1 text-sm" />
-        </div>
-        <div class="flex flex-col">
-            <label class="mb-1 text-sm font-medium text-gray-800">Width</label>
-            <input type="text" class="w-40 border rounded px-3 py-1 text-sm" />
-        </div>
-        <div class="flex flex-col">
-            <label class="mb-1 text-sm font-medium text-gray-800">Height</label>
-            <input type="text" class="w-40 border rounded px-3 py-1 text-sm" />
-        </div>
-    </div>
-
-    <app-estimation-list></app-estimation-list>
-
-    <!-- Buttons -->
-    <div class="flex justify-between mt-4">
-        <div class="space-x-2">
-          <button class="bg-gray-300 hover:bg-gray-400 text-black font-semibold py-1 px-4 rounded">Reset</button>
-          <button class="bg-gray-300 hover:bg-gray-400 text-black font-semibold py-1 px-4 rounded">Print</button>
-        </div>
-        <div class="space-x-2">
-          <button class="bg-gray-300 hover:bg-gray-400 text-black font-semibold py-1 px-4 rounded">Cancel</button>
-          <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1 px-4 rounded">Save</button>
-          <button class="bg-gray-300 hover:bg-gray-400 text-black font-semibold py-1 px-4 rounded">Submit</button>
-        </div>
       </div>
-      
+    </div>
+
+    <!-- View Spare Parts Catalogue in 3rd column -->
+    <div class="flex">
+      <div>
+        <label class="block mb-1 invisible">Catalogue</label>
+        <a
+          href="#"
+          class="text-text-blue text-400 hover:underline flex items-center gap-1"
+        >
+          View Spare Parts Catalogue
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              d="M10.293 15.707a1 1 0 001.414 0l5.657-5.657a1 1 0 00-1.414-1.414L11 12.586V3a1 1 0 00-2 0v9.586L4.05 8.636a1 1 0 00-1.414 1.414l5.657 5.657z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamically Injected Part Component -->
+
+  <div
+    *ngFor="let part of parts; let i = index"
+    class="border border-blue-300 rounded-md bg-blue-50 p-4 relative"
+  >
+    <app-add-part [partIndex]="i"></app-add-part>
+    <button
+      class="absolute top-2 right-2 text-white bg-black rounded px-1"
+      (click)="removePartComponent(i)"
+    >
+      ✖
+    </button>
+  </div>
+
+  <!-- Row 4 (Length/Width/Height) -->
+  <div class="flex items-start gap-8">
+    <div class="flex flex-col">
+      <label class="text-400">Length</label>
+      <input type="text" class="textbox-180" />
+    </div>
+    <div class="flex flex-col">
+      <label class="text-400">Width</label>
+      <input type="text" class="textbox-180" />
+    </div>
+    <div class="flex flex-col">
+      <label class="text-400">Height</label>
+      <input type="text" class="textbox-180" />
+    </div>
+  </div>
+
+  <app-estimation-list></app-estimation-list>
+
+  <!-- Buttons -->
+  <div class="flex justify-between mt-4">
+    <div class="space-x-2">
+      <button class="btn-cancel">Reset</button>
+      <button class="btn-cancel">Print</button>
+    </div>
+    <div class="space-x-2">
+      <button class="btn-cancel">Cancel</button>
+      <button class="btn-add">Save</button>
+      <button class="btn-cancel">Submit</button>
+    </div>
+  </div>
 </div>

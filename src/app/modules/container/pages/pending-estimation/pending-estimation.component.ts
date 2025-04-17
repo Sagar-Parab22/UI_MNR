@@ -1,12 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-pending-estimation',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, PaginationComponent, NzIconModule],
   templateUrl: './pending-estimation.component.html',
-  styleUrl: './pending-estimation.component.css'
+  styleUrl: './pending-estimation.component.css',
 })
 export class PendingEstimationComponent {
   estimationList = [
@@ -19,7 +21,7 @@ export class PendingEstimationComponent {
       createdOn: '14 Feb 2025 13:09',
       createdBy: 'John Doe',
       lastUpdatedOn: '15 Feb 2025 13:09',
-      lastUpdatedBy: 'John Doe'
+      lastUpdatedBy: 'John Doe',
     },
     {
       estimationId: '64574848943',
@@ -30,7 +32,7 @@ export class PendingEstimationComponent {
       createdOn: '14 Feb 2025 13:09',
       createdBy: 'John Doe',
       lastUpdatedOn: '15 Feb 2025 13:09',
-      lastUpdatedBy: 'John Doe'
+      lastUpdatedBy: 'John Doe',
     },
     {
       estimationId: '64574848943',
@@ -41,7 +43,7 @@ export class PendingEstimationComponent {
       createdOn: '14 Feb 2025 13:09',
       createdBy: 'John Doe',
       lastUpdatedOn: '15 Feb 2025 13:09',
-      lastUpdatedBy: 'John Doe'
+      lastUpdatedBy: 'John Doe',
     },
     // Add more rows as needed
   ];

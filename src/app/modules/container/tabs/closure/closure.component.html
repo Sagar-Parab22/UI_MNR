@@ -1,76 +1,86 @@
 <div class="p-1 rounded-md text-sm text-gray-800 space-y-4 mb-4">
-    <!-- Header -->
-    <div class="flex justify-between items-start">
-      <div>
-        <h2 class="font-semibold">
-          Work Order ID - <span class="font-bold">ESXRDAM250300005 - JO001</span>
-        </h2>
-        <p class="text-xs text-gray-500">Updated on & by - 13 Dec 2024, User ID</p>
-      </div>
-      <button class="text-xl text-black hover:text-red-600">
-        <i class="fas fa-trash"></i>
-      </button>
-    </div>
-  
-    <!-- Form Grid -->
-    <div class="grid grid-cols-4 gap-4 items-center">
-      <div>
-        <label class="font-medium">Artisan Code/Name</label>
-        <div class="font-bold mt-1">Select</div>
-      </div>
-      <div>
-        <label class="font-medium">Artisan's Start Date & Time</label>
-        <input type="datetime-local" class="w-full border rounded px-2 py-1 mt-1" />
-      </div>
-      <div>
-        <label class="font-medium">Artisan's End Date & Time</label>
-        <input type="datetime-local" class="w-full border rounded px-2 py-1 mt-1" />
-      </div>
-      <div>
-        <label class="font-medium">Time Spent by Artisan</label>
-        <input type="text" class="w-full border rounded px-2 py-1 mt-1" placeholder="HH:MM" />
-      </div>
-    </div>
-  
-    <!-- Timesheet Table -->
+  <!-- Header -->
+  <div class="border-b border-border-grey pb-2 mb-4 relative">
+    <hr class="p-2" />
+    <h2 class="text-700-title">
+      Work Order ID - <span>ESXRDAM250300005 - JO001</span>
+    </h2>
+    <p class="text-400">Updated on & by - 13 Dec 2024, User ID</p>
+
+    <button
+      class="absolute top-1/2 -translate-y-1/2 right-0 p-2 rounded hover:bg-gray-200"
+    >
+      <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+    </button>
+  </div>
+
+  <!-- Form Grid -->
+  <div class="grid grid-cols-4 gap-4 items-center">
     <div>
-      <h3 class="font-semibold bg-white px-3 py-2 border border-b-0 rounded-t">Timesheet</h3>
-      <div class="overflow-x-auto border border-gray-300 rounded-b">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-[#f8e7d3] font-medium">
-            <tr>
-              <th class="px-3 py-2">Artisan Code/Name</th>
-              <th class="px-3 py-2">Artisan's Start Date & Time</th>
-              <th class="px-3 py-2">Artisan's End Date & Time</th>
-              <th class="px-3 py-2">Time Spent</th>
-              <th class="px-3 py-2">Created By</th>
-              <th class="px-3 py-2">Created On</th>
-              <th class="px-3 py-2 text-center">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-t">
-              <td class="px-3 py-2">RSC2/Harsh</td>
-              <td class="px-3 py-2">13/03/2025 13:02</td>
-              <td class="px-3 py-2">17/03/2025 13:02</td>
-              <td class="px-3 py-2">114:13</td>
-              <td class="px-3 py-2">RSC2/Harsh</td>
-              <td class="px-3 py-2">13/03/2025</td>
-              <td class="px-3 py-2 text-center text-red-600 text-lg cursor-pointer">✖</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="text-400">Artisan Code/Name</p>
+      <div class="text-700">Select</div>
     </div>
-  
-    <!-- Footer Buttons -->
-    <div class="flex justify-between mt-4">
-      <button class="px-5 py-2 bg-gray-200 font-semibold rounded">Print</button>
-      <div class="space-x-4">
-        <button class="px-5 py-2 bg-gray-300 font-semibold rounded">Delete Work Order</button>
-        <button class="px-5 py-2 bg-gray-300 font-semibold rounded">Complete WO</button>
-        <button class="px-5 py-2 bg-blue-600 text-white font-semibold rounded">Complete & Close</button>
-      </div>
+    <div>
+      <p class="text-400">Artisan's Start Date & Time</p>
+      <input type="datetime-local" class="textbox-180" />
+    </div>
+    <div>
+      <p class="text-400">Artisan's End Date & Time</p>
+      <input type="datetime-local" class="textbox-180" />
+    </div>
+    <div>
+      <p class="text-400">Time Spent by Artisan</p>
+      <input type="text" class="textbox-180" placeholder="HH:MM" />
     </div>
   </div>
-  
+
+  <!-- Timesheet Table -->
+  <div>
+    <h3 class="border border-border-grey text-700-title p-2">Timesheet</h3>
+    <div class="overflow-x-auto border border-border-grey">
+      <table class="w-full text-700 text-center">
+        <thead class="bg-[#F4E3D2]">
+          <tr>
+            <th class="px-3 py-2 border-r border-white">Artisan Code/Name</th>
+            <th class="px-3 py-2 border-r border-white">
+              Artisan's Start Date & Time
+            </th>
+            <th class="px-3 py-2 border-r border-white">
+              Artisan's End Date & Time
+            </th>
+            <th class="px-3 py-2 border-r border-white">Time Spent</th>
+            <th class="px-3 py-2 border-r border-white">Created By</th>
+            <th class="px-3 py-2 border-r border-white">Created On</th>
+            <th class="px-3 py-2 text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="text-400">
+            <td class="px-3 py-2">RSC2/Harsh</td>
+            <td class="px-3 py-2">13/03/2025 13:02</td>
+            <td class="px-3 py-2">17/03/2025 13:02</td>
+            <td class="px-3 py-2">114:13</td>
+            <td class="px-3 py-2">RSC2/Harsh</td>
+            <td class="px-3 py-2">13/03/2025</td>
+            <td
+              class="px-3 py-2 text-center text-red-600 text-lg cursor-pointer"
+            >
+              ✖
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="flex justify-between mt-4">
+    <button class="btn-cancel">Print</button>
+    <div class="space-x-4">
+      <button class="btn-cancel">Delete Work Order</button>
+
+      <button class="btn-cancel">Complete WO</button>
+      <button class="btn-add text-white">Complete & Close</button>
+    </div>
+  </div>
+</div>

@@ -1,16 +1,18 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-upload-image',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NzIconModule],
   templateUrl: './upload-image.component.html',
-  styleUrl: './upload-image.component.css'
+  styleUrl: './upload-image.component.css',
 })
 export class UploadImageComponent {
   uploadedFiles: string[] = [];
-  isExpanded = true
+  isExpanded = true;
+  showForm: boolean = true;
 
   onFileSelected(event: any) {
     const files = event.target.files;
@@ -21,7 +23,7 @@ export class UploadImageComponent {
 
   browseFiles() {
     // Implement file selection logic here
-    document.getElementById('fileInput')?.click()
+    document.getElementById('fileInput')?.click();
   }
 
   removeFile(index: number) {
@@ -31,5 +33,13 @@ export class UploadImageComponent {
   uploadFiles() {
     // Implement actual upload logic here
     console.log('Files uploaded:', this.uploadedFiles);
+  }
+
+  toggleForm(): void {
+    this.showForm = !this.showForm;
+  }
+
+  get isPanelOpen(): boolean {
+    return this.showForm;
   }
 }
