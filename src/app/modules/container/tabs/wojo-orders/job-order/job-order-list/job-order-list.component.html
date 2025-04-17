@@ -1,32 +1,43 @@
-<div class="p-4 space-y-3 text-sm text-gray-800">
+<div class="p-4 space-y-3">
+  <!-- Job Order List -->
+  <div
+    *ngFor="let jo of jobOrders"
+    class="border rounded flex justify-between items-start px-4 py-2 gap-4"
+  >
+    <div class="flex items-start gap-2">
+      <input type="checkbox" [(ngModel)]="jo.selected" class="mt-1" />
+      <div>
+        <p class="text-700-title">
+          Job Order ID - <span>{{ jo.id }}</span>
+        </p>
+        <p class="text-400">
+          Updated on & by - {{ jo.updatedOn }}, {{ jo.updatedBy }}
+        </p>
+      </div>
+      <p class="text-700-title font-bold">|</p>
 
-    <!-- Job Order List -->
-    <div *ngFor="let jo of jobOrders" class="border rounded flex justify-between items-start px-4 py-2 gap-4">
-      <div class="flex items-start gap-2">
-        <input type="checkbox" [(ngModel)]="jo.selected" class="mt-1" />
-        <div>
-          <p class="font-semibold">
-            Job Order ID - <span class="font-bold">{{ jo.id }}</span>
-          </p>
-          <p class="text-xs text-gray-500">Updated on & by - {{ jo.updatedOn }}, {{ jo.updatedBy }}</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-4">
-        <p class="text-orange-600 font-semibold">Pending</p>
-        <p class="font-semibold">{{ jo.createdBy }}</p>
-        <button class="text-black hover:text-red-600 text-lg">
-          <i class="fas fa-trash-alt"></i>
-        </button>
-        <button class="border border-black rounded-full p-1">
-          <i class="fas fa-arrow-up"></i>
-        </button>
-      </div>
+      <p class="text-orange-600 text-700-title">Pending</p>
+      <p class="text-700-title font-bold">|</p>
+
+      <p class="text-700-title">{{ jo.createdBy }}</p>
     </div>
+    <div class="flex justify-center items-center gap-2">
+      <button class="p-1">
+        <nz-icon nzType="delete" nzTheme="outline"></nz-icon>
+      </button>
+      <p class="font-bold">|</p>
+      <button class="p-1">
+        <nz-icon nzType="up-circle" nzTheme="fill"></nz-icon>
+      </button>
+    </div>
+  </div>
 
-    <app-job-order-reassign [showReassignPanel]="showReassignPanel"></app-job-order-reassign>
-  
-    <!-- Button Row -->
-    <!-- <div class="flex justify-between mt-4">
+  <app-job-order-reassign
+    [showReassignPanel]="showReassignPanel"
+  ></app-job-order-reassign>
+
+  <!-- Button Row -->
+  <!-- <div class="flex justify-between mt-4">
       <button class="px-5 py-2 bg-gray-200 font-semibold rounded">Print</button>
       <div class="space-x-4">
         <button class="px-5 py-2 bg-gray-300 font-semibold rounded">Delete Job Order</button>
@@ -34,6 +45,4 @@
         <button class="px-5 py-2 bg-blue-600 text-white font-semibold rounded">Update JO</button>
       </div>
     </div> -->
-  
-  </div>
-  
+</div>

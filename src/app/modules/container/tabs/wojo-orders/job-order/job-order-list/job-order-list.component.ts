@@ -1,17 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { JobOrderReassignComponent } from "../job-order-reassign/job-order-reassign.component";
+import { JobOrderReassignComponent } from '../job-order-reassign/job-order-reassign.component';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-job-order-list',
   standalone: true,
-  imports: [FormsModule, CommonModule, JobOrderReassignComponent],
+  imports: [FormsModule, CommonModule, JobOrderReassignComponent, NzIconModule],
   templateUrl: './job-order-list.component.html',
-  styleUrl: './job-order-list.component.css'
+  styleUrl: './job-order-list.component.css',
 })
 export class JobOrderListComponent {
-
   @Input()
   showReassignPanel: boolean = false;
 

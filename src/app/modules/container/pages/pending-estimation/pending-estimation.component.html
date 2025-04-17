@@ -1,99 +1,90 @@
 <!-- Wrapper -->
-<div class="p-4 bg-white text-sm text-gray-800">
-
-    <!-- ✅ Breadcrumb -->
-    <!-- <div class="text-xs text-blue-600 mb-2 flex gap-1 items-center">
+<div>
+  <!-- ✅ Breadcrumb -->
+  <!-- <div class="text-xs text-blue-600 mb-2 flex gap-1 items-center">
       <a href="#" class="hover:underline">Pending Estimations</a>
     </div> -->
-    <h2 class="text-lg font-semibold mb-4">Pending Estimations</h2>
-    <!-- ✅ Filters Row -->
-    <div class="border border-gray-300 rounded-md p-3 mb-3">
-      <div class="flex flex-wrap gap-2">
-        <input type="text" placeholder="Search" class="border border-gray-300 px-2 py-1 rounded w-40" />
-        <select class="border border-gray-300 px-2 py-1 rounded w-40 text-gray-700">
-          <option>Estimation Status</option>
-        </select>
-        <select class="border border-gray-300 px-2 py-1 rounded w-40 text-gray-700">
-          <option>Estimation Type</option>
-        </select>
-        <select class="border border-gray-300 px-2 py-1 rounded w-40 text-gray-700">
-          <option>Operators</option>
-        </select>
-      </div>
-    </div>
-  
-    <!-- ✅ Toolbar: Pagination + Actions -->
-    <div class="border border-gray-300 rounded-md p-3 mb-2">
-      <div class="flex justify-between items-center flex-wrap gap-4">
-        <!-- Show Records Dropdown -->
-        <div class="flex items-center gap-2">
-          <label>Show</label>
-          <select class="border border-gray-300 rounded px-2 py-1 w-16">
-            <option>10</option>
-            <option>25</option>
-          </select>
-          <span>Records per Page</span>
-        </div>
-  
-        <!-- Action Buttons -->
-        <div class="flex items-center gap-2 ml-auto">
-          <button class="px-4 py-1 rounded-md bg-gray-200 text-black hover:bg-gray-300">Cancel</button>
-          <button class="px-4 py-1 rounded-md bg-gray-200 text-black hover:bg-gray-300">Delete</button>
-          <button class="px-4 py-1 rounded-md bg-[#D92626] text-white hover:bg-red-700">Do Not Repair</button>
-          <button class="px-4 py-1 rounded-md bg-[#2262CC] text-white hover:bg-blue-800">Approve</button>
-        </div>
-      </div>
-    </div>
-  
-    <!-- ✅ Table -->
-    <div class="overflow-auto border border-gray-300 rounded-md">
-      <table class="min-w-full text-sm">
-        <thead class="bg-gray-200 text-gray-700">
-          <tr>
-            <th class="p-2"><input type="checkbox" /></th>
-            <th class="p-2 text-left">Estimation ID</th>
-            <th class="p-2 text-left">Estimation Type</th>
-            <th class="p-2 text-left">Container Number</th>
-            <th class="p-2 text-left">Operator</th>
-            <th class="p-2 text-left">Re-Estimated</th>
-            <th class="p-2 text-left">Created On</th>
-            <th class="p-2 text-left">Created By</th>
-            <th class="p-2 text-left">Last Updated On</th>
-            <th class="p-2 text-left">Last Updated By</th>
-            <th class="p-2 text-left">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="border-t" *ngFor="let item of estimationList">
-            <td class="p-2"><input type="checkbox" /></td>
-            <td class="p-2 text-blue-600 underline cursor-pointer">64574848943</td>
-            <td class="p-2">Box</td>
-            <td class="p-2">4534553453</td>
-            <td class="p-2">MSK</td>
-            <td class="p-2">Yes</td>
-            <td class="p-2 whitespace-nowrap">14 Feb 2025<br>13:09</td>
-            <td class="p-2">John Doe</td>
-            <td class="p-2 whitespace-nowrap">15 Feb 2025<br>13:09</td>
-            <td class="p-2">John Doe</td>
-            <td class="p-2">
-              <img src="assets/icons/delete.svg" class="w-4 h-4 cursor-pointer" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  
-    <!-- ✅ Pagination -->
-    <div class="flex items-center justify-center gap-1 mt-3 text-xs">
-      <button class="px-1 py-0.5 border rounded text-gray-600">&laquo;</button>
-      <button class="px-2 py-0.5 border rounded bg-gray-200">1</button>
-      <button class="px-2 py-0.5 border rounded">2</button>
-      <button class="px-2 py-0.5 border rounded">3</button>
-      <button class="px-2 py-0.5 border rounded">4</button>
-      <button class="px-2 py-0.5 border rounded">5</button>
-      <span>...</span>
-      <button class="px-2 py-0.5 border rounded">10</button>
-      <button class="px-1 py-0.5 border rounded text-gray-600">&raquo;</button>
+  <h2 class="text-700-title">Pending Estimations</h2>
+  <!-- ✅ Filters Row -->
+  <div class="border border-border-grey pt-2 px-2 mb-2">
+    <div class="flex flex-wrap gap-2 text-400">
+      <input type="text" placeholder="Search" class="textbox-150" />
+      <select class="textbox-150 text-gray-500">
+        <option>Estimation Status</option>
+      </select>
+      <select class="textbox-150 text-gray-500">
+        <option>Estimation Type</option>
+      </select>
+      <select class="textbox-150 text-gray-500">
+        <option>Operators</option>
+      </select>
     </div>
   </div>
-  
+
+  <!-- ✅ Toolbar: Pagination + Actions -->
+  <div class="border border-border-grey pt-2 px-2 mb-2">
+    <div class="flex justify-between items-center flex-wrap gap-4">
+      <!-- Show Records Dropdown -->
+      <div class="flex items-center gap-2 text-400 mb-0">
+        <label>Show</label>
+        <select class="border border-gray-300 rounded px-2 py-1 w-16">
+          <option>10</option>
+          <option>25</option>
+        </select>
+        <span>Records per Page</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 ml-auto text-400">
+        <button class="btn-cancel">Cancel</button>
+        <button class="btn-cancel">Delete</button>
+        <button class="btn-warning">Do Not Repair</button>
+        <button class="btn-add">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Table -->
+  <div class="overflow-auto">
+    <table
+      class="min-w-full text-400 mb-1 border border-border-grey border-collapse"
+    >
+      <thead class="bg-bg-grey text-center">
+        <tr>
+          <th class="p-2 border-r border-white"><input type="checkbox" /></th>
+          <th class="p-2 border-r border-white">Estimation ID</th>
+          <th class="p-2 border-r border-white">Estimation Type</th>
+          <th class="p-2 border-r border-white">Container Number</th>
+          <th class="p-2 border-r border-white">Operator</th>
+          <th class="p-2 border-r border-white">Re-Estimated</th>
+          <th class="p-2 border-r border-white">Created On</th>
+          <th class="p-2 border-r border-white">Created By</th>
+          <th class="p-2 border-r border-white">Last Updated On</th>
+          <th class="p-2 border-r border-white">Last Updated By</th>
+          <th class="p-2">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t text-center" *ngFor="let item of estimationList">
+          <td class="p-2"><input type="checkbox" /></td>
+          <td class="p-2 text-text-blue underline cursor-pointer text-left">
+            64574848943
+          </td>
+          <td class="p-2">Box</td>
+          <td class="p-2">4534553453</td>
+          <td class="p-2">MSK</td>
+          <td class="p-2">Yes</td>
+          <td class="p-2 whitespace-nowrap">14 Feb 2025<br />13:09</td>
+          <td class="p-2">John Doe</td>
+          <td class="p-2 whitespace-nowrap">15 Feb 2025<br />13:09</td>
+          <td class="p-2">John Doe</td>
+          <td class="p-2">
+            <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- ✅ Pagination -->
+<app-pagination></app-pagination>

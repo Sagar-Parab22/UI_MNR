@@ -1,48 +1,59 @@
-<div class="flex items-center justify-center gap-8 text-sm text-gray-800 mb-4">
+<div class="flex items-center justify-center gap-8 text-400">
   <label class="inline-flex items-center gap-2">
-    <input type="radio" name="orderType" value="work" [(ngModel)]="selectedOrderType"
-      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500" />
+    <input
+      type="radio"
+      name="orderType"
+      value="work"
+      [(ngModel)]="selectedOrderType"
+      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500"
+    />
     <span>Work Order</span>
   </label>
 
   <label class="inline-flex items-center gap-2">
-    <input type="radio" name="orderType" value="job" [(ngModel)]="selectedOrderType"
-      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500" />
+    <input
+      type="radio"
+      name="orderType"
+      value="job"
+      [(ngModel)]="selectedOrderType"
+      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500"
+    />
     <span>Job Order</span>
   </label>
 </div>
 
-
-
 <app-work-order *ngIf="selectedOrderType === 'work'"></app-work-order>
 <app-job-order *ngIf="selectedOrderType === 'job'"></app-job-order>
-
-<div class="border rounded-md overflow-x-auto">
+<div class="py-2"></div>
+<div class="border border-border-grey overflow-x-auto">
   <ng-container *ngIf="!updateJobOrderFlag">
-
-    <h3 class="bg-gray-100 px-4 py-2 font-semibold border-b border-gray-300">Repair Materials</h3>
+    <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
 
     <!-- Materials Table -->
-    <table class="w-full text-sm text-left">
-      <thead class="bg-purple-800 text-white">
+    <table class="w-full text-left">
+      <thead class="bg-purple-800 text-700 text-white">
         <tr>
-          <th class="px-3 py-2">Mode</th>
-          <th class="px-3 py-2">Mode + Code Description</th>
-          <th class="px-3 py-2">Part Code</th>
-          <th class="px-3 py-2">Part Description</th>
-          <th class="px-3 py-2">Refrigerant?</th>
-          <th class="px-3 py-2">Reserved Qty</th>
-          <th class="px-3 py-2">Issuance Remark</th>
-          <th class="px-3 py-2">Issuance Qty</th>
-          <th class="px-3 py-2">Consumed Qty</th>
-          <th class="px-3 py-2">Remark</th>
+          <th class="px-3 py-2 border-r border-white">Mode</th>
+          <th class="px-3 py-2 border-r border-white">
+            Mode + Code Description
+          </th>
+          <th class="px-3 py-2 border-r border-white">Part Code</th>
+          <th class="px-3 py-2 border-r border-white">Part Description</th>
+          <th class="px-3 py-2 border-r border-white">Refrigerant?</th>
+          <th class="px-3 py-2 border-r border-white">Reserved Qty</th>
+          <th class="px-3 py-2 border-r border-white">Issuance Remark</th>
+          <th class="px-3 py-2 border-r border-white">Issuance Qty</th>
+          <th class="px-3 py-2 border-r border-white">Consumed Qty</th>
+          <th class="px-3 py-2 border-r border-white">Remark</th>
           <th class="px-3 py-2">Action</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="border-b">
-          <td class="px-3 py-2">03-5121</td>
-          <td class="px-3 py-2">Door Panel - Replace – 1954x943x2.0 mm (For 8'6" containers)</td>
+        <tr class="border-b border-border-grey text-400">
+          <td class="px-3 py-2 whitespace-nowrap">03-5121</td>
+          <td class="px-3 py-2">
+            Door Panel - Replace – 1954x943x2.0 mm (For 8'6" containers)
+          </td>
           <td class="px-3 py-2">DRYDOO RRH 8'6 MRP</td>
           <td class="px-3 py-2">DRYDOO RRH 8'6 MRP</td>
           <td class="px-3 py-2">No</td>
@@ -50,58 +61,78 @@
           <td class="px-3 py-2">0</td>
           <td class="px-3 py-2">0</td>
           <td class="px-3 py-2">0</td>
-          <td class="px-3 py-2">Lorem ipsum</td>
+          <td class="px-3 py-2 whitespace-nowrap">Lorem ipsum</td>
           <td class="px-3 py-2 text-center">
-            <img src="assets/icons/edit.svg" alt="Edit" class="w-4 h-4 mx-auto cursor-pointer" />
+            <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
           </td>
         </tr>
       </tbody>
+
+      <!-- Totals Row -->
+      <tfoot>
+        <tr class="bg-purple-50 text-400 text-right">
+          <td colspan="6"></td>
+          <!-- Skip first 6 columns -->
+          <td class="px-3 py-2">Total</td>
+          <!-- Issuance Remark col -->
+          <td class="px-3 py-2">0</td>
+          <!-- Issuance Qty col -->
+          <td class="px-3 py-2">0</td>
+          <!-- Consumed Qty col -->
+          <td colspan="2"></td>
+          <!-- Remaining columns -->
+        </tr>
+      </tfoot>
     </table>
-
-    <!-- Totals Row -->
-    <div class="bg-purple-50 flex justify-end text-sm text-gray-700 border-t">
-      <div class="w-full flex justify-end space-x-4 px-4 py-2">
-        <div class="font-medium">Total</div>
-        <div>0</div>
-        <div>0</div>
-      </div>
-    </div>
-
-    <!-- Form Section -->
-    <div class="p-4 grid md:grid-cols-2 gap-4">
-      <div>
-        <label class="block mb-1 text-sm font-medium">Assign the Work Order to Foreman -</label>
-        <select class="w-full border border-gray-300 rounded px-3 py-1">
-          <option>Select</option>
-        </select>
-      </div>
-      <div>
-        <label class="block mb-1 text-sm font-medium">Remarks (if any)</label>
-        <textarea rows="3" class="w-full border border-gray-300 rounded px-3 py-1"></textarea>
-      </div>
-    </div>
   </ng-container>
-  <ng-container *ngIf=" selectedOrderType === 'job' &&  updateJobOrderFlag">
-    <app-job-order-list [showReassignPanel]="reAssignFlag"></app-job-order-list>
-    <!-- <app-job-order-reassign></app-job-order-reassign> -->
-  </ng-container>
-
-  <!-- Footer Actions -->
-  <div class="flex justify-between items-center px-4 py-3 border-t">
-    <button class="px-4 py-1 bg-gray-200 text-black rounded">Print</button>
-    <ng-container *ngIf="selectedOrderType === 'work'">
-      <div class="space-x-2">
-        <button class="px-4 py-1 bg-gray-400 text-white rounded">Delete Work Order</button>
-        <button class="px-4 py-1 bg-blue-600 text-white rounded">Update WO</button>
-      </div>
-    </ng-container>
-    <ng-container *ngIf="selectedOrderType === 'job'">
-      <div class="space-x-2">
-        <button class="px-4 py-1 bg-gray-400 text-white rounded">Delete Job Order</button>
-        <button class="px-5 py-2 bg-gray-300 font-semibold rounded" *ngIf="updateJobOrderFlag" (click)="showReAssign()">Re-assign Job
-          Order</button>
-        <button class="px-4 py-1 bg-blue-600 text-white rounded" (click)="updateJobOrder()">Update JO</button>
-      </div>
-    </ng-container>
+</div>
+<!-- Form Section -->
+<div class="p-4 grid md:grid-cols-4 gap-2">
+  <div>
+    <!-- Your label -->
+    <p class="text-400">Assign the Work Order to Foreman -</p>
+    <select class="textbox-180 text-400">
+      <option>Select</option>
+    </select>
   </div>
+  <div>
+    <p class="text-400">Remarks (if any)</p>
+    <textarea
+      rows="3"
+      class="w-full border border-border-grey rounded px-3 py-1 text-400"
+    ></textarea>
+  </div>
+</div>
+<ng-container *ngIf="selectedOrderType === 'job' && updateJobOrderFlag">
+  <app-job-order-list [showReassignPanel]="reAssignFlag"></app-job-order-list>
+  <!-- <app-job-order-reassign></app-job-order-reassign> -->
+</ng-container>
+
+<div class="flex items-center justify-between px-4 py-3">
+  <!-- Left-aligned Print button -->
+  <button class="btn-cancel">Print</button>
+
+  <!-- Right-aligned Actions -->
+  <ng-container *ngIf="selectedOrderType === 'work'">
+    <div class="flex items-center space-x-2">
+      <button class="btn-cancel">Delete Work Order</button>
+      <button class="btn-add text-white">Update WO</button>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="selectedOrderType === 'job'">
+    <div class="flex items-center space-x-2">
+      <button class="btn-cancel">Delete Job Order</button>
+      <button
+        *ngIf="updateJobOrderFlag"
+        class="bg-gray-300 btn-cancel"
+        (click)="showReAssign()"
+      >
+        Re-assign Job Order
+      </button>
+      <button class="btn-add text-white" (click)="updateJobOrder()">
+        Update JO
+      </button>
+    </div>
+  </ng-container>
 </div>

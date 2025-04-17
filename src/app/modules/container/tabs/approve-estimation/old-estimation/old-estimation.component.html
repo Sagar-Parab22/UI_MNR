@@ -1,44 +1,55 @@
 <div class="bg-cyan-100 p-4 rounded-md shadow-sm">
-    <div class="flex justify-between items-center mb-2">
-      <h2 class="text-lg font-semibold">Old Estimations (1)</h2>
-      <button class="text-white bg-black rounded-sm px-2 py-1 hover:bg-gray-700">
-        <span class="text-white font-bold text-lg">&times;</span>
-      </button>
-    </div>
-  
-    <div class="overflow-x-auto">
-      <table class="min-w-full border-collapse text-sm">
-        <thead>
-          <tr class="bg-cyan-500 text-white">
-            <th class="px-4 py-2 text-left">Estimation ID</th>
-            <th class="px-4 py-2 text-left">Created on & by</th>
-            <th class="px-4 py-2 text-left">Last Edited on & by</th>
-            <th class="px-4 py-2 text-left">Est. Type</th>
-            <th class="px-4 py-2 text-left">EIR No.</th>
-            <th class="px-4 py-2 text-left">Currency By Operator</th>
-            <th class="px-4 py-2 text-left">Material Charges Operator A/c</th>
-            <th class="px-4 py-2 text-left">Labour Charges Operator A/c</th>
-            <th class="px-4 py-2 text-left">Total Charges (Material + Labour)</th>
-            <th class="px-4 py-2 text-left">Material Charges 3rd Party A/c</th>
-            <th class="px-4 py-2 text-left">Labour Charges 3rd Party A/c</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="text-gray-800 border-t" *ngFor="let estimation of oldEstimations">
-            <td class="px-4 py-2">{{ estimation.estimationId }}</td>
-            <td class="px-4 py-2">{{ estimation.createdOn }}<br />{{ estimation.createdBy }}</td>
-            <td class="px-4 py-2">{{ estimation.lastEditedOn }}<br />{{ estimation.lastEditedBy }}</td>
-            <td class="px-4 py-2">{{ estimation.estType }}</td>
-            <td class="px-4 py-2">{{ estimation.eirNo }}</td>
-            <td class="px-4 py-2">{{ estimation.currency }}</td>
-            <td class="px-4 py-2">{{ estimation.materialChargesOperator }}</td>
-            <td class="px-4 py-2">{{ estimation.labourChargesOperator }}</td>
-            <td class="px-4 py-2">{{ estimation.totalChargesOperator }}</td>
-            <td class="px-4 py-2">{{ estimation.materialCharges3rdParty }}</td>
-            <td class="px-4 py-2">{{ estimation.labourCharges3rdParty }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="flex justify-between items-center mb-2">
+    <h2 class="text-700">Old Estimations (1)</h2>
+    <button class="text-white bg-black p-1">
+      <nz-icon nzType="close-circle" nzTheme="fill" />
+    </button>
   </div>
-  
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-border-grey">
+      <thead>
+        <tr class="bg-cyan-500 text-white text-700 text-center">
+          <th class="px-4 py-2 border-r border-white">Estimation ID</th>
+          <th class="px-4 py-2 border-r border-white">Created on & by</th>
+          <th class="px-4 py-2 border-r border-white">Last Edited on & by</th>
+          <th class="px-4 py-2 border-r border-white">Est. Type</th>
+          <th class="px-4 py-2 border-r border-white">EIR No.</th>
+          <th class="px-4 py-2 border-r border-white">Currency By Operator</th>
+          <th class="px-4 py-2 border-r border-white">
+            Material Charges Operator A/c
+          </th>
+          <th class="px-4 py-2 border-r border-white">
+            Labour Charges Operator A/c
+          </th>
+          <th class="px-4 py-2 border-r border-white">
+            Total Charges (Material + Labour)
+          </th>
+          <th class="px-4 py-2 border-r border-white">
+            Material Charges 3rd Party A/c
+          </th>
+          <th class="px-4 py-2">Labour Charges 3rd Party A/c</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="text-400 border-t" *ngFor="let estimation of oldEstimations">
+          <td class="px-4 py-2">{{ estimation.estimationId }}</td>
+          <td class="px-4 py-2">
+            {{ estimation.createdOn }}<br />{{ estimation.createdBy }}
+          </td>
+          <td class="px-4 py-2">
+            {{ estimation.lastEditedOn }}<br />{{ estimation.lastEditedBy }}
+          </td>
+          <td class="px-4 py-2">{{ estimation.estType }}</td>
+          <td class="px-4 py-2">{{ estimation.eirNo }}</td>
+          <td class="px-4 py-2">{{ estimation.currency }}</td>
+          <td class="px-4 py-2">{{ estimation.materialChargesOperator }}</td>
+          <td class="px-4 py-2">{{ estimation.labourChargesOperator }}</td>
+          <td class="px-4 py-2">{{ estimation.totalChargesOperator }}</td>
+          <td class="px-4 py-2">{{ estimation.materialCharges3rdParty }}</td>
+          <td class="px-4 py-2">{{ estimation.labourCharges3rdParty }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

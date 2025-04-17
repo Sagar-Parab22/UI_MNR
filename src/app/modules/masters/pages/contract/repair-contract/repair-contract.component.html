@@ -2,87 +2,92 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400 text-text-blue mb-2">
-    <a href="#" (click)="goBack($event)" class="hover:underline">Back</a> &gt;&gt;
+    <a href="#" (click)="goBack($event)" class="hover:underline">Back</a>
+    &gt;&gt;
     <span class="text-400">New Repair Code Contract</span>
+    <div class="text-400-breadcrumb">
+      <a href="#" class="text-text-blue hover:underline">Back</a> &gt;&gt;
+      <span>New Repair Code Contract</span>
+    </div>
   </div>
-</div>
-<!-- Bordered Form Section -->
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
-    <h2 class="text-700-title py-2">Repair Code Contract</h2>
-  </div>
+  <!-- Bordered Form Section -->
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
+      <h2 class="text-700-title py-2">Repair Code Contract</h2>
+    </div>
 
-  <!-- First Row -->
-  <div class="flex flex-row py-2">
-    <div class="w-[25%]">
-      <label class="text-400 block mb-2">Contract Code</label>
-      <input type="text" class="textbox-180 text-400" />
+    <!-- First Row -->
+    <div class="flex flex-row py-2">
+      <div class="w-[25%]">
+        <label class="text-400 block">Contract Code</label>
+        <input type="text" class="textbox-180 text-400" />
+      </div>
+      <div class="w-[50%]">
+        <label class="text-400 block">Contract Name</label>
+        <input type="text" class="textbox-420" />
+      </div>
+      <div class="w-[25%]">
+        <label class="text-400 block">Operator Code</label>
+        <input type="text" class="textbox-180" />
+      </div>
     </div>
-    <div class="w-[50%]">
-      <label class="text-400 block mb-2">Contract Name</label>
-      <input type="text" class="textbox-420" />
-    </div>
-    <div class="w-[25%]">
-      <label class="text-400 block mb-2">Operator Code</label>
-      <input type="text" class="textbox-180" />
-    </div>
-  </div>
 
-  <!-- Second Row -->
-  <div class="flex flex-row py-2">
-    <div class="w-[25%]">
-      <label class="text-400 block mb-2">Contract Valid From</label>
-      <input
-        type="datetime-local"
-        class="border border-border-grey text-400 textbox-180"
-        formControlName="contractValidFrom"
-      />
-    </div>
-    <div class="w-[25%]">
-      <label class="text-400 block mb-2">Contract Valid Till</label>
-      <input
-        type="datetime-local"
-        class="border border-border-grey text-400 textbox-180"
-        formControlName="contractValidTill"
-      />
-    </div>
-  </div>
-
-  <!-- Third Row: File Upload -->
-  <div class="flex flex-row py-2">
-    <div class="w-[50%]">
-      <label class="text-400 block mb-2">Select File</label>
-      <div class="flex items-center gap-2">
-        <!-- Display selected file name -->
+    <!-- Second Row -->
+    <div class="flex flex-row py-2">
+      <div class="w-[25%]">
+        <label class="text-400 block">Contract Valid From</label>
         <input
-          type="text"
-          class="textbox-420"
-          [value]="selectedFileName"
-          readonly
+          type="datetime-local"
+          class="border border-border-grey text-400 textbox-180"
+          formControlName="contractValidFrom"
         />
-
-        <!-- Browse button -->
-        <button type="button" class="btn-add" (click)="triggerFileInput()">
-          Browse
-        </button>
-
-        <!-- Hidden file input -->
+      </div>
+      <div class="w-[25%]">
+        <label class="text-400 block">Contract Valid Till</label>
         <input
-          #fileInput
-          type="file"
-          class="hidden"
-          (change)="handleFileInput($event)"
+          type="datetime-local"
+          class="border border-border-grey text-400 textbox-180"
+          formControlName="contractValidTill"
         />
       </div>
     </div>
-  </div>
-</div>
 
-<!-- Buttons Outside but Aligned -->
-<div class="flex justify-between mt-4 px-4">
-  <button class="btn-cancel">Reset</button>
-  <button class="btn-add">Upload</button>
+    <!-- Third Row: File Upload -->
+    <div class="flex flex-row py-2">
+      <div class="w-[50%]">
+        <label class="text-400 block">Select File</label>
+        <div class="flex items-center gap-2">
+          <!-- Display selected file name -->
+          <input
+            type="text"
+            class="textbox-420"
+            [value]="selectedFileName"
+            readonly
+          />
+
+          <!-- Browse button -->
+          <button type="button" class="btn-add" (click)="triggerFileInput()">
+            Browse
+          </button>
+
+          <!-- Hidden file input -->
+          <input
+            #fileInput
+            type="file"
+            class="hidden"
+            (change)="handleFileInput($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons Outside but Aligned -->
+  <div class="flex justify-between mt-4 px-4">
+    <button class="btn-cancel">Reset</button>
+    <button class="btn-add">Upload</button>
+  </div>
 </div>

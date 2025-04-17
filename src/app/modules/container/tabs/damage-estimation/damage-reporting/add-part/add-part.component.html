@@ -1,34 +1,41 @@
 <div>
-    <div class="grid grid-cols-4 gap-4">
-      <!-- Damage Mode -->
-      <div>
-        <label class="block text-gray-700 font-medium mb-1">Damage Mode</label>
-        <select class="border border-gray-300 px-2 py-1 rounded w-full">
-          <option>Select</option>
-        </select>
+  <div class="grid grid-cols-4 gap-4">
+    <!-- Damage Mode -->
+    <div>
+      <label class="block text-400">Damage Mode</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+
+    <!-- Material Qty and Max Qty -->
+    <div class="flex gap-2">
+      <!-- Material Qty -->
+      <div class="w-[25%]">
+        <label class="block text-400">Material Qty</label>
+        <input type="number" class="textbox-150 w-full" value="0" />
       </div>
-  
-      <!-- Material Qty and Max Qty -->
-      <div>
-        <label class="block text-gray-700 font-medium mb-1">Material Qty / Max Qty</label>
-        <div class="flex gap-1">
-          <input type="number" class="w-1/2 border border-gray-300 px-2 py-1 rounded" value="0" />
-          <input type="number" class="w-1/2 border border-gray-300 px-2 py-1 rounded" value="0" />
-        </div>
-      </div>
-  
-      <!-- Repair Type -->
-      <div>
-        <label class="block text-gray-700 font-medium mb-1">Repair Type</label>
-        <select class="border border-gray-300 px-2 py-1 rounded w-full">
-          <option>Select</option>
-        </select>
+
+      <!-- Max Qty -->
+      <div class="w-[25%]">
+        <label class="block text-400">Max Qty</label>
+        <input type="number" class="textbox-150 w-full" value="0" />
       </div>
     </div>
-  
-    <!-- Close Button -->
-    <button class="absolute top-2 right-2 w-5 h-5 bg-gray-800 text-white rounded-sm text-xs leading-none">
-      ✖
-    </button>
+
+    <!-- Repair Type -->
+    <div>
+      <label class="block text-400">Repair Type</label>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
   </div>
-  
+
+  <!-- Close Button -->
+  <button
+    class="absolute top-2 right-2 w-5 h-5 bg-gray-800 text-white rounded-sm text-xs leading-none"
+  >
+    ✖
+  </button>
+</div>
