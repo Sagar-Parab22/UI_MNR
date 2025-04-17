@@ -1,39 +1,10 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400 text-text-blue mb-2">
-    <a href="#" (click)="goBack($event)" class="hover:underline">Back</a>
-    &gt;&gt;
+    <a href="#" class="hover:underline">Back</a> &gt;&gt;
     <span class="text-400">New Parts Contract</span>
-    <div class="text-400-breadcrumb">
-      <a href="#" class="text-text-blue hover:underline">Back</a> &gt;&gt;
-      <span>New Parts Contract</span>
-    </div>
   </div>
-
-  <div class="w-full border border-border-grey p-4 bg-white">
-    <!-- Header -->
-    <div
-      class="flex items-center justify-between border-b border-border-grey mb-4"
-    >
-      <!-- Header with title and dropdown toggle -->
-      <h2 class="text-700-title py-2">Parts Contract</h2>
-    </div>
-
-    <!-- First Row -->
-    <div class="flex flex-row py-2">
-      <div class="w-[25%]">
-        <label class="text-400 block">Contract Code </label>
-        <select class="textbox-180 w-[200px] text-400">
-          <option>All</option>
-        </select>
-      </div>
-      <div class="w-[50%]">
-        <label class="text-400 block">Contract Name </label>
-        <div class="text-400-breadcrumb">
-          <a href="#" class="text-text-blue hover:underline">Back</a> &gt;&gt;
-          <span>New Parts Contract</span>
-        </div>
-      </div>
+</div>
 
       <div class="w-full border border-border-grey p-4 bg-white">
         <!-- Header -->
@@ -44,104 +15,63 @@
           <h2 class="text-700-title py-2">Parts Contract</h2>
         </div>
 
-        <!-- First Row -->
-        <div class="flex flex-row py-2">
-          <div class="w-[25%]">
-            <label class="text-400 block">Contract Code </label>
-            <select class="textbox-180 w-[200px] text-400">
-              <option>All</option>
-            </select>
-          </div>
-          <div class="w-[50%]">
-            <label class="text-400 block">Contract Name </label>
-            <input
-              type="text"
-              class="textbox-420 bg-bg-grey border border-btn-cancel-border"
-              disabled
-            />
-          </div>
-          <div class="w-[25%]">
-            <label class="text-400 block">Operator Code </label>
-            <input
-              type="text"
-              class="textbox-180 bg-bg-grey border border-btn-cancel-border"
-              disabled
-            />
-          </div>
-        </div>
+  <!-- First Row -->
+  <div class="flex flex-row py-2">
+    <div class="w-[25%]">
+      <label class="text-400 block mb-2">Contract Code </label>
+      <select class="textbox-180 w-[200px] text-400">
+        <option>All</option>
+      </select>
+    </div>
+    <div class="w-[50%]">
+      <label class="text-400 block mb-2">Contract Name </label>
+      <input
+        type="text"
+        class="textbox-420 bg-bg-grey border border-btn-cancel-border"
+        disabled
+      />
+    </div>
+    <div class="w-[25%]">
+      <label class="text-400 block mb-2">Operator Code </label>
+      <input
+        type="text"
+        class="textbox-180 bg-bg-grey border border-btn-cancel-border"
+        disabled
+      />
+    </div>
+  </div>
 
-        <!-- Second Row -->
-        <div class="flex flex-row py-2">
-          <div class="w-[25%]">
-            <label class="text-400 block">Contract Valid From</label>
-            <input
-              type="datetime-local"
-              class="border border-border-grey text-400 textbox-180"
-              formControlName="contractValidFrom"
-            />
-          </div>
-          <div class="w-[25%]">
-            <label class="text-400 block">Contract Valid Till</label>
-            <input
-              type="datetime-local"
-              class="border border-border-grey text-400 textbox-180"
-              formControlName="contractValidTill"
-            />
-          </div>
-        </div>
-        <!-- Third Row: File Upload -->
-        <div class="flex flex-row py-2">
-          <div class="w-[50%]">
-            <label class="text-400 block">Select File</label>
-            <div class="flex items-center gap-2">
-              <!-- Display selected file name -->
-              <input
-                type="text"
-                class="textbox-420 bg-bg-grey border border-btn-cancel-border"
-                disabled
-              />
-            </div>
-            <div class="w-[25%]">
-              <label class="text-400 block">Operator Code </label>
-              <input
-                type="text"
-                class="textbox-180 bg-bg-grey border border-btn-cancel-border"
-                disabled
-              />
-            </div>
-          </div>
-
-          <!-- Second Row -->
-          <div class="flex flex-row py-2">
-            <div class="w-[25%]">
-              <label class="text-400 block">Contract Valid From</label>
-              <input
-                type="datetime-local"
-                class="border border-border-grey text-400 textbox-180"
-                formControlName="contractValidFrom"
-              />
-            </div>
-            <div class="w-[25%]">
-              <label class="text-400 block">Contract Valid Till</label>
-              <input
-                type="datetime-local"
-                class="border border-border-grey text-400 textbox-180"
-                formControlName="contractValidTill"
-              />
-            </div>
-          </div>
-          <!-- Third Row: File Upload -->
-          <div class="flex flex-row py-2">
-            <div class="w-[50%]">
-              <label class="text-400 block">Select File</label>
-              <div class="flex items-center gap-2">
-                <!-- Display selected file name -->
-                <input
-                  type="text"
-                  class="textbox-420"
-                  [value]="selectedFileName"
-                  readonly
-                />
+  <!-- Second Row -->
+  <div class="flex flex-row py-2">
+    <div class="w-[25%]">
+      <label class="text-400 block mb-2">Contract Valid From</label>
+      <input
+        type="datetime-local"
+        class="border border-border-grey text-400 textbox-180"
+        formControlName="contractValidFrom"
+      />
+    </div>
+    <div class="w-[25%]">
+      <label class="text-400 block mb-2">Contract Valid Till</label>
+      <input
+        type="datetime-local"
+        class="border border-border-grey text-400 textbox-180"
+        formControlName="contractValidTill"
+      />
+    </div>
+  </div>
+  <!-- Third Row: File Upload -->
+  <div class="flex flex-row py-2">
+    <div class="w-[50%]">
+      <label class="text-400 block mb-2">Select File</label>
+      <div class="flex items-center gap-2">
+        <!-- Display selected file name -->
+        <input
+          type="text"
+          class="textbox-420"
+          [value]="selectedFileName"
+          readonly
+        />
 
                 <!-- Browse button -->
                 <button
