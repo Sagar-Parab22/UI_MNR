@@ -29,74 +29,148 @@
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Contract Name </label>
-        <input
-          type="text"
-          class="textbox-420 bg-bg-grey border border-btn-cancel-border"
-          disabled
-        />
+        <div class="text-400-breadcrumb">
+          <a href="#" class="text-text-blue hover:underline">Back</a> &gt;&gt;
+          <span>New Hours Contract</span>
+        </div>
       </div>
-      <div class="w-[25%]">
-        <label class="text-400 block">Operator Code </label>
-        <input
-          type="text"
-          class="textbox-180 bg-bg-grey border border-btn-cancel-border"
-          disabled
-        />
-      </div>
-    </div>
 
-    <!-- Second Row -->
-    <div class="flex flex-row py-2">
-      <div class="w-[25%]">
-        <label class="text-400 block">Contract Valid From</label>
-        <input
-          type="datetime-local"
-          class="border border-border-grey text-400 textbox-180"
-          formControlName="contractValidFrom"
-        />
-      </div>
-      <div class="w-[25%]">
-        <label class="text-400 block">Contract Valid Till</label>
-        <input
-          type="datetime-local"
-          class="border border-border-grey text-400 textbox-180"
-          formControlName="contractValidTill"
-        />
-      </div>
-    </div>
+      <div class="w-full border border-border-grey p-4 bg-white">
+        <!-- Header -->
+        <div
+          class="flex items-center justify-between border-b border-border-grey mb-4"
+        >
+          <!-- Header with title and dropdown toggle -->
+          <h2 class="text-700-title py-2">Hours Contract</h2>
+        </div>
 
-    <!-- Third Row: File Upload -->
-    <div class="flex flex-row py-2">
-      <div class="w-[50%]">
-        <label class="text-400 block">Select File</label>
-        <div class="flex items-center gap-2">
-          <!-- Display selected file name -->
-          <input
-            type="text"
-            class="textbox-420"
-            [value]="selectedFileName"
-            readonly
-          />
+        <!-- First Row -->
+        <div class="flex flex-row py-2">
+          <div class="w-[25%]">
+            <label class="text-400 block">Contract Code </label>
+            <select class="textbox-180 w-[200px] text-400">
+              <option>All</option>
+            </select>
+          </div>
+          <div class="w-[50%]">
+            <label class="text-400 block">Contract Name </label>
+            <input
+              type="text"
+              class="textbox-420 bg-bg-grey border border-btn-cancel-border"
+              disabled
+            />
+          </div>
+          <div class="w-[25%]">
+            <label class="text-400 block">Operator Code </label>
+            <input
+              type="text"
+              class="textbox-180 bg-bg-grey border border-btn-cancel-border"
+              disabled
+            />
+          </div>
+        </div>
 
-          <!-- Browse button -->
-          <button type="button" class="btn-add" (click)="triggerFileInput()">
-            Browse
-          </button>
+        <!-- Second Row -->
+        <div class="flex flex-row py-2">
+          <div class="w-[25%]">
+            <label class="text-400 block">Contract Valid From</label>
+            <input
+              type="datetime-local"
+              class="border border-border-grey text-400 textbox-180"
+              formControlName="contractValidFrom"
+            />
+          </div>
+          <div class="w-[25%]">
+            <label class="text-400 block">Contract Valid Till</label>
+            <input
+              type="datetime-local"
+              class="border border-border-grey text-400 textbox-180"
+              formControlName="contractValidTill"
+            />
+          </div>
+        </div>
 
-          <!-- Hidden file input -->
-          <input
-            #fileInput
-            type="file"
-            class="hidden"
-            (change)="handleFileInput($event)"
-          />
+        <!-- Third Row: File Upload -->
+        <div class="flex flex-row py-2">
+          <div class="w-[50%]">
+            <label class="text-400 block">Select File</label>
+            <div class="flex items-center gap-2">
+              <!-- Display selected file name -->
+              <input
+                type="text"
+                class="textbox-420 bg-bg-grey border border-btn-cancel-border"
+                disabled
+              />
+            </div>
+            <div class="w-[25%]">
+              <label class="text-400 block">Operator Code </label>
+              <input
+                type="text"
+                class="textbox-180 bg-bg-grey border border-btn-cancel-border"
+                disabled
+              />
+            </div>
+          </div>
+
+          <!-- Second Row -->
+          <div class="flex flex-row py-2">
+            <div class="w-[25%]">
+              <label class="text-400 block">Contract Valid From</label>
+              <input
+                type="datetime-local"
+                class="border border-border-grey text-400 textbox-180"
+                formControlName="contractValidFrom"
+              />
+            </div>
+            <div class="w-[25%]">
+              <label class="text-400 block">Contract Valid Till</label>
+              <input
+                type="datetime-local"
+                class="border border-border-grey text-400 textbox-180"
+                formControlName="contractValidTill"
+              />
+            </div>
+          </div>
+
+          <!-- Third Row: File Upload -->
+          <div class="flex flex-row py-2">
+            <div class="w-[50%]">
+              <label class="text-400 block">Select File</label>
+              <div class="flex items-center gap-2">
+                <!-- Display selected file name -->
+                <input
+                  type="text"
+                  class="textbox-420"
+                  [value]="selectedFileName"
+                  readonly
+                />
+
+                <!-- Browse button -->
+                <button
+                  type="button"
+                  class="btn-add"
+                  (click)="triggerFileInput()"
+                >
+                  Browse
+                </button>
+
+                <!-- Hidden file input -->
+                <input
+                  #fileInput
+                  type="file"
+                  class="hidden"
+                  (change)="handleFileInput($event)"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Footer Buttons -->
+        <div class="flex justify-between mt-4 px-4">
+          <button class="btn-cancel">Reset</button>
+          <button class="btn-add">Upload</button>
         </div>
       </div>
     </div>
-  </div>
-  <!-- Footer Buttons -->
-  <div class="flex justify-between mt-4 px-4">
-    <button class="btn-cancel">Reset</button>
-    <button class="btn-add">Upload</button>
   </div>
 </div>
