@@ -8,6 +8,7 @@
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
         nzTheme="outline"
+        class="up-down-circle"
       />
     </button>
   </div>
@@ -91,7 +92,7 @@
       </button>
       <button
         type="button"
-        class="btn-add transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        class="btn-add"
         (click)="onSubmit()"
         [disabled]="componentForm.invalid || isSubmitting"
       >

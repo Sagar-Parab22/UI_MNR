@@ -1,82 +1,113 @@
-<div class="border border-gray-300 rounded-md shadow-sm p-4 w-full">
-    <!-- Header -->
-    <div class="flex justify-between items-center border-b border-gray-300 pb-2 mb-4">
-        <h2 class="text-sm font-semibold text-gray-800">Add Repair Staff
-        </h2>
-        <button (click)="togglePanel()" class="p-1">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300"
-                [ngClass]="{ 'rotate-180': isPanelOpen, 'rotate-0': !isPanelOpen }" viewBox="0 0 20 20"
-                fill="currentColor">
-                <path fill-rule="evenodd"
-                    d="M5.23 7.21a.75.75 0 011.06-.02L10 10.585l3.71-3.396a.75.75 0 111.06 1.06l-4.24 3.884a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01.02-1.06z"
-                    clip-rule="evenodd" />
-            </svg>
-        </button>
-    </div>
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <h2 class="text-700-title">Add Repair Staff</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+        class="up-down-circle"
+      />
+    </button>
+  </div>
 
-    <!-- Form Grid -->
-    <div [ngClass]="{
-        'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
-        'max-h-[500px] opacity-100 overflow-visible': isPanelOpen
-      }" class="transition-all duration-500 ease-in-out px-4">
-        <div *ngIf="isPanelOpen" class="p-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <!-- Repair Material Code -->
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Repair Staff Code
-                    </label>
-                    <input type="text"
-                        class="w-full border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
-                </div>
-
-                <!-- Repair Material Name -->
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Repair Staff Name
-                    </label>
-                    <input type="text"
-                        class="w-full border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
-                </div>
-
-                <!-- Currency Dropdown -->
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Staff Category
-                    </label>
-                    <select
-                        class="w-full border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
-                        <option>Select</option>
-                    </select>
-                </div>
-
-                <!-- Cost/Amount -->
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Staff Skill Level
-                    </label>
-                    <input type="number"
-                        class="w-full border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
-                </div>
+  <!-- Toggle Content -->
+  <div
+    [ngClass]="{
+      'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
+      'max-h-[1000px] opacity-100 overflow-visible': isPanelOpen
+    }"
+    class="transition-all duration-500 ease-in-out px-4"
+  >
+    <!-- Form Content -->
+    <div *ngIf="isPanelOpen">
+      <form [formGroup]="repairStaffForm" (ngSubmit)="onSubmit()">
+        <div class="flex w-full items-start gap-4">
+          <!-- Column 1: Code & Active -->
+          <div class="flex flex-col gap-2 w-[25%]">
+            <div>
+              <label class="text-400 block">Repair Staff Code</label>
+              <input
+                type="text"
+                class="textbox-180 text-400"
+                formControlName="staffCode"
+              />
             </div>
 
-            <!-- Active radio buttons -->
-            <div class="mt-4">
-                <label class="block text-xs font-semibold mb-1">Active</label>
-                <div class="flex items-center space-x-4 text-sm">
-                    <label class="inline-flex items-center space-x-1">
-                        <input type="radio" name="active" class="accent-blue-600" checked />
-                        <span>Yes</span>
-                    </label>
-                    <label class="inline-flex items-center space-x-1">
-                        <input type="radio" name="active" class="accent-blue-600" />
-                        <span>No</span>
-                    </label>
-                </div>
+            <div>
+              <label class="text-400 block">Active</label>
+              <div class="flex items-center pt-[5px]">
+                <label class="text-400 flex items-center gap-1 mr-4">
+                  <input
+                    type="radio"
+                    formControlName="active"
+                    value="yes"
+                    checked
+                  />
+                  Yes
+                </label>
+                <label class="text-400 flex items-center gap-1">
+                  <input type="radio" formControlName="active" value="no" />
+                  No
+                </label>
+              </div>
             </div>
+          </div>
 
-            <!-- Action buttons -->
-            <div class="flex justify-between items-center mt-6">
-                <button
-                    class="px-4 py-1 rounded bg-gray-300 text-sm text-black shadow-sm hover:bg-gray-400">Reset</button>
-                <button class="px-4 py-1 rounded bg-gray-700 text-white text-sm shadow hover:bg-gray-800">Add</button>
-            </div>
+          <!-- Column 2: Staff Name -->
+          <div class="w-[25%]">
+            <label class="text-400 block">Repair Staff Name</label>
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="staffName"
+            />
+          </div>
+
+          <!-- Column 3: Category  -->
+          <div class="w-[25%]">
+            <label class="text-400 block">Staff Category</label>
+            <select
+              class="textbox-180 w-40 text-400"
+              formControlName="staffCategory"
+            >
+              <option value="">Select</option>
+              <option value="Technician">Technician</option>
+              <option value="Supervisor">Supervisor</option>
+              <option value="Manager">Manager</option>
+            </select>
+          </div>
+
+          <!-- Column 4: Skill -->
+          <div class="w-[25%]">
+            <label class="text-400 block">Staff Skill Level</label>
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="skillLevel"
+            />
+          </div>
         </div>
+
+        <!-- Footer Buttons -->
+        <div class="flex justify-between mt-4">
+          <button type="button" class="btn-cancel" (click)="onReset()">
+            Reset
+          </button>
+          <button
+            type="submit"
+            class="btn-add"
+            [disabled]="repairStaffForm.invalid || isSubmitting"
+          >
+            Add
+          </button>
+        </div>
+      </form>
     </div>
+  </div>
 </div>
+<div class="py-2"></div>
+
+<app-staff-list></app-staff-list>

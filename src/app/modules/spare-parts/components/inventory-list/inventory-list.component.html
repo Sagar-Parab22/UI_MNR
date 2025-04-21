@@ -63,7 +63,7 @@
     <span class="text-400 mb-0">Records per page</span>
   </div>
   <button class="hover:bg-gray-100 p-1 rounded">
-    <nz-icon nzType="setting" nzTheme="outline"></nz-icon>
+    <nz-icon nzType="setting" nzTheme="outline" class="setting-icon"></nz-icon>
   </button>
 </div>
 
@@ -74,7 +74,9 @@
 
 <!-- Conditional Table View -->
 <div *ngIf="!tableViewEnabled" class="overflow-x-auto">
-  <table class="min-w-full text-400 border border-table-grey whitespace-nowrap">
+  <table
+    class="min-w-full text-400 border border-border-grey whitespace-nowrap"
+  >
     <thead class="bg-bg-grey">
       <tr>
         <th class="px-2 py-2 border-r border-white">Part Code</th>
@@ -93,7 +95,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr class="border border-table-grey text-center">
+      <tr class="border border-border-grey text-center">
         <td class="px-2 py-2 text-text-blue underline cursor-pointer">
           JK5555
         </td>

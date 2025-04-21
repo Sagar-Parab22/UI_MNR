@@ -6,8 +6,9 @@
     <h2 class="text-700-title">Add New Mode + Code</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
-        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
         nzTheme="outline"
+        class="up-down-circle"
       />
     </button>
   </div>

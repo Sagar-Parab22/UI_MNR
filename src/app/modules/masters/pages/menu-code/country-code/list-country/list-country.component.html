@@ -39,14 +39,14 @@
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2">Country Code</th>
           <th class="border-r border-white px-2 py-2">Country Name</th>
           <th class="border-r border-white px-2 py-2">Added On</th>
           <th class="border-r border-white px-2 py-2">Added By</th>
-          <th class="border border-table-grey px-2 py-2 text-center">
+          <th class="border border-border-grey px-2 py-2 text-center">
             Actions
           </th>
         </tr>
@@ -54,7 +54,7 @@
       <tbody>
         <tr
           *ngFor="let row of rows; let i = index"
-          class="border border-table-grey text-center"
+          class="border border-border-grey text-center"
         >
           <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
             <a href="#">{{ row.countryCode }}</a>

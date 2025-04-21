@@ -1,74 +1,117 @@
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Header -->
-  <div
-    class="flex justify-between items-center border-b border-border-grey mb-4"
-  >
-    <h2 class="text-700-title">Add Repair Material Code & Cost</h2>
-    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon
-        [nzType]="showForm ? 'up-circle' : 'down-circle'"
-        nzTheme="outline"
-      />
-    </button>
-  </div>
+<form [formGroup]="repairForm" (ngSubmit)="onSubmit()">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Header -->
+    <div
+      class="flex justify-between items-center border-b border-border-grey mb-4"
+    >
+      <h2 class="text-700-title">Add Repair Material Code & Cost</h2>
+      <button
+        (click)="toggleForm()"
+        class="p-2 rounded hover:bg-gray-200"
+        type="button"
+      >
+        <nz-icon
+          [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
+          nzTheme="outline"
+          class="up-down-circle"
+        ></nz-icon>
+      </button>
+    </div>
 
-  <!-- Form Grid -->
-  <div
-    [ngClass]="{
-      'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
-      'max-h-[500px] opacity-100 overflow-visible': isPanelOpen
-    }"
-    class="transition-all duration-500 ease-in-out px-4"
-  >
-    <div *ngIf="showForm">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <!-- Repair Material Code -->
-        <div>
-          <label class="block text-400">Repair Material Code</label>
-          <input type="text" class="textbox-180 text-400" />
+    <!-- Form Content -->
+    <div
+      [ngClass]="{
+        'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
+        'max-h-[500px] opacity-100 overflow-visible': isPanelOpen
+      }"
+      class="transition-all duration-500 ease-in-out px-4"
+    >
+      <div *ngIf="isPanelOpen">
+        <!-- Form Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-400">Repair Material Code</label>
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="materialCode"
+            />
+          </div>
+
+          <div>
+            <label class="block text-400">Repair Material Name</label>
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="materialName"
+            />
+          </div>
+
+          <div>
+            <label class="block text-400">Repair Material Currency</label>
+            <select class="textbox-180 text-400" formControlName="currency">
+              <option value="">Select</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="INR">INR</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-400">Repair Material Cost/Amount</label>
+            <input
+              type="number"
+              class="textbox-180 text-400"
+              formControlName="cost"
+            />
+          </div>
         </div>
 
-        <!-- Repair Material Name -->
-        <div>
-          <label class="block text-400">Repair Material Name</label>
-          <input type="text" class="textbox-180 text-400" />
+        <!-- Active Radio Buttons -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-400">Active</label>
+            <div class="flex items-center space-x-4 text-400">
+              <label class="inline-flex items-center space-x-1">
+                <input
+                  type="radio"
+                  value="Yes"
+                  formControlName="active"
+                  class="accent-blue-600"
+                />
+                <span>Yes</span>
+              </label>
+              <label class="inline-flex items-center space-x-1">
+                <input
+                  type="radio"
+                  value="No"
+                  formControlName="active"
+                  class="accent-blue-600"
+                />
+                <span>No</span>
+              </label>
+            </div>
+          </div>
         </div>
 
-        <!-- Currency Dropdown -->
-        <div>
-          <label class="block text-400">Repair Material Currency</label>
-          <select class="textbox-180 text-400">
-            <option>Select</option>
-          </select>
+        <!-- Action Buttons -->
+        <div class="flex justify-between mt-4">
+          <button type="button" class="btn-cancel" (click)="onReset()">
+            Reset
+          </button>
+          <button
+            type="submit"
+            class="btn-add"
+            [disabled]="repairForm.invalid || isSubmitting"
+          >
+            Add
+          </button>
         </div>
-
-        <!-- Cost/Amount -->
-        <div>
-          <label class="block text-400">Repair Material Cost/Amount</label>
-          <input type="number" class="textbox-180 text-400" />
-        </div>
-      </div>
-
-      <!-- Active radio buttons -->
-      <div class="mt-4">
-        <label class="block text-400">Active</label>
-        <div class="flex items-center space-x-4 text-400">
-          <label class="inline-flex items-center space-x-1">
-            <input type="radio" name="active" class="accent-blue-600" checked />
-            <span>Yes</span>
-          </label>
-          <label class="inline-flex items-center space-x-1">
-            <input type="radio" name="active" class="accent-blue-600" />
-            <span>No</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Action buttons -->
-      <div class="flex justify-between mt-4">
-        <button class="btn-cancel">Reset</button>
-        <button class="btn-add">Add</button>
       </div>
     </div>
   </div>
-</div>
+</form>
+
+<div class="py-2"></div>
+
+<app-code-cost-list></app-code-cost-list>

@@ -32,12 +32,12 @@
     </select>
     <span class="text-400 mb-0">Records per page</span>
   </div>
-  <nz-icon nzType="setting" nzTheme="outline" />
+  <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
 </div>
 
 <!-- Table -->
 <div class="overflow-x-auto">
-  <table class="min-w-full text-400 border border-table-grey">
+  <table class="min-w-full text-400 border border-border-grey">
     <thead class="bg-bg-grey">
       <tr>
         <th class="border-r border-white px-2 py-2">PO Number</th>
@@ -50,7 +50,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let file of files" class="border border-table-grey">
+      <tr *ngFor="let file of files" class="border border-border-grey">
         <td class="px-2 py-1 text-text-blue underline cursor-pointer">4234</td>
         <td class="px-2 py-1 text-center">34</td>
         <td class="px-2 py-1">
