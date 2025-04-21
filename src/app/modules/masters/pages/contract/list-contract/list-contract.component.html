@@ -24,16 +24,19 @@
     <div class="flex items-center gap-4">
       <button
         class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+        (click)="contractType('repair')"
       >
         + Repair Code Contract
       </button>
       <button
         class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+        (click)="contractType('part')"
       >
         + Parts Contract
       </button>
       <button
         class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+        (click)="contractType('hour')"
       >
         + Hours Contract
       </button>
