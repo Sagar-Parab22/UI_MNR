@@ -1,12 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
 
 @Component({
   selector: 'app-view-container-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NzIconModule, PaginationComponent],
   templateUrl: './view-container-list.component.html',
-  styleUrl: './view-container-list.component.css'
+  styleUrl: './view-container-list.component.css',
 })
 export class ViewContainerListComponent {
   containerList = [
@@ -18,7 +20,7 @@ export class ViewContainerListComponent {
       estimationStatus: 'Approved',
       conditionCode: 'DAMAGE',
       qualityCode: 'DAMAGE',
-      wojoStatus: 'Pending'
+      wojoStatus: 'Pending',
     },
     {
       containerNo: 'ATTU4939303',
@@ -28,8 +30,8 @@ export class ViewContainerListComponent {
       estimationStatus: '-',
       conditionCode: 'DAMAGE',
       qualityCode: 'DAMAGE',
-      wojoStatus: '-'
-    }
+      wojoStatus: '-',
+    },
     // ...more rows
   ];
 }

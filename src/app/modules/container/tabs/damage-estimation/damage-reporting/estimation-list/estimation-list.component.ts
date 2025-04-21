@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-estimation-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NzIconModule],
   templateUrl: './estimation-list.component.html',
-  styleUrl: './estimation-list.component.css'
+  styleUrl: './estimation-list.component.css',
 })
 export class EstimationListComponent {
   estimationList = [
@@ -20,9 +21,9 @@ export class EstimationListComponent {
       length: '0.00',
       width: '0.00',
       height: '0.00',
-    }
+    },
   ];
   removeItem(item: any) {
-    this.estimationList = this.estimationList.filter(est => est !== item);
+    this.estimationList = this.estimationList.filter((est) => est !== item);
   }
 }

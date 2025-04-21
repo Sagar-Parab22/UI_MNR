@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-old-estimation',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NzIconModule],
   templateUrl: './old-estimation.component.html',
-  styleUrl: './old-estimation.component.css'
+  styleUrl: './old-estimation.component.css',
 })
 export class OldEstimationComponent {
   oldEstimations = [
