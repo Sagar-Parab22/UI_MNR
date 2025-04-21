@@ -6,42 +6,58 @@
     <div class="text-700-title py-2">Component Code List</div>
   </div>
   <!-- Filter Section -->
-  <div class="flex flex-wrap items-center gap-4 mb-4">
-    <input
-      type="search"
-      placeholder="Search"
-      class="textbox-180 w-[200px] text-400 mb-0"
-    />
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Status</label>
-      <select class="textbox-180 w-[200px] text-400 mb-0">
-        <option>All</option>
-        <option>Active</option>
-        <option>Inactive</option>
-      </select>
+  <form [formGroup]="searchForm">
+    <!-- Filter Section -->
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      <input
+        type="search"
+        placeholder="Search"
+        formControlName="searchTerm"
+        class="textbox-180 w-[200px] text-400 mb-0"
+      />
+
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Status</label>
+        <select
+          class="textbox-180 w-[200px] text-400 mb-0"
+          formControlName="status"
+        >
+          <option value="All">All</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
     </div>
-  </div>
+
+    <!-- Table Controls -->
+    <div class="flex items-center justify-between border-t border-b py-2 mb-2">
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Show</label>
+        <select
+          formControlName="recordsPerPage"
+          class="textbox-180 w-[60px] text-400 mb-0"
+        >
+          <option [value]="10">10</option>
+          <option [value]="25">25</option>
+          <option [value]="50">50</option>
+        </select>
+        <span class="text-400 mb-0">Records per page</span>
+      </div>
+
+      <!-- Settings Icon -->
+      <div>
+        <button class="hover:bg-gray-100 p-1 rounded" type="button">
+          <nz-icon
+            nzType="setting"
+            nzTheme="outline"
+            class="setting-icon"
+          ></nz-icon>
+        </button>
+      </div>
+    </div>
+  </form>
 
   <!-- Table Controls -->
-  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Show</label>
-      <select class="textbox-180 w-[60px] text-400 mb-0">
-        <option>10</option>
-        <option>25</option>
-        <option>50</option>
-      </select>
-      <span class="text-400 mb-0">Records per page</span>
-    </div>
-    <!-- Settings Icon Placeholder -->
-    <div>
-      <button class="hover:bg-gray-100 p-1 rounded">
-        <nz-icon nzType="setting" nzTheme="outline" />
-      </button>
-    </div>
-  </div>
-
-  <!-- Table goes here -->
   <div class="overflow-x-auto">
     <table class="min-w-full text-400 border border-table-grey">
       <thead class="bg-bg-grey">
@@ -59,10 +75,13 @@
       </thead>
       <tbody>
         <tr
-          *ngFor="let row of rows; let i = index"
+          *ngFor="let row of filteredRows; let i = index"
           class="border border-table-grey"
         >
-          <td class="px-2 py-2 text-text-blue cursor-pointer">
+          <td
+            class="px-2 py-2 text-text-blue cursor-pointer"
+            (click)="openViewDataTab(row)"
+          >
             {{ row.componentCode }}
           </td>
           <td class="px-2 py-2">
@@ -77,7 +96,11 @@
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
               <button (click)="editRow(row)" class="p-1">
-                <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+                <nz-icon
+                  nzType="edit"
+                  nzTheme="outline"
+                  (click)="openViewDataTab(row)"
+                ></nz-icon>
               </button>
               <button (click)="deleteRow(row)" class="p-1">
                 <nz-icon nzType="delete" nzTheme="fill"></nz-icon>

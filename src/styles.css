@@ -47,7 +47,12 @@
   .textbox-180 {
     @apply w-[180px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[5px];
   }  
+  
   .textbox-420 {
     @apply w-[420px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[5px];
+  }
+
+  .setting-icon{
+    @apply w-4 h-4 text-btn-setting; 
   }
 }
