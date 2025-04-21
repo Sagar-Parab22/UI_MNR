@@ -96,23 +96,17 @@
   </div>
 
   <!-- Navigation -->
-  <nav id="navbar2"
-    class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold">
+  <nav id="navbar2" class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold">
     <ng-container *ngFor="let item of navItems; let i = index">
-      <button
-        class="h-full px-4 flex items-center justify-center transition-all"
-        [ngClass]="{
-          'bg-white text-black': currentRoute === item.route,
-          'border-r border-white': currentRoute !== item.route && i !== navItems.length - 1,
-          'text-white hover:bg-[#026b83]': currentRoute !== item.route
-        }"
-        (click)="navigateWithSidebar(item.route, item.key)">
+      <button class="h-full px-4 flex items-center justify-center transition-all" [ngClass]="{
+         'bg-white text-black': router.url.includes(item.route),
+    'border-r border-white': !router.url.includes(item.route) && i !== navItems.length - 1,
+    'text-white hover:bg-[#026b83]': !router.url.includes(item.route)
+        }" (click)="navigateWithSidebar(item.route, item.key)">
         {{ item.label }}
       </button>
     </ng-container>
   </nav>
-
-  
 
   <!-- Layout -->
   <div class="flex flex-1">
@@ -176,32 +170,31 @@
     </div>
     <div class="flex-1">
 
-    
-    <div class="flex items-center space-x-2 px-4 py-2">
-      <!-- Toggle Button -->
-      <button
-        class="w-[28px] h-[28px] bg-[#048AA8] text-white rounded-r flex items-center justify-center hover:bg-[#026b83] shadow"
-        (click)="showSidebar = !showSidebar"
-        [attr.aria-label]="showSidebar ? 'Hide Sidebar' : 'Show Sidebar'">
-        <svg [ngClass]="{ 'rotate-180': !showSidebar }" xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
-  
-      <!-- Div2 - Dynamic Title -->
-      <div class="text-lg font-semibold text-gray-800">
-        {{ activeSubTab?.name || 'External Containers' }}
+
+      <div class="flex items-center space-x-2 px-4 py-2">
+        <!-- Toggle Button -->
+        <button
+          class="w-[28px] h-[28px] bg-[#048AA8] text-white rounded-r flex items-center justify-center hover:bg-[#026b83] shadow"
+          (click)="showSidebarMenu()" [attr.aria-label]="showSidebar ? 'Hide Sidebar' : 'Show Sidebar'">
+          <svg [ngClass]="{ 'rotate-180': !showSidebar }" xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Div2 - Dynamic Title -->
+        <div class="text-lg font-semibold text-gray-800">
+          {{ activeSubTab.name || 'External Containers' }}
+        </div>
+      </div>
+
+
+      <!-- Main Content -->
+      <div class="p-4">
+        <router-outlet></router-outlet>
       </div>
     </div>
-
-
-    <!-- Main Content -->
-    <div class="p-4">
-      <router-outlet></router-outlet>
-    </div>
   </div>
-</div>
 
   <!-- <router-outlet></router-outlet> -->
 

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, HostListener, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
+import { NavItem, TabLink } from './models/layout.interface';
 
 @Component({
   selector: 'app-layout',
@@ -12,6 +13,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/ro
   styleUrl: './layout.component.css'
 })
 export class LayoutComponent {
+
   currentRoute: string = '';
 
   profileDropdownVisible = false;
@@ -24,7 +26,7 @@ export class LayoutComponent {
   showSidebar = false;
   activeMenu: string | null = null;
 
-  navItems = [
+  navItems: NavItem[] = [
     { label: 'Dashboard', route: '/dashboard', key: 'dashboard' },
     { label: 'Container', route: '/container', key: 'container' },
     { label: 'Masters', route: '/masters', key: 'masters' },
@@ -32,13 +34,13 @@ export class LayoutComponent {
     { label: 'Reports', route: '/reports', key: 'reports' }
   ];
 
-  containerTabs = [
+  containerTabs: TabLink[] = [
     { name: 'External Containers', link: 'container' },
     { name: 'Depot Containers', link: 'container/depot' },
     { name: 'Pending Estimations', link: 'container/pending-est' }
   ];
 
-  spareTab = [
+  spareTab: TabLink[] = [
     {
       name: 'Spare Parts Inventory',
       link: 'spares/inventory'
@@ -51,7 +53,7 @@ export class LayoutComponent {
     { name: 'CERFA Certificate', link: 'spares/cerfa' },
   ];
 
-  masterTab = [
+  masterTab: TabLink[] = [
     { name: 'Menu Code', link: 'masters/menu-code' },
     { name: 'Repair Material & Staff', link: 'masters/repair-material' },
     { name: 'Contract', link: 'masters/contract' },
@@ -62,8 +64,11 @@ export class LayoutComponent {
   activeSubTab = this.containerTabs[0];
 
   http = inject(HttpClient);
+  elRef = inject(ElementRef);
+  router = inject(Router);
+  route = inject(ActivatedRoute);
 
-  constructor(private elRef: ElementRef, private router: Router, private route: ActivatedRoute) {
+  constructor() {
     // this.router.events.subscribe(event => {
     //   this.currentRoute = this.router.url;
     //   if (event instanceof NavigationEnd) {
@@ -73,13 +78,17 @@ export class LayoutComponent {
     // });
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
-        this.currentRoute = event.urlAfterRedirects;
+       // this.currentRoute = event.urlAfterRedirects;
+       this.currentRoute = this.router.url;
+
+        console.log('this.currentRoute', this.currentRoute);
       }
     });
   }
-  setActiveSubTab(tab: { name: string, link: string }): void {
+  setActiveSubTab(tab: TabLink): void {
 
-    console.log('this.route', this.route.snapshot.url)
+   // console.log('this.route', this.route)
+   // console.log('tab', tab);
 
     this.activeSubTab = tab;
     this.router.navigate([tab.link], { relativeTo: this.route });
@@ -87,16 +96,16 @@ export class LayoutComponent {
     // Optionally load data or navigate here
   }
 
-  toggleSidebar(menu?: string) {
-    //debugger
-    if (menu) {
-      this.activeMenu = menu;
-      this.showSidebar = true;
-      this.setDefaultSubTab(menu);
-    } else {
-      this.showSidebar = !this.showSidebar;
-    }
-  }
+  // toggleSidebar(menu?: string) {
+  //   //debugger
+  //   if (menu) {
+  //     this.activeMenu = menu;
+  //     this.showSidebar = true;
+  //     this.setDefaultSubTab(menu);
+  //   } else {
+  //     this.showSidebar = !this.showSidebar;
+  //   }
+  // }
   setDefaultSubTab(menu: string) {
     switch (menu) {
       case 'container':
@@ -113,9 +122,13 @@ export class LayoutComponent {
   }
 
   navigateWithSidebar(route: string, menu: string) {
+
+    console.log('route', route);
+    console.log('menu', menu);
+
     // debugger
     if (this.currentRoute !== route) {
-      this.router.navigate([route],{relativeTo:this.route}).then(() => {
+      this.router.navigate([route], { relativeTo: this.route }).then(() => {
         this.activeMenu = menu; // set the sidebar section
         this.showSidebar = true; // show sidebar
       });
@@ -124,9 +137,35 @@ export class LayoutComponent {
       this.activeMenu = menu;
       this.showSidebar = true;
     }
+  //   }
+    this.setDefaultSubTab(menu);
+  }
+
+  get topLevelRoute(): string {
+    const segments = this.router.url.split('/');
+    return segments[1] || '';
+  }
+
+  showSidebarMenu() {
+    this.activeMenu = this.topLevelRoute;
+    this.showSidebar = !this.showSidebar
+    //this.showSidebar = true;
+    // if(this.showSidebar){
+    //   this.showSidebar = !this.showSidebar
+    // }
+
+    // if(!this.showSidebar){
+    //   this.showSidebar =!this.showSidebar
+    // }
+    
+    
   }
 
   ngOnInit(): void {
+
+    this.showSidebar = true;
+    this.activeMenu = this.topLevelRoute;
+
     this.getSite();
     this.username = sessionStorage.getItem('username')
   }
