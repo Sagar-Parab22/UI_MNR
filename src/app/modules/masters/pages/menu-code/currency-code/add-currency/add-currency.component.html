@@ -1,0 +1,70 @@
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="currencyForm"
+>
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <!-- Header with title and dropdown toggle -->
+    <h2 class="text-700-title">Add Currency Code</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+      />
+    </button>
+  </div>
+
+  <!-- Form content -->
+  <div *ngIf="showForm">
+    <!-- First Row -->
+    <div class="flex flex-row">
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block">Currency Code</label>
+        <input type="text" class="textbox-180" formControlName="currencyCode" />
+        <div
+          *ngIf="
+            currencyForm.get('currencyCode')?.invalid &&
+            currencyForm.get('currencyCode')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Currency Code is required.
+        </div>
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block">Currency Name</label>
+        <input type="text" class="textbox-180" formControlName="currencyName" />
+        <div
+          *ngIf="
+            currencyForm.get('currencyName')?.invalid &&
+            currencyForm.get('currencyName')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Currency Name is required.
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-b border-gray-300 mb-4 mt-4"
+    ></div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-between mt-4">
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
+      </button>
+      <button
+        type="button"
+        class="btn-add transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="onSubmit()"
+        [disabled]="currencyForm.invalid || isSubmitting"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+</div>

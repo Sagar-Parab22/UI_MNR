@@ -1,0 +1,78 @@
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <div class="text-700-title py-2">Currency Code List</div>
+  </div>
+  <!-- Filter Section -->
+  <div class="flex flex-wrap items-center gap-4 mb-4">
+    <input
+      type="search"
+      placeholder="Search"
+      class="textbox-180 w-[200px] text-400 mb-0"
+    />
+  </div>
+
+  <!-- Table Controls -->
+  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
+    <div class="flex items-center gap-2">
+      <label class="text-400 mb-0">Show</label>
+      <select class="textbox-180 w-[60px] text-400 mb-0">
+        <option>10</option>
+        <option>25</option>
+        <option>50</option>
+      </select>
+      <span class="text-400 mb-0">Records per page</span>
+    </div>
+    <!-- Settings Icon Placeholder -->
+    <div>
+      <button class="hover:bg-gray-100 p-1 rounded" type="button">
+        <nz-icon
+          nzType="setting"
+          nzTheme="outline"
+          class="setting-icon"
+        ></nz-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-400 border border-table-grey">
+      <thead class="bg-bg-grey">
+        <tr>
+          <th class="border-r border-white px-2 py-2">Currency Code</th>
+          <th class="border-r border-white px-2 py-2">Currency Name</th>
+          <th class="border-r border-white px-2 py-2">Added On</th>
+          <th class="border-r border-white px-2 py-2">Added By</th>
+          <th class="border border-table-grey px-2 py-2 text-center">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let row of rows; let i = index"
+          class="border border-table-grey text-center"
+        >
+          <td
+            class="px-2 py-2 text-text-blue cursor-pointer hover:underline text-left"
+          >
+            <a href="#">{{ row.currencyCode }}</a>
+          </td>
+          <td class="px-2 py-2">{{ row.currencyName }}</td>
+          <td class="px-2 py-2">{{ row.addedOn }}</td>
+          <td class="px-2 py-2">{{ row.addedBy }}</td>
+          <td class="px-2 py-2 text-center align-middle">
+            <div class="flex justify-center items-center gap-2">
+              <button (click)="deleteRow(row)" class="p-1">
+                <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

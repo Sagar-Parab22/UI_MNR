@@ -1,0 +1,97 @@
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="cityForm"
+>
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <!-- Header with title and dropdown toggle -->
+    <h2 class="text-700-title">Add City Code</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+      />
+    </button>
+  </div>
+
+  <!-- Form content -->
+  <div *ngIf="showForm">
+    <!-- First Row -->
+    <div class="flex flex-row">
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block">Country Code + Country Name</label>
+        <input
+          type="text"
+          class="textbox-180"
+          formControlName="countryCodeCity"
+        />
+        <div
+          *ngIf="
+            cityForm.get('countryCodeCity')?.invalid &&
+            cityForm.get('countryCodeCity')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Country Code + Country Name is required.
+        </div>
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block">City Code</label>
+        <select
+          class="textbox-180 w-[200px] text-400"
+          formControlName="cityCode"
+        >
+          <option>Select</option>
+        </select>
+        <div
+          *ngIf="
+            cityForm.get('cityCode')?.invalid &&
+            cityForm.get('cityCode')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          City Code is required.
+        </div>
+      </div>
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block">City Name</label>
+        <select
+          class="textbox-180 w-[200px] text-400"
+          formControlName="cityName"
+        >
+          <option>Select</option>
+        </select>
+        <div
+          *ngIf="
+            cityForm.get('cityName')?.invalid &&
+            cityForm.get('cityName')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          City Name is required.
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-b border-gray-300 mb-4 mt-4"
+    ></div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-between mt-4">
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
+      </button>
+      <button
+        type="button"
+        class="btn-add transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="onSubmit()"
+        [disabled]="cityForm.invalid || isSubmitting"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+</div>

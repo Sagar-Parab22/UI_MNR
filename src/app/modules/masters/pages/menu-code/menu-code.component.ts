@@ -5,6 +5,9 @@ import { LocationCodeComponent } from './location-code/location-code.component';
 import { CommonModule } from '@angular/common';
 import { ComponentCodeComponent } from './component-code/component-code.component';
 import { CountryCodeComponent } from './country-code/country-code.component';
+import { CityCodeComponent } from './city-code/city-code.component';
+import { CurrencyCodeComponent } from './currency-code/currency-code.component';
+import { ExchangeRateComponent } from './exchange-rate/exchange-rate.component';
 
 @Component({
   selector: 'app-menu-code',
@@ -14,6 +17,9 @@ import { CountryCodeComponent } from './country-code/country-code.component';
     LocationCodeComponent,
     ComponentCodeComponent,
     CountryCodeComponent,
+    CityCodeComponent,
+    CurrencyCodeComponent,
+    ExchangeRateComponent,
   ],
   templateUrl: './menu-code.component.html',
   styleUrl: './menu-code.component.css',

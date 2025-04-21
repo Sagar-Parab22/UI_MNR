@@ -1,23 +1,20 @@
-<div class="text-400 text-text-blue mb-2">
-  <a href="#" (click)="goBack($event)" class="hover:underline">Back</a>
-  &gt;&gt;
-  <span class="text-400">New Parts Contract</span>
+<div>
   <!-- Breadcrumb -->
-
   <div class="text-400 text-text-blue mb-2">
-    <a href="#" class="hover:underline">Back</a> &gt;&gt;
+    <a href="#" (click)="goBack($event)" class="hover:underline">Back</a>
+    &gt;&gt;
     <span class="text-400">New Parts Contract</span>
   </div>
 </div>
 
-      <div class="w-full border border-border-grey p-4 bg-white">
-        <!-- Header -->
-        <div
-          class="flex items-center justify-between border-b border-border-grey mb-4"
-        >
-          <!-- Header with title and dropdown toggle -->
-          <h2 class="text-700-title py-2">Parts Contract</h2>
-        </div>
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <!-- Header with title and dropdown toggle -->
+    <h2 class="text-700-title py-2">Parts Contract</h2>
+  </div>
 
   <!-- First Row -->
   <div class="flex flex-row py-2">
@@ -77,32 +74,24 @@
           readonly
         />
 
-                <!-- Browse button -->
-                <button
-                  type="button"
-                  class="btn-add"
-                  (click)="triggerFileInput()"
-                >
-                  Browse
-                </button>
+        <!-- Browse button -->
+        <button type="button" class="btn-add" (click)="triggerFileInput()">
+          Browse
+        </button>
 
-                <!-- Hidden file input -->
-                <input
-                  #fileInput
-                  type="file"
-                  class="hidden"
-                  (change)="handleFileInput($event)"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Footer Buttons -->
-        <div class="flex justify-between mt-4 px-4">
-          <button class="btn-cancel">Reset</button>
-          <button class="btn-add">Upload</button>
-        </div>
+        <!-- Hidden file input -->
+        <input
+          #fileInput
+          type="file"
+          class="hidden"
+          (change)="handleFileInput($event)"
+        />
       </div>
     </div>
   </div>
+</div>
+<!-- Footer Buttons -->
+<div class="flex justify-between mt-4 px-4">
+  <button class="btn-cancel">Reset</button>
+  <button class="btn-add">Upload</button>
 </div>

@@ -1,6 +1,8 @@
-<div class="w-full border border-border-grey p-4 bg-white">
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="componentForm"
+>
   <div class="flex items-center justify-between border-b border-gray-300 mb-4">
-    <!-- Header with title and dropdown toggle -->
     <h2 class="text-700-title">Add Component Code</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
@@ -10,29 +12,62 @@
     </button>
   </div>
 
-  <!-- Form content -->
   <div *ngIf="showForm">
     <!-- First Row -->
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Code</label>
-        <input type="text" class="textbox-180 text-400" />
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="code"
+        />
+        <div
+          *ngIf="
+            componentForm.get('code')?.invalid &&
+            componentForm.get('code')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Code is required.
+        </div>
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Name</label>
-        <input type="text" class="textbox-180 text-400" />
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="name"
+        />
+        <div
+          *ngIf="
+            componentForm.get('name')?.invalid &&
+            componentForm.get('name')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Name is required.
+        </div>
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Long Name</label>
-        <input type="text" class="textbox-420 text-400" />
+        <input
+          type="text"
+          class="textbox-420 text-400"
+          formControlName="longName"
+        />
       </div>
     </div>
 
-    <!-- Second Row - 3 columns -->
+    <!-- Second Row -->
     <div class="flex flex-row mt-2">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Fr-Name</label>
-        <input type="text" class="textbox-180 text-400" />
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="frName"
+        />
       </div>
 
       <!-- Active Radio -->
@@ -40,12 +75,10 @@
         <label class="text-400 block">Active</label>
         <div class="flex items-center pt-[5px]">
           <label class="text-400 flex items-center gap-1 mr-4">
-            <input type="radio" name="active" value="yes" checked />
-            Yes
+            <input type="radio" formControlName="active" value="yes" /> Yes
           </label>
           <label class="text-400 flex items-center gap-1">
-            <input type="radio" name="active" value="no" />
-            No
+            <input type="radio" formControlName="active" value="no" /> No
           </label>
         </div>
       </div>
@@ -53,8 +86,17 @@
 
     <!-- Footer Buttons -->
     <div class="flex justify-between mt-4">
-      <button class="btn-cancel">Reset</button>
-      <button class="btn-add">Add</button>
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
+      </button>
+      <button
+        type="button"
+        class="btn-add transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="onSubmit()"
+        [disabled]="componentForm.invalid || isSubmitting"
+      >
+        Add
+      </button>
     </div>
   </div>
 </div>
