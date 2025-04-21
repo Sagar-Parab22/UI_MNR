@@ -30,12 +30,12 @@
       </select>
       <span class="text-400 mb-0">Records per page</span>
     </div>
-    <nz-icon nzType="setting" nzTheme="outline" />
+    <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
   </div>
 
   <!-- Table Section -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2">CERFA Number</th>
@@ -52,7 +52,7 @@
       <tbody>
         <tr
           *ngFor="let item of certificateList"
-          class="border border-table-grey text-center"
+          class="border border-border-grey text-center"
         >
           <td class="px-2 py-2 text-left">
             {{ item.cerfaNumber }}

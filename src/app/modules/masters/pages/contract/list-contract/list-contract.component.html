@@ -7,15 +7,29 @@
   </div>
 
   <!-- Filter Section -->
-  <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+  <form
+    [formGroup]="filterForm"
+    class="flex flex-wrap items-center justify-between gap-4 mb-4"
+  >
     <!-- Search + Filter -->
     <div class="flex flex-wrap items-center gap-4">
-      <input type="search" placeholder="Search" class="textbox-150 text-400" />
+      <input
+        type="search"
+        placeholder="Search"
+        class="textbox-150 text-400 mb-0"
+        formControlName="search"
+      />
 
       <div class="flex items-center gap-2">
-        <label class="text-400">Contract Type</label>
-        <select class="textbox-150 text-400">
+        <label class="text-400 mb-0">Contract Type</label>
+        <select
+          class="textbox-150 text-400 mb-0"
+          formControlName="contractType"
+        >
           <option>All</option>
+          <option>Repair Code</option>
+          <option>Parts Contract</option>
+          <option>Hours Contract</option>
         </select>
       </div>
     </div>
@@ -23,48 +37,56 @@
     <!-- Button Section -->
     <div class="flex items-center gap-4">
       <button
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+        type="button"
+        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
         (click)="contractType('repair')"
       >
         + Repair Code Contract
       </button>
       <button
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+        type="button"
+        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
         (click)="contractType('part')"
       >
         + Parts Contract
       </button>
       <button
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400"
+        type="button"
+        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
         (click)="contractType('hour')"
       >
         + Hours Contract
       </button>
     </div>
-  </div>
+  </form>
 
   <!-- Table Controls -->
   <div class="flex items-center justify-between border-t border-b py-2 mb-2">
     <!-- Records Per Page -->
     <div class="flex items-center gap-2">
-      <label class="text-400">Show</label>
-      <select class="textbox-180 w-[60px] text-400">
+      <label class="text-400 mb-0">Show</label>
+      <select
+        class="textbox-180 w-[60px] text-400 mb-0"
+        formControlName="recordsPerPage"
+      >
         <option>10</option>
+        <option>20</option>
+        <option>50</option>
       </select>
-      <span class="text-400">Records per page</span>
+      <span class="text-400 mb-0">Records per page</span>
     </div>
 
     <!-- Settings Icon -->
     <div>
       <button class="hover:bg-gray-100 p-1 rounded">
-        <nz-icon nzType="setting" nzTheme="outline" />
+        <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
       </button>
     </div>
   </div>
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2">Contract Code</th>
@@ -72,7 +94,7 @@
           <th class="border-r border-white px-2 py-2">Contract Type</th>
           <th class="border-r border-white px-2 py-2">Valid from</th>
           <th class="border-r border-white px-2 py-2">Valid till</th>
-          <th class="border border-table-grey px-2 py-2 text-center">
+          <th class="border border-border-grey px-2 py-2 text-center">
             Actions
           </th>
         </tr>
@@ -80,7 +102,7 @@
       <tbody>
         <tr
           *ngFor="let row of rows; let i = index"
-          class="border border-table-grey text-center"
+          class="border border-border-grey text-center"
         >
           <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
             <a href="#">{{ row.contractCode }}</a>

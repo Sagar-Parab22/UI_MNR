@@ -5,8 +5,6 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './view-gastool.component.html',
-  styleUrl: './view-gastool.component.css'
+  styleUrl: './view-gastool.component.css',
 })
-export class ViewGastoolComponent {
-
-}
+export class ViewGastoolComponent {}

@@ -36,12 +36,12 @@
       </select>
       <span class="text-400 mb-0">Records per page</span>
     </div>
-    <nz-icon nzType="setting" nzTheme="outline" />
+    <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
   </div>
 
   <!-- Main Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2 text-center w-10">#</th>
@@ -63,7 +63,7 @@
       <tbody>
         <ng-container *ngFor="let row of tableData; let i = index">
           <!-- Parent Row -->
-          <tr class="border border-table-grey text-center">
+          <tr class="border border-border-grey text-center">
             <td
               class="px-2 py-2 text-center cursor-pointer"
               (click)="toggleRow(i)"
@@ -103,7 +103,7 @@
             <td colspan="8" class="px-2 py-2 bg-gray-50">
               <!-- Inner Table -->
               <table
-                class="w-full border border-table-grey text-center text-400"
+                class="w-full border border-border-grey text-center text-400"
               >
                 <thead class="bg-bg-grey text-400">
                   <tr>

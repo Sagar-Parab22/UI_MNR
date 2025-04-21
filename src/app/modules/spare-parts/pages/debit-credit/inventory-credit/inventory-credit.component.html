@@ -30,12 +30,12 @@
       </select>
       <span class="text-400 mb-0">Records per page</span>
     </div>
-    <nz-icon nzType="setting" nzTheme="outline" />
+    <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
   </div>
 
   <!-- Responsive Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2">Part Code</th>
@@ -58,7 +58,7 @@
       <tbody>
         <tr
           *ngFor="let row of rows; let i = index"
-          class="border border-table-grey text-center"
+          class="border border-border-grey text-center"
         >
           <td class="px-2 py-2">
             {{ row.partCode }}

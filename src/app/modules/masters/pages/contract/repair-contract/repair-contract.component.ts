@@ -1,11 +1,9 @@
 import { CommonModule, Location } from '@angular/common';
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import {
-  AbstractControl,
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
-  ValidationErrors,
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -18,77 +16,79 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   styleUrl: './repair-contract.component.css',
 })
 export class RepairContractComponent {
-
-
-  maerskForm: FormGroup;
+  form: FormGroup;
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   selectedFileName: string = '';
-  constructor(private fb: FormBuilder, private location: Location) { }
+  isFileSelected: boolean = false;
 
-  goBack(event: Event) {
-    event.preventDefault(); // ⛔ Prevents default anchor navigation
-    this.location.back();
-  }
+  constructor(private fb: FormBuilder, private location: Location) {}
 
+  // Initialize the form with validations
   ngOnInit(): void {
     this.initForm();
   }
 
   initForm(): void {
-    this.maerskForm = this.fb.group(
-      {
-        contractValidFrom: ['', Validators.required],
-        contractValidTill: ['', Validators.required],
-      },
-      {
-        validators: this.dateTimeRangeValidator,
-      }
-    );
+    this.form = this.fb.group({
+      contractCode: ['', Validators.required],
+      contractName: ['', Validators.required],
+      operatorCode: ['', Validators.required],
+      contractValidFrom: ['', Validators.required],
+      contractValidTill: ['', Validators.required],
+    });
   }
 
+  // Trigger file input click
   triggerFileInput(): void {
     this.fileInput.nativeElement.click();
   }
 
+  // Handle file input change event
   handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       this.selectedFileName = input.files[0].name;
-    }
-  }
-
-  // Custom validator to ensure end date is after start date
-  dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = new Date(control.get('contractValidFrom')?.value);
-    const endDate = new Date(control.get('contractValidTill')?.value);
-
-    // Only validate if both dates are valid
-    if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
-      // Check if end date is after start date
-      if (endDate <= startDate) {
-        return { dateTimeRange: true };
-      }
-    }
-    return null;
-  }
-
-  onSubmit(): void {
-    debugger;
-    if (this.maerskForm.valid) {
-      // Process form submission
-      console.log('Form valid, submitting:', this.maerskForm.value);
-      // Add your submission logic here
+      this.isFileSelected = true;
     } else {
-      this.markFormGroupTouched(this.maerskForm);
+      this.selectedFileName = '';
+      this.isFileSelected = false;
     }
   }
 
-  // Helper to mark all controls as touched
+  // Go back to the previous page
+  goBack(event: Event) {
+    event.preventDefault(); // Prevents default anchor navigation
+    this.location.back();
+  }
+
+  // Reset the form
+  onReset(): void {
+    this.form.reset();
+    this.selectedFileName = '';
+    this.isFileSelected = false;
+
+    // ✅ Clear file input value from DOM
+    if (this.fileInput && this.fileInput.nativeElement) {
+      this.fileInput.nativeElement.value = '';
+    }
+  }
+
+  // Submit form
+  onSubmit(): void {
+    if (this.form.valid) {
+      console.log('Form valid, submitting:', this.form.value);
+      // Process form submission logic here
+    } else {
+      this.markFormGroupTouched(this.form); // Mark all controls as touched to show validation errors
+    }
+  }
+
+  // Helper function to mark all form controls as touched
   markFormGroupTouched(formGroup: FormGroup) {
     Object.values(formGroup.controls).forEach((control) => {
       control.markAsTouched();
       if (control instanceof FormGroup) {
-        this.markFormGroupTouched(control);
+        this.markFormGroupTouched(control); // Recursively mark child form groups
       }
     });
   }

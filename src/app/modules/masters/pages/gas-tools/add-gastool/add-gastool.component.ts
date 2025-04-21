@@ -1,31 +1,67 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NzButtonModule } from 'ng-zorro-antd/button';
-import { FormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   selector: 'app-add-gastool',
   standalone: true,
-  imports: [CommonModule, NzButtonModule, FormsModule, NzIconModule],
+  imports: [
+    CommonModule,
+    NzButtonModule,
+    FormsModule,
+    NzIconModule,
+    ReactiveFormsModule,
+  ],
   templateUrl: './add-gastool.component.html',
   styleUrl: './add-gastool.component.css',
 })
 export class AddGastoolComponent {
+  gasToolForm: FormGroup;
   showForm: boolean = true;
-  selectedDateTime: string = ''; // Variable to store the selected datetime
 
-  // Method to handle the change event when the datetime is modified
-  onChange(event: any): void {
-    console.log('Selected DateTime:', this.selectedDateTime);
-    // You can also perform any other logic you need when the datetime is changed.
+  constructor(private fb: FormBuilder) {}
+
+  ngOnInit(): void {
+    this.initForm();
   }
 
+  // Initialize the form group
+  initForm(): void {
+    this.gasToolForm = this.fb.group({
+      description: ['', Validators.required],
+      nsSeries: ['', Validators.required],
+      npiece: ['All', Validators.required],
+      roleModels: ['', Validators.required],
+      loud: ['', Validators.required],
+      controlDate: ['', Validators.required],
+      purchaseDate: ['', Validators.required],
+    });
+  }
+
+  // Toggle the form visibility
   toggleForm(): void {
     this.showForm = !this.showForm;
   }
 
-  get isPanelOpen(): boolean {
-    return this.showForm;
+  // Handle form submission
+  onSubmit(): void {
+    if (this.gasToolForm.valid) {
+      console.log('Form Submitted:', this.gasToolForm.value);
+    } else {
+      console.log('Form is invalid');
+    }
+  }
+
+  // Reset form fields
+  onReset(): void {
+    this.gasToolForm.reset();
   }
 }
