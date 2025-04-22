@@ -1,9 +1,11 @@
 import { CommonModule, Location } from '@angular/common';
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
+  ValidationErrors,
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -16,26 +18,45 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   styleUrl: './repair-contract.component.css',
 })
 export class RepairContractComponent {
-  form: FormGroup;
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
   selectedFileName: string = '';
+  form: FormGroup;
   isFileSelected: boolean = false;
 
   constructor(private fb: FormBuilder, private location: Location) {}
 
-  // Initialize the form with validations
   ngOnInit(): void {
     this.initForm();
   }
-
   initForm(): void {
-    this.form = this.fb.group({
-      contractCode: ['', Validators.required],
-      contractName: ['', Validators.required],
-      operatorCode: ['', Validators.required],
-      contractValidFrom: ['', Validators.required],
-      contractValidTill: ['', Validators.required],
-    });
+    this.form = this.fb.group(
+      {
+        contractCode: ['', Validators.required],
+        contractName: ['', Validators.required],
+        operatorCode: ['', Validators.required],
+        contractValidFrom: ['', Validators.required],
+        contractValidTill: ['', Validators.required],
+      },
+      {
+        validators: this.dateTimeRangeValidator,
+      }
+    );
+  }
+
+  // Custom validator to ensure end date is after start date
+  dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
+    const startDate = new Date(control.get('contractValidFrom')?.value);
+    const endDate = new Date(control.get('contractValidTill')?.value);
+
+    // Only validate if both dates are valid
+    if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
+      // Check if end date is after start date
+      if (endDate <= startDate) {
+        return { dateTimeRange: true };
+      }
+    }
+    return null;
   }
 
   // Trigger file input click
@@ -57,7 +78,7 @@ export class RepairContractComponent {
 
   // Go back to the previous page
   goBack(event: Event) {
-    event.preventDefault(); // Prevents default anchor navigation
+    event.preventDefault();
     this.location.back();
   }
 
@@ -67,7 +88,6 @@ export class RepairContractComponent {
     this.selectedFileName = '';
     this.isFileSelected = false;
 
-    // ✅ Clear file input value from DOM
     if (this.fileInput && this.fileInput.nativeElement) {
       this.fileInput.nativeElement.value = '';
     }
@@ -76,20 +96,9 @@ export class RepairContractComponent {
   // Submit form
   onSubmit(): void {
     if (this.form.valid) {
-      console.log('Form valid, submitting:', this.form.value);
-      // Process form submission logic here
+      console.log('Form Submitted:', this.form.value);
     } else {
-      this.markFormGroupTouched(this.form); // Mark all controls as touched to show validation errors
+      console.log('Form is invalid');
     }
-  }
-
-  // Helper function to mark all form controls as touched
-  markFormGroupTouched(formGroup: FormGroup) {
-    Object.values(formGroup.controls).forEach((control) => {
-      control.markAsTouched();
-      if (control instanceof FormGroup) {
-        this.markFormGroupTouched(control); // Recursively mark child form groups
-      }
-    });
   }
 }
