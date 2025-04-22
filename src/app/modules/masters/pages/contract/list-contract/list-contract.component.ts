@@ -14,7 +14,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 @Component({
   selector: 'app-list-contract',
   standalone: true,
-  imports: [NzIconModule, CommonModule],
+  imports: [NzIconModule, CommonModule, ReactiveFormsModule],
   templateUrl: './list-contract.component.html',
   styleUrl: './list-contract.component.css',
 })
@@ -105,8 +105,6 @@ export class ListContractComponent {
 
     console.log('Form Submitted ✅');
     console.log(this.maerskForm.value);
-
-    // You can also trigger API call or filter table data here
   }
 
   editRow(index: number): void {

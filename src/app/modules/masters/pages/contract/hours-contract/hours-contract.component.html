@@ -44,23 +44,60 @@
   </div>
 
   <!-- Second Row -->
-  <div class="flex flex-row py-2">
-    <div class="w-[25%]">
-      <label class="text-400 block">Contract Valid From</label>
-      <input
-        type="datetime-local"
-        class="border border-border-grey text-400 textbox-180"
-        formControlName="contractValidFrom"
-      />
+  <!-- Date-Time Range Filters -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div class="space-y-2">
+      <label class="block text-400">
+        Contract Valid From <span class="text-text-red">*</span>
+      </label>
+      <div class="relative">
+        <input
+          type="datetime-local"
+          class="textbox-180 text-400"
+          formControlName="contractValidFrom"
+        />
+      </div>
+      <div
+        *ngIf="
+          form.get('contractValidFrom')?.invalid &&
+          form.get('contractValidFrom')?.touched
+        "
+        class="text-text-red text-400 mt-1"
+      >
+        Valid contract start date and time are required
+      </div>
     </div>
-    <div class="w-[25%]">
-      <label class="text-400 block">Contract Valid Till</label>
-      <input
-        type="datetime-local"
-        class="border border-border-grey text-400 textbox-180"
-        formControlName="contractValidTill"
-      />
+
+    <div class="space-y-2">
+      <label class="block text-400">
+        Contract Valid Till <span class="text-text-red">*</span>
+      </label>
+      <div class="relative">
+        <input
+          type="datetime-local"
+          class="textbox-180 text-400"
+          formControlName="contractValidTill"
+        />
+      </div>
+      <div
+        *ngIf="
+          form.get('contractValidTill')?.invalid &&
+          form.get('contractValidTill')?.touched
+        "
+        class="text-text-red text-400 mt-1"
+      >
+        Valid contract end date and time are required
+      </div>
     </div>
+  </div>
+
+  <!-- Date-Time Range Error -->
+  <div
+    *ngIf="form.errors?.['dateTimeRange'] &&
+            (form.get('contractValidFrom')?.touched || form.get('contractValidTill')?.touched)"
+    class="text-text-red text-400 mt-1"
+  >
+    Contract end date/time must be after contract start date/time
   </div>
 
   <!-- Third Row: File Upload -->
