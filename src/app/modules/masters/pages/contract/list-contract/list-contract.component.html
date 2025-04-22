@@ -1,128 +1,183 @@
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
-    <div class="text-700-title py-2">Contract List</div>
-  </div>
+<form [formGroup]="maerskForm" (ngSubmit)="onSubmit()">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
+      <div class="text-700-title py-2">Contract List</div>
+    </div>
 
-  <!-- Filter Section -->
-  <form
-    [formGroup]="filterForm"
-    class="flex flex-wrap items-center justify-between gap-4 mb-4"
-  >
-    <!-- Search + Filter -->
-    <div class="flex flex-wrap items-center gap-4">
-      <input
-        type="search"
-        placeholder="Search"
-        class="textbox-150 text-400 mb-0"
-        formControlName="search"
-      />
-
-      <div class="flex items-center gap-2">
-        <label class="text-400 mb-0">Contract Type</label>
-        <select
+    <!-- Filter Section -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+      <!-- Search + Filter -->
+      <div class="flex flex-wrap items-center gap-4">
+        <input
+          type="search"
+          placeholder="Search"
           class="textbox-150 text-400 mb-0"
-          formControlName="contractType"
+          formControlName="search"
+        />
+
+        <div class="flex items-center gap-2">
+          <label class="text-400 mb-0">Contract Type</label>
+          <select
+            class="textbox-150 text-400 mb-0"
+            formControlName="contractType"
+          >
+            <option>All</option>
+            <option>Repair Code</option>
+            <option>Parts Contract</option>
+            <option>Hours Contract</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Button Section -->
+      <div class="flex items-center gap-4">
+        <button
+          type="button"
+          class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
+          (click)="contractType('repair')"
         >
-          <option>All</option>
-          <option>Repair Code</option>
-          <option>Parts Contract</option>
-          <option>Hours Contract</option>
-        </select>
+          + Repair Code Contract
+        </button>
+        <button
+          type="button"
+          class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
+          (click)="contractType('part')"
+        >
+          + Parts Contract
+        </button>
+        <button
+          type="button"
+          class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
+          (click)="contractType('hour')"
+        >
+          + Hours Contract
+        </button>
       </div>
     </div>
 
-    <!-- Button Section -->
-    <div class="flex items-center gap-4">
-      <button
-        type="button"
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
-        (click)="contractType('repair')"
-      >
-        + Repair Code Contract
-      </button>
-      <button
-        type="button"
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
-        (click)="contractType('part')"
-      >
-        + Parts Contract
-      </button>
-      <button
-        type="button"
-        class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
-        (click)="contractType('hour')"
-      >
-        + Hours Contract
-      </button>
-    </div>
-  </form>
-
-  <!-- Table Controls -->
-  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
-    <!-- Records Per Page -->
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Show</label>
-      <select
-        class="textbox-180 w-[60px] text-400 mb-0"
-        formControlName="recordsPerPage"
-      >
-        <option>10</option>
-        <option>20</option>
-        <option>50</option>
-      </select>
-      <span class="text-400 mb-0">Records per page</span>
-    </div>
-
-    <!-- Settings Icon -->
-    <div>
-      <button class="hover:bg-gray-100 p-1 rounded">
-        <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
-      </button>
-    </div>
-  </div>
-
-  <!-- Table -->
-  <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey">
-      <thead class="bg-bg-grey">
-        <tr>
-          <th class="border-r border-white px-2 py-2">Contract Code</th>
-          <th class="border-r border-white px-2 py-2">Operator Name</th>
-          <th class="border-r border-white px-2 py-2">Contract Type</th>
-          <th class="border-r border-white px-2 py-2">Valid from</th>
-          <th class="border-r border-white px-2 py-2">Valid till</th>
-          <th class="border border-border-grey px-2 py-2 text-center">
-            Actions
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          *ngFor="let row of rows; let i = index"
-          class="border border-border-grey text-center"
+    <!-- Date-Time Range Filters -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">
+          Contract Valid From <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+          <input
+            type="datetime-local"
+            class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 w-full"
+            formControlName="contractValidFrom"
+          />
+        </div>
+        <div
+          *ngIf="
+            maerskForm.get('contractValidFrom')?.invalid &&
+            maerskForm.get('contractValidFrom')?.touched
+          "
+          class="text-red-500 text-sm"
         >
-          <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
-            <a href="#">{{ row.contractCode }}</a>
-          </td>
-          <td class="px-2 py-2">{{ row.operatorName }}</td>
-          <td class="px-2 py-2">{{ row.contractType }}</td>
-          <td class="px-2 py-2">{{ row.validFrom }}</td>
-          <td class="px-2 py-2">{{ row.validTill }}</td>
-          <td class="px-2 py-2 text-center align-middle">
-            <div class="flex justify-center items-center gap-2">
-              <button (click)="editRow(i)">
-                <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
-              </button>
-              <button (click)="deleteRow(row)" class="p-1">
-                <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
-              </button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+          Valid contract start date and time are required
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">
+          Contract Valid Till <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+          <input
+            type="datetime-local"
+            class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 w-full"
+            formControlName="contractValidTill"
+          />
+        </div>
+        <div
+          *ngIf="
+            maerskForm.get('contractValidTill')?.invalid &&
+            maerskForm.get('contractValidTill')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Valid contract end date and time are required
+        </div>
+      </div>
+    </div>
+
+    <!-- Date-Time Range Error -->
+    <div
+      *ngIf="
+      maerskForm.errors?.['dateTimeRange'] &&
+      (maerskForm.get('contractValidFrom')?.touched ||
+        maerskForm.get('contractValidTill')?.touched)
+    "
+      class="text-red-500 text-sm mb-4"
+    >
+      Contract end date/time must be after contract start date/time
+    </div>
+
+    <!-- Table Controls -->
+    <div class="flex items-center justify-between border-t border-b py-2 mb-2">
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Show</label>
+        <select
+          class="textbox-180 w-[60px] text-400 mb-0"
+          formControlName="recordsPerPage"
+        >
+          <option>10</option>
+          <option>20</option>
+          <option>50</option>
+        </select>
+        <span class="text-400 mb-0">Records per page</span>
+      </div>
+      <div>
+        <button class="hover:bg-gray-100 p-1 rounded">
+          <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-400 border border-border-grey">
+        <thead class="bg-bg-grey">
+          <tr>
+            <th class="border-r border-white px-2 py-2">Contract Code</th>
+            <th class="border-r border-white px-2 py-2">Operator Name</th>
+            <th class="border-r border-white px-2 py-2">Contract Type</th>
+            <th class="border-r border-white px-2 py-2">Valid from</th>
+            <th class="border-r border-white px-2 py-2">Valid till</th>
+            <th class="border border-border-grey px-2 py-2 text-center">
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let row of rows; let i = index"
+            class="border border-border-grey text-center"
+          >
+            <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
+              <a href="#">{{ row.contractCode }}</a>
+            </td>
+            <td class="px-2 py-2">{{ row.operatorName }}</td>
+            <td class="px-2 py-2">{{ row.contractType }}</td>
+            <td class="px-2 py-2">{{ row.validFrom }}</td>
+            <td class="px-2 py-2">{{ row.validTill }}</td>
+            <td class="px-2 py-2 text-center align-middle">
+              <div class="flex justify-center items-center gap-2">
+                <button (click)="editRow(i)">
+                  <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+                </button>
+                <button (click)="deleteRow(row)" class="p-1">
+                  <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>
+</form>

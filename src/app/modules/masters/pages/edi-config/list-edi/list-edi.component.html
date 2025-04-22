@@ -80,7 +80,11 @@
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
               <button (click)="editRow(row)" class="p-1">
-                <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+                <nz-icon
+                  nzType="edit"
+                  nzTheme="outline"
+                  (click)="openViewDataTab(row)"
+                ></nz-icon>
               </button>
               <button (click)="deleteRow(row)" class="p-1">
                 <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
