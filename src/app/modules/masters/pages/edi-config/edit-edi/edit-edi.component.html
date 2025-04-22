@@ -1,4 +1,4 @@
-<div class="w-full border border-border-grey p-4 bg-white">
+<form [formGroup]="form" class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
@@ -13,60 +13,125 @@
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Operator Type</p>
-      <p class="text-700">Liner</p>
+      <p class="text-700">
+        <input type="text" formControlName="operatorType" />
+      </p>
     </div>
     <div>
       <p class="text-400">Empty Type</p>
-      <p class="text-700">MSK</p>
+      <p class="text-700">
+        <input type="text" formControlName="emptyType" />
+      </p>
     </div>
     <div>
       <p class="text-400">EDI Type</p>
-      <p class="text-700">MAERSK EDI</p>
+      <p class="text-700">
+        <input type="text" formControlName="ediType" />
+      </p>
     </div>
   </div>
 
   <!-- Next row -->
+  <!-- Row 1: Operator Geo Code, Communication Type, To Address -->
+  <!-- Grid: 2 columns for left side, 1 tall column for right side (To Address) -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <div>
-      <p class="text-400">Operator Geo Code Translation</p>
-      <p class="text-700 textbox-180">6BD</p>
-    </div>
-    <div>
-      <p class="text-400">Communication Type</p>
-      <p class="text-700 textbox-180">Email</p>
-    </div>
-    <div>
-      <p class="text-400">To Address</p>
-      <p class="text-700 textbox-180"></p>
-    </div>
-  </div>
+    <!-- Left side: 2 columns in 2 rows -->
+    <div class="col-span-2 grid grid-cols-2 gap-4">
+      <!-- Row 1 -->
+      <div>
+        <label class="text-400 block">Operator Geo Code Translation</label>
+        <input type="text" formControlName="geoCode" class="textbox-180" />
+      </div>
+      <div>
+        <label class="text-400 block">Communication Type</label>
+        <input
+          type="text"
+          formControlName="communicationType"
+          class="textbox-180"
+        />
+      </div>
 
-  <!-- Next row -->
-  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <div>
-      <label class="text-400">Frequency</label>
-      <select class="textbox-180 text-400 block">
-        <option>5 Minutes</option>
-      </select>
+      <!-- Row 2 -->
+      <div>
+        <label class="text-400 block">Frequency</label>
+        <select formControlName="frequency" class="textbox-180 text-400 block">
+          <option>5 Minutes</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-400 block">EDI Rule Status</label>
+        <select formControlName="status" class="textbox-180 text-400 block">
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
     </div>
-    <div>
-      <label class="text-400">EDI Rule Status</label>
-      <select class="textbox-180 text-400 block">
-        <option>Active</option>
-        <option>Inactive</option>
-      </select>
+
+    <!-- Right side: Full-height To Address -->
+    <div class="flex flex-col justify-between">
+      <div>
+        <label class="text-400 block">To Address</label>
+        <div class="flex gap-2">
+          <input
+            nz-input
+            formControlName="toAddress"
+            placeholder="Enter email address"
+            (keydown)="onEmailKeyDown($event)"
+            class="textbox-180"
+          />
+          <ng-container *ngIf="form.get('toAddress') as toAddress">
+            <button
+              nz-button
+              nzType="primary"
+              [disabled]="!toAddress.valid"
+              (click)="addEmail()"
+            >
+              <!-- <i nz-icon nzType="plus"></i> -->
+            </button>
+          </ng-container>
+        </div>
+
+        <!-- Error -->
+        <ng-container *ngIf="form.get('toAddress') as toAddress">
+          <div
+            *ngIf="toAddress.invalid && toAddress.dirty"
+            class="text-red-500 text-sm mt-1"
+          >
+            Please enter a valid email address
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Email List -->
+      <div class="mt-2">
+        <div
+          *ngFor="let email of emailRecipients"
+          class="flex items-center gap-2"
+        >
+          <a href="mailto:{{ email }}" class="text-blue-600 hover:underline">{{
+            email
+          }}</a>
+          <i
+            nz-icon
+            nzType="close"
+            nzTheme="outline"
+            class="text-red-600 cursor-pointer"
+            (click)="removeEmail(email)"
+          ></i>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Footer Buttons -->
   <div class="flex justify-between mt-4">
     <!-- Left Side: Reset -->
-    <button class="btn-cancel">Reset</button>
+    <button class="btn-cancel" type="button" (click)="reset()">Reset</button>
 
     <!-- Right Side: Cancel + Save -->
     <div class="flex gap-2">
-      <button class="btn-cancel">Cancel</button>
-      <button class="btn-add">Save</button>
+      <button class="btn-cancel" type="button">Cancel</button>
+      <button class="btn-add" type="submit" (click)="onSubmit()">Save</button>
     </div>
   </div>
-</div>
+</form>
