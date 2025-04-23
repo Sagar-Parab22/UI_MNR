@@ -1,74 +1,57 @@
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <!-- Header with title and dropdown toggle -->
     <h2 class="text-700-title py-2">Add GAS Tool</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon
-        [nzType]="showForm ? 'up-circle' : 'down-circle'"
-        nzTheme="outline"
-      />
+      <nz-icon [nzType]="showForm ? 'up-circle' : 'down-circle'" nzTheme="outline" />
     </button>
   </div>
 
   <!-- Form content -->
-  <div *ngIf="showForm">
+  <div *ngIf="showForm" [formGroup]="gasToolsForm">
     <!-- First Row -->
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Description</label>
-        <input type="text" class="textbox-180" />
+        <input type="text" class="textbox-180" formControlName="description" />
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">N’s Series </label>
-        <input type="text" class="textbox-180" />
+        <input type="text" class="textbox-180" formControlName="nsseries" />
       </div>
       <div class="w-[25%]">
         <label class="text-400 block">N’Piece</label>
-        <select class="textbox-180 text-400">
-          <option>All</option>
-        </select>
+        <input type="text" class="textbox-180" formControlName="nPiece" />
       </div>
       <div class="w-[25%]">
         <label class="text-400 block">Role Models</label>
-        <input type="text" class="textbox-180" />
+        <input type="text" class="textbox-180" formControlName="roleModel" />
       </div>
     </div>
 
     <!-- Second Row - 3 columns -->
-    <div class="flex flex-row w-full mt-2">
+    <div class="flex flex-row w-full mt-4">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Loud</label>
-        <input type="text" class="textbox-180" />
+        <input type="text" class="textbox-180" formControlName="loud" />
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Control Date of GAS Tool </label>
-        <input
-          type="datetime-local"
-          class="px-3 py-2 border border-border-grey textbox-180 text-400"
-          [(ngModel)]="selectedDateTime"
-          [ngModelOptions]="{ standalone: true }"
-          (change)="onChange($event)"
-        />
+        <input type="datetime-local" class="px-3 py-2 border border-border-grey textbox-180 text-400"
+          formControlName="controlDate" />
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Date of Purchase of GAS Tool </label>
-        <input
-          type="datetime-local"
-          class="px-3 py-2 border border-border-grey textbox-180 text-400"
-          [(ngModel)]="selectedDateTime"
-          [ngModelOptions]="{ standalone: true }"
-          (change)="onChange($event)"
-        />
+        <input type="datetime-local" class="px-3 py-2 border border-border-grey textbox-180 text-400"
+          formControlName="dateOfPurchase" />
       </div>
     </div>
 
     <!-- Footer Buttons -->
     <div class="flex justify-between mt-4">
-      <button class="btn-cancel">Reset</button>
-      <button class="btn-add">Add</button>
+      <button class="btn-cancel" (click)="onReset()">Reset</button>
+      <button class="btn-add" [disabled]="gasToolsForm.invalid" (click)="onSubmit()">Add</button>
     </div>
   </div>
 </div>
