@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-view-container-list',
@@ -11,6 +12,9 @@ import { PaginationComponent } from '../../../../../shared/components/pagination
   styleUrl: './view-container-list.component.css',
 })
 export class ViewContainerListComponent {
+
+  router=inject(Router);
+
   containerList = [
     {
       containerNo: 'ATTU4939303',
@@ -34,4 +38,8 @@ export class ViewContainerListComponent {
     },
     // ...more rows
   ];
+
+  addNewContainer() {
+    this.router.navigate(['/container/add']);
+  }
 }

@@ -78,17 +78,12 @@ export class LayoutComponent {
     // });
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
-       // this.currentRoute = event.urlAfterRedirects;
-       this.currentRoute = this.router.url;
-
-        console.log('this.currentRoute', this.currentRoute);
+        // this.currentRoute = event.urlAfterRedirects;
+        this.currentRoute = this.router.url;
       }
     });
   }
   setActiveSubTab(tab: TabLink): void {
-
-   // console.log('this.route', this.route)
-   // console.log('tab', tab);
 
     this.activeSubTab = tab;
     this.router.navigate([tab.link], { relativeTo: this.route });
@@ -123,9 +118,6 @@ export class LayoutComponent {
 
   navigateWithSidebar(route: string, menu: string) {
 
-    console.log('route', route);
-    console.log('menu', menu);
-
     // debugger
     if (this.currentRoute !== route) {
       this.router.navigate([route], { relativeTo: this.route }).then(() => {
@@ -137,7 +129,7 @@ export class LayoutComponent {
       this.activeMenu = menu;
       this.showSidebar = true;
     }
-  //   }
+    //   }
     this.setDefaultSubTab(menu);
   }
 
@@ -157,8 +149,8 @@ export class LayoutComponent {
     // if(!this.showSidebar){
     //   this.showSidebar =!this.showSidebar
     // }
-    
-    
+
+
   }
 
   ngOnInit(): void {
