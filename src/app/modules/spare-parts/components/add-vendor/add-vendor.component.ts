@@ -7,18 +7,20 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
+import { Router } from '@angular/router';
+import { VendorListComponent } from '../vendor-list/vendor-list.component';
 
 @Component({
   selector: 'app-add-vendor',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, VendorListComponent],
   templateUrl: './add-vendor.component.html',
   styleUrl: './add-vendor.component.css',
 })
 export class AddVendorComponent {
   vendorForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private router: Router) {
     this.vendorForm = this.fb.group({
       vendor: ['', Validators.required],
       manufacturerName: ['', Validators.required],

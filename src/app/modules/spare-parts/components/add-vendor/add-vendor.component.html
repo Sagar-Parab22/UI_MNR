@@ -1,79 +1,101 @@
-<div class="border-b border-gray-300 mb-4">
-  <!-- First Row -->
-  <div class="flex flex-row flex-wrap">
-    <!-- Vendor -->
-    <div class="w-[25%] pr-2 mb-4">
-      <label class="text-400 block">Vendor</label>
-      <input type="text" class="textbox-180" />
+<form [formGroup]="vendorForm">
+  <div class="border-b border-gray-300 mb-4">
+    <!-- First Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+      <!-- Vendor -->
+      <div>
+        <label class="text-400 block">Vendor</label>
+        <input type="text" formControlName="vendor" class="textbox-180" />
+      </div>
+
+      <!-- Manufacturer Name -->
+      <div>
+        <label class="text-400 block">Manufacturer Name</label>
+        <input
+          type="text"
+          formControlName="manufacturerName"
+          class="textbox-180"
+        />
+      </div>
+
+      <!-- Manufacturer Part No -->
+      <div>
+        <label class="text-400 block">Manufacturer Part No</label>
+        <input
+          type="text"
+          formControlName="manufacturerPartNo"
+          class="textbox-180"
+        />
+      </div>
+
+      <!-- Opening Quantity -->
+      <div>
+        <label class="text-400 block">Opening Quantity</label>
+        <input
+          type="text"
+          formControlName="openingQuantity"
+          class="textbox-180"
+        />
+      </div>
     </div>
 
-    <!-- Manufacturer Name -->
-    <div class="w-[25%] pr-2 mb-4">
-      <label class="text-400 block">Manufacturer Name</label>
-      <input type="text" class="textbox-180" />
-    </div>
+    <!-- Second Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <!-- Stock In Quantity -->
+      <div>
+        <label class="text-400 block">Stock In Quantity</label>
+        <input
+          type="text"
+          formControlName="stockInQuantity"
+          class="bg-bg-grey textbox-180"
+        />
+      </div>
 
-    <!-- Manufacturer Part No -->
-    <div class="w-[25%] pr-2 mb-4">
-      <label class="text-400 block">Manufacturer Part No</label>
-      <input type="text" class="textbox-180" />
-    </div>
+      <!-- Buying Price -->
+      <div>
+        <label class="text-400 block">Buying Price</label>
+        <input type="text" formControlName="buyingPrice" class="textbox-180" />
+      </div>
 
-    <!-- Opening Quantity -->
-    <div class="w-[25%] mb-4">
-      <label class="text-400 block">Opening Quantity</label>
-      <input type="text" class="textbox-180" />
-    </div>
-  </div>
+      <!-- Currency -->
+      <div>
+        <label class="text-400 block">Currency</label>
+        <select formControlName="currency" class="textbox-180 text-400">
+          <option value="">Select</option>
+          <option value="USD">USD</option>
+          <option value="INR">INR</option>
+          <!-- Add more as needed -->
+        </select>
+      </div>
 
-  <!-- Second Row -->
-  <div class="flex flex-row flex-wrap">
-    <!-- Stock In Quantity -->
-    <div class="w-[25%] pr-2 mb-4">
-      <label class="text-400 block">Stock In Quantity</label>
-      <input type="text" class="bg-bg-grey textbox-180" disabled />
-    </div>
+      <!-- Active Status & Add Vendor Button -->
+      <div>
+        <label class="text-400 block">Active</label>
+        <div class="flex gap-4 flex-wrap">
+          <!-- Yes -->
+          <label class="flex items-center text-400 gap-1">
+            <input
+              type="radio"
+              formControlName="isActive"
+              [value]="true"
+              checked
+            />
+            Yes
+          </label>
 
-    <!-- Buying Price -->
-    <div class="w-[25%] pr-2 mb-4">
-      <label class="text-400 block">Buying Price</label>
-      <input type="text" class="textbox-180" />
-    </div>
+          <!-- No -->
+          <label class="flex items-center text-400 gap-1">
+            <input type="radio" formControlName="isActive" [value]="false" /> No
+          </label>
 
-    <!-- Currency -->
-    <div class="w-[25%] pr-2 mb-4">
-      <label class="text-400 block">Currency</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
-      </select>
-    </div>
-
-    <!-- Active Status with Add Vendor Button -->
-    <div class="w-[25%] mb-4">
-      <label class="text-400 block">Active</label>
-      <div class="flex items-center gap-4">
-        <!-- Yes -->
-        <label class="flex items-center text-400 gap-1">
-          <input
-            type="radio"
-            formControlName="isActive"
-            [value]="true"
-            checked
-          />
-          Yes
-        </label>
-
-        <!-- No -->
-        <label class="flex items-center text-400 gap-1">
-          <input type="radio" formControlName="isActive" [value]="false" />
-          No
-        </label>
-
-        <!-- Add Vendor Button -->
-        <button type="button" class="btn-cancel textbox-180 w-[100px]">
-          + Add Vendor
-        </button>
+          <!-- Add Vendor Button -->
+          <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4">
+            + Add Vendor
+          </button>
+        </div>
       </div>
     </div>
   </div>
-</div>
+
+  <app-vendor-list></app-vendor-list>
+</form>

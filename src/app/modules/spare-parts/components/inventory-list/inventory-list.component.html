@@ -20,8 +20,13 @@
 
   <!-- Buttons -->
   <div class="ml-auto flex flex-wrap gap-2 w-full sm:w-auto">
-    <button class="h-6 btn-add px-2 py-1 text-400 mb-0">+ New Inventory</button>
-    <button class="h-6 btn-add px-2 py-1 text-400 mb-0">
+    <button
+      class="h-6 btn-add px-2 py-1 text-400 mb-0"
+      (click)="newInventory()"
+    >
+      + New Inventory
+    </button>
+    <button class="h-6 btn-add px-2 py-1 text-400 mb-0" (click)="catalogue()">
       Spare Parts Catalogue
     </button>
   </div>
@@ -29,7 +34,7 @@
 
 <!-- Filter Row -->
 <div
-  class="flex flex-wrap items-center gap-2 mb-2 p-2 border border-x-0 border-border-grey"
+  class="flex flex-wrap items-center gap-2 p-2 border border-x-0 border-border-grey"
 >
   <input type="text" placeholder="Search" class="textbox-150 text-400 mb-0" />
   <select class="textbox-150 text-400 mb-0" disabled>
@@ -45,7 +50,7 @@
 
 <!-- Pagination Top -->
 <div
-  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+  class="h-10 mb-2 px-3 flex items-center justify-between border-b border-border-grey"
 >
   <div class="flex items-center gap-2">
     <label class="text-400 mb-0">Show</label>
