@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import {
@@ -9,6 +9,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { GasTools } from '../../../models/add-gastools.interface';
 
 @Component({
   selector: 'app-add-gastool',

@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class BaseApiService {
- // private readonly BASE_URL = `${environment.apiBaseUrl}/`;
+  //private readonly BASE_URL = `${environment.apiBaseUrl}/`;
 
   constructor(private http: HttpClient) { }
 

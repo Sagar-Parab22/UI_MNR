@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Location } from '@angular/common';
+import { Component, inject } from '@angular/core';
 
 @Component({
   selector: 'app-add-container',
@@ -8,5 +9,12 @@ import { Component } from '@angular/core';
   styleUrl: './add-container.component.css'
 })
 export class AddContainerComponent {
+
+  location = inject(Location);
+
+  goBack(event: Event) {
+    event.preventDefault(); // ⛔ Prevents default anchor navigation
+    this.location.back();
+  }
 
 }
