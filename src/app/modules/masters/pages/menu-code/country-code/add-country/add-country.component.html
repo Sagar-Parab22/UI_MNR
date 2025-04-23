@@ -1,14 +1,17 @@
-<div class="w-full border border-border-grey p-4 bg-white">
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="countryForm"
+>
   <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
-    <!-- Header with title and dropdown toggle -->
     <h2 class="text-700-title">Add Country Code</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
         nzTheme="outline"
+        class="up-down-circle"
       />
     </button>
   </div>
@@ -19,23 +22,55 @@
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Country Code</label>
-        <input type="text" class="textbox-180" />
+        <input type="text" class="textbox-180" formControlName="countryCode" />
+        <div
+          *ngIf="
+            countryForm.get('countryCode')?.invalid &&
+            countryForm.get('countryCode')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Country Code is required.
+        </div>
       </div>
       <div class="w-[25%] pr-2">
-        <label class="text-400 block">Country Name </label>
-        <select class="textbox-180 w-[200px] text-400">
+        <label class="text-400 block">Country Name</label>
+        <select
+          class="textbox-180 w-[200px] text-400"
+          formControlName="countryName"
+        >
           <option>Select</option>
+          <option>India</option>
         </select>
+        <div
+          *ngIf="
+            countryForm.get('countryName')?.invalid &&
+            countryForm.get('countryName')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Country Name is required.
+        </div>
       </div>
     </div>
 
     <div
       class="flex items-center justify-between border-b border-gray-300 mb-4 mt-4"
     ></div>
+
     <!-- Footer Buttons -->
     <div class="flex justify-between mt-4">
-      <button class="btn-cancel">Reset</button>
-      <button class="btn-add">Add</button>
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
+      </button>
+      <button
+        type="button"
+        class="btn-add"
+        (click)="onSubmit()"
+        [disabled]="countryForm.invalid || isSubmitting"
+      >
+        Add
+      </button>
     </div>
   </div>
 </div>

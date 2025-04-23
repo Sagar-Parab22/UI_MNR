@@ -30,6 +30,8 @@ module.exports = {
         "xxs-custom": ["10px", "1"],
         "xs-custom": ["12px", "1"],
         "s-custom": ["14px", "1"],
+        "btn-setting": ["16px", "1"],
+        "btn-up-down-circle": ["21px", "1"],
       },
       letterSpacing: {
         normal: "0",

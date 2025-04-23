@@ -5,29 +5,50 @@
   >
     <div class="text-700-title py-2">GAS Tool List</div>
   </div>
-  <!-- Filter Section -->
-  <div class="flex flex-wrap items-center gap-4 mb-2">
-    <input
-      type="search"
-      placeholder="Search"
-      class="textbox-180 w-[200px] text-400 mb-0"
-    />
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Status</label>
-      <select class="textbox-150 text-400 mb-0">
-        <option>All</option>
-        <option>Active</option>
-        <option>Inactive</option>
-      </select>
-    </div>
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Currency</label>
-      <select class="textbox-150 text-400 mb-0">
-        <option>All</option>
-      </select>
-    </div>
-  </div>
 
+  <!-- Filter Section (Reactive Form) -->
+  <form [formGroup]="filterForm">
+    <div class="flex flex-wrap items-center gap-4 mb-2">
+      <!-- Search Input -->
+      <input
+        formControlName="search"
+        type="search"
+        placeholder="Search"
+        class="textbox-180 w-[200px] text-400 mb-0"
+      />
+
+      <!-- Status Dropdown -->
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Status</label>
+        <select class="textbox-150 text-400 mb-0" formControlName="status">
+          <option>All</option>
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
+
+      <!-- Currency Dropdown -->
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Currency</label>
+        <select class="textbox-150 text-400 mb-0" formControlName="currency">
+          <option>All</option>
+        </select>
+      </div>
+
+      <!-- Records per page Dropdown -->
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Records per page</label>
+        <select
+          class="textbox-150 text-400 mb-0"
+          formControlName="recordsPerPage"
+        >
+          <option>10</option>
+          <option>25</option>
+          <option>50</option>
+        </select>
+      </div>
+    </div>
+  </form>
   <!-- Table Controls -->
   <div class="flex items-center justify-between border-t border-b py-2 mb-2">
     <div class="flex items-center gap-2">
@@ -42,14 +63,14 @@
     <!-- Settings Icon Placeholder -->
     <div>
       <button class="hover:bg-gray-100 p-1 rounded">
-        <nz-icon nzType="setting" nzTheme="outline" />
+        <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
       </button>
     </div>
   </div>
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2">Description</th>
@@ -59,7 +80,7 @@
           <th class="border-r border-white px-2 py-2">Loud</th>
           <th class="border-r border-white px-2 py-2">Control Date</th>
           <th class="border-r border-white px-2 py-2">Purchase Date</th>
-          <th class="border border-table-grey px-2 py-2 text-center">
+          <th class="border border-border-grey px-2 py-2 text-center">
             Actions
           </th>
         </tr>
@@ -67,7 +88,7 @@
       <tbody>
         <tr
           *ngFor="let row of rows; let i = index"
-          class="border border-table-grey text-center"
+          class="border border-border-grey text-center"
         >
           <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
             <a href="#">{{ row.description }}</a>

@@ -39,34 +39,86 @@
   </div>
 
   <!-- Next row -->
-  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <div>
-      <p class="text-400">Operator Geo Code Translation</p>
-      <p class="text-700">6BD</p>
-    </div>
-    <div>
-      <p class="text-400">Communication Type</p>
-      <p class="text-700">Email</p>
-    </div>
-    <div>
-      <p class="text-400">To Address</p>
-      <p class="text-700">6BD</p>
-    </div>
-    <div>
-      <p class="text-400">EDI Type</p>
-      <p class="text-700">MAERSK EDI</p>
-    </div>
-  </div>
-
   <!-- Next row -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <div>
-      <p class="text-400">Frequency</p>
-      <p class="text-700">5 Minutes</p>
+    <!-- Left two columns in a nested grid -->
+    <div class="col-span-2 grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-400">Operator Geo Code Translation</p>
+        <p class="text-700">6BD</p>
+      </div>
+      <div>
+        <p class="text-400">Communication Type</p>
+        <p class="text-700">Email</p>
+      </div>
+
+      <div>
+        <p class="text-400">Frequency</p>
+        <p class="text-700">5 Minutes</p>
+      </div>
+      <div>
+        <p class="text-400">EDI Rule Status</p>
+        <p class="text-700 text-text-green">Active</p>
+      </div>
     </div>
-    <div>
-      <p class="text-400">EDI Rule Status</p>
-      <p class="text-700 text-text-green">Active</p>
+
+    <!-- To Address -->
+    <div class="flex flex-col justify-between">
+      <div>
+        <p class="text-400">To Address</p>
+        <div class="text-700 flex flex-col gap-1">
+          <a
+            href="mailto:mercworkorder@edi.maersk.com"
+            class="text-blue-600 hover:underline"
+          >
+            mercworkorder&#64;edi.maersk.com,
+          </a>
+          <a
+            href="mailto:Shravan.shetty@logstarerp.com"
+            class="text-blue-600 hover:underline"
+          >
+            Shravan.shetty&#64;logstarerp.com,
+          </a>
+          <a
+            href="mailto:atin.welaskar@logstarerp.com"
+            class="text-blue-600 hover:underline"
+          >
+            atin.welaskar&#64;logstarerp.com,
+          </a>
+          <a
+            href="mailto:atin.welaskar@logstarerp.com"
+            class="text-blue-600 hover:underline"
+          >
+            atin.welaskar&#64;logstarerp.com,
+          </a>
+          <a
+            href="mailto:atin.welaskar@logstarerp.com"
+            class="text-blue-600 hover:underline"
+          >
+            atin.welaskar&#64;logstarerp.com,
+          </a>
+          <a
+            href="mailto:atin.welaskar@logstarerp.com"
+            class="text-blue-600 hover:underline"
+          >
+            atin.welaskar&#64;logstarerp.com,
+          </a>
+          <a
+            href="mailto:atin.welaskar@logstarerp.com"
+            class="text-blue-600 hover:underline"
+          >
+            atin.welaskar&#64;logstarerp.com,
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDI Type aligned vertically with To Address -->
+    <div class="flex items-start">
+      <div>
+        <p class="text-400">EDI Type</p>
+        <p class="text-700">MAERSK EDI</p>
+      </div>
     </div>
   </div>
 </div>

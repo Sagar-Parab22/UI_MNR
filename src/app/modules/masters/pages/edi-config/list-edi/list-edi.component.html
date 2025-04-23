@@ -8,17 +8,17 @@
 
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
     <div class="flex items-center gap-2">
-      <label class="text-400">Select Operator</label>
-      <select class="textbox-180 text-400">
+      <label class="text-400 mb-0">Select Operator</label>
+      <select class="textbox-180 text-400 mb-0">
         <option>MSK/Maerskline</option>
       </select>
     </div>
     <div class="flex items-center gap-2">
-      <p class="text-400">Operator Type</p>
+      <p class="text-400 mb-0">Operator Type</p>
       <input type="text" class="bg-bg-grey textbox-180" disabled />
     </div>
     <div class="flex items-center gap-2">
-      <p class="text-400">Empty Pool</p>
+      <p class="text-400 mb-0">Empty Pool</p>
       <input type="text" class="bg-bg-grey textbox-180" disabled />
     </div>
   </div>
@@ -37,14 +37,14 @@
     <!-- Settings Icon Placeholder -->
     <div>
       <button class="hover:bg-gray-100 p-1 rounded">
-        <nz-icon nzType="setting" nzTheme="outline" />
+        <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
       </button>
     </div>
   </div>
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-table-grey">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="px-2 py-2 border-r border-white">EDI Type</th>
@@ -52,7 +52,7 @@
           <th class="px-2 py-2 border-r border-white">To Address</th>
           <th class="px-2 py-2 border-r border-white">Operator Geo Code</th>
           <th class="px-2 py-2 w-[15%] border-r border-white">Status</th>
-          <th class="px-2 py-2 text-center w-[10%] border border-table-grey">
+          <th class="px-2 py-2 text-center w-[10%] border border-border-grey">
             Actions
           </th>
         </tr>
@@ -60,7 +60,7 @@
       <tbody>
         <tr
           *ngFor="let row of rows; let i = index"
-          class="border border-table-grey"
+          class="border border-border-grey"
         >
           <td class="px-2 py-2 text-text-blue cursor-pointer w-[25%]">
             {{ row.ediType }}
@@ -80,7 +80,11 @@
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
               <button (click)="editRow(row)" class="p-1">
-                <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+                <nz-icon
+                  nzType="edit"
+                  nzTheme="outline"
+                  (click)="openViewDataTab(row)"
+                ></nz-icon>
               </button>
               <button (click)="deleteRow(row)" class="p-1">
                 <nz-icon nzType="delete" nzTheme="fill"></nz-icon>

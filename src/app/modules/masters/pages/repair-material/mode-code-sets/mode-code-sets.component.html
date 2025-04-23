@@ -1,89 +1,120 @@
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Header -->
-  <div
-    class="flex justify-between items-center border-b border-border-grey mb-4"
-  >
-    <h2 class="text-700-title">Add Repair Material Code & Cost</h2>
-    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon
-        [nzType]="showForm ? 'up-circle' : 'down-circle'"
-        nzTheme="outline"
-      />
-    </button>
-  </div>
+<form [formGroup]="repairForm" (ngSubmit)="onSubmit()">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Header -->
+    <div
+      class="flex justify-between items-center border-b border-border-grey mb-4"
+    >
+      <h2 class="text-700-title">Add Repair Material Code & Cost</h2>
+      <button
+        type="button"
+        (click)="toggleForm()"
+        class="p-2 rounded hover:bg-gray-200"
+      >
+        <nz-icon
+          [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
+          nzTheme="outline"
+          class="up-down-circle"
+        ></nz-icon>
+      </button>
+    </div>
 
-  <!-- Form Grid -->
-  <div
-    [ngClass]="{
-      'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
-      'max-h-[500px] opacity-100 overflow-visible': isPanelOpen
-    }"
-    class="transition-all duration-500 ease-in-out px-4"
-  >
-    <div *ngIf="showForm">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <!-- Repair Material Code -->
-        <div>
-          <label class="block text-400">Repair Mode + Code Set Code </label>
-          <input type="text" class="textbox-180 text-400" />
-        </div>
-
-        <!-- Repair Material Name -->
-        <div>
-          <label class="block text-400">Repair Mode+Code Set Name </label>
-          <input type="text" class="textbox-180 text-400" />
-        </div>
-
-        <!-- Currency Dropdown -->
-        <div>
-          <label class="block text-400">Is Mode Required? </label>
-          <select class="textbox-180 text-400">
-            <option>Select</option>
-          </select>
-        </div>
-
-        <!-- Cost/Amount -->
-        <div>
-          <label class="block text-400">Is Box or Unit Required? </label>
-          <select class="textbox-180 text-400">
-            <option>Select</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Active radio buttons -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
-        <div>
-          <label class="block text-400">Active</label>
-          <div class="flex items-center space-x-4 text-400">
-            <label class="inline-flex items-center space-x-1">
-              <input
-                type="radio"
-                name="active"
-                class="accent-blue-600"
-                checked
-              />
-              <span>Yes</span>
-            </label>
-            <label class="inline-flex items-center space-x-1">
-              <input type="radio" name="active" class="accent-blue-600" />
-              <span>No</span>
-            </label>
+    <!-- Collapsible Form Body -->
+    <div
+      [ngClass]="{
+        'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
+        'max-h-[800px] opacity-100 overflow-visible': isPanelOpen
+      }"
+      class="transition-all duration-500 ease-in-out px-4"
+    >
+      <div *ngIf="isPanelOpen">
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-400">Repair Mode + Code Set Code</label>
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="materialCode"
+            />
+          </div>
+          <div>
+            <label class="block text-400">Repair Mode + Code Set Name</label>
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="materialName"
+            />
+          </div>
+          <div>
+            <label class="block text-400">Is Mode Required?</label>
+            <select class="textbox-180 text-400" formControlName="modeRequired">
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-400">Is Box or Unit Required?</label>
+            <select class="textbox-180 text-400" formControlName="boxRequired">
+              <option value="">Select</option>
+              <option value="Box">Box</option>
+              <option value="Unit">Unit</option>
+            </select>
           </div>
         </div>
-        <div>
-          <label class="block text-400">Is Part Required? </label>
-          <select class="textbox-180 text-400">
-            <option>Select</option>
-          </select>
-        </div>
-      </div>
 
-      <!-- Action buttons -->
-      <div class="flex justify-between mt-4">
-        <button class="btn-cancel">Reset</button>
-        <button class="btn-add">Add</button>
+        <!-- Radio & Select -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-400">Active</label>
+            <div class="flex items-center space-x-4 text-400">
+              <label class="inline-flex items-center space-x-1">
+                <input
+                  type="radio"
+                  value="Yes"
+                  formControlName="active"
+                  class="accent-blue-600"
+                />
+                <span>Yes</span>
+              </label>
+              <label class="inline-flex items-center space-x-1">
+                <input
+                  type="radio"
+                  value="No"
+                  formControlName="active"
+                  class="accent-blue-600"
+                />
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-400">Is Part Required?</label>
+            <select class="textbox-180 text-400" formControlName="partRequired">
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-between mt-4">
+          <button type="button" class="btn-cancel" (click)="onReset()">
+            Reset
+          </button>
+          <button
+            type="submit"
+            class="btn-add"
+            [disabled]="repairForm.invalid || isSubmitting"
+          >
+            Add
+          </button>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</form>
+<div class="py-2"></div>
+
+<app-mode-code-set-list></app-mode-code-set-list>

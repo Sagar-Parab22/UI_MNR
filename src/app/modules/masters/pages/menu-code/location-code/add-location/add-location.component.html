@@ -1,79 +1,105 @@
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Header with title and dropdown toggle -->
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="locationForm"
+>
+  <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
-    <!-- Left: Title -->
     <h2 class="text-700-title">Add Location Code</h2>
-
-    <!-- Right: Toggle Button -->
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
         nzTheme="outline"
+        class="up-down-circle"
       />
     </button>
   </div>
 
-  <!-- Form content -->
   <div *ngIf="showForm">
-    <!-- First Row -->
+    <!-- Row 1 -->
     <div class="flex flex-row w-full">
       <div class="w-[25%]">
         <label class="text-400 block">Code</label>
-        <input type="text" class="textbox-180 text-400" />
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="code"
+        />
       </div>
       <div class="w-[25%]">
         <label class="text-400 block">Name</label>
-        <input type="text" class="textbox-180 text-400" />
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="name"
+        />
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Long Name</label>
-        <input type="text" class="textbox-420 text-400" />
+        <input
+          type="text"
+          class="textbox-420 text-400"
+          formControlName="longName"
+        />
       </div>
     </div>
 
-    <!-- Second Row - 3 columns -->
+    <!-- Row 2 -->
     <div class="flex flex-row mt-2">
       <div class="w-[25%]">
         <label class="text-400 block">Fr-Name</label>
-        <input type="text" class="textbox-180 text-400" />
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="frName"
+        />
       </div>
       <div class="w-[25%]">
         <label class="text-400 block">Active</label>
         <div class="flex items-center pt-[5px]">
           <label class="text-400 flex items-center gap-1 mr-4">
-            <input type="radio" name="active" value="yes" checked />
-            Yes
+            <input type="radio" value="yes" formControlName="active" /> Yes
           </label>
           <label class="text-400 flex items-center gap-1">
-            <input type="radio" name="active" value="no" />
-            No
+            <input type="radio" value="no" formControlName="active" /> No
           </label>
         </div>
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Map Component Code</label>
-        <select class="textbox-420 text-400">
+        <select class="textbox-420 text-400" formControlName="mapComponentCode">
           <option>Select</option>
         </select>
       </div>
     </div>
 
-    <!-- Third Row - 3 columns -->
+    <!-- Row 3 -->
     <div class="flex flex-row mt-2">
       <div class="w-[50%]">
         <label class="text-400 block">Map this code with Repair item</label>
-        <select class="textbox-420 text-400">
+        <select
+          class="textbox-420 text-400"
+          formControlName="repairItemMapping"
+        >
           <option>Select</option>
         </select>
       </div>
     </div>
 
-    <!-- Footer Buttons -->
+    <!-- Buttons -->
     <div class="flex justify-between mt-4">
-      <button class="btn-cancel">Reset</button>
-      <button class="btn-add">Add</button>
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
+      </button>
+      <button
+        type="button"
+        class="btn-add"
+        (click)="onSubmit()"
+        [disabled]="locationForm.invalid"
+      >
+        Add
+      </button>
     </div>
   </div>
 </div>

@@ -18,25 +18,23 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   styleUrl: './repair-contract.component.css',
 })
 export class RepairContractComponent {
-
-
-  maerskForm: FormGroup;
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
-  selectedFileName: string = '';
-  constructor(private fb: FormBuilder, private location: Location) { }
 
-  goBack(event: Event) {
-    event.preventDefault(); // ⛔ Prevents default anchor navigation
-    this.location.back();
-  }
+  selectedFileName: string = '';
+  form: FormGroup;
+  isFileSelected: boolean = false;
+
+  constructor(private fb: FormBuilder, private location: Location) {}
 
   ngOnInit(): void {
     this.initForm();
   }
-
   initForm(): void {
-    this.maerskForm = this.fb.group(
+    this.form = this.fb.group(
       {
+        contractCode: ['', Validators.required],
+        contractName: ['', Validators.required],
+        operatorCode: ['', Validators.required],
         contractValidFrom: ['', Validators.required],
         contractValidTill: ['', Validators.required],
       },
@@ -44,17 +42,6 @@ export class RepairContractComponent {
         validators: this.dateTimeRangeValidator,
       }
     );
-  }
-
-  triggerFileInput(): void {
-    this.fileInput.nativeElement.click();
-  }
-
-  handleFileInput(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.selectedFileName = input.files[0].name;
-    }
   }
 
   // Custom validator to ensure end date is after start date
@@ -72,24 +59,46 @@ export class RepairContractComponent {
     return null;
   }
 
-  onSubmit(): void {
-    debugger;
-    if (this.maerskForm.valid) {
-      // Process form submission
-      console.log('Form valid, submitting:', this.maerskForm.value);
-      // Add your submission logic here
+  // Trigger file input click
+  triggerFileInput(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  // Handle file input change event
+  handleFileInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFileName = input.files[0].name;
+      this.isFileSelected = true;
     } else {
-      this.markFormGroupTouched(this.maerskForm);
+      this.selectedFileName = '';
+      this.isFileSelected = false;
     }
   }
 
-  // Helper to mark all controls as touched
-  markFormGroupTouched(formGroup: FormGroup) {
-    Object.values(formGroup.controls).forEach((control) => {
-      control.markAsTouched();
-      if (control instanceof FormGroup) {
-        this.markFormGroupTouched(control);
-      }
-    });
+  // Go back to the previous page
+  goBack(event: Event) {
+    event.preventDefault();
+    this.location.back();
+  }
+
+  // Reset the form
+  onReset(): void {
+    this.form.reset();
+    this.selectedFileName = '';
+    this.isFileSelected = false;
+
+    if (this.fileInput && this.fileInput.nativeElement) {
+      this.fileInput.nativeElement.value = '';
+    }
+  }
+
+  // Submit form
+  onSubmit(): void {
+    if (this.form.valid) {
+      console.log('Form Submitted:', this.form.value);
+    } else {
+      console.log('Form is invalid');
+    }
   }
 }

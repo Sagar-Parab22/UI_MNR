@@ -1,176 +1,143 @@
 <div>
   <!-- Breadcrumb -->
-  <div class="text-400 text-text-blue mb-2">
-    <a href="#" (click)="goBack($event)" class="hover:underline">Back</a>
-    &gt;&gt;
-    <span class="text-400">New Hours Contract</span>
-    <div class="text-400-breadcrumb">
-      <a href="#" class="text-text-blue hover:underline">Back</a> &gt;&gt;
-      <span>New Hours Contract</span>
-    </div>
-  </div>
-
-  <div class="w-full border border-border-grey p-4 bg-white">
-    <!-- Header -->
-    <div
-      class="flex items-center justify-between border-b border-border-grey mb-4"
+  <div class="text-400-breadcrumb">
+    <a href="#" (click)="goBack($event)" class="text-text-blue hover:underline"
+      >Back</a
     >
-      <!-- Header with title and dropdown toggle -->
-      <h2 class="text-700-title py-2">Hours Contract</h2>
-    </div>
-
-    <!-- First Row -->
-    <div class="flex flex-row py-2">
-      <div class="w-[25%]">
-        <label class="text-400 block">Contract Code </label>
-        <select class="textbox-180 w-[200px] text-400">
-          <option>All</option>
-        </select>
-      </div>
-      <div class="w-[50%]">
-        <label class="text-400 block">Contract Name </label>
-        <div class="text-400-breadcrumb">
-          <a href="#" class="text-text-blue hover:underline">Back</a> &gt;&gt;
-          <span>New Hours Contract</span>
-        </div>
-      </div>
-
-      <div class="w-full border border-border-grey p-4 bg-white">
-        <!-- Header -->
-        <div
-          class="flex items-center justify-between border-b border-border-grey mb-4"
-        >
-          <!-- Header with title and dropdown toggle -->
-          <h2 class="text-700-title py-2">Hours Contract</h2>
-        </div>
-
-        <!-- First Row -->
-        <div class="flex flex-row py-2">
-          <div class="w-[25%]">
-            <label class="text-400 block">Contract Code </label>
-            <select class="textbox-180 w-[200px] text-400">
-              <option>All</option>
-            </select>
-          </div>
-          <div class="w-[50%]">
-            <label class="text-400 block">Contract Name </label>
-            <input
-              type="text"
-              class="textbox-420 bg-bg-grey border border-btn-cancel-border"
-              disabled
-            />
-          </div>
-          <div class="w-[25%]">
-            <label class="text-400 block">Operator Code </label>
-            <input
-              type="text"
-              class="textbox-180 bg-bg-grey border border-btn-cancel-border"
-              disabled
-            />
-          </div>
-        </div>
-
-        <!-- Second Row -->
-        <div class="flex flex-row py-2">
-          <div class="w-[25%]">
-            <label class="text-400 block">Contract Valid From</label>
-            <input
-              type="datetime-local"
-              class="border border-border-grey text-400 textbox-180"
-              formControlName="contractValidFrom"
-            />
-          </div>
-          <div class="w-[25%]">
-            <label class="text-400 block">Contract Valid Till</label>
-            <input
-              type="datetime-local"
-              class="border border-border-grey text-400 textbox-180"
-              formControlName="contractValidTill"
-            />
-          </div>
-        </div>
-
-        <!-- Third Row: File Upload -->
-        <div class="flex flex-row py-2">
-          <div class="w-[50%]">
-            <label class="text-400 block">Select File</label>
-            <div class="flex items-center gap-2">
-              <!-- Display selected file name -->
-              <input
-                type="text"
-                class="textbox-420 bg-bg-grey border border-btn-cancel-border"
-                disabled
-              />
-            </div>
-            <div class="w-[25%]">
-              <label class="text-400 block">Operator Code </label>
-              <input
-                type="text"
-                class="textbox-180 bg-bg-grey border border-btn-cancel-border"
-                disabled
-              />
-            </div>
-          </div>
-
-          <!-- Second Row -->
-          <div class="flex flex-row py-2">
-            <div class="w-[25%]">
-              <label class="text-400 block">Contract Valid From</label>
-              <input
-                type="datetime-local"
-                class="border border-border-grey text-400 textbox-180"
-                formControlName="contractValidFrom"
-              />
-            </div>
-            <div class="w-[25%]">
-              <label class="text-400 block">Contract Valid Till</label>
-              <input
-                type="datetime-local"
-                class="border border-border-grey text-400 textbox-180"
-                formControlName="contractValidTill"
-              />
-            </div>
-          </div>
-
-          <!-- Third Row: File Upload -->
-          <div class="flex flex-row py-2">
-            <div class="w-[50%]">
-              <label class="text-400 block">Select File</label>
-              <div class="flex items-center gap-2">
-                <!-- Display selected file name -->
-                <input
-                  type="text"
-                  class="textbox-420"
-                  [value]="selectedFileName"
-                  readonly
-                />
-
-                <!-- Browse button -->
-                <button
-                  type="button"
-                  class="btn-add"
-                  (click)="triggerFileInput()"
-                >
-                  Browse
-                </button>
-
-                <!-- Hidden file input -->
-                <input
-                  #fileInput
-                  type="file"
-                  class="hidden"
-                  (change)="handleFileInput($event)"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Footer Buttons -->
-        <div class="flex justify-between mt-4 px-4">
-          <button class="btn-cancel">Reset</button>
-          <button class="btn-add">Upload</button>
-        </div>
-      </div>
-    </div>
+    &gt;&gt;
+    <span>New Hours Contract</span>
   </div>
 </div>
+
+<form [formGroup]="form" class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <h2 class="text-700-title py-2">Hours Contract</h2>
+  </div>
+
+  <!-- First Row -->
+  <div class="flex flex-row py-2">
+    <div class="w-[25%]">
+      <label class="text-400 block">Contract Code</label>
+      <select class="textbox-180 w-[200px] text-400">
+        <option>All</option>
+      </select>
+    </div>
+    <div class="w-[50%]">
+      <label class="text-400 block">Contract Name</label>
+      <input
+        type="text"
+        class="textbox-420 bg-bg-grey border border-btn-cancel-border"
+        disabled
+      />
+    </div>
+    <div class="w-[25%]">
+      <label class="text-400 block">Operator Code</label>
+      <input
+        type="text"
+        class="textbox-180 bg-bg-grey border border-btn-cancel-border"
+        disabled
+      />
+    </div>
+  </div>
+
+  <!-- Second Row -->
+  <!-- Date-Time Range Filters -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div class="space-y-2">
+      <label class="block text-400">
+        Contract Valid From <span class="text-text-red">*</span>
+      </label>
+      <div class="relative">
+        <input
+          type="datetime-local"
+          class="textbox-180 text-400"
+          formControlName="contractValidFrom"
+        />
+      </div>
+      <div
+        *ngIf="
+          form.get('contractValidFrom')?.invalid &&
+          form.get('contractValidFrom')?.touched
+        "
+        class="text-text-red text-400 mt-1"
+      >
+        Valid contract start date and time are required
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <label class="block text-400">
+        Contract Valid Till <span class="text-text-red">*</span>
+      </label>
+      <div class="relative">
+        <input
+          type="datetime-local"
+          class="textbox-180 text-400"
+          formControlName="contractValidTill"
+        />
+      </div>
+      <div
+        *ngIf="
+          form.get('contractValidTill')?.invalid &&
+          form.get('contractValidTill')?.touched
+        "
+        class="text-text-red text-400 mt-1"
+      >
+        Valid contract end date and time are required
+      </div>
+    </div>
+  </div>
+
+  <!-- Date-Time Range Error -->
+  <div
+    *ngIf="form.errors?.['dateTimeRange'] &&
+            (form.get('contractValidFrom')?.touched || form.get('contractValidTill')?.touched)"
+    class="text-text-red text-400 mt-1"
+  >
+    Contract end date/time must be after contract start date/time
+  </div>
+
+  <!-- Third Row: File Upload -->
+  <div class="flex flex-row py-2">
+    <div class="w-[50%]">
+      <label class="text-400 block">Select File</label>
+      <div class="flex items-center gap-2">
+        <!-- Display selected file name -->
+        <input
+          type="text"
+          class="textbox-420"
+          [value]="selectedFileName"
+          readonly
+        />
+        <button type="button" class="btn-add" (click)="triggerFileInput()">
+          Browse
+        </button>
+        <input
+          #fileInput
+          type="file"
+          class="hidden"
+          (change)="handleFileInput($event)"
+          [attr.key]="selectedFileName"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Buttons -->
+  <div class="flex justify-between mt-4">
+    <button type="button" class="btn-cancel" (click)="form.reset()">
+      Reset
+    </button>
+    <button
+      type="button"
+      class="btn-add"
+      (click)="onSubmit()"
+      [disabled]="form.invalid || !isFileSelected"
+    >
+      Upload
+    </button>
+  </div>
+</form>
