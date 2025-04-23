@@ -14,6 +14,7 @@ module.exports = {
         "btn-add-text": "#FFFFFF",
         "btn-add-border": "#0A2A7F",
         "bg-grey": "#EBEBEB",
+        "bg-purple": "#604D97",
         "text-grey": "#ABA6A6",
         "text-red": "#C00002",
         "text-black": "#000000",

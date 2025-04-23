@@ -17,10 +17,12 @@ import { InventoryDebitComponent } from './pages/debit-credit/inventory-debit/in
 import { NewMappingComponent } from './pages/inventory-mapping/new-mapping/new-mapping.component';
 import { UploadStockComponent } from './pages/inventory-mapping/upload-stock/upload-stock.component';
 import { InventoryViewComponent } from './components/inventory-list/inventory-view/inventory-view.component';
+import { VendorListComponent } from './components/vendor-list/vendor-list.component';
 
 const routes: Routes = [
-   { path: '', redirectTo: 'inventory', pathMatch: 'full' },
+  { path: '', redirectTo: 'inventory', pathMatch: 'full' },
   { path: 'inventory', component: InventoryComponent },
+  { path: 'inventory/add', component: AddInventoryComponent },
   { path: 'inventory/catalogue', component: CatalogueComponent },
   { path: 'inventory/pending-approvals', component: PendingApprovalsComponent },
   { path: 'inventory/file-view', component: InventoryFileViewComponent },
@@ -30,11 +32,6 @@ const routes: Routes = [
   { path: 'mapping/add', component: NewMappingComponent },
   { path: 'mapping/upload', component: UploadStockComponent },
   { path: 'cerfa', component: CerfaCertificateComponent },
-  { path: 'loc', component: AddVendorComponent },
-  { path: 'loc1', component: AddInventoryComponent },
-  { path: 'loc2', component: InventoryCreditComponent },
-  { path: 'loc3', component: InventoryDebitComponent },
-  { path: 'loc4', component: CerfaCertificateComponent },
   { path: 'loc5', component: InventoryViewComponent },
 ];
 
