@@ -23,11 +23,12 @@
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Country Code + Country Name</label>
-        <input
-          type="text"
-          class="textbox-180"
+        <select
+          class="textbox-180 w-[200px] text-400"
           formControlName="countryCodeCity"
-        />
+        >
+          <option>Select</option>
+        </select>
         <div
           *ngIf="
             cityForm.get('countryCodeCity')?.invalid &&
@@ -40,12 +41,7 @@
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">City Code</label>
-        <select
-          class="textbox-180 w-[200px] text-400"
-          formControlName="cityCode"
-        >
-          <option>Select</option>
-        </select>
+        <input type="text" class="textbox-180" formControlName="cityCode" />
         <div
           *ngIf="
             cityForm.get('cityCode')?.invalid &&
@@ -58,12 +54,7 @@
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">City Name</label>
-        <select
-          class="textbox-180 w-[200px] text-400"
-          formControlName="cityName"
-        >
-          <option>Select</option>
-        </select>
+        <input type="text" class="textbox-180" formControlName="cityName" />
         <div
           *ngIf="
             cityForm.get('cityName')?.invalid &&

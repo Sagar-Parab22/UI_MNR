@@ -1,30 +1,32 @@
-<!-- View Toggle Switch -->
-<div class="flex items-center mb-4 text-400-title">
-  <span class="mr-4">Table View</span>
-  <label class="relative inline-flex items-center cursor-pointer">
-    <input
-      type="checkbox"
-      class="sr-only peer"
-      [(ngModel)]="tableViewEnabled"
-    />
-    <div
-      class="w-9 h-5 bg-bg-grey rounded-full bg-blue-600 peer-checked:bg-blue-600 transition-colors duration-300"
-    ></div>
-    <div
-      class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 peer-checked:translate-x-4"
-    ></div>
-  </label>
-  <span class="ml-4">Thumbnail View</span>
+<!-- View Toggle & Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 mb-4 text-400-title">
+  <div class="flex items-center">
+    <span class="mr-4">Table View</span>
+    <label class="relative inline-flex items-center cursor-pointer">
+      <input
+        type="checkbox"
+        class="sr-only peer"
+        [(ngModel)]="tableViewEnabled"
+      />
+      <div
+        class="w-9 h-5 bg-gray-300 rounded-full peer-checked:bg-blue-600 transition-colors duration-300"
+      ></div>
+      <div
+        class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 peer-checked:translate-x-4"
+      ></div>
+    </label>
+    <span class="ml-4">Thumbnail View</span>
+  </div>
 
-  <!-- Action Buttons -->
-  <div class="ml-auto flex gap-1">
+  <!-- Buttons -->
+  <div class="ml-auto flex flex-wrap gap-2 w-full sm:w-auto">
     <button
-      class="btn-add text-white w-[75%] text-400 px-3 py-1 hover:bg-blue-700 whitespace-nowrap"
+      class="btn-add text-white text-400 px-3 py-1 hover:bg-blue-700 whitespace-nowrap w-full sm:w-auto"
     >
       + New Inventory
     </button>
     <button
-      class="btn-add text-white w-[75%] text-400 px-3 py-1 hover:bg-blue-700 whitespace-nowrap"
+      class="btn-add text-white text-400 px-3 py-1 hover:bg-blue-700 whitespace-nowrap w-full sm:w-auto"
     >
       Spare Parts Catalogue
     </button>
@@ -33,55 +35,53 @@
 
 <!-- Filter Row -->
 <div
-  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+  class="flex flex-wrap items-center gap-2 mb-2 px-3 py-2 border border-border-grey text-sm"
 >
-  <div class="flex flex-wrap gap-2">
-    <input type="text" placeholder="Search" class="textbox-150 text-400" />
-    <select class="textbox-150 text-400" disabled>
-      <option>Vendors</option>
-    </select>
-    <select class="textbox-150 text-400" disabled>
-      <option>Refrigerant</option>
-    </select>
-    <select class="textbox-150 text-400" disabled>
-      <option>Warranty</option>
-    </select>
-  </div>
+  <input type="text" placeholder="Search" class="textbox-150 text-400 mb-0" />
+  <select class="textbox-150 text-400 mb-0" disabled>
+    <option>Vendors</option>
+  </select>
+  <select class="textbox-150 text-400 mb-0" disabled>
+    <option>Refrigerant</option>
+  </select>
+  <select class="textbox-150 text-400 mb-0" disabled>
+    <option>Warranty</option>
+  </select>
 </div>
 
-<!-- Pagination Controls (Top) -->
+<!-- Pagination Top -->
 <div
-  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+  class="flex flex-wrap items-center justify-between mb-2 px-3 py-2 border border-border-grey text-sm"
 >
   <div class="flex items-center gap-2">
-    <label class="text-400 mb-0">Show</label>
-    <select class="border border-border-grey px-2 py-1 text-400 mb-0">
+    <label class="mb-0">Show</label>
+    <select class="border border-border-grey px-2 py-1 mb-0">
       <option>10</option>
       <option>15</option>
       <option>20</option>
     </select>
-    <span class="text-400 mb-0">Records per page</span>
+    <span class="mb-0">Records per page</span>
   </div>
   <button class="hover:bg-gray-100 p-1 rounded">
     <nz-icon nzType="setting" nzTheme="outline" class="setting-icon"></nz-icon>
   </button>
 </div>
 
-<!-- Conditional Thumbnail View -->
+<!-- Thumbnail View -->
 <ng-container *ngIf="tableViewEnabled">
   <app-inventory-thumb></app-inventory-thumb>
 </ng-container>
 
-<!-- Conditional Table View -->
+<!-- Table View -->
 <div *ngIf="!tableViewEnabled" class="overflow-x-auto">
-  <table
-    class="min-w-full text-400 border border-border-grey whitespace-nowrap"
-  >
+  <table class="text-400 border border-border-grey">
     <thead class="bg-bg-grey">
       <tr>
-        <th class="px-2 py-2 border-r border-white">Part Code</th>
-        <th class="px-4 py-2 border-r border-white">Part Name</th>
-        <th class="px-2 py-2 border-r border-white">Part Description</th>
+        <th class="px-2 py-2 border-r border-white text-left">Part Code</th>
+        <th class="px-4 py-2 border-r border-white text-left">Part Name</th>
+        <th class="px-2 py-2 border-r border-white text-left">
+          Part Description
+        </th>
         <th class="px-2 py-2 border-r border-white">Cedex Code</th>
         <th class="px-2 py-2 border-r border-white">Refrigerant</th>
         <th class="px-2 py-2 border-r border-white">Opening Quantity</th>
@@ -95,11 +95,11 @@
       </tr>
     </thead>
     <tbody>
-      <tr class="border border-border-grey text-center">
+      <tr class="border border-border-grey text-center hover:bg-gray-50">
         <td class="px-2 py-2 text-text-blue underline cursor-pointer">
           JK5555
         </td>
-        <td class="px-2 py-2 text-left">Cooling Unit</td>
+        <td class="px-2 py-2 text-left whitespace-nowrap">Cooling Unit</td>
         <td class="px-2 py-2 text-left">Machine Part</td>
         <td class="px-2 py-2">58HD</td>
         <td class="px-2 py-2">Yes</td>
@@ -110,34 +110,34 @@
         <td class="px-2 py-2">8</td>
         <td class="px-2 py-2">250</td>
         <td class="px-2 py-2">750</td>
-        <td class="px-2 py-2 text-center">
+        <td class="px-2 py-2">
           <div class="flex justify-center gap-2">
-            <button nz-button nzType="text">
+            <button nz-button nzType="text" aria-label="Close">
               <nz-icon
                 nzType="close"
                 nzTheme="outline"
-                class="text-red-500"
+                class="text-text-red"
               ></nz-icon>
             </button>
-            <button nz-button nzType="text">
+            <button nz-button nzType="text" aria-label="Edit">
               <nz-icon
                 nzType="edit"
                 nzTheme="outline"
-                class="text-blue-500"
+                class="text-text-blue"
               ></nz-icon>
             </button>
-            <button nz-button nzType="text">
+            <button nz-button nzType="text" aria-label="Add">
               <nz-icon
                 nzType="plus"
                 nzTheme="outline"
-                class="text-green-500"
+                class="text-text-green"
               ></nz-icon>
             </button>
-            <button nz-button nzType="text">
+            <button nz-button nzType="text" aria-label="Delete">
               <nz-icon
                 nzType="delete"
-                nzTheme="fill"
-                class="text-gray-500"
+                nzTheme="outline"
+                class="text-text-red"
               ></nz-icon>
             </button>
           </div>
@@ -147,13 +147,5 @@
   </table>
 </div>
 
-<!-- Pagination (Bottom) -->
-<div class="flex justify-end items-center gap-1 mt-2 text-400">
-  <button class="px-2 py-1 border border-border rounded">&lt;</button>
-  <button class="px-2 py-1 border border-border rounded bg-gray-200">1</button>
-  <button class="px-2 py-1 border border-border rounded">2</button>
-  <button class="px-2 py-1 border border-border rounded">3</button>
-  <span class="px-2">...</span>
-  <button class="px-2 py-1 border border-border rounded">10</button>
-  <button class="px-2 py-1 border border-border rounded">&gt;</button>
-</div>
+<!-- Pagination Bottom -->
+<app-pagination></app-pagination>

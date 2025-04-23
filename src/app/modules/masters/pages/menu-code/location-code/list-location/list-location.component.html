@@ -92,11 +92,16 @@
                 <nz-icon
                   nzType="edit"
                   nzTheme="outline"
+                  class="text-text-blue"
                   (click)="openViewDataTab(row)"
                 ></nz-icon>
               </button>
               <button (click)="deleteRow(row)" class="p-1" type="button">
-                <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+                <nz-icon
+                  nzType="delete"
+                  nzTheme="outline"
+                  class="text-text-red"
+                ></nz-icon>
               </button>
             </div>
           </td>
