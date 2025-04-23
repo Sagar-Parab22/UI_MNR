@@ -9,7 +9,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { GasTools } from '../../../models/add-gastools.interface';
+import { GasTools } from '../../../models/gas-tools/add-gastools.interface';
 
 @Component({
   selector: 'app-add-gastool',

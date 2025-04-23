@@ -65,7 +65,11 @@
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
               <button (click)="deleteRow(row)" class="p-1">
-                <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+                <nz-icon
+                  nzType="delete"
+                  nzTheme="outline"
+                  class="text-text-red"
+                ></nz-icon>
               </button>
             </div>
           </td>
