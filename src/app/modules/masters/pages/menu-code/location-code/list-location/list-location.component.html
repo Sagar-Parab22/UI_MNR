@@ -90,10 +90,15 @@
           </td>
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
-              <button (click)="editRow(row)" class="p-1" type="button">
-                <nz-icon nzType="edit" (click)="openViewDataTab(row)"></nz-icon>
+              <button (click)="editRow(row)" class="p-1">
+                <nz-icon
+                  nzType="edit"
+                  nzTheme="outline"
+                  class="text-text-blue"
+                  (click)="openViewDataTab(row)"
+                ></nz-icon>
               </button>
-              <button (click)="deleteRow(row)" class="p-1" type="button">
+              <button (click)="deleteRow(row)" class="p-1">
                 <nz-icon
                   nzType="delete"
                   nzTheme="outline"

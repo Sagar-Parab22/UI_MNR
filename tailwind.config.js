@@ -4,7 +4,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "border-grey": "#B9B7B7",
+        "border-grey": "#D9D9D9",
         "btn-cancel-bg": "#D9D9D9",
         "btn-cancel-border": "#959595",
         "btn-warning-bg": "#D00606",
@@ -20,6 +20,7 @@ module.exports = {
         "text-black": "#000000",
         "text-blue": "#3C79DD",
         "text-green": "#078F3B",
+        "text-orange": "#E07007",
         "textbox-bg": "#FFFFFF",
         "textbox-border": "#D9D9D9",
       },
