@@ -1,0 +1,15 @@
+<div class="flex items-center justify-between border-t border-b py-2 mb-2">
+    <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Show</label>
+        <select class="textbox-180 w-[60px] text-400 mb-0"[value]="selected" (change)="onChange($event)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+        <span class="text-400 mb-0">Records per page</span>
+
+    </div>
+    <div>
+        <button class="hover:bg-gray-100 p-1 rounded">
+            <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
+        </button>
+    </div>
+</div>
