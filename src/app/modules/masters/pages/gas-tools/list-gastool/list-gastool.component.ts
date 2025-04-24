@@ -6,8 +6,9 @@ import { MastersService } from '../../../services/masters.service';
 import { Observable } from 'rxjs';
 import { SortIconComponent } from "../../../../../shared/components/sort-icon/sort-icon.component";
 import { sortByColumn } from '../../../../../shared/utils/sort.utils';
-import { TableColumnSort } from '../../../models/Table-col-sort';
+import { TableColumnSort } from '../../../models/table-col-sort';
 import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { GAS_TOOLS_COLUMNS } from '../../../table-configs/gas-tools.columns';
 
 
 @Component({
@@ -21,16 +22,11 @@ export class ListGastoolComponent {
   // Declare the filter form group
   filterForm: FormGroup;
   gasToolsData$ = new Observable<any>();
- 
-  columns: TableColumnSort[] = [
-    { field: 'description', label: 'Description', isSortable: true, isLink: true },
-    { field: 'series', label: "N'Series", isSortable: true },
-    { field: 'piece', label: "N'Piece", isSortable: true },
-    { field: 'roleModels', label: 'Role Models', isSortable: true },
-    { field: 'loud', label: 'Loud' },
-    { field: 'controlDate', label: 'Control Date', isSortable: true },
-    { field: 'purchaseDate', label: 'Purchase Date', isSortable: true }
-  ];
+
+  canEditRow = true;
+  canDeleteRow = true //(row: any) => row.canDelete === true;
+
+  columns: TableColumnSort[] = GAS_TOOLS_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
 
