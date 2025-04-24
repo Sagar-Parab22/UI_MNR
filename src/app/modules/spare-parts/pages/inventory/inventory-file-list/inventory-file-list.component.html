@@ -76,7 +76,7 @@
   <!-- Table -->
   <div class="overflow-x-auto">
     <table class="min-w-full text-400 border border-border-grey">
-      <thead class="bg-bg-grey">
+      <thead class="bg-bg-grey text-center">
         <tr>
           <th class="border-r border-white px-2 py-2">PO Number</th>
           <th class="border-r border-white px-2 py-2">GR Number</th>
@@ -88,23 +88,20 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let file of files" class="border border-border-grey">
-          <td class="px-2 py-1 text-text-blue underline cursor-pointer">
-            4234
-          </td>
+        <tr
+          *ngFor="let file of files"
+          class="border border-border-grey text-center"
+        >
+          <td class="px-2 py-1 text-text-blue">4234</td>
           <td class="px-2 py-1 text-center">34</td>
-          <td class="px-2 py-1">
-            <a href="#" class="text-blue-600 hover:underline"
-              >SparePartStockList (1).xlsx</a
-            >
-          </td>
+          <td class="px-2 py-1 text-text-blue">SparePartStockList (1).xlsx</td>
           <td class="px-2 py-1">sdfsdfsdfsd</td>
           <td class="px-2 py-1 text-center">
             <span
               [ngClass]="{
-                'text-green-600 font-semibold': file.status === 'Approved',
-                'text-yellow-500 font-semibold': file.status === 'Pending',
-                'text-red-600 font-semibold': file.status === 'Rejected'
+                'text-text-green': file.status === 'Approved',
+                'text-text-orange': file.status === 'Pending',
+                'text-text-red': file.status === 'Rejected'
               }"
               >{{ file.status }}</span
             >
