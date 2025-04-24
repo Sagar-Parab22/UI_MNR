@@ -1,27 +1,48 @@
-<div class="relative w-[240px] h-[240px] border border-gray-300 rounded-md shadow-sm bg-white flex flex-col items-center justify-center text-sm text-center p-2">
+<div class="flex flex-wrap justify-center gap-2">
+  <div
+    *ngFor="let item of items"
+    class="relative w-[200px] h-[175px] border border-border-grey rounded-[10px] shadow-sm bg-white flex flex-col items-center justify-center text-center p-2 mb-4"
+  >
     <!-- Top Left Ribbon Fixed -->
     <div class="absolute top-0 left-0 w-[100px] h-[100px] overflow-hidden">
-        <div class="absolute -left-[34px] top-[22px] w-[140px] transform -rotate-45 bg-gray-700 text-white text-[10px] font-medium text-center py-[2px]">
-          In Stock
-        </div>
+      <div
+        class="absolute -left-[34px] top-[22px] w-[140px] text-700 transform -rotate-45 text-[9px] text-white text-center p-1"
+        [ngStyle]="{
+          'background-color': item.status === 'In Stock' ? '#078F3B' : '#C6C6C6'
+        }"
+      >
+        {{ item.status }}
       </div>
-  
+    </div>
+
     <!-- Top Right Price Tag -->
-    <div class="absolute top-0 right-0 bg-gray-700 text-white text-xs px-3 py-1 rounded-bl-md">
+    <div
+      class="absolute top-0 right-0 bg-text-red text-700 text-white text-xs px-3 py-1 rounded-tr-md"
+    >
       50 €
     </div>
-  
+
     <!-- Content -->
     <div class="mt-4">
-      <a href="#" class="text-blue-600 font-medium text-sm hover:underline">JK5555</a>
-      <p class="font-semibold text-black">Side Panel</p>
-      <p class="text-gray-700 mt-1 text-sm">Outer walls of the container</p>
-      <p class="text-gray-700 text-sm">Reefer Part</p>
-      <p class="text-sm mt-1">
+      <p class="text-text-blue text-700">{{ item.code }}</p>
+      <p class="text-700">{{ item.name }}</p>
+      <p class="text-400">{{ item.description1 }}</p>
+      <p class="text-400">{{ item.description2 }}</p>
+      <p class="text-400">
         Cedex Code -
-        <span class="font-bold text-black">58HD</span>
+        <span>{{ item.cedexCode }}</span>
       </p>
-      <p class="text-green-600 font-semibold text-sm mt-1">In Warranty</p>
+      <p
+        class="text-700"
+        [ngStyle]="{
+          color:
+            item.status === 'In Stock' && item.warranty === 'In Warranty'
+              ? '#078F3B'
+              : '#BFBFBF'
+        }"
+      >
+        {{ item.warranty }}
+      </p>
     </div>
   </div>
-  
+</div>

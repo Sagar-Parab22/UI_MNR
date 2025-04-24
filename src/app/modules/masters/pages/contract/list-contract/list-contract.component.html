@@ -1,4 +1,4 @@
-<form [formGroup]="maerskForm" (ngSubmit)="onSubmit()">
+<form [formGroup]="maerskForm">
   <div class="w-full border border-border-grey p-4 bg-white">
     <!-- Header -->
     <div
@@ -36,21 +36,21 @@
       <div class="flex items-center gap-4">
         <button
           type="button"
-          class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
+          class="h-6 btn-add px-2 py-1 text-400 mb-0"
           (click)="contractType('repair')"
         >
           + Repair Code Contract
         </button>
         <button
           type="button"
-          class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
+          class="h-6 btn-add px-2 py-1 text-400 mb-0"
           (click)="contractType('part')"
         >
           + Parts Contract
         </button>
         <button
           type="button"
-          class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400 mb-0"
+          class="h-6 btn-add px-2 py-1 text-400 mb-0"
           (click)="contractType('hour')"
         >
           + Hours Contract
@@ -59,7 +59,9 @@
     </div>
 
     <!-- Show Controls -->
-    <div class="flex items-center justify-between border-t border-b py-2 mb-2">
+    <div
+      class="flex items-center justify-between border border-x-0 border-border-grey py-2 mb-2"
+    >
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Show</label>
         <select
@@ -109,10 +111,18 @@
             <td class="px-2 py-2 text-center align-middle">
               <div class="flex justify-center items-center gap-2">
                 <button (click)="editRow(i)">
-                  <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+                  <nz-icon
+                    nzType="edit"
+                    nzTheme="outline"
+                    class="text-text-blue"
+                  ></nz-icon>
                 </button>
                 <button (click)="deleteRow(row)" class="p-1">
-                  <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+                  <nz-icon
+                    nzType="delete"
+                    nzTheme="outline"
+                    class="text-text-red"
+                  ></nz-icon>
                 </button>
               </div>
             </td>

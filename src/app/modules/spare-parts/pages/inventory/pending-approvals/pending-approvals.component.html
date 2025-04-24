@@ -1,61 +1,129 @@
 <!-- Breadcrumb -->
-<div class="text-400 text-text-blue mb-2">
-  <a href="#" class="hover:underline">Spare Parts Inventory Files</a>
+<div class="text-400-breadcrumb mb-2">
+  <a href="#" class="text-text-blue hover:underline"
+    >Spare Parts Inventory Files</a
+  >
   <span class="mx-1"> &gt;&gt; </span>
-  <span class="text-400">Spare Parts Files Pending for Approval</span>
+  <span>Spare Parts Files Pending for Approval</span>
 </div>
 
 <!-- Title -->
-<div class="border border-border-grey mb-2 px-3 py-2 text-700-title">
-  Spare Parts Files Pending for Approval (5)
-</div>
+<div class="w-full border border-border-grey p-4 bg-white">
+  <div class="text-700-title">Spare Parts Files Pending for Approval (5)</div>
 
-<!-- Action Buttons -->
-<div class="border border-border-grey mb-2 px-4 py-1 text-400 bg-bg-grey">
-  <div class="flex justify-end space-x-2">
-    <button class="btn-cancel">Cancel</button>
-    <button class="btn-cancel">Delete</button>
-    <button class="btn-warning">Do not Repair</button>
-    <button class="btn-add">Approve</button>
+  <!-- Action Buttons -->
+  <div
+    class="flex flex-wrap items-center border-y border-border-grey gap-4 py-2"
+  >
+    <input
+      type="search"
+      placeholder="Search"
+      formControlName="searchTerm"
+      class="textbox-150 text-400 mb-0"
+    />
+
+    <div class="flex items-center gap-2">
+      <select
+        class="textbox-150 text-400 mb-0 text-text-grey"
+        formControlName="status"
+      >
+        <option value="All">Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
   </div>
-</div>
+  <div class="py-2 text-400 mb-0">
+    <div class="flex justify-end space-x-2">
+      <button class="btn-cancel">Cancel</button>
+      <button class="btn-cancel">Delete</button>
+      <button class="btn-warning">Do not Repair</button>
+      <button class="btn-add">Approve</button>
+    </div>
+  </div>
 
-<!-- Table -->
-<div class="overflow-x-auto">
-  <table class="min-w-full text-400 border border-border-grey">
-    <thead class="bg-bg-grey">
-      <tr>
-        <th class="border px-2 py-1 text-center">
-          <input type="checkbox" />
-        </th>
-        <th class="border-r border-white px-2 py-2">PO Number</th>
-        <th class="border-r border-white px-2 py-2">GR Number</th>
-        <th class="border-r border-white px-2 py-2">File Name</th>
-        <th class="border-r border-white px-2 py-2">Remark</th>
-        <th class="border-r border-white px-2 py-2">Status</th>
-        <th class="border px-2 py-1 text-center">Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let file of files" class="border border-border-grey">
-        <td class="text-center">
-          <input type="checkbox" />
-        </td>
-        <td class="text-text-blue underline cursor-pointer">4234</td>
-        <td class="text-center">34</td>
-        <td class="text-center">
-          <a href="#" class="text-text-blue hover:underline"
-            >SparePartStockList (1).xlsx</a
+  <!-- Top Controls -->
+  <div
+    class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
+  >
+    <div class="flex items-center gap-2">
+      <label class="text-400 mb-0">Show</label>
+      <select
+        formControlName="recordsPerPage"
+        class="textbox-180 w-[60px] text-400 mb-0"
+      >
+        <option [value]="10">10</option>
+        <option [value]="25">25</option>
+        <option [value]="50">50</option>
+      </select>
+      <span class="text-400 mb-0">Records per page</span>
+    </div>
+
+    <!-- Settings Icon -->
+    <div>
+      <button class="hover:bg-gray-100 p-1 rounded" type="button">
+        <nz-icon
+          nzType="setting"
+          nzTheme="outline"
+          class="setting-icon"
+        ></nz-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-400 border border-border-grey">
+      <thead class="bg-bg-grey">
+        <tr>
+          <th class="px-2 py-2 text-center">
+            <input type="checkbox" />
+          </th>
+          <th class="px-2 py-2 border-r border-white px-2 py-2">PO Number</th>
+          <th class="px-2 py-2 border-r border-white px-2 py-2">GR Number</th>
+          <th class="px-2 py-2 border-r border-white px-2 py-2">File Name</th>
+          <th class="px-2 py-2 border-r border-white px-2 py-2">Remark</th>
+          <th class="px-2 py-2 border-r border-white px-2 py-2">Status</th>
+          <th class="px-2 py-2 text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let file of files"
+          class="border border-border-grey text-center"
+        >
+          <td class="px-2 py-2">
+            <input type="checkbox" />
+          </td>
+          <td
+            class="px-2 py-2 text-text-blue underline cursor-pointer text-left"
+            (click)="onPO()"
           >
-        </td>
-        <td class="text-red-600">sdfsdfsdfsd</td>
-        <td class="text-yellow-500 text-center">Pending</td>
-        <td class="text-center">
-          <button class="p-1">
-            <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+            {{ file.poNumber }}
+          </td>
+          <td class="px-2 py-2">{{ file.grNumber }}</td>
+          <td class="px-2 py-2">
+            <a class="text-text-blue hover:underline" (click)="onFileClick()">
+              {{ file.fileName }}
+            </a>
+          </td>
+          <td class="px-2 py-2">{{ file.remark }}</td>
+          <td class="px-2 py-2 text-text-orange">
+            {{ file.status }}
+          </td>
+          <td class="px-2 py-2">
+            <button class="p-1" (click)="deleteFile(file)">
+              <nz-icon
+                nzType="delete"
+                nzTheme="outline"
+                class="text-text-red"
+              ></nz-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-pagination></app-pagination>
 </div>

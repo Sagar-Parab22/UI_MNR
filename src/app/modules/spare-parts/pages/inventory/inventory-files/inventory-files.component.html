@@ -1,106 +1,104 @@
-<!-- Header -->
-<div
-  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
->
-  <h2 class="text-700-title">Upload New Inventory File</h2>
-  <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-    <nz-icon
-      [nzType]="showForm ? 'up-circle' : 'down-circle'"
-      nzTheme="outline"
-      class="up-down-circle"
-    />
-  </button>
-</div>
-
-<!-- Form Body -->
-<div *ngIf="showForm">
-  <div class="flex flex-row w-full">
-    <!-- PO Number -->
-    <div class="w-[25%]">
-      <label class="text-400 block">PO Number</label>
-      <input type="text" class="textbox-180 text-400" />
-    </div>
-
-    <!-- GR Number -->
-    <div class="w-[25%]">
-      <label class="text-400 block">GR Number</label>
-      <input type="text" class="textbox-180 text-400" />
-    </div>
-
-    <!-- Download Template -->
-    <div class="w-[25%]">
-      <label class="flex items-center gap-1 text-400 block">
-        Download a Template
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z"
-          />
-        </svg>
-      </label>
-      <button
-        class="bg-bg-grey text-400 px-4 py-1 textbox-150 hover:bg-gray-400"
-      >
-        Download
-      </button>
-    </div>
+<!-- Upload Inventory Form -->
+<div class="w-full border border-border-grey p-4 bg-white">
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <h2 class="text-700-title">Upload New Inventory File</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+        class="up-down-circle"
+      />
+    </button>
   </div>
 
-  <!-- Remark -->
-  <div class="flex flex-col md:flex-row gap-4 mt-2">
-    <!-- Remark Field -->
-    <div class="flex-1">
-      <label class="block text-400">Remark</label>
-      <textarea
-        rows="5"
-        class="textbox-420 w-full h-[75%] resize-none text-400"
-        placeholder="Enter your remarks here..."
-      ></textarea>
-    </div>
-
-    <!-- File Upload -->
-    <div class="flex-1">
-      <label class="block text-400">Select File</label>
-      <div class="flex items-center gap-2">
-        <!-- File name display -->
+  <!-- Reactive Form Body -->
+  <form *ngIf="showForm" [formGroup]="inventoryForm">
+    <div class="flex flex-row">
+      <div class="w-[25%]">
+        <label class="text-400 block">PO Number</label>
         <input
           type="text"
-          class="textbox-420 flex-1 text-400"
-          [value]="selectedFileName"
-          readonly
-        />
-
-        <!-- Browse button -->
-        <button
-          type="button"
-          class="btn-add whitespace-nowrap"
-          (click)="triggerFileInput()"
-        >
-          Browse
-        </button>
-
-        <!-- Hidden file input -->
-        <input
-          #fileInput
-          type="file"
-          class="hidden"
-          (change)="handleFileInput($event)"
+          class="textbox-180 text-400"
+          formControlName="poNumber"
         />
       </div>
+      <div class="w-[25%]">
+        <label class="text-400 block">GR Number</label>
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="grNumber"
+        />
+      </div>
+      <div class="w-[25%]">
+        <label class="flex items-center gap-1 text-400 block">
+          Download a Template
+        </label>
+        <button
+          type="button"
+          class="bg-bg-grey text-400 px-4 py-1 textbox-150 hover:bg-gray-400"
+        >
+          Download
+        </button>
+      </div>
     </div>
-  </div>
 
-  <!-- Footer Actions -->
-  <div class="flex justify-between mt-4 px-4">
-    <button class="btn-cancel">Reset</button>
-    <button class="btn-add">Upload</button>
-  </div>
+    <!-- File and Remark -->
+    <div class="flex flex-row gap-2 mt-2">
+      <div class="flex-1">
+        <label class="block text-400 w-[25%]">Select File</label>
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            class="textbox-420 flex-1 text-400"
+            [value]="selectedFileName"
+            readonly
+          />
+          <button
+            type="button"
+            class="btn-add whitespace-nowrap"
+            (click)="FileInput()"
+          >
+            Browse
+          </button>
+          <input
+            #fileInput
+            type="file"
+            class="hidden"
+            (change)="handleFileInput($event)"
+          />
+          <div class="flex-1">
+            <label class="block text-400">Remark</label>
+            <textarea
+              rows="5"
+              class="textbox-420 h-[75%] resize-none text-400"
+              formControlName="remark"
+              placeholder="Enter your remarks here..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4 mt-4"
+    ></div>
+
+    <!-- Buttons -->
+    <div class="flex justify-between mt-4 px-4">
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
+      </button>
+      <button
+        type="submit"
+        class="btn-add"
+        (click)="onSubmit()"
+        [disabled]="!inventoryForm.valid"
+      >
+        Upload
+      </button>
+    </div>
+  </form>
 </div>

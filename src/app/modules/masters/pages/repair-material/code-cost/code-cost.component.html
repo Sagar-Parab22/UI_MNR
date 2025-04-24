@@ -1,4 +1,4 @@
-<form [formGroup]="repairForm" (ngSubmit)="onSubmit()">
+<form [formGroup]="repairForm">
   <div class="w-full border border-border-grey p-4 bg-white">
     <!-- Header -->
     <div
@@ -103,6 +103,7 @@
             type="submit"
             class="btn-add"
             [disabled]="repairForm.invalid || isSubmitting"
+            (click)="onSubmit()"
           >
             Add
           </button>

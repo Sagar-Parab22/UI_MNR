@@ -1,15 +1,11 @@
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
-    class="flex justify-between items-center mb-2 border border-border-grey p-2"
+    class="flex justify-between items-center border-b border-border-grey mb-4"
   >
-    <h2 class="text-700-title">Inventory Mapping List</h2>
+    <h2 class="text-700-title py-2">Inventory Mapping List</h2>
     <div class="flex gap-2">
-      <button
-        class="bg-bg-grey border border-border-grey text-400 px-3 py-1 hover:bg-gray-400"
-      >
-        +New
-      </button>
+      <button class="h-6 btn-add px-3 py-1" (click)="newMapping()">+New</button>
       <button
         class="bg-bg-grey border border-border-grey text-400 px-3 py-1 hover:bg-gray-400"
       >
@@ -17,6 +13,7 @@
       </button>
       <button
         class="bg-bg-grey border border-border-grey text-400 px-3 py-1 hover:bg-gray-400"
+        (click)="uploadStock()"
       >
         Upload Stock
       </button>
@@ -24,40 +21,69 @@
   </div>
 
   <!-- Top Control -->
+  <div class="flex flex-wrap items-center gap-4 mb-4">
+    <input
+      type="search"
+      placeholder="Search"
+      formControlName="searchTerm"
+      class="textbox-180 w-[200px] text-400 mb-0"
+    />
+
+    <div class="flex items-center gap-2">
+      <label class="text-400 mb-0">Status</label>
+      <select
+        class="textbox-180 w-[200px] text-400 mb-0"
+        formControlName="status"
+      >
+        <option value="All">All</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Filter -->
   <div
-    class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+    class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
   >
     <div class="flex items-center gap-2">
       <label class="text-400 mb-0">Show</label>
-      <select class="border border-border-grey px-2 py-1 text-400 mb-0">
-        <option>10</option>
-        <option>15</option>
-        <option>20</option>
+      <select
+        formControlName="recordsPerPage"
+        class="textbox-180 w-[60px] text-400 mb-0"
+      >
+        <option [value]="10">10</option>
+        <option [value]="25">25</option>
+        <option [value]="50">50</option>
       </select>
       <span class="text-400 mb-0">Records per page</span>
     </div>
-    <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
+
+    <!-- Settings Icon -->
+    <div>
+      <button class="hover:bg-gray-100 p-1 rounded" type="button">
+        <nz-icon
+          nzType="setting"
+          nzTheme="outline"
+          class="setting-icon"
+        ></nz-icon>
+      </button>
+    </div>
   </div>
 
   <!-- Main Table -->
   <div class="overflow-x-auto">
     <table class="min-w-full text-400 border border-border-grey">
-      <thead class="bg-bg-grey">
+      <thead class="bg-bg-grey text-center">
         <tr>
-          <th class="border-r border-white px-2 py-2 text-center w-10">#</th>
-          <th class="border-r border-white px-2 py-2 text-left">Operator</th>
-          <th class="border-r border-white px-2 py-2 text-left">MFG Code</th>
-          <th class="border-r border-white px-2 py-2 text-left">Part code</th>
-          <th class="border-r border-white px-2 py-2 text-left">
-            Part Description
-          </th>
-          <th class="border-r border-white px-2 py-2 text-left">
-            Stock Part Code
-          </th>
-          <th class="border-r border-white px-2 py-2 text-left">
-            Closing Stock
-          </th>
-          <th class="px-2 py-2 text-center">Actions</th>
+          <th class="border-r border-white px-2 py-2 w-10">#</th>
+          <th class="border-r border-white px-2 py-2">Operator</th>
+          <th class="border-r border-white px-2 py-2">MFG Code</th>
+          <th class="border-r border-white px-2 py-2">Part code</th>
+          <th class="border-r border-white px-2 py-2">Part Description</th>
+          <th class="border-r border-white px-2 py-2">Stock Part Code</th>
+          <th class="border-r border-white px-2 py-2">Closing Stock</th>
+          <th class="px-2 py-2">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -80,7 +106,9 @@
               </div>
             </td>
 
-            <td class="px-2 py-2">MSK</td>
+            <td class="px-2 py-2 text-text-blue cursor-pointer text-left text">
+              MSK
+            </td>
             <td class="px-2 py-2">All</td>
             <td class="px-2 py-2">DDRH96</td>
             <td class="px-2 py-2">Dry Door LH 9.6'MRP</td>
@@ -89,10 +117,18 @@
             <td class="px-2 py-2 text-center align-middle">
               <div class="flex justify-center items-center gap-2">
                 <button>
-                  <nz-icon nzType="edit" nzTheme="outline"></nz-icon>
+                  <nz-icon
+                    nzType="edit"
+                    nzTheme="outline"
+                    class="text-text-blue p-1"
+                  ></nz-icon>
                 </button>
                 <button>
-                  <nz-icon nzType="delete" nzTheme="fill"></nz-icon>
+                  <nz-icon
+                    nzType="delete"
+                    nzTheme="outline"
+                    class="text-text-red p-1"
+                  ></nz-icon>
                 </button>
               </div>
             </td>
@@ -131,4 +167,6 @@
       </tbody>
     </table>
   </div>
+
+  <app-pagination></app-pagination>
 </div>

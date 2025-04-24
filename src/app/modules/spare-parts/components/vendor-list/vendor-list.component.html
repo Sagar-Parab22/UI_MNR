@@ -1,1 +1,51 @@
-<p>vendor-list works!</p>
+<div class="border border-border-grey overflow-hidden">
+  <h3 class="text-700-title p-2">Added Vendors</h3>
+
+  <table class="w-full table-auto text-400 border-t border-border-grey">
+    <thead>
+      <tr class="bg-bg-purple text-white text-center">
+        <th class="px-2 py-2 border-r border-white">Vendor</th>
+        <th class="px-2 py-2 border-r border-white">Manufacturer Name</th>
+        <th class="px-2 py-2 border-r border-white">Manufacturer Part No</th>
+        <th class="px-2 py-2 border-r border-white">Opening Quantity</th>
+        <th class="px-2 py-2 border-r border-white">Stock in Quantity</th>
+        <th class="px-2 py-2 border-r border-white">Minimum Quantity</th>
+        <th class="px-2 py-2 border-r border-white">Buying Price</th>
+        <th class="px-2 py-2 border-r border-white">Currency</th>
+        <th class="px-2 py-2 border-r border-white">Status</th>
+        <th class="px-2 py-2">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let vendor of vendors" class="border-t border-border-grey">
+        <td class="px-3 py-2">{{ vendor.vendor }}</td>
+        <td class="px-3 py-2">{{ vendor.manufacturerName }}</td>
+        <td class="px-3 py-2">{{ vendor.partNo }}</td>
+        <td class="px-3 py-2">{{ vendor.openingQty }}</td>
+        <td class="px-3 py-2">{{ vendor.stockQty }}</td>
+        <td class="px-3 py-2">{{ vendor.minQty }}</td>
+        <td class="px-3 py-2">{{ vendor.buyingPrice }}</td>
+        <td class="px-3 py-2">{{ vendor.currency }}</td>
+        <td class="px-3 py-2 text-green-600">{{ vendor.status }}</td>
+        <td class="px-2 py-2 text-center align-middle">
+          <div class="flex justify-center items-center gap-2">
+            <button (click)="editVendor(vendor)" class="p-1" type="button">
+              <nz-icon
+                nzType="edit"
+                nzTheme="outline"
+                class="text-text-blue"
+              ></nz-icon>
+            </button>
+            <button (click)="deleteVendor(vendor)" class="p-1" type="button">
+              <nz-icon
+                nzType="delete"
+                nzTheme="outline"
+                class="text-text-red"
+              ></nz-icon>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

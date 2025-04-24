@@ -1,18 +1,15 @@
-<div class="w-full border border-border-grey p-4 bg-white text-400">
-  <!-- Breadcrumb -->
-  <div class="text-400-breadcrumb mb-2" *ngIf="isTableView">
-    <a href="#" class="text-text-blue hover:underline"
-      >Spare Parts Inventory Files</a
-    >
-    <span class="text-text-grey"> &gt;&gt; </span>
-    <span>SparePartStockList (1).xlsx</span>
-  </div>
-
-  <!-- File name -->
-  <div
-    class="border border-border-grey mb-4 mt-4 px-3 py-2 text-700-title"
-    *ngIf="isTableView"
+<!-- Breadcrumb -->
+<div class="text-400-breadcrumb mb-2" *ngIf="isTableView">
+  <a href="#" class="text-text-blue hover:underline"
+    >Spare Parts Inventory Files</a
   >
+  <span class="text-text-grey"> &gt;&gt; </span>
+  <span>SparePartStockList (1).xlsx</span>
+</div>
+
+<!-- File name -->
+<div class="w-full border border-border-grey p-4 bg-white text-400">
+  <div class="py-2 text-700-title" *ngIf="isTableView">
     SparePartStockList (1).xlsx
   </div>
 
