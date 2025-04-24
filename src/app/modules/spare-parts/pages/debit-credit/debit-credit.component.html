@@ -1,1 +1,28 @@
-<p>debit-credit works!</p>
+<!-- Tabs Wrapper -->
+<div class="w-full">
+  <!-- Tabs Header -->
+  <div class="flex border-border-grey">
+    <button *ngFor="let tab of tabs; let i = index" (click)="activeTab = i" [ngClass]="{
+          ' text-[#00000]  bg-white border border-b-0 border-[#009CB1] -mb-[1px]':
+            activeTab === i,
+          'hover:text-[#FFFFFF] text-[#FFFFFF]': activeTab !== i
+        }"
+      class="h-[40px] px-6 py-2 text-400-title transition-all bg-[#009CB1] mr-[5px] mb-0 duration-150 rounded-tl-lg rounded-tr-lg">
+      {{ tab.label }}
+    </button>
+  </div>
+
+  <!-- Tabs Content Area -->
+  <div class="p-4 border border-[#009CB1]   bg-white shadow-sm -mt-[1px]">
+    <!-- <div class="w-full border border-border-grey p-4 bg-white"> -->
+    <ng-container *ngIf="activeTab === 0">
+      <app-inventory-debit></app-inventory-debit>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 1">
+      <app-inventory-credit></app-inventory-credit>
+      <!-- <div class="py-2"></div>
+          <app-inventory-file-list></app-inventory-file-list> -->
+    </ng-container>
+    <!-- </div> -->
+  </div>
+</div>

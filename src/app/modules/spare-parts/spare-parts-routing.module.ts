@@ -30,11 +30,9 @@ const routes: Routes = [
   { path: 'mapping/add', component: NewMappingComponent },
   { path: 'mapping/upload', component: UploadStockComponent },
   { path: 'cerfa', component: CerfaCertificateComponent },
-  { path: 'loc', component: AddVendorComponent },
+
   { path: 'loc1', component: AddInventoryComponent },
-  { path: 'loc2', component: InventoryCreditComponent },
-  { path: 'loc3', component: InventoryDebitComponent },
-  { path: 'loc4', component: CerfaCertificateComponent },
+
   { path: 'loc5', component: InventoryViewComponent },
 ];
 

@@ -41,7 +41,7 @@
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
           <ng-container *ngIf="(filteredData$ | async) as data">
-            <tr *ngFor="let row of data | slice:(currentPage-1)*pageSize:currentPage*pageSize">
+            <tr *ngFor="let row of data | slice:(currentPage-1)*pageSize:currentPage*pageSize;let i =index" [appAlternateRows]="i">
               <td 
                 *ngFor="let column of columns" 
                 [class]="'px-6 py-4 whitespace-nowrap text-sm ' + getCellColor(row, column)"

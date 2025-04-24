@@ -3,11 +3,12 @@ import { map, Observable, of } from 'rxjs';
 import { TableAction, TableColumn } from '../../models/dataTable.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AlternateRowsDirective } from '../../directives/alternate-rows.directive';
 
 @Component({
   selector: 'app-data-table',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,AlternateRowsDirective],
   templateUrl: './data-table.component.html',
   styleUrl: './data-table.component.css'
 })

@@ -1,7 +1,7 @@
 export interface TableColumn {
     key: string;
     header: string;
-    type?: 'text' | 'link' | 'action';
+    type?: 'text' | 'link' | 'action' | 'checkbox';
     link?: (row: any) => string; // For link type
     color?: (row: any) => string; // For text color
     width?: string;

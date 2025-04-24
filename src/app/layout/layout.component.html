@@ -21,9 +21,13 @@
           </svg>
 
           <div *ngIf="profileDropdownVisible"
-            class="absolute right-0 mt-2 w-48 bg-white shadow-md rounded-md py-2 z-[1000]"
+            class="absolute right-0 mt-2 w-48 bg-white shadow-md rounded-md  z-[1000]"
             (click)="$event.stopPropagation()">
+            <!-- <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Profile</a> -->
             <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Profile</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</a>
+            <div class="border-t border-gray-200 my-1"></div>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
           </div>
         </div>
 
