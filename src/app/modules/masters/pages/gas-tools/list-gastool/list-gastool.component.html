@@ -1,8 +1,6 @@
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-2"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-2">
     <div class="text-700-title py-2">GAS Tool List</div>
   </div>
 
@@ -10,12 +8,7 @@
   <form [formGroup]="filterForm">
     <div class="flex flex-wrap items-center gap-4 mb-2">
       <!-- Search Input -->
-      <input
-        formControlName="search"
-        type="search"
-        placeholder="Search"
-        class="textbox-180 w-[200px] text-400 mb-0"
-      />
+      <input formControlName="search" type="search" placeholder="Search" class="textbox-180 w-[200px] text-400 mb-0" />
 
       <!-- Status Dropdown -->
       <div class="flex items-center gap-2">
@@ -38,10 +31,7 @@
       <!-- Records per page Dropdown -->
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Records per page</label>
-        <select
-          class="textbox-150 text-400 mb-0"
-          formControlName="recordsPerPage"
-        >
+        <select class="textbox-150 text-400 mb-0" formControlName="recordsPerPage">
           <option>10</option>
           <option>25</option>
           <option>50</option>
@@ -70,10 +60,15 @@
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey">
+    <!-- <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
-          <th class="border-r border-white px-2 py-2">Description</th>
+          <th class="border-r border-white px-2 py-2" (click)="sortBy('description')">Description
+          <app-sort-icon [direction]="sortDirection['description']"></app-sort-icon>
+          </th>
+          <th class="border-r border-white px-2 py-2" (click)="sortBy('series')">Series
+            
+          </th>
           <th class="border-r border-white px-2 py-2">N'Series</th>
           <th class="border-r border-white px-2 py-2">N'Piece</th>
           <th class="border-r border-white px-2 py-2">Role Models</th>
@@ -86,10 +81,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr
-          *ngFor="let row of rows; let i = index"
-          class="border border-border-grey text-center"
-        >
+        <tr *ngFor="let row of gasToolsData$|async; let i = index" class="border border-border-grey text-center">
           <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
             <a href="#">{{ row.description }}</a>
           </td>
@@ -111,6 +103,13 @@
           </td>
         </tr>
       </tbody>
-    </table>
+    </table> -->
+    <app-sortable-table
+    [data$]="gasToolsData$"
+    [columns]="columns"
+    (editRow)="editRow($event)"
+    (deleteRow)="deleteRow($event)"
+  ></app-sortable-table>
+  
   </div>
 </div>

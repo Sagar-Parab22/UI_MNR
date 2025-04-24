@@ -18,6 +18,7 @@ export class MastersService {
   }
 
   viewGasTools(): Observable<GasToolsResponse[]> {
-    return this.baseApiService.getWithQuery<GasToolsResponse[]>('GasTools', {});
+    //return this.baseApiService.getWithQuery<GasToolsResponse[]>('GasTools', {});
+    return this.baseApiService.get('http://localhost:3000/gasToolsData');
   }
 }

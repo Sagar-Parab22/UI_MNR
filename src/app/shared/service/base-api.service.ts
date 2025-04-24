@@ -15,6 +15,10 @@ export class BaseApiService {
     return this.http.post<TResponse>(url, body);
   }
 
+  get<TResponse>(url: string): Observable<TResponse> {
+    return this.http.get<TResponse>(url);
+  }
+
   // 2. GET — with query parameters + typed response
   getWithQuery<TResponse>(url: string, queryParams: { [key: string]: string | number }): Observable<TResponse> {
     const params = new HttpParams({ fromObject: queryParams });
