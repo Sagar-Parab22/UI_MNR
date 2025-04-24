@@ -4,16 +4,21 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../services/masters.service';
 import { Observable } from 'rxjs';
-import { SortIconComponent } from "../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
 import { sortByColumn } from '../../../../../shared/utils/sort.utils';
-import { TableColumnSort } from '../../../models/Table-col-sort';
-import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
-
+import { TableColumnSort } from '../../../models/table-col-sort';
+import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 
 @Component({
   selector: 'app-list-gastool',
   standalone: true,
-  imports: [NzIconModule, CommonModule, ReactiveFormsModule, SortIconComponent, SortableTableComponent],
+  imports: [
+    NzIconModule,
+    CommonModule,
+    ReactiveFormsModule,
+    SortIconComponent,
+    SortableTableComponent,
+  ],
   templateUrl: './list-gastool.component.html',
   styleUrl: './list-gastool.component.css',
 })
@@ -21,20 +26,25 @@ export class ListGastoolComponent {
   // Declare the filter form group
   filterForm: FormGroup;
   gasToolsData$ = new Observable<any>();
- 
+
   columns: TableColumnSort[] = [
-    { field: 'description', label: 'Description', isSortable: true, isLink: true },
+    {
+      field: 'description',
+      label: 'Description',
+      isSortable: true,
+      isLink: true,
+    },
     { field: 'series', label: "N'Series", isSortable: true },
     { field: 'piece', label: "N'Piece", isSortable: true },
     { field: 'roleModels', label: 'Role Models', isSortable: true },
     { field: 'loud', label: 'Loud' },
     { field: 'controlDate', label: 'Control Date', isSortable: true },
-    { field: 'purchaseDate', label: 'Purchase Date', isSortable: true }
+    { field: 'purchaseDate', label: 'Purchase Date', isSortable: true },
   ];
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
 
-  constructor() { }
+  constructor() {}
 
   ngOnInit(): void {
     // Initialize the filter form
@@ -86,7 +96,6 @@ export class ListGastoolComponent {
   private listenToFormChanges(): void {
     this.filterForm.valueChanges.subscribe((values) => {
       console.log('Form changes:', values);
-
     });
   }
 }
