@@ -4,17 +4,22 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../services/masters.service';
 import { Observable } from 'rxjs';
-import { SortIconComponent } from "../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
 import { sortByColumn } from '../../../../../shared/utils/sort.utils';
 import { TableColumnSort } from '../../../models/table-col-sort';
-import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 import { GAS_TOOLS_COLUMNS } from '../../../table-configs/gas-tools.columns';
-
 
 @Component({
   selector: 'app-list-gastool',
   standalone: true,
-  imports: [NzIconModule, CommonModule, ReactiveFormsModule, SortIconComponent, SortableTableComponent],
+  imports: [
+    NzIconModule,
+    CommonModule,
+    ReactiveFormsModule,
+    SortIconComponent,
+    SortableTableComponent,
+  ],
   templateUrl: './list-gastool.component.html',
   styleUrl: './list-gastool.component.css',
 })
@@ -24,13 +29,13 @@ export class ListGastoolComponent {
   gasToolsData$ = new Observable<any>();
 
   canEditRow = true;
-  canDeleteRow = true //(row: any) => row.canDelete === true;
+  canDeleteRow = true; //(row: any) => row.canDelete === true;
 
   columns: TableColumnSort[] = GAS_TOOLS_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
 
-  constructor() { }
+  constructor() {}
 
   ngOnInit(): void {
     // Initialize the filter form
@@ -82,7 +87,6 @@ export class ListGastoolComponent {
   private listenToFormChanges(): void {
     this.filterForm.valueChanges.subscribe((values) => {
       console.log('Form changes:', values);
-
     });
   }
 }

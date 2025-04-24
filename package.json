@@ -20,6 +20,7 @@
     "@angular/router": "^18.2.0",
     "@ant-design/icons-angular": "^19.0.0",
     "angular-svg-icon": "^18.0.2",
+    "json-server": "^1.0.0-beta.3",
     "ng-zorro-antd": "^19.2.1",
     "ngx-sonner": "^2.0.0",
     "rxjs": "~7.8.0",
