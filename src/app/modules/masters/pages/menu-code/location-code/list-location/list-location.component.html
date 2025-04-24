@@ -62,7 +62,7 @@
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey">
+    <!-- <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="px-2 py-2 w-[25%] border-r border-white">Location Code</th>
@@ -109,6 +109,13 @@
           </td>
         </tr>
       </tbody>
-    </table>
+    </table> -->
+
+    <app-sortable-table
+      [data$]="locationData$"
+      [columns]="columns"
+      (editRow)="editRow($event)"
+      (deleteRow)="deleteRow($event)"
+    ></app-sortable-table>
   </div>
 </div>
