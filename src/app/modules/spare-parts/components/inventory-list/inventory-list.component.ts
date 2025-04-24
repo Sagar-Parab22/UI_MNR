@@ -24,6 +24,21 @@ export class InventoryListComponent {
   isTableView = true;
   constructor(private router: Router) {}
 
+  parts = Array.from({ length: 10 }, () => ({
+    partCode: 'JK5555',
+    partName: 'Cooling Unit',
+    partDescription: 'Machine Part',
+    cedexCode: '58HD',
+    refrigerant: 'Yes',
+    openingQty: 1000,
+    stockInQty: 1008,
+    reservedQty: 0,
+    issuanceQty: 0,
+    consumedQty: 8,
+    inWarranty: 250,
+    noWarranty: 750,
+  }));
+
   newInventory() {
     // Here, you can navigate to the view data tab or perform any action with the 'row'
     console.log('New Inventory clicked:');

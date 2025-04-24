@@ -71,14 +71,12 @@
 
 <!-- Table View -->
 <div *ngIf="!tableViewEnabled" class="overflow-x-auto">
-  <table class="text-400 mb-2 border border-border-grey">
-    <thead class="bg-bg-grey">
+  <table class="text-400 border border-border-grey">
+    <thead class="bg-bg-grey text-center">
       <tr>
-        <th class="px-2 py-2 border-r border-white text-left">Part Code</th>
-        <th class="px-4 py-2 border-r border-white text-left">Part Name</th>
-        <th class="px-2 py-2 border-r border-white text-left">
-          Part Description
-        </th>
+        <th class="px-2 py-2 border-r border-white">Part Code</th>
+        <th class="px-4 py-2 border-r border-white">Part Name</th>
+        <th class="px-2 py-2 border-r border-white">Part Description</th>
         <th class="px-2 py-2 border-r border-white">Cedex Code</th>
         <th class="px-2 py-2 border-r border-white">Refrigerant</th>
         <th class="px-2 py-2 border-r border-white">Opening Quantity</th>
@@ -92,21 +90,26 @@
       </tr>
     </thead>
     <tbody>
-      <tr class="border border-border-grey text-center hover:bg-gray-50">
+      <tr
+        *ngFor="let part of parts"
+        class="border border-border-grey text-center"
+      >
         <td class="px-2 py-2 text-text-blue underline cursor-pointer">
-          JK5555
+          {{ part.partCode }}
         </td>
-        <td class="px-2 py-2 text-left whitespace-nowrap">Cooling Unit</td>
-        <td class="px-2 py-2 text-left">Machine Part</td>
-        <td class="px-2 py-2">58HD</td>
-        <td class="px-2 py-2">Yes</td>
-        <td class="px-2 py-2">1000</td>
-        <td class="px-2 py-2">1008</td>
-        <td class="px-2 py-2">0</td>
-        <td class="px-2 py-2">0</td>
-        <td class="px-2 py-2">8</td>
-        <td class="px-2 py-2">250</td>
-        <td class="px-2 py-2">750</td>
+        <td class="px-2 py-2 text-left whitespace-nowrap">
+          {{ part.partName }}
+        </td>
+        <td class="px-2 py-2 text-left">{{ part.partDescription }}</td>
+        <td class="px-2 py-2">{{ part.cedexCode }}</td>
+        <td class="px-2 py-2">{{ part.refrigerant }}</td>
+        <td class="px-2 py-2">{{ part.openingQty }}</td>
+        <td class="px-2 py-2">{{ part.stockInQty }}</td>
+        <td class="px-2 py-2">{{ part.reservedQty }}</td>
+        <td class="px-2 py-2">{{ part.issuanceQty }}</td>
+        <td class="px-2 py-2">{{ part.consumedQty }}</td>
+        <td class="px-2 py-2">{{ part.inWarranty }}</td>
+        <td class="px-2 py-2">{{ part.noWarranty }}</td>
         <td class="px-2 py-2">
           <div class="flex justify-center gap-2">
             <button nz-button nzType="text" aria-label="Close">
