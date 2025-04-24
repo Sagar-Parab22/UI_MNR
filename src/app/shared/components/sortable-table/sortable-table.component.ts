@@ -5,6 +5,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { sortByColumn } from '../../utils/sort.utils';
 import { CommonModule } from '@angular/common';
 import { LoaderComponent } from "../loader/loader.component";
+import { RecordsPerPageComponent } from "../records-per-page/records-per-page.component";
 
 export interface TableColumnSort {
   field: string;           // name of the property in your row object
@@ -16,13 +17,21 @@ export interface TableColumnSort {
 @Component({
   selector: 'app-sortable-table',
   standalone: true,
-  imports: [NzIconModule,CommonModule, LoaderComponent],
+  imports: [NzIconModule, CommonModule, LoaderComponent, RecordsPerPageComponent],
   templateUrl: './sortable-table.component.html',
   styleUrl: './sortable-table.component.css'
 })
 export class SortableTableComponent<T> implements OnChanges {
-  @Input() data$: Observable<T[]> =  new Observable();
+
+  currentPage = 1;
+  pageSize = 10;
+  totalPages = 1;
+
+  @Input() data$: Observable<T[]> = new Observable();
   @Input() columns: TableColumnSort[] = [];
+
+  @Input() canEdit?:  boolean;
+  @Input() canDelete?: boolean;
 
   @Output() editRow = new EventEmitter<T>();
   @Output() deleteRow = new EventEmitter<T>();
@@ -32,11 +41,12 @@ export class SortableTableComponent<T> implements OnChanges {
   //tableData: any[] = [];
   tableData$: Observable<any[]> = this.tableDataSubject.asObservable();
   sortDirection: { [key: string]: 'asc' | 'desc' } = {};
-  
+
   ngOnChanges(): void {
     this.data$.subscribe(data => {
       this.rawData = [...data];
-      this.tableDataSubject.next(this.rawData);
+      //this.tableDataSubject.next(this.rawData);
+      this.updateView();
     });
   }
   sort(column: string) {
@@ -47,7 +57,8 @@ export class SortableTableComponent<T> implements OnChanges {
     );
     this.rawData = sortedData;
     this.sortDirection = { [column]: newDirection };
-    this.tableDataSubject.next([...this.rawData]);
+    //this.tableDataSubject.next([...this.rawData]);
+    this.updateView();
   }
 
   handleEdit(row: T): void {
@@ -57,5 +68,19 @@ export class SortableTableComponent<T> implements OnChanges {
   handleDelete(row: T): void {
     this.deleteRow.emit(row);
   }
- 
+  paginate(data: T[]): T[] {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return data.slice(start, start + this.pageSize);
+  }
+  onPageSizeChange(size: number): void {
+    this.pageSize = size;
+    this.currentPage = 1;
+    this.updateView();
+  }
+  updateView(): void {
+    this.totalPages = Math.ceil(this.rawData.length / this.pageSize);
+    const pagedData = this.paginate(this.rawData);
+    this.tableDataSubject.next(pagedData);
+  }
+
 }
