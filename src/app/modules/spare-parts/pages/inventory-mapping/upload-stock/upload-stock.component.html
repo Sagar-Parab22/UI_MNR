@@ -1,97 +1,78 @@
-<div class="w-full bg-white">
-  <!-- Breadcrumb -->
-  <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline"
-      >Inventory Mapping List</a
+<form [formGroup]="form">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Title -->
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
     >
-    <span class="text-text-grey"> &gt;&gt; </span>
-    <span>Upload Stock</span>
-  </div>
-</div>
-
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Title -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
-    <h2 class="text-700-title py-2">Upload Stock</h2>
-  </div>
-  <!-- Form Layout -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-    <!-- Site -->
-    <div class="w-[25%]">
-      <label class="text-400 block">Site</label>
-      <select class="textbox-180 text-400" disabled>
-        <option selected>FRLYNSC/Lyon</option>
-      </select>
+      <h2 class="text-700-title py-2">Upload Stock</h2>
     </div>
 
-    <!-- Operator -->
-    <div class="w-[25%]">
-      <label class="text-400 block">Operator</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
-      </select>
-    </div>
+    <!-- Form Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <!-- Site -->
+      <div class="w-[25%]">
+        <label class="text-400 block">Site</label>
+        <select class="textbox-180 text-400" formControlName="site">
+          <option>FRLYNSC/Lyon</option>
+        </select>
+      </div>
 
-    <!-- Download Template -->
-    <div>
-      <label class="flex items-center text-400">
-        Download a Template
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-4 w-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
+      <!-- Operator -->
+      <div class="w-[25%]">
+        <label class="text-400 block">Operator</label>
+        <select class="textbox-180 text-400" formControlName="operator">
+          <option>Select</option>
+          <!-- Add more operator options here -->
+        </select>
+      </div>
+
+      <!-- Download Template -->
+      <div>
+        <label class="flex items-center text-400">
+          Download a Template
+          <!-- Icon here -->
+        </label>
+        <button
+          class="bg-bg-grey textbox-150 text-400 hover:bg-gray-400 text-center"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z"
-          />
-        </svg>
-      </label>
-      <button
-        class="bg-bg-grey textbox-150 text-400 hover:bg-gray-400 text-center"
-      >
-        Download
-      </button>
-    </div>
-  </div>
-
-  <!-- File Input -->
-  <div class="flex flex-row py-2">
-    <div class="w-[50%]">
-      <label class="text-400 block mb-2">Select File</label>
-      <div class="flex items-center gap-2">
-        <!-- Display selected file name -->
-        <input
-          type="text"
-          class="textbox-420"
-          [value]="selectedFileName"
-          readonly
-        />
-
-        <!-- Browse button -->
-        <button type="button" class="btn-add" (click)="triggerFileInput()">
-          Browse
+          Download
         </button>
+      </div>
+    </div>
 
-        <!-- Hidden file input -->
-        <input
-          #fileInput
-          type="file"
-          class="hidden"
-          (change)="handleFileInput($event)"
-        />
+    <!-- File Input -->
+    <div class="flex flex-row py-2">
+      <div class="w-[50%]">
+        <label class="text-400 block mb-2">Select File</label>
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            class="textbox-420"
+            [value]="selectedFileName"
+            readonly
+          />
+          <button type="button" class="btn-add" (click)="FileInput()">
+            Browse
+          </button>
+          <input
+            #fileInput
+            type="file"
+            class="hidden"
+            (change)="handleFileInput($event)"
+          />
+        </div>
       </div>
     </div>
   </div>
-</div>
-<!-- Action Buttons -->
-<div class="flex justify-between mt-4 px-4">
-  <button class="btn-cancel">Reset</button>
-  <button class="btn-add">Upload</button>
-</div>
+
+  <!-- Action Buttons -->
+  <div class="flex justify-between mt-4 px-4">
+    <button class="btn-cancel" (click)="onReset()">Reset</button>
+    <div class="flex gap-2">
+      <button class="btn-cancel">Cancel</button>
+      <button class="btn-add" [disabled]="form.invalid" (click)="onSubmit()">
+        Upload
+      </button>
+    </div>
+  </div>
+</form>
