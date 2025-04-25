@@ -50,7 +50,6 @@ export class SortableTableComponent<T> implements OnChanges {
 
   @Output() editRow = new EventEmitter<T>();
   @Output() deleteRow = new EventEmitter<T>();
-  @Output() saveRowEvent = new EventEmitter<T>();
 
   private rawData: any[] = [];
   private tableDataSubject = new BehaviorSubject<any[]>([]);
@@ -111,7 +110,7 @@ export class SortableTableComponent<T> implements OnChanges {
   // ✅ Added: To save a row
   saveRow(row: T): void {
     console.log('Saving row:', row);
-    this.saveRowEvent.emit(row);
+    // this.saveRowEvent.emit(row);
     this.editingIndex = null;
   }
 }
