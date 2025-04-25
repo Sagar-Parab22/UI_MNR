@@ -30,7 +30,7 @@
     </div>
 
     <!-- Table Controls -->
-    <div
+    <!-- <div
       class="flex items-center justify-between border border-x-0 border-border-grey py-2 mb-2"
     >
       <div class="flex items-center gap-2">
@@ -45,8 +45,6 @@
         </select>
         <span class="text-400 mb-0">Records per page</span>
       </div>
-
-      <!-- Settings Icon -->
       <div>
         <button class="hover:bg-gray-100 p-1 rounded" type="button">
           <nz-icon
@@ -56,12 +54,12 @@
           ></nz-icon>
         </button>
       </div>
-    </div>
+    </div> -->
   </form>
 
   <!-- Table Controls -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey">
+    <!-- <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="px-2 py-2 w-[25%] border-r border-white">
@@ -116,6 +114,16 @@
           </td>
         </tr>
       </tbody>
-    </table>
+    </table> -->
+
+    <app-sortable-table
+      [data$]="componentData$"
+      [columns]="columns"
+      [canEdit]="canEditRow"
+      [canDelete]="canDeleteRow"
+      (editRow)="editRow($event)"
+      (deleteRow)="deleteRow($event)"
+      (linkClick)="handleLinkClick($event)"
+    ></app-sortable-table>
   </div>
 </div>
