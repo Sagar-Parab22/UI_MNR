@@ -1,55 +1,53 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { Observable } from 'rxjs';
+import { TableColumnSort } from '../../../../models/table-col-sort';
+import { MastersService } from '../../../../services/masters.service';
+import { LIST_COMPONENT_COLUMNS } from '../../../../table-configs/list-component.columns';
+import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
+import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 
 @Component({
   selector: 'app-list-component',
   standalone: true,
-  imports: [NzIconModule, CommonModule, ReactiveFormsModule],
+  imports: [
+    NzIconModule,
+    CommonModule,
+    ReactiveFormsModule,
+    SortIconComponent,
+    SortableTableComponent,
+  ],
   templateUrl: './list-component.component.html',
   styleUrl: './list-component.component.css',
 })
 export class ListComponentComponent {
-  rows = Array.from({ length: 2 }, () => ({
-    componentCode: 'RBO',
-    name: 'Roof bow',
-    longName: 'RBO - Roof bow',
-    status: 'Active',
-  }));
-
-  filteredRows = [...this.rows];
-
   searchForm: FormGroup;
+  componentData$ = new Observable<any>();
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  canEditRow = true;
+  canDeleteRow = true;
+
+  columns: TableColumnSort[] = LIST_COMPONENT_COLUMNS;
+  masterService = inject(MastersService);
+  fb: FormBuilder = inject(FormBuilder);
+
+  constructor(private router: Router) {}
+
+  ngOnInit(): void {
+    // Initialize the filter form
     this.searchForm = this.fb.group({
-      searchTerm: [''],
+      search: [''],
       status: ['All'],
       recordsPerPage: [10],
+      currency: ['All'],
     });
 
-    // Apply filters on form value changes
-    this.searchForm.valueChanges.subscribe(() => this.applyFilters());
-  }
-
-  applyFilters(): void {
-    const { searchTerm, status, recordsPerPage } = this.searchForm.value;
-
-    this.filteredRows = this.rows
-      .filter((row) => {
-        const matchesSearch =
-          !searchTerm ||
-          row.componentCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          row.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          row.longName.toLowerCase().includes(searchTerm.toLowerCase());
-
-        const matchesStatus = status === 'All' || row.status === status;
-
-        return matchesSearch && matchesStatus;
-      })
-      .slice(0, recordsPerPage);
+    // Implement filtering based on form values
+    this.listenToFormChanges();
+    this.getComponent();
   }
 
   editRow(row: any): void {
@@ -57,20 +55,31 @@ export class ListComponentComponent {
     // Your edit logic goes here
   }
 
+  handleLinkClick(id: string): void {
+    this.router.navigate(['masters/component/view']);
+  }
+
   deleteRow(row: any): void {
     const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.locationCode}?`
+      `Are you sure you want to delete ${row.componentCode}?`
     );
     if (confirmDelete) {
-      this.rows = this.rows.filter((r) => r !== row);
-      this.applyFilters(); // Reapply filters after deletion
+      console.log('Deleting row:', row);
     }
   }
 
   openViewDataTab(row: any) {
-    // Here, you can navigate to the view data tab or perform any action with the 'row'
-    console.log('Location Code clicked:');
-    // Example: Open a new view or tab, maybe pass the data to a new component.
+    console.log('Component View clicked:');
     this.router.navigate(['masters/component/view']);
+  }
+
+  getComponent() {
+    this.componentData$ = this.masterService.viewComponent();
+  }
+
+  private listenToFormChanges(): void {
+    this.searchForm.valueChanges.subscribe((values) => {
+      console.log('Form changes:', values);
+    });
   }
 }

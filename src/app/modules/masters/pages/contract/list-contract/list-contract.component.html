@@ -59,7 +59,7 @@
     </div>
 
     <!-- Show Controls -->
-    <div
+    <!-- <div
       class="flex items-center justify-between border border-x-0 border-border-grey py-2 mb-2"
     >
       <div class="flex items-center gap-2">
@@ -79,11 +79,11 @@
           <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
         </button>
       </div>
-    </div>
+    </div> -->
 
     <!-- Table -->
     <div class="overflow-x-auto">
-      <table class="min-w-full text-400 border border-border-grey">
+      <!-- <table class="min-w-full text-400 border border-border-grey">
         <thead class="bg-bg-grey">
           <tr>
             <th class="border-r border-white px-2 py-2">Contract Code</th>
@@ -128,7 +128,16 @@
             </td>
           </tr>
         </tbody>
-      </table>
+      </table> -->
+
+      <app-sortable-table
+        [data$]="contractData$"
+        [columns]="columns"
+        [canEdit]="canEditRow"
+        [canDelete]="canDeleteRow"
+        (editRow)="editRow($event)"
+        (deleteRow)="deleteRow($event)"
+      ></app-sortable-table>
     </div>
   </div>
 </form>

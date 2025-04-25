@@ -46,4 +46,384 @@
       purchaseDate: "01 Jun 2023 12:30",
     },
   ],
+
+  locationData: [
+    {
+      locationCode: "BLON",
+      name: "BLON",
+      longName: "BLON - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      locationCode: "BLON",
+      name: "BLON",
+      longName: "BLON - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      locationCode: "BLON",
+      name: "BLON",
+      longName: "BLON - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      locationCode: "BLON",
+      name: "BLON",
+      longName: "BLON - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      locationCode: "BLON",
+      name: "BLON",
+      longName: "BLON - Lorem Ipsum",
+      status: "Active",
+    },
+  ],
+
+  componentData: [
+    {
+      componentCode: "RBO",
+      name: "RBO",
+      longName: "RBO - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      componentCode: "RBO",
+      name: "RBO",
+      longName: "RBO - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      componentCode: "RBO",
+      name: "RBO",
+      longName: "RBO - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      componentCode: "RBO",
+      name: "RBO",
+      longName: "RBO - Lorem Ipsum",
+      status: "Active",
+    },
+    {
+      componentCode: "RBO",
+      name: "RBO",
+      longName: "RBO - Lorem Ipsum",
+      status: "Active",
+    },
+  ],
+
+  countryData: [
+    {
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+  ],
+
+  cityData: [
+    {
+      cityCode: "MUM",
+      cityName: "MUMBAI",
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      cityCode: "MUM",
+      cityName: "MUMBAI",
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      cityCode: "MUM",
+      cityName: "MUMBAI",
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      cityCode: "MUM",
+      cityName: "MUMBAI",
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      cityCode: "MUM",
+      cityName: "MUMBAI",
+      countryCode: "IN",
+      countryName: "INDIA",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+  ],
+
+  currencyData: [
+    {
+      currencyCode: "MUM",
+      currencyName: "India",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      currencyCode: "MUM",
+      currencyName: "India",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      currencyCode: "MUM",
+      currencyName: "India",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      currencyCode: "MUM",
+      currencyName: "India",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+    {
+      currencyCode: "MUM",
+      currencyName: "India",
+      addedOn: "24 May 2021 13:17",
+      addedBy: "John Doe",
+    },
+  ],
+
+  exchangeData: [
+    {
+      currency: "XOF/CFA Franc",
+      isInvoice: "Yes",
+      isTarif: "Yes",
+    },
+    {
+      currency: "XOF/CFA Franc",
+      isInvoice: "Yes",
+      isTarif: "Yes",
+    },
+    {
+      currency: "XOF/CFA Franc",
+      isInvoice: "Yes",
+      isTarif: "Yes",
+    },
+    {
+      currency: "XOF/CFA Franc",
+      isInvoice: "Yes",
+      isTarif: "Yes",
+    },
+    {
+      currency: "XOF/CFA Franc",
+      isInvoice: "Yes",
+      isTarif: "Yes",
+    },
+  ],
+
+  ediData: [
+    {
+      ediType: "MAERSK",
+      frequency: "5 Minutes	",
+      addess: "afasdfadf@asdsad.com",
+      operatorGeoCode: "6BD",
+      status: "Active",
+    },
+    {
+      ediType: "MAERSK",
+      frequency: "5 Minutes	",
+      addess: "afasdfadf@asdsad.com",
+      operatorGeoCode: "6BD",
+      status: "Active",
+    },
+    {
+      ediType: "MAERSK",
+      frequency: "5 Minutes	",
+      addess: "afasdfadf@asdsad.com",
+      operatorGeoCode: "6BD",
+      status: "Active",
+    },
+    {
+      ediType: "MAERSK",
+      frequency: "5 Minutes	",
+      addess: "afasdfadf@asdsad.com",
+      operatorGeoCode: "6BD",
+      status: "Active",
+    },
+    {
+      ediType: "MAERSK",
+      frequency: "5 Minutes	",
+      addess: "afasdfadf@asdsad.com",
+      operatorGeoCode: "6BD",
+      status: "Active",
+    },
+  ],
+
+  contractData: [
+    {
+      contractCode: "DEVC",
+      operatorName: "MAERSKLINE",
+      contractType: "Repair Code",
+      validFrom: "10 Jan 25 05:30",
+      validTill: "10 Jan 25 05:30",
+    },
+    {
+      contractCode: "TRNS",
+      operatorName: "CMA CGM",
+      contractType: "Transport",
+      validFrom: "15 Jan 25 08:00",
+      validTill: "15 Feb 25 08:00",
+    },
+    {
+      contractCode: "MAINT",
+      operatorName: "HAPAG-LLOYD",
+      contractType: "Maintenance",
+      validFrom: "01 Feb 25 10:00",
+      validTill: "01 Mar 25 10:00",
+    },
+    {
+      contractCode: "DEVC2",
+      operatorName: "MAERSKLINE",
+      contractType: "Repair Code",
+      validFrom: "20 Jan 25 06:30",
+      validTill: "20 Feb 25 06:30",
+    },
+    {
+      contractCode: "LOGI",
+      operatorName: "EVERGREEN",
+      contractType: "Logistics",
+      validFrom: "05 Jan 25 09:00",
+      validTill: "05 Feb 25 09:00",
+    },
+    {
+      contractCode: "RENTAL",
+      operatorName: "ONE",
+      contractType: "Equipment Rental",
+      validFrom: "12 Jan 25 11:30",
+      validTill: "12 Feb 25 11:30",
+    },
+  ],
+
+  codeCostData: [
+    {
+      code: "IRM",
+      name: "Iron Raw Material",
+      currency: "EURO",
+      cost: 100,
+      status: "Active",
+    },
+    {
+      code: "GP",
+      name: "Gross Profit Margin",
+      currency: "EURO",
+      cost: 100,
+      status: "Active",
+    },
+    {
+      code: "IRM",
+      name: "Iron Raw Material",
+      currency: "EURO",
+      cost: 100,
+      status: "Active",
+    },
+    {
+      code: "IRM",
+      name: "Iron Raw Material",
+      currency: "EURO",
+      cost: 100,
+      status: "Active",
+    },
+    {
+      code: "IRM",
+      name: "Iron Raw Material",
+      currency: "EURO",
+      cost: 100,
+      status: "Active",
+    },
+  ],
+
+  modeCodeSetData: [
+    {
+      code: "MSK",
+      name: "Mearsk",
+      status: "Active",
+    },
+    {
+      code: "CP1",
+      name: "CPT1",
+      status: "Inactive",
+    },
+    {
+      code: "CP2",
+      name: "CPT2",
+      status: "Inactive",
+    },
+  ],
+
+  repairStaffData: [
+    {
+      code: "JBE01 ",
+      name: "JIHED JEBALI",
+      category: "Others",
+      level: "OTH",
+      status: "Active",
+    },
+    {
+      code: "JBE01 ",
+      name: "JIHED JEBALI",
+      category: "Others",
+      level: "OTH",
+      status: "Active",
+    },
+    {
+      code: "JBE01 ",
+      name: "JIHED JEBALI",
+      category: "Others",
+      level: "OTH",
+      status: "Active",
+    },
+    {
+      code: "BR001 ",
+      name: " Bruno Rodrigues Oliveira ",
+      category: "Others",
+      level: "OTH",
+      status: "Active",
+    },
+    {
+      code: "JBE01 ",
+      name: "JIHED JEBALI",
+      category: "Others",
+      level: "OTH",
+      status: "Active",
+    },
+  ],
 }

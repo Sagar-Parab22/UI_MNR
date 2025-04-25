@@ -14,8 +14,7 @@
     />
   </div>
 
-  <!-- Table Controls -->
-  <div
+  <!-- <div
     class="flex items-center justify-between border border-x-0 border-border-grey py-2 mb-2"
   >
     <div class="flex items-center gap-2">
@@ -27,7 +26,7 @@
       </select>
       <span class="text-400 mb-0">Records per page</span>
     </div>
-    <!-- Settings Icon Placeholder -->
+
     <div>
       <button class="hover:bg-gray-100 p-1 rounded" type="button">
         <nz-icon
@@ -37,11 +36,11 @@
         ></nz-icon>
       </button>
     </div>
-  </div>
+  </div> -->
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey">
+    <!-- <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2">City Code</th>
@@ -83,6 +82,15 @@
           </td>
         </tr>
       </tbody>
-    </table>
+    </table> -->
+
+    <app-sortable-table
+      [data$]="cityData$"
+      [columns]="columns"
+      [canEdit]="canEditRow"
+      [canDelete]="canDeleteRow"
+      (editRow)="editRow($event)"
+      (deleteRow)="deleteRow($event)"
+    ></app-sortable-table>
   </div>
 </div>

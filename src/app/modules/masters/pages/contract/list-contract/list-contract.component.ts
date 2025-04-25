@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -10,65 +10,39 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { Observable } from 'rxjs';
+import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
+import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
+import { TableColumnSort } from '../../../models/table-col-sort';
+import { MastersService } from '../../../services/masters.service';
+import { LIST_CONTRACT_COLUMNS } from '../../../table-configs/list-contract.columns';
 
 @Component({
   selector: 'app-list-contract',
   standalone: true,
-  imports: [NzIconModule, CommonModule, ReactiveFormsModule],
+  imports: [
+    NzIconModule,
+    CommonModule,
+    ReactiveFormsModule,
+    SortIconComponent,
+    SortableTableComponent,
+  ],
   templateUrl: './list-contract.component.html',
   styleUrl: './list-contract.component.css',
 })
 export class ListContractComponent {
   editingIndex: number | null = null;
   maerskForm!: FormGroup;
+  contractData$ = new Observable<any>();
 
-  // Keep all original data here
-  rows = [
-    {
-      contractCode: 'DEVC',
-      operatorName: 'MAERSKLINE',
-      contractType: 'Repair Code',
-      validFrom: '10 Jan 25 05:30',
-      validTill: '10 Jan 25 05:30',
-    },
-    {
-      contractCode: 'TRNS',
-      operatorName: 'CMA CGM',
-      contractType: 'Transport',
-      validFrom: '15 Jan 25 08:00',
-      validTill: '15 Feb 25 08:00',
-    },
-    {
-      contractCode: 'MAINT',
-      operatorName: 'HAPAG-LLOYD',
-      contractType: 'Maintenance',
-      validFrom: '01 Feb 25 10:00',
-      validTill: '01 Mar 25 10:00',
-    },
-    {
-      contractCode: 'DEVC2',
-      operatorName: 'MAERSKLINE',
-      contractType: 'Repair Code',
-      validFrom: '20 Jan 25 06:30',
-      validTill: '20 Feb 25 06:30',
-    },
-    {
-      contractCode: 'LOGI',
-      operatorName: 'EVERGREEN',
-      contractType: 'Logistics',
-      validFrom: '05 Jan 25 09:00',
-      validTill: '05 Feb 25 09:00',
-    },
-    {
-      contractCode: 'RENTAL',
-      operatorName: 'ONE',
-      contractType: 'Equipment Rental',
-      validFrom: '12 Jan 25 11:30',
-      validTill: '12 Feb 25 11:30',
-    },
-  ];
+  canEditRow = true;
+  canDeleteRow = true; //(row: any) => row.canDelete === true;
 
-  constructor(private route: Router, private fb: FormBuilder) {}
+  columns: TableColumnSort[] = LIST_CONTRACT_COLUMNS;
+  masterService = inject(MastersService);
+  fb: FormBuilder = inject(FormBuilder);
+
+  constructor(private route: Router) {}
 
   ngOnInit(): void {
     // Initialize the form with default values and validations
@@ -82,6 +56,7 @@ export class ListContractComponent {
       },
       { validators: this.dateTimeRangeValidator } // Apply custom validator on the entire form group
     );
+    this.getContract();
   }
 
   // Custom validator to ensure end date is after start date
@@ -116,8 +91,12 @@ export class ListContractComponent {
       `Are you sure you want to delete ${row.contractCode}?`
     );
     if (confirmDelete) {
-      this.rows = this.rows.filter((r) => r !== row);
+      //this.rows = this.rows.filter((r) => r !== row);
     }
+  }
+
+  getContract() {
+    this.contractData$ = this.masterService.viewContract();
   }
 
   contractType(contract: string) {

@@ -8,6 +8,7 @@ import { SortIconComponent } from '../../../../../../shared/components/sort-icon
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 import { TableColumnSort } from '../../../../models/table-col-sort';
 import { MastersService } from '../../../../services/masters.service';
+import { LIST_LOCATION_COLUMNS } from '../../../../table-configs/list-location.columns';
 
 @Component({
   selector: 'app-list-location',
@@ -23,67 +24,30 @@ import { MastersService } from '../../../../services/masters.service';
   styleUrls: ['./list-location.component.css'],
 })
 export class ListLocationComponent {
+  searchForm: FormGroup;
   locationData$ = new Observable<any>();
 
-  columns: TableColumnSort[] = [
-    {
-      field: 'description',
-      label: 'Description',
-      isSortable: true,
-      isLink: true,
-    },
-    { field: 'series', label: "N'Series", isSortable: true },
-    { field: 'piece', label: "N'Piece", isSortable: true },
-    { field: 'roleModels', label: 'Role Models', isSortable: true },
-    { field: 'loud', label: 'Loud' },
-    { field: 'controlDate', label: 'Control Date', isSortable: true },
-    { field: 'purchaseDate', label: 'Purchase Date', isSortable: true },
-  ];
+  canEditRow = true;
+  canDeleteRow = true;
+
+  columns: TableColumnSort[] = LIST_LOCATION_COLUMNS;
   masterService = inject(MastersService);
-  fb1: FormBuilder = inject(FormBuilder);
+  fb: FormBuilder = inject(FormBuilder);
 
-  rows = Array.from({ length: 5 }, () => ({
-    locationCode: 'BLON',
-    name: 'BLON',
-    longName: 'BLON - Lorem Ipsum',
-    status: 'Active',
-  }));
+  constructor(private router: Router) {}
 
-  filteredRows = [...this.rows];
-
-  searchForm: FormGroup;
-
-  constructor(private fb: FormBuilder, private router: Router) {
+  ngOnInit(): void {
+    // Initialize the filter form
     this.searchForm = this.fb.group({
-      searchTerm: [''],
+      search: [''],
       status: ['All'],
       recordsPerPage: [10],
+      currency: ['All'],
     });
 
-    // Apply filters on form value changes
-    this.searchForm.valueChanges.subscribe(() => this.applyFilters());
-  }
-
-  getLocation() {
-    this.locationData$ = this.masterService.viewGasTools();
-  }
-
-  applyFilters(): void {
-    const { searchTerm, status, recordsPerPage } = this.searchForm.value;
-
-    this.filteredRows = this.rows
-      .filter((row) => {
-        const matchesSearch =
-          !searchTerm ||
-          row.locationCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          row.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          row.longName.toLowerCase().includes(searchTerm.toLowerCase());
-
-        const matchesStatus = status === 'All' || row.status === status;
-
-        return matchesSearch && matchesStatus;
-      })
-      .slice(0, recordsPerPage);
+    // Implement filtering based on form values
+    this.listenToFormChanges();
+    this.getLocation();
   }
 
   editRow(row: any): void {
@@ -91,20 +55,27 @@ export class ListLocationComponent {
     // Your edit logic goes here
   }
 
+  handleLinkClick(id: string): void {
+    this.router.navigate(['masters/location/view']);
+  }
+
   deleteRow(row: any): void {
     const confirmDelete = confirm(
       `Are you sure you want to delete ${row.locationCode}?`
     );
     if (confirmDelete) {
-      this.rows = this.rows.filter((r) => r !== row);
-      this.applyFilters(); // Reapply filters after deletion
+      // Implement delete logic here
+      console.log('Deleting row:', row);
     }
   }
 
-  openViewDataTab(row: any) {
-    // Here, you can navigate to the view data tab or perform any action with the 'row'
-    console.log('Location Code clicked:');
-    // Example: Open a new view or tab, maybe pass the data to a new component.
-    this.router.navigate(['masters/location/view']);
+  getLocation() {
+    this.locationData$ = this.masterService.viewLocation();
+  }
+
+  private listenToFormChanges(): void {
+    this.searchForm.valueChanges.subscribe((values) => {
+      console.log('Form changes:', values);
+    });
   }
 }

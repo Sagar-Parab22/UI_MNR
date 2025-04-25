@@ -6,6 +6,38 @@ import {
   GasToolsResponse,
 } from '../models/gas-tools/add-gastools.interface';
 import { API_URLS } from '../../../shared/constants/constants';
+import { LocationResponse } from '../models/location-code/list-location.interface';
+import {
+  Component,
+  ComponentResponse,
+} from '../models/component-code/list-component.interface';
+import {
+  Country,
+  CountryResponse,
+} from '../models/country-code/country.interface';
+import { City, CityResponse } from '../models/city-code/city.interface';
+import {
+  Currency,
+  CurrencyResponse,
+} from '../models/currency/currency.interface';
+import {
+  Exchange,
+  ExchangeResponse,
+} from '../models/exchange-rate/exchangeRate.interface';
+import { Edi, EdiResponse } from '../models/edi/edi.interface';
+import {
+  Contract,
+  ContractResponse,
+} from '../models/contract/list-contract.interface';
+import {
+  CodeCost,
+  CodeCostResponse,
+} from '../models/code-cost/codeCost.interface';
+import { Staff, StaffResponse } from '../models/satff-list/staffList.interface';
+import {
+  ModeCodeSet,
+  ModeCodeSetResponse,
+} from '../models/mode-code-set/modeCodeSet.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -20,7 +52,108 @@ export class MastersService {
   }
 
   viewGasTools(): Observable<GasToolsResponse[]> {
-    //return this.baseApiService.getWithQuery<GasToolsResponse[]>('GasTools', {});
     return this.baseApiService.get('http://localhost:3000/gasToolsData');
+  }
+
+  addLocation(locationBody: Location): Observable<LocationResponse> {
+    return this.baseApiService.post(API_URLS.LOC_CODE.LOCATION, locationBody);
+  }
+
+  viewLocation(): Observable<LocationResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/locationData');
+  }
+
+  addComponent(componentBody: Component): Observable<ComponentResponse> {
+    return this.baseApiService.post(
+      API_URLS.COMPO_CODE.COMPONENTS,
+      componentBody
+    );
+  }
+
+  viewComponent(): Observable<ComponentResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/componentData');
+  }
+
+  addCountry(countryBody: Country): Observable<CountryResponse> {
+    return this.baseApiService.post(API_URLS.COUNTRY.COUNTRY, countryBody);
+  }
+
+  viewCountry(): Observable<CountryResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/countryData');
+  }
+
+  addCity(cityBody: City): Observable<CityResponse> {
+    return this.baseApiService.post(API_URLS.CITY.CITY, cityBody);
+  }
+
+  viewCity(): Observable<CityResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/cityData');
+  }
+
+  addCurrency(currencyBody: Currency): Observable<CurrencyResponse> {
+    return this.baseApiService.post(API_URLS.CURRENCY.CURRENCY, currencyBody);
+  }
+
+  viewCurrency(): Observable<CurrencyResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/currencyData');
+  }
+
+  addExchange(exchangeBody: Exchange): Observable<ExchangeResponse> {
+    return this.baseApiService.post(API_URLS.EXCH_RATE.EXCH_RATE, exchangeBody);
+  }
+
+  viewExchange(): Observable<ExchangeResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/exchangeData');
+  }
+
+  addEdi(ediBody: Edi): Observable<EdiResponse> {
+    return this.baseApiService.post(API_URLS.EDI_CONFIG.EDI_CONFIG, ediBody);
+  }
+
+  viewEdi(): Observable<EdiResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/ediData');
+  }
+
+  addContract(contractBody: Contract): Observable<ContractResponse> {
+    return this.baseApiService.post(
+      API_URLS.PART_CODE.PART_CONTRACT,
+      contractBody
+    );
+  }
+
+  viewContract(): Observable<ContractResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/contractData');
+  }
+
+  addCodeCost(codeCostBody: CodeCost): Observable<CodeCostResponse> {
+    return this.baseApiService.post(
+      API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,
+      codeCostBody
+    );
+  }
+
+  viewCodeCost(): Observable<CodeCostResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/codeCostData');
+  }
+
+  addModeCodeSet(
+    modeCodeSetBody: ModeCodeSet
+  ): Observable<ModeCodeSetResponse> {
+    return this.baseApiService.post(
+      API_URLS.INV_MAP.REPAIR_MODE,
+      modeCodeSetBody
+    );
+  }
+
+  viewModeCodeSet(): Observable<ModeCodeSetResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/modeCodeSetData');
+  }
+
+  addStaff(staffBody: Staff): Observable<StaffResponse> {
+    return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
+  }
+
+  viewStaff(): Observable<StaffResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/repairStaffData');
   }
 }
