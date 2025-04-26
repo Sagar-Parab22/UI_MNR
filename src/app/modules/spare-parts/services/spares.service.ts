@@ -3,6 +3,7 @@ import { BaseApiService } from '../../../shared/service/base-api.service';
 import { Debit, DebitResponse } from '../models/debit/debit.interface';
 import { Observable } from 'rxjs';
 import { API_URLS } from '../../../shared/constants/constants';
+import { Credit, CreditResponse } from '../models/credit/credit.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -22,14 +23,14 @@ export class SparesService {
     return this.baseApiService.get('http://localhost:3000/debitData');
   }
 
-  addCredit(debitBody: Debit): Observable<DebitResponse> {
+  addCredit(creditBody: Credit): Observable<CreditResponse> {
     return this.baseApiService.post(
       API_URLS.INV_MAP.SPARE_PARTS_MAP,
-      debitBody
+      creditBody
     );
   }
 
-  viewCredit(): Observable<DebitResponse[]> {
+  viewCredit(): Observable<CreditResponse[]> {
     return this.baseApiService.get('http://localhost:3000/creditData');
   }
 }
