@@ -50,6 +50,7 @@ export class SortableTableComponent<T> implements OnChanges {
 
   @Output() editRow = new EventEmitter<T>();
   @Output() deleteRow = new EventEmitter<T>();
+  @Output() saveRowEvent = new EventEmitter<T>();
 
   private rawData: any[] = [];
   private tableDataSubject = new BehaviorSubject<any[]>([]);
