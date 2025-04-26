@@ -1,9 +1,35 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { BaseApiService } from '../../../shared/service/base-api.service';
+import { Debit, DebitResponse } from '../models/debit/debit.interface';
+import { Observable } from 'rxjs';
+import { API_URLS } from '../../../shared/constants/constants';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SparesService {
+  baseApiService = inject(BaseApiService);
+  constructor() {}
 
-  constructor() { }
+  addDebit(debitBody: Debit): Observable<DebitResponse> {
+    return this.baseApiService.post(
+      API_URLS.INV_MAP.SPARE_PARTS_MAP,
+      debitBody
+    );
+  }
+
+  viewDebit(): Observable<DebitResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/debitData');
+  }
+
+  addCredit(debitBody: Debit): Observable<DebitResponse> {
+    return this.baseApiService.post(
+      API_URLS.INV_MAP.SPARE_PARTS_MAP,
+      debitBody
+    );
+  }
+
+  viewCredit(): Observable<DebitResponse[]> {
+    return this.baseApiService.get('http://localhost:3000/creditData');
+  }
 }
