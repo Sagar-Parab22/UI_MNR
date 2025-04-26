@@ -43,6 +43,9 @@ import {
   providedIn: 'root',
 })
 export class MastersService {
+  viewDebit(): Observable<any> {
+    throw new Error('Method not implemented.');
+  }
   baseApiService = inject(BaseApiService);
 
   constructor() {}
