@@ -30,8 +30,7 @@
       </div>
     </div>
 
-    <!-- Table Controls -->
-    <div
+    <!-- <div
       class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
     >
       <div class="flex items-center gap-2">
@@ -46,8 +45,6 @@
         </select>
         <span class="text-400 mb-0">Records per page</span>
       </div>
-
-      <!-- Settings Icon -->
       <div>
         <button class="hover:bg-gray-100 p-1 rounded" type="button">
           <nz-icon
@@ -57,7 +54,7 @@
           ></nz-icon>
         </button>
       </div>
-    </div>
+    </div> -->
   </form>
 
   <!-- Table -->
@@ -114,8 +111,11 @@
     <app-sortable-table
       [data$]="locationData$"
       [columns]="columns"
+      [canEdit]="canEditRow"
+      [canDelete]="canDeleteRow"
       (editRow)="editRow($event)"
       (deleteRow)="deleteRow($event)"
+      (linkClick)="handleLinkClick($event)"
     ></app-sortable-table>
   </div>
 </div>

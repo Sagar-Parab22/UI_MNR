@@ -1,8 +1,13 @@
-import { CommonModule, } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, HostListener, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterModule,
+} from '@angular/router';
 import { NavItem, TabLink } from './models/layout.interface';
 
 @Component({
@@ -10,10 +15,9 @@ import { NavItem, TabLink } from './models/layout.interface';
   standalone: true,
   imports: [RouterModule, CommonModule, FormsModule],
   templateUrl: './layout.component.html',
-  styleUrl: './layout.component.css'
+  styleUrl: './layout.component.css',
 })
 export class LayoutComponent {
-
   currentRoute: string = '';
 
   profileDropdownVisible = false;
@@ -31,23 +35,23 @@ export class LayoutComponent {
     { label: 'Container', route: '/container', key: 'container' },
     { label: 'Masters', route: '/masters', key: 'masters' },
     { label: 'Spare Parts', route: '/spares', key: 'spares' },
-    { label: 'Reports', route: '/reports', key: 'reports' }
+    { label: 'Reports', route: '/reports', key: 'reports' },
   ];
 
   containerTabs: TabLink[] = [
     { name: 'External Containers', link: 'container' },
     { name: 'Depot Containers', link: 'container/depot' },
-    { name: 'Pending Estimations', link: 'container/pending-est' }
+    { name: 'Pending Estimations', link: 'container/pending-est' },
   ];
 
   spareTab: TabLink[] = [
     {
       name: 'Spare Parts Inventory',
-      link: 'spares/inventory'
+      link: 'spares/inventory',
     },
     {
       name: 'Inventory Debit & Credit',
-      link: 'spares/dac'
+      link: 'spares/dac',
     },
     { name: 'Inventory Mapping', link: 'spares/mapping' },
     { name: 'CERFA Certificate', link: 'spares/cerfa' },
@@ -59,7 +63,7 @@ export class LayoutComponent {
     { name: 'Contract', link: 'masters/contract' },
     { name: 'EDI Configuration', link: 'masters/edi-configuration' },
     { name: 'GAS Tools', link: 'masters/gas-tools' },
-  ]
+  ];
 
   activeSubTab = this.containerTabs[0];
 
@@ -76,7 +80,7 @@ export class LayoutComponent {
     //     this.activeMenu = null;
     //   }
     // });
-    this.router.events.subscribe(event => {
+    this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         // this.currentRoute = event.urlAfterRedirects;
         this.currentRoute = this.router.url;
@@ -84,7 +88,6 @@ export class LayoutComponent {
     });
   }
   setActiveSubTab(tab: TabLink): void {
-
     this.activeSubTab = tab;
     this.router.navigate([tab.link], { relativeTo: this.route });
     //this.router.navigateByUrl()
@@ -117,7 +120,6 @@ export class LayoutComponent {
   }
 
   navigateWithSidebar(route: string, menu: string) {
-
     // debugger
     if (this.currentRoute !== route) {
       this.router.navigate([route], { relativeTo: this.route }).then(() => {
@@ -140,7 +142,7 @@ export class LayoutComponent {
 
   showSidebarMenu() {
     this.activeMenu = this.topLevelRoute;
-    this.showSidebar = !this.showSidebar
+    this.showSidebar = !this.showSidebar;
     //this.showSidebar = true;
     // if(this.showSidebar){
     //   this.showSidebar = !this.showSidebar
@@ -149,17 +151,14 @@ export class LayoutComponent {
     // if(!this.showSidebar){
     //   this.showSidebar =!this.showSidebar
     // }
-
-
   }
 
   ngOnInit(): void {
-
     this.showSidebar = true;
     this.activeMenu = this.topLevelRoute;
 
     this.getSite();
-    this.username = sessionStorage.getItem('username')
+    this.username = sessionStorage.getItem('username');
   }
 
   toggleDropdown(dropdown: string, event: MouseEvent) {
@@ -201,21 +200,20 @@ export class LayoutComponent {
   }
 
   getSite() {
-    this.http.get("http://127.0.0.1:8000/DepotOperations/").subscribe((res: any) => {
-      this.siteList = res;
-    });
+    // this.http.get("http://127.0.0.1:8000/DepotOperations/").subscribe((res: any) => {
+    //   this.siteList = res;
+    // });
   }
 
   logout() {
-    this.http.post('http://127.0.0.1:8000/logout/', {}).subscribe({
-      next: (response) => {
-        console.log('Logout successful', response);
-        this.router.navigate(['/login']);
-      },
-      error: (error) => {
-        console.error('Logout failed', error);
-      }
-    });
+    //   this.http.post('http://127.0.0.1:8000/logout/', {}).subscribe({
+    //     next: (response) => {
+    //       console.log('Logout successful', response);
+    //       this.router.navigate(['/login']);
+    //     },
+    //     error: (error) => {
+    //       console.error('Logout failed', error);
+    //     }
+    //   });
   }
-
 }

@@ -1,54 +1,48 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { Observable } from 'rxjs';
+import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
+import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
+import { TableColumnSort } from '../../../../models/table-col-sort';
+import { MastersService } from '../../../../services/masters.service';
+import { LIST_CONTRACT_COLUMNS } from '../../../../table-configs/list-contract.columns';
+import { LIST_REPAIR_STAFF_COLUMNS } from '../../../../table-configs/repair-staff.columns';
 
 @Component({
   selector: 'app-staff-list',
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    NzIconModule,
+    ReactiveFormsModule,
+    SortIconComponent,
+    SortableTableComponent,
+  ],
   templateUrl: './staff-list.component.html',
   styleUrl: './staff-list.component.css',
 })
 export class StaffListComponent {
-  rows = Array.from({ length: 5 }, () => ({
-    repairStaffCode: 'JBE01 ',
-    repairStaffName: 'JIHED JEBALI',
-    staffCategory: 'Others',
-    staffSkillLevel: 'OTH',
-    status: 'Active',
-  }));
-
-  filteredCodes = [...this.rows];
   searchForm: FormGroup;
+  staffData$ = new Observable<any>();
 
-  constructor(private fb: FormBuilder) {
+  canEditRow = true;
+  canDeleteRow = true; //(row: any) => row.canDelete === true;
+
+  columns: TableColumnSort[] = LIST_REPAIR_STAFF_COLUMNS;
+  masterService = inject(MastersService);
+  fb: FormBuilder = inject(FormBuilder);
+
+  ngOnInit(): void {
     this.searchForm = this.fb.group({
       searchTerm: [''],
       status: ['All'],
       recordsPerPage: [10],
     });
 
-    this.searchForm.valueChanges.subscribe(() => this.applyFilters());
-  }
-
-  applyFilters(): void {
-    const { searchTerm, status, recordsPerPage } = this.searchForm.value;
-
-    this.filteredCodes = this.rows
-      .filter((item) => {
-        const searchMatch =
-          !searchTerm ||
-          item.repairStaffCode
-            .toLowerCase()
-            .includes(searchTerm.toLowerCase()) ||
-          item.repairStaffName.toLowerCase().includes(searchTerm.toLowerCase());
-
-        const statusMatch = status === 'All' || item.status === status;
-
-        return searchMatch && statusMatch;
-      })
-      .slice(0, recordsPerPage);
+    this.listenToFormChanges();
+    this.getStaffList();
   }
 
   editRow(row: any): void {
@@ -58,11 +52,20 @@ export class StaffListComponent {
 
   deleteRow(row: any): void {
     const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.repairStaffCode}?`
+      `Are you sure you want to delete ${row.Code}?`
     );
     if (confirmDelete) {
-      this.rows = this.rows.filter((r) => r !== row);
-      this.applyFilters(); // Reapply filters after deletion
+      //this.rows = this.rows.filter((r) => r !== row);
     }
+  }
+
+  private listenToFormChanges(): void {
+    this.searchForm.valueChanges.subscribe((values) => {
+      console.log('Form changes:', values);
+    });
+  }
+
+  getStaffList() {
+    this.staffData$ = this.masterService.viewStaff();
   }
 }

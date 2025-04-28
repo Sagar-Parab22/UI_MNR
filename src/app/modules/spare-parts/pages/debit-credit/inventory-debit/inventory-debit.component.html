@@ -1,24 +1,23 @@
 <!-- <div class="w-full border border-border-grey p-4 bg-white"> -->
-  <!-- Title -->
-  <h2
-    class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey text-700-title"
-  >
-    Inventory Debit
-  </h2>
+<!-- Title -->
+<h2
+  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey text-700-title"
+>
+  Inventory Debit
+</h2>
 
-  <!-- Filters -->
-  <div
-    class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
-  >
-    <!-- Left side label -->
-    <label class="text-400">Filters</label>
+<!-- Filters -->
+<div
+  class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
+>
+  <!-- Left side label -->
+  <label class="text-400">Filters</label>
 
-    <!-- Right side dropdown -->
-    <select class="border border-border-grey px-2 py-2 text-400"></select>
-  </div>
+  <!-- Right side dropdown -->
+  <select class="border border-border-grey px-2 py-2 text-400"></select>
+</div>
 
-  <!-- Search Bar -->
-  <div
+<!-- <div
     class="h-10 mb-2 px-3 flex items-center justify-between border border-border-grey"
   >
     <div class="flex items-center gap-2">
@@ -31,119 +30,125 @@
       <span class="text-400 mb-0">Records per page</span>
     </div>
     <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
-  </div>
+  </div> -->
 
-  <!-- Responsive Table -->
-  <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey">
-      <thead class="bg-bg-grey">
-        <tr>
-          <th class="border-r border-white px-2 py-2">Part Code</th>
-          <th class="border-r border-white px-2 py-2 w-[10%]">Part Name</th>
-          <th class="border-r border-white px-2 py-2">Part Description</th>
-          <th class="border-r border-white px-2 py-2">Cedex Code</th>
-          <th class="border-r border-white px-2 py-2">Opening Quantity</th>
-          <th class="border-r border-white px-2 py-2">Stock in Quantity</th>
-          <th class="border-r border-white px-2 py-2">Reserved Quantity</th>
-          <th class="border-r border-white px-2 py-2">Issuance Quantity</th>
-          <th class="border-r border-white px-2 py-2">Consumed Quantity</th>
-          <th class="border-r border-white px-2 py-2">Available Quantity</th>
-          <th class="border-r border-white px-2 py-2">Closing Quantity</th>
-          <th class="border-r border-white px-2 py-2">Total Debit Quantity</th>
-          <th class="border-r border-white px-2 py-2">Enter Debit Quantity</th>
-          <th class="border-r border-white px-2 py-2">Remark</th>
-          <th class="px-2 py-2 text-center">Edit</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          *ngFor="let row of rows; let i = index"
-          class="border border-border-grey text-center"
-        >
-          <td class="px-2 py-2">
-            {{ row.partCode }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.partName }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.partDescription }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.cedexCode }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.openingQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.stockInQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.reservedQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.issuanceQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.consumedQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.availableQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.closingQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.totalDebitQty }}
-          </td>
+<!-- Responsive Table -->
+<div class="overflow-x-auto">
+  <!-- <table class="min-w-full text-400 border border-border-grey">
+    <thead class="bg-bg-grey">
+      <tr>
+        <th class="border-r border-white px-2 py-2">Part Code</th>
+        <th class="border-r border-white px-2 py-2 w-[10%]">Part Name</th>
+        <th class="border-r border-white px-2 py-2">Part Description</th>
+        <th class="border-r border-white px-2 py-2">Cedex Code</th>
+        <th class="border-r border-white px-2 py-2">Opening Quantity</th>
+        <th class="border-r border-white px-2 py-2">Stock in Quantity</th>
+        <th class="border-r border-white px-2 py-2">Reserved Quantity</th>
+        <th class="border-r border-white px-2 py-2">Issuance Quantity</th>
+        <th class="border-r border-white px-2 py-2">Consumed Quantity</th>
+        <th class="border-r border-white px-2 py-2">Available Quantity</th>
+        <th class="border-r border-white px-2 py-2">Closing Quantity</th>
+        <th class="border-r border-white px-2 py-2">Total Debit Quantity</th>
+        <th class="border-r border-white px-2 py-2">Enter Debit Quantity</th>
+        <th class="border-r border-white px-2 py-2">Remark</th>
+        <th class="px-2 py-2 text-center">Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let row of rows; let i = index"
+        class="border border-border-grey text-center"
+      >
+        <td class="px-2 py-2">
+          {{ row.partCode }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.partName }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.partDescription }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.cedexCode }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.openingQty }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.stockInQty }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.reservedQty }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.issuanceQty }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.consumedQty }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.availableQty }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.closingQty }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.totalDebitQty }}
+        </td>
 
-          <!-- Editable Enter Debit Qty -->
-          <td class="px-2 py-2">
-            <input
-              *ngIf="editingIndex === i"
-              type="number"
-              [(ngModel)]="row.enterDebitQty"
-              class="px-1 py-0.5 w-full"
-            />
-            <span *ngIf="editingIndex !== i">{{ row.enterDebitQty }}</span>
-          </td>
+        <td class="px-2 py-2">
+          <input
+            *ngIf="editingIndex === i"
+            type="number"
+            [(ngModel)]="row.enterDebitQty"
+            class="px-1 py-0.5 w-full"
+          />
+          <span *ngIf="editingIndex !== i">{{ row.enterDebitQty }}</span>
+        </td>
 
-          <!-- Editable Remark -->
-          <td class="px-2 py-2">
-            <input
-              *ngIf="editingIndex === i"
-              type="text"
-              [(ngModel)]="row.remark"
-              class="px-1 py-0.5 w-full"
-            />
-            <span *ngIf="editingIndex !== i">{{ row.remark }}</span>
-          </td>
-
-          <!-- Action Column -->
-          <td class="px-2 py-2 text-center">
-            <ng-container *ngIf="editingIndex === i; else editButton">
-              <div class="flex justify-center gap-2">
-                <button (click)="saveRow(i)" class="text-text-green">
-                  <nz-icon nzType="save" nzTheme="outline"></nz-icon>
-                </button>
-                <button (click)="cancelEdit()" class="text-red-600">
-                  <nz-icon nzType="close" nzTheme="outline"></nz-icon>
-                </button>
-              </div>
-            </ng-container>
-
-            <ng-template #editButton>
-              <button (click)="editRow(i)">
-                <nz-icon
-                  nzType="edit"
-                  nzTheme="outline"
-                  class="text-text-blue"
-                ></nz-icon>
+        <td class="px-2 py-2">
+          <input
+            *ngIf="editingIndex === i"
+            type="text"
+            [(ngModel)]="row.remark"
+            class="px-1 py-0.5 w-full"
+          />
+          <span *ngIf="editingIndex !== i">{{ row.remark }}</span>
+        </td>
+        <td class="px-2 py-2 text-center">
+          <ng-container *ngIf="editingIndex === i; else editButton">
+            <div class="flex justify-center gap-2">
+              <button (click)="saveRow(i)" class="text-text-green">
+                <nz-icon nzType="save" nzTheme="outline"></nz-icon>
               </button>
-            </ng-template>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-<!-- </div> -->
+              <button (click)="cancelEdit()" class="text-red-600">
+                <nz-icon nzType="close" nzTheme="outline"></nz-icon>
+              </button>
+            </div>
+          </ng-container>
+
+          <ng-template #editButton>
+            <button (click)="editRow(i)">
+              <nz-icon
+                nzType="edit"
+                nzTheme="outline"
+                class="text-text-blue"
+              ></nz-icon>
+            </button>
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table> -->
+
+  <app-sortable-table
+    [data$]="debitData$"
+    [columns]="columns"
+    [canEdit]="canEditRow"
+    [canDelete]="canDeleteRow"
+    (editRow)="editRow($event)"
+    (deleteRow)="deleteRow($event)"
+    (linkClick)="handleLinkClick($event)"
+    (saveRowEvent)="handleSaveRow($event)"
+  ></app-sortable-table>
+</div>

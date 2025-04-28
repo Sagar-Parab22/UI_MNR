@@ -1,54 +1,54 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { Observable } from 'rxjs';
+import { TableColumnSort } from '../../../../models/table-col-sort';
+import { MastersService } from '../../../../services/masters.service';
+import { MODE_CODE_SET_COLUMNS } from '../../../../table-configs/mode-code-set.columns';
+import { Router } from '@angular/router';
+import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
+import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 
 @Component({
   selector: 'app-mode-code-set-list',
   standalone: true,
-  imports: [NzIconModule, CommonModule, ReactiveFormsModule],
+  imports: [
+    NzIconModule,
+    CommonModule,
+    ReactiveFormsModule,
+    SortIconComponent,
+    SortableTableComponent,
+  ],
   templateUrl: './mode-code-set-list.component.html',
   styleUrl: './mode-code-set-list.component.css',
 })
 export class ModeCodeSetListComponent {
-  rows = Array.from({ length: 5 }, () => ({
-    repairModeCode: 'MSK',
-    repairModeCodeName: 'Mearsk',
-    status: 'Active',
-  }));
-
-  filteredCodes = [...this.rows];
   searchForm: FormGroup;
+  modeCodeSetList$ = new Observable<any>();
 
-  constructor(private fb: FormBuilder) {
+  canEditRow = true;
+  canDeleteRow = true; //(row: any) => row.canDelete === true;
+
+  columns: TableColumnSort[] = MODE_CODE_SET_COLUMNS;
+  masterService = inject(MastersService);
+  fb: FormBuilder = inject(FormBuilder);
+
+  constructor(private router: Router) {}
+
+  ngOnInit(): void {
     this.searchForm = this.fb.group({
       searchTerm: [''],
       status: ['All'],
       recordsPerPage: [10],
     });
 
-    this.searchForm.valueChanges.subscribe(() => this.applyFilters());
+    this.listenToFormChanges();
+    this.getModeCodeSet();
   }
 
-  applyFilters(): void {
-    const { searchTerm, status, recordsPerPage } = this.searchForm.value;
-
-    this.filteredCodes = this.rows
-      .filter((item) => {
-        const searchMatch =
-          !searchTerm ||
-          item.repairModeCode
-            .toLowerCase()
-            .includes(searchTerm.toLowerCase()) ||
-          item.repairModeCodeName
-            .toLowerCase()
-            .includes(searchTerm.toLowerCase());
-
-        const statusMatch = status === 'All' || item.status === status;
-
-        return searchMatch && statusMatch;
-      })
-      .slice(0, recordsPerPage);
+  handleLinkClick(id: string): void {
+    this.router.navigate(['masters/repair-material/mode-code-sets/view/:id']);
   }
 
   editRow(row: any): void {
@@ -58,11 +58,20 @@ export class ModeCodeSetListComponent {
 
   deleteRow(row: any): void {
     const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.repairMaterialCode}?`
+      `Are you sure you want to delete ${row.contractCode}?`
     );
     if (confirmDelete) {
-      this.rows = this.rows.filter((r) => r !== row);
-      this.applyFilters(); // Reapply filters after deletion
+      //this.rows = this.rows.filter((r) => r !== row);
     }
+  }
+
+  private listenToFormChanges(): void {
+    this.searchForm.valueChanges.subscribe((values) => {
+      console.log('Form changes:', values);
+    });
+  }
+
+  getModeCodeSet() {
+    this.modeCodeSetList$ = this.masterService.viewModeCodeSet();
   }
 }
