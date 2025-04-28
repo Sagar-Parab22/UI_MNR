@@ -40,7 +40,7 @@
     </div>
   </form>
   <!-- Table Controls -->
- 
+
   <!-- Table -->
   <div class="overflow-x-auto">
     <!-- <table class="min-w-full text-400 border border-border-grey">
@@ -95,14 +95,9 @@
         </tr>
       </tbody>
     </table> -->
-    <app-sortable-table
-    [data$]="gasToolsData$"
-    [columns]="columns"
-    [canEdit]="canEditRow"
-    [canDelete]="canDeleteRow"
-    (editRow)="editRow($event)"
-    (deleteRow)="deleteRow($event)"
-  ></app-sortable-table>
-  
+    <app-sortable-table [data$]="gasToolsData$" [columns]="columns" [canEdit]="rowActions.showEdit"
+      [canDelete]="rowActions.showDelete" (editRow)="editRow($event)"
+      (deleteRow)="deleteRow($event)"></app-sortable-table>
+
   </div>
 </div>
