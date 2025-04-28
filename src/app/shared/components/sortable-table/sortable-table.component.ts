@@ -50,14 +50,12 @@ export class SortableTableComponent<T> implements OnChanges {
 
   @Output() editRow = new EventEmitter<T>();
   @Output() deleteRow = new EventEmitter<T>();
-  @Output() saveRowEvent = new EventEmitter<T>();
 
   private rawData: any[] = [];
   private tableDataSubject = new BehaviorSubject<any[]>([]);
   //tableData: any[] = [];
   tableData$: Observable<any[]> = this.tableDataSubject.asObservable();
   sortDirection: { [key: string]: 'asc' | 'desc' } = {};
-  editingIndex: number | null = null;
 
   ngOnChanges(): void {
     this.data$.subscribe((data) => {
@@ -98,20 +96,5 @@ export class SortableTableComponent<T> implements OnChanges {
     this.totalPages = Math.ceil(this.rawData.length / this.pageSize);
     const pagedData = this.paginate(this.rawData);
     this.tableDataSubject.next(pagedData);
-  }
-  cancelEdit(): void {
-    this.editingIndex = null;
-  }
-
-  // ✅ Added: To start editing a row
-  startEdit(index: number): void {
-    this.editingIndex = index;
-  }
-
-  // ✅ Added: To save a row
-  saveRow(row: T): void {
-    console.log('Saving row:', row);
-    // this.saveRowEvent.emit(row);
-    this.editingIndex = null;
   }
 }
