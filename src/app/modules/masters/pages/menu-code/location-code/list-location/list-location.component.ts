@@ -39,7 +39,7 @@ export class ListLocationComponent {
   ngOnInit(): void {
     // Initialize the filter form
     this.searchForm = this.fb.group({
-      search: [''],
+      searchTerm: [''],
       status: ['All'],
       recordsPerPage: [10],
       currency: ['All'],

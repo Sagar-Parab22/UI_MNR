@@ -30,7 +30,15 @@
           <td
             class="px-2 py-2"
             [ngClass]="
-              col?.isLink ? 'text-text-blue text-left cursor-pointer' : ''
+              col?.field === 'status'
+                ? row[col.field] === 'Active'
+                  ? 'text-text-green'
+                  : row[col.field] === 'Inactive'
+                  ? 'text-text-red'
+                  : ''
+                : col?.isLink
+                ? 'text-text-blue text-left cursor-pointer'
+                : ''
             "
           >
             <ng-container *ngIf="col?.isLink; else plainText">
