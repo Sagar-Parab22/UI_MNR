@@ -8,7 +8,7 @@ import { SortIconComponent } from '../../../../../shared/components/sort-icon/so
 import { sortByColumn } from '../../../../../shared/utils/sort.utils';
 import { TableColumnSort } from '../../../models/table-col-sort';
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
-import { GAS_TOOLS_COLUMNS } from '../../../table-configs/gas-tools.columns';
+import { GAS_TOOLS_COLUMNS, GAS_TOOLS_ROW_ACTIONS } from '../../../table-configs/gas-tools.columns';
 
 @Component({
   selector: 'app-list-gastool',
@@ -28,10 +28,8 @@ export class ListGastoolComponent {
   filterForm: FormGroup;
   gasToolsData$ = new Observable<any>();
 
-  canEditRow = true;
-  canDeleteRow = true; //(row: any) => row.canDelete === true;
-
   columns: TableColumnSort[] = GAS_TOOLS_COLUMNS;
+  rowActions = GAS_TOOLS_ROW_ACTIONS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
 
