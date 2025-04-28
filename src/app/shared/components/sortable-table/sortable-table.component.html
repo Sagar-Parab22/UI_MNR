@@ -54,34 +54,20 @@
 
         <td>
           <div class="flex justify-center items-center gap-2">
-            <ng-container *ngIf="editingIndex === i; else editDeleteButtons">
-              <button (click)="saveRow(row)" class="p-1">
-                <nz-icon nzType="save" nzTheme="outline" class="text-black" />
-              </button>
-              <button (click)="cancelEdit()" class="p-1">
-                <nz-icon
-                  nzType="close"
-                  nzTheme="outline"
-                  class="text-text-red"
-                />
-              </button>
-            </ng-container>
-            <ng-template #editDeleteButtons>
-              <button *ngIf="canEdit" (click)="startEdit(i)" class="p-1">
-                <nz-icon
-                  nzType="edit"
-                  nzTheme="outline"
-                  class="text-text-blue"
-                ></nz-icon>
-              </button>
-              <button *ngIf="canDelete" (click)="handleDelete(row)" class="p-1">
-                <nz-icon
-                  nzType="delete"
-                  nzTheme="outline"
-                  class="text-text-red"
-                ></nz-icon>
-              </button>
-            </ng-template>
+            <button *ngIf="canEdit" (click)="handleEdit(row)" class="p-1">
+              <nz-icon
+                nzType="edit"
+                nzTheme="outline"
+                class="text-text-blue"
+              ></nz-icon>
+            </button>
+            <button *ngIf="canDelete" (click)="handleDelete(row)" class="p-1">
+              <nz-icon
+                nzType="delete"
+                nzTheme="outline"
+                class="text-text-red"
+              ></nz-icon>
+            </button>
           </div>
         </td>
       </tr>
