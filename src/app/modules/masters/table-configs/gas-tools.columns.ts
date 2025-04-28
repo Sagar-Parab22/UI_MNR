@@ -9,3 +9,8 @@ export const GAS_TOOLS_COLUMNS: TableColumnSort[] = [
   { field: 'controlDate', label: 'Control Date', isSortable: true },
   { field: 'purchaseDate', label: 'Purchase Date', isSortable: true }
 ];
+
+export const GAS_TOOLS_ROW_ACTIONS = {
+  showEdit: true,
+  showDelete: true
+};
