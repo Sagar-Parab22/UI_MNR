@@ -111,7 +111,7 @@ export class SortableTableComponent<T> implements OnChanges {
   // ✅ Added: To save a row
   saveRow(row: T): void {
     console.log('Saving row:', row);
-    this.saveRowEvent.emit(row);
+    // this.saveRowEvent.emit(row);
     this.editingIndex = null;
   }
 }
