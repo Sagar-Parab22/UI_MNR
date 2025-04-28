@@ -6,14 +6,12 @@ import { Router, RouterModule } from '@angular/router';
 import { routes } from '../../app.routes';
 import { HttpClient } from '@angular/common/http';
 
-
-
 @NgModule({
   declarations: [],
   imports: [
     CommonModule,
     SparePartsRoutingModule,
-    RouterModule.forChild(routes)
-  ]
+    RouterModule.forChild(routes),
+  ],
 })
-export class SparePartsModule { }
+export class SparePartsModule {}
