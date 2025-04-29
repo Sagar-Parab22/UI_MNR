@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -7,6 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { MastersService } from '../../../../services/masters.service';
 
 @Component({
   selector: 'app-add-currency',
@@ -17,15 +18,27 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 })
 export class AddCurrencyComponent {
   showForm: boolean = true;
-  currencyForm!: FormGroup;
-  isSubmitting: boolean = false;
+  currencyForm: FormGroup;
+
+  masterService = inject(MastersService);
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
+    this.initForm();
+  }
+
+  initForm(): void {
     this.currencyForm = this.fb.group({
       currencyCode: ['', Validators.required],
       currencyName: ['', Validators.required],
+      longName: [''],
+      isInvoice: [true],
+      isTariff: [true],
+      isActive: [true],
+      crtByTokenID: [Number(sessionStorage.getItem('userTokenID'))],
+      mdByTokenID: [null],
+      mdDate: [null],
     });
   }
 
@@ -34,16 +47,18 @@ export class AddCurrencyComponent {
   }
 
   onSubmit(): void {
-    if (this.currencyForm.invalid) {
-      return;
+    if (this.currencyForm.valid) {
+      this.masterService.addCurrency(this.currencyForm.value).subscribe({
+        next: (res: any) => {
+          console.log(res);
+        },
+        error: (err: any) => {
+          console.log(err);
+        },
+      });
+    } else {
+      console.log('Form is invalid');
     }
-
-    this.isSubmitting = true;
-    // Simulate an API call or logic here
-    setTimeout(() => {
-      console.log('Form Data:', this.currencyForm.value);
-      this.isSubmitting = false;
-    }, 1000);
   }
 
   onReset(): void {

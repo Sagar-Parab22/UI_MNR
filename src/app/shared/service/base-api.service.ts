@@ -4,19 +4,26 @@ import { Observable } from 'rxjs';
 //import { environment } from '../../../environment/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BaseApiService {
   //private readonly BASE_URL = `${environment.apiBaseUrl}/`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   private readonly httpOptions = {
-    headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+    headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
 
-  post<TRequest, TResponse>(url: string, body: TRequest): Observable<TResponse> {
-    return this.http.post<TResponse>(url,JSON.stringify(JSON.stringify (body)),this.httpOptions);
+  post<TRequest, TResponse>(
+    url: string,
+    body: TRequest
+  ): Observable<TResponse> {
+    return this.http.post<TResponse>(
+      url,
+      JSON.stringify(JSON.stringify(body)),
+      this.httpOptions
+    );
   }
 
   get<TResponse>(url: string): Observable<TResponse> {
@@ -24,13 +31,19 @@ export class BaseApiService {
   }
 
   // 2. GET — with query parameters + typed response
-  getWithQuery<TResponse>(url: string, queryParams: { [key: string]: string | number }): Observable<TResponse> {
+  getWithQuery<TResponse>(
+    url: string,
+    queryParams: { [key: string]: string | number }
+  ): Observable<TResponse> {
     const params = new HttpParams({ fromObject: queryParams });
     return this.http.get<TResponse>(url, { params });
   }
 
   // 3. GET — with headers as params + typed response
-  getWithHeaders<TResponse>(url: string, headersObj: { [key: string]: string }): Observable<TResponse> {
+  getWithHeaders<TResponse>(
+    url: string,
+    headersObj: { [key: string]: string }
+  ): Observable<TResponse> {
     const headers = new HttpHeaders(headersObj);
     return this.http.get<TResponse>(url, { headers });
   }
