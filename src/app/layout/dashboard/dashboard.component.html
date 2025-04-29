@@ -1,1 +1,52 @@
-<p>dashboard works!</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <!-- Estimations -->
+  <div class="p-4 border border-border-yellow rounded-[5px]">
+    <h2 class="text-700-title text-[16px]">Estimations</h2>
+    <div class="flex">
+      <!-- Left item -->
+      <div class="flex w-1/2 items-center pr-4 border-r border-gray-300">
+        <div
+          class="leading-tight break-words w-[70%] text-left text-400 text-[16px]"
+        >
+          {{ estimations[0].label }}
+        </div>
+        <div [ngClass]="[estimations[0].color, 'text-[22px]', 'ml-auto']">
+          {{ estimations[0].count }}
+        </div>
+      </div>
+
+      <!-- Right item -->
+      <div class="flex w-1/2 items-center pl-4">
+        <div
+          class="leading-tight break-words w-[70%] text-left text-400 text-[16px]"
+        >
+          {{ estimations[1].label }}
+        </div>
+        <div [ngClass]="[estimations[1].color, 'text-[22px]', 'ml-auto']">
+          {{ estimations[1].count }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Repair Status -->
+  <div class="p-4 border border-border-yellow rounded-[5px]">
+    <h2 class="text-700-title">Repair Status</h2>
+    <div *ngFor="let item of repairStatus" class="flex justify-between text-sm">
+      <span>{{ item.label }}</span>
+      <span [class]="item.color + ' font-semibold'">{{ item.count }}</span>
+    </div>
+  </div>
+
+  <!-- Spare Parts Inventory -->
+  <div class="p-4 border border-border-yellow rounded-[5px]">
+    <h2 class="text-700-title">Spare Parts Inventory</h2>
+    <div class="flex justify-between text-sm">
+      <span>Pending for Approval</span>
+      <span class="text-blue-600 font-semibold">{{ spareParts.pending }}</span>
+    </div>
+    <div class="mt-2 text-right">
+      <a class="text-blue-600 text-xs underline">View Spare Parts Catalogue</a>
+    </div>
+  </div>
+</div>
