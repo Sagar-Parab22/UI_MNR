@@ -38,5 +38,6 @@ export class LoginComponent {
     //     console.error('Login error:', error);
     //   }
     // );
+    sessionStorage.setItem('userTokenID', '1234');
   }
 }

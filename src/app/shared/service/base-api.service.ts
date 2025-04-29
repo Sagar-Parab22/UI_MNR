@@ -11,8 +11,12 @@ export class BaseApiService {
 
   constructor(private http: HttpClient) { }
 
+  private readonly httpOptions = {
+    headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+  };
+
   post<TRequest, TResponse>(url: string, body: TRequest): Observable<TResponse> {
-    return this.http.post<TResponse>(url, body);
+    return this.http.post<TResponse>(url,JSON.stringify(JSON.stringify (body)),this.httpOptions);
   }
 
   get<TResponse>(url: string): Observable<TResponse> {

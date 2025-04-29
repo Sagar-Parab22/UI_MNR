@@ -67,6 +67,7 @@ export class ListGastoolComponent {
 
   getGasTools() {
     this.gasToolsData$ = this.masterService.viewGasTools();
+
   }
 
   // sortBy(column: string): void {

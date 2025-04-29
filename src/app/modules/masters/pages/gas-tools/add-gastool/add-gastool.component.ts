@@ -40,13 +40,17 @@ export class AddGastoolComponent {
   // Initialize the form group
   initForm(): void {
     this.gasToolForm = this.fb.group({
-      description: ['', Validators.required],
-      nsSeries: ['', Validators.required],
+      description: [''],
+      nsSeries: [''],
       npiece: ['All', Validators.required],
-      roleModels: ['', Validators.required],
-      loud: ['', Validators.required],
-      controlDate: ['', Validators.required],
-      purchaseDate: ['', Validators.required],
+      roleModel: ['', Validators.required],
+      loud: [''],
+      controlDate: [''],
+      dateOfPurchase: [''],
+      isActive:[true],
+      crtByTokenID: [Number(sessionStorage.getItem('userTokenID'))],
+      mdByTokenID: [null],
+      mdDate: [null],
     });
   }
 
@@ -70,6 +74,13 @@ export class AddGastoolComponent {
     } else {
       console.log('Form is invalid');
     }
+  }
+
+
+
+  onRadioChange(event: Event) {
+    const value = (event.target as HTMLInputElement).value === 'true';
+    this.gasToolForm.get('isActive')?.setValue(value);
   }
 
   // Reset form fields
