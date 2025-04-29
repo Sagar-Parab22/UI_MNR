@@ -51,7 +51,7 @@ export class MastersService {
   constructor() {}
 
   addGasTools(gasToolsBody: GasTools): Observable<GasToolsResponse> {
-    return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOL, gasToolsBody);
+    return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, gasToolsBody);
   }
 
   viewGasTools(): Observable<GasToolsResponse[]> {

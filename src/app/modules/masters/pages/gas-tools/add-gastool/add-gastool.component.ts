@@ -10,6 +10,7 @@ import {
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { GasTools } from '../../../models/gas-tools/add-gastools.interface';
+import { MastersService } from '../../../services/masters.service';
 
 @Component({
   selector: 'app-add-gastool',
@@ -27,6 +28,8 @@ import { GasTools } from '../../../models/gas-tools/add-gastools.interface';
 export class AddGastoolComponent {
   gasToolForm: FormGroup;
   showForm: boolean = true;
+
+  masterService = inject(MastersService);
 
   constructor(private fb: FormBuilder) {}
 
@@ -55,7 +58,15 @@ export class AddGastoolComponent {
   // Handle form submission
   onSubmit(): void {
     if (this.gasToolForm.valid) {
-      console.log('Form Submitted:', this.gasToolForm.value);
+      //console.log('Form Submitted:', this.gasToolForm.value);
+      this.masterService.addGasTools(this.gasToolForm.value).subscribe({
+        next: (res: any) => {
+          console.log(res);
+        },
+        error: (err: any) => {
+          console.log(err);
+        },
+      });
     } else {
       console.log('Form is invalid');
     }

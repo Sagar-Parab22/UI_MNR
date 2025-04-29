@@ -1,8 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{html,ts}"],
+  content: ["./src/**/*.{html,ts}","./src/index.html",],
   theme: {
     extend: {
+      backgroundImage: {
+        'hero-bg': "url('/assets/images/bg.png')"
+      },
       colors: {
         "border-grey": "#D9D9D9",
         "btn-cancel-bg": "#D9D9D9",
