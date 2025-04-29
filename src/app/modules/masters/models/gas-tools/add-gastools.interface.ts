@@ -6,6 +6,10 @@ export interface GasTools {
   loud: string;
   controlDate: string;
   dateOfPurchase: string;
+  isActive: boolean;
+  crtByTokenID: number;
+  mdByTokenID: null,
+  mdDate: null
 }
 
 export interface GasToolsResponse {

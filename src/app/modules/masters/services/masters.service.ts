@@ -50,12 +50,16 @@ export class MastersService {
 
   constructor() {}
 
-  addGasTools(gasToolsBody: GasTools): Observable<GasToolsResponse> {
-    return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, gasToolsBody);
+  addGasTools(objGasTools : GasTools): Observable<GasToolsResponse> {
+
+    console.log(objGasTools);
+    console.log(JSON.stringify(objGasTools))
+
+    return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS,  objGasTools);
   }
 
   viewGasTools(): Observable<GasToolsResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/gasToolsData');
+    return this.baseApiService.getWithHeaders(API_URLS.GAS_TOOLS.GAS_TOOLS,{gasToolId: '0'});
   }
 
   addLocation(locationBody: Location): Observable<LocationResponse> {
