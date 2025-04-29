@@ -6,6 +6,7 @@ module.exports = {
     extend: {
       colors: {
         "border-grey": "#D9D9D9",
+        "border-yellow": "#F3D935",
         "btn-cancel-bg": "#D9D9D9",
         "btn-cancel-border": "#959595",
         "btn-warning-bg": "#D00606",

@@ -12,16 +12,12 @@
       <input
         type="search"
         placeholder="Search"
-        formControlName="searchTerm"
         class="textbox-180 w-[200px] text-400 mb-0"
       />
 
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Status</label>
-        <select
-          class="textbox-180 w-[200px] text-400 mb-0"
-          formControlName="status"
-        >
+        <select class="textbox-180 w-[200px] text-400 mb-0">
           <option value="All">All</option>
           <option value="Active">Active</option>
           <option value="Inactive">Inactive</option>
@@ -36,7 +32,6 @@
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Show</label>
         <select
-          formControlName="recordsPerPage"
           class="textbox-180 w-[60px] text-400 mb-0"
         >
           <option [value]="10">10</option>
