@@ -65,7 +65,7 @@ export const API_URLS = {
     },
     GAS_TOOLS:{
         GAS_TOOL:'gas-tool', //{gasToolId}
-        GAS_TOOLS:'gas-tools', //{gasToolId}, {gasToolId}/info
+        GAS_TOOLS:'GasTools', //{gasToolId}, {gasToolId}/info
     },
     HR_CODE:{},
     INV_MAP:{
