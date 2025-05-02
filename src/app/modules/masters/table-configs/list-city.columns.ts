@@ -2,14 +2,14 @@ import { TableColumnSort } from '../models/table-col-sort';
 
 export const LIST_CITY_COLUMNS: TableColumnSort[] = [
   {
-    field: 'cityCode',
+    field: 'code',
     label: 'City Code',
     isSortable: true,
     isLink: true,
   },
-  { field: 'cityName', label: 'City Name', isSortable: true },
+  { field: 'name', label: 'City Name', isSortable: true },
   {
-    field: 'countryCode',
+    field: 'countryID',
     label: 'Country Code',
     isSortable: true,
   },

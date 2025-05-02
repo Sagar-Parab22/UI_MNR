@@ -50,16 +50,48 @@ export class MastersService {
 
   constructor() {}
 
-  addGasTools(objGasTools : GasTools): Observable<GasToolsResponse> {
-
+  addGasTools(objGasTools: GasTools): Observable<GasToolsResponse> {
     console.log(objGasTools);
-    console.log(JSON.stringify(objGasTools))
+    console.log(JSON.stringify(objGasTools));
 
-    return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS,  objGasTools);
+    return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, objGasTools);
   }
 
   viewGasTools(): Observable<GasToolsResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.GAS_TOOLS.GAS_TOOLS,{gasToolId: '0'});
+    return this.baseApiService.getWithHeaders(API_URLS.GAS_TOOLS.GAS_TOOLS, {
+      gasToolId: '0',
+    });
+  }
+
+  addCurrency(currencyBody: Currency): Observable<CurrencyResponse> {
+    console.log(currencyBody);
+    return this.baseApiService.post(API_URLS.CURRENCY.CURRENCY, currencyBody);
+  }
+
+  viewCurrency(): Observable<CurrencyResponse[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
+      CurrencyID: '0',
+    });
+  }
+
+  addCountry(countryBody: Country): Observable<CountryResponse> {
+    return this.baseApiService.post(API_URLS.COUNTRY.COUNTRY, countryBody);
+  }
+
+  viewCountry(): Observable<CountryResponse[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.COUNTRY.COUNTRY, {
+      CurrencyID: '0',
+    });
+  }
+
+  addCity(cityBody: City): Observable<CityResponse> {
+    return this.baseApiService.post(API_URLS.CITY.CITY, cityBody);
+  }
+
+  viewCity(): Observable<CityResponse[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.CITY.CITY, {
+      ID: '0',
+    });
   }
 
   addLocation(locationBody: Location): Observable<LocationResponse> {
@@ -81,30 +113,6 @@ export class MastersService {
     // return this.baseApiService.get('http://localhost:3000/componentData');
     return this.baseApiService.get(API_URLS.COMPO_CODE.LIST_COMPONENTS);
 
-  }
-
-  addCountry(countryBody: Country): Observable<CountryResponse> {
-    return this.baseApiService.post(API_URLS.COUNTRY.COUNTRY, countryBody);
-  }
-
-  viewCountry(): Observable<CountryResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/countryData');
-  }
-
-  addCity(cityBody: City): Observable<CityResponse> {
-    return this.baseApiService.post(API_URLS.CITY.CITY, cityBody);
-  }
-
-  viewCity(): Observable<CityResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/cityData');
-  }
-
-  addCurrency(currencyBody: Currency): Observable<CurrencyResponse> {
-    return this.baseApiService.post(API_URLS.CURRENCY.CURRENCY, currencyBody);
-  }
-
-  viewCurrency(): Observable<CurrencyResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/currencyData');
   }
 
   addExchange(exchangeBody: Exchange): Observable<ExchangeResponse> {
