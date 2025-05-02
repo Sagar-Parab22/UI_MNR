@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import {
@@ -9,6 +9,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { MastersService } from '../../../../services/masters.service';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-add-location',
@@ -27,6 +29,10 @@ export class AddLocationComponent {
   showForm: boolean = true;
   locationForm!: FormGroup;
   isSubmitting: boolean = false;
+  componentCodeList: { code: string; name: string }[] = [];
+  repairItemMappingList: { code: string; name: string }[] = [];
+  masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
 
   constructor(private fb: FormBuilder) {}
 
@@ -35,8 +41,8 @@ export class AddLocationComponent {
       code: ['', Validators.required],
       name: [''],
       longName: [''],
-      frName: [''],
-      active: ['yes'],
+      //frName: [''],
+      isActive: ['yes'],
       mapComponentCode: [''],
       repairItemMapping: [''],
     });
@@ -51,11 +57,20 @@ export class AddLocationComponent {
 
     this.isSubmitting = true;
 
-    // Simulate API call — replace with your real one
-    setTimeout(() => {
-      console.log('Submitted:', this.locationForm.value);
-      this.isSubmitting = false;
-    }, 1000);
+    this.masterService
+      .addLocation(this.locationForm.value)
+      .subscribe({
+        next: (response) => {
+        //  console.log('Component added successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.locationForm.reset();
+        },
+        error: (error) => {
+          console.error('Error adding component:', error);
+          this.isSubmitting = false;
+        },
+      });
   }
 
   onReset(): void {

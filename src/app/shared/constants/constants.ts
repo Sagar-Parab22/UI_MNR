@@ -27,7 +27,8 @@ export const API_URLS = {
         CURRENCY:'currency', 
     },
     COMPO_CODE:{
-        COMPONENTS:'components',
+        COMPONENTS:'ComponentCode',
+        LIST_COMPONENTS:'ComponentCode', //{Camponent list},/info
     },
     EDI_CONFIG:{
         EDI_CONFIG:'edi-configs/item',
@@ -84,6 +85,11 @@ export const API_URLS = {
     LOC_CODE:{
         LOCATION:'location',//{locationId}
     },
+    CONTRACT:{
+        REPAIR_CONTRACT:'RepairContract/SaveCodeContract',
+        PART_CONTRACT:'PartCode/UpdatePartContract',
+        HOUR_CONTRACT:'HourCode/UpdateHourContract',
+    },
     PART_CODE:{
         PART_CONTRACT:'part-contract',//{partContractId}
     },
@@ -99,7 +105,7 @@ export const API_URLS = {
 
     },
     REP_STAFF:{
-        REPAIR_STAFF:'repair-staff',//{staffId}
+        REPAIR_STAFF:'RepairStaff',//{staffId}
     },
     RP_CODE:{
         REPAIR_CONTRACT:'repair-contract',//{contractId}

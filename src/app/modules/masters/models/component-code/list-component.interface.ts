@@ -2,10 +2,10 @@ export interface Component {
   code: string;
   name: string;
   longName: string;
-  frName: string;
+ // frName: string;
   active: string;
-  mapComponentCode: string;
-  repairItemMapping: string;
+ // mapComponentCode: string;
+ // repairItemMapping: string;
 }
 
 export interface ComponentResponse {
@@ -17,7 +17,5 @@ export interface ComponentResponse {
   mapComponentCode: string;
   repairItemMapping: string;
   crtByTokenID: number;
-  crtDate: string;
-  mdByTokenID: number;
-  mdDate: string;
+  
 }

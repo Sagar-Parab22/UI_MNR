@@ -66,6 +66,6 @@ export class StaffListComponent {
   }
 
   getStaffList() {
-    this.staffData$ = this.masterService.viewStaff();
+    this.staffData$ = this.masterService.getStaffList();
   }
 }

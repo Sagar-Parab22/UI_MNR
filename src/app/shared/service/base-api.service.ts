@@ -16,7 +16,11 @@ export class BaseApiService {
   };
 
   post<TRequest, TResponse>(url: string, body: TRequest): Observable<TResponse> {
-    return this.http.post<TResponse>(url,JSON.stringify(JSON.stringify (body)),this.httpOptions);
+    return this.http.post<TResponse>(url, (body), this.httpOptions);
+  }
+
+  postFile<TRequest, TResponse>(url: string, body: TRequest): Observable<TResponse> {
+    return this.http.post<TResponse>(url,body);
   }
 
   get<TResponse>(url: string): Observable<TResponse> {

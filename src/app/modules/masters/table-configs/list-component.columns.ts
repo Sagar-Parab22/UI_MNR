@@ -2,12 +2,12 @@ import { TableColumnSort } from '../models/table-col-sort';
 
 export const LIST_COMPONENT_COLUMNS: TableColumnSort[] = [
   {
-    field: 'componentCode',
+    field: 'Code',
     label: 'Component Code',
     isSortable: true,
     isLink: true,
   },
-  { field: 'name', label: 'Name', isSortable: true },
-  { field: 'longName', label: 'Long Name', isSortable: true },
-  { field: 'status', label: 'Status', isSortable: false },
+  { field: 'Name', label: 'Name', isSortable: true },
+  { field: 'LongName', label: 'Long Name', isSortable: true },
+  { field: 'IsActive', label: 'Status', isSortable: true },
 ];
