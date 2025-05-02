@@ -15,7 +15,18 @@ export class BaseApiService {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
 
+  post<TRequest, TResponse>(
+    url: string,
+    body: TRequest
+  ): Observable<TResponse> {
+    return this.http.post<TResponse>(url, body, this.httpOptions);
+  }
 
+  postFile<TRequest, TResponse>(
+    url: string,
+    body: TRequest
+  ): Observable<TResponse> {
+    return this.http.post<TResponse>(url, body);
   }
 
   get<TResponse>(url: string): Observable<TResponse> {
