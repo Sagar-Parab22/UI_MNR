@@ -32,7 +32,7 @@
               <input
                 type="text"
                 class="textbox-180 text-400"
-                formControlName="staffCode"
+                formControlName="code"
               />
             </div>
 
@@ -42,14 +42,14 @@
                 <label class="text-400 flex items-center gap-1 mr-4">
                   <input
                     type="radio"
-                    formControlName="active"
-                    value="yes"
+                    formControlName="isActive"
+                    [value]=true
                     checked
                   />
                   Yes
                 </label>
                 <label class="text-400 flex items-center gap-1">
-                  <input type="radio" formControlName="active" value="no" />
+                  <input type="radio" formControlName="isActive" [value]=false />
                   No
                 </label>
               </div>
@@ -62,7 +62,7 @@
             <input
               type="text"
               class="textbox-180 text-400"
-              formControlName="staffName"
+              formControlName="name"
             />
           </div>
 
@@ -71,12 +71,12 @@
             <label class="text-400 block">Staff Category</label>
             <select
               class="textbox-180 w-40 text-400"
-              formControlName="staffCategory"
+              formControlName="categoryId"
             >
               <option value="">Select</option>
-              <option value="Technician">Technician</option>
-              <option value="Supervisor">Supervisor</option>
-              <option value="Manager">Manager</option>
+              <option value="1">Technician</option>
+              <option value="2">Supervisor</option>
+              <option value="3">Manager</option>
             </select>
           </div>
 

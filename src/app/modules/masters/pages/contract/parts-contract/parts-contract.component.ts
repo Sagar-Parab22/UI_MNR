@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -8,6 +8,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { MastersService } from '../../../services/masters.service';
 
 @Component({
   selector: 'app-parts-contract',
@@ -17,9 +18,26 @@ import {
   styleUrl: './parts-contract.component.css',
 })
 export class PartsContractComponent {
-  form: FormGroup;
+  partForm: FormGroup;
   selectedFileName: string = '';
   isFileSelected: boolean = false;
+  fileUploaded: File | null = null;
+  masterService = inject(MastersService);
+
+   contractCodeList=[
+    {
+      contractCode: 'AUD1',
+      contractName: 'Contract 1',
+    },
+    {
+      contractCode: 'AUD2',
+      contractName: 'Contract 2',
+    },
+    {
+      contractCode: 'AUD3',
+      contractName: 'Contract 3',
+    },
+  ]
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
@@ -30,10 +48,15 @@ export class PartsContractComponent {
   }
 
   initForm(): void {
-    this.form = this.fb.group(
+    this.partForm = this.fb.group(
       {
-        contractValidFrom: ['', Validators.required],
-        contractValidTill: ['', Validators.required],
+        contractCode: ['', Validators.required],
+        contractName: ['', Validators.required],
+        operatorId: ['1', Validators.required],
+        validFrom: ['', Validators.required],
+        validUntil: ['', Validators.required],
+        siteID: ['4'],
+        crtByTokenID: [Number('1234')],
       },
       {
         validators: this.dateTimeRangeValidator,
@@ -69,6 +92,7 @@ export class PartsContractComponent {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       this.selectedFileName = input.files[0].name;
+      this.fileUploaded = input.files[0];
       this.isFileSelected = true;
     } else {
       this.selectedFileName = '';
@@ -77,8 +101,16 @@ export class PartsContractComponent {
   }
 
   onSubmit(): void {
-    if (this.form.valid) {
-      console.log('Form Submitted:', this.form.value);
+    if (this.partForm.valid) {
+      this.masterService.addPartsContract(this.partForm.value,this.fileUploaded).subscribe({
+        next: (res) => {
+          console.log(res);
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
+      console.log('Form Submitted:', this.partForm.value);
     } else {
       console.log('Form is invalid');
     }
@@ -86,7 +118,7 @@ export class PartsContractComponent {
 
   // Reset form fields
   onReset(): void {
-    this.form.reset();
+    this.partForm.reset();
     this.selectedFileName = '';
     this.isFileSelected = false;
 

@@ -110,11 +110,16 @@ export class MastersService {
   }
 
   viewComponent(): Observable<ComponentResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/componentData');
+    // return this.baseApiService.get('http://localhost:3000/componentData');
+    return this.baseApiService.get(API_URLS.COMPO_CODE.LIST_COMPONENTS);
+
   }
 
   addExchange(exchangeBody: Exchange): Observable<ExchangeResponse> {
-    return this.baseApiService.post(API_URLS.EXCH_RATE.EXCH_RATE, exchangeBody);
+    return this.baseApiService.post(
+      API_URLS.EXCH_RATE.EXCH_RATE,      
+      exchangeBody
+    );
   }
 
   viewExchange(): Observable<ExchangeResponse[]> {
@@ -129,10 +134,66 @@ export class MastersService {
     return this.baseApiService.get('http://localhost:3000/ediData');
   }
 
-  addContract(contractBody: Contract): Observable<ContractResponse> {
-    return this.baseApiService.post(
-      API_URLS.PART_CODE.PART_CONTRACT,
-      contractBody
+  addRepairContract(contractBody: Contract,file:any): Observable<ContractResponse> {
+
+    const formData = new FormData();
+    //const ObjCodeContract = contractBody;
+    console.log('contractBody',contractBody);
+    console.log('file',file);
+
+    //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
+    formData.append('ObjCodeContract', JSON.stringify(contractBody));
+    formData.append('file', file);
+
+
+    formData.forEach((value, key) => {
+      console.log(`${key}:`, value);  
+    });
+
+    return this.baseApiService.postFile(
+      API_URLS.CONTRACT.REPAIR_CONTRACT,
+      formData
+    );
+  }
+  addPartsContract(contractBody: Contract,file:any): Observable<ContractResponse> {
+
+    const formData = new FormData();
+    //const ObjCodeContract = contractBody;
+    console.log('contractBody',contractBody);
+    console.log('files',file);
+
+    //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
+    formData.append('objPartContract', JSON.stringify(contractBody));
+    formData.append('files', file);
+
+    formData.forEach((value, key) => {
+      console.log(`${key}:`, value);  
+    });
+
+    return this.baseApiService.postFile(
+      API_URLS.CONTRACT.PART_CONTRACT,
+      formData
+    );
+  }
+
+  addHourContract(contractBody: Contract,file:any): Observable<ContractResponse> {
+
+    const formData = new FormData();
+    //const ObjCodeContract = contractBody;
+    console.log('contractBody',contractBody);
+    console.log('files',file);
+
+    //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
+    formData.append('objHRContract', JSON.stringify(contractBody));
+    formData.append('files', file);
+
+    formData.forEach((value, key) => {
+      console.log(`${key}:`, value);  
+    });
+
+    return this.baseApiService.postFile(
+      API_URLS.CONTRACT.HOUR_CONTRACT,
+      formData
     );
   }
 
@@ -164,8 +225,12 @@ export class MastersService {
     return this.baseApiService.get('http://localhost:3000/modeCodeSetData');
   }
 
-  addStaff(staffBody: Staff): Observable<StaffResponse> {
+  addStaff(staffBody: any): Observable<StaffResponse> {
     return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
+  }
+
+  getStaffList(): Observable<StaffResponse[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.REP_STAFF.REPAIR_STAFF,{siteId: '4'})
   }
 
   viewStaff(): Observable<StaffResponse[]> {

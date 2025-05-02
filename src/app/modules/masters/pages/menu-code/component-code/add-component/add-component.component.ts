@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import {
@@ -9,6 +9,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { MastersService } from '../../../../services/masters.service';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { getAuditFields } from '../../../../../../shared/utils/form.utils';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-add-component',
@@ -27,16 +31,23 @@ export class AddComponentComponent {
   showForm: boolean = true;
   componentForm!: FormGroup;
   isSubmitting: boolean = false;
+  masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
+  route = inject(ActivatedRoute);
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
+
+    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+
     this.componentForm = this.fb.group({
       code: ['', Validators.required],
       name: ['', Validators.required],
       longName: [''],
-      frName: [''],
-      active: ['yes', Validators.required],
+      // frName: [''],
+      isActive: [true],
+      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });
   }
 
@@ -50,11 +61,21 @@ export class AddComponentComponent {
     }
 
     this.isSubmitting = true;
-    // Simulate API call or logic
-    setTimeout(() => {
-      console.log('Form Data:', this.componentForm.value);
-      this.isSubmitting = false;
-    }, 1000);
+
+    console.log('Form Data:', this.componentForm.value);
+
+    this.masterService.addComponent(this.componentForm.value).subscribe({
+      next: (response) => {
+        console.log('Component added successfully:', response);
+        this.sharedService.triggerRefresh();
+        this.isSubmitting = false;
+        this.componentForm.reset();
+      },
+      error: (error) => {
+        console.error('Error adding component:', error);
+        this.isSubmitting = false;
+      },
+    })
   }
 
   onReset(): void {

@@ -62,24 +62,24 @@
 
     <!-- Second Row -->
     <div class="flex flex-row mt-2">
-      <div class="w-[25%] pr-2">
+      <!-- <div class="w-[25%] pr-2">
         <label class="text-400 block">Fr-Name</label>
         <input
           type="text"
           class="textbox-180 text-400"
           formControlName="frName"
         />
-      </div>
+      </div> -->
 
       <!-- Active Radio -->
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Active</label>
         <div class="flex items-center pt-[5px]">
           <label class="text-400 flex items-center gap-1 mr-4">
-            <input type="radio" formControlName="active" value="yes" /> Yes
+            <input type="radio" formControlName="isActive" [value]="true" /> Yes
           </label>
           <label class="text-400 flex items-center gap-1">
-            <input type="radio" formControlName="active" value="no" /> No
+            <input type="radio" formControlName="isActive" [value]="false" /> No
           </label>
         </div>
       </div>

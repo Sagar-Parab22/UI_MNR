@@ -1,7 +1,7 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb">
-    <a href="#" (click)="goBack($event)" class="text-text-blue hover:underline"
+    <a  (click)="goBack($event)" class="text-text-blue hover:underline"
       >Back</a
     >
     &gt;&gt;
@@ -9,7 +9,7 @@
   </div>
 </div>
 
-<form [formGroup]="form" class="w-full border border-border-grey p-4 bg-white">
+<form [formGroup]="hourForm" class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
@@ -21,16 +21,18 @@
   <div class="flex flex-row py-2">
     <div class="w-[25%]">
       <label class="text-400 block">Contract Code</label>
-      <select class="textbox-180 w-[200px] text-400">
+      <select class="textbox-180 w-[200px] text-400" formControlName="contractCode">
         <option>All</option>
+        <option *ngFor="let item of contractCodeList" [value]="item.contractCode">{{item.contractName}}</option>
       </select>
     </div>
     <div class="w-[50%]">
       <label class="text-400 block">Contract Name</label>
       <input
         type="text"
+        formControlName="contractName"
         class="textbox-420 bg-bg-grey border border-btn-cancel-border"
-        disabled
+        [disabled]="true"
       />
     </div>
     <div class="w-[25%]">
@@ -38,7 +40,8 @@
       <input
         type="text"
         class="textbox-180 bg-bg-grey border border-btn-cancel-border"
-        disabled
+        [disabled]="true"
+        formControlName="operatorId"
       />
     </div>
   </div>
@@ -54,13 +57,13 @@
         <input
           type="datetime-local"
           class="textbox-180 text-400"
-          formControlName="contractValidFrom"
+          formControlName="validFrom"
         />
       </div>
       <div
         *ngIf="
-          form.get('contractValidFrom')?.invalid &&
-          form.get('contractValidFrom')?.touched
+          hourForm.get('validFrom')?.invalid &&
+          hourForm.get('validFrom')?.touched
         "
         class="text-text-red text-400 mt-1"
       >
@@ -76,13 +79,13 @@
         <input
           type="datetime-local"
           class="textbox-180 text-400"
-          formControlName="contractValidTill"
+          formControlName="validUntil"
         />
       </div>
       <div
         *ngIf="
-          form.get('contractValidTill')?.invalid &&
-          form.get('contractValidTill')?.touched
+          hourForm.get('validUntil')?.invalid &&
+          hourForm.get('validUntil')?.touched
         "
         class="text-text-red text-400 mt-1"
       >
@@ -93,8 +96,8 @@
 
   <!-- Date-Time Range Error -->
   <div
-    *ngIf="form.errors?.['dateTimeRange'] &&
-            (form.get('contractValidFrom')?.touched || form.get('contractValidTill')?.touched)"
+    *ngIf="hourForm.errors?.['dateTimeRange'] &&
+            (hourForm.get('validFrom')?.touched || hourForm.get('validUntil')?.touched)"
     class="text-text-red text-400 mt-1"
   >
     Contract end date/time must be after contract start date/time
@@ -128,14 +131,14 @@
 
   <!-- Footer Buttons -->
   <div class="flex justify-between mt-4">
-    <button type="button" class="btn-cancel" (click)="form.reset()">
+    <button type="button" class="btn-cancel" (click)="hourForm.reset()">
       Reset
     </button>
     <button
       type="button"
       class="btn-add"
       (click)="onSubmit()"
-      [disabled]="form.invalid || !isFileSelected"
+      [disabled]="hourForm.invalid || !isFileSelected"
     >
       Upload
     </button>

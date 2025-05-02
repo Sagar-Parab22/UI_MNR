@@ -8,7 +8,7 @@ export const LIST_REPAIR_STAFF_COLUMNS: TableColumnSort[] = [
     isLink: true,
   },
   { field: 'name', label: 'Repair Staff Name', isSortable: true },
-  { field: 'category', label: 'Staff Category', isSortable: true },
-  { field: 'level', label: 'Staff Skill level', isSortable: true },
-  { field: 'status', label: 'Status', isSortable: true },
+  { field: 'categoryName', label: 'Staff Category', isSortable: true },
+  { field: 'skillLevel', label: 'Staff Skill level', isSortable: true },
+  { field: 'isActive', label: 'Status', isSortable: true },
 ];
