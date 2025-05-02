@@ -1,4 +1,12 @@
-export interface Contract {}
+export interface Contract {
+  contractCode: string;
+  contractName: string;
+  crtByTokenID: number;
+  validFrom: string;      // Consider changing to `Date` if you'll parse it
+  validUntil: string;     // Same here
+  operatorId: string;
+  siteID: string;
+}
 
 export interface ContractResponse {
   id: number;

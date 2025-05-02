@@ -9,6 +9,7 @@ import { MastersService } from '../../../../services/masters.service';
 import { LIST_COMPONENT_COLUMNS } from '../../../../table-configs/list-component.columns';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-list-component',
@@ -26,15 +27,16 @@ import { SortableTableComponent } from '../../../../../../shared/components/sort
 export class ListComponentComponent {
   searchForm: FormGroup;
   componentData$ = new Observable<any>();
-
+  
   canEditRow = true;
   canDeleteRow = true;
 
   columns: TableColumnSort[] = LIST_COMPONENT_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
+  sharedService = inject(SharedDataService);
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     // Initialize the filter form
@@ -47,7 +49,11 @@ export class ListComponentComponent {
 
     // Implement filtering based on form values
     this.listenToFormChanges();
-    this.getComponent();
+
+    this.sharedService.refresh$.subscribe(() => {
+      this.getComponent();
+    });
+
   }
 
   editRow(row: any): void {

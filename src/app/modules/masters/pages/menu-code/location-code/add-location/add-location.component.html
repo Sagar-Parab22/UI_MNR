@@ -47,22 +47,22 @@
 
     <!-- Row 2 -->
     <div class="flex flex-row mt-2">
-      <div class="w-[25%]">
+      <!-- <div class="w-[25%]">
         <label class="text-400 block">Fr-Name</label>
         <input
           type="text"
           class="textbox-180 text-400"
           formControlName="frName"
         />
-      </div>
+      </div> -->
       <div class="w-[25%]">
         <label class="text-400 block">Active</label>
         <div class="flex items-center pt-[5px]">
           <label class="text-400 flex items-center gap-1 mr-4">
-            <input type="radio" value="yes" formControlName="active" /> Yes
+            <input type="radio" value="yes" formControlName="isActive" /> Yes
           </label>
           <label class="text-400 flex items-center gap-1">
-            <input type="radio" value="no" formControlName="active" /> No
+            <input type="radio" value="no" formControlName="isActive" /> No
           </label>
         </div>
       </div>
@@ -70,6 +70,9 @@
         <label class="text-400 block">Map Component Code</label>
         <select class="textbox-420 text-400" formControlName="mapComponentCode">
           <option>Select</option>
+          <!-- <option *ngFor="let item of componentCodeList" [value]="item.code">
+            {{ item.name }}
+          </option> -->
         </select>
       </div>
     </div>
@@ -83,6 +86,9 @@
           formControlName="repairItemMapping"
         >
           <option>Select</option>
+           <!-- <option *ngFor="let item of repairItemMappingList" [value]="item.code">
+            {{ item.name }}
+          </option> -->
         </select>
       </div>
     </div>

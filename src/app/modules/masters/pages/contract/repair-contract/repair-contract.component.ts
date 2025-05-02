@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -9,6 +9,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { MastersService } from '../../../services/masters.service';
 
 @Component({
   selector: 'app-repair-contract',
@@ -23,6 +24,8 @@ export class RepairContractComponent {
   selectedFileName: string = '';
   form: FormGroup;
   isFileSelected: boolean = false;
+  fileUploaded: File | null = null;
+  masterService = inject(MastersService);
 
   constructor(private fb: FormBuilder, private location: Location) {}
 
@@ -34,9 +37,11 @@ export class RepairContractComponent {
       {
         contractCode: ['', Validators.required],
         contractName: ['', Validators.required],
-        operatorCode: ['', Validators.required],
-        contractValidFrom: ['', Validators.required],
-        contractValidTill: ['', Validators.required],
+        operatorId: ['', Validators.required],
+        validFrom: ['', Validators.required],
+        validUntil: ['', Validators.required],
+        siteID: ['4'],
+        crtByTokenID: [Number('1234')],
       },
       {
         validators: this.dateTimeRangeValidator,
@@ -70,6 +75,7 @@ export class RepairContractComponent {
     if (input.files && input.files.length > 0) {
       this.selectedFileName = input.files[0].name;
       this.isFileSelected = true;
+      this.fileUploaded=input.files[0]
     } else {
       this.selectedFileName = '';
       this.isFileSelected = false;
@@ -96,6 +102,14 @@ export class RepairContractComponent {
   // Submit form
   onSubmit(): void {
     if (this.form.valid) {
+      this.masterService.addRepairContract(this.form.value,this.fileUploaded).subscribe({
+        next: (res) => {
+          console.log(res);
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
       console.log('Form Submitted:', this.form.value);
     } else {
       console.log('Form is invalid');

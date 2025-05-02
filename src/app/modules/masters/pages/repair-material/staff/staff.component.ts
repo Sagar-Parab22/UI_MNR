@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { StaffListComponent } from './staff-list/staff-list.component';
+import { MastersService } from '../../../services/masters.service';
 
 @Component({
   selector: 'app-staff',
@@ -25,16 +26,20 @@ export class StaffComponent {
   repairStaffForm: FormGroup;
   isPanelOpen = true;
   isSubmitting = false;
+  masterService = inject(MastersService);
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     this.repairStaffForm = this.fb.group({
-      staffCode: ['', Validators.required],
-      active: ['yes', Validators.required],
-      staffName: ['', Validators.required],
-      staffCategory: ['', Validators.required],
+      repairStaffId:[Number('0')],
+      code: ['', Validators.required],
+      isActive: [true, Validators.required],
+      name: ['', Validators.required],
+      categoryId: ['3', Validators.required],
       skillLevel: ['', [Validators.required, Validators.min(1)]],
+      siteId: [Number('4')],// change to siteId
+      crtByTokenID: [Number('1234')],
     });
   }
 
@@ -44,7 +49,7 @@ export class StaffComponent {
 
   onReset() {
     this.repairStaffForm.reset({
-      active: 'yes',
+      active: true,
     });
   }
 
@@ -55,6 +60,18 @@ export class StaffComponent {
       // You can handle the form submission here (e.g., call an API).
       // After submission, reset the form or show a success message.
       this.isSubmitting = false;
+      this.masterService.addStaff(this.repairStaffForm.value).subscribe({
+        next: (res) => {
+          console.log(res);
+        },
+        error: (err) => {
+          console.log(err);
+        },
+        complete: () => {
+          console.log('complete');
+        },
+      })
+
     }
   }
 }

@@ -35,7 +35,16 @@
     </div>
     <div class="w-[25%]">
       <label class="text-400 block">Operator Code</label>
-      <input type="text" class="textbox-180" formControlName="operatorCode" />
+      <!-- <input type="number" class="textbox-180" formControlName="operatorId" /> -->
+      <select class="textbox-420 text-400 w-[100%]" formControlName="operatorId">
+        <option>Select</option>
+        <!-- <option *ngFor="let item of componentCodeList" [value]="item.code">
+          {{ item.name }}
+        </option> -->
+        <option [value]="1">Operator 1</option>
+        <option [value]="2">Operator 2</option>
+        <option [value]="3">Operator 3</option>
+      </select>
     </div>
   </div>
  
@@ -50,13 +59,13 @@
         <input
           type="datetime-local"
           class="textbox-180 text-400"
-          formControlName="contractValidFrom"
+          formControlName="validFrom"
         />
       </div>
       <div
         *ngIf="
-          form.get('contractValidFrom')?.invalid &&
-          form.get('contractValidFrom')?.touched
+          form.get('validFrom')?.invalid &&
+          form.get('validFrom')?.touched
         "
         class="text-text-red text-400 mt-1"
       >
@@ -72,13 +81,13 @@
         <input
           type="datetime-local"
           class="textbox-180 text-400"
-          formControlName="contractValidTill"
+          formControlName="validUntil"
         />
       </div>
       <div
         *ngIf="
-          form.get('contractValidTill')?.invalid &&
-          form.get('contractValidTill')?.touched
+          form.get('validUntil')?.invalid &&
+          form.get('validUntil')?.touched
         "
         class="text-text-red text-400 mt-1"
       >
@@ -90,7 +99,7 @@
   <!-- Date-Time Range Error -->
   <div
     *ngIf="form.errors?.['dateTimeRange'] &&
-            (form.get('contractValidFrom')?.touched || form.get('contractValidTill')?.touched)"
+            (form.get('validFrom')?.touched || form.get('validUntil')?.touched)"
     class="text-text-red text-400 mt-1"
   >
     Contract end date/time must be after contract start date/time

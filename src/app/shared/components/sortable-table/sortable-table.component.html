@@ -30,16 +30,16 @@
           <td
             class="px-2 py-2"
             [ngClass]="
-              col?.field === 'status'
-                ? row[col.field] === 'Active'
-                  ? 'text-text-green'
-                  : row[col.field] === 'Inactive'
-                  ? 'text-text-red'
-                  : ''
-                : col?.isLink
-                ? 'text-text-blue text-left cursor-pointer'
-                : ''
-            "
+        col?.field === 'IsActive'
+          ? row[col.field] === true
+            ? 'text-text-green'
+            : row[col.field] === false
+            ? 'text-text-red'
+            : ''
+          : col?.isLink
+          ? 'text-text-blue text-left cursor-pointer'
+          : ''
+      "
           >
             <ng-container *ngIf="col?.isLink; else plainText">
               <a (click)="linkClick.emit(row[col.field])">
@@ -47,7 +47,7 @@
               </a>
             </ng-container>
             <ng-template #plainText>
-              {{ row[col.field] }}
+              {{ col?.field === 'IsActive' ? (row[col.field] ? 'Active' : 'Inactive') : row[col.field] }}
             </ng-template>
           </td>
         </ng-container>
