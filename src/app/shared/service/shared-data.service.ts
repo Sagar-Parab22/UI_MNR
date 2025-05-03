@@ -10,4 +10,16 @@ export class SharedDataService {
   triggerRefresh() {
     this.refreshTrigger.next(true);
   }
+
+  private successMessageSubject = new BehaviorSubject<string | null>(null);
+  successMessage$ = this.successMessageSubject.asObservable();
+
+  setSuccessMessage(message: string) {
+    this.successMessageSubject.next(message);
+  }
+
+  clearSuccessMessage() {
+    this.successMessageSubject.next(null);
+  }
+
 }

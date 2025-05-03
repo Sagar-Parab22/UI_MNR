@@ -50,7 +50,7 @@ export class AddComponentComponent {
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });
   }
-
+  
   toggleForm(): void {
     this.showForm = !this.showForm;
   }
@@ -70,6 +70,7 @@ export class AddComponentComponent {
         this.sharedService.triggerRefresh();
         this.isSubmitting = false;
         this.componentForm.reset();
+        this.sharedService.setSuccessMessage('Component Code added successfully.');
       },
       error: (error) => {
         console.error('Error adding component:', error);

@@ -10,6 +10,7 @@ import { MastersService } from '../../../../services/masters.service';
 import { LIST_CITY_COLUMNS } from '../../../../table-configs/list-city.columns';
 import { PaginationComponent } from '../../../../../../shared/components/pagination/pagination.component';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-list-city',
@@ -29,19 +30,27 @@ export class ListCityComponent {
 
   canEditRow = true;
   canDeleteRow = true;
+  successMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_CITY_COLUMNS;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
 
   constructor() {}
 
   ngOnInit(): void {
-    this.getCity();
-  }
-
-  editRow(row: any): void {
-    console.log('Editing row:', row);
-    // Your edit logic goes here
+  
+    this.sharedService.refresh$.subscribe(() => {
+      this.getCity();
+    });
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
   deleteRow(row: any): void {

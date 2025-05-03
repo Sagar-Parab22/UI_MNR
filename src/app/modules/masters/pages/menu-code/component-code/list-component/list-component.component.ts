@@ -30,6 +30,7 @@ export class ListComponentComponent {
   
   canEditRow = true;
   canDeleteRow = true;
+  successMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_COMPONENT_COLUMNS;
   masterService = inject(MastersService);
@@ -52,6 +53,15 @@ export class ListComponentComponent {
 
     this.sharedService.refresh$.subscribe(() => {
       this.getComponent();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
     });
 
   }

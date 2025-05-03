@@ -80,7 +80,7 @@ export class MastersService {
 
   viewCountry(): Observable<CountryResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.COUNTRY.COUNTRY, {
-      CurrencyID: '0',
+      CountryID: '0',
     });
   }
 
@@ -123,15 +123,36 @@ export class MastersService {
   }
 
   viewExchange(): Observable<ExchangeResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/exchangeData');
+    return this.baseApiService.getWithHeaders( API_URLS.EXCH_RATE.EXCH_RATE,  {
+      DMCurrencyId: '4',
+      SiteID: '4'
+    });  
+                                                                     
   }
+
+  // addComponent(componentBody: Component): Observable<ComponentResponse> {
+  //   return this.baseApiService.post(
+  //     API_URLS.COMPO_CODE.COMPONENTS,
+  //     componentBody
+  //   );
+  // }
+
+  // viewComponent(): Observable<ComponentResponse[]> {
+  //   // return this.baseApiService.get('http://localhost:3000/componentData');
+  //   return this.baseApiService.get(API_URLS.COMPO_CODE.LIST_COMPONENTS);
+
+  // }
 
   addEdi(ediBody: Edi): Observable<EdiResponse> {
     return this.baseApiService.post(API_URLS.EDI_CONFIG.EDI_CONFIG, ediBody);
   }
 
   viewEdi(): Observable<EdiResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/ediData');
+    return this.baseApiService.getWithHeaders(API_URLS.EDI_CONFIG.EDI_CONFIG, {
+     OperatorId: '1',
+     EDITypeId: '1',
+     SiteID: '4'
+    });
   }
 
   addRepairContract(contractBody: Contract,file:any): Observable<ContractResponse> {
@@ -155,6 +176,7 @@ export class MastersService {
       formData
     );
   }
+  
   addPartsContract(contractBody: Contract,file:any): Observable<ContractResponse> {
 
     const formData = new FormData();

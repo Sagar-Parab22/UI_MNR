@@ -8,4 +8,7 @@ export const LIST_CURRENCY_COLUMNS: TableColumnSort[] = [
     isLink: true,
   },
   { field: 'Name', label: 'Currency Name', isSortable: true },
+  { field: 'IsActive', label: 'Status', isSortable: true },
+  { field: 'CrtDate', label: 'Added On', isSortable: true },
+  { field: 'CrtByTokenID', label: 'Added By', isSortable: true },
 ];

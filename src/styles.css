@@ -59,5 +59,10 @@
   .up-down-circle {
     @apply w-[21px] h-[21px] text-btn-up-down-circle;
   }
+
+  .add {
+    @apply w-[325px] p-[10px] border border-add-border bg-add text-400 ;
+  }
+  
   
 }

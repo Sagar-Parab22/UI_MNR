@@ -28,6 +28,8 @@ module.exports = {
         "text-orange": "#E07007",
         "textbox-bg": "#FFFFFF",
         "textbox-border": "#D9D9D9",
+        "add": "#DAF1B6",
+        "add-border": "#52692E",
       },
       fontFamily: {
         arial: ["Arial"],

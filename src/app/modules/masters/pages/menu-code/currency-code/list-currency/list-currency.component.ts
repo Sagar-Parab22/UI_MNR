@@ -37,11 +37,6 @@ export class ListCurrencyComponent {
     this.getCurrency();
   }
 
-  editRow(row: any): void {
-    console.log('Editing row:', row);
-    // Your edit logic goes here
-  }
-
   deleteRow(row: any): void {
     const confirmDelete = confirm(
       `Are you sure you want to delete ${row.currencyCode}?`

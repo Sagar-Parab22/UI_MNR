@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -7,6 +7,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { MastersService } from '../../../../services/masters.service';
 
 @Component({
   selector: 'app-add-city',
@@ -19,6 +21,8 @@ export class AddCityComponent {
   showForm: boolean = true;
   cityForm!: FormGroup;
   isSubmitting: boolean = false;
+  masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
 
   constructor(private fb: FormBuilder) {}
 
@@ -40,11 +44,22 @@ export class AddCityComponent {
     }
 
     this.isSubmitting = true;
-    // Simulate an API call or logic here
-    setTimeout(() => {
-      console.log('Form Data:', this.cityForm.value);
-      this.isSubmitting = false;
-    }, 1000);
+
+    console.log('Form Data:', this.cityForm.value);
+
+    this.masterService.addCity(this.cityForm.value).subscribe({
+      next: (response) => {
+        console.log('Component added successfully:', response);
+        this.sharedService.triggerRefresh();
+        this.isSubmitting = false;
+        this.cityForm.reset();
+        this.sharedService.setSuccessMessage('City Code added successfully.');
+      },
+      error: (error) => {
+        console.error('Error adding component:', error);
+        this.isSubmitting = false;
+      },
+    })
   }
 
   onReset(): void {

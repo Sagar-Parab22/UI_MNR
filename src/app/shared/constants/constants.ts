@@ -30,7 +30,7 @@ export const API_URLS = {
     LIST_COMPONENTS: 'ComponentCode', //{Camponent list},/info
   },
   EDI_CONFIG: {
-    EDI_CONFIG: 'edi-configs/item',
+    EDI_CONFIG: 'EDIConfiguration',
     OPERATOR_EDI: 'operator-edi',
   },
   EST_UNB_RES_QTY: {
@@ -59,8 +59,8 @@ export const API_URLS = {
     ISOS: 'isos',
   },
   EXCH_RATE: {
-    EXCH_RATE: 'exchange-rate',
-    CURR_RATE: 'currency-rate',
+    EXCH_RATE: 'ExchangeRate/exchange-rate',
+    CURR_RATE: 'ExchangeRate/currency-rate',
   },
   GAS_TOOLS: {
     GAS_TOOL: 'gas-tool', //{gasToolId}
