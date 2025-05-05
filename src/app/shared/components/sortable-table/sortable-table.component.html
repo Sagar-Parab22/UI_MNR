@@ -42,7 +42,7 @@
       "
           >
             <ng-container *ngIf="col?.isLink; else plainText">
-              <a (click)="linkClick.emit(row[col.field])">
+              <a (click)="linkClick.emit(row)">
                 {{ row[col.field] }}
               </a>
             </ng-container>
