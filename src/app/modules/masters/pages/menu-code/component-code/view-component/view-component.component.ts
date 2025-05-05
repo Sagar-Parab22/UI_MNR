@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-view-component',
@@ -9,4 +10,13 @@ import { Component } from '@angular/core';
 })
 export class ViewComponentComponent {
 
+  componentId: string;
+
+  route = inject(ActivatedRoute);  
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.componentId = params['id'];
+    });
+  }
 }

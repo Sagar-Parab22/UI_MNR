@@ -34,6 +34,8 @@ export class AddComponentComponent {
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
   route = inject(ActivatedRoute);
+  componentId: string;
+
 
   constructor(private fb: FormBuilder) { }
 
@@ -48,6 +50,10 @@ export class AddComponentComponent {
       // frName: [''],
       isActive: [true],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+    });
+
+    this.route.queryParams.subscribe(params => {
+      this.componentId = params['id'];
     });
   }
   
