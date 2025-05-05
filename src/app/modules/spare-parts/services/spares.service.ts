@@ -9,6 +9,9 @@ import { Credit, CreditResponse } from '../models/credit/credit.interface';
   providedIn: 'root',
 })
 export class SparesService {
+
+  parts: any[];
+
   baseApiService = inject(BaseApiService);
   constructor() {}
 
@@ -33,4 +36,13 @@ export class SparesService {
   viewCredit(): Observable<CreditResponse[]> {
     return this.baseApiService.get('http://localhost:3000/creditData');
   }
+
+    //////////////////////// Spare Parts inventory //////////
+
+    getSpareParts() {
+      this.baseApiService.get(API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY).subscribe(
+        (response: any) => {
+          this.parts = response
+        });
+      }
 }

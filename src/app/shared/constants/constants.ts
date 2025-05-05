@@ -135,4 +135,8 @@ export const API_URLS = {
     GET: '/api/settings',
     UPDATE: '/api/settings/update',
   },
+
+  SPAREPARTS_INVENTORY: {
+    GETSTCOKINVENTORY: 'StockInventory',
+  }
 };

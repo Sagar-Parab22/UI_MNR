@@ -1,10 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { InventoryThumbComponent } from '../inventory-thumb/inventory-thumb.component';
 import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
 import { Router } from '@angular/router';
+import { MastersService } from '../../../masters/services/masters.service';
+import { SparesService } from '../../services/spares.service';
 
 @Component({
   selector: 'app-inventory-list',
@@ -19,25 +21,37 @@ import { Router } from '@angular/router';
   templateUrl: './inventory-list.component.html',
   styleUrl: './inventory-list.component.css',
 })
-export class InventoryListComponent {
+export class InventoryListComponent implements OnInit{
   tableViewEnabled: boolean = false; // default to Table View
   isTableView = true;
+
+
+    masterService = inject(MastersService);
+
+    SparesService = inject(SparesService)
+  
+    SparePartsData: any;
   constructor(private router: Router) {}
 
-  parts = Array.from({ length: 10 }, () => ({
-    partCode: 'JK5555',
-    partName: 'Cooling Unit',
-    partDescription: 'Machine Part',
-    cedexCode: '58HD',
-    refrigerant: 'Yes',
-    openingQty: 1000,
-    stockInQty: 1008,
-    reservedQty: 0,
-    issuanceQty: 0,
-    consumedQty: 8,
-    inWarranty: 250,
-    noWarranty: 750,
-  }));
+  ngOnInit(): void {
+    
+    this.SparesService.getSpareParts();
+  }
+
+  // parts = Array.from({ length: 10 }, () => ({
+  //   partCode: 'JK5555',
+  //   partName: 'Cooling Unit',
+  //   partDescription: 'Machine Part',
+  //   cedexCode: '58HD',
+  //   refrigerant: 'Yes',
+  //   openingQty: 1000,
+  //   stockInQty: 1008,
+  //   reservedQty: 0,
+  //   issuanceQty: 0,
+  //   consumedQty: 8,
+  //   inWarranty: 250,
+  //   noWarranty: 750,
+  // }));
 
   newInventory() {
     // Here, you can navigate to the view data tab or perform any action with the 'row'
@@ -52,4 +66,8 @@ export class InventoryListComponent {
     // Example: Open a new view or tab, maybe pass the data to a new component.
     this.router.navigate(['spares/inventory/catalogue']);
   }
+
+
+
+
 }
