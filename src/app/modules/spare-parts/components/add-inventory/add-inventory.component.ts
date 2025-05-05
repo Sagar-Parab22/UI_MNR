@@ -31,4 +31,8 @@ export class AddInventoryComponent {
       isConsumable: [true],
     });
   }
+
+  submit(){
+    this.inventoryForm.value
+  }
 }
