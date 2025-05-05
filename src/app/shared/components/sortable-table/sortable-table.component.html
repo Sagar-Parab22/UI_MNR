@@ -42,7 +42,7 @@
       "
           >
             <ng-container *ngIf="col?.isLink; else plainText">
-              <a (click)="linkClick.emit(row)">
+              <a (click)="linkClick.emit(row[col.field])">
                 {{ row[col.field] }}
               </a>
             </ng-container>
@@ -75,7 +75,12 @@
   </table>
 </ng-container>
 
-<app-pagination></app-pagination>
+<app-pagination
+  [total]="rawDataLength"
+  [pageSize]="pageSize"
+  [currentPage]="currentPage"
+  (pageChange)="onPageChange($event)"
+></app-pagination>
 
 <!-- 🔄 Use your custom loading component here -->
 <ng-template #loading>

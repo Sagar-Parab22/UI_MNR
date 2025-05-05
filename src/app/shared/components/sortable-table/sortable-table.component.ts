@@ -68,6 +68,12 @@ export class SortableTableComponent<T> implements OnChanges {
     console.log(this.columns);
 
   }
+
+  
+get rawDataLength(): number {
+  return this.rawData.length;
+}
+
   sort(column: string) {
     const { sortedData, newDirection } = sortByColumn(
       this.rawData,
@@ -96,6 +102,10 @@ export class SortableTableComponent<T> implements OnChanges {
     this.currentPage = 1;
     this.updateView();
   }
+  onPageChange(page: number): void {
+  this.currentPage = page;
+  this.updateView();
+}
   updateView(): void {
     this.totalPages = Math.ceil(this.rawData.length / this.pageSize);
     const pagedData = this.paginate(this.rawData);
