@@ -72,7 +72,7 @@ export class ListComponentComponent {
   }
 
   handleLinkClick(id: string): void {
-    this.router.navigate(['masters/component/view']);
+    this.router.navigate(['masters/component/view',id]);
   }
 
   deleteRow(row: any): void {
@@ -86,7 +86,7 @@ export class ListComponentComponent {
 
   openViewDataTab(row: any) {
     console.log('Component View clicked:');
-    this.router.navigate(['masters/component/view']);
+    this.router.navigate(['masters/component/view',row.id]);
   }
 
   getComponent() {

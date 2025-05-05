@@ -47,7 +47,7 @@ const routes: Routes = [
   { path: 'edi-configuration', component: EdiConfigComponent },
   { path: 'gas-tools', component: GasToolsComponent },
   { path: 'location/view', component: ViewLocationComponent },
-  { path: 'component/view', component: ViewComponentComponent },
+  { path: 'component/view/:id', component: ViewComponentComponent },
  // { path: 'gas-tools/add', component: AddGastoolComponent },
  // { path: 'loc7', component: ListGastoolComponent },
   { path: 'gas-tools/view', component: ViewGastoolComponent },
