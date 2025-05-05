@@ -3,7 +3,7 @@
   [formGroup]="componentForm"
 >
   <div class="flex items-center justify-between border-b border-gray-300 mb-4">
-    <h2 class="text-700-title">Add Component Code</h2>
+    <h2 class="text-700-title"> {{operationType}}  Component Code</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
@@ -21,12 +21,12 @@
         <input
           type="text"
           class="textbox-180 text-400"
-          formControlName="code"
+          formControlName="Code"
         />
         <div
           *ngIf="
-            componentForm.get('code')?.invalid &&
-            componentForm.get('code')?.touched
+            componentForm.get('Code')?.invalid &&
+            componentForm.get('Code')?.touched
           "
           class="text-red-500 text-sm"
         >
@@ -38,12 +38,12 @@
         <input
           type="text"
           class="textbox-180 text-400"
-          formControlName="name"
+          formControlName="Name"
         />
         <div
           *ngIf="
-            componentForm.get('name')?.invalid &&
-            componentForm.get('name')?.touched
+            componentForm.get('Name')?.invalid &&
+            componentForm.get('Name')?.touched
           "
           class="text-red-500 text-sm"
         >
@@ -55,7 +55,7 @@
         <input
           type="text"
           class="textbox-420 text-400"
-          formControlName="longName"
+          formControlName="LongName"
         />
       </div>
     </div>
@@ -76,10 +76,10 @@
         <label class="text-400 block">Active</label>
         <div class="flex items-center pt-[5px]">
           <label class="text-400 flex items-center gap-1 mr-4">
-            <input type="radio" formControlName="isActive" [value]="true" /> Yes
+            <input type="radio" formControlName="IsActive" [value]="true" /> Yes
           </label>
           <label class="text-400 flex items-center gap-1">
-            <input type="radio" formControlName="isActive" [value]="false" /> No
+            <input type="radio" formControlName="IsActive" [value]="false" /> No
           </label>
         </div>
       </div>
@@ -91,7 +91,7 @@
 
     <!-- Footer Buttons -->
     <div class="flex justify-between mt-4">
-      <button type="button" class="btn-cancel" (click)="onReset()">
+      <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Add'">
         Reset
       </button>
       <button
@@ -100,7 +100,9 @@
         (click)="onSubmit()"
         [disabled]="componentForm.invalid || isSubmitting"
       >
-        Add
+       <span *ngIf="operationType=='Add'">Add</span> 
+       <span *ngIf="operationType=='Edit'">Update</span> 
+
       </button>
     </div>
   </div>

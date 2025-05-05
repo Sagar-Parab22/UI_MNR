@@ -35,7 +35,7 @@ export class AddComponentComponent {
   sharedService = inject(SharedDataService);
   route = inject(ActivatedRoute);
   componentId: string;
-
+  operationType: string;
 
   constructor(private fb: FormBuilder) { }
 
@@ -44,16 +44,32 @@ export class AddComponentComponent {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
 
     this.componentForm = this.fb.group({
-      code: ['', Validators.required],
-      name: ['', Validators.required],
-      longName: [''],
+      Code: ['', Validators.required],
+      Name: ['', Validators.required],
+      LongName: [''],
       // frName: [''],
-      isActive: [true],
+      IsActive: [true],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });
 
     this.route.queryParams.subscribe(params => {
       this.componentId = params['id'];
+      if(Number(this.componentId) > 0 ){
+        this.operationType = 'Edit';
+        this.masterService.viewComponent(this.componentId).subscribe(
+          (data: any) => {
+            
+            this.componentForm.patchValue(data[0]);
+            console.log(this.componentForm.value);
+          },
+          (error) => {
+            console.error('Error fetching component data:', error);
+          }
+        );
+      }
+      else{
+        this.operationType = 'Add';
+      }
     });
   }
   
@@ -69,7 +85,7 @@ export class AddComponentComponent {
     this.isSubmitting = true;
 
     console.log('Form Data:', this.componentForm.value);
-
+    if(this.operationType == 'Add'){
     this.masterService.addComponent(this.componentForm.value).subscribe({
       next: (response) => {
         console.log('Component added successfully:', response);
@@ -82,7 +98,18 @@ export class AddComponentComponent {
         console.error('Error adding component:', error);
         this.isSubmitting = false;
       },
-    })
+    })}
+    else{
+      this.masterService.updateComponent( this.componentForm.value).subscribe({
+        next: (response) => {
+          console.log('Component updated successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.componentForm.reset();
+          this.sharedService.setSuccessMessage('Component Code updated successfully.');
+        },
+      })
+    }
   }
 
   onReset(): void {

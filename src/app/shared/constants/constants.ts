@@ -92,7 +92,7 @@ export const API_URLS = {
     TIMESHEETS: 'timesheets',
   },
   REP_MAT_CD_COST: {
-    REPAIR_MAT_COST: 'repair-material-cost', //{Id}
+    REPAIR_MAT_COST: 'RepairMaterialCodeCosts', //{Id}
   },
   REP_STAFF: {
     REPAIR_STAFF: 'RepairStaff', //{staffId}
@@ -115,7 +115,7 @@ export const API_URLS = {
   },
 
   LOC_CODE: {
-    LOCATION: 'location', //{locationId}
+    LOCATION: 'LocationCode', //{locationId}
   },
   CONTRACT: {
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',

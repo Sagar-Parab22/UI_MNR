@@ -80,9 +80,7 @@
     <app-sortable-table
       [data$]="exchangeData$"
       [columns]="columns"
-      [canEdit]="canEditRow"
       [canDelete]="canDeleteRow"
-      (editRow)="editRow($event)"
       (deleteRow)="deleteRow($event)"
     ></app-sortable-table>
   </div>

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MastersService } from '../../../../services/masters.service';
 
@@ -10,19 +10,31 @@ import { MastersService } from '../../../../services/masters.service';
   templateUrl: './view-component.component.html',
   styleUrl: './view-component.component.css'
 })
-export class ViewComponentComponent {
+export class ViewComponentComponent implements OnInit{
   componentData: any;
 
 
   componentId: string;
 
   route = inject(ActivatedRoute);  
+  master = inject(MastersService);  
 
       
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.componentId = params['id'];
     });
+
+    this.master.viewComponent(this.componentId).subscribe(
+      (data: any) => {
+        this.componentData = data[0];
+        console.log( this.componentData);
+        
+      },
+      (error: any) => {
+        console.error('Error fetching component data:', error);
+      }
+    );
     }
   }
 

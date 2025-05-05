@@ -9,6 +9,7 @@ import { SortableTableComponent } from '../../../../../../shared/components/sort
 import { TableColumnSort } from '../../../../models/table-col-sort';
 import { MastersService } from '../../../../services/masters.service';
 import { LIST_LOCATION_COLUMNS } from '../../../../table-configs/list-location.columns';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-list-location',
@@ -29,11 +30,12 @@ export class ListLocationComponent {
 
   canEditRow = true;
   canDeleteRow = true;
+  successMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_LOCATION_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
-
+  sharedService = inject(SharedDataService);
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -47,7 +49,19 @@ export class ListLocationComponent {
 
     // Implement filtering based on form values
     this.listenToFormChanges();
-    this.getLocation();
+   
+    this.sharedService.refresh$.subscribe(() => {
+      this.getLocation();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
   editRow(row: any): void {
@@ -55,8 +69,10 @@ export class ListLocationComponent {
     // Your edit logic goes here
   }
 
-  handleLinkClick(id: string): void {
-    this.router.navigate(['masters/location/view']);
+  handleLinkClick(row: any): void {
+    this.router.navigate(['masters/location/view'], {
+      queryParams: { id: row.ID }
+    });
   }
 
   deleteRow(row: any): void {
@@ -70,7 +86,7 @@ export class ListLocationComponent {
   }
 
   getLocation() {
-    this.locationData$ = this.masterService.viewLocation();
+    this.locationData$ = this.masterService.getLocation();
   }
 
   private listenToFormChanges(): void {

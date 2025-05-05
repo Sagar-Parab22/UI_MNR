@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { encodeBase64 } from '../utils/base64.util';
 //import { environment } from '../../../environment/environment';
 
 @Injectable({
@@ -43,11 +44,28 @@ export class BaseApiService {
   }
 
   // 3. GET — with headers as params + typed response
+  // getWithHeaders<TResponse>(
+  //   url: string,
+  //   headersObj: { [key: string]: string }
+  // ): Observable<TResponse> {
+  //   const headers = new HttpHeaders(headersObj);
+  //   return this.http.get<TResponse>(url, { headers });
+  // }
+
   getWithHeaders<TResponse>(
     url: string,
-    headersObj: { [key: string]: string }
+    headersObj: { [key: string]: string },
+    id?: string | number
   ): Observable<TResponse> {
     const headers = new HttpHeaders(headersObj);
+    console.log(headers.keys()); // confirm keys are present
+
+    // Append encoded ID if provided
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      url = `${url}/${encodedId}`;
+    }
+  
     return this.http.get<TResponse>(url, { headers });
   }
 

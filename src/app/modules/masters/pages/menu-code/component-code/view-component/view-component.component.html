@@ -3,7 +3,7 @@
   <div class="text-400-breadcrumb mb-2">
     <a routerLink="/masters/menu-code" class="text-text-blue hover:underline">Component Code</a>
     &gt;&gt;
-    <span>{{ componentData?.code }}</span>
+    <span>{{ componentData?.Code }}</span>
   </div>
 </div>
 
@@ -11,7 +11,7 @@
   <!-- Header -->
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
-      <h2 class="text-700-title">{{ componentData?.code }}</h2>
+      <h2 class="text-700-title">{{ componentData?.Code }}</h2>
       <a [routerLink]="['/masters/component/edit']" class="text-700-title text-text-blue underline">Edit</a>
     </div>
     <p class="text-400">
@@ -24,11 +24,11 @@
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Name</p>
-      <p class="text-700">{{ componentData?.name }}</p>
+      <p class="text-700">{{ componentData?.Name }}</p>
     </div>
     <div>
       <p class="text-400">Long Name</p>
-      <p class="text-700">{{ componentData?.longName }}</p>
+      <p class="text-700">{{ componentData?.LongName }}</p>
     </div>
     <div>
       <p class="text-400">Added By</p>

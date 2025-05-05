@@ -38,6 +38,9 @@ import {
   ModeCodeSet,
   ModeCodeSetResponse,
 } from '../models/mode-code-set/modeCodeSet.interface';
+import { encodeBase64 } from '../../../shared/utils/base64.util';
+
+
 
 @Injectable({
   providedIn: 'root',
@@ -79,9 +82,7 @@ export class MastersService {
   }
 
   viewCountry(): Observable<CountryResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.COUNTRY.COUNTRY, {
-      CountryID: '0',
-    });
+    return this.baseApiService.get(API_URLS.COUNTRY.COUNTRY);
   }
 
   addCity(cityBody: City): Observable<CityResponse> {
@@ -98,22 +99,53 @@ export class MastersService {
     return this.baseApiService.post(API_URLS.LOC_CODE.LOCATION, locationBody);
   }
 
-  viewLocation(): Observable<LocationResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/locationData');
+  getLocation(): Observable<LocationResponse[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION,{
+      SiteID: '4',
+    });
   }
 
-  addComponent(componentBody: Component): Observable<ComponentResponse> {
-    return this.baseApiService.post(
-      API_URLS.COMPO_CODE.COMPONENTS,
-      componentBody
-    );
+  addComponent(componentBody: Component, id?: string | number): Observable<ComponentResponse> {
+    let url = API_URLS.COMPO_CODE.COMPONENTS;
+  
+    if (id !== undefined && id !== null) {
+      const encodedId = encodeBase64(id.toString());
+      url = `${url}/${encodedId}`; // Edit case
+    }
+  
+    return this.baseApiService.post<Component, ComponentResponse>(url, componentBody);
   }
 
-  viewComponent(): Observable<ComponentResponse[]> {
-    // return this.baseApiService.get('http://localhost:3000/componentData');
-    return this.baseApiService.get(API_URLS.COMPO_CODE.LIST_COMPONENTS);
-
+  updateComponent(componentBody: Component, id?: string | number): Observable<ComponentResponse> {
+    let url = API_URLS.COMPO_CODE.COMPONENTS;
+  
+    if (id !== undefined && id !== null) {
+      const encodedId = encodeBase64(id.toString());
+      url = `${url}/${encodedId}`; // Edit case
+    }
+  
+    return this.baseApiService.post<Component, ComponentResponse>(url, componentBody);
   }
+
+  viewComponent(id?: string | number): Observable<ComponentResponse[]> {
+    // debugger
+    // let url = API_URLS.COMPO_CODE.LIST_COMPONENTS;
+  
+    // if (id !== undefined && id !== null) {
+    //   const encodedId = btoa(id.toString());
+    //   url = `${url}/${encodedId}`;
+    // }
+  
+    // return this.baseApiService.getWithHeaders<ComponentResponse[]>(url);
+
+
+    return this.baseApiService.getWithHeaders( API_URLS.COMPO_CODE.LIST_COMPONENTS,  {
+      ComponentIdEncode: 'MTcyMA==',
+      
+    },id);  
+  }
+
+
 
   addExchange(exchangeBody: Exchange): Observable<ExchangeResponse> {
     return this.baseApiService.post(
@@ -223,6 +255,17 @@ export class MastersService {
     return this.baseApiService.get('http://localhost:3000/contractData');
   }
 
+  // addComponent(componentBody: Component, id?: string | number): Observable<ComponentResponse> {
+  //   let url = API_URLS.COMPO_CODE.COMPONENTS;
+  
+  //   if (id !== undefined && id !== null) {
+  //     const encodedId = encodeBase64(id.toString());
+  //     url = `${url}/${encodedId}`; // Edit case
+  //   }
+  
+  //   return this.baseApiService.post<Component, ComponentResponse>(url, componentBody);
+  // }
+
   addCodeCost(codeCostBody: CodeCost): Observable<CodeCostResponse> {
     return this.baseApiService.post(
       API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,
@@ -231,7 +274,9 @@ export class MastersService {
   }
 
   viewCodeCost(): Observable<CodeCostResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/codeCostData');
+    return this.baseApiService.getWithHeaders(API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,{
+      SiteID: '4',
+    });
   }
 
   addModeCodeSet(

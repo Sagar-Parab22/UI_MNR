@@ -25,7 +25,6 @@ import { SortableTableComponent } from '../../../../../../shared/components/sort
 export class ListExchangeComponent {
   exchangeData$ = new Observable<any>();
 
-  canEditRow = true;
   canDeleteRow = true;
 
   columns: TableColumnSort[] = LIST_EXCHANGE_COLUMNS;
@@ -35,11 +34,6 @@ export class ListExchangeComponent {
 
   ngOnInit(): void {
     this.getCity();
-  }
-
-  editRow(row: any): void {
-    console.log('Editing row:', row);
-    // Your edit logic goes here
   }
 
   deleteRow(row: any): void {

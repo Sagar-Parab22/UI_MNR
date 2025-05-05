@@ -2,7 +2,7 @@ import { TableColumnSort } from '../models/table-col-sort';
 
 export const LIST_EXCHANGE_COLUMNS: TableColumnSort[] = [
   {
-    field: 'currency',
+    field: 'CurrencyCode',
     label: 'Currency',
     isSortable: true,
     isLink: true,
