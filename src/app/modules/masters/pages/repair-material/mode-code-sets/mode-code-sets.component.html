@@ -1,49 +1,29 @@
 <form [formGroup]="repairForm">
   <div class="w-full border border-border-grey p-4 bg-white">
     <!-- Header -->
-    <div
-      class="flex justify-between items-center border-b border-border-grey mb-4"
-    >
-      <h2 class="text-700-title">Add Repair Material Code & Cost</h2>
-      <button
-        type="button"
-        (click)="toggleForm()"
-        class="p-2 rounded hover:bg-gray-200"
-      >
-        <nz-icon
-          [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
-          nzTheme="outline"
-          class="up-down-circle"
-        ></nz-icon>
+    <div class="flex justify-between items-center border-b border-border-grey mb-4">
+      <h2 class="text-700-title">Add Repair Mode + Code Set </h2>
+      <button type="button" (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+        <nz-icon [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'" nzTheme="outline"
+          class="up-down-circle"></nz-icon>
       </button>
     </div>
 
     <!-- Collapsible Form Body -->
-    <div
-      [ngClass]="{
+    <div [ngClass]="{
         'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
         'max-h-[800px] opacity-100 overflow-visible': isPanelOpen
-      }"
-      class="transition-all duration-500 ease-in-out px-4"
-    >
+      }" class="transition-all duration-500 ease-in-out px-4">
       <div *ngIf="isPanelOpen">
         <!-- Grid Layout -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
             <label class="block text-400">Repair Mode + Code Set Code</label>
-            <input
-              type="text"
-              class="textbox-180 text-400"
-              formControlName="materialCode"
-            />
+            <input type="text" class="textbox-180 text-400" formControlName="materialCode" />
           </div>
           <div>
             <label class="block text-400">Repair Mode + Code Set Name</label>
-            <input
-              type="text"
-              class="textbox-180 text-400"
-              formControlName="materialName"
-            />
+            <input type="text" class="textbox-180 text-400" formControlName="materialName" />
           </div>
           <div>
             <label class="block text-400">Is Mode Required?</label>
@@ -69,21 +49,11 @@
             <label class="block text-400">Active</label>
             <div class="flex items-center space-x-4 text-400">
               <label class="inline-flex items-center space-x-1">
-                <input
-                  type="radio"
-                  value="Yes"
-                  formControlName="active"
-                  class="accent-blue-600"
-                />
+                <input type="radio" value="Yes" formControlName="active" class="accent-blue-600" />
                 <span>Yes</span>
               </label>
               <label class="inline-flex items-center space-x-1">
-                <input
-                  type="radio"
-                  value="No"
-                  formControlName="active"
-                  class="accent-blue-600"
-                />
+                <input type="radio" value="No" formControlName="active" class="accent-blue-600" />
                 <span>No</span>
               </label>
             </div>
@@ -103,12 +73,7 @@
           <button type="button" class="btn-cancel" (click)="onReset()">
             Reset
           </button>
-          <button
-            type="submit"
-            class="btn-add"
-            [disabled]="repairForm.invalid || isSubmitting"
-            (click)="onSubmit()"
-          >
+          <button type="submit" class="btn-add" [disabled]="repairForm.invalid || isSubmitting" (click)="onSubmit()">
             Add
           </button>
         </div>

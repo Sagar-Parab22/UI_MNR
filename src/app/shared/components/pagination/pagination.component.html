@@ -2,7 +2,9 @@
 <div class="text-400 border border-border-grey p-1">
   <nz-pagination
     nzSize="small"
-    [nzPageIndex]="1"
-    [nzTotal]="500"
+    [nzPageIndex]="currentPage"
+    [nzTotal]="total"
+    [nzPageSize]="pageSize"
+    (nzPageIndexChange)="onPageChange($event)"
   ></nz-pagination>
 </div>

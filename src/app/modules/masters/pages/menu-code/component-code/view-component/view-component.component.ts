@@ -18,6 +18,7 @@ export class ViewComponentComponent {
 
   route = inject(ActivatedRoute);  
 
+
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.componentId = params['id'];
@@ -26,3 +27,4 @@ export class ViewComponentComponent {
   }
 
 }
+

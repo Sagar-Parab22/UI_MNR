@@ -79,7 +79,6 @@ export class ListComponentComponent {
     });
   }
 
-
   deleteRow(row: any): void {
     const confirmDelete = confirm(
       `Are you sure you want to delete ${row.componentCode}?`
