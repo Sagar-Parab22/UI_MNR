@@ -91,23 +91,23 @@
     </thead>
     <tbody>
       <tr
-        *ngFor="let part of parts"
+        *ngFor="let part of SparesService.parts"
         class="border border-border-grey text-center"
       >
         <td class="px-2 py-2 text-text-blue underline cursor-pointer">
-          {{ part.partCode }}
+          {{ part.PartNo }}
         </td>
         <td class="px-2 py-2 text-left whitespace-nowrap">
           {{ part.partName }}
         </td>
-        <td class="px-2 py-2 text-left">{{ part.partDescription }}</td>
-        <td class="px-2 py-2">{{ part.cedexCode }}</td>
-        <td class="px-2 py-2">{{ part.refrigerant }}</td>
-        <td class="px-2 py-2">{{ part.openingQty }}</td>
-        <td class="px-2 py-2">{{ part.stockInQty }}</td>
-        <td class="px-2 py-2">{{ part.reservedQty }}</td>
-        <td class="px-2 py-2">{{ part.issuanceQty }}</td>
-        <td class="px-2 py-2">{{ part.consumedQty }}</td>
+        <td class="px-2 py-2 text-left">{{ part.PartDescription }}</td>
+        <td class="px-2 py-2">{{ part.CedexCode }}</td>
+        <td class="px-2 py-2">{{ part.IsRefrigerant }}</td>
+        <td class="px-2 py-2">{{ part.OpeningQuantity }}</td>
+        <td class="px-2 py-2">{{ part.StockInQuantity }}</td>
+        <td class="px-2 py-2">{{ part.ReservedQuantity }}</td>
+        <td class="px-2 py-2">{{ part.IssuanceQuantity }}</td>
+        <td class="px-2 py-2">{{ part.ConsumedQuantity }}</td>
         <td class="px-2 py-2">{{ part.inWarranty }}</td>
         <td class="px-2 py-2">{{ part.noWarranty }}</td>
         <td class="px-2 py-2">

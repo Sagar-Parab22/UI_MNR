@@ -19,7 +19,7 @@ export class ViewComponentComponent implements OnInit{
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
 
-      
+
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.componentId = params['id'];
@@ -37,4 +37,6 @@ export class ViewComponentComponent implements OnInit{
     );
     }
   }
+
+
 
