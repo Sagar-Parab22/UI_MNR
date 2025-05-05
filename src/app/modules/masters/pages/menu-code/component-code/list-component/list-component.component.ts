@@ -73,11 +73,6 @@ export class ListComponentComponent {
     });
   }
 
-  handleLinkClick(row: any): void {
-    this.router.navigate(['masters/component/view'], {
-      queryParams: { id: row.ID }
-    });
-  }
 
   deleteRow(row: any): void {
     const confirmDelete = confirm(
@@ -90,7 +85,7 @@ export class ListComponentComponent {
 
   openViewDataTab(row: any) {
     console.log('Component View clicked:');
-    this.router.navigate(['masters/component/view']);
+    this.router.navigate(['masters/component/view',row.id]);
   }
 
   getComponent() {

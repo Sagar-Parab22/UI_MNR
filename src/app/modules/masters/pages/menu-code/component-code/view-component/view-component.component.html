@@ -1,53 +1,55 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline">Component Code </a>
+    <a routerLink="/masters/menu-code" class="text-text-blue hover:underline">Component Code</a>
     &gt;&gt;
-    <span>RBO</span>
+    <span>{{ componentData?.code }}</span>
   </div>
 </div>
 
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
-      <h2 class="text-700-title">RBO</h2>
-      <a href="#" class="text-700-title text-text-blue underline">Edit</a>
+      <h2 class="text-700-title">{{ componentData?.code }}</h2>
+      <a [routerLink]="['/masters/component/edit']" class="text-700-title text-text-blue underline">Edit</a>
     </div>
-    <p class="text-400">Added On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
+    <p class="text-400">
+      Added On - {{ componentData?.createdOn | date:'dd MMM yyyy' }},
+      Last Edited - {{ componentData?.updatedOn | date:'dd MMM yyyy' }}
+    </p>
   </div>
 
   <!-- Grid layout for content -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Name</p>
-      <p class="text-700">Roof bow</p>
+      <p class="text-700">{{ componentData?.name }}</p>
     </div>
     <div>
       <p class="text-400">Long Name</p>
-      <p class="text-700">RBO - Roof bow</p>
+      <p class="text-700">{{ componentData?.longName }}</p>
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ componentData?.createdBy }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ componentData?.updatedBy }}</p>
     </div>
   </div>
 
-  <!-- Next row -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Fr - Name</p>
-      <p class="text-700">RBO-ARCEAU DE TOIT ALUMINIUM</p>
+      <p class="text-700">{{ componentData?.frName }}</p>
     </div>
     <div>
       <p class="text-400">Status</p>
-      <p class="text-green-700 text-700">Active</p>
+      <p class="text-700" [ngClass]="componentData?.isActive ? 'text-text-green' : 'text-text-red'">
+        {{ componentData?.isActive ? 'Active' : 'Inactive' }}
+      </p>
     </div>
   </div>
 </div>
