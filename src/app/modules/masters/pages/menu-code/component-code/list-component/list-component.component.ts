@@ -68,12 +68,11 @@ export class ListComponentComponent {
 
   editRow(row: any): void {
     console.log('Editing row:', row);
-    // Your edit logic goes here
+    this.router.navigate(['masters/component/add-component'], {
+      queryParams: { id: row.ID }
+    });
   }
 
-  handleLinkClick(id: string): void {
-    this.router.navigate(['masters/component/view',id]);
-  }
 
   deleteRow(row: any): void {
     const confirmDelete = confirm(

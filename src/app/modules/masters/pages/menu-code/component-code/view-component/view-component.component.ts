@@ -13,14 +13,22 @@ import { MastersService } from '../../../../services/masters.service';
 export class ViewComponentComponent {
   componentData: any;
 
+
+  componentId: string;
+
+  route = inject(ActivatedRoute);  
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.componentId = params['id'];
+    });
+    
   constructor(private route: ActivatedRoute, private masterService: MastersService) {}
   
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.masterService.viewComponent().subscribe(data => {
-        this.componentData = data;
-      });
+    this.route.queryParams.subscribe(params => {
+      this.componentId = params['id'];
+    });
     }
   }
 }

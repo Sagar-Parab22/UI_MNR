@@ -29,6 +29,7 @@ import { ListContractComponent } from './pages/contract/list-contract/list-contr
 import { PartsContractComponent } from './pages/contract/parts-contract/parts-contract.component';
 import { RepairContractComponent } from './pages/contract/repair-contract/repair-contract.component';
 import { HoursContractComponent } from './pages/contract/hours-contract/hours-contract.component';
+import { ComponentCodeComponent } from './pages/menu-code/component-code/component-code.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'menu-code', pathMatch: 'full'  },
@@ -43,6 +44,7 @@ const routes: Routes = [
     component: ModeCodeSetsViewComponent,
   },
   { path: 'repair-material/staff/view/:id', component: StaffViewComponent },
+  { path: 'component/add-component', component: ComponentCodeComponent},
   { path: 'contract', component: ContractComponent },
   { path: 'edi-configuration', component: EdiConfigComponent },
   { path: 'gas-tools', component: GasToolsComponent },
