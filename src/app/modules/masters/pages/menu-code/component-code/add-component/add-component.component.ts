@@ -36,7 +36,7 @@ export class AddComponentComponent {
   route = inject(ActivatedRoute);
   componentId: string;
   operationType: string;
-
+  componentData:any;
   constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
@@ -44,6 +44,7 @@ export class AddComponentComponent {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
 
     this.componentForm = this.fb.group({
+      ID : [0],
       Code: ['', Validators.required],
       Name: ['', Validators.required],
       LongName: [''],
@@ -56,11 +57,12 @@ export class AddComponentComponent {
       this.componentId = params['id'];
       if(Number(this.componentId) > 0 ){
         this.operationType = 'Edit';
-        this.masterService.viewComponent(this.componentId).subscribe(
+        debugger
+        this.masterService.viewComponentById(this.componentId).subscribe(
           (data: any) => {
-            
+            this.componentData = data[0];
             this.componentForm.patchValue(data[0]);
-            console.log(this.componentForm.value);
+            console.log(this.componentData);
           },
           (error) => {
             console.error('Error fetching component data:', error);
@@ -102,6 +104,7 @@ export class AddComponentComponent {
     else{
       this.masterService.updateComponent( this.componentForm.value).subscribe({
         next: (response) => {
+          debugger
           console.log('Component updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
@@ -113,6 +116,6 @@ export class AddComponentComponent {
   }
 
   onReset(): void {
-    this.componentForm.reset({ active: 'yes' });
+    this.componentForm.reset({ IsActive: 'yes' });
   }
 }

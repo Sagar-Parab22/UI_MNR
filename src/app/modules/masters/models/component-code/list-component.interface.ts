@@ -9,13 +9,11 @@ export interface Component {
 }
 
 export interface ComponentResponse {
+  id: number;
   code: string;
   name: string;
   longName: string;
-  frName: string;
   isActive: boolean;
-  mapComponentCode: string;
-  repairItemMapping: string;
   crtByTokenID: number;
-  
+
 }

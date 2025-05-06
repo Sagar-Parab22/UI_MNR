@@ -28,6 +28,7 @@ export const API_URLS = {
   COMPO_CODE: {
     COMPONENTS: 'ComponentCode',
     LIST_COMPONENTS: 'ComponentCode', //{Camponent list},/info
+    VIEW_COMPONENTS: 'ComponentCode/ComponentIdEncode',
   },
   EDI_CONFIG: {
     EDI_CONFIG: 'EDIConfiguration',

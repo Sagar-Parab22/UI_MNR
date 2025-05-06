@@ -25,7 +25,7 @@ export class ViewComponentComponent implements OnInit{
       this.componentId = params['id'];
     });
 
-    this.master.viewComponent(this.componentId).subscribe(
+    this.master.viewComponentById(this.componentId).subscribe(
       (data: any) => {
         this.componentData = data[0];
         console.log( this.componentData);
@@ -37,6 +37,5 @@ export class ViewComponentComponent implements OnInit{
     );
     }
   }
-
 
 

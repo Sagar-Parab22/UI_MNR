@@ -62,7 +62,7 @@ export class BaseApiService {
 
     // Append encoded ID if provided
     if (id !== undefined && id !== null) {
-      const encodedId = btoa(id.toString());
+      const encodedId = encodeBase64(id.toString());
       url = `${url}/${encodedId}`;
     }
   

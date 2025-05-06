@@ -32,19 +32,19 @@
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">{{ componentData?.createdBy }}</p>
+      <p class="text-700">{{ componentData?.CrtByTokenID }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>
-      <p class="text-700">{{ componentData?.updatedBy }}</p>
+      <p class="text-700">{{ componentData?.MdByTokenID }}</p>
     </div>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <div>
+    <!-- <div>
       <p class="text-400">Fr - Name</p>
       <p class="text-700">{{ componentData?.frName }}</p>
-    </div>
+    </div> -->
     <div>
       <p class="text-400">Status</p>
       <p class="text-700" [ngClass]="componentData?.isActive ? 'text-text-green' : 'text-text-red'">

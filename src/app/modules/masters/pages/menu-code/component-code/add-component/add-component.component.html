@@ -72,7 +72,7 @@
       </div> -->
 
       <!-- Active Radio -->
-      <div class="w-[25%] pr-2">
+      <div class="w-[25%] pr-2" *ngIf="operationType !== 'Add'">
         <label class="text-400 block">Active</label>
         <div class="flex items-center pt-[5px]">
           <label class="text-400 flex items-center gap-1 mr-4">
@@ -91,8 +91,12 @@
 
     <!-- Footer Buttons -->
     <div class="flex justify-between mt-4">
-      <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Add'">
+      <button type="button" class="btn-cancel" (click)="onReset()" >
         Reset
+      </button>
+      <div class="flex gap-2">
+      <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'" >
+        Cancel
       </button>
       <button
         type="button"
@@ -101,9 +105,10 @@
         [disabled]="componentForm.invalid || isSubmitting"
       >
        <span *ngIf="operationType=='Add'">Add</span> 
-       <span *ngIf="operationType=='Edit'">Update</span> 
+       <span *ngIf="operationType=='Edit'">Save</span> 
 
       </button>
+    </div>
     </div>
   </div>
 </div>

@@ -105,46 +105,36 @@ export class MastersService {
     });
   }
 
-  addComponent(componentBody: Component, id?: string | number): Observable<ComponentResponse> {
-    let url = API_URLS.COMPO_CODE.COMPONENTS;
+  addComponent(componentBody: Component): Observable<ComponentResponse> {
+    return this.baseApiService.post(API_URLS.COMPO_CODE.COMPONENTS, componentBody);
+  }
+
+  updateComponent(componentBody: Component): Observable<ComponentResponse> {
+    return this.baseApiService.put(API_URLS.COMPO_CODE.COMPONENTS, componentBody);
+  }
+
+  viewComponent(): Observable<ComponentResponse[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.COMPO_CODE.LIST_COMPONENTS,  {
+      ComponentIdEncode: '0'
+    }
+    // },id);  
+  );
+  }
+
+  viewComponentById(id?: string | number): Observable<ComponentResponse[]> {
+    debugger
+    let headersObj: { [key: string]: string } = {};
   
     if (id !== undefined && id !== null) {
-      const encodedId = encodeBase64(id.toString());
-      url = `${url}/${encodedId}`; // Edit case
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentIdEncode'] = encodedId;
     }
   
-    return this.baseApiService.post<Component, ComponentResponse>(url, componentBody);
+    return this.baseApiService.getWithHeaders<ComponentResponse[]>(
+      API_URLS.COMPO_CODE.VIEW_COMPONENTS,
+      headersObj
+    );
   }
-
-  updateComponent(componentBody: Component, id?: string | number): Observable<ComponentResponse> {
-    let url = API_URLS.COMPO_CODE.COMPONENTS;
-  
-    if (id !== undefined && id !== null) {
-      const encodedId = encodeBase64(id.toString());
-      url = `${url}/${encodedId}`; // Edit case
-    }
-  
-    return this.baseApiService.post<Component, ComponentResponse>(url, componentBody);
-  }
-
-  viewComponent(id?: string | number): Observable<ComponentResponse[]> {
-    // debugger
-    // let url = API_URLS.COMPO_CODE.LIST_COMPONENTS;
-  
-    // if (id !== undefined && id !== null) {
-    //   const encodedId = btoa(id.toString());
-    //   url = `${url}/${encodedId}`;
-    // }
-  
-    // return this.baseApiService.getWithHeaders<ComponentResponse[]>(url);
-
-
-    return this.baseApiService.getWithHeaders( API_URLS.COMPO_CODE.LIST_COMPONENTS,  {
-      ComponentIdEncode: 'MTcyMA==',
-      
-    },id);  
-  }
-
 
 
   addExchange(exchangeBody: Exchange): Observable<ExchangeResponse> {
