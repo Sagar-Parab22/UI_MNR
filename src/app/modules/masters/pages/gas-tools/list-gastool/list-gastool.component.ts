@@ -9,6 +9,8 @@ import { sortByColumn } from '../../../../../shared/utils/sort.utils';
 import { TableColumnSort } from '../../../models/table-col-sort';
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 import { GAS_TOOLS_COLUMNS, GAS_TOOLS_ROW_ACTIONS } from '../../../table-configs/gas-tools.columns';
+import { Router } from '@angular/router';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-list-gastool',
@@ -28,12 +30,18 @@ export class ListGastoolComponent {
   filterForm: FormGroup;
   gasToolsData$ = new Observable<any>();
 
+  canEditRow = true;
+  canDeleteRow = true;
+  successMessage: string | null = null;
+
   columns: TableColumnSort[] = GAS_TOOLS_COLUMNS;
   rowActions = GAS_TOOLS_ROW_ACTIONS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
+  sharedService = inject(SharedDataService);
 
-  constructor() {}
+
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     // Initialize the filter form
@@ -46,13 +54,35 @@ export class ListGastoolComponent {
 
     // Implement filtering based on form values
     this.listenToFormChanges();
-    this.getGasTools();
+
+    this.sharedService.refresh$.subscribe(() => {
+      this.getGasTools();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
+
   }
 
   // Edit row action
   editRow(row: any): void {
     console.log('Editing row:', row);
-    // Implement your logic here (e.g., navigate to edit page, open modal, etc.)
+    this.router.navigate(['masters/gas-tools/add-component'], {
+      queryParams: { id: row.ID }
+    });
+  }
+
+  handleLinkClick(row: any): void {
+    
+    this.router.navigate(['masters/gas-tools/view'], {
+      queryParams: { id: row.ID }
+    });
   }
 
   // Delete action
@@ -65,25 +95,13 @@ export class ListGastoolComponent {
     }
   }
 
+
   getGasTools() {
     this.gasToolsData$ = this.masterService.viewGasTools();
 
   }
 
-  // sortBy(column: string): void {
-  //   const { sortedData, newDirection } = sortByColumn(
-  //     this.rawData,
-  //     column,
-  //     this.sortDirection[column]
-  //   );
-
-  //   this.rawData = sortedData;
-  //   this.sortDirection = { [column]: newDirection };
-  //   this.gasToolsData$ = new Observable(observer => observer.next([...this.rawData]));
-  // }
-
-  // Listen to form changes and handle any necessary filtering or logic
-  private listenToFormChanges(): void {
+   private listenToFormChanges(): void {
     this.filterForm.valueChanges.subscribe((values) => {
       console.log('Form changes:', values);
     });

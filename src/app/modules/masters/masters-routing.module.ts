@@ -50,6 +50,7 @@ const routes: Routes = [
   { path: 'contract', component: ContractComponent },
   { path: 'edi-configuration', component: EdiConfigComponent },
   { path: 'gas-tools', component: GasToolsComponent },
+  { path: 'gas-tools/view', component: ViewGastoolComponent },
   { path: 'location/view', component: ViewLocationComponent },
   { path: 'component/view', component: ViewComponentComponent },
  // { path: 'gas-tools/add', component: AddGastoolComponent },

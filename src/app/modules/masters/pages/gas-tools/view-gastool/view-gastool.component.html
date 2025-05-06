@@ -1,68 +1,68 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline">Back </a> &gt;&gt;
-    <span>Gas Tool</span>
+    <a routerLink="/masters/gas-tool" class="text-text-blue hover:underline">Gas Tool</a>
+    &gt;&gt;
+    <span>{{ gasToolData?.Description }}</span>
   </div>
 </div>
 
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
-    <div class="flex items-center gap-2">
-      <h2 class="text-700-title py-2">Gas Tool</h2>
-      <a href="#" class="text-700-title text-text-blue underline">Edit</a>
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+    <div class="flex items-center gap-2 py-2">
+      <h2 class="text-700-title">{{ gasToolData?.Description }}</h2>
+      <a [routerLink]="['/masters/gas-tool/edit']" class="text-700-title text-text-blue underline">Edit</a>
     </div>
-    <p class="text-400">Added On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
+    <p class="text-400">
+      Added On - {{ gasToolData?.CrtDate | date:'dd MMM yyyy' }},
+      Last Edited - {{ gasToolData?.updatedOn | date:'dd MMM yyyy' }}
+    </p>
   </div>
 
   <!-- Grid layout for content -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Description</p>
-      <p class="text-700">Gas Tools</p>
+      <p class="text-700">{{ gasToolData?.Description }}</p>
     </div>
     <div>
       <p class="text-400">N’s Series</p>
-      <p class="text-700">32323</p>
+      <p class="text-700">{{ gasToolData?.Nsseries }}</p>
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ gasToolData?.CrtByTokenID }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ gasToolData?.MdByTokenID }}</p>
     </div>
   </div>
 
-  <!-- Next row -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">N’Piece</p>
-      <p class="text-700">3334</p>
+      <p class="text-700">{{ gasToolData?.NPiece }}</p>
     </div>
     <div>
       <p class="text-400">Role Models</p>
-      <p class="text-700">423453</p>
+      <p class="text-700">{{ gasToolData?.RoleModel }}</p>
     </div>
     <div>
       <p class="text-400">Loud</p>
-      <p class="text-700">dd</p>
+      <p class="text-700">{{ gasToolData?.Loud }}</p>
     </div>
     <div>
       <p class="text-400">Control Date of GAS Tool</p>
-      <p class="text-700">07 Feb 2023 12:00</p>
+      <p class="text-700">{{ gasToolData?.ControlDate | date:'dd MMM yyyy HH:mm' }}</p>
     </div>
   </div>
 
-  <!-- Next row -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Date of Purchase of GAS Tool</p>
-      <p class="text-700">09 Feb 2023 12:00</p>
+      <p class="text-700">{{ gasToolData?.DateOfPurchase | date:'dd MMM yyyy HH:mm' }}</p>
     </div>
   </div>
 </div>

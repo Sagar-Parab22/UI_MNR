@@ -11,6 +11,9 @@ import {
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { GasTools } from '../../../models/gas-tools/add-gastools.interface';
 import { MastersService } from '../../../services/masters.service';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { ActivatedRoute } from '@angular/router';
+import { getAuditFields } from '../../../../../shared/utils/form.utils';
 
 @Component({
   selector: 'app-add-gastool',
@@ -28,17 +31,27 @@ import { MastersService } from '../../../services/masters.service';
 export class AddGastoolComponent {
   gasToolForm: FormGroup;
   showForm: boolean = true;
-
+  isSubmitting: boolean = false;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
+  route = inject(ActivatedRoute);
+  gasToolId: string;
+  operationType: string;
+  gasToolData:any;
+
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
+
     this.initForm();
+
   }
 
   // Initialize the form group
   initForm(): void {
+    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+
     this.gasToolForm = this.fb.group({
       description: [''],
       nsSeries: [''],
@@ -51,6 +64,28 @@ export class AddGastoolComponent {
       crtByTokenID: [Number(sessionStorage.getItem('userTokenID'))],
       mdByTokenID: [null],
       mdDate: [null],
+      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+    });
+
+    this.route.queryParams.subscribe(params => {
+      this.gasToolId = params['id'];
+      if(Number(this.gasToolId) > 0 ){
+        this.operationType = 'Edit';
+        
+        this.masterService.viewGasToolById(this.gasToolId).subscribe(
+          (data: any) => {
+            this.gasToolData = data[0];
+            this.gasToolForm.patchValue(data[0]);
+            console.log(this.gasToolData);
+          },
+          (error) => {
+            console.error('Error fetching component data:', error);
+          }
+        );
+      }
+      else{
+        this.operationType = 'Add';
+      }
     });
   }
 
@@ -59,32 +94,61 @@ export class AddGastoolComponent {
     this.showForm = !this.showForm;
   }
 
-  // Handle form submission
+  // // Handle form submission
+  // onSubmit(): void {
+  //   if (this.gasToolForm.valid) {
+  //     //console.log('Form Submitted:', this.gasToolForm.value);
+  //     this.masterService.addGasTools(this.gasToolForm.value).subscribe({
+  //       next: (res: any) => {
+  //         console.log(res);
+  //       },
+  //       error: (err: any) => {
+  //         console.log(err);
+  //       },
+  //     });
+  //   } else {
+  //     console.log('Form is invalid');
+  //   }
+  // }
+
   onSubmit(): void {
-    if (this.gasToolForm.valid) {
-      //console.log('Form Submitted:', this.gasToolForm.value);
-      this.masterService.addGasTools(this.gasToolForm.value).subscribe({
-        next: (res: any) => {
-          console.log(res);
-        },
-        error: (err: any) => {
-          console.log(err);
-        },
-      });
-    } else {
-      console.log('Form is invalid');
+    if (this.gasToolForm.invalid) {
+      return;
     }
-  }
 
+    this.isSubmitting = true;
 
-
-  onRadioChange(event: Event) {
-    const value = (event.target as HTMLInputElement).value === 'true';
-    this.gasToolForm.get('isActive')?.setValue(value);
+    console.log('Form Data:', this.gasToolForm.value);
+    if(this.operationType == 'Add'){
+    this.masterService.addGasTools(this.gasToolForm.value).subscribe({
+      next: (response) => {
+        console.log('Component added successfully:', response);
+        this.sharedService.triggerRefresh();
+        this.isSubmitting = false;
+        this.gasToolForm.reset();
+        this.sharedService.setSuccessMessage('Gas Tool added successfully.');
+      },
+      error: (error) => {
+        console.error('Error adding component:', error);
+        this.isSubmitting = false;
+      },
+    })}
+    else{
+      this.masterService.updateGasTools( this.gasToolForm.value).subscribe({
+        next: (response) => {
+          
+          console.log('Gas Tool updated successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.gasToolForm.reset();
+          this.sharedService.setSuccessMessage('Gas Tool updated successfully.');
+        },
+      })
+    }
   }
 
   // Reset form fields
   onReset(): void {
-    this.gasToolForm.reset();
+    this.gasToolForm.reset({ IsActive: 'yes' });
   }
 }

@@ -96,8 +96,8 @@
       </tbody>
     </table> -->
     <app-sortable-table [data$]="gasToolsData$" [columns]="columns" [canEdit]="rowActions.showEdit"
-      [canDelete]="rowActions.showDelete" (editRow)="editRow($event)"
-      (deleteRow)="deleteRow($event)"></app-sortable-table>
+      [canDelete]="rowActions.showDelete" (editRow)="editRow($event)" (deleteRow)="deleteRow($event)"
+      (linkClick)="handleLinkClick($event)"></app-sortable-table>
 
   </div>
 </div>

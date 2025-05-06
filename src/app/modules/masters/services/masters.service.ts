@@ -61,16 +61,31 @@ export class MastersService {
   constructor() {}
 
   addGasTools(objGasTools: GasTools): Observable<GasToolsResponse> {
-    console.log(objGasTools);
-    console.log(JSON.stringify(objGasTools));
-
     return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, objGasTools);
+  }
+
+  updateGasTools(gastoolBody: GasTools): Observable<GasToolsResponse> {
+    return this.baseApiService.put(API_URLS.GAS_TOOLS.GAS_TOOLS, gastoolBody);
   }
 
   viewGasTools(): Observable<GasToolsResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.GAS_TOOLS.GAS_TOOLS, {
       gasToolId: '0',
     });
+  }
+
+  viewGasToolById(id?: string | number): Observable<GasToolsResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+  debugger
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['gasToolIdEncode'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<GasToolsResponse[]>(
+      API_URLS.GAS_TOOLS.GAS_TOOLS,
+      headersObj
+    );
   }
 
   addCurrency(currencyBody: Currency): Observable<CurrencyResponse> {

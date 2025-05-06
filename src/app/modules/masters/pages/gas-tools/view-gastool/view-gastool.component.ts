@@ -1,10 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { MastersService } from '../../../services/masters.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-view-gastool',
   standalone: true,
-  imports: [],
+  imports: [CommonModule,RouterModule],
   templateUrl: './view-gastool.component.html',
   styleUrl: './view-gastool.component.css',
 })
-export class ViewGastoolComponent {}
+export class ViewGastoolComponent { 
+  gasToolData: any;
+
+
+  gasToolId: string;
+
+  route = inject(ActivatedRoute);  
+  master = inject(MastersService);  
+
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.gasToolId = params['id'];
+    });
+
+    this.master.viewGasToolById(this.gasToolId).subscribe(
+      (data: any) => {
+        this.gasToolData = data[0];
+        console.log( this.gasToolData);
+        
+      },
+      (error: any) => {
+        console.error('Error fetching gas tool data:', error);
+      }
+    );
+    }
+  }
+
