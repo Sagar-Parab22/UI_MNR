@@ -31,14 +31,18 @@ import { RepairContractComponent } from './pages/contract/repair-contract/repair
 import { HoursContractComponent } from './pages/contract/hours-contract/hours-contract.component';
 import { ComponentCodeComponent } from './pages/menu-code/component-code/component-code.component';
 import { LocationCodeComponent } from './pages/menu-code/location-code/location-code.component';
+import { CodeCostComponent } from './pages/repair-material/code-cost/code-cost.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'menu-code', pathMatch: 'full'  },
   { path: 'menu-code', component: MenuCodeComponent },
   { path: 'repair-material', component: RepairMaterialComponent },
   {
-    path: 'repair-material/code-cost/view/:id',
+    path: 'repair-material/code-cost/view',
     component: CodeCostViewComponent,
+  }, {
+    path: 'repair-material/code-cost/add-component',
+    component: CodeCostComponent,
   },
   {
     path: 'repair-material/mode-code-sets/view/:id',
@@ -50,6 +54,7 @@ const routes: Routes = [
   { path: 'contract', component: ContractComponent },
   { path: 'edi-configuration', component: EdiConfigComponent },
   { path: 'gas-tools', component: GasToolsComponent },
+  { path: 'gas-tools/add-component', component: GasToolsComponent },
   { path: 'gas-tools/view', component: ViewGastoolComponent },
   { path: 'location/view', component: ViewLocationComponent },
   { path: 'component/view', component: ViewComponentComponent },

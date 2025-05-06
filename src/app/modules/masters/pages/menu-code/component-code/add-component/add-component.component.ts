@@ -50,6 +50,7 @@ export class AddComponentComponent {
       LongName: [''],
       // frName: [''],
       IsActive: [true],
+      crtByTokenID:[0],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });
 

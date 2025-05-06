@@ -194,6 +194,21 @@ export class MastersService {
     return this.baseApiService.put(API_URLS.COMPO_CODE.COMPONENTS, componentBody);
   }
 
+  deleteComponent(id?: string | number): Observable<ComponentResponse[]> {
+    
+    let headersObj: { [key: string]: string } = {};
+  debugger
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentIdEncode'] = encodedId;
+    }
+  
+    return this.baseApiService.deleteWithHeaders<ComponentResponse[]>(
+      API_URLS.COMPO_CODE.VIEW_COMPONENTS,
+      headersObj
+    );
+  }
+
   viewComponent(): Observable<ComponentResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.COMPO_CODE.LIST_COMPONENTS,  {
       ComponentIdEncode: '0'
@@ -204,7 +219,7 @@ export class MastersService {
   viewComponentById(id?: string | number): Observable<ComponentResponse[]> {
     
     let headersObj: { [key: string]: string } = {};
-  
+  debugger
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['ComponentIdEncode'] = encodedId;
@@ -215,6 +230,7 @@ export class MastersService {
       headersObj
     );
   }
+  
 
 
   addExchange(exchangeBody: Exchange): Observable<ExchangeResponse> {
@@ -347,6 +363,20 @@ export class MastersService {
     return this.baseApiService.getWithHeaders(API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,{
       SiteID: '4',
     });
+  }
+
+  viewCodeCostById(id?: string | number): Observable<CodeCostResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+  debugger
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['RepairMaterialCodeCostsIdEncode}'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<CodeCostResponse[]>(
+      API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,
+      headersObj
+    );
   }
 
   updateCodeCost(codeCostBody: CodeCost): Observable<CodeCostResponse> {

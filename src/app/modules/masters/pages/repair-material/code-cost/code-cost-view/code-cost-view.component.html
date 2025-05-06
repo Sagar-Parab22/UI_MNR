@@ -1,67 +1,57 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline"
-      >Repair Material Codes & Costs</a
-    >
-    <span class="mx-1">&gt;&gt;</span>
-    <span>IRM</span>
+    <a routerLink="/masters/repair-material" class="text-text-blue hover:underline">
+      Repair Material Codes & Costs
+    </a>
+    &gt;&gt;
+    <span>{{ codeCostData?.Code }}</span>
+  </div>
+</div>
+
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+    <div class="flex items-center gap-2 py-2">
+      <h2 class="text-700-title">{{ codeCostData?.Code }}</h2>
+      <a [routerLink]="['/masters/repair-material/edit']" class="text-700-title text-text-blue underline">Edit</a>
+    </div>
+    <p class="text-400">
+      Added On - {{ codeCostData?.CrtDate | date:'dd MMM yyyy' }},
+      Last Edited - {{ codeCostData?.updatedOn | date:'dd MMM yyyy' }}
+    </p>
   </div>
 
-  <div class="w-full border border-border-grey p-4 bg-white">
-    <div
-      class="flex items-center justify-between border-b border-border-grey mb-4"
-    >
-      <!-- Header Row -->
-      <div class="flex items-center gap-2 py-2">
-        <h2 class="text-700-title">IRM</h2>
-        <a href="#" class="text-700-title text-text-blue underline">Edit</a>
-      </div>
-      <p class="text-400">Added On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
+  <!-- Grid layout for content -->
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <p class="text-400">Repair Material Name</p>
+      <p class="text-700">{{ codeCostData?.Name }}</p>
     </div>
+    <div>
+      <p class="text-400">Repair Material Currency</p>
+      <p class="text-700">{{ codeCostData?.Currency }}</p>
+    </div>
+    <div>
+      <p class="text-400">Added By</p>
+      <p class="text-700">{{ codeCostData?.CrtByTokenID }}</p>
+    </div>
+    <div>
+      <p class="text-400">Last Edited By</p>
+      <p class="text-700">{{ codeCostData?.MdByTokenID }}</p>
+    </div>
+  </div>
 
-    <!-- Grid 4 Columns x 2 Rows -->
-    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-      <!-- 1 -->
-      <div>
-        <p class="text-400">Repair Material Name</p>
-        <p class="text-700">Iron Raw Material</p>
-      </div>
-
-      <!-- 2 -->
-      <div>
-        <p class="text-400">Repair Material Currency</p>
-        <p class="text-700">EUR/EURO</p>
-      </div>
-
-      <!-- 3 -->
-      <div>
-        <p class="text-400">Added By</p>
-        <p class="text-700">John Doe</p>
-      </div>
-
-      <!-- 4 -->
-      <div>
-        <p class="text-400">Last Edited By</p>
-        <p class="text-700">John Doe</p>
-      </div>
-
-      <!-- 5 -->
-      <div>
-        <p class="text-400">Repair Material Amount</p>
-        <p class="text-700">20.0000</p>
-      </div>
-
-      <!-- 6 -->
-
-      <div>
-        <p class="text-400">Status</p>
-        <p class="text-text-green text-700">Active</p>
-      </div>
-
-      <!-- Empty cells to maintain 4 columns -->
-      <div></div>
-      <div></div>
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <p class="text-400">Repair Material Amount</p>
+      <p class="text-700">{{ codeCostData?.Amount }}</p>
+    </div>
+    <div>
+      <p class="text-400">Status</p>
+      <p class="text-700" [ngClass]="codeCostData?.IsActive ? 'text-text-green' : 'text-text-red'">
+        {{ codeCostData?.IsActive ? 'Active' : 'Inactive' }}
+      </p>
     </div>
   </div>
 </div>

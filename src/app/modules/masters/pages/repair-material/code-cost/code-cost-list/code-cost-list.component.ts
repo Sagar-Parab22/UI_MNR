@@ -9,6 +9,7 @@ import { MastersService } from '../../../../services/masters.service';
 import { LIST_CODE_COST_COLUMNS } from '../../../../table-configs/code-cost.columns';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-code-cost-list',
@@ -26,25 +27,43 @@ export class CodeCostListComponent {
   codeCostData$ = new Observable<any>();
 
   canEditRow = true;
-  canDeleteRow = true; //(row: any) => row.canDelete === true;
+  canDeleteRow = true;
+  successMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_CODE_COST_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
+  sharedService = inject(SharedDataService);
 
   constructor(private router: Router) {}
 
   ngOnInit(): void {
+
+    this.sharedService.refresh$.subscribe(() => {
     this.getCodeCost();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
-  handleLinkClick(id: string): void {
-    this.router.navigate(['masters/repair-material/code-cost/view/:id']);
+  handleLinkClick(row: any): void {
+    this.router.navigate(['masters/repair-material/code-cost/view'],{
+      queryParams: { id: row.Id }
+  });
   }
 
   editRow(row: any): void {
     console.log('Editing row:', row);
-    // Your edit logic goes here
+    this.router.navigate(['masters/repair-material/code-cost/add-component'], {
+      queryParams: { id: row.Id }
+    });
   }
 
   deleteRow(row: any): void {

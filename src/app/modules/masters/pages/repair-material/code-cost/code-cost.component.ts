@@ -59,7 +59,7 @@ export class CodeCostComponent {
       if(Number(this.codeCost) > 0 ){
         this.operationType = 'Edit';
         
-        this.masterService.viewComponentById(this.codeCost).subscribe(
+        this.masterService.viewCodeCostById(this.codeCost).subscribe(
           (data: any) => {
             this.codeCost = data[0];
             this.repairForm.patchValue(data[0]);
