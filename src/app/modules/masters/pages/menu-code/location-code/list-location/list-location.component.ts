@@ -66,12 +66,15 @@ export class ListLocationComponent {
 
   editRow(row: any): void {
     console.log('Editing row:', row);
-    // Your edit logic goes here
+    this.router.navigate(['masters/location/add-location'], {
+      queryParams: { id: row.ID }
+    });
   }
 
   handleLinkClick(row: any): void {
+    
     this.router.navigate(['masters/location/view'], {
-      queryParams: { id: row.ID }
+      queryParams: { id: row.id }
     });
   }
 

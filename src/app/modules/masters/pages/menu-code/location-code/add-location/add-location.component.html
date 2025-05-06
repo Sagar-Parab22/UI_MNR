@@ -24,7 +24,7 @@
         <input
           type="text"
           class="textbox-180 text-400"
-          formControlName="code"
+          formControlName="Code"
         />
       </div>
       <div class="w-[25%]">
@@ -32,7 +32,7 @@
         <input
           type="text"
           class="textbox-180 text-400"
-          formControlName="name"
+          formControlName="Name"
         />
       </div>
       <div class="w-[50%]">
@@ -40,7 +40,7 @@
         <input
           type="text"
           class="textbox-420 text-400"
-          formControlName="longName"
+          formControlName="LongName"
         />
       </div>
     </div>
@@ -55,43 +55,58 @@
           formControlName="frName"
         />
       </div> -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Active</label>
-        <div class="flex items-center pt-[5px]">
-          <label class="text-400 flex items-center gap-1 mr-4">
-            <input type="radio" value="yes" formControlName="isActive" /> Yes
-          </label>
-          <label class="text-400 flex items-center gap-1">
-            <input type="radio" value="no" formControlName="isActive" /> No
-          </label>
-        </div>
-      </div>
+      
       <div class="w-[50%]">
         <label class="text-400 block">Map Component Code</label>
-        <select class="textbox-420 text-400" formControlName="mapComponentCode">
+        <!-- <select class="textbox-420 text-400" formControlName="components">
           <option>Select</option>
-          <!-- <option *ngFor="let item of componentCodeList" [value]="item.code">
+          <option *ngFor="let item of componentCodeList" [value]="item.code">
             {{ item.name }}
-          </option> -->
+          </option>
+        </select> -->
+        <select formControlName="componentsIds" class="textbox-420 text-400">
+          <option value="">-- Select Components  --</option>
+          <option *ngFor="let components of masterService.componentMapList" [value]="components.id">
+            {{ components.name }}
+          </option>
+        </select>
+      </div>
+      <div class="w-[50%]">
+        <label class="text-400 block">Map this code with Repair item</label>
+        <!-- <select
+          class="textbox-420 text-400"
+          formControlName="repairItemMapping"
+        >
+          <option>Select</option>
+           <option *ngFor="let item of repairItemMappingList" [value]="item.code">
+            {{ item.name }}
+          </option>
+        </select> -->
+
+        <select formControlName="repairIds" class="textbox-420 text-400">
+          <option value="">-- Select Repair Items --</option>
+          <option *ngFor="let repairItems of masterService.repairItemList" [value]="repairItems.id">
+            {{ repairItems.name }}
+          </option>
         </select>
       </div>
     </div>
 
     <!-- Row 3 -->
-    <div class="flex flex-row mt-2">
-      <div class="w-[50%]">
-        <label class="text-400 block">Map this code with Repair item</label>
-        <select
-          class="textbox-420 text-400"
-          formControlName="repairItemMapping"
-        >
-          <option>Select</option>
-           <!-- <option *ngFor="let item of repairItemMappingList" [value]="item.code">
-            {{ item.name }}
-          </option> -->
-        </select>
+ 
+    <div class="w-[25%] pr-2" *ngIf="operationType !== 'Add'">
+      <label class="text-400 block">Active</label>
+        <div class="flex items-center pt-[5px]">
+          <label class="text-400 flex items-center gap-1 mr-4">
+            <input type="radio" value="yes" formControlName="IsActive" /> Yes
+          </label>
+          <label class="text-400 flex items-center gap-1">
+            <input type="radio" value="no" formControlName="IsActive" /> No
+          </label>
+        </div>
       </div>
-    </div>
+     
+    
 
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4 mt-4"
@@ -99,17 +114,24 @@
 
     <!-- Buttons -->
     <div class="flex justify-between mt-4">
-      <button type="button" class="btn-cancel" (click)="onReset()">
+      <button type="button" class="btn-cancel" (click)="onReset()" >
         Reset
+      </button>
+      <div class="flex gap-2">
+      <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'" >
+        Cancel
       </button>
       <button
         type="button"
         class="btn-add"
         (click)="onSubmit()"
-        [disabled]="locationForm.invalid"
+        [disabled]="locationForm.invalid || isSubmitting"
       >
-        Add
+       <span *ngIf="operationType=='Add'">Add</span> 
+       <span *ngIf="operationType=='Edit'">Save</span> 
+
       </button>
+    </div>
     </div>
   </div>
 </div>

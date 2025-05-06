@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -8,6 +8,10 @@ import {
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { CodeCostListComponent } from './code-cost-list/code-cost-list.component';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { MastersService } from '../../../services/masters.service';
+import { ActivatedRoute } from '@angular/router';
+import { getAuditFields } from '../../../../../shared/utils/form.utils';
 
 @Component({
   selector: 'app-code-cost',
@@ -25,36 +29,96 @@ export class CodeCostComponent {
   repairForm!: FormGroup;
   isPanelOpen = true;
   isSubmitting: boolean = false;
+  masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
+  route = inject(ActivatedRoute);
+  operationType: string;
+  codeCost:any;
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
+    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+
     this.repairForm = this.fb.group({
-      materialCode: ['', Validators.required],
-      materialName: ['', Validators.required],
-      currency: ['', Validators.required],
-      cost: ['', [Validators.required, Validators.min(0)]],
-      active: ['Yes', Validators.required],
+      ID:[0],
+      Code: ['', Validators.required],
+      Name: ['', Validators.required],
+      CurrencyID: [],
+      LongName: [''],
+      Amount: ['', [Validators.required, Validators.min(0)]],
+      IsActive: [true],
+      SiteID: ['4'],
+      CrtByTokenID: [0],
+      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+
     });
+
+    this.route.queryParams.subscribe(params => {
+      this.codeCost = params['id'];
+      if(Number(this.codeCost) > 0 ){
+        this.operationType = 'Edit';
+        
+        this.masterService.viewComponentById(this.codeCost).subscribe(
+          (data: any) => {
+            this.codeCost = data[0];
+            this.repairForm.patchValue(data[0]);
+            console.log(this.codeCost);
+          },
+          (error) => {
+            console.error('Error fetching component data:', error);
+          }
+        );
+      }
+      else{
+        this.operationType = 'Add';
+      }
+    });
+
+    this.masterService.getCurrencyLists()
   }
 
   toggleForm() {
     this.isPanelOpen = !this.isPanelOpen;
   }
-
-  onSubmit(): void {
-    if (this.repairForm.valid) {
-      console.log('Form Submitted:', this.repairForm.value);
-      // Here you can call a service to send data to the backend
-    } else {
-      console.warn('Form is invalid');
-      this.repairForm.markAllAsTouched(); // Trigger validation messages
+    
+    onSubmit(): void {
+      if (this.repairForm.invalid) return;
+  
+      this.isSubmitting = true;
+      if(this.operationType == 'Add'){
+      this.masterService
+        .addCodeCost(this.repairForm.value)
+        .subscribe({
+          next: (response) => {
+            console.log('Location added successfully:', response);
+            this.sharedService.triggerRefresh();
+            this.isSubmitting = false;
+            this.repairForm.reset();
+            this.sharedService.setSuccessMessage(' Code Cost added successfully.');
+          },
+          error: (error) => {
+            console.error('Error adding component:', error);
+            this.isSubmitting = false;
+          },
+        })}
+        else{
+          this.masterService.updateCodeCost( this.repairForm.value).subscribe({
+            next: (response) => {
+              
+              console.log('Location updated successfully:', response);
+              this.sharedService.triggerRefresh();
+              this.isSubmitting = false;
+              this.repairForm.reset();
+              this.sharedService.setSuccessMessage(' Code Cost updated successfully.');
+            },
+          })
+        }
     }
-  }
 
   onReset(): void {
     this.repairForm.reset({
-      active: 'Yes', // Default value for radio
+      IsActive: 'Yes', // Default value for radio
     });
   }
 }

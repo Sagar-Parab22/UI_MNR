@@ -28,10 +28,15 @@ export class AddCityComponent {
 
   ngOnInit(): void {
     this.cityForm = this.fb.group({
-      countryCodeCity: ['', Validators.required],
-      cityCode: ['', Validators.required],
-      cityName: ['', Validators.required],
+      ID:[0],
+      CountryId:[],
+      Code: ['', Validators.required],
+      Name: ['', Validators.required],
+      LongName:[],
+      IsActive: [true],
+      CrtByTokenID: [0],
     });
+    this.masterService.getcountryList()
   }
 
   toggleForm(): void {

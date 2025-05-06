@@ -19,7 +19,6 @@ import { MastersService } from '../../../../services/masters.service';
 export class AddCurrencyComponent {
   showForm: boolean = true;
   currencyForm: FormGroup;
-
   masterService = inject(MastersService);
 
   constructor(private fb: FormBuilder) {}
@@ -30,15 +29,17 @@ export class AddCurrencyComponent {
 
   initForm(): void {
     this.currencyForm = this.fb.group({
-      currencyCode: ['', Validators.required],
-      currencyName: ['', Validators.required],
-      longName: [''],
-      isInvoice: [true],
-      isTariff: [true],
-      isActive: [true],
-      crtByTokenID: [Number(sessionStorage.getItem('userTokenID'))],
-      mdByTokenID: [null],
-      mdDate: [null],
+      Code: ['', Validators.required],
+      Name: ['', Validators.required],
+      LongName: [''],
+      IsInvoice: [true],
+      IsTariff: [true],
+      IsActive: [true],
+      CrtByTokenID: [Number(sessionStorage.getItem('userTokenID'))],
+      MdByTokenID: [null],
+      MdDate: [null],
+      SiteID: [4],
+      ErrorMsg:""
     });
   }
 

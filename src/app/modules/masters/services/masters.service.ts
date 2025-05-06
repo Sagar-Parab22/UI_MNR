@@ -46,6 +46,13 @@ import { encodeBase64 } from '../../../shared/utils/base64.util';
   providedIn: 'root',
 })
 export class MastersService {
+
+  countryList: any[] = [];
+  componentMapList: any[] = [];
+  repairItemList: any[] = [];
+  currencyList: any[] = [];
+  currencyLists: any[] = [];
+
   viewDebit(): Observable<any> {
     throw new Error('Method not implemented.');
   }
@@ -77,6 +84,21 @@ export class MastersService {
     });
   }
 
+  getCurrencyList() {
+    this.baseApiService.get(API_URLS.CURRENCY.CURRENCY).subscribe(
+      (response: any) => {
+        this.currencyList = response
+      });
+    }
+
+    getCurrencyLists() {
+      this.baseApiService.getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
+        CurrencyID: '0'
+      }).subscribe((response: any) => {
+        this.currencyLists = response;
+      });
+    }
+
   addCountry(countryBody: Country): Observable<CountryResponse> {
     return this.baseApiService.post(API_URLS.COUNTRY.COUNTRY, countryBody);
   }
@@ -85,8 +107,15 @@ export class MastersService {
     return this.baseApiService.get(API_URLS.COUNTRY.COUNTRY);
   }
 
+  getcountryList() {
+    this.baseApiService.get(API_URLS.COUNTRY.COUNTRY).subscribe(
+      (response: any) => {
+        this.countryList = response
+      });
+    }
+
   addCity(cityBody: City): Observable<CityResponse> {
-    return this.baseApiService.post(API_URLS.CITY.CITY, cityBody);
+    return this.baseApiService.put(API_URLS.CITY.CITY, cityBody);
   }
 
   viewCity(): Observable<CityResponse[]> {
@@ -99,10 +128,47 @@ export class MastersService {
     return this.baseApiService.post(API_URLS.LOC_CODE.LOCATION, locationBody);
   }
 
+  updateLocation(locationBody: Location): Observable<LocationResponse> {
+    return this.baseApiService.put(API_URLS.LOC_CODE.LOCATION,locationBody );
+  }
+
+  getMapList() {
+    this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION, {
+      SiteID: '4'
+    }).subscribe(
+      (response: any) => {
+        
+        this.componentMapList = response
+      });
+    }
+
+    getRepairItemList() {
+      this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION, {
+        SiteID: '4'
+      }).subscribe((response: any) => {
+        
+        this.repairItemList = response;
+      });
+    }
+
   getLocation(): Observable<LocationResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION,{
       SiteID: '4',
     });
+  }
+
+  viewLocationById(id?: string | number): Observable<LocationResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+  
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['LocationIdEncode'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<LocationResponse[]>(
+      API_URLS.LOC_CODE.VIEW_LOCATION,
+      headersObj
+    );
   }
 
   addComponent(componentBody: Component): Observable<ComponentResponse> {
@@ -117,12 +183,11 @@ export class MastersService {
     return this.baseApiService.getWithHeaders(API_URLS.COMPO_CODE.LIST_COMPONENTS,  {
       ComponentIdEncode: '0'
     }
-    // },id);  
   );
   }
 
   viewComponentById(id?: string | number): Observable<ComponentResponse[]> {
-    debugger
+    
     let headersObj: { [key: string]: string } = {};
   
     if (id !== undefined && id !== null) {
@@ -267,6 +332,10 @@ export class MastersService {
     return this.baseApiService.getWithHeaders(API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,{
       SiteID: '4',
     });
+  }
+
+  updateCodeCost(codeCostBody: CodeCost): Observable<CodeCostResponse> {
+    return this.baseApiService.put(API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST, codeCostBody);
   }
 
   addModeCodeSet(

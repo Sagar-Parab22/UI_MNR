@@ -12,7 +12,6 @@ export interface LocationResponse {
   code: string;
   name: string;
   longName: string;
-  frName: string;
   isActive: boolean;
   mapComponentCode: string;
   repairItemMapping: string;

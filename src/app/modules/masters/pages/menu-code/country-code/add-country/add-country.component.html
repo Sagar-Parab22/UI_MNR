@@ -22,11 +22,11 @@
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Country Code</label>
-        <input type="text" class="textbox-180" formControlName="countryCode" />
+        <input type="text" class="textbox-180" formControlName="Code" />
         <div
           *ngIf="
-            countryForm.get('countryCode')?.invalid &&
-            countryForm.get('countryCode')?.touched
+            countryForm.get('Code')?.invalid &&
+            countryForm.get('Code')?.touched
           "
           class="text-red-500 text-sm"
         >
@@ -35,11 +35,11 @@
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Country Name</label>
-        <input type="text" class="textbox-180" formControlName="countryName" />
+        <input type="text" class="textbox-180" formControlName="Name" />
         <div
           *ngIf="
-            countryForm.get('countryName')?.invalid &&
-            countryForm.get('countryName')?.touched
+            countryForm.get('Name')?.invalid &&
+            countryForm.get('Name')?.touched
           "
           class="text-red-500 text-sm"
         >

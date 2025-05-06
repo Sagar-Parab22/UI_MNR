@@ -116,7 +116,8 @@ export const API_URLS = {
   },
 
   LOC_CODE: {
-    LOCATION: 'LocationCode', //{locationId}
+    LOCATION: 'LocationCode',
+    VIEW_LOCATION: 'LocationCode/LocationIdEncode',
   },
   CONTRACT: {
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',

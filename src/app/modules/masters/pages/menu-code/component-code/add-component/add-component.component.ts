@@ -57,7 +57,7 @@ export class AddComponentComponent {
       this.componentId = params['id'];
       if(Number(this.componentId) > 0 ){
         this.operationType = 'Edit';
-        debugger
+        
         this.masterService.viewComponentById(this.componentId).subscribe(
           (data: any) => {
             this.componentData = data[0];
@@ -104,7 +104,7 @@ export class AddComponentComponent {
     else{
       this.masterService.updateComponent( this.componentForm.value).subscribe({
         next: (response) => {
-          debugger
+          
           console.log('Component updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;

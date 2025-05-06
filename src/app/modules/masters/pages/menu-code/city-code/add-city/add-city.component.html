@@ -23,16 +23,16 @@
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Country Code + Country Name</label>
-        <select
-          class="textbox-180 w-[200px] text-400"
-          formControlName="countryCodeCity"
-        >
-          <option>Select</option>
+        <select formControlName="CountryId" class="textbox-180 text-400">
+          <option value="">-- Select Country --</option>
+          <option *ngFor="let country of masterService.countryList" [value]="country.ID">
+            {{ country.Name }}
+          </option>
         </select>
         <div
           *ngIf="
-            cityForm.get('countryCodeCity')?.invalid &&
-            cityForm.get('countryCodeCity')?.touched
+            cityForm.get('CountryId')?.invalid &&
+            cityForm.get('CountryId')?.touched
           "
           class="text-red-500 text-sm"
         >
@@ -41,11 +41,11 @@
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">City Code</label>
-        <input type="text" class="textbox-180" formControlName="cityCode" />
+        <input type="text" class="textbox-180" formControlName="Code" />
         <div
           *ngIf="
-            cityForm.get('cityCode')?.invalid &&
-            cityForm.get('cityCode')?.touched
+            cityForm.get('Code')?.invalid &&
+            cityForm.get('Code')?.touched
           "
           class="text-red-500 text-sm"
         >
@@ -54,11 +54,11 @@
       </div>
       <div class="w-[25%] pr-2">
         <label class="text-400 block">City Name</label>
-        <input type="text" class="textbox-180" formControlName="cityName" />
+        <input type="text" class="textbox-180" formControlName="Name" />
         <div
           *ngIf="
-            cityForm.get('cityName')?.invalid &&
-            cityForm.get('cityName')?.touched
+            cityForm.get('Name')?.invalid &&
+            cityForm.get('Name')?.touched
           "
           class="text-red-500 text-sm"
         >

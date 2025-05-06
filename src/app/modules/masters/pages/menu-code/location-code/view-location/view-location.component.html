@@ -3,7 +3,7 @@
   <div class="text-400-breadcrumb mb-3">
     <a href="#" class="text-text-blue cursor-pointer">Location Code</a>
     <span class="mx-1 text-gray-500">&gt;&gt;</span>
-    <span>BLON</span>
+    <span>{{ locationData?.code }}</span>
   </div>
 </div>
 
@@ -13,41 +13,45 @@
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
     <div class="flex items-center gap-2 py-2">
-      <h2 class="text-700-title">BLON</h2>
+      <h2 class="text-700-title">{{ locationData?.code }}</h2>
       <a href="#" class="text-700-title text-text-blue underline">Edit</a>
     </div>
-    <p class="text-400">Added On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
-  </div>
+    <p class="text-400">
+      Added On - {{ locationData?.crtDate | date:'dd MMM yyyy' }},
+      Last Edited - {{ locationData?.updatedOn | date:'dd MMM yyyy' }}
+    </p>  </div>
 
   <!-- Grid layout for content -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Name</p>
-      <p class="text-700">BLON</p>
+      <p class="text-700">{{ locationData?.name }}</p>
     </div>
     <div>
       <p class="text-400">Long Name</p>
-      <p class="text-700">BLON - Lorem Ipsum</p>
+      <p class="text-700">{{ locationData?.longName }}</p>
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ locationData?.crtByTokenID }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ locationData?.mdByTokenID }}</p>
     </div>
   </div>
 
   <!-- Next row -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <div>
+    <!-- <div>
       <p class="text-400">Fr - Name</p>
       <p class="text-700">BLON</p>
-    </div>
+    </div> -->
     <div>
       <p class="text-400">Status</p>
-      <p class="text-text-green text-700">Active</p>
+      <p class="text-700" [ngClass]="locationData?.isActive ? 'text-text-green' : 'text-text-red'">
+        {{ locationData?.isActive ? 'Active' : 'Inactive' }}
+      </p>
     </div>
   </div>
 
@@ -55,17 +59,15 @@
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
     <div>
       <p class="text-400">Component Code mapped with</p>
-      <p class="text-700">LSB, LSR, LSA</p>
+      <p class="text-700">
+        {{ mapComponentCodeList.join(', ') }}
+      </p>
     </div>
     <div class="col-span-1 sm:col-span-2">
       <p class="text-400">Repair items</p>
       <div class="grid grid-cols-1 gap-2">
-        <label class="text-400">
-          03 - 0832 / 40’ Removal of garment rack, including longitudinal rails,
-          transverse beams, strings or straps/X
-        </label>
-        <label class="text-400">
-          03 - 2651 / 40 FRONT CORNER POST – SECTION 140/X
+        <label class="text-400" *ngFor="let item of repairItemMappingList">
+          {{ item }}
         </label>
       </div>
     </div>
