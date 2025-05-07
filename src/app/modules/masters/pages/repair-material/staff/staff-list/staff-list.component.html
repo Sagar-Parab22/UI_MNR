@@ -110,7 +110,13 @@
         </tr>
       </tbody>
     </table> -->
-
+    <div
+    *ngIf="successMessage"
+    class="add relative flex items-center justify-between"
+  >
+    <span>{{ successMessage }} <a class="underline cursor-pointer" >View</a></span>
+    <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
+  </div>
     <app-sortable-table
       [data$]="staffData$"
       [columns]="columns"
@@ -118,6 +124,7 @@
       [canDelete]="canDeleteRow"
       (editRow)="editRow($event)"
       (deleteRow)="deleteRow($event)"
+      (linkClick)="handleLinkClick($event)"
     ></app-sortable-table>
   </div>
 </div>

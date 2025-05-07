@@ -100,7 +100,7 @@ export const API_URLS = {
   },
   REP_STAFF: {
     REPAIR_STAFF: 'RepairStaff', //{staffId}
-    VIEW_REPAIR_STAFF: 'RepairStaff/RepairStaffIdEncode', 
+    VIEW_REPAIR_STAFF: 'RepairStaff/RepairStaffIdEnCode', 
     STAFF_CATEGORY: 'RepairStaff/GetMNRStaffCategory', 
   },
   RP_CODE: {

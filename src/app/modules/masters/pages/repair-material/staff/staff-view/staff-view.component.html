@@ -1,68 +1,57 @@
 <div>
-  <h2 class="text-400 mb-4">Repair Material & Staff</h2>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline"
-      >Repair Material Codes & Costs
+    <a routerLink="/masters/repair-material" class="text-text-blue hover:underline">
+      Repair Material Codes & Costs
     </a>
-    <span class="mx-1">&gt;&gt;</span>
-    <span>IRM</span>
+    &gt;&gt;
+    <span>{{ staffData?.Code }}</span>
   </div>
-  <div class="w-full border border-border-grey p-4 bg-white">
-    <!-- Header Row -->
-    <div
-      class="flex justify-between items-center border-b border-border-grey pb-2 mb-4"
-    >
-      <h2 class="text-700-title">
-        JBE01
-        <a href="#" class="text-text-blue text-700-title ml-2 hover:underline"
-          >Edit</a
-        >
-      </h2>
-      <p class="text-400">Added On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
+</div>
+
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+    <div class="flex items-center gap-2 py-2">
+      <h2 class="text-700-title">{{ staffData?.Code }}</h2>
+      <a [routerLink]="['/masters/repair-staff/edit']" class="text-700-title text-text-blue underline">Edit</a>
     </div>
+    <p class="text-400">
+      Added On - {{ staffData?.CrtDate | date:'dd MMM yyyy' }},
+      Last Edited - {{ staffData?.updatedOn | date:'dd MMM yyyy' }}
+    </p>
+  </div>
 
-    <!-- Grid 4 Columns x 2 Rows -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- 1 -->
-      <div>
-        <p class="text-400">Repair Staff Name</p>
-        <p class="text-700">JIHED JEBALI</p>
-      </div>
+  <!-- Grid layout for content -->
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <p class="text-400">Repair Staff Name</p>
+      <p class="text-700">{{ staffData?.Name }}</p>
+    </div>
+    <div>
+      <p class="text-400">Staff Category</p>
+      <p class="text-700">{{ staffData?.CategoryName }}</p>
+    </div>
+    <div>
+      <p class="text-400">Staff Skill Level</p>
+      <p class="text-700">{{ staffData?.SkillLevel }}</p>
+    </div>
+    <div>
+      <p class="text-400">Status</p>
+      <p class="text-700" [ngClass]="staffData?.IsActive ? 'text-text-green' : 'text-text-red'">
+        {{ staffData?.IsActive ? 'Active' : 'Inactive' }}
+      </p>
+    </div>
+  </div>
 
-      <!-- 2 -->
-      <div>
-        <p class="text-400">Staff Category</p>
-        <p class="text-700">Others</p>
-      </div>
-
-      <!-- 3 -->
-      <div>
-        <p class="text-400">Staff Skill Level</p>
-        <p class="text-700">OTH</p>
-      </div>
-
-      <!-- 4 -->
-      <div>
-        <p class="text-400">Status</p>
-        <p class="text-green-600">Active</p>
-      </div>
-
-      <!-- 5 -->
-      <div>
-        <p class="text-400">Added By</p>
-        <p class="text-700">John Doe</p>
-      </div>
-
-      <!-- 6 -->
-      <div>
-        <p class="text-400">Last Edited By</p>
-        <p class="text-700">John Doe</p>
-      </div>
-
-      <!-- Empty cells to maintain 4 columns -->
-      <div></div>
-      <div></div>
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <p class="text-400">Added By</p>
+      <p class="text-700">{{ staffData?.crtByTokenID }}</p>
+    </div>
+    <div>
+      <p class="text-400">Last Edited By</p>
+      <p class="text-700">{{ staffData?.MdByTokenID }}</p>
     </div>
   </div>
 </div>

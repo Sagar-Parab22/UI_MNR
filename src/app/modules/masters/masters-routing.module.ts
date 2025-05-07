@@ -32,6 +32,7 @@ import { HoursContractComponent } from './pages/contract/hours-contract/hours-co
 import { ComponentCodeComponent } from './pages/menu-code/component-code/component-code.component';
 import { LocationCodeComponent } from './pages/menu-code/location-code/location-code.component';
 import { CodeCostComponent } from './pages/repair-material/code-cost/code-cost.component';
+import { StaffComponent } from './pages/repair-material/staff/staff.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'menu-code', pathMatch: 'full'  },
@@ -48,7 +49,9 @@ const routes: Routes = [
     path: 'repair-material/mode-code-sets/view/:id',
     component: ModeCodeSetsViewComponent,
   },
-  { path: 'repair-material/staff/view/:id', component: StaffViewComponent },
+  { path: 'repair-material/staff', component: StaffComponent },
+
+  { path: 'repair-material/staff/view', component: StaffViewComponent },
   { path: 'location/add-component', component: LocationCodeComponent},
   { path: 'component/add-component', component: ComponentCodeComponent},
   { path: 'contract', component: ContractComponent },

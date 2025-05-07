@@ -399,17 +399,39 @@ export class MastersService {
     return this.baseApiService.get('http://localhost:3000/modeCodeSetData');
   }
 
-  addStaff(staffBody: any): Observable<StaffResponse> {
+  addStaff(staffBody: Staff): Observable<StaffResponse> {
     return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
+  }
+
+  updateStaff(staffBody: Staff): Observable<StaffResponse> {
+    return this.baseApiService.put(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
   }
 
   getStaffList(): Observable<StaffResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.REP_STAFF.REPAIR_STAFF,{siteId: '4'})
   }
 
-  viewStaff(): Observable<StaffResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/repairStaffData');
+  viewStaffById(id?: string | number): Observable<StaffResponse[]> {
+    
+    let headersObj: { [key: string]: string } = {};
+  debugger
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['RepairStaffIdEnCode'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<StaffResponse[]>(
+      API_URLS.REP_STAFF.VIEW_REPAIR_STAFF,
+      headersObj
+    );
   }
+
+  getRepairStaff() {
+    this.baseApiService.get(API_URLS.REP_STAFF.STAFF_CATEGORY).subscribe(
+      (response: any) => {
+        this.staffList = response
+      });
+    }
 
   getOperatorList() {
     debugger;
@@ -438,10 +460,5 @@ export class MastersService {
       // Handle the error appropriately (e.g., display a user-friendly message)
     }
   }
-  getRepairStaff() {
-    this.baseApiService.get(API_URLS.REP_STAFF.STAFF_CATEGORY).subscribe(
-      (response: any) => {
-        this.staffList = response
-      });
-    }
+ 
 }

@@ -3,7 +3,7 @@
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
-    <h2 class="text-700-title">Add Repair Staff</h2>
+    <h2 class="text-700-title">{{operationType}} Repair Staff</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
@@ -32,25 +32,18 @@
               <input
                 type="text"
                 class="textbox-180 text-400"
-                formControlName="code"
+                formControlName="Code"
               />
             </div>
 
-            <div>
+            <div class="w-[25%] pr-2" *ngIf="operationType !== 'Add'">
               <label class="text-400 block">Active</label>
               <div class="flex items-center pt-[5px]">
                 <label class="text-400 flex items-center gap-1 mr-4">
-                  <input
-                    type="radio"
-                    formControlName="isActive"
-                    [value]=true
-                    checked
-                  />
-                  Yes
+                  <input type="radio" formControlName="IsActive" [value]="true" /> Yes
                 </label>
                 <label class="text-400 flex items-center gap-1">
-                  <input type="radio" formControlName="isActive" [value]=false />
-                  No
+                  <input type="radio" formControlName="IsActive" [value]="false" /> No
                 </label>
               </div>
             </div>
@@ -62,14 +55,14 @@
             <input
               type="text"
               class="textbox-180 text-400"
-              formControlName="name"
+              formControlName="Name"
             />
           </div>
 
           <!-- Column 3: Category  -->
           <div class="w-[25%]">
             <label class="text-400 block">Staff Category</label>
-            <select formControlName="categoryId" class="textbox-180 text-400">
+            <select formControlName="CategoryId" class="textbox-180 text-400">
               <option value="">-- Select Category --</option>
               <option *ngFor="let category of masterService.staffList" [value]="category.Code">
                 {{ category.Name }}
@@ -83,24 +76,31 @@
             <input
               type="text"
               class="textbox-180 text-400"
-              formControlName="skillLevel"
+              formControlName="SkillLevel"
             />
           </div>
         </div>
 
         <!-- Footer Buttons -->
         <div class="flex justify-between mt-4">
-          <button type="button" class="btn-cancel" (click)="onReset()">
+          <button type="button" class="btn-cancel" (click)="onReset()" >
             Reset
           </button>
-          <button
-            type="submit"
-            class="btn-add"
-            [disabled]="repairStaffForm.invalid || isSubmitting"
-            (click)="onSubmit()"
-          >
-            Add
+          <div class="flex gap-2">
+          <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'" >
+            Cancel
           </button>
+          <button
+            type="button"
+            class="btn-add"
+            (click)="onSubmit()"
+            [disabled]="repairStaffForm.invalid || isSubmitting"
+          >
+           <span *ngIf="operationType=='Add'">Add</span> 
+           <span *ngIf="operationType=='Edit'">Save</span> 
+    
+          </button>
+        </div>
         </div>
       </form>
     </div>

@@ -9,6 +9,8 @@ import { TableColumnSort } from '../../../../models/table-col-sort';
 import { MastersService } from '../../../../services/masters.service';
 import { LIST_CONTRACT_COLUMNS } from '../../../../table-configs/list-contract.columns';
 import { LIST_REPAIR_STAFF_COLUMNS } from '../../../../table-configs/repair-staff.columns';
+import { Router } from '@angular/router';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-staff-list',
@@ -29,11 +31,14 @@ export class StaffListComponent {
 
   canEditRow = true;
   canDeleteRow = true; //(row: any) => row.canDelete === true;
+  successMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_REPAIR_STAFF_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
+  sharedService = inject(SharedDataService);
 
+  constructor(private router: Router) { }
   ngOnInit(): void {
     this.searchForm = this.fb.group({
       searchTerm: [''],
@@ -42,12 +47,33 @@ export class StaffListComponent {
     });
 
     this.listenToFormChanges();
-    this.getStaffList();
+  
+    this.sharedService.refresh$.subscribe(() => {
+      this.getStaffList();
+    });
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
   editRow(row: any): void {
     console.log('Editing row:', row);
-    // Your edit logic goes here
+    debugger
+    this.router.navigate(['masters/repair-material/staff'], {
+      queryParams: { id: row.repairStaffId }
+    });
+  }
+
+  
+  handleLinkClick(row: any): void {
+    this.router.navigate(['masters/repair-material/staff/view'], {
+      queryParams: { id: row.repairStaffId }
+    });
   }
 
   deleteRow(row: any): void {
