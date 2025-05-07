@@ -32,7 +32,7 @@ const routes: Routes = [
   { path: 'mapping/add', component: NewMappingComponent },
   { path: 'mapping/upload', component: UploadStockComponent },
   { path: 'cerfa', component: CerfaCertificateComponent },
-  { path: 'loc5', component: InventoryViewComponent },
+  { path: 'inventory/loc5/:partNo', component: InventoryViewComponent },
 ];
 
 @NgModule({

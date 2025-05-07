@@ -75,7 +75,7 @@
     <thead class="bg-bg-grey text-center">
       <tr>
         <th class="px-2 py-2 border-r border-white">Part Code</th>
-        <th class="px-4 py-2 border-r border-white">Part Name</th>
+        <!-- <th class="px-4 py-2 border-r border-white">Part Name</th> -->
         <th class="px-2 py-2 border-r border-white">Part Description</th>
         <th class="px-2 py-2 border-r border-white">Cedex Code</th>
         <th class="px-2 py-2 border-r border-white">Refrigerant</th>
@@ -84,8 +84,8 @@
         <th class="px-2 py-2 border-r border-white">Reserved Quantity</th>
         <th class="px-2 py-2 border-r border-white">Issuance Quantity</th>
         <th class="px-2 py-2 border-r border-white">Consumed Quantity</th>
-        <th class="px-2 py-2 border-r border-white">In Warranty</th>
-        <th class="px-2 py-2 border-r border-white">No Warranty</th>
+        <!-- <th class="px-2 py-2 border-r border-white">In Warranty</th>
+        <th class="px-2 py-2 border-r border-white">No Warranty</th> -->
         <th class="px-2 py-2 text-center">Actions</th>
       </tr>
     </thead>
@@ -94,12 +94,12 @@
         *ngFor="let part of SparesService.parts"
         class="border border-border-grey text-center"
       >
-        <td class="px-2 py-2 text-text-blue underline cursor-pointer">
+        <td class="px-2 py-2 text-text-blue underline cursor-pointer" (click)="goToPartView(part.PartNo)">
           {{ part.PartNo }}
         </td>
-        <td class="px-2 py-2 text-left whitespace-nowrap">
+        <!-- <td class="px-2 py-2 text-left whitespace-nowrap">
           {{ part.partName }}
-        </td>
+        </td> -->
         <td class="px-2 py-2 text-left">{{ part.PartDescription }}</td>
         <td class="px-2 py-2">{{ part.CedexCode }}</td>
         <td class="px-2 py-2">{{ part.IsRefrigerant }}</td>
@@ -108,8 +108,8 @@
         <td class="px-2 py-2">{{ part.ReservedQuantity }}</td>
         <td class="px-2 py-2">{{ part.IssuanceQuantity }}</td>
         <td class="px-2 py-2">{{ part.ConsumedQuantity }}</td>
-        <td class="px-2 py-2">{{ part.inWarranty }}</td>
-        <td class="px-2 py-2">{{ part.noWarranty }}</td>
+        <!-- <td class="px-2 py-2">{{ part.inWarranty }}</td>
+        <td class="px-2 py-2">{{ part.noWarranty }}</td> -->
         <td class="px-2 py-2">
           <div class="flex justify-center gap-2">
             <button nz-button nzType="text" aria-label="Close">

@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SparesService } from '../../../services/spares.service';
 
 @Component({
   selector: 'app-inventory-card',
@@ -9,34 +10,12 @@ import { Component } from '@angular/core';
   styleUrl: './inventory-card.component.css',
 })
 export class InventoryCardComponent {
-  items = [
-    {
-      status: 'REFRIGERANT',
-      code: 'JK5553',
-      name: 'Machine Part 3',
-      cedexCode: '58H3',
-      openingQty: 1003,
-      stockInQty: 1008,
-      reservedQty: 3,
-      issuanceQty: 6,
-      consumedQty: 9,
-      inWarrantyQty: 250,
-      noWarrantyQty: 750,
-      warranty: 'In Warranty',
-    },
-    {
-      status: '',
-      code: 'JK5553',
-      name: 'Machine Part 3',
-      cedexCode: '58H3',
-      openingQty: 1003,
-      stockInQty: 1008,
-      reservedQty: 3,
-      issuanceQty: 6,
-      consumedQty: 9,
-      inWarrantyQty: 250,
-      noWarrantyQty: 750,
-      warranty: 'In Warranty',
-    },
-  ];
+
+  SparesService = inject(SparesService)
+  
+
+  ngOnInit(): void {
+    
+    this.SparesService.getSpareParts();
+  }
 }

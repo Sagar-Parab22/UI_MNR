@@ -49,4 +49,6 @@ export class InventoryDebitComponent {
   cancelEdit(): void {
     this.editingIndex = null;
   }
+
+  
 }

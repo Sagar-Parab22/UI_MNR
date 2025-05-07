@@ -51,7 +51,7 @@
     <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
-          <th class="border-r border-white px-2 py-2">Part Code</th>
+          <th class="border-r border-white px-2 py-2">Part Code1</th>
           <th class="border-r border-white px-2 py-2 w-[10%]">Part Name</th>
           <th class="border-r border-white px-2 py-2">Part Description</th>
           <th class="border-r border-white px-2 py-2">Cedex Code</th>
@@ -70,7 +70,7 @@
       </thead>
       <tbody>
         <tr
-          *ngFor="let row of rows; let i = index"
+          *ngFor="let row of SparesService.debitList; let i = index"
           class="border border-border-grey text-center"
         >
           <td class="px-2 py-2">

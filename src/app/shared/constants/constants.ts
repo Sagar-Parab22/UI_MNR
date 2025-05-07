@@ -140,5 +140,32 @@ export const API_URLS = {
 
   SPAREPARTS_INVENTORY: {
     GETSTCOKINVENTORY: 'StockInventory',
-  }
-};
+  
+
+    SPAREPARTS_INVENTORY: {
+
+      ADDSTCOKINVENTORY: 'StockInventory/SparePartSave',
+    }
+},
+
+SPAREPARTS_INVENTORY_FILES: {
+GETSTCOKINVENTORYFILE: 'uploadList',
+},
+
+
+INVENTORY_CREDIT : {
+CREDIT_LIST: 'SparePart/credititem',
+DEBIT_LIST: 'SparePart/GetDebitItem',
+
+},
+
+
+////////// ViewInventoryMapping ///////////
+// SparePart/inventory
+
+INVENTORY_MAPPING : {
+
+
+}
+
+}

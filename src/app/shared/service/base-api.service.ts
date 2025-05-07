@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { encodeBase64 } from '../utils/base64.util';
 //import { environment } from '../../../environment/environment';
 
@@ -90,6 +90,23 @@ export class BaseApiService {
     }
   
     return this.http.delete<TResponse>(url, { headers });
+  }
+
+  getHeaders(url: string, options?: { headers?: HttpHeaders }): Observable<any> {
+    return this.http.get(url, options);
+  }
+
+  // public async getByIdModel(url: string, model: any): Promise<any> {
+  //   return await this.http.post<any>(url, model).pipe().toPromise();
+  // }
+
+  async getByIdModel(url: string, model: any): Promise<any> {
+    try {
+      return await firstValueFrom(this.http.post<any>(url, model));
+    } catch (error) {
+      console.error('HTTP Error:', error);
+      throw error; // Re-throw the error to be caught by the calling service
+    }
   }
   
 }

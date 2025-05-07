@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { InventoryThumbComponent } from '../inventory-thumb/inventory-thumb.component';
@@ -24,9 +24,8 @@ import { SparesService } from '../../services/spares.service';
 export class InventoryListComponent implements OnInit{
   tableViewEnabled: boolean = false; // default to Table View
   isTableView = true;
+  @Input() partNo: any;
 
-
-    masterService = inject(MastersService);
 
     SparesService = inject(SparesService)
   
@@ -65,6 +64,12 @@ export class InventoryListComponent implements OnInit{
     console.log('Spare Parts Catalogue clicked:');
     // Example: Open a new view or tab, maybe pass the data to a new component.
     this.router.navigate(['spares/inventory/catalogue']);
+  }
+
+  goToPartView(partNo: any){
+   this.router.navigate(['spares/inventory/loc5', partNo], {
+  });
+
   }
 
 

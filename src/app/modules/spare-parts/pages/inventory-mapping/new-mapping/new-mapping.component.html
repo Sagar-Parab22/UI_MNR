@@ -7,126 +7,111 @@
 
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Title -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <!-- Left: Title -->
     <h2 class="text-700-title">Add New Inventory Mapping</h2>
 
     <!-- Right: Toggle Button -->
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon
-        [nzType]="showForm ? 'up-circle' : 'down-circle'"
-        nzTheme="outline"
-        class="up-down-circle"
-      />
+      <nz-icon [nzType]="showForm ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle" />
     </button>
   </div>
 
   <!-- Form Grid -->
   <div *ngIf="showForm">
-    <div class="flex flex-row w-full">
-      <!-- Site -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Site</label>
-        <select class="textbox-180 text-400" disabled>
-          <option selected>FRLYNSC/Lyon</option>
-        </select>
+    <form [formGroup]="mappingForm" (ngSubmit)="onSubmit()">
+      <div class="flex flex-row w-full">
+        <!-- Site -->
+        <div class="w-[25%]">
+          <label class="text-400 block">Site</label>
+          <select class="textbox-180 text-400" formControlName="site">
+            <option selected>FRLYNSC/Lyon</option>
+          </select>
+        </div>
+
+        <!-- Operator -->
+        <div class="w-[25%]">
+          <label class="text-400 block">Operator</label>
+          <select class="textbox-180 text-400" formControlName="operator">
+            <option selected>MSK/MAERSKLINE</option>
+          </select>
+        </div>
       </div>
 
-      <!-- Operator -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Operator</label>
-        <select class="textbox-180 text-400">
-          <option selected>MSK/MAERSKLINE</option>
-        </select>
-      </div>
-    </div>
+      <div class="flex flex-row mt-2">
+        <!-- Part Code -->
+        <div class="w-[25%]">
+          <label class="text-400 block">Part Code</label>
+          <select class="textbox-180 text-400" formControlName="partCode">
+            <option>DDLH96</option>
+          </select>
+        </div>
 
-    <div class="flex flex-row mt-2">
-      <!-- Part Code -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Part Code</label>
-        <select class="textbox-180 text-400">
-          <option>DDLH96</option>
-        </select>
-      </div>
+        <!-- Part Description -->
+        <div class="w-[25%]">
+          <label class="text-400 block">Part Description</label>
+          <input type="text" value="Dry Door LH 9.6'MRP" class="textbox-180 text-400" formControlName="partDescription"
+            readonly />
+        </div>
 
-      <!-- Part Description -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Part Description</label>
-        <input
-          type="text"
-          value="Dry Door LH 9.6'MRP"
-          class="textbox-180 text-400"
-          readonly
-        />
-      </div>
+        <!-- Part Price -->
+        <div class="w-[25%]">
+          <label class="text-400 block">Part Price</label>
+          <input type="text" value="4.83" class="textbox-180 text-400" formControlName="partPrice" />
+        </div>
 
-      <!-- Part Price -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Part Price</label>
-        <input type="text" value="4.83" class="textbox-180 text-400" readonly />
+        <!-- Part Currency -->
+        <div class="w-[25%]">
+          <label class="text-400 block">Part Currency</label>
+          <input type="text" value="EUR/EURO" class="textbox-180 text-400" formControlName="partCurrency" readonly />
+        </div>
       </div>
 
-      <!-- Part Currency -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Part Currency</label>
-        <input
-          type="text"
-          value="EUR/EURO"
-          class="textbox-180 text-400"
-          readonly
-        />
+      <div class="flex flex-row mt-2">
+        <!-- Inventaire -->
+        <div class="w-[25%]">
+          <label class="text-400 block">Inventaire</label>
+          <select class="textbox-180 text-400" formControlName="inventaire">
+            <option selected>89900/565675567877</option>
+          </select>
+        </div>
       </div>
-    </div>
 
-    <div class="flex flex-row mt-2">
-      <!-- Inventaire -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Inventaire</label>
-        <select class="textbox-180 text-400">
-          <option selected>89900/565675567877</option>
-        </select>
+      <div class="overflow-x-auto mt-2">
+        <table class="min-w-full text-400 border border-border-grey">
+          <thead class="bg-bg-grey">
+            <tr>
+              <th class="border-r border-white px-2 py-2 text-left">Part Code</th>
+              <th class="border-r border-white px-2 py-2 text-left">
+                Cedex Code
+              </th>
+              <th class="border-r border-white px-2 py-2 text-left">Vendor</th>
+              <th class="border-r border-white px-2 py-2 text-left">
+                Buying Price
+              </th>
+              <th class="border-r border-white px-2 py-2 text-left">
+                Closing Quality
+              </th>
+              <th class="px-2 py-2 text-left">Currency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of tableData" class="border border-border-grey text-center">
+              <td class="px-2 py-2">{{ row.partCode }}</td>
+              <td class="px-2 py-2">{{ row.cedexCode }}</td>
+              <td class="px-2 py-2">{{ row.vendor }}</td>
+              <td class="px-2 py-2">{{ row.buyingPrice }}</td>
+              <td class="px-2 py-2">{{ row.closingQuality }}</td>
+              <td class="px-2 py-2">{{ row.currency }}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </div>
 
-    <!-- Table -->
-    <div class="overflow-x-auto mt-2">
-      <table class="min-w-full text-400 border border-border-grey">
-        <thead class="bg-bg-grey">
-          <tr>
-            <th class="border-r border-white px-2 py-2 text-left">Part Code</th>
-            <th class="border-r border-white px-2 py-2 text-left">
-              Cedex Code
-            </th>
-            <th class="border-r border-white px-2 py-2 text-left">Vendor</th>
-            <th class="border-r border-white px-2 py-2 text-left">
-              Buying Price
-            </th>
-            <th class="border-r border-white px-2 py-2 text-left">
-              Closing Quality
-            </th>
-            <th class="px-2 py-2 text-left">Currency</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="border border-border-grey text-center">
-            <td class="px-2 py-2">565675567877</td>
-            <td class="px-2 py-2">89900</td>
-            <td class="px-2 py-2">ARC</td>
-            <td class="px-2 py-2">10</td>
-            <td class="px-2 py-2">10</td>
-            <td class="px-2 py-2">USD/US Dollars</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Action Buttons -->
-    <div class="flex justify-between mt-4">
-      <button class="btn-cancel">Reset</button>
-      <button class="btn-add">Add</button>
-    </div>
+      <!-- Action Buttons -->
+      <div class="flex justify-between mt-4">
+        <button type="button" class="btn-cancel" (click)="resetForm()">Reset</button>
+        <button type="submit" class="btn-add">Add</button>
+      </div>
+    </form>
   </div>
-</div>

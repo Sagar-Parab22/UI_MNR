@@ -39,6 +39,7 @@ import {
   ModeCodeSetResponse,
 } from '../models/mode-code-set/modeCodeSet.interface';
 import { encodeBase64 } from '../../../shared/utils/base64.util';
+import { HttpHeaders } from '@angular/common/http';
 
 
 
@@ -52,6 +53,7 @@ export class MastersService {
   repairItemList: any[] = [];
   currencyList: any[] = [];
   currencyLists: any[] = [];
+  operatorList: any[] = [];
 
   viewDebit(): Observable<any> {
     throw new Error('Method not implemented.');
@@ -406,5 +408,33 @@ export class MastersService {
 
   viewStaff(): Observable<StaffResponse[]> {
     return this.baseApiService.get('http://localhost:3000/repairStaffData');
+  }
+
+  getOperatorList() {
+    debugger;
+    const headers = new HttpHeaders({
+      'SiteID': '4', // Send SiteID as a header
+      // Add other required headers here
+    });
+
+    this.baseApiService.getHeaders(API_URLS.EDI_CONFIG.EDI_CONFIG, { headers }).subscribe((response: any) => {
+      this.operatorList = response;
+    });
+  }
+
+  getByIdModel(methodName: any, obj: any) {
+    return this.baseApiService.getByIdModel(methodName, obj);
+  }
+
+  async fetchDataForSite() {
+    const siteId = '4';
+    try {
+      const data = await this.getByIdModel(API_URLS.EDI_CONFIG.EDI_CONFIG, siteId);
+      const test = data;
+      console.log('Data received:', test); // Consider logging or further processing the data
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      // Handle the error appropriately (e.g., display a user-friendly message)
+    }
   }
 }

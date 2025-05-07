@@ -1,66 +1,60 @@
-<form [formGroup]="vendorForm">
+
+
+
+
+
+<form [formGroup]="formArrayForm">
+  <div formArrayName="items">
+    <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
   <div class="border-b border-gray-300 mb-4">
-    <!-- First Row -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-      <!-- Vendor -->
       <div>
         <label class="text-400 block">Vendor</label>
-        <input type="text" formControlName="vendor" class="textbox-180" />
+        <input type="text" formControlName="Vendor" class="textbox-180" />
       </div>
-
-      <!-- Manufacturer Name -->
       <div>
         <label class="text-400 block">Manufacturer Name</label>
         <input
           type="text"
-          formControlName="manufacturerName"
+          formControlName="ManufacturerName"
           class="textbox-180"
         />
       </div>
-
-      <!-- Manufacturer Part No -->
       <div>
         <label class="text-400 block">Manufacturer Part No</label>
         <input
           type="text"
-          formControlName="manufacturerPartNo"
+          formControlName="ManufacturerPartNo"
           class="textbox-180"
         />
       </div>
-
-      <!-- Opening Quantity -->
       <div>
         <label class="text-400 block">Opening Quantity</label>
         <input
           type="text"
-          formControlName="openingQuantity"
+          formControlName="OpeningQuantity"
           class="textbox-180"
         />
       </div>
     </div>
-
-    <!-- Second Row -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-      <!-- Stock In Quantity -->
       <div>
         <label class="text-400 block">Stock In Quantity</label>
         <input
           type="text"
-          formControlName="stockInQuantity"
+          formControlName="StockInQuantity"
           class="bg-bg-grey textbox-180"
         />
       </div>
-
-      <!-- Buying Price -->
       <div>
         <label class="text-400 block">Buying Price</label>
-        <input type="text" formControlName="buyingPrice" class="textbox-180" />
+        <input type="text" formControlName="Price" class="textbox-180" />
       </div>
 
       <!-- Currency -->
       <div>
         <label class="text-400 block">Currency</label>
-        <select formControlName="currency" class="textbox-180 text-400">
+        <select formControlName="CurrencyID" class="textbox-180 text-400">
           <option value="">Select</option>
           <option value="USD">USD</option>
           <option value="INR">INR</option>
@@ -70,32 +64,39 @@
 
       <!-- Active Status & Add Vendor Button -->
       <div>
-        <label class="text-400 block">Active</label>
+        <!-- <label class="text-400 block">Active</label> -->
         <div class="flex gap-4 flex-wrap">
           <!-- Yes -->
-          <label class="flex items-center text-400 gap-1">
+          <!-- <label class="flex items-center text-400 gap-1">
             <input
               type="radio"
-              formControlName="isActive"
               [value]="true"
               checked
             />
             Yes
-          </label>
+          </label> -->
 
           <!-- No -->
-          <label class="flex items-center text-400 gap-1">
+          <!-- <label class="flex items-center text-400 gap-1">
             <input type="radio" formControlName="isActive" [value]="false" /> No
-          </label>
+          </label> -->
 
           <!-- Add Vendor Button -->
-          <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4">
+          <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="addItem()">
             + Add Vendor
+          </button>
+          <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="saveVendors()">
+            + Save Vendor
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <app-vendor-list></app-vendor-list>
+  <!-- <app-vendor-list></app-vendor-list> -->
+  </div>
+  </div>
 </form>
+
+
+

@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { SparesService } from '../../../services/spares.service';
 
 @Component({
   selector: 'app-inventory-file-list',
@@ -11,6 +12,9 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   styleUrl: './inventory-file-list.component.css',
 })
 export class InventoryFileListComponent {
+  SparesService = inject(SparesService)
+
+
   files = [
     {
       po: 4234,
