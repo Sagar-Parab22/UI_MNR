@@ -90,14 +90,13 @@ export class BaseApiService {
     headersObj: { [key: string]: string },
     id?: string | number
   ): Observable<TResponse> {
-    const headers = new HttpHeaders(headersObj);
-    console.log(headers.keys()); // confirm keys are present
-  
-    // Append encoded ID if provided
+    // Include ID in headers if provided
     if (id !== undefined && id !== null) {
-      const encodedId = encodeBase64(id.toString());
-      url = `${url}/${encodedId}`;
+      headersObj['ID'] = id.toString(); // you can rename 'ID' to match API requirement
     }
+  
+    const headers = new HttpHeaders(headersObj);
+    console.log('Headers:', headers.keys());
   
     return this.http.delete<TResponse>(url, { headers });
   }

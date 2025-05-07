@@ -213,16 +213,14 @@ export class MastersService {
   }
 
   deleteComponent(id?: string | number): Observable<ComponentResponse[]> {
-    
-    let headersObj: { [key: string]: string } = {};
-  debugger
+    const headersObj: { [key: string]: string } = {};
+  
     if (id !== undefined && id !== null) {
-      const encodedId = btoa(id.toString());
-      headersObj['ComponentIdEncode'] = encodedId;
+      headersObj['ComponentID'] = id.toString();
     }
   
     return this.baseApiService.deleteWithHeaders<ComponentResponse[]>(
-      API_URLS.COMPO_CODE.VIEW_COMPONENTS,
+      API_URLS.COMPO_CODE.LIST_COMPONENTS,
       headersObj
     );
   }
