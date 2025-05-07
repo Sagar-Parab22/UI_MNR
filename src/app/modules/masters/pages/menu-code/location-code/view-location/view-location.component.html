@@ -3,7 +3,7 @@
   <div class="text-400-breadcrumb mb-3">
     <a href="#" class="text-text-blue cursor-pointer">Location Code</a>
     <span class="mx-1 text-gray-500">&gt;&gt;</span>
-    <span>{{ locationData?.code }}</span>
+    <span>{{ locationData?.Code }}</span>
   </div>
 </div>
 
@@ -13,7 +13,7 @@
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
     <div class="flex items-center gap-2 py-2">
-      <h2 class="text-700-title">{{ locationData?.code }}</h2>
+      <h2 class="text-700-title">{{ locationData?.Code }}</h2>
       <a href="#" class="text-700-title text-text-blue underline">Edit</a>
     </div>
     <p class="text-400">
@@ -25,11 +25,11 @@
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Name</p>
-      <p class="text-700">{{ locationData?.name }}</p>
+      <p class="text-700">{{ locationData?.Name }}</p>
     </div>
     <div>
       <p class="text-400">Long Name</p>
-      <p class="text-700">{{ locationData?.longName }}</p>
+      <p class="text-700">{{ locationData?.LongName }}</p>
     </div>
     <div>
       <p class="text-400">Added By</p>
@@ -49,8 +49,8 @@
     </div> -->
     <div>
       <p class="text-400">Status</p>
-      <p class="text-700" [ngClass]="locationData?.isActive ? 'text-text-green' : 'text-text-red'">
-        {{ locationData?.isActive ? 'Active' : 'Inactive' }}
+      <p class="text-700" [ngClass]="locationData?.IsActive ? 'text-text-green' : 'text-text-red'">
+        {{ locationData?.IsActive ? 'Active' : 'Inactive' }}
       </p>
     </div>
   </div>

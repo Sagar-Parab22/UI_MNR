@@ -23,6 +23,16 @@ export class BaseApiService {
     return this.http.post<TResponse>(url, body, this.httpOptions);
   }
 
+  posts<TResponse>(
+    url: string,
+    body: any,
+    options?: { headers?: HttpHeaders } // Make options optional and specify headers
+  ): Observable<TResponse> {
+    const requestOptions = options ? { ...this.httpOptions, headers: options.headers } : this.httpOptions;
+    return this.http.post<TResponse>(url, body, requestOptions);
+  }
+  
+
   postFile<TRequest, TResponse>(
     url: string,
     body: TRequest

@@ -1,0 +1,66 @@
+<!-- multi-select-dropdown.component.html -->
+<div #dropdownElement class="multiselect-dropdown-container">
+  <div class="selected-items form-control" (click)="toggleDropdown()">
+    <i [ngClass]="isDropdownOpen ? 'fa fa-chevron-up' : 'fa fa-chevron-down'" class="angle-icon" aria-hidden="true"></i>
+    
+    @if (selectedOption.length === 0) {
+      <span class="placeholder">{{ placeholder }}</span>
+    }
+    
+    @for (item of displayedOptions; track item[optionKey]) {
+      <span class="selected-tag">
+        {{ item[optionValue] }}
+        <i (click)="$event.stopPropagation(); deselect(item[optionKey])" class="fa fa-times-circle-o" aria-hidden="true"></i>
+      </span>
+    }
+    
+    @if (remainingOptionsCount > 0) {
+      <span class="more-count">+{{ remainingOptionsCount }} more</span>
+    }
+  </div>
+  
+  @if (isDropdownOpen) {
+    <div class="dropdown-panel">
+      <div class="search-container">
+        <input 
+          type="search" 
+          class="form-control search-input" 
+          (input)="searchDropdown()"
+          [(ngModel)]="searchMultiText" 
+          [placeholder]="placeholder" 
+          value="" 
+        />
+      </div>
+      
+      @if (isListShow) {
+        <ul class="options-list">
+          @if (filteredOptions.length > 0) {
+            <!-- <li class="select-all-option" (click)="toggleAll()">
+              <div class="checkbox-container">
+                <input type="checkbox" [checked]="allChecked" />
+                <span>Select All</span>
+              </div>
+            </li> -->
+            
+            @for (option of filteredOptions; track option[optionKey]) {
+              <li class="option-item" (click)="toggleSelection(option)">
+                <div class="checkbox-container">
+                  <input type="checkbox" [checked]="isSelected(option)" />
+                  <span>{{ option[optionValue] }}</span>
+                </div>
+              </li>
+            }
+          } @else {
+            <li class="no-result">No record found</li>
+          }
+        </ul>
+      }
+      
+      @if (noresultFound) {
+        <div class="no-results-message">
+          No record found
+        </div>
+      }
+    </div>
+  }
+</div>

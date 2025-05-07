@@ -124,7 +124,7 @@ export const API_URLS = {
     LOCATION: 'LocationCode',
     VIEW_LOCATION: 'LocationCode/LocationIdEncode',
     REPAIR_CODDES:'LocationCode/GetRepairCodes',
-    COMPONENT_CODES:'LocationCode/GetComponentCodes'
+    COMPONENT_CODES:'LocationCode/GetComponentCodes',
   },
   CONTRACT: {
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',

@@ -51,10 +51,14 @@ export class MastersService {
   countryList: any[] = [];
   componentMapList: any[] = [];
   repairItemList: any[] = [];
+  componentIdsList: any[] = [];
   currencyList: any[] = [];
   currencyLists: any[] = [];
   operatorList: any[] = [];
   staffList: any[] = [];
+
+  SiteID = '4'
+  UserID = '4'
 
   viewDebit(): Observable<any> {
     throw new Error('Method not implemented.');
@@ -142,7 +146,11 @@ export class MastersService {
   }
 
   addLocation(locationBody: Location): Observable<LocationResponse> {
-    return this.baseApiService.post(API_URLS.LOC_CODE.LOCATION, locationBody);
+    const headers = new HttpHeaders({
+      'SiteID': this.SiteID,
+      'UserID': this.UserID
+    });
+    return this.baseApiService.posts(API_URLS.LOC_CODE.LOCATION, locationBody, {headers});
   }
 
   updateLocation(locationBody: Location): Observable<LocationResponse> {
@@ -167,6 +175,14 @@ export class MastersService {
         this.repairItemList = response;
       });
     }
+
+    getcomponentList() {
+      debugger
+      this.baseApiService.get(API_URLS.LOC_CODE.COMPONENT_CODES).subscribe(
+        (response: any) => {
+          this.componentIdsList = response
+        });
+      }
 
   getLocation(): Observable<LocationResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION,{

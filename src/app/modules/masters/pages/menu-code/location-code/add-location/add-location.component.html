@@ -64,31 +64,27 @@
             {{ item.name }}
           </option>
         </select> -->
-        <select formControlName="componentsIds" class="textbox-420 text-400">
-          <option value="">-- Select Components  --</option>
-          <option *ngFor="let components of masterService.componentMapList" [value]="components.ID">
-            {{ components.Name }}
-          </option>
-        </select>
+        <app-multi-select-dropdown 
+        formControlName="componentIds"
+        [placeholder]="'Select Repair Types'" 
+        optionKey="ID" 
+        optionValue="Code"
+        [options]="masterService.componentIdsList"
+        (optionChange)="repairTypeChanged($event)">
+      </app-multi-select-dropdown>
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Map this code with Repair item</label>
-        <!-- <select
-          class="textbox-420 text-400"
-          formControlName="repairItemMapping"
-        >
-          <option>Select</option>
-           <option *ngFor="let item of repairItemMappingList" [value]="item.code">
-            {{ item.name }}
-          </option>
-        </select> -->
+        <app-multi-select-dropdown 
+        formControlName="repairIds"
+        [placeholder]="'Select Repair Types'" 
+        optionKey="Id" 
+        optionValue="Description"
+        [options]="masterService.repairItemList"
+        (optionChange)="repairTypeChanged($event)">
+      </app-multi-select-dropdown>
 
-        <select formControlName="repairIds" class="textbox-420 text-400">
-          <option value="">-- Select Repair Items --</option>
-          <option *ngFor="let repairItems of masterService.repairItemList" [value]="repairItems.Id">
-            {{ repairItems.Description }}
-          </option>
-        </select>
+    
       </div>
     </div>
 
@@ -135,3 +131,5 @@
     </div>
   </div>
 </div>
+
+
