@@ -27,6 +27,10 @@ export class ListCurrencyComponent {
 
   canEditRow = true;
   canDeleteRow = true;
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_CURRENCY_COLUMNS;
   masterService = inject(MastersService);
@@ -37,15 +41,52 @@ export class ListCurrencyComponent {
     this.getCurrency();
   }
 
-  deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.currencyCode}?`
-    );
-    if (confirmDelete) {
-      // Implement delete logic here
-      console.log('Deleting row:', row);
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.currencyCode; // adjust if key is different
+    this.pendingDeleteId = row.ID;
+  }
+
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.masterService.deleteCurrency(this.pendingDeleteRow.ID).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+          this.getCurrency();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.clearDeletePrompt();
+        }
+      });
     }
   }
+
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
+  }
+
+  // deleteRow(row: any): void {
+  //   console.log('Deleting row:', row);
+  //   this.masterService.deleteCurrency(row.ID)
+  //     .subscribe({
+  //       next: (res) => {
+  //         console.log('Delete successful:', res);
+  //         this.getCurrency();
+  //       },
+  //       error: (err) => {
+  //         console.error('Delete failed:', err);
+  //       }
+  //     });
+  // }
 
   getCurrency() {
     this.currencyData$ = this.masterService.viewCurrency();

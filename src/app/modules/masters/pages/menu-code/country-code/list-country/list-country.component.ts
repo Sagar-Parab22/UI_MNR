@@ -25,7 +25,6 @@ import { PaginationComponent } from '../../../../../../shared/components/paginat
 export class ListCountryComponent {
   countryData$ = new Observable<any>();
 
-  canEditRow = true;
   canDeleteRow = true;
 
   columns: TableColumnSort[] = LIST_COUNTRY_COLUMNS;
@@ -37,19 +36,19 @@ export class ListCountryComponent {
     this.getCountry();
   }
 
-  editRow(row: any): void {
-    console.log('Editing row:', row);
-    // Your edit logic goes here
-  }
 
   deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.countryCode}?`
-    );
-    if (confirmDelete) {
-      // Implement delete logic here
-      console.log('Deleting row:', row);
-    }
+    console.log('Deleting row:', row);
+    this.masterService.deleteCountry(row.ID)
+      .subscribe({
+        next: (res) => {
+          console.log('Delete successful:', res);
+          this.getCountry();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+        }
+      });
   }
 
   getCountry() {

@@ -65,14 +65,14 @@ export class StaffListComponent {
     console.log('Editing row:', row);
     debugger
     this.router.navigate(['masters/repair-material/staff'], {
-      queryParams: { id: row.repairStaffId }
+      queryParams: { id: row.id }
     });
   }
 
   
   handleLinkClick(row: any): void {
     this.router.navigate(['masters/repair-material/staff/view'], {
-      queryParams: { id: row.repairStaffId }
+      queryParams: { id: row.id }
     });
   }
 

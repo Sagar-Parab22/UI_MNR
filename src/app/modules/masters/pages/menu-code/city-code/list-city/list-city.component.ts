@@ -54,13 +54,17 @@ export class ListCityComponent {
   }
 
   deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.cityCode}?`
-    );
-    if (confirmDelete) {
-      // Implement delete logic here
-      console.log('Deleting row:', row);
-    }
+    console.log('Deleting row:', row);
+    this.masterService.deleteCity(row.ID)
+      .subscribe({
+        next: (res) => {
+          console.log('Delete successful:', res);
+          this.getCity();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+        }
+      });
   }
 
   getCity() {

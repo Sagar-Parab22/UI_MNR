@@ -120,6 +120,19 @@ export class MastersService {
       });
     }
 
+    deleteCurrency(id?: string | number): Observable<CurrencyResponse[]> {
+      let headersObj: { [key: string]: string } = {};
+    debugger
+      if (id !== undefined && id !== null) {
+        const encodedId = btoa(id.toString());
+        headersObj['CurrencyID'] = encodedId;
+      }
+      return this.baseApiService.deleteWithHeaders<CurrencyResponse[]>(
+        API_URLS.CURRENCY.CURRENCY,
+        headersObj
+      );
+    }
+
   addCountry(countryBody: Country): Observable<CountryResponse> {
     return this.baseApiService.post(API_URLS.COUNTRY.COUNTRY, countryBody);
   }
@@ -135,6 +148,19 @@ export class MastersService {
       });
     }
 
+    deleteCountry(id?: string | number): Observable<CityResponse[]> {
+      let headersObj: { [key: string]: string } = {};
+    debugger
+      if (id !== undefined && id !== null) {
+        const encodedId = btoa(id.toString());
+        headersObj['CountryID'] = encodedId;
+      }
+      return this.baseApiService.deleteWithHeaders<CityResponse[]>(
+        API_URLS.COUNTRY.COUNTRY,
+        headersObj
+      );
+    }
+
   addCity(cityBody: City): Observable<CityResponse> {
     return this.baseApiService.put(API_URLS.CITY.CITY, cityBody);
   }
@@ -143,6 +169,19 @@ export class MastersService {
     return this.baseApiService.getWithHeaders(API_URLS.CITY.CITY, {
       ID: '0',
     });
+  }
+
+  deleteCity(id?: string | number): Observable<CityResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+  debugger
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['CityID'] = encodedId;
+    }
+    return this.baseApiService.deleteWithHeaders<CityResponse[]>(
+      API_URLS.CITY.CITY,
+      headersObj
+    );
   }
 
   addLocation(locationBody: Location): Observable<LocationResponse> {
@@ -213,10 +252,12 @@ export class MastersService {
   }
 
   deleteComponent(id?: string | number): Observable<ComponentResponse[]> {
-    const headersObj: { [key: string]: string } = {};
-  
+    
+    let headersObj: { [key: string]: string } = {};
+  debugger
     if (id !== undefined && id !== null) {
-      headersObj['ComponentID'] = id.toString();
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentId'] = encodedId;
     }
   
     return this.baseApiService.deleteWithHeaders<ComponentResponse[]>(

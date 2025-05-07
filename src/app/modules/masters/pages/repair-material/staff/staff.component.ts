@@ -43,7 +43,7 @@ export class StaffComponent {
 
 
     this.repairStaffForm = this.fb.group({
-      ID : [0],
+      Id : [0],
       Code: ['', Validators.required],
       IsActive: [true, Validators.required],
       Name: ['', Validators.required],

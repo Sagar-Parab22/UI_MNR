@@ -90,9 +90,9 @@ export class BaseApiService {
     headersObj: { [key: string]: string },
     id?: string | number
   ): Observable<TResponse> {
-    // Include ID in headers if provided
     if (id !== undefined && id !== null) {
-      headersObj['ID'] = id.toString(); // you can rename 'ID' to match API requirement
+      const encodedId = encodeBase64(id.toString());
+      headersObj['EncodedId'] = encodedId; // or use any specific header name like 'ComponentIdEncode'
     }
   
     const headers = new HttpHeaders(headersObj);

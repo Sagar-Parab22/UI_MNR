@@ -78,6 +78,14 @@
         </tr>
       </tbody>
     </table> -->
+    <div *ngIf="pendingDeleteRow" class="border border-red-500 bg-red-50 p-4 mb-4 flex justify-between items-center">
+      <span>Do you want to delete <strong>{{ pendingDeleteRow?.currencyCode }}</strong> Currency Code?</span>
+      <div class="flex gap-2">
+        <button class="bg-gray-300 px-3 py-1 rounded" (click)="confirmDelete()">Yes, Delete</button>
+        <button class="bg-blue-600 text-white px-3 py-1 rounded" (click)="cancelDelete()">No, Cancel</button>
+      </div>
+    </div>
+
     <app-sortable-table
       [data$]="currencyData$"
       [columns]="columns"
