@@ -53,6 +53,7 @@ export class AddGastoolComponent {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
 
     this.gasToolForm = this.fb.group({
+      ID:[0],
       Description: [''],
       Nsseries: [''],
       NPiece: ['All', Validators.required],
@@ -62,8 +63,8 @@ export class AddGastoolComponent {
       DateOfPurchase: [''],
       IsActive:[true],
       CrtByTokenID: [0],
-      mdByTokenID: [null],
-      mdDate: [null],
+      MdByTokenID: [null],
+      MdDate: [null],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });
 
@@ -127,6 +128,7 @@ export class AddGastoolComponent {
         this.isSubmitting = false;
         this.gasToolForm.reset();
         this.sharedService.setSuccessMessage('Gas Tool added successfully.');
+        this.masterService.viewGasTools();
       },
       error: (error) => {
         console.error('Error adding component:', error);
@@ -136,12 +138,14 @@ export class AddGastoolComponent {
     else{
       this.masterService.updateGasTools( this.gasToolForm.value).subscribe({
         next: (response) => {
-          
+          debugger
           console.log('Gas Tool updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.gasToolForm.reset();
+          this.masterService.viewGasTools();
           this.sharedService.setSuccessMessage('Gas Tool updated successfully.');
+          
         },
       })
     }
@@ -149,6 +153,6 @@ export class AddGastoolComponent {
 
   // Reset form fields
   onReset(): void {
-    this.gasToolForm.reset({ IsActive: 'yes' });
+    this.gasToolForm.reset({ IsActive: true });
   }
 }

@@ -66,8 +66,8 @@
         </select> -->
         <select formControlName="componentsIds" class="textbox-420 text-400">
           <option value="">-- Select Components  --</option>
-          <option *ngFor="let components of masterService.componentMapList" [value]="components.id">
-            {{ components.name }}
+          <option *ngFor="let components of masterService.componentMapList" [value]="components.ID">
+            {{ components.Name }}
           </option>
         </select>
       </div>
@@ -85,8 +85,8 @@
 
         <select formControlName="repairIds" class="textbox-420 text-400">
           <option value="">-- Select Repair Items --</option>
-          <option *ngFor="let repairItems of masterService.repairItemList" [value]="repairItems.id">
-            {{ repairItems.name }}
+          <option *ngFor="let repairItems of masterService.repairItemList" [value]="repairItems.Id">
+            {{ repairItems.Description }}
           </option>
         </select>
       </div>

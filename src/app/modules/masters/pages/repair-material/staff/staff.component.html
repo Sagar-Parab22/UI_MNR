@@ -69,14 +69,11 @@
           <!-- Column 3: Category  -->
           <div class="w-[25%]">
             <label class="text-400 block">Staff Category</label>
-            <select
-              class="textbox-180 w-40 text-400"
-              formControlName="categoryId"
-            >
-              <option value="">Select</option>
-              <option value="1">Technician</option>
-              <option value="2">Supervisor</option>
-              <option value="3">Manager</option>
+            <select formControlName="categoryId" class="textbox-180 text-400">
+              <option value="">-- Select Category --</option>
+              <option *ngFor="let category of masterService.staffList" [value]="category.Code">
+                {{ category.Name }}
+              </option>
             </select>
           </div>
 

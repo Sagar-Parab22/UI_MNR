@@ -66,6 +66,7 @@ export const API_URLS = {
   GAS_TOOLS: {
     GAS_TOOL: 'gas-tool', //{gasToolId}
     GAS_TOOLS: 'GasTools', //{gasToolId}, {gasToolId}/info
+    VIEW_GAS_TOOL:'GasTools/gasToolIdEncode/info',
   },
   HR_CODE: {},
   INV_MAP: {
@@ -94,9 +95,13 @@ export const API_URLS = {
   },
   REP_MAT_CD_COST: {
     REPAIR_MAT_COST: 'RepairMaterialCodeCosts', //{Id}
+    VIEW_REPAIR_MAT_COST: 'RepairMaterialCodeCosts/RepairMaterialID', //{Id}
+
   },
   REP_STAFF: {
     REPAIR_STAFF: 'RepairStaff', //{staffId}
+    VIEW_REPAIR_STAFF: 'RepairStaff/RepairStaffIdEncode', 
+    STAFF_CATEGORY: 'RepairStaff/GetMNRStaffCategory', 
   },
   RP_CODE: {
     REPAIR_CONTRACT: 'repair-contract', //{contractId}
@@ -118,6 +123,8 @@ export const API_URLS = {
   LOC_CODE: {
     LOCATION: 'LocationCode',
     VIEW_LOCATION: 'LocationCode/LocationIdEncode',
+    REPAIR_CODDES:'LocationCode/GetRepairCodes',
+    COMPONENT_CODES:'LocationCode/GetComponentCodes'
   },
   CONTRACT: {
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',

@@ -36,7 +36,7 @@ export class ModeCodeSetsComponent {
       modeRequired: ['', Validators.required],
       boxRequired: ['', Validators.required],
       partRequired: ['', Validators.required],
-      active: ['Yes', Validators.required],
+      active: [true, Validators.required],
     });
   }
 
@@ -46,7 +46,7 @@ export class ModeCodeSetsComponent {
 
   onReset(): void {
     this.repairForm.reset({
-      active: 'Yes',
+      active: true,
     });
   }
 

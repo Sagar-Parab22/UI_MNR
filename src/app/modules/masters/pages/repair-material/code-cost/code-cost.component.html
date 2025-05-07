@@ -35,6 +35,11 @@
               type="text"
               class="textbox-180 text-400"
               formControlName="Code"
+              [disabled]="operationType === 'Edit'"
+              [ngClass]="{
+                'btn-cancel': operationType === 'Edit',
+                'bg-white': operationType !== 'Edit'
+              }"
             />
           </div>
 
@@ -44,19 +49,17 @@
               type="text"
               class="textbox-180 text-400"
               formControlName="Name"
+              [disabled]="operationType === 'Edit'"
+              [ngClass]="{
+                'btn-cancel': operationType === 'Edit',
+                'bg-white': operationType !== 'Edit'
+              }"
             />
           </div>
 
           <div>
             <label class="block text-400">Repair Material Currency</label>
-            <!-- <select class="textbox-180 text-400" formControlName="Currency">
-              <option value="">Select</option>
-              <option value="USD">USD</option>
-              <option value="EUR">EUR</option>
-              <option value="INR">INR</option>
-            </select> -->
-
-            <select formControlName="CurrencyID" class="textbox-180 text-400">
+              <select formControlName="CurrencyID" class="textbox-180 text-400">
               <option value="">-- Select Currency --</option>
               <option *ngFor="let currency of masterService.currencyLists" [value]="currency.ID">
                 {{ currency.Name }}

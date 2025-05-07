@@ -36,11 +36,13 @@ export class StaffComponent {
       code: ['', Validators.required],
       isActive: [true, Validators.required],
       name: ['', Validators.required],
-      categoryId: ['3', Validators.required],
+      categoryId: [],
       skillLevel: ['', [Validators.required, Validators.min(1)]],
       siteId: [Number('4')],// change to siteId
       crtByTokenID: [Number('1234')],
     });
+
+    this.masterService.getRepairStaff()
   }
 
   toggleForm() {

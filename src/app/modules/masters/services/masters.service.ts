@@ -54,6 +54,7 @@ export class MastersService {
   currencyList: any[] = [];
   currencyLists: any[] = [];
   operatorList: any[] = [];
+  staffList: any[] = [];
 
   viewDebit(): Observable<any> {
     throw new Error('Method not implemented.');
@@ -78,14 +79,13 @@ export class MastersService {
 
   viewGasToolById(id?: string | number): Observable<GasToolsResponse[]> {
     let headersObj: { [key: string]: string } = {};
-  debugger
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['gasToolIdEncode'] = encodedId;
     }
   
     return this.baseApiService.getWithHeaders<GasToolsResponse[]>(
-      API_URLS.GAS_TOOLS.GAS_TOOLS,
+      API_URLS.GAS_TOOLS.VIEW_GAS_TOOL,
       headersObj
     );
   }
@@ -150,7 +150,7 @@ export class MastersService {
   }
 
   getMapList() {
-    this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION, {
+    this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.COMPONENT_CODES, {
       SiteID: '4'
     }).subscribe(
       (response: any) => {
@@ -160,7 +160,7 @@ export class MastersService {
     }
 
     getRepairItemList() {
-      this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION, {
+      this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.REPAIR_CODDES, {
         SiteID: '4'
       }).subscribe((response: any) => {
         
@@ -371,12 +371,13 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
   debugger
     if (id !== undefined && id !== null) {
-      const encodedId = btoa(id.toString());
-      headersObj['RepairMaterialCodeCostsIdEncode}'] = encodedId;
+      // const encodedId = btoa(id.toString());
+      headersObj['RepairMaterialID'] = `${id}`;
+      headersObj['SiteID'] = '4'; //TODO
     }
   
     return this.baseApiService.getWithHeaders<CodeCostResponse[]>(
-      API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,
+      API_URLS.REP_MAT_CD_COST.VIEW_REPAIR_MAT_COST,
       headersObj
     );
   }
@@ -437,4 +438,10 @@ export class MastersService {
       // Handle the error appropriately (e.g., display a user-friendly message)
     }
   }
+  getRepairStaff() {
+    this.baseApiService.get(API_URLS.REP_STAFF.STAFF_CATEGORY).subscribe(
+      (response: any) => {
+        this.staffList = response
+      });
+    }
 }

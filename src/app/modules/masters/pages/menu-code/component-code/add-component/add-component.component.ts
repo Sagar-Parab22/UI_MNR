@@ -117,6 +117,6 @@ export class AddComponentComponent {
   }
 
   onReset(): void {
-    this.componentForm.reset({ IsActive: 'yes' });
+    this.componentForm.reset({ IsActive: true});
   }
 }

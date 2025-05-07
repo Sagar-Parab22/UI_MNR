@@ -97,6 +97,7 @@ export class AddLocationComponent {
           this.isSubmitting = false;
           this.locationForm.reset();
           this.sharedService.setSuccessMessage('Location Code added successfully.');
+          this.masterService.getLocation();
         },
         error: (error) => {
           console.error('Error adding component:', error);

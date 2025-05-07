@@ -39,8 +39,9 @@ export class CodeCostComponent {
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
-
+    debugger
     this.repairForm = this.fb.group({
+      
       ID:[0],
       Code: ['', Validators.required],
       Name: ['', Validators.required],
@@ -55,7 +56,8 @@ export class CodeCostComponent {
     });
 
     this.route.queryParams.subscribe(params => {
-      this.codeCost = params['id'];
+      debugger;
+      this.codeCost = params['id']; 
       if(Number(this.codeCost) > 0 ){
         this.operationType = 'Edit';
         
@@ -83,7 +85,9 @@ export class CodeCostComponent {
   }
     
     onSubmit(): void {
-      if (this.repairForm.invalid) return;
+      if (this.repairForm.invalid) {
+        return;
+      };
   
       this.isSubmitting = true;
       if(this.operationType == 'Add'){
@@ -91,7 +95,7 @@ export class CodeCostComponent {
         .addCodeCost(this.repairForm.value)
         .subscribe({
           next: (response) => {
-            console.log('Location added successfully:', response);
+            console.log('Code Cost added successfully:', response);
             this.sharedService.triggerRefresh();
             this.isSubmitting = false;
             this.repairForm.reset();
@@ -103,9 +107,10 @@ export class CodeCostComponent {
           },
         })}
         else{
+          debugger
           this.masterService.updateCodeCost( this.repairForm.value).subscribe({
             next: (response) => {
-              
+              debugger
               console.log('Location updated successfully:', response);
               this.sharedService.triggerRefresh();
               this.isSubmitting = false;
@@ -118,7 +123,7 @@ export class CodeCostComponent {
 
   onReset(): void {
     this.repairForm.reset({
-      IsActive: 'Yes', // Default value for radio
+      IsActive: true, // Default value for radio
     });
   }
 }
