@@ -50,13 +50,13 @@ export class PartsContractComponent {
   initForm(): void {
     this.partForm = this.fb.group(
       {
-        contractCode: ['', Validators.required],
-        contractName: ['', Validators.required],
-        operatorId: ['1', Validators.required],
-        validFrom: ['', Validators.required],
-        validUntil: ['', Validators.required],
-        siteID: ['4'],
-        crtByTokenID: [Number('1234')],
+        ContractCode: ['', Validators.required],
+        ContractName: ['', Validators.required],
+        OperatorId: ['1', Validators.required],
+        ValidFrom: ['', Validators.required],
+        ValidUntil: ['', Validators.required],
+        SiteID: ['4'],
+        CrtByTokenID: [Number('1234')],
       },
       {
         validators: this.dateTimeRangeValidator,

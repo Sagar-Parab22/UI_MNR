@@ -330,7 +330,7 @@ export class MastersService {
     });
   }
 
-  addRepairContract(contractBody: Contract,file:any): Observable<ContractResponse> {
+  addRepairContract(contractBody:any,file:any): Observable<ContractResponse> {
 
     const formData = new FormData();
     //const ObjCodeContract = contractBody;
@@ -341,18 +341,17 @@ export class MastersService {
     formData.append('ObjCodeContract', JSON.stringify(contractBody));
     formData.append('file', file);
 
-
-    formData.forEach((value, key) => {
-      console.log(`${key}:`, value);  
-    });
+    for (const key in contractBody) {
+      if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
+        formData.append(key, contractBody[key].toString());
+      }
+    }
 
     return this.baseApiService.postFile(
-      API_URLS.CONTRACT.REPAIR_CONTRACT,
-      formData
-    );
+      API_URLS.CONTRACT.REPAIR_CONTRACT,formData );
   }
   
-  addPartsContract(contractBody: Contract,file:any): Observable<ContractResponse> {
+  addPartsContract(contractBody: any,file:any): Observable<ContractResponse> {
 
     const formData = new FormData();
     //const ObjCodeContract = contractBody;
@@ -363,9 +362,11 @@ export class MastersService {
     formData.append('objPartContract', JSON.stringify(contractBody));
     formData.append('files', file);
 
-    formData.forEach((value, key) => {
-      console.log(`${key}:`, value);  
-    });
+    for (const key in contractBody) {
+      if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
+        formData.append(key, contractBody[key].toString());
+      }
+    }
 
     return this.baseApiService.postFile(
       API_URLS.CONTRACT.PART_CONTRACT,
@@ -392,6 +393,13 @@ export class MastersService {
       API_URLS.CONTRACT.HOUR_CONTRACT,
       formData
     );
+  }
+
+  getCreditRows(): Observable<any[]> {
+    const headers = new HttpHeaders({
+      'ID': '-1' 
+    });
+    return this.baseApiService.getHeaders<any>(API_URLS.EDI_CONFIG.EDI_CONFIG, { headers });
   }
 
   viewContract(): Observable<ContractResponse[]> {

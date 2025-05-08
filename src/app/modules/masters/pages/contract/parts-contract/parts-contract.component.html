@@ -6,7 +6,7 @@
     >
     &gt;&gt;
     <span>New Parts Contract</span>
-  </div>
+  </div>  
 </div>
 
 <form [formGroup]="partForm" class="w-full border border-border-grey p-4 bg-white">
@@ -21,7 +21,7 @@
   <div class="flex flex-row py-2">
     <div class="w-[25%]">
       <label class="text-400 block">Contract Code</label>
-      <select class="textbox-180 w-[200px] text-400" formControlName="contractCode">
+      <select class="textbox-180 w-[200px] text-400" formControlName="ContractCode">
         <option>All</option>
         <option *ngFor="let item of contractCodeList" [value]="item.contractCode">{{item.contractName}}</option>
         <!-- <option [value]="2">Contract 2</option>
@@ -32,7 +32,7 @@
       <label class="text-400 block">Contract Name</label>
       <input
         type="text"
-        formControlName="contractName"
+        formControlName="ContractName"
         class="textbox-420 bg-bg-grey border border-btn-cancel-border"
         [disabled]="true"
         
@@ -44,7 +44,7 @@
         type="text"
         class="textbox-180 bg-bg-grey border border-btn-cancel-border"
         [disabled]="true"
-        formControlName="operatorId"
+        formControlName="OperatorId"
       />
     </div>
   </div>
@@ -60,7 +60,7 @@
         <input
           type="datetime-local"
           class="textbox-180 text-400"
-          formControlName="validFrom"
+          formControlName="ValidFrom"
         />
       </div>
       <div
@@ -82,13 +82,13 @@
         <input
           type="datetime-local"
           class="textbox-180 text-400"
-          formControlName="validUntil"
+          formControlName="ValidUntil"
         />
       </div>
       <div
         *ngIf="
-          partForm.get('validUntil')?.invalid &&
-          partForm.get('validUntil')?.touched
+          partForm.get('ValidUntil')?.invalid &&
+          partForm.get('ValidUntil')?.touched
         "
         class="text-text-red text-400 mt-1"
       >
@@ -100,7 +100,7 @@
   <!-- Date-Time Range Error -->
   <div
     *ngIf="partForm.errors?.['dateTimeRange'] &&
-            (partForm.get('ValidFrom')?.touched || partForm.get('validUntil')?.touched)"
+            (partForm.get('ValidFrom')?.touched || partForm.get('ValidUntil')?.touched)"
     class="text-text-red text-400 mt-1"
   >
     Contract end date/time must be after contract start date/time
@@ -114,6 +114,7 @@
         <input
           type="text"
           class="textbox-420"
+          formControlName="file"
           [value]="selectedFileName"
           readonly
         />

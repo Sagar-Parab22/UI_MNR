@@ -101,8 +101,8 @@ export class BaseApiService {
     return this.http.delete<TResponse>(url, { headers });
   }
 
-  getHeaders(url: string, options?: { headers?: HttpHeaders }): Observable<any> {
-    return this.http.get(url, options);
+  getHeaders<T>(url: string, options: { headers?: HttpHeaders }): Observable<T> {
+    return this.http.get<T>(url, options);
   }
 
   // public async getByIdModel(url: string, model: any): Promise<any> {

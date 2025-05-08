@@ -72,6 +72,6 @@ export class ModeCodeSetListComponent {
   }
 
   getModeCodeSet() {
-    this.modeCodeSetList$ = this.masterService.viewModeCodeSet();
+    // this.modeCodeSetList$ = this.masterService.viewModeCodeSet();
   }
 }

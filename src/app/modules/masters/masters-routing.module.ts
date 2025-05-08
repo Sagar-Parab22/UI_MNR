@@ -52,7 +52,7 @@ const routes: Routes = [
   { path: 'repair-material/staff', component: StaffComponent },
 
   { path: 'repair-material/staff/view', component: StaffViewComponent },
-  { path: 'location/add-location/:id', component: AddLocationComponent},
+  { path: 'location/add-location', component: AddLocationComponent},
   { path: 'location/add-component', component: LocationCodeComponent},
   { path: 'component/add-component', component: ComponentCodeComponent},
   { path: 'contract', component: ContractComponent },
