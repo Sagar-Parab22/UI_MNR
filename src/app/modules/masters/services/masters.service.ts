@@ -324,6 +324,17 @@ export class MastersService {
     });
   }
 
+  getOperatorList(siteId: string): void {
+    const headers = {
+      SiteID: siteId
+    };
+  
+    this.baseApiService.getWithHeaders(API_URLS.EDI_CONFIG.OPERATOR_EDI_CONFIG, headers)
+      .subscribe((response: any) => {
+        this.operatorList = response;
+      });
+  }
+
   addRepairContract(contractBody:any,file:any): Observable<ContractResponse> {
 
     const formData = new FormData();
@@ -488,16 +499,6 @@ export class MastersService {
       });
     }
 
-  getOperatorList() {
-    const headers = new HttpHeaders({
-      'SiteID': '4', // Send SiteID as a header
-      // Add other required headers here
-    });
-
-    this.baseApiService.getHeaders(API_URLS.EDI_CONFIG.EDI_CONFIG, { headers }).subscribe((response: any) => {
-      this.operatorList = response;
-    });
-  }
 
   getByIdModel(methodName: any, obj: any) {
     return this.baseApiService.getByIdModel(methodName, obj);

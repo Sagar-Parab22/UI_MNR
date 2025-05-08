@@ -32,6 +32,7 @@ export const API_URLS = {
   },
   EDI_CONFIG: {
     EDI_CONFIG: 'EDIConfiguration',
+    OPERATOR_EDI_CONFIG: 'EDIConfiguration/SiteID',
     OPERATOR_EDI: 'operator-edi',
   },
   EST_UNB_RES_QTY: {
