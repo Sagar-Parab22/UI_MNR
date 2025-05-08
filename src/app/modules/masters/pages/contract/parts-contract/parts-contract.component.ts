@@ -55,6 +55,7 @@ export class PartsContractComponent {
         OperatorId: ['1', Validators.required],
         ValidFrom: ['', Validators.required],
         ValidUntil: ['', Validators.required],
+        ContractCodeId: ['1'],
         SiteID: ['4'],
         CrtByTokenID: [Number('1234')],
       },

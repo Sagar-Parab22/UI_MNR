@@ -68,8 +68,6 @@ export class BaseApiService {
     id?: string | number
   ): Observable<TResponse> {
     const headers = new HttpHeaders(headersObj);
-    console.log(headers.keys()); // confirm keys are present
-
     // Append encoded ID if provided
     if (id !== undefined && id !== null) {
       const encodedId = encodeBase64(id.toString());
@@ -94,9 +92,7 @@ export class BaseApiService {
       const encodedId = encodeBase64(id.toString());
       headersObj['EncodedId'] = encodedId; // or use any specific header name like 'ComponentIdEncode'
     }
-  
     const headers = new HttpHeaders(headersObj);
-    console.log('Headers:', headers.keys());
   
     return this.http.delete<TResponse>(url, { headers });
   }
@@ -113,7 +109,6 @@ export class BaseApiService {
     try {
       return await firstValueFrom(this.http.post<any>(url, model));
     } catch (error) {
-      console.error('HTTP Error:', error);
       throw error; // Re-throw the error to be caught by the calling service
     }
   }

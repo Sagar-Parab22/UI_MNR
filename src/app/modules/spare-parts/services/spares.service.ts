@@ -22,7 +22,6 @@ export class SparesService {
   constructor(private http: HttpClient) {}
 
   getCredit(): Observable<CreditResponse[]> {
-    debugger
     // let headersObj: { [key: string]: string } = {
     //   'ID': '-1' 
     // };
@@ -84,7 +83,6 @@ export class SparesService {
   }
 
   getById(methodName: any, id: any) {
-    debugger
     this.baseApiService.getWithQuery(API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY, id).subscribe(
       (response: any) => {
         let test = response

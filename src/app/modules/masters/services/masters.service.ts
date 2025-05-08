@@ -122,7 +122,6 @@ export class MastersService {
 
     deleteCurrency(id?: string | number): Observable<CurrencyResponse[]> {
       let headersObj: { [key: string]: string } = {};
-    debugger
       if (id !== undefined && id !== null) {
         const encodedId = btoa(id.toString());
         headersObj['CurrencyID'] = encodedId;
@@ -150,7 +149,6 @@ export class MastersService {
 
     deleteCountry(id?: string | number): Observable<CityResponse[]> {
       let headersObj: { [key: string]: string } = {};
-    debugger
       if (id !== undefined && id !== null) {
         const encodedId = btoa(id.toString());
         headersObj['CountryID'] = encodedId;
@@ -173,7 +171,6 @@ export class MastersService {
 
   deleteCity(id?: string | number): Observable<CityResponse[]> {
     let headersObj: { [key: string]: string } = {};
-  debugger
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['CityID'] = encodedId;
@@ -216,7 +213,6 @@ export class MastersService {
     }
 
     getcomponentList() {
-      debugger
       this.baseApiService.get(API_URLS.LOC_CODE.COMPONENT_CODES).subscribe(
         (response: any) => {
           this.componentIdsList = response
@@ -254,7 +250,6 @@ export class MastersService {
   deleteComponent(id?: string | number): Observable<ComponentResponse[]> {
     
     let headersObj: { [key: string]: string } = {};
-  debugger
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['ComponentId'] = encodedId;
@@ -276,7 +271,6 @@ export class MastersService {
   viewComponentById(id?: string | number): Observable<ComponentResponse[]> {
     
     let headersObj: { [key: string]: string } = {};
-  debugger
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['ComponentIdEncode'] = encodedId;
@@ -432,7 +426,6 @@ export class MastersService {
 
   viewCodeCostById(id?: string | number): Observable<CodeCostResponse[]> {
     let headersObj: { [key: string]: string } = {};
-  debugger
     if (id !== undefined && id !== null) {
       // const encodedId = btoa(id.toString());
       headersObj['RepairMaterialID'] = `${id}`;
@@ -477,7 +470,6 @@ export class MastersService {
   viewStaffById(id?: string | number): Observable<StaffResponse[]> {
     
     let headersObj: { [key: string]: string } = {};
-  debugger
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['RepairStaffIdEnCode'] = encodedId;
@@ -497,7 +489,6 @@ export class MastersService {
     }
 
   getOperatorList() {
-    debugger;
     const headers = new HttpHeaders({
       'SiteID': '4', // Send SiteID as a header
       // Add other required headers here
