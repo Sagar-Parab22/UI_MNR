@@ -26,6 +26,7 @@ export class ListExchangeComponent {
   exchangeData$ = new Observable<any>();
 
   canDeleteRow = true;
+  
 
   columns: TableColumnSort[] = LIST_EXCHANGE_COLUMNS;
   masterService = inject(MastersService);
@@ -33,7 +34,7 @@ export class ListExchangeComponent {
   constructor() {}
 
   ngOnInit(): void {
-    this.getCity();
+    this.getExchange();
   }
 
   deleteRow(row: any): void {
@@ -46,7 +47,7 @@ export class ListExchangeComponent {
     }
   }
 
-  getCity() {
+  getExchange() {
     this.exchangeData$ = this.masterService.viewExchange();
   }
 }

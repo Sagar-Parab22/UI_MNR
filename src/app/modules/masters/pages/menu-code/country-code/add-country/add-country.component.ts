@@ -11,6 +11,7 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ListCountryComponent } from '../list-country/list-country.component';
 import { MastersService } from '../../../../services/masters.service';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-add-country',
@@ -30,11 +31,14 @@ export class AddCountryComponent {
   countryForm!: FormGroup;
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
+
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     this.countryForm = this.fb.group({
+      ID:[0],
       Code: ['', Validators.required],
       Name: ['', Validators.required],
       IsActive: [true],
@@ -42,6 +46,7 @@ export class AddCountryComponent {
       MdByTokenID: [null],
       MdDate: [null],
     });
+    
   }
 
   toggleForm(): void {
@@ -64,16 +69,18 @@ export class AddCountryComponent {
   onSubmit(): void {
     if (this.countryForm.valid) {
       this.masterService.addCountry(this.countryForm.value).subscribe({
-        next: (res: any) => {
-          console.log(res);
-        },
-        error: (err: any) => {
-          console.log(err);
+        next: (response) => {
+          console.log('Country added successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.countryForm.reset();
+          this.sharedService.setSuccessMessage('Country Code added successfully.');
         },
       });
     } else {
       console.log('Form is invalid');
     }
+    this.masterService.viewCountry();
   }
 
   onReset(): void {

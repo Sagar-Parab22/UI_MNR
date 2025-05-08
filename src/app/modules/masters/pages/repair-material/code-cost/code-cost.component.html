@@ -33,13 +33,11 @@
             <label class="block text-400">Repair Material Code</label>
             <input
               type="text"
+              maxlength="3"
               class="textbox-180 text-400"
               formControlName="Code"
-              [disabled]="operationType === 'Edit'"
-              [ngClass]="{
-                'btn-cancel': operationType === 'Edit',
-                'bg-white': operationType !== 'Edit'
-              }"
+              [readonly]="operationType === 'Edit'"
+              [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
             />
           </div>
 

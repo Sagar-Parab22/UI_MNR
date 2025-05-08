@@ -54,11 +54,11 @@ export class AddGastoolComponent {
 
     this.gasToolForm = this.fb.group({
       ID:[0],
-      Description: [''],
-      Nsseries: [''],
-      NPiece: ['All', Validators.required],
+      Description: ['', Validators.required],
+      Nsseries: ['', Validators.required],
+      NPiece: ['', Validators.required],
       RoleModel: ['', Validators.required],
-      Loud: [''],
+      Loud: ['', Validators.required],
       ControlDate: [''],
       DateOfPurchase: [''],
       IsActive:[true],

@@ -6,22 +6,30 @@
     <div class="text-700-title py-2">Operator & EDI Set-Up List</div>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Select Operator</label>
-      <select class="textbox-180 text-400 mb-0">
-        <option>MSK/Maerskline</option>
-      </select>
+  <form [formGroup]="operatorForm">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Select Operator</label>
+        <select formControlName="ID" class="textbox-180 text-400">
+          <option value="">-- Select Operator --</option>
+          <option *ngFor="let operator of masterService.operatorList" [value]="operator.ID">
+            {{ operator.OperatorName }}
+          </option>
+        </select>
+      </div>
+  
+      <!-- <div class="flex items-center gap-2">
+        <p class="text-400 mb-0">Operator Type</p>
+        <input type="text" class="bg-bg-grey textbox-180" formControlName="OperatorType" />
+      </div>
+  
+      <div class="flex items-center gap-2">
+        <p class="text-400 mb-0">Empty Pool</p>
+        <input type="text" class="bg-bg-grey textbox-180" formControlName="EmptyPool"  />
+      </div> -->
     </div>
-    <div class="flex items-center gap-2">
-      <p class="text-400 mb-0">Operator Type</p>
-      <input type="text" class="bg-bg-grey textbox-180" disabled />
-    </div>
-    <div class="flex items-center gap-2">
-      <p class="text-400 mb-0">Empty Pool</p>
-      <input type="text" class="bg-bg-grey textbox-180" disabled />
-    </div>
-  </div>
+  </form>
+  
 
   <!-- Settings Icon Placeholder -->
   <!-- <div
@@ -102,6 +110,7 @@
     </table> -->
 
     <app-sortable-table
+    
       [data$]="ediData$"
       [columns]="columns"
       [canEdit]="canEditRow"

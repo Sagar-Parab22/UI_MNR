@@ -110,13 +110,20 @@
         </tr>
       </tbody>
     </table> -->
-    <div
-    *ngIf="successMessage"
-    class="add relative flex items-center justify-between"
-  >
-    <span>{{ successMessage }} <a class="underline cursor-pointer" >View</a></span>
-    <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
-  </div>
+  <div
+*ngIf="successMessage"
+class="add relative flex items-center justify-between"
+>
+<span>{{ successMessage }} <a class="underline cursor-pointer" ></a></span>
+<button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
+</div>
+<div *ngIf="pendingDeleteRow" class="delete relative flex items-center justify-between">
+<span>Do you want to delete <strong>{{ pendingDeleteRow?.Code }}</strong> Currency Code?</span>
+<div class="flex gap-2">
+  <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">Yes, Delete</button>
+  <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">No, Cancel</button>
+</div>
+</div>
     <app-sortable-table
       [data$]="staffData$"
       [columns]="columns"

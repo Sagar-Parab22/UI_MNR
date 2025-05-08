@@ -29,7 +29,9 @@ module.exports = {
         "textbox-bg": "#FFFFFF",
         "textbox-border": "#D9D9D9",
         "add": "#DAF1B6",
+        "delete":"#FFF2F2",
         "add-border": "#52692E",
+        "add-delete": "#C30000",
       },
       fontFamily: {
         arial: ["Arial"],

@@ -22,6 +22,8 @@
           type="text"
           class="textbox-180 text-400"
           formControlName="Code"
+          [readonly]="operationType === 'Edit'"
+          [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
         />
         <div
           *ngIf="

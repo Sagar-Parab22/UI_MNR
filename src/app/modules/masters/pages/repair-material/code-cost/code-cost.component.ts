@@ -43,7 +43,7 @@ export class CodeCostComponent {
     this.repairForm = this.fb.group({
       
       ID:[0],
-      Code: ['', Validators.required],
+      Code: ['', Validators.required,Validators.maxLength(3)],
       Name: ['', Validators.required],
       CurrencyID: [],
       LongName: [''],
@@ -77,7 +77,9 @@ export class CodeCostComponent {
       }
     });
 
-    this.masterService.getCurrencyLists()
+    this.masterService.getCurrencyLists();
+    this.masterService.viewCodeCost();
+
   }
 
   toggleForm() {

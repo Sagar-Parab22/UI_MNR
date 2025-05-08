@@ -8,6 +8,7 @@ import { LIST_COUNTRY_COLUMNS } from '../../../../table-configs/list-country.col
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 import { PaginationComponent } from '../../../../../../shared/components/pagination/pagination.component';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-list-country',
@@ -26,29 +27,79 @@ export class ListCountryComponent {
   countryData$ = new Observable<any>();
 
   canDeleteRow = true;
+  successMessage: string | null = null;
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_COUNTRY_COLUMNS;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
 
   constructor() {}
 
   ngOnInit(): void {
-    this.getCountry();
+    this.sharedService.refresh$.subscribe(() => {
+      this.getCountry();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
 
-  deleteRow(row: any): void {
-    console.log('Deleting row:', row);
-    this.masterService.deleteCountry(row.ID)
-      .subscribe({
-        next: (res) => {
-          console.log('Delete successful:', res);
+  // deleteRow(row: any): void {
+  //   console.log('Deleting row:', row);
+  //   this.masterService.deleteCountry(row.ID)
+  //     .subscribe({
+  //       next: (res) => {
+  //         console.log('Delete successful:', res);
+  //         this.getCountry();
+  //       },
+  //       error: (err) => {
+  //         console.error('Delete failed:', err);
+  //       }
+  //     });
+  // }
+
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.Code; // adjust if key is different
+    this.pendingDeleteId = row.ID;
+  }
+  
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.masterService.deleteCountry(this.pendingDeleteRow.ID).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
           this.getCountry();
+          this.clearDeletePrompt();
         },
         error: (err) => {
           console.error('Delete failed:', err);
+          this.clearDeletePrompt();
         }
       });
+    }
+  }
+  
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+  
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+  
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
   }
 
   getCountry() {

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Observable } from 'rxjs';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
@@ -21,6 +21,7 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
     ReactiveFormsModule,
     SortIconComponent,
     SortableTableComponent,
+    ReactiveFormsModule
   ],
   templateUrl: './staff-list.component.html',
   styleUrl: './staff-list.component.css',
@@ -28,10 +29,14 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
 export class StaffListComponent {
   searchForm: FormGroup;
   staffData$ = new Observable<any>();
-
+  repairStaffForm: FormGroup;
   canEditRow = true;
   canDeleteRow = true; //(row: any) => row.canDelete === true;
   successMessage: string | null = null;
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_REPAIR_STAFF_COLUMNS;
   masterService = inject(MastersService);
@@ -44,6 +49,20 @@ export class StaffListComponent {
       searchTerm: [''],
       status: ['All'],
       recordsPerPage: [10],
+    });
+
+    this.repairStaffForm = this.fb.group({
+      Code: [
+        '',
+        [
+          Validators.required,
+          Validators.maxLength(5)
+        ]
+      ],
+      Name: ['', Validators.required],
+      CategoryId: ['', Validators.required],
+      SkillLevel: ['', Validators.required],
+      IsActive: [true] // or false, based on your logic
     });
 
     this.listenToFormChanges();
@@ -76,13 +95,37 @@ export class StaffListComponent {
     });
   }
 
-  deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.Code}?`
-    );
-    if (confirmDelete) {
-      //this.rows = this.rows.filter((r) => r !== row);
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.Code; // adjust if key is different
+    this.pendingDeleteId = row.id;
+  }
+  
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.id) {
+      this.masterService.deleteStaff(this.pendingDeleteRow.id).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
+          this.getStaffList();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.clearDeletePrompt();
+        }
+      });
     }
+  }
+  
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+  
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+  
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
   }
 
   private listenToFormChanges(): void {

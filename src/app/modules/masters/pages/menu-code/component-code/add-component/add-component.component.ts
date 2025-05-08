@@ -12,7 +12,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../../services/masters.service';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 import { getAuditFields } from '../../../../../../shared/utils/form.utils';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-add-component',
@@ -37,7 +37,7 @@ export class AddComponentComponent {
   componentId: string;
   operationType: string;
   componentData:any;
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder, private router:Router) { }
 
   ngOnInit(): void {
 
@@ -96,6 +96,7 @@ export class AddComponentComponent {
         this.isSubmitting = false;
         this.componentForm.reset();
         this.sharedService.setSuccessMessage('Component Code added successfully.');
+        this.router.navigate(['masters/component/add-component']);
       },
       error: (error) => {
         console.error('Error adding component:', error);
@@ -111,6 +112,8 @@ export class AddComponentComponent {
           this.isSubmitting = false;
           this.componentForm.reset();
           this.sharedService.setSuccessMessage('Component Code updated successfully.');
+         this.router.navigate(['masters/component/add-component']);
+
         },
       })
     }

@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../../services/masters.service';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-add-currency',
@@ -19,7 +20,9 @@ import { MastersService } from '../../../../services/masters.service';
 export class AddCurrencyComponent {
   showForm: boolean = true;
   currencyForm: FormGroup;
+  isSubmitting: boolean = false;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
 
   constructor(private fb: FormBuilder) {}
 
@@ -50,16 +53,18 @@ export class AddCurrencyComponent {
   onSubmit(): void {
     if (this.currencyForm.valid) {
       this.masterService.addCurrency(this.currencyForm.value).subscribe({
-        next: (res: any) => {
-          console.log(res);
-        },
-        error: (err: any) => {
-          console.log(err);
+        next: (response) => {
+          console.log('Currency added successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.currencyForm.reset();
+          this.sharedService.setSuccessMessage('Currency Code added successfully.');
         },
       });
     } else {
       console.log('Form is invalid');
     }
+    this.masterService.viewCurrency();
   }
 
   onReset(): void {

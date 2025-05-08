@@ -62,7 +62,7 @@
         type="button"
         class="btn-add"
         (click)="onSubmit()"
-        [disabled]="currencyForm.invalid"
+        [disabled]="currencyForm.invalid || isSubmitting"
       >
         Add
       </button>

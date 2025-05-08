@@ -28,12 +28,16 @@ export class CodeCostListComponent {
 
   canEditRow = true;
   canDeleteRow = true;
-  successMessage: string | null = null;
 
   columns: TableColumnSort[] = LIST_CODE_COST_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
-  sharedService = inject(SharedDataService);
+  sharedService = inject(SharedDataService); 
+successMessage: string | null = null;
+pendingDeleteCode: string | null = null;
+pendingDeleteId: string | number | null = null;
+pendingDeleteRow: any = null;
+deleteMessage: string | null = null;
 
   constructor(private router: Router) {}
 
@@ -66,13 +70,37 @@ export class CodeCostListComponent {
     });
   }
 
-  deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.contractCode}?`
-    );
-    if (confirmDelete) {
-      //this.rows = this.rows.filter((r) => r !== row);
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.Code; // adjust if key is different
+    this.pendingDeleteId = row.Id;
+  }
+  
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.Id) {
+      this.masterService.deleteCodeCost(this.pendingDeleteRow.Id).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
+          this.getCodeCost();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.clearDeletePrompt();
+        }
+      });
     }
+  }
+  
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+  
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+  
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
   }
 
   getCodeCost() {

@@ -30,11 +30,16 @@ export class ListCityComponent {
 
   canEditRow = true;
   canDeleteRow = true;
-  successMessage: string | null = null;
+
 
   columns: TableColumnSort[] = LIST_CITY_COLUMNS;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  successMessage: string | null = null;
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
 
   constructor() {}
 
@@ -53,18 +58,37 @@ export class ListCityComponent {
     });
   }
 
-  deleteRow(row: any): void {
-    console.log('Deleting row:', row);
-    this.masterService.deleteCity(row.ID)
-      .subscribe({
-        next: (res) => {
-          console.log('Delete successful:', res);
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.CountryId;
+    this.pendingDeleteId = row.ID;
+  }
+  
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.masterService.deleteCity(this.pendingDeleteRow.ID).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.CountryId} deleted successfully.`;
           this.getCity();
+          this.clearDeletePrompt();
         },
         error: (err) => {
           console.error('Delete failed:', err);
+          this.clearDeletePrompt();
         }
       });
+    }
+  }
+  
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+  
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+  
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
   }
 
   getCity() {

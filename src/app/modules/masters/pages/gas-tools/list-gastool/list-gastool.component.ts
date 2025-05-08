@@ -33,6 +33,10 @@ export class ListGastoolComponent {
   canEditRow = true;
   canDeleteRow = true;
   successMessage: string | null = null;
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
 
   columns: TableColumnSort[] = GAS_TOOLS_COLUMNS;
   rowActions = GAS_TOOLS_ROW_ACTIONS;
@@ -86,13 +90,46 @@ export class ListGastoolComponent {
   }
 
   // Delete action
-  deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.description}?`
-    );
-    if (confirmDelete) {
-      //this.rows = this.rows.filter((r) => r !== row);
+  // deleteRow(row: any): void {
+  //   const confirmDelete = confirm(
+  //     `Are you sure you want to delete ${row.description}?`
+  //   );
+  //   if (confirmDelete) {
+  //     //this.rows = this.rows.filter((r) => r !== row);
+  //   }
+  // }
+
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.Description;
+    this.pendingDeleteId = row.ID;
+  }
+  
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.masterService.deleteGasTools(this.pendingDeleteRow.ID).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.Description} deleted successfully.`;
+          this.getGasTools();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.clearDeletePrompt();
+        }
+      });
     }
+  }
+  
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+  
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+  
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
   }
 
 

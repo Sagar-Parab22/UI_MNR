@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Observable } from 'rxjs';
@@ -18,11 +18,14 @@ import { LIST_EDI_COLUMNS } from '../../../table-configs/list-edi.columns';
     CommonModule,
     SortIconComponent,
     SortableTableComponent,
+    ReactiveFormsModule 
   ],
   templateUrl: './list-edi.component.html',
   styleUrl: './list-edi.component.css',
 })
 export class ListEdiComponent {
+
+  operatorForm: FormGroup;
   ediData$ = new Observable<any>();
 
   canEditRow = true;
@@ -34,9 +37,21 @@ export class ListEdiComponent {
 
   constructor(private router: Router) {}
 
-  ngOnInit(): void {
-    this.getEdi();
-  }
+ ngOnInit(): void {
+  this.operatorForm = this.fb.group({
+    ID: ['']  // operator ID
+  });
+
+  this.masterService.getOperatorList('4'); // load operators
+
+  // this.operatorForm.get('ID')?.valueChanges.subscribe(id => {
+  //   if (id) {
+  //     this.getEdi(id);
+  //   } else {
+  //     this.ediData$ = new Observable<any>(); // clear data if no operator
+  //   }
+  // });
+}
 
   editRow(row: any): void {
     console.log('Editing row:', row);

@@ -71,6 +71,18 @@ export class MastersService {
     return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, objGasTools);
   }
 
+  deleteGasTools(id?: string | number): Observable<GasToolsResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['GasToolID'] = encodedId;
+    }
+    return this.baseApiService.deleteWithHeaders<GasToolsResponse[]>(
+      API_URLS.GAS_TOOLS.GAS_TOOLS,
+      headersObj
+    );
+  }
+
   updateGasTools(gastoolBody: GasTools): Observable<GasToolsResponse> {
     return this.baseApiService.put(API_URLS.GAS_TOOLS.GAS_TOOLS, gastoolBody);
   }
@@ -95,7 +107,6 @@ export class MastersService {
   }
 
   addCurrency(currencyBody: Currency): Observable<CurrencyResponse> {
-    console.log(currencyBody);
     return this.baseApiService.post(API_URLS.CURRENCY.CURRENCY, currencyBody);
   }
 
@@ -429,6 +440,21 @@ export class MastersService {
     );
   }
 
+  deleteCodeCost(id?: string | number): Observable<CodeCostResponse[]> {
+    
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentId'] = encodedId;
+    }
+  
+    return this.baseApiService.deleteWithHeaders<CodeCostResponse[]>(
+      API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,
+      headersObj
+    );
+  }
+
+
   viewCodeCost(): Observable<CodeCostResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,{
       SiteID: '4',
@@ -468,6 +494,18 @@ export class MastersService {
 
   addStaff(staffBody: Staff): Observable<StaffResponse> {
     return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
+  }
+
+  deleteStaff(id?: string | number): Observable<StaffResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['RepairStaffID'] = encodedId;
+    }
+    return this.baseApiService.deleteWithHeaders<StaffResponse[]>(
+      API_URLS.REP_STAFF.REPAIR_STAFF,
+      headersObj
+    );
   }
 
   updateStaff(staffBody: Staff): Observable<StaffResponse> {

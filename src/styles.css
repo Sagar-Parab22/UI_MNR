@@ -61,7 +61,11 @@
   }
 
   .add {
-    @apply w-[325px] p-[10px] border border-add-border bg-add text-400 ;
+    @apply p-[10px] border border-add-border bg-add text-400 ;
+  }
+
+  .delete {
+    @apply p-[10px] border border-add-border bg-add text-400 ;
   }
   
   

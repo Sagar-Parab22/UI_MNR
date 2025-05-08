@@ -31,8 +31,11 @@
               <label class="text-400 block">Repair Staff Code</label>
               <input
                 type="text"
+                maxlength="5"
                 class="textbox-180 text-400"
                 formControlName="Code"
+                [readonly]="operationType === 'Edit'"
+                [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
               />
             </div>
 

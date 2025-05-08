@@ -8,6 +8,7 @@ import { LIST_CURRENCY_COLUMNS } from '../../../../table-configs/list-currency.c
 import { PaginationComponent } from '../../../../../../shared/components/pagination/pagination.component';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-list-currency',
@@ -27,6 +28,7 @@ export class ListCurrencyComponent {
 
   canEditRow = true;
   canDeleteRow = true;
+  successMessage: string | null = null;
   pendingDeleteCode: string | null = null;
   pendingDeleteId: string | number | null = null;
   pendingDeleteRow: any = null;
@@ -34,15 +36,28 @@ export class ListCurrencyComponent {
 
   columns: TableColumnSort[] = LIST_CURRENCY_COLUMNS;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
 
   constructor() {}
 
   ngOnInit(): void {
-    this.getCurrency();
+    
+    this.sharedService.refresh$.subscribe(() => {
+      this.getCurrency();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
   promptDelete(row: any): void {
-    this.pendingDeleteCode = row.currencyCode; // adjust if key is different
+    this.pendingDeleteCode = row.Code; // adjust if key is different
     this.pendingDeleteId = row.ID;
   }
 
@@ -50,7 +65,7 @@ export class ListCurrencyComponent {
     if (this.pendingDeleteRow?.ID) {
       this.masterService.deleteCurrency(this.pendingDeleteRow.ID).subscribe({
         next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+          this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
           this.getCurrency();
           this.clearDeletePrompt();
         },
