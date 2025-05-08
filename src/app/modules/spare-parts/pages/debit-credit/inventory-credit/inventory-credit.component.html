@@ -51,7 +51,7 @@
     <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
-          <th class="border-r border-white px-2 py-2">Part Code1</th>
+          <th class="border-r border-white px-2 py-2">Part Code</th>
           <th class="border-r border-white px-2 py-2 w-[10%]">Part Name</th>
           <th class="border-r border-white px-2 py-2">Part Description</th>
           <th class="border-r border-white px-2 py-2">Cedex Code</th>
@@ -70,44 +70,44 @@
       </thead>
       <tbody>
         <tr
-          *ngFor="let row of SparesService.debitList; let i = index"
+          *ngFor="let row of rows; let i = index"
           class="border border-border-grey text-center"
         >
           <td class="px-2 py-2">
-            {{ row.partCode }}
+            {{ row.PartNo }}
           </td>
           <td class="px-2 py-2">
             {{ row.partName }}
           </td>
           <td class="px-2 py-2">
-            {{ row.partDescription }}
+            {{ row.PartDescription }}
           </td>
           <td class="px-2 py-2">
-            {{ row.cedexCode }}
+            {{ row.CedexCode }}
           </td>
           <td class="px-2 py-2">
-            {{ row.openingQty }}
+            {{ row.OpeningQuantity }}
           </td>
           <td class="px-2 py-2">
-            {{ row.stockInQty }}
+            {{ row.StockInQuantity }}
           </td>
           <td class="px-2 py-2">
-            {{ row.reservedQty }}
+            {{ row.ReservedQuantity }}
           </td>
           <td class="px-2 py-2">
-            {{ row.issuanceQty }}
+            {{ row.IssuanceQuantity }}
           </td>
           <td class="px-2 py-2">
-            {{ row.consumedQty }}
+            {{ row.ConsumedQuantity }}
           </td>
           <td class="px-2 py-2">
-            {{ row.availableQty }}
+            {{ row.AvailableQuantity }}
           </td>
           <td class="px-2 py-2">
-            {{ row.closingQty }}
+            {{ row.ClosingQuantity }}
           </td>
           <td class="px-2 py-2">
-            {{ row.totalCreditQty }}
+            {{ row.Quantity }}
           </td>
 
           <td class="px-2 py-2">

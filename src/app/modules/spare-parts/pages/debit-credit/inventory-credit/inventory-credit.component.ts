@@ -13,21 +13,28 @@ import { MastersService } from '../../../../masters/services/masters.service';
   styleUrl: './inventory-credit.component.css',
 })
 export class InventoryCreditComponent implements OnInit{
+  rows: any[] = [];
   editingIndex: number | null = null;
 
   SparesService = inject(SparesService)  
   // MastersService = inject(MastersService)  
-
-  constructor(public MastersService : MastersService){
-    
-  }
-
+  constructor(private sparesService: SparesService) {}
+  // ngOnInit(): void {
+  //   this.SparesService.getCredit1();
+  //   this.MastersService.viewComponent()
+  // }
 
   ngOnInit(): void {
-    this.SparesService.getCredit1();
-    this.MastersService.viewComponent()
+    this.loadCreditData();
   }
 
+  loadCreditData(): void {
+    this.sparesService.getCreditList().subscribe(
+      (data: any[]) => {
+        this.rows = data;
+      },
+    );
+  }
   
   editRow(index: number): void {
     this.editingIndex = index;
@@ -42,5 +49,5 @@ export class InventoryCreditComponent implements OnInit{
     this.editingIndex = null;
   }
 
-
 }
+ 

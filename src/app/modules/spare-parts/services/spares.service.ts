@@ -110,6 +110,14 @@ export class SparesService {
     return this.http.get<any>(`${API_URLS.SPAREPARTS_INVENTORY}/${id}`);
   }
 
-
+  getCreditList(): Observable<any[]> {
+    const headers = { 'ID': '-1' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.CREDIT_LIST, { headers });
+  }
+  
+  getDebitList(): Observable<any[]> {
+    const headers = { 'ID': '-1' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.DEBIT_LIST, { headers });
+  }
 
 }

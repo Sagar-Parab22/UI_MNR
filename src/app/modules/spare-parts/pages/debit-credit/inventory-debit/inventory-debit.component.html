@@ -73,43 +73,42 @@
           *ngFor="let row of rows; let i = index"
           class="border border-border-grey text-center"
         >
-          <td class="px-2 py-2">
-            {{ row.partCode }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.partName }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.partDescription }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.cedexCode }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.openingQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.stockInQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.reservedQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.issuanceQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.consumedQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.availableQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.closingQty }}
-          </td>
-          <td class="px-2 py-2">
-            {{ row.totalDebitQty }}
-          </td>
-
+        <td class="px-2 py-2">
+          {{ row.PartNo }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.partName }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.PartDescription }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.CedexCode }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.OpeningQuantity }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.StockInQuantity }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.ReservedQuantity }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.IssuanceQuantity }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.ConsumedQuantity }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.AvailableQuantity }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.ClosingQuantity }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.Quantity }}
+        </td>
           <td class="px-2 py-2">
             <input
               *ngIf="editingIndex === i"
