@@ -42,4 +42,11 @@ export class ViewContainerListComponent {
   addNewContainer() {
     this.router.navigate(['/container/add']);
   }
+
+  handleLinkClick(row: any): void {
+    debugger
+    this.router.navigate(['container/view/:id'], {
+      queryParams: { id: row.ID }
+    });
+  }
 }

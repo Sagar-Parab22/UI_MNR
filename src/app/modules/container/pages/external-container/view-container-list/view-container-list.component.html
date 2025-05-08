@@ -66,7 +66,7 @@
     </thead>
     <tbody>
       <tr *ngFor="let row of containerList" class="even:bg-[#DEFAFF]">
-        <td class="px-4 py-2 text-text-blue cursor-pointer underline">
+        <td class="px-4 py-2 text-text-blue cursor-pointer underline" (click)="handleLinkClick($event)">
           {{ row.containerNo }}
         </td>
         <td class="px-4 py-2">{{ row.operator }}</td>
