@@ -150,12 +150,7 @@ export const API_URLS = {
 
   SPAREPARTS_INVENTORY: {
     GETSTCOKINVENTORY: 'StockInventory',
-  
-
-    SPAREPARTS_INVENTORY: {
-
-      ADDSTCOKINVENTORY: 'StockInventory/SparePartSave',
-    }
+    ADDSTCOKINVENTORY: 'StockInventory/SparePartSave',
 },
 
 SPAREPARTS_INVENTORY_FILES: {

@@ -28,6 +28,7 @@ import { Edi, EdiResponse } from '../models/edi/edi.interface';
 import {
   Contract,
   ContractResponse,
+  HourContractUpdateRequest,
 } from '../models/contract/list-contract.interface';
 import {
   CodeCost,
@@ -390,7 +391,7 @@ export class MastersService {
     );
   }
 
-  addHourContract(contractBody: Contract,file:any): Observable<ContractResponse> {
+  addHourContract(contractBody: any,file:any): Observable<HourContractUpdateRequest> {
 
     const formData = new FormData();
     //const ObjCodeContract = contractBody;
@@ -401,14 +402,15 @@ export class MastersService {
     formData.append('objHRContract', JSON.stringify(contractBody));
     formData.append('files', file);
 
-    formData.forEach((value, key) => {
-      console.log(`${key}:`, value);  
-    });
+    for (const key in contractBody) {
+      if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
+        formData.append(key, contractBody[key].toString());
+      }
+    }
+
 
     return this.baseApiService.postFile(
-      API_URLS.CONTRACT.HOUR_CONTRACT,
-      formData
-    );
+      API_URLS.CONTRACT.HOUR_CONTRACT,formData);
   }
 
   getCreditRows(): Observable<any[]> {

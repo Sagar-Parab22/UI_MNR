@@ -58,6 +58,7 @@ export class PartsContractComponent {
         ContractCodeId: ['1'],
         SiteID: ['4'],
         CrtByTokenID: [Number('1234')],
+        files: ['']
       },
       {
         validators: this.dateTimeRangeValidator,

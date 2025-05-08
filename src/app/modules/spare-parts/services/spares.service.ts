@@ -94,7 +94,7 @@ export class SparesService {
   }
 
   sendInventoryData(data: CombinedData): Observable<CombinedData> {
-    return this.http.post<CombinedData>(`${API_URLS.SPAREPARTS_INVENTORY}`, data);
+    return this.http.post<CombinedData>(`${API_URLS.SPAREPARTS_INVENTORY.ADDSTCOKINVENTORY}`, data);
   }
 
   //////////////////////// Spare Parts inventory Files //////////

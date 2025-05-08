@@ -70,7 +70,7 @@ export class AddLocationComponent {
         if(Number(this.locationId) > 0 ){
           this.operationType = 'Edit';
           
-          this.masterService.viewComponentById(this.locationId).subscribe(
+          this.masterService.viewLocationById(this.locationId).subscribe(
             (data: any) => {
               this.locationData = data[0];
               this.locationForm.patchValue(data[0]);
@@ -99,9 +99,7 @@ export class AddLocationComponent {
     if (this.locationForm.invalid) {
       return;
     }
-
     this.isSubmitting = true;
-
     console.log('Form Data:', this.locationForm.value);
     if(this.operationType == 'Add'){
     this.masterService.addLocation(this.locationForm.value).subscribe({

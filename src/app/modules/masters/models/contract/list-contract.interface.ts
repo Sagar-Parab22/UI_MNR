@@ -21,3 +21,15 @@ export interface ContractResponse {
   mdByTokenID: number;
   mdDate: string;
 }
+
+export interface HourContractUpdateRequest {
+  ContractCode: string;
+  ContractName: string;
+  OperatorId: number;
+  ValidFrom: string;
+  ValidUntil: string;
+  ContractCodeId: number;
+  SiteID: number;
+  CrtByTokenID: string;
+}
+

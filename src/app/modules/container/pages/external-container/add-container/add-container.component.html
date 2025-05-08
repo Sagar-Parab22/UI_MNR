@@ -11,109 +11,165 @@
   Add New Container
 </h2>
 
-<!-- Form Container -->
 <div class="border border-border-grey p-2 mt-4">
-  <form class="grid grid-cols-4 gap-4 p-2">
+  <form [formGroup]="containerForm" class="grid grid-cols-4 gap-4 p-2">
     <!-- Row 1 -->
     <div>
       <label class="block text-400">Operator Code/Name</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="operatorCode" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of operatorOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('operatorCode')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Container Number/ID</label>
-      <input type="text" class="textbox-180 text-400" />
+      <input type="text" formControlName="containerNumber" class="textbox-180 text-400" />
     </div>
     <div>
       <label class="block text-400">Container ISO Size/Type</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="containerIsoSize" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of containerSizeOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('containerIsoSize')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Depot Size/Type</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="depotSize" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of depotSizeOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('depotSize')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
 
     <!-- Row 2 -->
     <div>
       <label class="block text-400">Quality Code</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="qualityCode" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of qualityCodeOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('qualityCode')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Condition Code</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="conditionCode" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of conditionCodeOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('conditionCode')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Physical Inflow Date & Time</label>
-      <input type="date" class="textbox-180 text-400 text-text-grey" />
+      <input type="date" formControlName="inflowDate" class="textbox-180 text-400 text-text-grey" />
+      <div *ngIf="isFieldInvalid('inflowDate')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">CSC Plate Number</label>
-      <input type="text" class="textbox-180 text-400" />
+      <input type="text" formControlName="cscPlateNumber" class="textbox-180 text-400" />
+      <div *ngIf="isFieldInvalid('cscPlateNumber')" class="text-red-500 text-sm mt-1">
+        Invalid format
+      </div>
     </div>
 
     <!-- Row 3 -->
     <div>
       <label class="block text-400">Year of Manufacture</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="yearOfManufacture" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of yearOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('yearOfManufacture')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Container Payload (Kgs)</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="containerPayload" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of payloadOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('containerPayload')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Container Tare Weight (kgs)</label>
-      <input type="text" class="textbox-180 text-400" />
+      <input type="text" formControlName="containerTareWeight" class="textbox-180 text-400" />
+      <div *ngIf="isFieldInvalid('containerTareWeight')" class="text-red-500 text-sm mt-1">
+        Valid number required
+      </div>
     </div>
     <div>
       <label class="block text-400">ACEP Number</label>
-      <input type="text" class="textbox-180 text-400" />
+      <input type="text" formControlName="acepNumber" class="textbox-180 text-400" />
+      <div *ngIf="isFieldInvalid('acepNumber')" class="text-red-500 text-sm mt-1">
+        Invalid format
+      </div>
     </div>
 
     <!-- Row 4 -->
     <div>
       <label class="block text-400">Transporter Name</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="transporterName" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of transporterOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('transporterName')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Truck Number</label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
+      <select formControlName="truckNumber" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of truckOptions" [value]="option">{{ option }}</option>
       </select>
+      <div *ngIf="isFieldInvalid('truckNumber')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
       <label class="block text-400">Driver Name</label>
-      <input type="text" class="textbox-180 text-400" />
+      <input type="text" formControlName="driverName" class="textbox-180 text-400" />
+      <div *ngIf="isFieldInvalid('driverName')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
     <div>
-      <label class="block text-400">Driver’s Licence Number</label>
-      <input type="text" class="textbox-180 text-400" />
+      <label class="block text-400">Driver's Licence Number</label>
+      <input type="text" formControlName="driverLicenceNumber" class="textbox-180 text-400" />
+      <div *ngIf="isFieldInvalid('driverLicenceNumber')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
 
     <!-- Row 5 -->
     <div class="col-span-4">
-      <label class="block text-400">Driver’s Contact Number</label>
-      <input type="text" class="textbox-180 text-400" />
+      <label class="block text-400">Driver's Contact Number</label>
+      <input type="text" formControlName="driverContactNumber" class="textbox-180 text-400" />
+      <div *ngIf="isFieldInvalid('driverContactNumber')" class="text-red-500 text-sm mt-1">
+        Valid phone number required
+      </div>
     </div>
   </form>
 
   <!-- Buttons -->
   <div class="flex justify-end gap-2 mt-4">
-    <button class="btn-cancel">Cancel</button>
-    <button class="btn-add">Add</button>
+    <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+    <button class="btn-add" (click)="onSubmit()">Add</button>
   </div>
 </div>
