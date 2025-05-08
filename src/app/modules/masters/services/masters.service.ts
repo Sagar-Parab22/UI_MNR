@@ -445,7 +445,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['ComponentId'] = encodedId;
+      headersObj['RepairMaterialID'] = encodedId;
     }
   
     return this.baseApiService.deleteWithHeaders<CodeCostResponse[]>(
@@ -488,8 +488,29 @@ export class MastersService {
     );
   }
 
+  updateModeCodeSet(modeCodeSetBody: ModeCodeSet): Observable<ModeCodeSetResponse> {
+    return this.baseApiService.put(API_URLS.INV_MAP.REPAIR_MODE, modeCodeSetBody);
+  }
+
   viewModeCodeSet(): Observable<ModeCodeSetResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/modeCodeSetData');
+    return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.LIST_REPAIR_MODE,{
+      RepairSetID: '0',
+      SiteID: '4',
+    });
+  }
+
+  viewModeCodeSetById(id?: string | number): Observable<ModeCodeSetResponse[]> {
+    
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentIdEncode'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<ModeCodeSetResponse[]>(
+      API_URLS.INV_MAP.REPAIR_MODE,
+      headersObj
+    );
   }
 
   addStaff(staffBody: Staff): Observable<StaffResponse> {

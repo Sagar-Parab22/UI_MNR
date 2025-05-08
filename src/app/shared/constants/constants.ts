@@ -81,6 +81,8 @@ export const API_URLS = {
     SPARE_PARTS_MAP: 'spare-part/mapping',
     SPARE_PARTS_STOCK_UPDT: 'spare-part/stock-update',
     REPAIR_MODE: 'repair-mode',
+    LIST_REPAIR_MODE: 'RepairModeCode/GetRepairSetList',
+
     STOCK_UPLOAD: 'stock-upload',
   },
 

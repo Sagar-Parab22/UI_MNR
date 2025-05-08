@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AddModeCodeComponent } from './add-mode-code/add-mode-code.component';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import {
@@ -9,6 +9,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { ModeCodeSetListComponent } from './mode-code-set-list/mode-code-set-list.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { MastersService } from '../../../services/masters.service';
+import { getAuditFields } from '../../../../../shared/utils/form.utils';
 
 @Component({
   selector: 'app-mode-code-sets',
@@ -26,17 +30,49 @@ export class ModeCodeSetsComponent {
   repairForm!: FormGroup;
   isPanelOpen = true;
   isSubmitting = false;
+  masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
+  route = inject(ActivatedRoute);
+  codeSetId: string;
+  operationType: string;
+  codeSetData:any;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private router:Router) { }
+
 
   ngOnInit(): void {
+    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+
     this.repairForm = this.fb.group({
-      materialCode: ['', Validators.required],
-      materialName: ['', Validators.required],
-      modeRequired: ['', Validators.required],
-      boxRequired: ['', Validators.required],
-      partRequired: ['', Validators.required],
-      active: [true, Validators.required],
+      ID:0,
+      Code: ['', Validators.required],
+      Name: ['', Validators.required],
+      IsMode: [true, Validators.required],
+      IsBoxUnitReq: [true, Validators.required],
+      IspartReq: [true, Validators.required],
+      IsActive: [true, Validators.required],
+      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+    });
+
+    this.route.queryParams.subscribe(params => {
+      this.codeSetId = params['id'];
+      if(Number(this.codeSetId) > 0 ){
+        this.operationType = 'Edit';
+        
+        this.masterService.viewModeCodeSetById(this.codeSetId).subscribe(
+          (data: any) => {
+            this.codeSetData = data[0];
+            this.repairForm.patchValue(data[0]);
+            console.log(this.codeSetData);
+          },
+          (error) => {
+            console.error('Error fetching component data:', error);
+          }
+        );
+      }
+      else{
+        this.operationType = 'Add';
+      }
     });
   }
 
@@ -44,19 +80,45 @@ export class ModeCodeSetsComponent {
     this.isPanelOpen = !this.isPanelOpen;
   }
 
+  onSubmit(): void {
+    if (this.repairForm.invalid) {
+      return;
+    }
+    this.isSubmitting = true;
+    console.log('Form Data:', this.repairForm.value);
+    if(this.operationType == 'Add'){
+    this.masterService.addModeCodeSet(this.repairForm.value).subscribe({
+      next: (response) => {
+        console.log('Mode Code Set added successfully:', response);
+        this.sharedService.triggerRefresh();
+        this.isSubmitting = false;
+        this.repairForm.reset();
+        this.sharedService.setSuccessMessage('Mode Code Set Code added successfully.');
+        this.router.navigate(['masters/repair-material/mode-code-sets/add-component']);
+      },
+      error: (error) => {
+        console.error('Error adding Mode Code Set:', error);
+        this.isSubmitting = false;
+      },
+    })}
+    else{
+      this.masterService.updateModeCodeSet( this.repairForm.value).subscribe({
+        next: (response) => {
+          
+          console.log('Mode Code Set updated successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.repairForm.reset();
+          this.sharedService.setSuccessMessage('Mode Code Set updated successfully.');
+         this.router.navigate(['masters/repair-material/mode-code-sets/add-component']);
+
+        },
+      })
+    }
+  }
   onReset(): void {
     this.repairForm.reset({
       active: true,
     });
-  }
-
-  onSubmit(): void {
-    if (this.repairForm.valid) {
-      this.isSubmitting = true;
-      const formData = this.repairForm.value;
-      console.log('Submitted:', formData);
-      // Handle API call or logic here
-      this.isSubmitting = false;
-    }
   }
 }

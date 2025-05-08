@@ -33,6 +33,7 @@ import { ComponentCodeComponent } from './pages/menu-code/component-code/compone
 import { LocationCodeComponent } from './pages/menu-code/location-code/location-code.component';
 import { CodeCostComponent } from './pages/repair-material/code-cost/code-cost.component';
 import { StaffComponent } from './pages/repair-material/staff/staff.component';
+import { ModeCodeSetsComponent } from './pages/repair-material/mode-code-sets/mode-code-sets.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'menu-code', pathMatch: 'full'  },
@@ -46,11 +47,14 @@ const routes: Routes = [
     component: CodeCostComponent,
   },
   {
-    path: 'repair-material/mode-code-sets/view/:id',
+    path: 'repair-material/mode-code-sets/add-component',
+    component: ModeCodeSetsComponent,
+  },
+  {
+    path: 'repair-material/mode-code-sets/view',
     component: ModeCodeSetsViewComponent,
   },
   { path: 'repair-material/staff', component: StaffComponent },
-
   { path: 'repair-material/staff/view', component: StaffViewComponent },
   { path: 'location/add-location', component: AddLocationComponent},
   { path: 'location/add-component', component: LocationCodeComponent},

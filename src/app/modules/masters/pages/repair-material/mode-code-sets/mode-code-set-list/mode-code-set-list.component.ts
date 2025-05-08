@@ -9,6 +9,7 @@ import { MODE_CODE_SET_COLUMNS } from '../../../../table-configs/mode-code-set.c
 import { Router } from '@angular/router';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
+import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-mode-code-set-list',
@@ -28,12 +29,17 @@ export class ModeCodeSetListComponent {
   modeCodeSetList$ = new Observable<any>();
 
   canEditRow = true;
-  canDeleteRow = true; //(row: any) => row.canDelete === true;
+  canDeleteRow = true; 
+  successMessage: string | null = null;
 
   columns: TableColumnSort[] = MODE_CODE_SET_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
-
+  sharedService = inject(SharedDataService);
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -44,26 +50,66 @@ export class ModeCodeSetListComponent {
     });
 
     this.listenToFormChanges();
-    this.getModeCodeSet();
+
+    this.sharedService.refresh$.subscribe(() => {
+      this.getModeCodeSet();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
-  handleLinkClick(id: string): void {
-    this.router.navigate(['masters/repair-material/mode-code-sets/view/:id']);
+  handleLinkClick(row: any): void {
+    this.router.navigate(['masters/repair-material/mode-code-sets/view'],{
+      queryParams: { id: row.ID }
+    });
   }
 
   editRow(row: any): void {
     console.log('Editing row:', row);
-    // Your edit logic goes here
+    this.router.navigate(['masters/repair-material/mode-code-sets/add-component'], {
+      queryParams: { id: row.ID }
+    });
+  }
+
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.Code; // adjust if key is different
+    this.pendingDeleteId = row.ID;
+  }
+
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.masterService.deleteComponent(this.pendingDeleteRow.ID).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+          this.getModeCodeSet();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.clearDeletePrompt();
+        }
+      });
+    }
+  }
+
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
   }
 
   deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.contractCode}?`
-    );
-    if (confirmDelete) {
-      //this.rows = this.rows.filter((r) => r !== row);
-    }
-  }
+    this.pendingDeleteRow = row;
+  }  
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
@@ -72,6 +118,6 @@ export class ModeCodeSetListComponent {
   }
 
   getModeCodeSet() {
-    // this.modeCodeSetList$ = this.masterService.viewModeCodeSet();
+    this.modeCodeSetList$ = this.masterService.viewModeCodeSet();
   }
 }
