@@ -80,8 +80,11 @@ export const API_URLS = {
     VEND_PRICE: 'vendor/price',
     SPARE_PARTS_MAP: 'spare-part/mapping',
     SPARE_PARTS_STOCK_UPDT: 'spare-part/stock-update',
-    REPAIR_MODE: 'repair-mode',
+    REPAIR_MODE: 'RepairModeCode/SaveRepairModeCode',
+    UPDATE_REPAIR_MODE: 'RepairModeCode',
     LIST_REPAIR_MODE: 'RepairModeCode/GetRepairSetList',
+    VIEW_REPAIR_MODE:'RepairModeCode/GetRepairModeCodeSetById',
+    REPAIR_SET_ITEM: 'RepairModeCode/GetRepairSetItemList',
 
     STOCK_UPLOAD: 'stock-upload',
   },

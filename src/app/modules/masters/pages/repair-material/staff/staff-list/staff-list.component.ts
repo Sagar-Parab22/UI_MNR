@@ -62,7 +62,7 @@ export class StaffListComponent {
       Name: ['', Validators.required],
       CategoryId: ['', Validators.required],
       SkillLevel: ['', Validators.required],
-      IsActive: [true] // or false, based on your logic
+      IsActive: [true]
     });
 
     this.listenToFormChanges();

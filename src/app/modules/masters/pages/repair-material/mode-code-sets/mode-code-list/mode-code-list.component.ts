@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ModeCodeItemComponent } from './mode-code-item/mode-code-item.component';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { MastersService } from '../../../../services/masters.service';
 
 @Component({
   selector: 'app-mode-code-list',
@@ -11,9 +12,33 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   styleUrl: './mode-code-list.component.css',
 })
 export class ModeCodeListComponent {
-  rows = Array.from({ length: 5 }).map(() => ({
-    expanded: false,
-  }));
+
+  rows: any[] = [];
+  @Input() modeCodeSetId!: number|string;
+
+  constructor(private masterService:MastersService) { }
+
+  ngOnInit(): void {
+    this.getModeCode(this.modeCodeSetId);
+  }
+  
+  getModeCode(modeCodeSetId: number | string): void {
+    debugger
+    if (!modeCodeSetId) {
+      console.log('Mode Code Set ID is not provided.');
+      return;
+    }
+    this.masterService.getModeCodeList(modeCodeSetId).subscribe({
+      next: (data) => {
+        this.rows = data.map((item: any) => ({ ...item, expanded: false }));
+      },
+      error: (error) => {
+        console.error('Error fetching mode code list:', error);
+      }
+    });
+  }
+  
+
 
   togglePanel(index: number): void {
     this.rows[index].expanded = !this.rows[index].expanded;

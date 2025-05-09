@@ -1,58 +1,52 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline"
-      >Repair Mode + Code Sets
+    <a routerLink="/masters/mode-code-set" class="text-text-blue hover:underline">
+      Repair Mode + Code Sets
     </a>
-    <span class="mx-1">&gt;&gt;</span>
-    <span>MSK </span>
+    &gt;&gt;
+    <span>{{ modeCodeSetData?.Code }}</span>
   </div>
-
-  <div class="w-full border border-border-grey p-4 bg-white">
-    <div
-      class="flex items-center justify-between border-b border-border-grey mb-4"
-    >
-      <!-- Header Row -->
-      <div class="flex items-center gap-2 py-2">
-        <h2 class="text-700-title">MSK</h2>
-        <a href="#" class="text-700-title text-text-blue underline">Edit</a>
-      </div>
-      <p class="text-400">Added On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
-    </div>
-
-    <!-- Grid 4 Columns x 2 Rows -->
-    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-      <!-- 1 -->
-      <div>
-        <p class="text-400">Repair Mode + Code Set Name</p>
-        <p class="text-700">Mearsk</p>
-      </div>
-
-      <!-- 2 -->
-      <div>
-        <p class="text-400">Status</p>
-        <p class="text-text-green text-700">Active</p>
-      </div>
-      <div>
-        <p class="text-400">Added By</p>
-        <p class="text-700">John Doe</p>
-      </div>
-      <div>
-        <p class="text-400">Last Edited By</p>
-        <p class="text-700">John Doe</p>
-      </div>
-
-      <!-- 4 -->
-
-      <!-- 5 -->
-
-      <!-- Empty cells to maintain 4 columns -->
-      <div></div>
-      <div></div>
-    </div>
-  </div>
-  <div class="py-2"></div>
-  <app-add-mode-code></app-add-mode-code>
-  <div class="py-2"></div>
-  <app-mode-code-list></app-mode-code-list>
 </div>
+
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Header -->
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+    <div class="flex items-center gap-2 py-2">
+      <h2 class="text-700-title">{{ modeCodeSetData?.Code }}</h2>
+      <a [routerLink]="['/masters/mode-code-set/edit']" class="text-700-title text-text-blue underline">Edit</a>
+    </div>
+    <p class="text-400">
+      Added On - {{ modeCodeSetData?.CrtDate | date:'dd MMM yyyy' }},
+      Last Edited - {{ modeCodeSetData?.updatedOn | date:'dd MMM yyyy' }}
+    </p>
+  </div>
+
+  <!-- Grid layout -->
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+    <div>
+      <p class="text-400">Repair Mode + Code Set Name</p>
+      <p class="text-700">{{ modeCodeSetData?.Name }}</p>
+    </div>
+    <div>
+      <p class="text-400">Status</p>
+      <p class="text-700" [ngClass]="modeCodeSetData?.IsActive ? 'text-text-green' : 'text-text-red'">
+        {{ modeCodeSetData?.IsActive ? 'Active' : 'Inactive' }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Added By</p>
+      <p class="text-700">{{ modeCodeSetData?.CrtByTokenID }}</p>
+    </div>
+    <div>
+      <p class="text-400">Last Edited By</p>
+      <p class="text-700">{{ modeCodeSetData?.MdByTokenID }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="py-2"></div>
+<app-add-mode-code></app-add-mode-code>
+<div class="py-2"></div>
+<app-mode-code-list *ngIf="modeCodeSetId" [modeCodeSetId]="modeCodeSetId"></app-mode-code-list>
+

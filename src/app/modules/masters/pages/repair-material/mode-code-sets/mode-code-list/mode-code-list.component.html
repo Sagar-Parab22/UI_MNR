@@ -1,63 +1,58 @@
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="text-700-title py-2">Mode + Code List</div>
   </div>
 
-  <!-- Filter Row -->
-  <div class="flex flex-wrap items-center gap-4 mb-4">
-    <input
-      type="search"
-      placeholder="Search"
-      class="textbox-180 w-[200px] text-400 mb-0"
-    />
+  <!-- Filter Section -->
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+    <!-- Search + Filter -->
+    <div class="flex flex-wrap items-center gap-4">
+      <div class="flex items-center gap-2">
+        <label class="text-400">Status :</label>
+        <select class="textbox-150 text-400">
+          <option>All</option>
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
+      <input type="search" placeholder="Search" class="textbox-150 text-400" />
+    </div>
 
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Status</label>
-      <select class="textbox-180 w-[200px] text-400 mb-0">
-        <option>All</option>
-        <option>Active</option>
-        <option>Inactive</option>
-      </select>
+    <!-- Button -->
+    <div class="flex items-center gap-4">
+      <button class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400">
+        + Add Mode + Code
+      </button>
     </div>
   </div>
-  <div
-    class="flex items-center justify-between border border-x-0 border-border-grey py-2 mb-2"
-  >
+
+  <!-- Table Controls -->
+  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
     <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Show</label>
-      <select class="textbox-180 w-[60px] text-400 mb-0">
+      <label class="text-400">Show</label>
+      <select class="textbox-180 w-[60px] text-400">
         <option>10</option>
         <option>25</option>
         <option>50</option>
       </select>
-      <span class="text-400 mb-0">Records per page</span>
-    </div>
-    <!-- Settings Icon Placeholder -->
-    <div>
-      <button class="hover:bg-gray-100 p-1 rounded">
-        <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
-      </button>
+      <span class="text-400">Records per page</span>
     </div>
   </div>
 
   <!-- Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey text-center">
+    <table class="min-w-full text-400 border border-table-grey text-center">
       <thead class="bg-bg-grey">
         <tr>
           <th class="w-8 text-center"></th>
-          <th class="px-2 py-2 border-r border-white">Repair Mode</th>
-          <th class="px-2 py-2 border-r border-white">Repair Code</th>
-          <th class="px-2 py-2 border-r border-white">
-            Repair Mode + Code Description
-          </th>
-          <th class="px-2 py-2 border-r border-white">Added On & By</th>
-          <th class="px-2 py-2 border-r border-white">Last Edited On & By</th>
-          <th class="px-2 py-2 border-r border-white">Status</th>
-          <th class="px-2 py-2 text-center border">Actions</th>
+          <th class="border-r border-white px-2 py-2">Repair Mode</th>
+          <th class="border-r border-white px-2 py-2">Repair Code</th>
+          <th class="border-r border-white px-2 py-2">Repair Mode + Code Description</th>
+          <th class="border-r border-white px-2 py-2">Added On & By</th>
+          <th class="border-r border-white px-2 py-2">Last Edited On & By</th>
+          <th class="border-r border-white px-2 py-2">Status</th>
+          <th class="border border-table-grey px-2 py-2 text-center">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -66,35 +61,26 @@
           <tr class="border-b text-400">
             <td class="text-center">
               <button (click)="togglePanel(i)">
-                <nz-icon
-                  [nzType]="rows[i].expanded ? 'up-circle' : 'down-circle'"
-                  nzTheme="outline"
-                  class="up-down-circle"
-                ></nz-icon>
+                <nz-icon [nzType]="row.expanded ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle"></nz-icon>
               </button>
             </td>
-            <td class="px-2 py-2 text-text-blue underline cursor-pointer">
-              03
-            </td>
-            <td class="px-2 py-2">5121</td>
+            <td class="px-2 py-2 text-text-blue underline cursor-pointer">{{ row.Mode }}</td>
+            <td class="px-2 py-2">{{ row.Code }}</td>
+            <td class="px-2 py-2 text-left">{{ row.Description }}</td>
             <td class="px-2 py-2 text-left">
-              Door Panel - Replace - 1954x943x2.0 mm <br />
-              (For 8'6" containers)
-            </td>
-            <td class="px-2 py-2 text-left">
-              23 Nov 2020 11:31:08 <br />By John Doe
+              {{ row.AddedOn | date: 'dd MMM yyyy HH:mm' }} <br />
+              By {{ row.AddedBy }}
             </td>
             <td class="px-2 py-2 text-left">
-              23 Nov 2020 11:31:08 <br />By John Doe
+              {{ row.EditedOn | date: 'dd MMM yyyy HH:mm' }} <br />
+              By {{ row.EditedBy }}
             </td>
-            <td class="px-2 py-2 text-text-green">Active</td>
+            <td class="px-2 py-2" [ngClass]="row.IsActive ? 'text-green-600' : 'text-red-600'">
+              {{ row.IsActive ? 'Active' : 'Inactive' }}
+            </td>
             <td class="px-2 py-2 text-center">
               <button>
-                <nz-icon
-                  nzType="delete"
-                  nzTheme="outline"
-                  class="text-text-red"
-                ></nz-icon>
+                <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
               </button>
             </td>
           </tr>
@@ -102,9 +88,7 @@
           <!-- Expandable Panel -->
           <tr *ngIf="row.expanded">
             <td colspan="8" class="bg-gray-50 border-t px-4 py-3">
-              <!-- EMBED YOUR COMPONENT HERE -->
-              <app-mode-code-item></app-mode-code-item>
-              <!-- <p class="text-gray-500 italic">Component goes here...</p> -->
+              <app-mode-code-item [parentId]="row.ID"></app-mode-code-item>
             </td>
           </tr>
         </ng-container>

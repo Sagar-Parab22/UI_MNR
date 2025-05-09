@@ -491,7 +491,7 @@ export class MastersService {
   }
 
   updateModeCodeSet(modeCodeSetBody: ModeCodeSet): Observable<ModeCodeSetResponse> {
-    return this.baseApiService.put(API_URLS.INV_MAP.REPAIR_MODE, modeCodeSetBody);
+    return this.baseApiService.put(API_URLS.INV_MAP.UPDATE_REPAIR_MODE, modeCodeSetBody);
   }
 
   viewModeCodeSet(): Observable<ModeCodeSetResponse[]> {
@@ -506,14 +506,24 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['ComponentIdEncode'] = encodedId;
+      headersObj['RepairSetID'] = encodedId;
+      headersObj['SiteID']= '4';
     }
   
     return this.baseApiService.getWithHeaders<ModeCodeSetResponse[]>(
-      API_URLS.INV_MAP.REPAIR_MODE,
+      API_URLS.INV_MAP.VIEW_REPAIR_MODE,
       headersObj
     );
   }
+
+ getModeCodeList(repairSetId: string | number): Observable<any[]> {
+  const headers = {
+    RepairSetID: repairSetId.toString(),
+    SiteID: '4'
+  };
+  return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.REPAIR_SET_ITEM, headers);
+}
+
 
   addStaff(staffBody: Staff): Observable<StaffResponse> {
     return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
