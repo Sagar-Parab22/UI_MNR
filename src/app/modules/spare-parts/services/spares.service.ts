@@ -6,6 +6,8 @@ import { API_URLS } from '../../../shared/constants/constants';
 import { Credit, CreditResponse } from '../models/credit/credit.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CombinedData } from '../models/inventoryData/inventory.interface';
+import { SparePartInventoryResponse } from '../../masters/models/spare-parts-Inventory/sparepart-inventory.interface';
+
 
 @Injectable({
   providedIn: 'root',
@@ -119,6 +121,30 @@ export class SparesService {
   getDebitList(): Observable<any[]> {
     const headers = { 'ID': '-1' }; 
     return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.DEBIT_LIST, { headers });
+  }
+
+  getSiteList(): Observable<any[]> {
+    const headers = { 'SiteID': '4' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.SITE_LIST, { headers });
+  }
+
+  getOperatorList(): Observable<any[]> {
+    const headers = { 'SiteID': '4' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.OPERATOR_LIST, { headers });
+  }
+
+  viewComponentById(id?: string | number): Observable<SparePartInventoryResponse[]> {
+    
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentIdEncode'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
+      API_URLS.COMPO_CODE.VIEW_COMPONENTS,
+      headersObj
+    );
   }
 
 }
