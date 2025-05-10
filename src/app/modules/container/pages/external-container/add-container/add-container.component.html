@@ -18,7 +18,7 @@
       <label class="block text-400">Operator Code/Name</label>
       <select formControlName="operatorCode" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of operatorOptions" [value]="option">{{ option }}</option>
+        <option *ngFor="let option of operatorCodeList" [value]="option">{{ option }}</option>
       </select>
       <div *ngIf="isFieldInvalid('operatorCode')" class="text-red-500 text-sm mt-1">
         Required field
@@ -54,7 +54,7 @@
       <label class="block text-400">Quality Code</label>
       <select formControlName="qualityCode" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of qualityCodeOptions" [value]="option">{{ option }}</option>
+        <option *ngFor="let option of qualityCodeList" [value]="option">{{ option }}</option>
       </select>
       <div *ngIf="isFieldInvalid('qualityCode')" class="text-red-500 text-sm mt-1">
         Required field
@@ -64,7 +64,7 @@
       <label class="block text-400">Condition Code</label>
       <select formControlName="conditionCode" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of conditionCodeOptions" [value]="option">{{ option }}</option>
+        <option *ngFor="let option of conditionCodeList" [value]="option">{{ option }}</option>
       </select>
       <div *ngIf="isFieldInvalid('conditionCode')" class="text-red-500 text-sm mt-1">
         Required field
@@ -124,30 +124,18 @@
     <!-- Row 4 -->
     <div>
       <label class="block text-400">Transporter Name</label>
-      <select formControlName="transporterName" class="textbox-180 text-400">
-        <option value="">Select</option>
-        <option *ngFor="let option of transporterOptions" [value]="option">{{ option }}</option>
-      </select>
+      <input type="text" formControlName="transporterName" class="textbox-180 text-400" />
       <div *ngIf="isFieldInvalid('transporterName')" class="text-red-500 text-sm mt-1">
         Required field
       </div>
     </div>
     <div>
       <label class="block text-400">Truck Number</label>
-      <select formControlName="truckNumber" class="textbox-180 text-400">
-        <option value="">Select</option>
-        <option *ngFor="let option of truckOptions" [value]="option">{{ option }}</option>
-      </select>
-      <div *ngIf="isFieldInvalid('truckNumber')" class="text-red-500 text-sm mt-1">
-        Required field
-      </div>
+      <input type="text" formControlName="truckNumber" class="textbox-180 text-400" />
     </div>
     <div>
       <label class="block text-400">Driver Name</label>
       <input type="text" formControlName="driverName" class="textbox-180 text-400" />
-      <div *ngIf="isFieldInvalid('driverName')" class="text-red-500 text-sm mt-1">
-        Required field
-      </div>
     </div>
     <div>
       <label class="block text-400">Driver's Licence Number</label>

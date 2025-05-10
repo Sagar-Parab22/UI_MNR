@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { EstimateCreationService } from '../../../services/estimate_creation.service';
 
 @Component({
   selector: 'app-old-estimation',
@@ -28,10 +29,16 @@ export class OldEstimationComponent {
     },
   ];
 
+
   // Optional: close panel logic
   isVisible = true;
+
+  ngOnInit(): void {
+  }
 
   closePanel(): void {
     this.isVisible = false;
   }
+
+
 }
