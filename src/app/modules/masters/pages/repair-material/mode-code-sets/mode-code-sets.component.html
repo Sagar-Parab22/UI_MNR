@@ -19,20 +19,21 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
             <label class="block text-400">Repair Mode + Code Set Code</label>
-            <input type="text" class="textbox-180 text-400" formControlName="materialCode" />
+            <input type="text" maxlength="3" class="textbox-180 text-400" formControlName="Code"
+              [readonly]="operationType === 'Edit'" [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }" />
           </div>
           <div>
             <label class="block text-400">Repair Mode + Code Set Name</label>
-            <input type="text" class="textbox-180 text-400" formControlName="materialName" />
+            <input type="text" class="textbox-180 text-400" formControlName="Name" />
           </div>
           <div>
             <label class="block text-400">Is Mode Required?</label>
             <div class="flex items-center pt-[5px]">
               <label class="text-400 flex items-center gap-1 mr-4">
-                <input type="radio" formControlName="modeRequired" [value]="true" /> Yes
+                <input type="radio" formControlName="IsMode" [value]="true" /> Yes
               </label>
               <label class="text-400 flex items-center gap-1">
-                <input type="radio" formControlName="modeRequired" [value]="false" /> No
+                <input type="radio" formControlName="IsMode" [value]="false" /> No
               </label>
             </div>
           </div>
@@ -40,10 +41,10 @@
             <label class="block text-400">Is Box or Unit Required?</label>
             <div class="flex items-center pt-[5px]">
               <label class="text-400 flex items-center gap-1 mr-4">
-                <input type="radio" formControlName="boxRequired" [value]="true" /> Yes
+                <input type="radio" formControlName="IsBoxUnitReq" [value]="true" /> Yes
               </label>
               <label class="text-400 flex items-center gap-1">
-                <input type="radio" formControlName="boxRequired" [value]="false" /> No
+                <input type="radio" formControlName="IsBoxUnitReq" [value]="false" /> No
               </label>
             </div>
           </div>
@@ -55,10 +56,10 @@
             <label class="block text-400">Is Part Required?</label>
             <div class="flex items-center pt-[5px]">
               <label class="text-400 flex items-center gap-1 mr-4">
-                <input type="radio" formControlName="partRequired" [value]="true" /> Yes
+                <input type="radio" formControlName="IsPartReq" [value]="true" /> Yes
               </label>
               <label class="text-400 flex items-center gap-1">
-                <input type="radio" formControlName="partRequired" [value]="false" /> No
+                <input type="radio" formControlName="IsPartReq" [value]="false" /> No
               </label>
             </div>
           </div>
@@ -77,12 +78,24 @@
 
         <!-- Action Buttons -->
         <div class="flex justify-between mt-4">
-          <button type="button" class="btn-cancel" (click)="onReset()">
+          <button type="button" class="btn-cancel" (click)="onReset()" >
             Reset
           </button>
-          <button type="submit" class="btn-add" [disabled]="repairForm.invalid || isSubmitting" (click)="onSubmit()">
-            Add
+          <div class="flex gap-2">
+          <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'" >
+            Cancel
           </button>
+          <button
+            type="button"
+            class="btn-add"
+            (click)="onSubmit()"
+            [disabled]="repairForm.invalid || isSubmitting"
+          >
+           <span *ngIf="operationType=='Add'">Add</span> 
+           <span *ngIf="operationType=='Edit'">Save</span> 
+    
+          </button>
+        </div>
         </div>
       </div>
     </div>

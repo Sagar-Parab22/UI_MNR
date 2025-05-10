@@ -40,7 +40,7 @@ import {
   ModeCodeSetResponse,
 } from '../models/mode-code-set/modeCodeSet.interface';
 import { encodeBase64 } from '../../../shared/utils/base64.util';
-import { HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 
 
@@ -57,6 +57,7 @@ export class MastersService {
   currencyLists: any[] = [];
   operatorList: any[] = [];
   staffList: any[] = [];
+  
 
   SiteID = '4'
   UserID = '4'
@@ -66,7 +67,8 @@ export class MastersService {
   }
   baseApiService = inject(BaseApiService);
 
-  constructor() {}
+  constructor(private http: HttpClient) {}
+
 
   addGasTools(objGasTools: GasTools): Observable<GasToolsResponse> {
     return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, objGasTools);
@@ -491,7 +493,7 @@ export class MastersService {
   }
 
   updateModeCodeSet(modeCodeSetBody: ModeCodeSet): Observable<ModeCodeSetResponse> {
-    return this.baseApiService.put(API_URLS.INV_MAP.REPAIR_MODE, modeCodeSetBody);
+    return this.baseApiService.put(API_URLS.INV_MAP.UPDATE_REPAIR_MODE, modeCodeSetBody);
   }
 
   viewModeCodeSet(): Observable<ModeCodeSetResponse[]> {
@@ -506,16 +508,41 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['ComponentIdEncode'] = encodedId;
+      headersObj['RepairSetID'] = encodedId;
+      headersObj['SiteID']= '4';
     }
   
     return this.baseApiService.getWithHeaders<ModeCodeSetResponse[]>(
-      API_URLS.INV_MAP.REPAIR_MODE,
+      API_URLS.INV_MAP.VIEW_REPAIR_MODE,
       headersObj
     );
   }
 
-  addStaff(staffBody: Staff): Observable<StaffResponse> {
+ getModeCodeList(repairSetId: string | number): Observable<any[]> {
+  const headers = {
+    RepairSetID: repairSetId.toString(),
+    SiteID: '4'
+  };
+  return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.REPAIR_SET_ITEM, headers);
+}
+
+getPaginatedModeCodeList(
+  repairSetId: string | number,
+  page: number,
+  pageSize: number
+): Observable<{ data: any[]; totalCount: number }> {
+  const headers = {
+    RepairSetID: repairSetId.toString(),
+    SiteID: '4',
+    Page: page.toString(),
+    PageSize: pageSize.toString()
+  };
+
+  return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.REPAIR_SET_ITEM, headers);
+}
+
+
+addStaff(staffBody: Staff): Observable<StaffResponse> {
     return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
   }
 

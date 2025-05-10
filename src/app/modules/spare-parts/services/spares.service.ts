@@ -6,6 +6,8 @@ import { API_URLS } from '../../../shared/constants/constants';
 import { Credit, CreditResponse } from '../models/credit/credit.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CombinedData } from '../models/inventoryData/inventory.interface';
+import { SparePartInventoryResponse } from '../../masters/models/spare-parts-Inventory/sparepart-inventory.interface';
+
 
 @Injectable({
   providedIn: 'root',
@@ -75,11 +77,8 @@ export class SparesService {
 
   //////////////////////// Spare Parts inventory //////////
 
-  getSpareParts() {
-    this.baseApiService.get(API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY).subscribe(
-      (response: any) => {
-        this.parts = response
-      });
+  getSpareParts(): Observable<any[]> {
+    return this.baseApiService.get(API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY);
   }
 
   getById(methodName: any, id: any) {
@@ -95,6 +94,10 @@ export class SparesService {
 
   sendInventoryData(data: CombinedData): Observable<CombinedData> {
     return this.http.post<CombinedData>(`${API_URLS.SPAREPARTS_INVENTORY.ADDSTCOKINVENTORY}`, data);
+  }
+
+  updateInventoryData(data: CombinedData): Observable<CombinedData> {
+    return this.http.put<CombinedData>(`${API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY}/${data.ID}`, data);
   }
 
   //////////////////////// Spare Parts inventory Files //////////
@@ -132,4 +135,28 @@ export class SparesService {
     const headers = { 'ID': '0', 'IsApproval': 'true'}; 
     return this.http.get<any[]>(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, { headers });
   }
+  getSiteList(): Observable<any[]> {
+    const headers = { 'SiteID': '4' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.SITE_LIST, { headers });
+  }
+
+  getOperatorList(): Observable<any[]> {
+    const headers = { 'SiteID': '4' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.OPERATOR_LIST, { headers });
+  }
+
+  viewComponentById(id?: string | number): Observable<SparePartInventoryResponse[]> {
+    
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentIdEncode'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
+      API_URLS.COMPO_CODE.VIEW_COMPONENTS,
+      headersObj
+    );
+  }
+
 }

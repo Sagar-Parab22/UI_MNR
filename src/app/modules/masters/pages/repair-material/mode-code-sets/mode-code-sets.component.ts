@@ -45,16 +45,19 @@ export class ModeCodeSetsComponent {
 
     this.repairForm = this.fb.group({
       ID:0,
+      SiteId:4,
       Code: ['', Validators.required],
       Name: ['', Validators.required],
       IsMode: [true, Validators.required],
       IsBoxUnitReq: [true, Validators.required],
-      IspartReq: [true, Validators.required],
+      IsPartReq: [true, Validators.required],
       IsActive: [true, Validators.required],
+      CrtBy:4,
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });
 
     this.route.queryParams.subscribe(params => {
+      debugger
       this.codeSetId = params['id'];
       if(Number(this.codeSetId) > 0 ){
         this.operationType = 'Edit';
@@ -86,6 +89,7 @@ export class ModeCodeSetsComponent {
     }
     this.isSubmitting = true;
     console.log('Form Data:', this.repairForm.value);
+    debugger
     if(this.operationType == 'Add'){
     this.masterService.addModeCodeSet(this.repairForm.value).subscribe({
       next: (response) => {
@@ -104,7 +108,7 @@ export class ModeCodeSetsComponent {
     else{
       this.masterService.updateModeCodeSet( this.repairForm.value).subscribe({
         next: (response) => {
-          
+          debugger
           console.log('Mode Code Set updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
