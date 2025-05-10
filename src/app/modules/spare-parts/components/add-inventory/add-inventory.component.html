@@ -3,7 +3,7 @@
   <div class="text-400-breadcrumb mb-2">
     <a href="#" class="text-text-blue hover:underline">Spare Parts Inventory</a>
     &gt;&gt;
-    <span>Add New Inventory</span>
+    <span>{{ isEditMode ? 'Edit Inventory' : 'Add New Inventory' }}</span>
   </div>
 
   <!-- Main Container -->
@@ -12,7 +12,7 @@
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4"
     >
-      <h2 class="text-700-title py-2">Add New Inventory</h2>
+      <h2 class="text-700-title py-2">{{ isEditMode ? 'Edit Inventory' : 'Add New Inventory' }}</h2>
     </div>
 
     <!-- Form Content -->
@@ -117,13 +117,13 @@
 
       <!-- Footer Buttons -->
       <div class="flex justify-end mt-4">
-        <button type="button" class="btn-cancel mr-2">Cancel</button>
+        <button type="button" class="btn-cancel mr-2" (click)="router.navigate(['/spare-parts/inventory'])">Cancel</button>
         <button (click)="submit()"
           type="submit"
           class="btn-add"
           [disabled]="inventoryForm.invalid"
         >
-          Add
+          {{ isEditMode ? 'Update' : 'Add' }}
         </button>
       </div>
     </div>

@@ -85,7 +85,7 @@
       [columns]="columns"
       [canEdit]="canEditRow"
       [canDelete]="canDeleteRow"
-      (editRow)="editPart(spareParts)"
+      (editRow)="editPart($event)"
       (deleteRow)="deleteRow($event)"
     ></app-sortable-table>
 </div>

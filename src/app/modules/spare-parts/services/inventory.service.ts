@@ -1,14 +1,20 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CombinedData, InventoryData, StockInventory, VendorData } from '../models/inventoryData/inventory.interface';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../../../environment/environment';
+import { SparePartInventoryResponse } from '../../masters/models/spare-parts-Inventory/sparepart-inventory.interface';
+import { ComponentResponse } from '../../masters/models/component-code/list-component.interface';
+import { BaseApiService } from '../../../shared/service/base-api.service';
+import { API_URLS } from '../../../shared/constants/constants';
 
 @Injectable({
   providedIn: 'root'
 })
 export class InventoryService {
   private apiUrl = environment.apiBaseUrl;
+  baseApiService = inject(BaseApiService);
+
 
   private inventoryDataSource = new BehaviorSubject<InventoryData>({} as InventoryData);
   currentInventoryData = this.inventoryDataSource.asObservable();
@@ -80,5 +86,19 @@ export class InventoryService {
       mnrtSparePartStockInventories: stockInventories,
       DeleteID: []
     };
+  }
+
+  viewComponentById(id?: string | number): Observable<SparePartInventoryResponse[]> {
+    
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['ComponentIdEncode'] = encodedId;
+    }
+  
+    return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
+      API_URLS.COMPO_CODE.VIEW_COMPONENTS,
+      headersObj
+    );
   }
 }

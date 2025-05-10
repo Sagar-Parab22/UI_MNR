@@ -1,56 +1,75 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb">
-    <a href="#" (click)="goBack($event)" class="text-text-blue hover:underline"
-      >Back</a
-    >
+    <a href="#" (click)="goBack($event)" class="text-text-blue hover:underline">
+      Back
+    </a>
     &gt;&gt;
     <span>New Parts Contract</span>
-  </div>  
+  </div>
 </div>
 
+<!-- Error Message -->
+<div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+  {{ errorMessage }}
+</div>
+
+<!-- Bordered Form Section -->
 <form [formGroup]="partForm" class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <h2 class="text-700-title py-2">Parts Contract</h2>
   </div>
 
   <!-- First Row -->
   <div class="flex flex-row py-2">
     <div class="w-[25%]">
-      <label class="text-400 block">Contract Code</label>
-      <select class="textbox-180 w-[200px] text-400" formControlName="ContractCode">
-        <option>All</option>
-        <option *ngFor="let item of contractCodeList" [value]="item.contractCode">{{item.contractName}}</option>
-        <!-- <option [value]="2">Contract 2</option>
-        <option [value]="3">Contract 3</option> -->
+      <label class="text-400 block">Contract Code <span class="text-text-red">*</span></label>
+      <select 
+        class="textbox-180 w-[200px] text-400" 
+        formControlName="ContractCode"
+        [class.border-red-500]="partForm.get('ContractCode')?.invalid && partForm.get('ContractCode')?.touched"
+      >
+        <option value="">Select</option>
+        <option *ngFor="let item of contractCodeList" [value]="item.contractCode">
+          {{item.contractName}}
+        </option>
       </select>
+      <div *ngIf="partForm.get('ContractCode')?.invalid && partForm.get('ContractCode')?.touched" class="text-text-red text-400 mt-1">
+        <span *ngIf="partForm.get('ContractCode')?.errors?.['required']">Contract code is required</span>
+        <span *ngIf="partForm.get('ContractCode')?.errors?.['minlength']">Contract code must be at least 3 characters</span>
+      </div>
     </div>
     <div class="w-[50%]">
-      <label class="text-400 block">Contract Name</label>
+      <label class="text-400 block">Contract Name <span class="text-text-red">*</span></label>
       <input
         type="text"
         formControlName="ContractName"
         class="textbox-420 bg-bg-grey border border-btn-cancel-border"
         [disabled]="true"
-        
+        [class.border-red-500]="partForm.get('ContractName')?.invalid && partForm.get('ContractName')?.touched"
       />
+      <div *ngIf="partForm.get('ContractName')?.invalid && partForm.get('ContractName')?.touched" class="text-text-red text-400 mt-1">
+        <span *ngIf="partForm.get('ContractName')?.errors?.['required']">Contract name is required</span>
+        <span *ngIf="partForm.get('ContractName')?.errors?.['minlength']">Contract name must be at least 3 characters</span>
+      </div>
     </div>
     <div class="w-[25%]">
-      <label class="text-400 block">Operator Code</label>
+      <label class="text-400 block">Operator Code <span class="text-text-red">*</span></label>
       <input
         type="text"
         class="textbox-180 bg-bg-grey border border-btn-cancel-border"
         [disabled]="true"
         formControlName="OperatorId"
+        [class.border-red-500]="partForm.get('OperatorId')?.invalid && partForm.get('OperatorId')?.touched"
       />
+      <div *ngIf="partForm.get('OperatorId')?.invalid && partForm.get('OperatorId')?.touched" class="text-text-red text-400 mt-1">
+        Operator code is required
+      </div>
     </div>
   </div>
 
   <!-- Second Row -->
-  <!-- Date-Time Range Filters -->
   <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
     <div class="space-y-2">
       <label class="block text-400">
@@ -61,15 +80,10 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidFrom"
+          [class.border-red-500]="partForm.get('ValidFrom')?.invalid && partForm.get('ValidFrom')?.touched"
         />
       </div>
-      <div
-        *ngIf="
-          partForm.get('contractValidFrom')?.invalid &&
-          partForm.get('contractValidFrom')?.touched
-        "
-        class="text-text-red text-400 mt-1"
-      >
+      <div *ngIf="partForm.get('ValidFrom')?.invalid && partForm.get('ValidFrom')?.touched" class="text-text-red text-400 mt-1">
         Valid contract start date and time are required
       </div>
     </div>
@@ -83,40 +97,31 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidUntil"
+          [class.border-red-500]="partForm.get('ValidUntil')?.invalid && partForm.get('ValidUntil')?.touched"
         />
       </div>
-      <div
-        *ngIf="
-          partForm.get('ValidUntil')?.invalid &&
-          partForm.get('ValidUntil')?.touched
-        "
-        class="text-text-red text-400 mt-1"
-      >
+      <div *ngIf="partForm.get('ValidUntil')?.invalid && partForm.get('ValidUntil')?.touched" class="text-text-red text-400 mt-1">
         Valid contract end date and time are required
       </div>
     </div>
   </div>
 
   <!-- Date-Time Range Error -->
-  <div
-    *ngIf="partForm.errors?.['dateTimeRange'] &&
-            (partForm.get('ValidFrom')?.touched || partForm.get('ValidUntil')?.touched)"
-    class="text-text-red text-400 mt-1"
-  >
+  <div *ngIf="partForm.errors?.['dateTimeRange']" class="text-text-red text-400 mt-1">
     Contract end date/time must be after contract start date/time
   </div>
 
   <!-- Third Row: File Upload -->
   <div class="flex flex-row py-2">
     <div class="w-[50%]">
-      <label class="text-400 block">Select File</label>
+      <label class="text-400 block">Select File <span class="text-text-red">*</span></label>
       <div class="flex items-center gap-2">
         <input
           type="text"
           class="textbox-420"
-          formControlName="file"
           [value]="selectedFileName"
           readonly
+          [class.border-red-500]="!isFileSelected && partForm.touched"
         />
         <button type="button" class="btn-add" (click)="triggerFileInput()">
           Browse
@@ -126,24 +131,27 @@
           type="file"
           class="hidden"
           (change)="handleFileInput($event)"
-          [attr.key]="selectedFileName"
         />
+      </div>
+      <div *ngIf="!isFileSelected && partForm.touched" class="text-text-red text-400 mt-1">
+        File selection is required
       </div>
     </div>
   </div>
 
-  <!-- Footer Buttons -->
+  <!-- Buttons -->
   <div class="flex justify-between mt-4">
-    <button type="button" class="btn-cancel" (click)="partForm.reset()">
+    <button type="button" class="btn-cancel" (click)="onReset()" [disabled]="isSubmitting">
       Reset
     </button>
     <button
       type="button"
       class="btn-add"
       (click)="onSubmit()"
-      [disabled]="partForm.invalid || !isFileSelected"
+      [disabled]="partForm.invalid || !isFileSelected || isSubmitting"
     >
-      Upload
+      <span *ngIf="isSubmitting">Uploading...</span>
+      <span *ngIf="!isSubmitting">Upload</span>
     </button>
   </div>
 </form>

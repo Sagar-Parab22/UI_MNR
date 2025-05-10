@@ -68,9 +68,9 @@ export class InventoryListComponent implements OnInit {
   catalogue(): void {
     this.router.navigate(['spares/inventory/catalogue']);
   }
-  
-    deleteRow(row: any): void {
-   
+
+  deleteRow(row: any): void {
+
   }
 
   goToPartView(partNo: string): void {
@@ -79,15 +79,8 @@ export class InventoryListComponent implements OnInit {
 
   editPart(partNo: any): void {
     debugger
-    this.sparesService.getPartById(parseInt(partNo)).subscribe({
-      next: (data) => {
-        this.router.navigate(['spares/inventory/edit', partNo], {
-          state: { inventoryData: data }
-        });
-      },
-      error: (error) => {
-        console.error('Error fetching part details:', error);
-      }
+    this.router.navigate(['spares/inventory/add'], {
+      queryParams: { id: partNo.ID }
     });
   }
 

@@ -9,8 +9,9 @@ import {
 } from '@angular/forms';
 import { SparesService } from '../../services/spares.service';
 import { InventoryService } from '../../services/inventory.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { CombinedData, VendorData } from '../../models/inventoryData/inventory.interface';
+import { getAuditFields } from '../../../../shared/utils/form.utils';
 
 @Component({
   selector: 'app-add-inventory',
@@ -22,14 +23,21 @@ import { CombinedData, VendorData } from '../../models/inventoryData/inventory.i
 export class AddInventoryComponent implements OnInit {
   inventoryForm!: FormGroup;
   vendorData: VendorData[] = [];
+  isEditMode = false;
+  inventoryId: string | null = null;
+  operationType: string;
+  sparepartsData: any;
 
   SparesService = inject(SparesService)
   InventoryService = inject(InventoryService)
   router = inject(Router)
+  route = inject(ActivatedRoute)
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
+    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+
     this.inventoryForm = this.fb.group({
       PartNo: ['', Validators.required],
       PartDescription: ['', Validators.required],
@@ -38,6 +46,29 @@ export class AddInventoryComponent implements OnInit {
       GasType: ['', Validators.required],
       MaxQuantity: [0],
       IsConsumable: [false],
+      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+
+    });
+
+    // Check if we're in edit mode
+    this.route.queryParams.subscribe(params => {
+      this.inventoryId = params['id'];
+      if(Number(this.inventoryId) > 0 ){
+        this.operationType = 'Edit';
+        
+        this.InventoryService.viewComponentById(this.inventoryId as string).subscribe(
+          (data: any) => {
+            this.sparepartsData = data[0];
+            this.inventoryForm.patchValue(data[0]);
+          },
+          (error) => {
+            console.error('Error fetching component data:', error);
+          }
+        );
+      }
+      else{
+        this.operationType = 'Add';
+      }
     });
 
     // Subscribe to vendor data changes
@@ -45,6 +76,29 @@ export class AddInventoryComponent implements OnInit {
       console.log('Received vendor data:', vendors);
       this.vendorData = vendors;
     });
+  }
+
+  private loadInventoryData(): void {
+    const navigation = this.router.getCurrentNavigation();
+    const state = navigation?.extras.state as { inventoryData: any };
+    
+    if (state?.inventoryData) {
+      const data = state.inventoryData;
+      this.inventoryForm.patchValue({
+        PartNo: data.PartNo,
+        PartDescription: data.PartDescription,
+        CedexCode: data.CedexCode,
+        IsRefrigerant: data.IsRefrigerant,
+        GasType: data.GasType,
+        MaxQuantity: data.MaxQuantity,
+        IsConsumable: data.IsConsumable
+      });
+
+      if (data.mnrtSparePartStockInventories) {
+        this.vendorData = data.mnrtSparePartStockInventories;
+        this.InventoryService.setVendorsData(this.vendorData);
+      }
+    }
   }
 
   submit() {
@@ -62,7 +116,7 @@ export class AddInventoryComponent implements OnInit {
 
       // Create the combined data object
       const combinedData: CombinedData = {
-        ID: 0,
+        ID: this.isEditMode ? parseInt(this.inventoryId!) : 0,
         PartNo: formData.PartNo,
         PartDescription: formData.PartDescription,
         CedexCode: formData.CedexCode,
@@ -85,7 +139,11 @@ export class AddInventoryComponent implements OnInit {
       this.InventoryService.setInventoryData(formData);
 
       // Send the combined data
-      this.SparesService.sendInventoryData(combinedData).subscribe({
+      const request$ = this.isEditMode 
+        ? this.SparesService.updateInventoryData(combinedData)
+        : this.SparesService.sendInventoryData(combinedData);
+
+      request$.subscribe({
         next: (response) => {
           console.log('Data saved successfully:', response);
           this.router.navigate(['/spare-parts/inventory']);
