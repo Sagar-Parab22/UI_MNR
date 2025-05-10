@@ -158,6 +158,8 @@ export const API_URLS = {
 
 SPAREPARTS_INVENTORY_FILES: {
 GETSTCOKINVENTORYFILE: 'uploadList',
+UPLOADINVENTORY: 'SparePart/UploadInventory',
+VIEWINVENTORY: 'SparePart/uploadList',
 },
 
 

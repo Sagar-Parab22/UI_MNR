@@ -123,6 +123,18 @@ export class SparesService {
     return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.DEBIT_LIST, { headers });
   }
 
+  uploadInventory(formData: FormData) {
+    return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOADINVENTORY}`, formData);
+  }
+
+  getInventoryList(): Observable<any[]> {
+    const headers = { 'ID': '0', 'IsApproval': 'true'}; 
+    return this.http.get<any[]>(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, { headers });
+  }
+  getInventoryLists(): Observable<any[]> {
+    const headers = { 'ID': '0', 'IsApproval': 'true'}; 
+    return this.http.get<any[]>(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, { headers });
+  }
   getSiteList(): Observable<any[]> {
     const headers = { 'SiteID': '4' }; 
     return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.SITE_LIST, { headers });
