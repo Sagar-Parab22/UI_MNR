@@ -7,6 +7,22 @@ import { PaginationComponent } from '../../../../shared/components/pagination/pa
 import { Router } from '@angular/router';
 import { MastersService } from '../../../masters/services/masters.service';
 import { SparesService } from '../../services/spares.service';
+import { Observable } from 'rxjs';
+import { TableColumnSort } from '../../models/table-col-sort';
+import { LIST_INVENTORY_COLUMNS } from '../../../masters/table-configs/list-inventory.column';
+import { SortableTableComponent } from '../../../../shared/components/sortable-table/sortable-table.component';
+
+interface SparePart {
+  PartNo: string;
+  PartDescription: string;
+  CedexCode: string;
+  IsRefrigerant: boolean;
+  OpeningQuantity: number;
+  StockInQuantity: number;
+  ReservedQuantity: number;
+  IssuanceQuantity: number;
+  ConsumedQuantity: number;
+}
 
 @Component({
   selector: 'app-inventory-list',
@@ -17,62 +33,71 @@ import { SparesService } from '../../services/spares.service';
     NzIconModule,
     InventoryThumbComponent,
     PaginationComponent,
+    SortableTableComponent
   ],
   templateUrl: './inventory-list.component.html',
   styleUrl: './inventory-list.component.css',
 })
-export class InventoryListComponent implements OnInit{
-  tableViewEnabled: boolean = false; // default to Table View
+export class InventoryListComponent implements OnInit {
+  tableViewEnabled: boolean = false;
   isTableView = true;
-  @Input() partNo: any;
+  @Input() partNo: string;
+  spareParts: SparePart[] = [];
+  loading: boolean = false;
+  error: string | null = null;
+  columns: TableColumnSort[] = LIST_INVENTORY_COLUMNS;
+  sparePartsList$ = new Observable<any>();
+  canEditRow = true;
+  canDeleteRow = true;
 
-
-    SparesService = inject(SparesService)
-  
-    SparePartsData: any;
-  constructor(private router: Router) {}
+  private readonly sparesService = inject(SparesService);
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
-    
-    this.SparesService.getSpareParts();
+    this.loadSpareParts();
   }
 
-  // parts = Array.from({ length: 10 }, () => ({
-  //   partCode: 'JK5555',
-  //   partName: 'Cooling Unit',
-  //   partDescription: 'Machine Part',
-  //   cedexCode: '58HD',
-  //   refrigerant: 'Yes',
-  //   openingQty: 1000,
-  //   stockInQty: 1008,
-  //   reservedQty: 0,
-  //   issuanceQty: 0,
-  //   consumedQty: 8,
-  //   inWarranty: 250,
-  //   noWarranty: 750,
-  // }));
+  private loadSpareParts(): void {
+    this.sparePartsList$ = this.sparesService.getSpareParts();
+  }
 
-  newInventory() {
-    // Here, you can navigate to the view data tab or perform any action with the 'row'
-    console.log('New Inventory clicked:');
-    // Example: Open a new view or tab, maybe pass the data to a new component.
+  newInventory(): void {
     this.router.navigate(['spares/inventory/add']);
   }
 
-  catalogue() {
-    // Here, you can navigate to the view data tab or perform any action with the 'row'
-    console.log('Spare Parts Catalogue clicked:');
-    // Example: Open a new view or tab, maybe pass the data to a new component.
+  catalogue(): void {
     this.router.navigate(['spares/inventory/catalogue']);
   }
-
-  goToPartView(partNo: any){
-   this.router.navigate(['spares/inventory/loc5', partNo], {
-  });
-
+  
+    deleteRow(row: any): void {
+   
   }
 
+  goToPartView(partNo: string): void {
+    this.router.navigate(['spares/inventory/loc5', partNo]);
+  }
 
+  editPart(partNo: any): void {
+    debugger
+    this.sparesService.getPartById(parseInt(partNo)).subscribe({
+      next: (data) => {
+        this.router.navigate(['spares/inventory/edit', partNo], {
+          state: { inventoryData: data }
+        });
+      },
+      error: (error) => {
+        console.error('Error fetching part details:', error);
+      }
+    });
+  }
 
+  deletePart(partNo: string): void {
+    // TODO: Implement delete functionality
+    console.log('Delete part:', partNo);
+  }
 
+  addStock(partNo: string): void {
+    // TODO: Implement add stock functionality
+    console.log('Add stock for part:', partNo);
+  }
 }

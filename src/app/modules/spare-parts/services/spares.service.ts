@@ -75,11 +75,8 @@ export class SparesService {
 
   //////////////////////// Spare Parts inventory //////////
 
-  getSpareParts() {
-    this.baseApiService.get(API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY).subscribe(
-      (response: any) => {
-        this.parts = response
-      });
+  getSpareParts(): Observable<any[]> {
+    return this.baseApiService.get(API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY);
   }
 
   getById(methodName: any, id: any) {
@@ -95,6 +92,10 @@ export class SparesService {
 
   sendInventoryData(data: CombinedData): Observable<CombinedData> {
     return this.http.post<CombinedData>(`${API_URLS.SPAREPARTS_INVENTORY.ADDSTCOKINVENTORY}`, data);
+  }
+
+  updateInventoryData(data: CombinedData): Observable<CombinedData> {
+    return this.http.put<CombinedData>(`${API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY}/${data.ID}`, data);
   }
 
   //////////////////////// Spare Parts inventory Files //////////
