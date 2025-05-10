@@ -40,7 +40,7 @@ import {
   ModeCodeSetResponse,
 } from '../models/mode-code-set/modeCodeSet.interface';
 import { encodeBase64 } from '../../../shared/utils/base64.util';
-import { HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 
 
@@ -57,6 +57,7 @@ export class MastersService {
   currencyLists: any[] = [];
   operatorList: any[] = [];
   staffList: any[] = [];
+  
 
   SiteID = '4'
   UserID = '4'
@@ -66,7 +67,8 @@ export class MastersService {
   }
   baseApiService = inject(BaseApiService);
 
-  constructor() {}
+  constructor(private http: HttpClient) {}
+
 
   addGasTools(objGasTools: GasTools): Observable<GasToolsResponse> {
     return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, objGasTools);
@@ -524,8 +526,23 @@ export class MastersService {
   return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.REPAIR_SET_ITEM, headers);
 }
 
+getPaginatedModeCodeList(
+  repairSetId: string | number,
+  page: number,
+  pageSize: number
+): Observable<{ data: any[]; totalCount: number }> {
+  const headers = {
+    RepairSetID: repairSetId.toString(),
+    SiteID: '4',
+    Page: page.toString(),
+    PageSize: pageSize.toString()
+  };
 
-  addStaff(staffBody: Staff): Observable<StaffResponse> {
+  return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.REPAIR_SET_ITEM, headers);
+}
+
+
+addStaff(staffBody: Staff): Observable<StaffResponse> {
     return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
   }
 

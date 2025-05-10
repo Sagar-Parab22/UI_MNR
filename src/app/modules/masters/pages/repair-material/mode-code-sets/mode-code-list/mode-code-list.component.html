@@ -5,8 +5,7 @@
   </div>
 
   <!-- Filter Section -->
-  <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-    <!-- Search + Filter -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
     <div class="flex flex-wrap items-center gap-4">
       <div class="flex items-center gap-2">
         <label class="text-400">Status :</label>
@@ -18,27 +17,10 @@
       </div>
       <input type="search" placeholder="Search" class="textbox-150 text-400" />
     </div>
-
-    <!-- Button -->
-    <div class="flex items-center gap-4">
-      <button class="bg-btn-cancel-bg border border-btn-cancel-border px-2 py-1 text-400">
-        + Add Mode + Code
-      </button>
-    </div>
   </div>
 
-  <!-- Table Controls -->
-  <div class="flex items-center justify-between border-t border-b py-2 mb-2">
-    <div class="flex items-center gap-2">
-      <label class="text-400">Show</label>
-      <select class="textbox-180 w-[60px] text-400">
-        <option>10</option>
-        <option>25</option>
-        <option>50</option>
-      </select>
-      <span class="text-400">Records per page</span>
-    </div>
-  </div>
+  <!-- Records per page -->
+  <app-records-per-page (pageSizeChange)="onPageSizeChange($event)"></app-records-per-page>
 
   <!-- Table -->
   <div class="overflow-x-auto">
@@ -57,11 +39,15 @@
       </thead>
       <tbody>
         <ng-container *ngFor="let row of rows; let i = index">
-          <!-- Main Row -->
+          <!-- Data Row -->
           <tr class="border-b text-400">
             <td class="text-center">
-              <button (click)="togglePanel(i)">
-                <nz-icon [nzType]="row.expanded ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle"></nz-icon>
+              <button disabled class="cursor-not-allowed opacity-50">
+                <nz-icon
+                  [nzType]="editingRowId === row.ID ? 'up-circle' : 'down-circle'"
+                  nzTheme="outline"
+                  class="up-down-circle"
+                ></nz-icon>
               </button>
             </td>
             <td class="px-2 py-2 text-text-blue underline cursor-pointer">{{ row.Mode }}</td>
@@ -79,6 +65,9 @@
               {{ row.IsActive ? 'Active' : 'Inactive' }}
             </td>
             <td class="px-2 py-2 text-center">
+              <button (click)="onEditRow(row.ID)">
+                <nz-icon nzType="edit" nzTheme="outline" class="text-blue-600"></nz-icon>
+              </button>
               <button>
                 <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
               </button>
@@ -86,13 +75,24 @@
           </tr>
 
           <!-- Expandable Panel -->
-          <tr *ngIf="row.expanded">
+          <tr *ngIf="editingRowId === row.ID">
             <td colspan="8" class="bg-gray-50 border-t px-4 py-3">
-              <app-mode-code-item [parentId]="row.ID"></app-mode-code-item>
+              <app-mode-code-item
+                [parentId]="row.ID"
+                (cancelEdit)="onCancelEdit()"
+              ></app-mode-code-item>
             </td>
           </tr>
         </ng-container>
       </tbody>
     </table>
   </div>
+
+  <!-- Pagination -->
+  <app-pagination
+    [total]="totalRecords"
+    [pageSize]="pageSize"
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)"
+  ></app-pagination>
 </div>
