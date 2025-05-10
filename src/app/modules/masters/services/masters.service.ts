@@ -55,6 +55,7 @@ export class MastersService {
   componentIdsList: any[] = [];
   currencyList: any[] = [];
   currencyLists: any[] = [];
+  activeCurrencies: any[] = [];
   operatorList: any[] = [];
   staffList: any[] = [];
   
@@ -127,10 +128,14 @@ export class MastersService {
     }
 
     getCurrencyLists() {
+      debugger;
       this.baseApiService.getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
         CurrencyID: '0'
       }).subscribe((response: any) => {
         this.currencyLists = response;
+
+        this.activeCurrencies =  this.currencyLists.filter(currency => currency.IsActive == true);
+
       });
     }
 

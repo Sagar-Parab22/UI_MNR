@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { AddVendorComponent } from '../add-vendor/add-vendor.component';
+import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
   FormGroup,
@@ -13,10 +14,16 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { CombinedData, VendorData } from '../../models/inventoryData/inventory.interface';
 import { getAuditFields } from '../../../../shared/utils/form.utils';
 
+
+interface GasType {
+  gasTypeId: string;
+  gasTypeCode: string;
+}
+
 @Component({
   selector: 'app-add-inventory',
   standalone: true,
-  imports: [AddVendorComponent, ReactiveFormsModule],
+  imports: [AddVendorComponent, ReactiveFormsModule, CommonModule],
   templateUrl: './add-inventory.component.html',
   styleUrl: './add-inventory.component.css',
 })
@@ -27,6 +34,7 @@ export class AddInventoryComponent implements OnInit {
   inventoryId: string | null = null;
   operationType: string;
   sparepartsData: any;
+  gasTypeList: GasType[] = [];
 
   SparesService = inject(SparesService)
   InventoryService = inject(InventoryService)
@@ -76,6 +84,8 @@ export class AddInventoryComponent implements OnInit {
       console.log('Received vendor data:', vendors);
       this.vendorData = vendors;
     });
+
+    this.getGasTypeList();
   }
 
   private loadInventoryData(): void {
@@ -99,6 +109,18 @@ export class AddInventoryComponent implements OnInit {
         this.InventoryService.setVendorsData(this.vendorData);
       }
     }
+  }
+
+  getGasTypeList(): void {
+    this.SparesService.getGasTypeList().subscribe({
+      next: (data: GasType[]) => {
+        this.gasTypeList = data;
+        console.log('Gas types loaded:', this.gasTypeList);
+      },
+      error: (error) => {
+        console.error('Error fetching gas type list:', error);
+      }
+    });
   }
 
   submit() {

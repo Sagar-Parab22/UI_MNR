@@ -85,6 +85,9 @@
           <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="addItem()">
             + Add Vendor
           </button>
+          <button *ngIf="items.length > 1" type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="removeItem(i)">
+            - Remove Vendor
+          </button>
           <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="saveVendors()">
             + Save Vendor
           </button>

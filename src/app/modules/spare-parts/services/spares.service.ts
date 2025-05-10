@@ -143,6 +143,16 @@ export class SparesService {
   getOperatorList(): Observable<any[]> {
     const headers = { 'SiteID': '4' }; 
     return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.OPERATOR_LIST, { headers });
+  } 
+
+  getPartCodeList(): Observable<any[]> {
+    const headers = { 'SiteID': '4', 'OperatorId': '1' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.PART_CODE_LIST, { headers });
+  }
+
+  getGasTypeList(): Observable<any[]> {
+    const headers = { 'SiteID': '4', 'OperatorId': '1' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.GAS_TYPE_LIST, { headers });
   }
 
   viewComponentById(id?: string | number): Observable<SparePartInventoryResponse[]> {

@@ -1,102 +1,149 @@
 <!-- Breadcrumb -->
-<div class="text-400-breadcrumb mb-2">
+<nav class="text-400-breadcrumb mb-2" aria-label="Breadcrumb">
   <a href="#" class="text-text-blue hover:underline">Inventory Mapping List</a>
   <span class="text-text-grey"> &gt;&gt; </span>
   <span>Add New</span>
-</div>
+</nav>
 
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Title -->
-  <div class="flex items-center justify-between border-b border-border-grey mb-4">
-    <!-- Left: Title -->
+<div class="w-full border border-border-grey p-4 bg-white rounded-lg">
+  <!-- Header -->
+  <header class="flex items-center justify-between border-b border-border-grey mb-4">
     <h2 class="text-700-title">Add New Inventory Mapping</h2>
-
-    <!-- Right: Toggle Button -->
-    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon [nzType]="showForm ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle" />
+    <button 
+      (click)="toggleForm()" 
+      class="p-2 rounded hover:bg-gray-200"
+      [attr.aria-expanded]="showForm"
+      aria-label="Toggle form visibility">
+      <nz-icon 
+        [nzType]="showForm ? 'up-circle' : 'down-circle'" 
+        nzTheme="outline" 
+        class="up-down-circle" />
     </button>
-  </div>
+  </header>
 
-  <!-- Form Grid -->
-  <div *ngIf="showForm">
-    <form [formGroup]="mappingForm" (ngSubmit)="onSubmit()">
-      <div class="flex flex-row w-full">
+  <!-- Form Section -->
+  <section *ngIf="showForm">
+    <form [formGroup]="mappingForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <!-- First Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Site -->
-        <div class="w-[25%]">
-          <label class="text-400 block">Site</label>
-          <select class="textbox-180 text-400" formControlName="site">
-            <option selected>FRLYNSC/Lyon</option>
+        <div class="form-group">
+          <label for="site" class="text-400 block mb-1">Site</label>
+          <select 
+            id="site"
+            class="textbox-180 text-400 w-full" 
+            formControlName="site"
+            aria-label="Select site">
+            <option value="">Select Site</option>
+            <option *ngFor="let site of siteList" [value]="site.value">
+              {{ site.text }}
+            </option>
           </select>
         </div>
 
         <!-- Operator -->
-        <div class="w-[25%]">
-          <label class="text-400 block">Operator</label>
-          <select class="textbox-180 text-400" formControlName="operator">
-            <option selected>MSK/MAERSKLINE</option>
+        <div class="form-group">
+          <label for="operator" class="text-400 block mb-1">Operator</label>
+          <select 
+            id="operator"
+            class="textbox-180 text-400 w-full" 
+            formControlName="operator"
+            aria-label="Select operator">
+            <option value="">Select Operator</option>
+            <option *ngFor="let operator of operatorList" [value]="operator.value">
+              {{ operator.text }}
+            </option>
           </select>
         </div>
       </div>
 
-      <div class="flex flex-row mt-2">
+      <!-- Second Row -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <!-- Part Code -->
-        <div class="w-[25%]">
-          <label class="text-400 block">Part Code</label>
-          <select class="textbox-180 text-400" formControlName="partCode">
-            <option>DDLH96</option>
+        <div class="form-group">
+          <label for="partCode" class="text-400 block mb-1">Part Code</label>
+          <select 
+            id="partCode"
+            class="textbox-180 text-400 w-full" 
+            formControlName="partCode"
+            aria-label="Select part code">
+            <option value="">Select Part Code</option>
+            <option *ngFor="let part of partCodeList" [value]="part.code">
+              {{ part.code }}
+            </option>
           </select>
         </div>
 
         <!-- Part Description -->
-        <div class="w-[25%]">
-          <label class="text-400 block">Part Description</label>
-          <input type="text" value="Dry Door LH 9.6'MRP" class="textbox-180 text-400" formControlName="partDescription"
-            readonly />
+        <div class="form-group">
+          <label for="partDescription" class="text-400 block mb-1">Part Description</label>
+          <input 
+            type="text" 
+            id="partDescription"
+            class="textbox-180 text-400 w-full" 
+            formControlName="partDescription"
+            readonly 
+            aria-label="Part description" />
         </div>
 
         <!-- Part Price -->
-        <div class="w-[25%]">
-          <label class="text-400 block">Part Price</label>
-          <input type="text" value="4.83" class="textbox-180 text-400" formControlName="partPrice" />
+        <div class="form-group">
+          <label for="partPrice" class="text-400 block mb-1">Part Price</label>
+          <input 
+            type="text" 
+            id="partPrice"
+            class="textbox-180 text-400 w-full" 
+            formControlName="partPrice"
+            readonly 
+            aria-label="Part price" />
         </div>
 
         <!-- Part Currency -->
-        <div class="w-[25%]">
-          <label class="text-400 block">Part Currency</label>
-          <input type="text" value="EUR/EURO" class="textbox-180 text-400" formControlName="partCurrency" readonly />
+        <div class="form-group">
+          <label for="partCurrency" class="text-400 block mb-1">Part Currency</label>
+          <input 
+            type="text" 
+            id="partCurrency"
+            class="textbox-180 text-400 w-full" 
+            formControlName="partCurrency"
+            readonly 
+            aria-label="Part currency" />
         </div>
       </div>
 
-      <div class="flex flex-row mt-2">
+      <!-- Third Row -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <!-- Inventaire -->
-        <div class="w-[25%]">
-          <label class="text-400 block">Inventaire</label>
-          <select class="textbox-180 text-400" formControlName="inventaire">
-            <option selected>89900/565675567877</option>
+        <div class="form-group">
+          <label for="inventaire" class="text-400 block mb-1">Inventaire</label>
+          <select 
+            id="inventaire"
+            class="textbox-180 text-400 w-full" 
+            formControlName="inventaire"
+            aria-label="Select inventory">
+            <option value="">Select Inventory</option>
+            <option *ngFor="let inventory of inventories" [value]="inventory.value">
+              {{ inventory.value }}
+            </option>
           </select>
         </div>
       </div>
 
-      <div class="overflow-x-auto mt-2">
-        <table class="min-w-full text-400 border border-border-grey">
+      <!-- Table Section -->
+      <div class="overflow-x-auto mt-4">
+        <table class="min-w-full text-400 border border-border-grey" role="grid">
           <thead class="bg-bg-grey">
             <tr>
               <th class="border-r border-white px-2 py-2 text-left">Part Code</th>
-              <th class="border-r border-white px-2 py-2 text-left">
-                Cedex Code
-              </th>
+              <th class="border-r border-white px-2 py-2 text-left">Cedex Code</th>
               <th class="border-r border-white px-2 py-2 text-left">Vendor</th>
-              <th class="border-r border-white px-2 py-2 text-left">
-                Buying Price
-              </th>
-              <th class="border-r border-white px-2 py-2 text-left">
-                Closing Quality
-              </th>
+              <th class="border-r border-white px-2 py-2 text-left">Buying Price</th>
+              <th class="border-r border-white px-2 py-2 text-left">Closing Quality</th>
               <th class="px-2 py-2 text-left">Currency</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let row of tableData" class="border border-border-grey text-center">
+            <tr *ngFor="let row of tableData" class="border border-border-grey">
               <td class="px-2 py-2">{{ row.partCode }}</td>
               <td class="px-2 py-2">{{ row.cedexCode }}</td>
               <td class="px-2 py-2">{{ row.vendor }}</td>
@@ -109,9 +156,22 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex justify-between mt-4">
-        <button type="button" class="btn-cancel" (click)="resetForm()">Reset</button>
-        <button type="submit" class="btn-add">Add</button>
-      </div>
+      <footer class="flex justify-between mt-4">
+        <button 
+          type="button" 
+          class="btn-cancel" 
+          (click)="resetForm()"
+          aria-label="Reset form">
+          Reset
+        </button>
+        <button 
+          type="submit" 
+          class="btn-add"
+          [disabled]="mappingForm.invalid"
+          aria-label="Submit form">
+          Add
+        </button>
+      </footer>
     </form>
-  </div>
+  </section>
+</div>

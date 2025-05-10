@@ -56,7 +56,7 @@
             <label class="block text-400">Repair Material Currency</label>
               <select formControlName="CurrencyID" class="textbox-180 text-400">
               <option value="">-- Select Currency --</option>
-              <option *ngFor="let currency of masterService.currencyLists" [value]="currency.ID">
+              <option *ngFor="let currency of masterService.activeCurrencies" [value]="currency.ID">
                 {{ currency.Name }}
               </option>
             </select>

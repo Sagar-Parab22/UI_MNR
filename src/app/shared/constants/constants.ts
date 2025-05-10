@@ -175,7 +175,8 @@ DEBIT_LIST: 'SparePart/GetDebitItem',
 INVENTORY_MAPPING : {
 SITE_LIST: 'SparePart/sites',
 OPERATOR_LIST: 'SparePart/operator', 
-
+PART_CODE_LIST: 'SparePart/partno',
+GAS_TYPE_LIST: 'SparePart/GetGASType',
 
 }
 

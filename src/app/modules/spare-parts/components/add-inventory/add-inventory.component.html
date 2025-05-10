@@ -71,10 +71,9 @@
         <div class="w-1/4 px-2">
           <label class="text-400 block">GAS Type</label>
           <select formControlName="GasType" class="textbox-180 text-400">
-            <option value="">Select</option>
-            <option value="R134a">R134a</option>
-            <option value="R410A">R410A</option>
-            <!-- Add more as needed -->
+            <option *ngFor="let gas of gasTypeList" [value]="gas.gasTypeId">
+              {{ gas.gasTypeCode }}
+            </option>
           </select>
         </div>
         <div class="w-1/4 px-2">

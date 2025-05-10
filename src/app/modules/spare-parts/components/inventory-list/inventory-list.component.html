@@ -26,9 +26,9 @@
     >
       + New Inventory
     </button>
-    <button class="h-6 btn-add px-2 py-1 text-400 mb-0" (click)="catalogue()">
+    <!-- <button class="h-6 btn-add px-2 py-1 text-400 mb-0" (click)="catalogue()">
       Spare Parts Catalogue
-    </button>
+    </button> -->
   </div>
 </div>
 
@@ -73,7 +73,7 @@
 </div> -->
 
 <!-- Thumbnail View -->
-<ng-container *ngIf="tableViewEnabled && !loading && !error">
+<ng-container *ngIf="tableViewEnabled">
   <app-inventory-thumb></app-inventory-thumb>
 </ng-container>
 
