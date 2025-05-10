@@ -164,7 +164,6 @@ GETSTCOKINVENTORYFILE: 'uploadList',
 INVENTORY_CREDIT : {
 CREDIT_LIST: 'SparePart/credititem',
 DEBIT_LIST: 'SparePart/GetDebitItem',
-
 },
 
 
@@ -172,6 +171,8 @@ DEBIT_LIST: 'SparePart/GetDebitItem',
 // SparePart/inventory
 
 INVENTORY_MAPPING : {
+SITE_LIST: 'SparePart/sites',
+OPERATOR_LIST: 'SparePart/operator', 
 
 
 }
