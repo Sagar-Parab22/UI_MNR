@@ -567,13 +567,11 @@ addStaff(staffBody: Staff): Observable<StaffResponse> {
   }
 
   viewStaffById(id?: string | number): Observable<StaffResponse[]> {
-    
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['RepairStaffIdEnCode'] = encodedId;
     }
-  
     return this.baseApiService.getWithHeaders<StaffResponse[]>(
       API_URLS.REP_STAFF.VIEW_REPAIR_STAFF,
       headersObj

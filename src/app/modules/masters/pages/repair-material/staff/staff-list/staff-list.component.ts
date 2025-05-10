@@ -52,13 +52,7 @@ export class StaffListComponent {
     });
 
     this.repairStaffForm = this.fb.group({
-      Code: [
-        '',
-        [
-          Validators.required,
-          Validators.maxLength(5)
-        ]
-      ],
+      Code: ['',Validators.required],
       Name: ['', Validators.required],
       CategoryId: ['', Validators.required],
       SkillLevel: ['', Validators.required],

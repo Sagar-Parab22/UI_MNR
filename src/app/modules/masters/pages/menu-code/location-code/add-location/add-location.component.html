@@ -1,18 +1,9 @@
-<div
-  class="w-full border border-border-grey p-4 bg-white"
-  [formGroup]="locationForm"
->
+<div class="w-full border border-border-grey p-4 bg-white" [formGroup]="locationForm">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <h2 class="text-700-title">Add Location Code</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon
-        [nzType]="showForm ? 'up-circle' : 'down-circle'"
-        nzTheme="outline"
-        class="up-down-circle"
-      />
+      <nz-icon [nzType]="showForm ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle" />
     </button>
   </div>
 
@@ -21,27 +12,16 @@
     <div class="flex flex-row w-full">
       <div class="w-[25%]">
         <label class="text-400 block">Code</label>
-        <input
-          type="text"
-          class="textbox-180 text-400"
-          formControlName="Code"
-        />
+        <input type="text" class="textbox-180 text-400" formControlName="Code" [readonly]="operationType === 'Edit'"
+          [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }" />
       </div>
       <div class="w-[25%]">
         <label class="text-400 block">Name</label>
-        <input
-          type="text"
-          class="textbox-180 text-400"
-          formControlName="Name"
-        />
+        <input type="text" class="textbox-180 text-400" formControlName="Name" />
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Long Name</label>
-        <input
-          type="text"
-          class="textbox-420 text-400"
-          formControlName="LongName"
-        />
+        <input type="text" class="textbox-420 text-400" formControlName="LongName" />
       </div>
     </div>
 
@@ -55,7 +35,7 @@
           formControlName="frName"
         />
       </div> -->
-      
+
       <div class="w-[50%]">
         <label class="text-400 block">Map Component Code</label>
         <!-- <select class="textbox-420 text-400" formControlName="components">
@@ -64,72 +44,53 @@
             {{ item.name }}
           </option>
         </select> -->
-        <app-multi-select-dropdown 
-        formControlName="componentIds"
-        [placeholder]="'Select Repair Types'" 
-        optionKey="ID" 
-        optionValue="Code"
-        [options]="masterService.componentIdsList"
-        (optionChange)="repairTypeChanged($event)">
-      </app-multi-select-dropdown>
+        <app-multi-select-dropdown formControlName="componentIds" [placeholder]="'Select Repair Types'" optionKey="ID"
+          optionValue="Code" [options]="masterService.componentIdsList" (optionChange)="repairTypeChanged($event)">
+        </app-multi-select-dropdown>
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Map this code with Repair item</label>
-        <app-multi-select-dropdown 
-        formControlName="repairIds"
-        [placeholder]="'Select Repair Types'" 
-        optionKey="Id" 
-        optionValue="Description"
-        [options]="masterService.repairItemList"
-        (optionChange)="repairTypeChanged($event)">
-      </app-multi-select-dropdown>
+        <app-multi-select-dropdown formControlName="repairIds" [placeholder]="'Select Repair Types'" optionKey="Id"
+          optionValue="Description" [options]="masterService.repairItemList" (optionChange)="repairTypeChanged($event)">
+        </app-multi-select-dropdown>
 
-    
+
       </div>
     </div>
 
     <!-- Row 3 -->
- 
+
     <div class="w-[25%] pr-2" *ngIf="operationType !== 'Add'">
       <label class="text-400 block">Active</label>
-        <div class="flex items-center pt-[5px]">
-          <label class="text-400 flex items-center gap-1 mr-4">
-            <input type="radio" value="yes" formControlName="IsActive" /> Yes
-          </label>
-          <label class="text-400 flex items-center gap-1">
-            <input type="radio" value="no" formControlName="IsActive" /> No
-          </label>
-        </div>
+      <div class="flex items-center pt-[5px]">
+        <label class="text-400 flex items-center gap-1 mr-4">
+          <input type="radio" value="yes" formControlName="IsActive" /> Yes
+        </label>
+        <label class="text-400 flex items-center gap-1">
+          <input type="radio" value="no" formControlName="IsActive" /> No
+        </label>
       </div>
-     
-    
+    </div>
 
-    <div
-      class="flex items-center justify-between border-b border-border-grey mb-4 mt-4"
-    ></div>
+
+
+    <div class="flex items-center justify-between border-b border-border-grey mb-4 mt-4"></div>
 
     <!-- Buttons -->
     <div class="flex justify-between mt-4">
-      <button type="button" class="btn-cancel" (click)="onReset()" >
+      <button type="button" class="btn-cancel" (click)="onReset()">
         Reset
       </button>
       <div class="flex gap-2">
-      <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'" >
-        Cancel
-      </button>
-      <button
-        type="button"
-        class="btn-add"
-        (click)="onSubmit()"
-        [disabled]="locationForm.invalid || isSubmitting"
-      >
-       <span *ngIf="operationType=='Add'">Add</span> 
-       <span *ngIf="operationType=='Edit'">Save</span> 
+        <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'">
+          Cancel
+        </button>
+        <button type="button" class="btn-add" (click)="onSubmit()" [disabled]="locationForm.invalid || isSubmitting">
+          <span *ngIf="operationType=='Add'">Add</span>
+          <span *ngIf="operationType=='Edit'">Save</span>
 
-      </button>
-    </div>
+        </button>
+      </div>
     </div>
   </div>
 </div>
-
-
