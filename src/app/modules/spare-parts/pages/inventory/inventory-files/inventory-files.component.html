@@ -5,16 +5,16 @@
   >
     <h2 class="text-700-title">Upload New Inventory File</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon
+      <!-- <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
         nzTheme="outline"
         class="up-down-circle"
-      />
+      /> -->
     </button>
   </div>
 
   <!-- Reactive Form Body -->
-  <form *ngIf="showForm" [formGroup]="inventoryForm">
+  <form [formGroup]="inventoryForm">
     <div class="flex flex-row">
       <div class="w-[25%]">
         <label class="text-400 block">PO Number</label>
@@ -53,11 +53,12 @@
           <input
             type="text"
             class="textbox-420 flex-1 text-400"
+            formControlName="files"
             [value]="selectedFileName"
             readonly
           />
           <button
-            type="button"
+            type="submit"
             class="btn-add whitespace-nowrap"
             (click)="FileInput()"
           >
@@ -68,6 +69,7 @@
             type="file"
             class="hidden"
             (change)="handleFileInput($event)"
+            [attr.key]="selectedFileName"
           />
           <div class="flex-1">
             <label class="block text-400">Remark</label>

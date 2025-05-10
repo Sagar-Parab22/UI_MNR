@@ -35,10 +35,10 @@
   </div>
   <div class="py-2 text-400 mb-0">
     <div class="flex justify-end space-x-2">
-      <button class="btn-cancel">Cancel</button>
-      <button class="btn-cancel">Delete</button>
-      <button class="btn-warning">Do not Repair</button>
-      <button class="btn-add">Approve</button>
+      <button class="btn-cancel" type="button" (click)="cancelAction()">Cancel</button>
+      <button class="btn-cancel" type="submit">Delete</button>
+      <button class="btn-warning" type="submit">Do not Repair</button>
+      <button class="btn-add" type="submit">Approve</button>
     </div>
   </div>
 
@@ -95,22 +95,23 @@
           <td class="px-2 py-2">
             <input type="checkbox" />
           </td>
-          <td
-            class="px-2 py-2 text-text-blue underline cursor-pointer text-left"
-            (click)="onPO()"
-          >
-            {{ file.poNumber }}
-          </td>
-          <td class="px-2 py-2">{{ file.grNumber }}</td>
+      
           <td class="px-2 py-2">
-            <a class="text-text-blue hover:underline" (click)="onFileClick()">
-              {{ file.fileName }}
-            </a>
+            {{ file.PONumber }}
           </td>
-          <td class="px-2 py-2">{{ file.remark }}</td>
-          <td class="px-2 py-2 text-text-orange">
-            {{ file.status }}
+          <td class="px-2 py-2">
+            {{ file.GRNumber }}
           </td>
+          <td class="px-2 py-2">
+            {{ file.FileName }}
+          </td>
+          <td class="px-2 py-2">
+            {{ file.Remark }}
+          </td>
+          <td class="px-2 py-2">
+            {{ file.Status }}
+          </td>
+          
           <td class="px-2 py-2">
             <button class="p-1" (click)="deleteFile(file)">
               <nz-icon
