@@ -50,8 +50,8 @@
       </div>
       <div>
         <label class="text-400 block">Communication Type</label>
-        <select formControlName="communicationType" class="textbox-180 text-400">
-          <option *ngFor="let option of operatorOptions" [value]="option">{{ option }}</option>
+        <select formControlName="communicationType" class="textbox-180 text-400" (change)="onCommunicationTypeChange($event)">
+          <option *ngFor="let option of operatorOptions" [value]="option.Key">{{ option.value }}</option>
         </select>
       </div>
 
@@ -72,7 +72,7 @@
     </div>
 
     <!-- Right side: Full-height To Address -->
-    <div class="flex flex-col justify-between">
+    <div class="flex flex-col justify-between" *ngIf="communicationVisibility.toAddress">
       <div>
         <label class="text-400 block">To Address</label>
         <div class="flex gap-2">
@@ -124,6 +124,20 @@
           ></i>
         </div>
       </div>
+    </div>
+
+    <!-- FTP/SFTP Path -->
+    <div *ngIf="communicationVisibility.ftpPath">
+      <label class="text-400 block">FTP/SFTP Path</label>
+      <input type="text" formControlName="ftpPath" class="textbox-180" />
+    </div>
+    <div *ngIf="communicationVisibility.sftpKeyPath">
+      <label class="text-400 block">SFTP Key Path</label>
+      <input type="text" formControlName="sftpKeyPath" class="textbox-180" />
+    </div>
+    <div *ngIf="communicationVisibility.sftpHost">
+      <label class="text-400 block">SFTP Host Key</label>
+      <input type="text" formControlName="sftpHost" class="textbox-180" />
     </div>
   </div>
 

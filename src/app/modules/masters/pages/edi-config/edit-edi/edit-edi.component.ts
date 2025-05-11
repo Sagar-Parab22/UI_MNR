@@ -23,7 +23,18 @@ export class EditEdiComponent implements OnInit {
   operatorForm: FormGroup;
   emailRecipients: string[] = [];
   isEditing = false;
-  operatorOptions = ['ALL', 'FTP', 'EMAIL', 'SFTP'];
+  communicationVisibility = {
+    ftpPath: false,
+    sftpKeyPath: false,
+    sftpHost: false,
+    toAddress: false
+  };
+  operatorOptions = [
+    { Key: '1', value: 'ALL' },
+    { Key: '2', value: 'FTP' },
+    { Key: '3', value: 'EMAIL' },
+    { Key: '4', value: 'SFTP' },
+  ];
   frequencyCode = ['5 Minutes', '15 Minutes', 'One Hour', 'Four Hour', '24 Hours'];
   rows: EdiResponse[] = [];
   masterService = inject(MastersService);
@@ -51,6 +62,40 @@ export class EditEdiComponent implements OnInit {
     this.isEditing = true;
   }
 
+  onCommunicationTypeChange(event: Event): void {
+    const selectedOption = (event.target as HTMLSelectElement).value;
+    // Reset all
+    this.communicationVisibility = {
+      ftpPath: false,
+      sftpKeyPath: false,
+      sftpHost: false,
+      toAddress: false
+    };
+
+    // Show/hide based on selection
+    switch (selectedOption) {
+      case '1': // ALL
+        this.communicationVisibility = {
+          ftpPath: true,
+          sftpKeyPath: true,
+          sftpHost: true,
+          toAddress: true
+        };
+        break;
+      case '2': // FTP
+        this.communicationVisibility.ftpPath = true;
+        break;
+      case '3': // EMAIL
+        this.communicationVisibility.toAddress = true;
+        break;
+      case '4': // SFTP
+        this.communicationVisibility.ftpPath = true;
+        this.communicationVisibility.sftpKeyPath = true;
+        this.communicationVisibility.sftpHost = true;
+        break;
+    }
+  }
+  
   cancel() {
     this.router.navigate(['masters/edi-configuration']);
   }
