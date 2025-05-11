@@ -33,7 +33,7 @@ import { LIST_CONTRACT_COLUMNS } from '../../../table-configs/list-contract.colu
 export class ListContractComponent {
   editingIndex: number | null = null;
   maerskForm!: FormGroup;
-  contractData$ = new Observable<any>();
+  contractData$ = new Observable<any>(); 
 
   canEditRow = true;
   canDeleteRow = true; //(row: any) => row.canDelete === true;
@@ -96,7 +96,7 @@ export class ListContractComponent {
   }
 
   getContract() {
-    this.contractData$ = this.masterService.viewContract();
+    this.contractData$ = this.masterService.getContract();
   }
 
   contractType(contract: string) {

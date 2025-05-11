@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { Observable } from 'rxjs';
 import { TableColumnSort } from '../../../models/table-col-sort';
 import { MastersService } from '../../../services/masters.service';
 import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 import { LIST_EDI_COLUMNS } from '../../../table-configs/list-edi.columns';
+import { EdiResponse } from '../../../models/edi/edi.interface';
 
 @Component({
   selector: 'app-list-edi',
@@ -18,7 +18,8 @@ import { LIST_EDI_COLUMNS } from '../../../table-configs/list-edi.columns';
     CommonModule,
     SortIconComponent,
     SortableTableComponent,
-    ReactiveFormsModule 
+    ReactiveFormsModule,
+    RouterModule
   ],
   templateUrl: './list-edi.component.html',
   styleUrl: './list-edi.component.css',
@@ -26,54 +27,66 @@ import { LIST_EDI_COLUMNS } from '../../../table-configs/list-edi.columns';
 export class ListEdiComponent {
 
   operatorForm: FormGroup;
-  ediData$ = new Observable<any>();
-
+  rows: EdiResponse[] = [];
   canEditRow = true;
   canDeleteRow = true;
-
   columns: TableColumnSort[] = LIST_EDI_COLUMNS;
+  showText: boolean = false;
+
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
- ngOnInit(): void {
-  this.operatorForm = this.fb.group({
-    ID: ['']  // operator ID
-  });
+  ngOnInit(): void {
+    this.operatorForm = this.fb.group({
+      ID: [''],
+      operatorType: [''],
+      emptyPool: [''],
+    });
 
-  this.masterService.getOperatorList('4'); // load operators
+    this.masterService.getOperatorList('4'); // load operators
+  }
 
-  // this.operatorForm.get('ID')?.valueChanges.subscribe(id => {
-  //   if (id) {
-  //     this.getEdi(id);
-  //   } else {
-  //     this.ediData$ = new Observable<any>(); // clear data if no operator
-  //   }
-  // });
-}
+  onOperatorChange(event: Event): void {
+    const selectedOperator = (event.target as HTMLSelectElement).value;
+    if (selectedOperator) {
+      this.showText = true;
+      this.getEdi();
+    }
+  }
 
   editRow(row: any): void {
-    console.log('Editing row:', row);
-    // Your edit logic goes here
+    this.router.navigate(['masters/edi-configuration/edit']);
   }
 
   deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.locationCode}?`
-    );
-    if (confirmDelete) {
+    if (confirm(`Are you sure you want to delete ${row.locationCode}?`)) {
       // Implement delete logic here
       console.log('Deleting row:', row);
     }
   }
 
-  openViewDataTab(row: any) {
-    console.log('EDI Type clicked:');
-    this.router.navigate(['masters/edi-configuration/edit']);
+  openViewDataTab(row: any): void {
+    this.router.navigate(['masters/edi-configuration/edit'], { state: { row } });
   }
 
-  getEdi() {
-    this.ediData$ = this.masterService.viewEdi();
+  getEdi(): void {
+    this.masterService.getedi().subscribe((response: any) => {
+      if (Array.isArray(response)) {
+        this.rows = response;
+      } else if (response) {
+        this.rows = [response];
+      } else {
+        this.rows = [];
+      }
+
+      // Set operatorType and emptyPool if available
+      const firstRow = this.rows[0];
+      this.operatorForm.patchValue({
+        operatorType: firstRow?.operatorType || '',
+        emptyPool: firstRow?.emptyPool || ''
+      });
+    });
   }
 }

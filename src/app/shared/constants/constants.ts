@@ -133,6 +133,7 @@ export const API_URLS = {
     COMPONENT_CODES:'LocationCode/GetComponentCodes',
   },
   CONTRACT: {
+    REPAIR_CONTRACT_LIST: 'RepairContract',
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',
     PART_CONTRACT: 'PartCode/UpdatePartContract',
     HOUR_CONTRACT: 'HourCode/UpdateHourContract',
