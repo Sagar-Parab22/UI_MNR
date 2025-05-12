@@ -46,14 +46,6 @@ export class ModeCodeListComponent {
     });
   }
 
-  onEditRow(id: number): void {
-    this.editingRowId = id;
-    this.rows = this.rows.map(row => ({
-      ...row,
-      expanded: row.ID === id
-    }));
-  }
-
   updatePagedRows(): void {
     const start = (this.currentPage - 1) * this.pageSize;
     const end = start + this.pageSize;

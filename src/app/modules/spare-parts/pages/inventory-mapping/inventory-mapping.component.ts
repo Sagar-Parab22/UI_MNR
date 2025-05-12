@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
 import { Router } from '@angular/router';
+import { SparesService } from '../../services/spares.service';
 
 @Component({
   selector: 'app-inventory-mapping',
@@ -14,11 +15,28 @@ import { Router } from '@angular/router';
 export class InventoryMappingComponent {
   tableData = new Array(10); // your row data
   expandedRows: { [key: number]: boolean } = {};
+  sparesService = inject(SparesService);
+  childMappings: { [parentId: number]: any[] } = {};
 
   constructor(private router: Router) {}
+  ngOnInit(): void {
+    this.loadInventoryMappings();
+  }
 
-  toggleRow(index: number) {
+  loadInventoryMappings(): void {
+    this.sparesService.getInventoryMappingList().subscribe((data) => {
+      this.tableData = data;
+    });
+  }
+  
+  toggleRow(index: number, parentId: number): void {
     this.expandedRows[index] = !this.expandedRows[index];
+  
+    if (this.expandedRows[index] && !this.childMappings[parentId]) {
+      this.sparesService.getChildMappings(parentId).subscribe((data) => {
+        this.childMappings[parentId] = data;
+      });
+    }
   }
 
   newMapping() {

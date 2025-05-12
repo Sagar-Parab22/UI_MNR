@@ -4,6 +4,7 @@ import { FormBuilder, FormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SparesService } from '../../../services/spares.service';
 import { MastersService } from '../../../../masters/services/masters.service';
+import { Credit } from '../../../models/credit/credit.interface';
 
 @Component({
   selector: 'app-inventory-credit',
@@ -15,7 +16,7 @@ import { MastersService } from '../../../../masters/services/masters.service';
 export class InventoryCreditComponent implements OnInit{
   rows: any[] = [];
   editingIndex: number | null = null;
-
+  operationType: string;
   SparesService = inject(SparesService)  
   // MastersService = inject(MastersService)  
   constructor(private sparesService: SparesService) {}
@@ -41,10 +42,23 @@ export class InventoryCreditComponent implements OnInit{
   }
 
   saveRow(index: number): void {
-    // console.log('Saving row:', this.rows[index]);
-    this.editingIndex = null;
-  }
+    const updatedRow = this.rows[index];
+  
+    const creditBody: Credit = {
+      Id: updatedRow.ID,
+      Quantity: updatedRow.enterCreditQty,
+      CrDrFlag: 'CREDIT', 
+      Remark: updatedRow.remark,
+    };
+  
+    this.sparesService.updateCredit(creditBody).subscribe({
+      next: () => this.editingIndex = null,
+      error: (err) => console.error('Update failed:', err)
+    });
 
+    this.sparesService.getCreditList();
+  }
+  
   cancelEdit(): void {
     this.editingIndex = null;
   }

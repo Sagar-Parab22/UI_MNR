@@ -1,4 +1,14 @@
-export interface Credit {}
+
+export interface Credit {
+  Id: number;
+  siteID?: number;
+  Quantity: number;
+  CrDrFlag: string;
+  Remark: string;
+  crtByTokenID?: number;
+}
+
+
 
 export interface CreditResponse {
   partCode: number;

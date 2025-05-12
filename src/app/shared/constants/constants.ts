@@ -166,21 +166,24 @@ VIEWINVENTORY: 'SparePart/uploadList',
 },
 
 
+
 INVENTORY_CREDIT : {
-CREDIT_LIST: 'SparePart/credititem',
-DEBIT_LIST: 'SparePart/GetDebitItem',
-},
-
-
-////////// ViewInventoryMapping ///////////
-// SparePart/inventory
-
-INVENTORY_MAPPING : {
-SITE_LIST: 'SparePart/sites',
-OPERATOR_LIST: 'SparePart/operator', 
-PART_CODE_LIST: 'SparePart/partno',
-GAS_TYPE_LIST: 'SparePart/GetGASType',
-
-}
+  CREDIT_LIST: 'SparePart/credititem',
+  DEBIT_LIST: 'SparePart/GetDebitItem',
+  CREDIT_DEBIT_UPDATE:'SparePart/UpdateCreditDebit',
+  },
+  
+  
+  ////////// ViewInventoryMapping ///////////
+  // SparePart/inventory
+  
+  INVENTORY_MAPPING : {
+  SITE_LIST: 'SparePart/site',
+  OPERATOR_LIST: 'SparePart/operator', 
+  PART_CODE_LIST: 'SparePart/partno',
+  GAS_TYPE_LIST: 'SparePart/GetGASType',
+  LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
+  INVENTORY_MAPPING:'SparePart/inventory'
+  },  
 
 }

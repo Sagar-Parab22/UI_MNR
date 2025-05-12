@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { API_URLS } from '../../../shared/constants/constants';
 import { Credit, CreditResponse } from '../models/credit/credit.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { CombinedData } from '../models/inventoryData/inventory.interface';
+import { CombinedData, InventoryData } from '../models/inventoryData/inventory.interface';
 import { SparePartInventoryResponse } from '../../masters/models/spare-parts-Inventory/sparepart-inventory.interface';
 
 
@@ -23,57 +23,39 @@ export class SparesService {
   baseApiService = inject(BaseApiService);
   constructor(private http: HttpClient) {}
 
-  getCredit(): Observable<CreditResponse[]> {
-    // let headersObj: { [key: string]: string } = {
-    //   'ID': '-1' 
-    // };
-
-    let headersObj: { [key: string]: string } = {};
-  headersObj["ID"] = "-1";
+  getCreditList(): Observable<any[]> {
+    const headers = { 'ID': '-1' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.CREDIT_LIST, { headers });
+  }
   
-    return this.baseApiService.getWithHeaders<CreditResponse[]>(
-      API_URLS.INVENTORY_CREDIT.CREDIT_LIST,
-      headersObj
-    );
+  getDebitList(): Observable<any[]> {
+    const headers = { 'ID': '-1' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.DEBIT_LIST, { headers });
   }
 
+  // updateCredit(creditBody: Credit): Observable<CreditResponse> {
+  //   return this.baseApiService.put(
+  //     API_URLS.INVENTORY_CREDIT.CREDIT_DEBIT_UPDATE,
+  //     creditBody
+  //   );
+  // }
 
-  
-  getCredit1(): Observable<CreditResponse[]> {
-      return this.baseApiService.getWithHeaders(API_URLS.INVENTORY_CREDIT.CREDIT_LIST,  {
-        ID: '-1'
-      }
-      // },id);  
-    );
-    }
-    getDebit() {
-      this.baseApiService.get(`${API_URLS.INVENTORY_CREDIT.DEBIT_LIST}/ID=-1`).subscribe(
-        (response: any) => {
-          this.debitList = response
-        });
-    }
-
-  addDebit(debitBody: Debit): Observable<DebitResponse> {
-    return this.baseApiService.post(
-      API_URLS.INV_MAP.SPARE_PARTS_MAP,
-      debitBody
-    );
+  updateCredit(body: Credit): Observable<CreditResponse> {
+    debugger;
+  return this.baseApiService.put<typeof body, CreditResponse>(
+    API_URLS.INVENTORY_CREDIT.CREDIT_DEBIT_UPDATE,
+    body
+  );
   }
 
-  viewDebit(): Observable<DebitResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/debitData');
+  updateDedit(body: Debit): Observable<DebitResponse> {
+    debugger;
+  return this.baseApiService.put<typeof body, CreditResponse>(
+    API_URLS.INVENTORY_CREDIT.CREDIT_DEBIT_UPDATE,
+    body
+  );
   }
 
-  addCredit(creditBody: Credit): Observable<CreditResponse> {
-    return this.baseApiService.post(
-      API_URLS.INV_MAP.SPARE_PARTS_MAP,
-      creditBody
-    );
-  }
-
-  viewCredit(): Observable<CreditResponse[]> {
-    return this.baseApiService.get('http://localhost:3000/creditData');
-  }
 
   //////////////////////// Spare Parts inventory //////////
 
@@ -113,15 +95,7 @@ export class SparesService {
     return this.http.get<any>(`${API_URLS.SPAREPARTS_INVENTORY}/${id}`);
   }
 
-  getCreditList(): Observable<any[]> {
-    const headers = { 'ID': '-1' }; 
-    return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.CREDIT_LIST, { headers });
-  }
   
-  getDebitList(): Observable<any[]> {
-    const headers = { 'ID': '-1' }; 
-    return this.http.get<any[]>(API_URLS.INVENTORY_CREDIT.DEBIT_LIST, { headers });
-  }
 
   uploadInventory(formData: FormData) {
     return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOADINVENTORY}`, formData);
@@ -167,6 +141,30 @@ export class SparesService {
       API_URLS.COMPO_CODE.VIEW_COMPONENTS,
       headersObj
     );
+  }
+
+  // getInventoryMappingList(): Observable<any[]> {
+  //   const headers = {'ID': '24' };
+  //   return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.INVENTORY_MAPPING, { headers });
+  // }
+
+  // getInventoryMappingList(id?: string | number): Observable<SparePartInventoryResponse[]> {
+    
+  //   let headersObj: { [key: string]: string } = {};
+  //   headersObj['ID'] = 24;
+  
+  //   return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
+  //     API_URLS.COMPO_CODE.VIEW_COMPONENTS,
+  //     headersObj
+  //   );
+  // }
+
+  getInventoryMappingList(): Observable<InventoryData[]> {
+    return this.baseApiService.get(API_URLS.INVENTORY_MAPPING.INVENTORY_MAPPING);
+  }
+
+  getChildMappings(parentId: number): Observable<any[]> {
+    return this.baseApiService.get(`${API_URLS.INVENTORY_MAPPING.LIST_STOCK_INVENTORY}/${parentId}`);
   }
 
 }
