@@ -39,7 +39,6 @@ export class ListEdiComponent implements OnInit {
   ngOnInit(): void {
     this.initializeForm();
     this.masterService.getOperatorList('4'); // load operators
-    this.getEdi(); // Load initial EDI data
   }
 
   private initializeForm(): void {
@@ -47,7 +46,6 @@ export class ListEdiComponent implements OnInit {
       ID: [''],
       OperatorType: [''],
       EmptyPool: [''],
-      CommunicationID: [''] // Add CommunicationID control
     });
   }
 
@@ -55,7 +53,6 @@ export class ListEdiComponent implements OnInit {
     const selectedOperator = (event.target as HTMLSelectElement).value;
     if (selectedOperator) {
       this.showText = true;
-      this.operatorForm.patchValue({ CommunicationID: selectedOperator });
       this.getEdi();
     }
   }

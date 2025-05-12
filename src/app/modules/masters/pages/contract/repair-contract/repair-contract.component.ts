@@ -153,4 +153,8 @@ export class RepairContractComponent {
       }
     });
   }
+
+  cancel(): void {
+    this.location.back();
+  }
 }
