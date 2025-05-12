@@ -1,15 +1,20 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
+  FormArray,
   ReactiveFormsModule,
   Validators,
+  AbstractControl,
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { EdiResponse } from '../../../models/edi/edi.interface';
 import { MastersService } from '../../../services/masters.service';
 import { Router } from '@angular/router';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { finalize, takeUntil } from 'rxjs/operators';
+import { pipe, Subject } from 'rxjs';
 
 @Component({
   selector: 'app-edit-edi',
@@ -18,53 +23,117 @@ import { Router } from '@angular/router';
   templateUrl: './edit-edi.component.html',
   styleUrl: './edit-edi.component.css',
 })
-export class EditEdiComponent implements OnInit {
-  form: FormGroup;
+export class EditEdiComponent implements OnInit, OnDestroy {
   operatorForm: FormGroup;
-  emailRecipients: string[] = [];
   isEditing = false;
+  isSubmitting = false;
+  operatorOptions: any[] = [];
+  frequencyOptions: any[] = [];
+  private destroy$ = new Subject<void>();
+  emailRecipients: string[] = [];
+
   communicationVisibility = {
     ftpPath: false,
     sftpKeyPath: false,
     sftpHost: false,
     toAddress: false
   };
-  operatorOptions = [
-    { Key: '1', value: 'ALL' },
-    { Key: '2', value: 'FTP' },
-    { Key: '3', value: 'EMAIL' },
-    { Key: '4', value: 'SFTP' },
-  ];
-  frequencyCode = ['5 Minutes', '15 Minutes', 'One Hour', 'Four Hour', '24 Hours'];
+
   rows: EdiResponse[] = [];
-  masterService = inject(MastersService);
-  router = inject(Router);
 
-  constructor(private fb: FormBuilder) {
+  private masterService = inject(MastersService);
+  private router = inject(Router);
+  private sharedService = inject(SharedDataService);
+  private fb = inject(FormBuilder);
+
+  constructor() {
+    this.initializeForm();
+  }
+
+  get emailRecipientsFormArray(): FormArray {
+    return this.operatorForm.get('ToAddress') as FormArray;
+  }
+
+  private initializeForm(): void {
     this.operatorForm = this.fb.group({
-      operatorName: ['', Validators.required],
-      operatorType: [''],
-      emptyType: [''],
-      ediType: [''],
-      geoCode: [''],
-      communicationType: [''],
-      toAddress: ['', [Validators.email]],
-      frequency: [''],
-      status: [''],
+      OperatorName: ['', [Validators.required, Validators.minLength(2)]],
+      OperatorType: ['', Validators.required],
+      EmptyType: ['', Validators.required],
+      EDIType: ['', Validators.required],
+      EDITypeID: ['', Validators.required],
+      GeoCode: ['', Validators.required],
+      CommunicationID: ['', Validators.required],
+      ToAddress: ['', [Validators.email]],
+      Frequency: ['', Validators.required],
+      FTPPath: [''],
+      SFTPKeyPath: [''],
+      SFTPHostKey: [''],
+      Status: ['', Validators.required],
+      SiteID: [4],
+      OperatorID: [101],
+      SiteTranslation: [''],
+      FrequencyDesc: [''],
+      FrequencyCode: [''],
+      OperatorPool: [''],
+      UNB: [''],
+      A1: [''],
+      A2: [''],
+      A3: [''],
+      A4: [''],
+      A5: [''],
+      UNH: [''],
+      DTM: [''],
+      B1: [''],
+      RFF: [''],
+      C1: [''],
+      ACA: [''],
+      LBR: [''],
+      G1NAD: [''],
+      D1: [''],
+      D2: [''],
+      G2NAD: [''],
+      E1: [''],
+      E2: [''],
+      ECI: [''],
+      EQF: [''],
+      DAM: [''],
+      COS: [''],
+      CTO: [''],
+      TMA: [''],
+      UNT: [''],
+      BUNZ: [false],
+      BUNT: [false],
+      BUNB: [false],
+      BECI: [false],
+      BEQF: [false],
+      BDAM: [false],
+      BCOS: [false],
+      BCTO: [false],
+      BTMA: [false],
+      BG2NAD: [false],
+      BG1NAD: [false],
+      BACA: [false],
+      BLBR: [false],
+      BRFF: [false],
+      BRFF1: [false],
+      RFF1: [''],
+      Z1: [''],
+      BCUI: [false],
+      CUI: [''],
+      Z2: [''],
+      UNZ: [''],
+      BUNH: [false],
+      BDTM: [false],
+      EDILogID: [0],
+      Email: [''],
+      SiteCode: [''],
+      Operator: [''],
+      IsactiveNX: [true]
     });
-  }
-
-  ngOnInit(): void {
-    this.getEdi();
-  }
-
-  enableEdit() {
-    this.isEditing = true;
   }
 
   onCommunicationTypeChange(event: Event): void {
     const selectedOption = (event.target as HTMLSelectElement).value;
-    // Reset all
     this.communicationVisibility = {
       ftpPath: false,
       sftpKeyPath: false,
@@ -72,9 +141,14 @@ export class EditEdiComponent implements OnInit {
       toAddress: false
     };
 
-    // Show/hide based on selection
     switch (selectedOption) {
-      case '1': // ALL
+      case '1740': // FTP
+        this.communicationVisibility.ftpPath = true;
+        break;
+      case '1741': // EMAIL
+        this.communicationVisibility.toAddress = true;
+        break;
+      case '1742': // ALL
         this.communicationVisibility = {
           ftpPath: true,
           sftpKeyPath: true,
@@ -82,87 +156,112 @@ export class EditEdiComponent implements OnInit {
           toAddress: true
         };
         break;
-      case '2': // FTP
-        this.communicationVisibility.ftpPath = true;
-        break;
-      case '3': // EMAIL
-        this.communicationVisibility.toAddress = true;
-        break;
-      case '4': // SFTP
+      case '1744': // SFTP
         this.communicationVisibility.ftpPath = true;
         this.communicationVisibility.sftpKeyPath = true;
         this.communicationVisibility.sftpHost = true;
         break;
     }
   }
-  
-  cancel() {
-    this.router.navigate(['masters/edi-configuration']);
+
+  ngOnInit(): void {
+    this.getEdi();
+    this.getCommunicationType();
+    this.getLoadFrequency();
   }
 
-  reset(): void {
-    this.operatorForm.reset({
-      operatorType: '',
-      emptyType: '',
-      ediType: '',
-      geoCode: '',
-      communicationType: '',
-      toAddress: '',
-      frequency: '',
-      status: '',
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  enableEdit() {
+    this.isEditing = true;
+  }
+
+  getCommunicationType(): void {
+    this.masterService.getCommunicationType().subscribe({
+      next: (response: any) => {
+        this.operatorOptions = response;
+      }
     });
-    this.emailRecipients = [];
   }
 
-  onSubmit(): void {
-    if (this.operatorForm.valid) {
-      const data = {
-        ...this.operatorForm.value,
-        emailRecipients: this.emailRecipients,
-      };
-      console.log('Form Data:', data);
-    }
+  getLoadFrequency(): void {
+    this.masterService.getLoadFrequency().subscribe({
+      next: (response: any) => {
+        this.frequencyOptions = response;
+      }
+    });
   }
 
   getEdi(): void {
-    this.masterService.getedi().subscribe((response: any) => {
-      if (Array.isArray(response)) {
-        this.rows = response;
-      } else if (response) {
-        this.rows = [response];
-      } else {
-        this.rows = [];
-      }
+    this.masterService.getedi().subscribe({
+      next: (response: any) => {
+        if (Array.isArray(response)) {
+          this.rows = response;
+        } else if (response) {
+          this.rows = [response];
+        } else {
+          this.rows = [];
+        }
 
-      // Set operatorType and emptyPool if available
-      const firstRow = this.rows[0];
-      this.operatorForm.patchValue({
-        operatorType: firstRow?.operatorType || '',
-        emptyPool: firstRow?.emptyPool || '',
-        operatorName: firstRow?.operatorName || '',
-        emptyType: firstRow?.emptyType || '',
-        ediType: firstRow?.ediType || '',
-        geoCode: firstRow?.geoCode || '',
-        communicationType: firstRow?.communicationType || '',
-        toAddress: firstRow?.toAddress || '',
-        frequency: firstRow?.frequency || '',
-        status: firstRow?.status || '',
-      });
+        const firstRow = this.rows[0];
+        if (firstRow) {
+          // Clear existing email recipients
+          while (this.emailRecipientsFormArray.length) {
+            this.emailRecipientsFormArray.removeAt(0);
+          }
+
+          // Patch form values
+          this.operatorForm.patchValue({
+            OperatorType: firstRow.OperatorType || '',
+            OperatorPool: firstRow.OperatorPool || '',
+            OperatorName: firstRow.OperatorName || '',
+            EmptyType: firstRow.EmptyType || '',
+            EDIType: firstRow.EDIType || '',
+            EDITypeID: firstRow.EDITypeID || '',
+            GeoCode: firstRow.GeoCode || '',
+            CommunicationID: firstRow.CommunicationID || '',
+            Frequency: firstRow.Frequency || '',
+            Status: firstRow.Status || '',
+            FTPPath: firstRow.FTPPath || '',
+            SFTPKeyPath: firstRow.SFTPKeyPath || '',
+            SFTPHostKey: firstRow.SFTPHostKey || '',
+            ToAddress: firstRow.ToAddress || '',
+          });
+
+          // Add email recipients if any
+          if (firstRow.ToAddress && Array.isArray(firstRow.ToAddress)) {
+            firstRow.ToAddress.forEach(email => {
+              this.addEmailToFormArray(email);
+            });
+          }
+        }
+      },
+      error: (error) => {
+        console.error('Error fetching Edi data:', error);
+      }
     });
   }
 
-  addEmail(): void {
-    const emailControl = this.operatorForm.get('toAddress');
-    const email = emailControl?.value?.trim();
+  private addEmailToFormArray(email: string): void {
+    this.emailRecipientsFormArray.push(this.fb.control(email));
+    this.emailRecipients = this.emailRecipientsFormArray.value;
+  }
 
-    if (email && emailControl?.valid && !this.emailRecipients.includes(email)) {
-      this.emailRecipients.push(email);
-      emailControl?.reset();
+  addEmail(): void {
+    const email = this.operatorForm.get('ToAddress')?.value?.trim();
+
+    if (email && this.operatorForm.get('ToAddress')?.valid && !this.emailRecipients.includes(email)) {
+      this.addEmailToFormArray(email);
+      this.operatorForm.get('ToAddress')?.reset();
     }
   }
 
-  removeEmail(email: string): void {
-    this.emailRecipients = this.emailRecipients.filter((e) => e !== email);
+  removeEmail(index: number): void {
+    this.emailRecipientsFormArray.removeAt(index);
+    this.emailRecipients = this.emailRecipientsFormArray.value;
   }
 
   onEmailKeyDown(event: KeyboardEvent): void {
@@ -170,5 +269,128 @@ export class EditEdiComponent implements OnInit {
       event.preventDefault();
       this.addEmail();
     }
+  }
+
+  cancel(): void {
+    this.router.navigate(['masters/edi-configuration']);
+  }
+
+  reset(): void {
+    this.operatorForm.reset();
+    while (this.emailRecipientsFormArray.length) {
+      this.emailRecipientsFormArray.removeAt(0);
+    }
+    this.emailRecipients = [];
+  }
+
+  onSubmit(): void {
+    this.isSubmitting = true;
+
+    const currentToAddress = this.operatorForm.get('ToAddress')?.value?.trim();
+    if (currentToAddress && this.operatorForm.get('ToAddress')?.valid) {
+      this.emailRecipients.push(currentToAddress);
+    }
+
+    // Format the data according to the backend requirements
+    const formData = {
+      ID: 0,
+      SiteID: 4,
+      OperatorID: 101,
+      Frequency: this.operatorForm.get('Frequency')?.value || '',
+      FTPPath: this.operatorForm.get('FTPPath')?.value || '',
+      SiteTranslation: this.operatorForm.get('OperatorName')?.value || '',
+      ToAddress: this.emailRecipients.join(','), // Convert array to comma-separated string
+      CommunicationID: parseInt(this.operatorForm.get('CommunicationID')?.value) || 0,
+      EDITypeID: 3,
+      IsActive: true,
+      CrtByTokenID: 123,
+      CrtDate: new Date().toISOString(),
+      MdByTokenID: null,
+      MdDate: null,
+      IsactiveNX: true,
+      FrequencyDesc: this.operatorForm.get('Frequency')?.value || '',
+      EDIType: this.operatorForm.get('EDIType')?.value || '',
+      SiteCodeTranslation: 'SCT001',
+      OperatorName: this.operatorForm.get('OperatorName')?.value || '',
+      OperatorType: this.operatorForm.get('OperatorType')?.value || '',
+      OperatorPool: this.operatorForm.get('OperatorPool')?.value || '',
+      SFTPKeyPath: this.operatorForm.get('SFTPKeyPath')?.value || '',
+      SFTPHostKey: this.operatorForm.get('SFTPHostKey')?.value || '',
+      FrequencyCode: this.operatorForm.get('Frequency')?.value || '',
+      UNB: '',
+      A1: '',
+      A2: '',
+      A3: '',
+      A4: '',
+      A5: '',
+      UNH: '',
+      DTM: '',
+      B1: '',
+      RFF: '',
+      C1: '',
+      ACA: '',
+      LBR: '',
+      G1NAD: '',
+      D1: '',
+      D2: '',
+      G2NAD: '',
+      E1: '',
+      E2: '',
+      ECI: '',
+      EQF: '',
+      DAM: '',
+      COS: '',
+      CTO: '',
+      TMA: '',
+      UNT: '',
+      BUNZ: false,
+      BUNT: false,
+      BUNB: false,
+      BECI: false,
+      BEQF: false,
+      BDAM: false,
+      BCOS: false,
+      BCTO: false,
+      BTMA: false,
+      BG2NAD: false,
+      BG1NAD: false,
+      BACA: false,
+      BLBR: false,
+      BRFF: false,
+      BRFF1: false,
+      RFF1: '',
+      Z1: '',
+      BCUI: false,
+      CUI: '',
+      Z2: '',
+      UNZ: '',
+      BUNH: false,
+      BDTM: false,
+      EDILogID: 5001,
+      Email: this.emailRecipients[0] || '',
+      SiteCode: 'SITE123',
+      Operator: this.operatorForm.get('OperatorName')?.value || '',
+      Status: this.operatorForm.get('Status')?.value || 'Active',
+      GeoCode: this.operatorForm.get('GeoCode')?.value || '',
+      EmptyType: this.operatorForm.get('EmptyType')?.value || ''
+    };
+
+    this.masterService.updateEdi(formData)
+      .pipe(finalize(() => this.isSubmitting = false))
+      .subscribe({
+        next: (response) => {
+          this.sharedService.triggerRefresh();
+          this.reset();
+          this.sharedService.setSuccessMessage('Edi updated successfully.');
+          this.router.navigate(['masters/edi-configuration']);
+        },
+        error: (error) => {
+          console.error('Error updating Edi:', error);
+          // Log the error details for debugging
+          if (error.error) {
+            console.error('Error details:', error.error);
+          }
+        }
+      });
   }
 }

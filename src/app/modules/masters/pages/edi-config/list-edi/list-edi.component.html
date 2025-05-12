@@ -17,14 +17,14 @@
         </select>
       </div>
   
-      <div class="flex items-center gap-2" *ngIf="showText">
+      <div class="flex items-center gap-2">
         <p class="text-400 mb-0">Operator Type</p>
-        <input type="text" class="bg-bg-grey textbox-180" formControlName="operatorType" />
+        <input type="text" class="bg-bg-grey textbox-180" formControlName="OperatorType" />
       </div>
   
-      <div class="flex items-center gap-2" *ngIf="showText">
+      <div class="flex items-center gap-2">
         <p class="text-400 mb-0">Empty Pool</p>
-        <input type="text" class="bg-bg-grey textbox-180" formControlName="emptyPool" />
+        <input type="text" class="bg-bg-grey textbox-180" formControlName="EmptyPool" />
       </div>
     </div>
   </form>
@@ -52,7 +52,7 @@
   </div> -->
 
   <!-- Table -->
-  <div class="overflow-x-auto">
+  <div class="overflow-x-auto" *ngIf="showText">
     <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
@@ -72,16 +72,16 @@
           class="border border-border-grey"
         >
           <td class="px-2 py-2 text-text-blue cursor-pointer w-[25%]" (click)="openViewDataTab(row)">
-            {{ row.ediType }}
+            {{ row.EDIType }}
           </td>
           <td class="px-2 py-2 w-[25%]">
-            {{ row.frequency }}
+            {{ row.Frequency }}
           </td>
           <td class="px-2 py-2 text-text-blue cursor-pointer w-[25%]">
-            {{ row.toAddress }}
+            {{ row.ToAddress }}
           </td>
           <td class="px-2 py-2 text-center w-[15%]">
-            {{ row.operatorGeoCode }}
+            {{ row.GeoCode }}
           </td>
           <td class="px-2 py-2 text-text-green text-center w-[15%]">
             <!-- {{ row.isactive ? 'Active' : 'Inactive' }} -->

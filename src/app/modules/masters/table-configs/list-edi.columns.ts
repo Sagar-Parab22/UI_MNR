@@ -2,13 +2,13 @@ import { TableColumnSort } from '../models/table-col-sort';
 
 export const LIST_EDI_COLUMNS: TableColumnSort[] = [
   {
-    field: 'ediType',
+    field: 'EDITypeID',
     label: 'EDI Type',
     isSortable: true,
     isLink: true,
   },
-  { field: 'frequency', label: 'Frequency', isSortable: true },
-  { field: 'toAddress', label: 'To Address', isSortable: true },
-  { field: 'operatorGeoCode', label: 'Operator Geo Code', isSortable: true },
-  { field: 'status', label: 'Status', isSortable: true },
+  { field: 'Frequency', label: 'Frequency', isSortable: true },
+  { field: 'ToAddress', label: 'To Address', isSortable: true },
+  { field: 'OperatorGeoCode', label: 'Operator Geo Code', isSortable: true },
+  { field: 'Status', label: 'Status', isSortable: true },
 ];

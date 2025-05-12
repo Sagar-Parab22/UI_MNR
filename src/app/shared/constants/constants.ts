@@ -34,6 +34,8 @@ export const API_URLS = {
     EDI_CONFIG: 'EDIConfiguration',
     OPERATOR_EDI_CONFIG: 'EDIConfiguration/SiteID',
     OPERATOR_EDI: 'operator-edi',
+    COMMUNICATION_TYPE: 'EDIConfiguration/GetCommunicationTypeList',
+    LOAD_FREQUENCY: 'EDIConfiguration/LoadFrequency',
   },
   EST_UNB_RES_QTY: {
     CONDITION_CODE: 'condition-code',

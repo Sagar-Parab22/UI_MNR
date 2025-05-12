@@ -44,7 +44,6 @@ export class ViewContainerListComponent {
   }
 
   handleLinkClick(row: any): void {
-    debugger
     this.router.navigate(['container/view/:id'], {
       queryParams: { id: row.ID }
     });

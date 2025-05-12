@@ -355,6 +355,24 @@ export class MastersService {
     );
   }
 
+  getCommunicationType(): Observable<any[]> {
+    return this.baseApiService.get(API_URLS.EDI_CONFIG.COMMUNICATION_TYPE);
+  }
+
+  getLoadFrequency(): Observable<any[]> {
+    return this.baseApiService.get(API_URLS.EDI_CONFIG.LOAD_FREQUENCY);
+  }
+
+  updateEdi(ediBody: Edi): Observable<EdiResponse> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'SiteID': '4',
+      'OperatorId': '1',
+      'EDITypeId': '1'
+    });
+    return this.baseApiService.posts<EdiResponse>(API_URLS.EDI_CONFIG.EDI_CONFIG, ediBody, { headers });
+  }
+
   getOperatorList(siteId: string): void {
     const headers = {
       SiteID: siteId
@@ -626,7 +644,6 @@ export class MastersService {
 
 
   getContract(): Observable<any[]> {
-     ;
     let headersObj: { [key: string]: string } = {};
     headersObj["SiteID"] = "4";
     headersObj["CountryIdEnCode"] = "NA==";

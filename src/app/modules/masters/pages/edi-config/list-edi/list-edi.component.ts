@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -24,8 +24,7 @@ import { EdiResponse } from '../../../models/edi/edi.interface';
   templateUrl: './list-edi.component.html',
   styleUrl: './list-edi.component.css',
 })
-export class ListEdiComponent {
-
+export class ListEdiComponent implements OnInit {
   operatorForm: FormGroup;
   rows: EdiResponse[] = [];
   canEditRow = true;
@@ -33,19 +32,21 @@ export class ListEdiComponent {
   columns: TableColumnSort[] = LIST_EDI_COLUMNS;
   showText: boolean = false;
 
-  masterService = inject(MastersService);
-  fb: FormBuilder = inject(FormBuilder);
-
-  constructor(private router: Router) { }
+  public masterService = inject(MastersService);
+  public fb = inject(FormBuilder);
+  public router = inject(Router);
 
   ngOnInit(): void {
+    this.initializeForm();
+    this.masterService.getOperatorList('4'); // load operators
+  }
+
+  private initializeForm(): void {
     this.operatorForm = this.fb.group({
       ID: [''],
-      operatorType: [''],
-      emptyPool: [''],
+      OperatorType: [''],
+      EmptyPool: [''],
     });
-
-    this.masterService.getOperatorList('4'); // load operators
   }
 
   onOperatorChange(event: Event): void {
@@ -56,37 +57,48 @@ export class ListEdiComponent {
     }
   }
 
-  editRow(row: any): void {
-    this.router.navigate(['masters/edi-configuration/edit']);
+  editRow(row: EdiResponse): void {
+    this.router.navigate(['masters/edi-configuration/edit'], { state: { row } });
   }
 
-  deleteRow(row: any): void {
-    if (confirm(`Are you sure you want to delete ${row.locationCode}?`)) {
-      // Implement delete logic here
-      console.log('Deleting row:', row);
-    }
+  deleteRow(row: EdiResponse): void {
+    // if (confirm(`Are you sure you want to delete ${row.OperatorName}?`)) {
+    //   this.masterService.deleteEdi(row.ID).subscribe({
+    //     next: () => {
+    //       this.getEdi();
+    //     },
+    //     error: (error) => {
+    //       console.error('Error deleting EDI:', error);
+    //     }
+    //   });
+    // }
   }
 
-  openViewDataTab(row: any): void {
+  openViewDataTab(row: EdiResponse): void {
     this.router.navigate(['masters/edi-configuration/edit'], { state: { row } });
   }
 
   getEdi(): void {
-    this.masterService.getedi().subscribe((response: any) => {
-      if (Array.isArray(response)) {
-        this.rows = response;
-      } else if (response) {
-        this.rows = [response];
-      } else {
-        this.rows = [];
-      }
+    this.masterService.getedi().subscribe({
+      next: (response: any) => {
+        if (Array.isArray(response)) {
+          this.rows = response;
+        } else if (response) {
+          this.rows = [response];
+        } else {
+          this.rows = [];
+        }
 
-      // Set operatorType and emptyPool if available
-      const firstRow = this.rows[0];
-      this.operatorForm.patchValue({
-        operatorType: firstRow?.operatorType || '',
-        emptyPool: firstRow?.emptyPool || ''
-      });
+        const firstRow = this.rows[0];
+        if (firstRow) {
+          this.operatorForm.patchValue({
+            OperatorType: firstRow.OperatorType || '',
+          });
+        }
+      },
+      error: (error) => {
+        console.error('Error fetching EDI data:', error);
+      }
     });
   }
 }
