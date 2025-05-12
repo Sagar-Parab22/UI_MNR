@@ -57,7 +57,7 @@ export class ModeCodeSetsComponent {
     });
 
     this.route.queryParams.subscribe(params => {
-      debugger
+       
       this.codeSetId = params['id'];
       if(Number(this.codeSetId) > 0 ){
         this.operationType = 'Edit';
@@ -89,7 +89,7 @@ export class ModeCodeSetsComponent {
     }
     this.isSubmitting = true;
     console.log('Form Data:', this.repairForm.value);
-    debugger
+     
     if(this.operationType == 'Add'){
     this.masterService.addModeCodeSet(this.repairForm.value).subscribe({
       next: (response) => {
@@ -108,7 +108,7 @@ export class ModeCodeSetsComponent {
     else{
       this.masterService.updateModeCodeSet( this.repairForm.value).subscribe({
         next: (response) => {
-          debugger
+           
           console.log('Mode Code Set updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;

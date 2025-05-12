@@ -128,7 +128,7 @@ export class MastersService {
   }
 
   getCurrencyLists() {
-    debugger;
+     ;
     this.baseApiService.getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
       CurrencyID: '0'
     }).subscribe((response: any) => {
@@ -369,9 +369,6 @@ export class MastersService {
   addRepairContract(contractBody: any, file: any): Observable<ContractResponse> {
 
     const formData = new FormData();
-    //const ObjCodeContract = contractBody;
-    console.log('contractBody', contractBody);
-    console.log('file', file);
 
     //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
     formData.append('ObjCodeContract', JSON.stringify(contractBody));
@@ -390,9 +387,6 @@ export class MastersService {
   addPartsContract(contractBody: any, file: any): Observable<ContractResponse> {
 
     const formData = new FormData();
-    //const ObjCodeContract = contractBody;
-    console.log('contractBody', contractBody);
-    console.log('files', file);
 
     //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
     formData.append('objPartContract', JSON.stringify(contractBody));
@@ -632,7 +626,7 @@ export class MastersService {
 
 
   getContract(): Observable<any[]> {
-    debugger;
+     ;
     let headersObj: { [key: string]: string } = {};
     headersObj["SiteID"] = "4";
     headersObj["CountryIdEnCode"] = "NA==";

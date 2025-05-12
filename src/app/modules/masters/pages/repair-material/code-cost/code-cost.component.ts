@@ -39,7 +39,7 @@ export class CodeCostComponent {
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
-    debugger
+     
     this.repairForm = this.fb.group({
       
       ID:[0],
@@ -56,7 +56,7 @@ export class CodeCostComponent {
     });
 
     this.route.queryParams.subscribe(params => {
-      debugger;
+       ;
       this.codeCost = params['id']; 
       if(Number(this.codeCost) > 0 ){
         this.operationType = 'Edit';
@@ -109,10 +109,10 @@ export class CodeCostComponent {
           },
         })}
         else{
-          debugger
+           
           this.masterService.updateCodeCost( this.repairForm.value).subscribe({
             next: (response) => {
-              debugger
+               
               console.log('Location updated successfully:', response);
               this.sharedService.triggerRefresh();
               this.isSubmitting = false;

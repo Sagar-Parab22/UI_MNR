@@ -59,7 +59,7 @@ export class StaffComponent {
       this.staffId = params['id'];
       if(Number(this.staffId) > 0 ){
         this.operationType = 'Edit';
-        debugger
+         
         this.masterService.viewStaffById(this.staffId).subscribe(
           (data: any) => {
             this.staffData = data[0];

@@ -95,7 +95,7 @@ export class LayoutComponent {
   }
 
   // toggleSidebar(menu?: string) {
-  //   //debugger
+  //   // 
   //   if (menu) {
   //     this.activeMenu = menu;
   //     this.showSidebar = true;
@@ -120,7 +120,7 @@ export class LayoutComponent {
   }
 
   navigateWithSidebar(route: string, menu: string) {
-    // debugger
+    //  
     if (this.currentRoute !== route) {
       this.router.navigate([route], { relativeTo: this.route }).then(() => {
         this.activeMenu = menu; // set the sidebar section

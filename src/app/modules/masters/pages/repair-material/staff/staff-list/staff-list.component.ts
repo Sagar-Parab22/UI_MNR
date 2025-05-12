@@ -76,7 +76,7 @@ export class StaffListComponent {
 
   editRow(row: any): void {
     console.log('Editing row:', row);
-    debugger
+     
     this.router.navigate(['masters/repair-material/staff'], {
       queryParams: { id: row.id }
     });

@@ -78,7 +78,7 @@ export class InventoryListComponent implements OnInit {
   }
 
   editPart(partNo: any): void {
-    debugger
+     
     this.router.navigate(['spares/inventory/add'], {
       queryParams: { id: partNo.ID }
     });
