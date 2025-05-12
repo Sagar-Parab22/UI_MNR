@@ -1,30 +1,23 @@
 
-export interface Credit {
-    Id: number;
-    siteID?: number;
-    Quantity: number;
-    CrDrFlag: string;
-    Remark: string;
-    crtByTokenID?: number;
+export interface NewInventoryData  {
+    Site: number;
+    Operator: number;
+    Code: number | string;
+    Description: string;
+    Price: string;
+    Currency: number;
+    inventaire: string;
   }
   
   
   
-  export interface CreditResponse {
-    partCode: number;
-    partName: string;
-    partDescription: string;
-    cedexCode: string;
-    openingQty: string;
-    stockInQty: string;
-    reservedQty: string;
-    issuanceQty: string;
-    consumedQty: string;
-    availableQty: string;
-    closingQty: string;
-    totalCreditQty: string;
-    enterCreditQty: string;
-    remark: string;
+  export interface NewInventoryDataResponse  {
+    Operator: string;
+    Code: string;
+    Description: string;
+    Price: string;
+    Currency: number;
+    inventaire: string;
     isActive: boolean;
     crtByTokenID: number;
     crtDate: string;

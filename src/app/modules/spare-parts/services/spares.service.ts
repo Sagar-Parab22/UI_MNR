@@ -7,6 +7,7 @@ import { Credit, CreditResponse } from '../models/credit/credit.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CombinedData, InventoryData } from '../models/inventoryData/inventory.interface';
 import { SparePartInventoryResponse } from '../../masters/models/spare-parts-Inventory/sparepart-inventory.interface';
+import { NewInventoryData, NewInventoryDataResponse } from '../models/newMapping/newMapping.interface';
 
 
 @Injectable({
@@ -147,31 +148,11 @@ export class SparesService {
     );
   }
 
-  // getInventoryMappingList(): Observable<any[]> {
-  //   const headers = {'ID': '24' };
-  //   return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.INVENTORY_MAPPING, { headers });
-  // }
-
-  // getInventoryMappingList(id?: string | number): Observable<SparePartInventoryResponse[]> {
-    
-  //   let headersObj: { [key: string]: string } = {};
-  //   headersObj['ID'] = 24;
-  
-  //   return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
-  //     API_URLS.COMPO_CODE.VIEW_COMPONENTS,
-  //     headersObj
-  //   );
-  // }
-
   getInventoryMappingList(): Observable<any[]> {
     return this.baseApiService.getWithHeaders(API_URLS.INVENTORY_MAPPING.INVENTORY_MAPPING,{
       ID: '24',
     });
   }
-
-  // getChildMappings(parentId: number): Observable<any[]> {
-  //   return this.baseApiService.get(`${API_URLS.INVENTORY_MAPPING.LIST_STOCK_INVENTORY}/${parentId}`);
-  // }
 
   getChildMappings(StockPartCode:string ,OperatorId:number,SiteId:number ): Observable<any[]> {
     return this.baseApiService.getWithHeaders(API_URLS.INVENTORY_MAPPING.LIST_STOCK_INVENTORY,{
@@ -181,10 +162,10 @@ export class SparesService {
     });
   }
 
-  updateInventoryMapping(body: Credit): Observable<CreditResponse> {
+  updateInventoryMapping(body: NewInventoryData): Observable<NewInventoryDataResponse> {
     debugger;
-  return this.baseApiService.put<typeof body, CreditResponse>(
-    API_URLS.INVENTORY_CREDIT.CREDIT_DEBIT_UPDATE,
+  return this.baseApiService.put<typeof body, NewInventoryDataResponse>(
+    API_URLS.INVENTORY_MAPPING.UPDATE_STOCK_UPLOAD,
     body
   );
   }
