@@ -343,17 +343,22 @@ export class MastersService {
   //   });
   // }
 
-  getedi(): Observable<EdiResponse[]> {
-    let headersObj: { [key: string]: string } = {};
-    headersObj["SiteID"] = "4";
-    headersObj["OperatorId"] = "1";
-    headersObj["EDITypeId"] = "1";
-
-    return this.baseApiService.getWithHeaders<EdiResponse[]>(
-      API_URLS.EDI_CONFIG.EDI_CONFIG,
-      headersObj
-    );
+// ... existing code ...
+getedi(id?: string): Observable<EdiResponse[]> {
+  let headersObj: { [key: string]: string } = {};
+  headersObj["SiteID"] = "4";
+  headersObj["OperatorId"] = "1";
+  headersObj["EDITypeId"] = "1";
+  if (id) {
+    headersObj["ID"] = id;
   }
+
+  return this.baseApiService.getWithHeaders<EdiResponse[]>(
+    API_URLS.EDI_CONFIG.EDI_CONFIG,
+    headersObj
+  );
+}
+// ... existing code ...
 
   getCommunicationType(): Observable<any[]> {
     return this.baseApiService.get(API_URLS.EDI_CONFIG.COMMUNICATION_TYPE);
@@ -653,4 +658,35 @@ export class MastersService {
       headersObj
     );
   }
+
+  getRepairList(): Observable<any[]> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["Contract"] = "5";
+    return this.baseApiService.getWithHeaders<any[]>(
+      API_URLS.CONTRACT.REPAIR_CONTRACT_LIST,
+      headersObj
+    );
+  }
+
+  getPartList(): Observable<any[]> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["Contract"] = "4";
+    return this.baseApiService.getWithHeaders<any[]>(  
+      API_URLS.CONTRACT.PART_CONTRACT_LIST,
+      headersObj
+    );
+  }
+
+  getHourList(): Observable<any[]> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["Contract"] = "3";
+    return this.baseApiService.getWithHeaders<any[]>(
+      API_URLS.CONTRACT.HOUR_CONTRACT_LIST,
+      headersObj
+    );
+  }
+
 }

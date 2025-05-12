@@ -75,10 +75,8 @@ export class StaffListComponent {
   }
 
   editRow(row: any): void {
-    console.log('Editing row:', row);
-     
     this.router.navigate(['masters/repair-material/staff'], {
-      queryParams: { id: row.id }
+      queryParams: { id: row.Id }
     });
   }
 
@@ -124,7 +122,6 @@ export class StaffListComponent {
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
-      console.log('Form changes:', values);
     });
   }
 

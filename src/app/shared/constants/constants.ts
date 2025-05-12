@@ -142,6 +142,8 @@ export const API_URLS = {
   },
   CONTRACT: {
     REPAIR_CONTRACT_LIST: 'RepairContract',
+    PART_CONTRACT_LIST: 'PartCode/GetPartList',
+    HOUR_CONTRACT_LIST: 'HourCode/HrList',
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',
     PART_CONTRACT: 'PartCode/UpdatePartContract',
     HOUR_CONTRACT: 'HourCode/UpdateHourContract',

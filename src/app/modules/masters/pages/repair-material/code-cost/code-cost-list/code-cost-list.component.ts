@@ -64,7 +64,6 @@ deleteMessage: string | null = null;
   }
 
   editRow(row: any): void {
-    console.log('Editing row:', row);
     this.router.navigate(['masters/repair-material/code-cost/add-component'], {
       queryParams: { id: row.Id }
     });

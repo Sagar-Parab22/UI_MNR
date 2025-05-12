@@ -65,7 +65,6 @@ export class CodeCostComponent {
           (data: any) => {
             this.codeCost = data[0];
             this.repairForm.patchValue(data[0]);
-            console.log(this.codeCost);
           },
           (error) => {
             console.error('Error fetching component data:', error);

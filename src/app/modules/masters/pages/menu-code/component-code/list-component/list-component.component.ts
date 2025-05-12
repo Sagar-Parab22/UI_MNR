@@ -71,7 +71,6 @@ export class ListComponentComponent {
   }
 
   editRow(row: any): void {
-    console.log('Editing row:', row);
     this.router.navigate(['masters/component/add-component'], {
       queryParams: { id: row.ID }
     });
