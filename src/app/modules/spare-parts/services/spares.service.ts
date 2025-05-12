@@ -113,6 +113,10 @@ export class SparesService {
     const headers = { 'SiteID': '4' }; 
     return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.SITE_LIST, { headers });
   }
+  getInventory(): Observable<any[]> {
+    const headers = { 'SiteID': '4' }; 
+    return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.STOCK_LIST, { headers });
+  }
 
   getOperatorList(): Observable<any[]> {
     const headers = { 'SiteID': '4' }; 
@@ -175,6 +179,14 @@ export class SparesService {
       OperatorId: OperatorId.toString(),
       SiteId:SiteId.toString(),
     });
+  }
+
+  updateInventoryMapping(body: Credit): Observable<CreditResponse> {
+    debugger;
+  return this.baseApiService.put<typeof body, CreditResponse>(
+    API_URLS.INVENTORY_CREDIT.CREDIT_DEBIT_UPDATE,
+    body
+  );
   }
 
 }
