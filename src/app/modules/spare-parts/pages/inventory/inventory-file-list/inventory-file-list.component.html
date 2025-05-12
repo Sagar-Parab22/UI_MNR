@@ -89,24 +89,27 @@
       </thead>
       <tbody>
         <tr
-          *ngFor="let file of files"
+          *ngFor="let row of rows; let i = index"
           class="border border-border-grey text-center"
         >
-          <td class="px-2 py-1 text-text-blue">4234</td>
-          <td class="px-2 py-1 text-center">34</td>
-          <td class="px-2 py-1 text-text-blue">SparePartStockList (1).xlsx</td>
-          <td class="px-2 py-1">sdfsdfsdfsd</td>
-          <td class="px-2 py-1 text-center">
-            <span
-              [ngClass]="{
-                'text-text-green': file.status === 'Approved',
-                'text-text-orange': file.status === 'Pending',
-                'text-text-red': file.status === 'Rejected'
-              }"
-              >{{ file.status }}</span
-            >
+        <td class="px-2 py-2">
+          {{ row.PONumber }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.GRNumber }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.FileName }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.Remark }}
+        </td>
+        <td class="px-2 py-2">
+          {{ row.Status }}
+        </td>
+          <td class="px-2 py-2">
+            {{ row.Approver }}
           </td>
-          <td class="px-2 py-1">John Doe</td>
           <td class="px-2 py-1 text-center">
             <button class="p-1">
               <nz-icon

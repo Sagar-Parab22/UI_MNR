@@ -138,7 +138,7 @@ export class AddGastoolComponent {
     else{
       this.masterService.updateGasTools( this.gasToolForm.value).subscribe({
         next: (response) => {
-          debugger
+           
           console.log('Gas Tool updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;

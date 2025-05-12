@@ -10,6 +10,18 @@ import {
 } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../services/masters.service';
+import { finalize } from 'rxjs/operators';
+
+interface RepairContract {
+  ContractCode: string;
+  ContractName: string;
+  OperatorId: number;
+  ValidFrom: string;
+  ValidUntil: string;
+  SiteID: string;
+  CrtByTokenID: number;
+  file?: File;
+}
 
 @Component({
   selector: 'app-repair-contract',
@@ -21,51 +33,51 @@ import { MastersService } from '../../../services/masters.service';
 export class RepairContractComponent {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
-  selectedFileName: string = '';
   form: FormGroup;
+  selectedFileName: string = '';
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
-  masterService = inject(MastersService);
+  isSubmitting: boolean = false;
+  errorMessage: string | null = null;
 
-  constructor(private fb: FormBuilder, private location: Location) {}
+  private readonly masterService = inject(MastersService);
+  private readonly fb = inject(FormBuilder);
+  private readonly location = inject(Location);
 
   ngOnInit(): void {
     this.initForm();
   }
-  initForm(): void {
-    this.form = this.fb.group(
-      {
-        ContractCode: ['', Validators.required],
-        ContractName: ['', Validators.required],
-        OperatorId: ['', Validators.required],
-        ValidFrom: ['', Validators.required],
-        ValidUntil: ['', Validators.required],
-        SiteID: ['4'],
-        CrtByTokenID: [Number('4')],
-        file: ['']
-      },
-      {
-        validators: this.dateTimeRangeValidator,
-      }
-    );
+
+  private initForm(): void {
+    this.form = this.fb.group({
+      ContractCode: ['', [Validators.required, Validators.minLength(3)]],
+      ContractName: ['', [Validators.required, Validators.minLength(3)]],
+      OperatorId: ['', Validators.required],
+      ValidFrom: ['', Validators.required],
+      ValidUntil: ['', Validators.required],
+      SiteID: ['4'],
+      CrtByTokenID: [4],
+      file: ['']
+    }, {
+      validators: this.dateTimeRangeValidator
+    });
   }
 
-  // Custom validator to ensure end date is after start date
-  dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = new Date(control.get('contractValidFrom')?.value);
-    const endDate = new Date(control.get('contractValidTill')?.value);
+  private dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
+    const startDate = control.get('ValidFrom')?.value;
+    const endDate = control.get('ValidUntil')?.value;
 
-    // Only validate if both dates are valid
-    if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
-      // Check if end date is after start date
-      if (endDate <= startDate) {
-        return { dateTimeRange: true };
-      }
+    if (!startDate || !endDate) return null;
+
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    if (!isNaN(start.getTime()) && !isNaN(end.getTime()) && end <= start) {
+      return { dateTimeRange: true };
     }
     return null;
   }
 
-  // Trigger file input click
   triggerFileInput(): void {
     this.fileInput.nativeElement.click();
   }
@@ -73,47 +85,73 @@ export class RepairContractComponent {
   // Handle file input change event
   handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.selectedFileName = input.files[0].name;
+    if (input.files?.length) {
+      const file = input.files[0];
+      this.selectedFileName = file.name;
       this.isFileSelected = true;
-      this.fileUploaded=input.files[0]
+      this.fileUploaded = file;
+      this.form.patchValue({ file: file.name });
     } else {
-      this.selectedFileName = '';
-      this.isFileSelected = false;
+      this.resetFileInput();
     }
   }
 
-  // Go back to the previous page
-  goBack(event: Event) {
-    event.preventDefault();
-    this.location.back();
-  }
-
-  // Reset the form
-  onReset(): void {
-    this.form.reset();
+  private resetFileInput(): void {
     this.selectedFileName = '';
     this.isFileSelected = false;
-
-    if (this.fileInput && this.fileInput.nativeElement) {
+    this.fileUploaded = null;
+    this.form.patchValue({ file: '' });
+    if (this.fileInput?.nativeElement) {
       this.fileInput.nativeElement.value = '';
     }
   }
 
-  // Submit form
+  goBack(event: Event): void {
+    event.preventDefault();
+    this.location.back();
+  }
+
+  onReset(): void {
+    this.form.reset({
+      SiteID: '4',
+      CrtByTokenID: 4
+    });
+    this.resetFileInput();
+    this.errorMessage = null;
+  }
+
   onSubmit(): void {
-    if (this.form.valid) {
-      this.masterService.addRepairContract(this.form.value,this.fileUploaded).subscribe({
-        next: (res) => {
-          console.log(res);
-        },
-        error: (err) => {
-          console.log(err);
-        },
-      });
-      console.log('Form Submitted:', this.form.value);
+    if (this.form.valid && this.fileUploaded) {
+      this.isSubmitting = true;
+      this.errorMessage = null;
+
+      this.masterService.addRepairContract(this.form.value, this.fileUploaded)
+        .pipe(
+          finalize(() => this.isSubmitting = false)
+        )
+        .subscribe({
+          next: (response) => {
+            console.log('Contract added successfully:', response);
+            this.onReset();
+            // TODO: Add success notification
+          },
+          error: (error) => {
+            console.error('Error adding contract:', error);
+            this.errorMessage = 'Failed to add contract. Please try again.';
+            // TODO: Add error notification
+          }
+        });
     } else {
-      console.log('Form is invalid');
+      this.markFormGroupTouched(this.form);
     }
+  }
+
+  private markFormGroupTouched(formGroup: FormGroup): void {
+    Object.values(formGroup.controls).forEach(control => {
+      control.markAsTouched();
+      if (control instanceof FormGroup) {
+        this.markFormGroupTouched(control);
+      }
+    });
   }
 }

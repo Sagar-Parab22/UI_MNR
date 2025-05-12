@@ -1,4 +1,7 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SparesService } from '../../../services/spares.service';
+
 import {
   FormBuilder,
   FormGroup,
@@ -6,28 +9,71 @@ import {
   Validators,
 } from '@angular/forms';
 
+interface Site {
+  disabled: boolean;
+  group: string | null;
+  selected: boolean;
+  text: string;
+  value: string;
+}
+
+interface Operator {
+  disabled: boolean;
+  group: string | null;
+  selected: boolean;
+  text: string;
+  value: string;
+}
+
 @Component({
   selector: 'app-upload-stock',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './upload-stock.component.html',
   styleUrl: './upload-stock.component.css',
 })
-export class UploadStockComponent {
+export class UploadStockComponent implements OnInit {
   form: FormGroup;
   selectedFileName: string = '';
+  siteList: Site[] = [];
+  operatorList: Operator[] = [];
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  SparesService = inject(SparesService)  
 
   constructor(private fb: FormBuilder) {
     this.form = this.fb.group({
-      site: [{ value: 'FRLYNSC/Lyon', disabled: true }],
-      operator: [''],
+      site: ['', Validators.required],
+      operator: ['', Validators.required],
       file: [null, Validators.required],
     });
   }
 
+  ngOnInit() {
+    this.getSiteList();
+    this.getOperatorList();
+  }
+
   FileInput(): void {
     this.fileInput.nativeElement.click();
+  }
+
+  getSiteList(): void {
+    this.SparesService.getSiteList().subscribe({
+      next: (data: Site[]) => {
+        this.siteList = data;
+      },
+      error: (error) => {
+      }
+    });
+  }
+
+  getOperatorList(): void {
+    this.SparesService.getOperatorList().subscribe({
+      next: (data: Operator[]) => {
+        this.operatorList = data;
+      }
+    });
   }
 
   handleFileInput(event: Event): void {
@@ -48,7 +94,7 @@ export class UploadStockComponent {
 
   onReset(): void {
     this.form.reset({
-      site: { value: 'FRLYNSC/Lyon', disabled: true },
+      site: '',
       operator: '',
       file: null,
     });

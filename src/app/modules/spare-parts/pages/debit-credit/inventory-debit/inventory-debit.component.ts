@@ -5,6 +5,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 import { SparesService } from '../../../services/spares.service';
+import { Debit } from '../../../models/debit/debit.interface';
 
 @Component({
   selector: 'app-inventory-debit',
@@ -16,6 +17,7 @@ import { SparesService } from '../../../services/spares.service';
 export class InventoryDebitComponent implements OnInit{
   rows: any[] = [];
   editingIndex: number | null = null;
+  operationType: 'DEBIT';
 
   SparesService = inject(SparesService)  
   // MastersService = inject(MastersService)  
@@ -42,9 +44,23 @@ export class InventoryDebitComponent implements OnInit{
   }
 
   saveRow(index: number): void {
-    // console.log('Saving row:', this.rows[index]);
-    this.editingIndex = null;
+    const updatedRow = this.rows[index];
+  
+    const debitBody: Debit = {
+      Id: updatedRow.ID,
+      Quantity: updatedRow.enterDebitQty,
+      CrDrFlag: 'DEBIT', 
+      Remark: updatedRow.remark,
+    };
+  
+    this.sparesService.updateDedit(debitBody).subscribe({
+      next: () => this.editingIndex = null,
+      error: (err) => console.error('Update failed:', err)
+    });
+
+    this.sparesService.getDebitList();
   }
+  
 
   cancelEdit(): void {
     this.editingIndex = null;

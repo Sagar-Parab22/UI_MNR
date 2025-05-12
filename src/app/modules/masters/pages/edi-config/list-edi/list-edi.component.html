@@ -10,23 +10,22 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Select Operator</label>
-        <select formControlName="ID" class="textbox-180 text-400">
-          <option value="">-- Select Operator --</option>
+        <select formControlName="ID" class="textbox-180 text-400" (change)="onOperatorChange($event)">
           <option *ngFor="let operator of masterService.operatorList" [value]="operator.ID">
             {{ operator.OperatorName }}
           </option>
         </select>
       </div>
   
-      <!-- <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2">
         <p class="text-400 mb-0">Operator Type</p>
         <input type="text" class="bg-bg-grey textbox-180" formControlName="OperatorType" />
       </div>
   
       <div class="flex items-center gap-2">
         <p class="text-400 mb-0">Empty Pool</p>
-        <input type="text" class="bg-bg-grey textbox-180" formControlName="EmptyPool"  />
-      </div> -->
+        <input type="text" class="bg-bg-grey textbox-180" formControlName="EmptyPool" />
+      </div>
     </div>
   </form>
   
@@ -53,8 +52,8 @@
   </div> -->
 
   <!-- Table -->
-  <div class="overflow-x-auto">
-    <!-- <table class="min-w-full text-400 border border-border-grey">
+  <div class="overflow-x-auto" *ngIf="showText">
+    <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="px-2 py-2 border-r border-white">EDI Type</th>
@@ -72,20 +71,20 @@
           *ngFor="let row of rows; let i = index"
           class="border border-border-grey"
         >
-          <td class="px-2 py-2 text-text-blue cursor-pointer w-[25%]">
-            {{ row.ediType }}
+          <td class="px-2 py-2 text-text-blue cursor-pointer w-[25%]" (click)="openViewDataTab(row)">
+            {{ row.EDIType }}
           </td>
           <td class="px-2 py-2 w-[25%]">
-            {{ row.frequency }}
+            {{ row.Frequency }}
           </td>
           <td class="px-2 py-2 text-text-blue cursor-pointer w-[25%]">
-            {{ row.address }}
+            {{ row.ToAddress }}
           </td>
           <td class="px-2 py-2 text-center w-[15%]">
-            {{ row.operatorGeoCode }}
+            {{ row.GeoCode }}
           </td>
           <td class="px-2 py-2 text-text-green text-center w-[15%]">
-            {{ row.status }}
+            <!-- {{ row.isactive ? 'Active' : 'Inactive' }} -->
           </td>
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
@@ -107,16 +106,6 @@
           </td>
         </tr>
       </tbody>
-    </table> -->
-
-    <app-sortable-table
-    
-      [data$]="ediData$"
-      [columns]="columns"
-      [canEdit]="canEditRow"
-      [canDelete]="canDeleteRow"
-      (editRow)="editRow($event)"
-      (deleteRow)="deleteRow($event)"
-    ></app-sortable-table>
+    </table>
   </div>
 </div>

@@ -52,17 +52,11 @@ export class StaffListComponent {
     });
 
     this.repairStaffForm = this.fb.group({
-      Code: [
-        '',
-        [
-          Validators.required,
-          Validators.maxLength(5)
-        ]
-      ],
+      Code: ['',Validators.required],
       Name: ['', Validators.required],
       CategoryId: ['', Validators.required],
       SkillLevel: ['', Validators.required],
-      IsActive: [true] // or false, based on your logic
+      IsActive: [true]
     });
 
     this.listenToFormChanges();
@@ -82,7 +76,7 @@ export class StaffListComponent {
 
   editRow(row: any): void {
     console.log('Editing row:', row);
-    debugger
+     
     this.router.navigate(['masters/repair-material/staff'], {
       queryParams: { id: row.id }
     });

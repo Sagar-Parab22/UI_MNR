@@ -34,6 +34,8 @@ export const API_URLS = {
     EDI_CONFIG: 'EDIConfiguration',
     OPERATOR_EDI_CONFIG: 'EDIConfiguration/SiteID',
     OPERATOR_EDI: 'operator-edi',
+    COMMUNICATION_TYPE: 'EDIConfiguration/GetCommunicationTypeList',
+    LOAD_FREQUENCY: 'EDIConfiguration/LoadFrequency',
   },
   EST_UNB_RES_QTY: {
     CONDITION_CODE: 'condition-code',
@@ -86,8 +88,11 @@ export const API_URLS = {
     VEND_PRICE: 'vendor/price',
     SPARE_PARTS_MAP: 'spare-part/mapping',
     SPARE_PARTS_STOCK_UPDT: 'spare-part/stock-update',
-    REPAIR_MODE: 'repair-mode',
+    REPAIR_MODE: 'RepairModeCode/SaveRepairModeCode',
+    UPDATE_REPAIR_MODE: 'RepairModeCode',
     LIST_REPAIR_MODE: 'RepairModeCode/GetRepairSetList',
+    VIEW_REPAIR_MODE:'RepairModeCode/GetRepairModeCodeSetById',
+    REPAIR_SET_ITEM: 'RepairModeCode/GetRepairSetItemList',
 
     STOCK_UPLOAD: 'stock-upload',
   },
@@ -136,6 +141,7 @@ export const API_URLS = {
     COMPONENT_CODES:'LocationCode/GetComponentCodes',
   },
   CONTRACT: {
+    REPAIR_CONTRACT_LIST: 'RepairContract',
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',
     PART_CONTRACT: 'PartCode/UpdatePartContract',
     HOUR_CONTRACT: 'HourCode/UpdateHourContract',
@@ -161,22 +167,29 @@ export const API_URLS = {
 
 SPAREPARTS_INVENTORY_FILES: {
 GETSTCOKINVENTORYFILE: 'uploadList',
+UPLOADINVENTORY: 'SparePart/UploadInventory',
+VIEWINVENTORY: 'SparePart/uploadList',
 },
+
 
 
 INVENTORY_CREDIT : {
-CREDIT_LIST: 'SparePart/credititem',
-DEBIT_LIST: 'SparePart/GetDebitItem',
-
-},
-
-
-////////// ViewInventoryMapping ///////////
-// SparePart/inventory
-
-INVENTORY_MAPPING : {
-
-
-}
+  CREDIT_LIST: 'SparePart/credititem',
+  DEBIT_LIST: 'SparePart/GetDebitItem',
+  CREDIT_DEBIT_UPDATE:'SparePart/UpdateCreditDebit',
+  },
+  
+  
+  ////////// ViewInventoryMapping ///////////
+  // SparePart/inventory
+  
+  INVENTORY_MAPPING : {
+  SITE_LIST: 'SparePart/site',
+  OPERATOR_LIST: 'SparePart/operator', 
+  PART_CODE_LIST: 'SparePart/partno',
+  GAS_TYPE_LIST: 'SparePart/GetGASType',
+  LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
+  INVENTORY_MAPPING:'SparePart/inventory'
+  },  
 
 }

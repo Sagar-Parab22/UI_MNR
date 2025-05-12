@@ -3,7 +3,7 @@
   <div class="text-400-breadcrumb mb-2">
     <a href="#" class="text-text-blue hover:underline">Spare Parts Inventory</a>
     &gt;&gt;
-    <span>Add New Inventory</span>
+    <span>{{ isEditMode ? 'Edit Inventory' : 'Add New Inventory' }}</span>
   </div>
 
   <!-- Main Container -->
@@ -12,7 +12,7 @@
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4"
     >
-      <h2 class="text-700-title py-2">Add New Inventory</h2>
+      <h2 class="text-700-title py-2">{{ isEditMode ? 'Edit Inventory' : 'Add New Inventory' }}</h2>
     </div>
 
     <!-- Form Content -->
@@ -53,7 +53,7 @@
             <label class="flex items-center text-400 gap-1">
               <input
                 type="radio"
-                formControlName="isRefrigerant"
+                formControlName="IsRefrigerant"
                 [value]="true"
               />
               Yes
@@ -61,7 +61,7 @@
             <label class="flex items-center text-400 gap-1">
               <input
                 type="radio"
-                formControlName="isRefrigerant"
+                formControlName="IsRefrigerant"
                 [value]="false"
               />
               No
@@ -71,10 +71,9 @@
         <div class="w-1/4 px-2">
           <label class="text-400 block">GAS Type</label>
           <select formControlName="GasType" class="textbox-180 text-400">
-            <option value="">Select</option>
-            <option value="R134a">R134a</option>
-            <option value="R410A">R410A</option>
-            <!-- Add more as needed -->
+            <option *ngFor="let gas of gasTypeList" [value]="gas.gasTypeId">
+              {{ gas.gasTypeCode }}
+            </option>
           </select>
         </div>
         <div class="w-1/4 px-2">
@@ -91,7 +90,7 @@
             <label class="flex items-center text-400 gap-1">
               <input
                 type="radio"
-                formControlName="isConsumable"
+                formControlName="IsConsumable"
                 [value]="true"
               />
               Yes
@@ -99,7 +98,7 @@
             <label class="flex items-center text-400 gap-1">
               <input
                 type="radio"
-                formControlName="isConsumable"
+                formControlName="IsConsumable"
                 [value]="false"
               />
               No
@@ -117,13 +116,13 @@
 
       <!-- Footer Buttons -->
       <div class="flex justify-end mt-4">
-        <button type="button" class="btn-cancel mr-2">Cancel</button>
+        <button type="button" class="btn-cancel mr-2" (click)="router.navigate(['/spare-parts/inventory'])">Cancel</button>
         <button (click)="submit()"
           type="submit"
           class="btn-add"
           [disabled]="inventoryForm.invalid"
         >
-          Add
+          {{ isEditMode ? 'Update' : 'Add' }}
         </button>
       </div>
     </div>

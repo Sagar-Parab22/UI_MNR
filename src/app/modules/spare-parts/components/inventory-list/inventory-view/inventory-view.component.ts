@@ -31,7 +31,7 @@ export class InventoryViewComponent {
   // }
 
   ngOnInit(): void {
-    debugger
+     
     this.route.queryParams.subscribe(params => {
       this.inventoryID = params['id'];
     });

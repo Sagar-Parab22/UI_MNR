@@ -1,5 +1,41 @@
+// import { CommonModule } from '@angular/common';
+// import { Component, inject, OnInit } from '@angular/core';
+// import { RouterLink } from '@angular/router';
+// import { NzIconModule } from 'ng-zorro-antd/icon';
+// import { SparesService } from '../../../services/spares.service';
+
+// @Component({
+//   selector: 'app-inventory-file-list',
+//   standalone: true,
+//   imports: [CommonModule, RouterLink, NzIconModule],
+//   templateUrl: './inventory-file-list.component.html',
+//   styleUrl: './inventory-file-list.component.css',
+// })
+// export class InventoryFileListComponent implements OnInit{
+//   rows: any[] = [];
+//   editingIndex: number | null = null;
+//   SparesService = inject(SparesService)
+
+//   constructor(private sparesService: SparesService) {}
+
+//   ngOnInit(): void {
+//     this.loadInventoryListData();
+//   }
+
+//   loadInventoryListData(): void {
+//     this.sparesService.getInventoryList().subscribe(
+//       (data: any[]) => {
+//         this.rows = data;
+//       },
+//     );
+//   }
+
+ 
+// }
+
+
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SparesService } from '../../../services/spares.service';
@@ -9,36 +45,35 @@ import { SparesService } from '../../../services/spares.service';
   standalone: true,
   imports: [CommonModule, RouterLink, NzIconModule],
   templateUrl: './inventory-file-list.component.html',
-  styleUrl: './inventory-file-list.component.css',
+  styleUrls: ['./inventory-file-list.component.css'], // Fixed typo (styleUrl -> styleUrls)
 })
-export class InventoryFileListComponent {
-  SparesService = inject(SparesService)
+export class InventoryFileListComponent implements OnInit {
+  rows: any[] = []; // Ensured rows is always an array
+  editingIndex: number | null = null;
 
+  constructor(private sparesService: SparesService) {}
 
-  files = [
-    {
-      po: 4234,
-      gr: 34,
-      fileName: 'SparePartStockList (1).xlsx',
-      remark: 'sdfsdfsdfsd',
-      status: 'Approved',
-      user: 'John Doe',
-    },
-    {
-      po: 4234,
-      gr: 34,
-      fileName: 'SparePartStockList (1).xlsx',
-      remark: 'sdfsdfsdfsd',
-      status: 'Pending',
-      user: 'John Doe',
-    },
-    {
-      po: 4234,
-      gr: 34,
-      fileName: 'SparePartStockList (1).xlsx',
-      remark: 'sdfsdfsdfsd',
-      status: 'Rejected',
-      user: 'John Doe',
-    },
-  ];
+  ngOnInit(): void {
+    this.loadInventoryListData();
+  }
+
+  loadInventoryListData(): void {
+    this.sparesService.getInventoryList().subscribe(
+      (data: any) => {
+        // Ensure data is properly formatted as an array
+        if (Array.isArray(data)) {
+          this.rows = data;
+        } else if (data && typeof data === 'object') {
+          this.rows = Object.values(data); // Convert object to array if needed
+        } else {
+          this.rows = [];
+        }
+        console.log("Loaded Inventory Rows:", this.rows);
+      },
+      (error) => {
+        console.error("Error loading inventory list:", error);
+        this.rows = [];
+      }
+    );
+  }
 }

@@ -138,7 +138,7 @@ export class AddLocationComponent {
   }
 
   repairTypeChanged(selectedOptions: any[]): void {
-    debugger
+     
     this.selectedRepairInfo = selectedOptions;
   }
 }

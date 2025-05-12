@@ -48,11 +48,12 @@
 
   <!-- Responsive Table -->
   <div class="overflow-x-auto">
-    <table class="min-w-full text-400 border border-border-grey">
+    <table class="text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
+          <th class="border-r border-white px-2 py-2">ID</th>
           <th class="border-r border-white px-2 py-2">Part Code</th>
-          <th class="border-r border-white px-2 py-2 w-[10%]">Part Name</th>
+          <!-- <th class="border-r border-white px-2 py-2">Part Name</th> -->
           <th class="border-r border-white px-2 py-2">Part Description</th>
           <th class="border-r border-white px-2 py-2">Cedex Code</th>
           <th class="border-r border-white px-2 py-2">Opening Quantity</th>
@@ -73,12 +74,13 @@
           *ngFor="let row of rows; let i = index"
           class="border border-border-grey text-center"
         >
+        <td class="px-2 py-2">{{ i + 1 }}</td>
           <td class="px-2 py-2">
             {{ row.PartNo }}
           </td>
-          <td class="px-2 py-2">
+          <!-- <td class="px-2 py-2">
             {{ row.partName }}
-          </td>
+          </td> -->
           <td class="px-2 py-2">
             {{ row.PartDescription }}
           </td>
@@ -115,7 +117,7 @@
               *ngIf="editingIndex === i"
               type="number"
               [(ngModel)]="row.enterCreditQty"
-              class="w-full border border-border-grey"
+              class=" border border-border-grey"
             />
             <span *ngIf="editingIndex !== i">{{ row.enterCreditQty }}</span>
           </td>
@@ -125,7 +127,7 @@
               *ngIf="editingIndex === i"
               type="text"
               [(ngModel)]="row.remark"
-              class="w-full border border-border-grey"
+              class=" border border-border-grey"
             />
             <span *ngIf="editingIndex !== i">{{ row.remark }}</span>
           </td>
@@ -133,7 +135,7 @@
           <td class="px-2 py-2 text-center">
             <ng-container *ngIf="editingIndex === i; else editButton">
               <div class="flex justify-center gap-2">
-                <button (click)="saveRow(i)" class="text-text-green">
+                <button (click)="saveRow(i)"  (click)="operationType = 'CREDIT'" class="text-text-green">
                   <nz-icon nzType="save" nzTheme="outline"></nz-icon>
                 </button>
                 <button (click)="cancelEdit()" class="text-red-600">
@@ -149,7 +151,7 @@
                   nzTheme="outline"
                   class="text-text-blue"
                 ></nz-icon>
-              </button>
+              </button> 
             </ng-template>
           </td>
         </tr>

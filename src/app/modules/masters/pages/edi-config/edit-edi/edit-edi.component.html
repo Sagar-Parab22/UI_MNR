@@ -1,4 +1,4 @@
-<form [formGroup]="form" class="w-full border border-border-grey p-4 bg-white">
+<form [formGroup]="operatorForm" class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
@@ -12,21 +12,27 @@
   <!-- Grid layout for content -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
+      <p class="text-400">Operator Code/Name</p>
+      <p>
+        <input type="text" class="textbox-180" formControlName="OperatorName" />
+      </p>
+    </div>
+    <div>
       <p class="text-400">Operator Type</p>
-      <p class="text-700">
-        <input type="text" formControlName="operatorType" />
+      <p>
+        <input type="text" class="textbox-180" formControlName="OperatorType" />
       </p>
     </div>
     <div>
       <p class="text-400">Empty Type</p>
-      <p class="text-700">
-        <input type="text" formControlName="emptyType" />
+      <p>
+        <input type="text" class="textbox-180" formControlName="EmptyType" />
       </p>
     </div>
     <div>
       <p class="text-400">EDI Type</p>
-      <p class="text-700">
-        <input type="text" formControlName="ediType" />
+      <p>
+        <input type="text" class="textbox-180" formControlName="EDIType" />
       </p>
     </div>
   </div>
@@ -40,27 +46,25 @@
       <!-- Row 1 -->
       <div>
         <label class="text-400 block">Operator Geo Code Translation</label>
-        <input type="text" formControlName="geoCode" class="textbox-180" />
+        <input type="text" formControlName="GeoCode" class="textbox-180" />
       </div>
       <div>
         <label class="text-400 block">Communication Type</label>
-        <input
-          type="text"
-          formControlName="communicationType"
-          class="textbox-180"
-        />
+        <select formControlName="CommunicationID" class="textbox-180 text-400" (change)="onCommunicationTypeChange($event)">
+          <option *ngFor="let option of operatorOptions" [value]="option.ID">{{ option.Code }}</option>
+        </select>
       </div>
 
       <!-- Row 2 -->
       <div>
         <label class="text-400 block">Frequency</label>
-        <select formControlName="frequency" class="textbox-180 text-400 block">
-          <option>5 Minutes</option>
+        <select formControlName="Frequency" class="textbox-180 text-400 block">
+          <option *ngFor="let option of frequencyOptions" [value]="option.Code">{{ option.Desc }}</option>
         </select>
       </div>
       <div>
         <label class="text-400 block">EDI Rule Status</label>
-        <select formControlName="status" class="textbox-180 text-400 block">
+        <select formControlName="Status" class="textbox-180 text-400 block">
           <option>Active</option>
           <option>Inactive</option>
         </select>
@@ -68,33 +72,30 @@
     </div>
 
     <!-- Right side: Full-height To Address -->
-    <div class="flex flex-col justify-between">
+     <div class="flex flex-col justify-between" *ngIf="communicationVisibility.toAddress">
       <div>
         <label class="text-400 block">To Address</label>
         <div class="flex gap-2">
           <input
             nz-input
-            formControlName="toAddress"
+            formControlName="ToAddress"
             placeholder="Enter email address"
             (keydown)="onEmailKeyDown($event)"
             class="textbox-180"
           />
-          <ng-container *ngIf="form.get('toAddress') as toAddress">
-            <button
-              nz-button
-              nzType="primary"
-              [disabled]="!toAddress.valid"
-              (click)="addEmail()"
-            >
-              <!-- <i nz-icon nzType="plus"></i> -->
-            </button>
-          </ng-container>
+          <button
+            nz-button
+            nzType="primary"
+            [disabled]="!operatorForm.get('ToAddress')?.valid"
+            (click)="addEmail()"
+          >
+            Add
+          </button>
         </div>
 
-        <!-- Error -->
-        <ng-container *ngIf="form.get('toAddress') as toAddress">
+        <ng-container *ngIf="operatorForm.get('ToAddress') as ToAddress">
           <div
-            *ngIf="toAddress.invalid && toAddress.dirty"
+            *ngIf="ToAddress.invalid && ToAddress.dirty"
             class="text-red-500 text-sm mt-1"
           >
             Please enter a valid email address
@@ -102,10 +103,9 @@
         </ng-container>
       </div>
 
-      <!-- Email List -->
       <div class="mt-2">
         <div
-          *ngFor="let email of emailRecipients"
+          *ngFor="let email of emailRecipients; let i = index"
           class="flex items-center gap-2"
         >
           <a href="mailto:{{ email }}" class="text-blue-600 hover:underline">{{
@@ -116,10 +116,24 @@
             nzType="close"
             nzTheme="outline"
             class="text-red-600 cursor-pointer"
-            (click)="removeEmail(email)"
+            (click)="removeEmail(i)"
           ></i>
         </div>
       </div>
+    </div>
+
+    <!-- FTP/SFTP Path -->
+    <div *ngIf="communicationVisibility.ftpPath">
+      <label class="text-400 block">FTP Path</label>
+      <input type="text" formControlName="FTPPath" class="textbox-180" />
+    </div>
+    <div *ngIf="communicationVisibility.sftpKeyPath">
+      <label class="text-400 block">SFTP Key Path</label>
+      <input type="text" formControlName="SFTPKeyPath" class="textbox-180" />
+    </div>
+    <div *ngIf="communicationVisibility.sftpHost">
+      <label class="text-400 block">SFTP Host Key</label>
+      <input type="text" formControlName="SFTPHostKey" class="textbox-180" />
     </div>
   </div>
 
@@ -130,7 +144,7 @@
 
     <!-- Right Side: Cancel + Save -->
     <div class="flex gap-2">
-      <button class="btn-cancel" type="button">Cancel</button>
+      <button class="btn-cancel" type="button" (click)="cancel()">Cancel</button>
       <button class="btn-add" type="submit" (click)="onSubmit()">Save</button>
     </div>
   </div>

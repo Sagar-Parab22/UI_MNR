@@ -6,11 +6,24 @@ import {
   FormGroup,
   Validators,
   FormArray,
+  AbstractControl,
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { VendorListComponent } from '../vendor-list/vendor-list.component';
 import { MastersService } from '../../../masters/services/masters.service';
 import { InventoryService } from '../../services/inventory.service';
+import { VendorData } from '../../models/inventoryData/inventory.interface';
+
+interface VendorFormItem {
+  Vendor: string;
+  ManufacturerName: string;
+  ManufacturerPartNo: string;
+  OpeningQuantity: string;
+  StockInQuantity: string;
+  Price: string;
+  CurrencyID: number;
+  MaxQuantity: string;
+}
 
 @Component({
   selector: 'app-add-vendor',
@@ -21,40 +34,56 @@ import { InventoryService } from '../../services/inventory.service';
 })
 export class AddVendorComponent implements OnInit {
   formArrayForm: FormGroup;
+  currencies: any[] = [];
+  isSubmitting = false;
 
-  masterService =  inject(MastersService)
-  InventoryService = inject(InventoryService)
-  @Output() vendorsUpdated = new EventEmitter<any[]>();
+  private readonly masterService = inject(MastersService);
+  private readonly inventoryService = inject(InventoryService);
+  @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
 
-  
-  constructor(private fb: FormBuilder, private router: Router) {}
-  
+  constructor(
+    private readonly fb: FormBuilder,
+    private readonly router: Router
+  ) {}
+
   ngOnInit(): void {
+    this.initializeForm();
+    this.loadCurrencies();
+  }
+
+  private initializeForm(): void {
     this.formArrayForm = this.fb.group({
       items: this.fb.array([this.createItem()]),
     });
-
-    this.masterService.viewCurrency();
-    
+  }
+  
+  private loadCurrencies(): void {
+    this.masterService.viewCurrency().subscribe({
+      next: (response: any) => {
+        this.currencies = response;
+        console.log('Currencies loaded:', this.currencies);
+      },
+      error: (error: any) => {
+        console.error('Error loading currencies:', error);
+      }
+    });
   }
   
   createItem(): FormGroup {
     return this.fb.group({
-      Vendor: ['', Validators.required],
-      ManufacturerName: ['', Validators.required],
+      Vendor: ['', [Validators.required, Validators.minLength(2)]],
+      ManufacturerName: ['', [Validators.required, Validators.minLength(2)]],
       ManufacturerPartNo: [''],
-      OpeningQuantity: ['', [Validators.pattern('^[0-9]*$')]],
-      StockInQuantity: ['', [Validators.pattern('^[0-9]*$')]],
-      Price: ['', [Validators.pattern('^[0-9]+(\\.[0-9]{1,2})?$')]],
-      CurrencyID: [''],
-      isActive: [true]
+      OpeningQuantity: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      StockInQuantity: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
+      Price: ['', [Validators.required, Validators.pattern('^[0-9]+(\\.[0-9]{1,2})?$')]],
+      CurrencyID: [1, Validators.required],
+      MaxQuantity: ['', [Validators.required, Validators.pattern('^[0-9]*$')]]
     });
   }
  
   addItem(): void {
     this.items.push(this.createItem());
-    this.InventoryService.setVendorsData(this.formArrayForm.value.vendors);
-    this.vendorsUpdated.emit(this.formArrayForm.value.vendors);
   }
   
   removeItem(index: number): void {
@@ -66,27 +95,13 @@ export class AddVendorComponent implements OnInit {
   get items(): FormArray {
     return this.formArrayForm.get('items') as FormArray;
   }
-  
-  onSubmit(): void {
-    if (this.formArrayForm.valid) {
-      console.log('Form submitted successfully!', this.formArrayForm.value);
-      // Add your service call to save the data
-      // this.dataService.setFormArrayData(this.formArrayForm.value);
-    } else {
-      // Mark all controls as touched to trigger validation messages
-      this.markFormGroupTouched(this.formArrayForm);
-      console.log('Please correct the errors in the form.');
-    }
-  }
 
-    saveVendors(): void {
-    this.InventoryService.setVendorsData(this.formArrayForm.value.items);
-    this.vendorsUpdated.emit(this.formArrayForm.value.items); // Emit updated vendors for the update view
-    // this.router.navigate(['/inventory']); // Go back to inventory after adding/editing
+  saveVendors(): void {
+    this.inventoryService.setVendorsData(this.formArrayForm.value.items);
+    this.vendorsUpdated.emit(this.formArrayForm.value.items); // 
   }
   
-  // Helper method to mark all controls in a form group as touched
-  markFormGroupTouched(formGroup: FormGroup | FormArray) {
+  private markFormGroupTouched(formGroup: FormGroup | FormArray): void {
     Object.keys(formGroup.controls).forEach(key => {
       const control = formGroup.get(key);
       if (control instanceof FormGroup || control instanceof FormArray) {
@@ -95,5 +110,18 @@ export class AddVendorComponent implements OnInit {
         control?.markAsTouched();
       }
     });
+  }
+
+  getErrorMessage(control: AbstractControl): string {
+    if (control.hasError('required')) {
+      return 'This field is required';
+    }
+    if (control.hasError('pattern')) {
+      return 'Please enter a valid number';
+    }
+    if (control.hasError('minlength')) {
+      return 'Minimum length is 2 characters';
+    }
+    return '';
   }
 }

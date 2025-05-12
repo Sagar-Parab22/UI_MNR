@@ -26,14 +26,21 @@
     >
       + New Inventory
     </button>
-    <button class="h-6 btn-add px-2 py-1 text-400 mb-0" (click)="catalogue()">
+    <!-- <button class="h-6 btn-add px-2 py-1 text-400 mb-0" (click)="catalogue()">
       Spare Parts Catalogue
-    </button>
+    </button> -->
   </div>
+</div>
+
+
+<!-- Error State -->
+<div *ngIf="error" class="text-center py-4 text-red-500">
+  {{ error }}
 </div>
 
 <!-- Filter Row -->
 <div
+  *ngIf="!loading && !error"
   class="flex flex-wrap items-center gap-2 p-2 border border-x-0 border-border-grey"
 >
   <input type="text" placeholder="Search" class="textbox-150 text-400 mb-0" />
@@ -49,7 +56,8 @@
 </div>
 
 <!-- Pagination Top -->
-<div
+<!-- <div
+  *ngIf="!loading && !error"
   class="h-10 mb-2 px-3 flex items-center justify-between border-b border-border-grey"
 >
   <div class="flex items-center gap-2">
@@ -62,7 +70,7 @@
     <span class="text-400 mb-0">Records per page</span>
   </div>
   <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
-</div>
+</div> -->
 
 <!-- Thumbnail View -->
 <ng-container *ngIf="tableViewEnabled">
@@ -70,82 +78,22 @@
 </ng-container>
 
 <!-- Table View -->
-<div *ngIf="!tableViewEnabled" class="overflow-x-auto">
-  <table class="text-400 border border-border-grey">
-    <thead class="bg-bg-grey text-center">
-      <tr>
-        <th class="px-2 py-2 border-r border-white">Part Code</th>
-        <!-- <th class="px-4 py-2 border-r border-white">Part Name</th> -->
-        <th class="px-2 py-2 border-r border-white">Part Description</th>
-        <th class="px-2 py-2 border-r border-white">Cedex Code</th>
-        <th class="px-2 py-2 border-r border-white">Refrigerant</th>
-        <th class="px-2 py-2 border-r border-white">Opening Quantity</th>
-        <th class="px-2 py-2 border-r border-white">Stock in Quantity</th>
-        <th class="px-2 py-2 border-r border-white">Reserved Quantity</th>
-        <th class="px-2 py-2 border-r border-white">Issuance Quantity</th>
-        <th class="px-2 py-2 border-r border-white">Consumed Quantity</th>
-        <!-- <th class="px-2 py-2 border-r border-white">In Warranty</th>
-        <th class="px-2 py-2 border-r border-white">No Warranty</th> -->
-        <th class="px-2 py-2 text-center">Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        *ngFor="let part of SparesService.parts"
-        class="border border-border-grey text-center"
-      >
-        <td class="px-2 py-2 text-text-blue underline cursor-pointer" (click)="goToPartView(part.PartNo)">
-          {{ part.PartNo }}
-        </td>
-        <!-- <td class="px-2 py-2 text-left whitespace-nowrap">
-          {{ part.partName }}
-        </td> -->
-        <td class="px-2 py-2 text-left">{{ part.PartDescription }}</td>
-        <td class="px-2 py-2">{{ part.CedexCode }}</td>
-        <td class="px-2 py-2">{{ part.IsRefrigerant }}</td>
-        <td class="px-2 py-2">{{ part.OpeningQuantity }}</td>
-        <td class="px-2 py-2">{{ part.StockInQuantity }}</td>
-        <td class="px-2 py-2">{{ part.ReservedQuantity }}</td>
-        <td class="px-2 py-2">{{ part.IssuanceQuantity }}</td>
-        <td class="px-2 py-2">{{ part.ConsumedQuantity }}</td>
-        <!-- <td class="px-2 py-2">{{ part.inWarranty }}</td>
-        <td class="px-2 py-2">{{ part.noWarranty }}</td> -->
-        <td class="px-2 py-2">
-          <div class="flex justify-center gap-2">
-            <button nz-button nzType="text" aria-label="Close">
-              <nz-icon
-                nzType="close"
-                nzTheme="outline"
-                class="text-text-red"
-              ></nz-icon>
-            </button>
-            <button nz-button nzType="text" aria-label="Edit">
-              <nz-icon
-                nzType="edit"
-                nzTheme="outline"
-                class="text-text-blue"
-              ></nz-icon>
-            </button>
-            <button nz-button nzType="text" aria-label="Add">
-              <nz-icon
-                nzType="plus"
-                nzTheme="outline"
-                class="text-text-green"
-              ></nz-icon>
-            </button>
-            <button nz-button nzType="text" aria-label="Delete">
-              <nz-icon
-                nzType="delete"
-                nzTheme="outline"
-                class="text-text-red"
-              ></nz-icon>
-            </button>
-          </div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+<div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
+
+  <app-sortable-table
+      [data$]="sparePartsList$"
+      [columns]="columns"
+      [canEdit]="canEditRow"
+      [canDelete]="canDeleteRow"
+      (editRow)="editPart($event)"
+      (deleteRow)="deleteRow($event)"
+    ></app-sortable-table>
+</div>
+
+<!-- Empty State -->
+<div *ngIf="!loading && !error && spareParts.length === 0" class="text-center py-8">
+  <p class="text-gray-500">No spare parts found</p>
 </div>
 
 <!-- Pagination Bottom -->
-<app-pagination></app-pagination>
+<!-- <app-pagination *ngIf="!loading && !error && spareParts.length > 0"></app-pagination> -->

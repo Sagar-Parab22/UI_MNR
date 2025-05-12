@@ -1,4 +1,11 @@
-export interface Debit {}
+export interface Debit {
+  Id: number;
+  siteID?: number;
+  Quantity: number;
+  CrDrFlag: string;
+  Remark: string;
+  crtByTokenID?: number;
+}
 
 export interface DebitResponse {
   partCode: number;
@@ -12,8 +19,8 @@ export interface DebitResponse {
   consumedQty: string;
   availableQty: string;
   closingQty: string;
-  totalDebitQty: string;
-  enterDebitQty: string;
+  totalCreditQty: string;
+  enterCreditQty: string;
   remark: string;
   isActive: boolean;
   crtByTokenID: number;

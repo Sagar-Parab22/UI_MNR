@@ -1,78 +1,107 @@
-<form [formGroup]="form">
-  <div class="w-full border border-border-grey p-4 bg-white">
-    <!-- Title -->
-    <div
-      class="flex items-center justify-between border-b border-border-grey mb-4"
-    >
+<form [formGroup]="form" class="w-full" (ngSubmit)="onSubmit()">
+  <div class="w-full border border-border-grey p-4 bg-white rounded-lg">
+    <!-- Header -->
+    <header class="flex items-center justify-between border-b border-border-grey mb-4">
       <h2 class="text-700-title py-2">Upload Stock</h2>
-    </div>
+    </header>
 
-    <!-- Form Layout -->
+    <!-- Form Fields -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-      <!-- Site -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Site</label>
-        <select class="textbox-180 text-400" formControlName="site">
-          <option>FRLYNSC/Lyon</option>
+      <!-- Site Selection -->
+      <div class="form-group">
+        <label for="site" class="text-400 block mb-1">Site</label>
+        <select 
+          id="site"
+          formControlName="site" 
+          class="textbox-180 text-400 w-full"
+          aria-label="Select Site">
+          <option *ngFor="let site of siteList" [value]="site.value">
+            {{ site.text }}
+          </option>
         </select>
       </div>
 
-      <!-- Operator -->
-      <div class="w-[25%]">
-        <label class="text-400 block">Operator</label>
-        <select class="textbox-180 text-400" formControlName="operator">
-          <option>Select</option>
-          <!-- Add more operator options here -->
+      <!-- Operator Selection -->
+      <div class="form-group">
+        <label for="operator" class="text-400 block mb-1">Operator</label>
+        <select 
+          id="operator"
+          formControlName="operator" 
+          class="textbox-180 text-400 w-full"
+          aria-label="Select operator">
+          <option value="">Select Operator</option>
+          <option *ngFor="let operator of operatorList" [value]="operator.value">
+            {{ operator.text }}
+          </option>
         </select>
       </div>
 
-      <!-- Download Template -->
-      <div>
-        <label class="flex items-center text-400">
-          Download a Template
-          <!-- Icon here -->
-        </label>
+      <!-- Template Download -->
+      <div class="form-group">
+        <label class="text-400 block mb-1">Download Template</label>
         <button
-          class="bg-bg-grey textbox-150 text-400 hover:bg-gray-400 text-center"
-        >
+          type="button"
+          class="bg-bg-grey textbox-150 text-400 hover:bg-gray-400 text-center w-full"
+          aria-label="Download template">
           Download
         </button>
       </div>
     </div>
 
-    <!-- File Input -->
-    <div class="flex flex-row py-2">
-      <div class="w-[50%]">
-        <label class="text-400 block mb-2">Select File</label>
-        <div class="flex items-center gap-2">
-          <input
-            type="text"
-            class="textbox-420"
-            [value]="selectedFileName"
-            readonly
-          />
-          <button type="button" class="btn-add" (click)="FileInput()">
-            Browse
-          </button>
-          <input
-            #fileInput
-            type="file"
-            class="hidden"
-            (change)="handleFileInput($event)"
-          />
-        </div>
+    <!-- File Upload Section -->
+    <div class="form-group py-2">
+      <label for="fileInput" class="text-400 block mb-2">Select File</label>
+      <div class="flex items-center gap-2">
+        <input
+          type="text"
+          class="textbox-420"
+          [value]="selectedFileName"
+          readonly
+          aria-label="Selected file name"
+        />
+        <button 
+          type="button" 
+          class="btn-add" 
+          (click)="FileInput()"
+          aria-label="Browse files">
+          Browse
+        </button>
+        <input
+          #fileInput
+          id="fileInput"
+          type="file"
+          class="hidden"
+          (change)="handleFileInput($event)"
+          accept=".xlsx,.xls,.csv"
+          aria-label="File input"
+        />
       </div>
     </div>
   </div>
 
   <!-- Action Buttons -->
-  <div class="flex justify-between mt-4 px-4">
-    <button class="btn-cancel" (click)="onReset()">Reset</button>
+  <footer class="flex justify-between mt-4 px-4">
+    <button 
+      type="button" 
+      class="btn-cancel" 
+      (click)="onReset()"
+      aria-label="Reset form">
+      Reset
+    </button>
     <div class="flex gap-2">
-      <button class="btn-cancel">Cancel</button>
-      <button class="btn-add" [disabled]="form.invalid" (click)="onSubmit()">
+      <button 
+        type="button" 
+        class="btn-cancel"
+        aria-label="Cancel upload">
+        Cancel
+      </button>
+      <button 
+        type="submit" 
+        class="btn-add" 
+        [disabled]="form.invalid"
+        aria-label="Upload file">
         Upload
       </button>
     </div>
-  </div>
+  </footer>
 </form>
