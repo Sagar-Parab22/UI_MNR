@@ -29,16 +29,6 @@
       <input type="text" formControlName="containerNumber" class="textbox-180 text-400" />
     </div>
     <div>
-      <label class="block text-400">Container ISO Size/Type</label>
-      <select formControlName="containerIsoSize" class="textbox-180 text-400">
-        <option value="">Select</option>
-        <option *ngFor="let option of containerSizeOptions" [value]="option">{{ option }}</option>
-      </select>
-      <div *ngIf="isFieldInvalid('containerIsoSize')" class="text-red-500 text-sm mt-1">
-        Required field
-      </div>
-    </div>
-    <div>
       <label class="block text-400">Depot Size/Type</label>
       <select formControlName="depotSize" class="textbox-180 text-400">
         <option value="">Select</option>
@@ -48,6 +38,18 @@
         Required field
       </div>
     </div>
+
+    <div>
+      <label class="block text-400">Container ISO Size/Type</label>
+      <select formControlName="containerIsoSize" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of containerSizeOptions" [value]="option">{{ option }}</option>
+      </select>
+      <div *ngIf="isFieldInvalid('containerIsoSize')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
+    </div>
+   
 
     <!-- Row 2 -->
     <div>
@@ -97,18 +99,15 @@
       </div>
     </div>
     <div>
-      <label class="block text-400">Container Payload (Kgs)</label>
-      <select formControlName="containerPayload" class="textbox-180 text-400">
-        <option value="">Select</option>
-        <option *ngFor="let option of payloadOptions" [value]="option">{{ option }}</option>
-      </select>
+      <label class="block text-400">Container Payload (kgs)</label>
+      <input type="number" min="0" formControlName="containerPayload" class="textbox-180 text-400" />
       <div *ngIf="isFieldInvalid('containerPayload')" class="text-red-500 text-sm mt-1">
-        Required field
+        Valid number required
       </div>
     </div>
     <div>
       <label class="block text-400">Container Tare Weight (kgs)</label>
-      <input type="text" formControlName="containerTareWeight" class="textbox-180 text-400" />
+      <input type="number" min="0" formControlName="containerTareWeight" class="textbox-180 text-400" />
       <div *ngIf="isFieldInvalid('containerTareWeight')" class="text-red-500 text-sm mt-1">
         Valid number required
       </div>
@@ -146,13 +145,28 @@
     </div>
 
     <!-- Row 5 -->
-    <div class="col-span-4">
+     <div>
+     <div class="col-span-4">
       <label class="block text-400">Driver's Contact Number</label>
-      <input type="text" formControlName="driverContactNumber" class="textbox-180 text-400" />
+      <input type="number" min="0" formControlName="driverContactNumber" class="textbox-180 text-400" />
       <div *ngIf="isFieldInvalid('driverContactNumber')" class="text-red-500 text-sm mt-1">
         Valid phone number required
       </div>
+      </div>
+      <div>
+      <label class="block text-400">Estimate Type</label>
+      <select formControlName="estimateType" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of containerSizeOptions" [value]="option">{{ option }}</option>
+      </select>
+      <div *ngIf="isFieldInvalid('estimateType')" class="text-red-500 text-sm mt-1">
+        Required field
+      </div>
     </div>
+  </div>
+
+   
+
   </form>
 
   <!-- Buttons -->

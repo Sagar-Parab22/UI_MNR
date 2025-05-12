@@ -47,6 +47,8 @@ export const API_URLS = {
     CONDITION_CODE: 'EstimateCreation/ConditionCode',
     QUALITY_CODE: 'EstimateCreation/QualityCode',
     OPERATOR_CODE: 'EstimateCreation/OperatorCode',
+    MANUFACTURER_YEARS: 'EstimateCreation/ManufactureYear',
+    ISO_SIZE_TYPE: 'EstimateCreation/ISOSizeType',
     ESTIMATES: 'estimate', //{estimateId}
     OPERATORS: 'operators',
     ESTIMATIONS: 'estimations', //{estimateId}/image,{estimateId}/damage-container-image
@@ -55,11 +57,14 @@ export const API_URLS = {
     GRADES: 'grades',
     REPAIR_STAFF: 'repair-staff',
     REPAIR_SETS: 'repair-sets',
-    ISO_SIZE_TYPES: 'EstimateCreation/ISOList',
+    ISO_SIZE_LIST: 'EstimateCreation/ISOList',
     LOV: 'lov',
     MANUFACTURER: 'manufacturer',
     CURRENCY_DMS: 'currency/dm',
     ISOS: 'isos',
+    SAVE_CONTAINER: 'EstimateCreation/SaveEstimateSA',
+    ESTIMATION_LIST: 'EstimateCreation/PendingEstimates',
+    ESTIMATE_TYPE: 'EstimateCreation/EstimateType',
   },
   EXCH_RATE: {
     EXCH_RATE: 'ExchangeRate/exchange-rate',
