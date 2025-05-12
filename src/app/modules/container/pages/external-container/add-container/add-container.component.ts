@@ -1,7 +1,11 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { EstimateCreationService } from '../../../services/estimate_creation.service';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { EstimateTransactionDto } from '../../../models/estimation-creation/estimation_creation.interface';
 
 @Component({
   selector: 'app-add-container',
@@ -11,59 +15,39 @@ import { Router } from '@angular/router';
   templateUrl: './add-container.component.html',
   styleUrl: './add-container.component.css'
 })
-export class AddContainerComponent {
+export class AddContainerComponent implements OnInit, OnDestroy {
   containerForm!: FormGroup; // Using the definite assignment assertion
-  
-  // Options for select elements
-  operatorOptions = ['Maersk', 'MSC', 'CMA CGM', 'COSCO', 'Hapag-Lloyd'];
-  containerSizeOptions = ['20GP', '40GP', '40HC', '45HC', '20RF', '40RF'];
-  depotSizeOptions = ['20', '40', '45'];
-  qualityCodeOptions = ['A', 'B', 'C', 'D'];
-  conditionCodeOptions = ['New', 'Used', 'Damaged'];
-  yearOptions = this.generateYearOptions();
-  payloadOptions = ['18000', '20000', '26000', '28000', '30480'];
-  transporterOptions = ['ABC Logistics', 'XYZ Transport', 'Fast Freight', 'Global Carriers'];
-  truckOptions = ['TRK001', 'TRK002', 'TRK003', 'TRK004', 'TRK005'];
+  yearOptions :string[] = [];
+  conditionCodeList: string[] = [];
+  qualityCodeList: string[] = [];
+  operatorCodeList: string[] = [];
+  containerSizeOptions: string[] = [];
+  depotSizeOptions: string[] = [];
+  estimateTypeOptions: string[] = [];
+  private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
-  ) { }
-
-  
+    private router: Router,
+    private estimateCreationService: EstimateCreationService
+  ) { 
+  }
 
   ngOnInit(): void {
     this.initForm();
+    this.subscribeToConditionCode();
+    this.subscribeToQualityCode();
+    this.subscribeToOperationCode();
+    this.subscribeToManufacturerYears();
+    this.subscribeToDepotSizeOptions();
+    this.subscribeToDepotSizeChanges();
+    this.subscribeToEstimateType();
   }
 
-  // "BatchId": 101,
-  // "BatchStatus": "Processed",
-  // "CompCodeID": 2001,
-  // "ContainerNo": "CONT1234567",
-  // "CrtDate": "2025-04-30T10:15:00",
-  // "CrtBy": "admin_user",
-  // "DamageId": 5,
-  // "DepotDamageId": 12,
-  // "DepotEIRNo": 3456,
-  // "EstimateType": "Preliminary",
-  // "IsRefCargo": true,
-  // "SysDate": "2025-05-01T14:30:00",
-  // "QualityCode": "Q123",
-  // "PhysicalInFlw": "YES",
-  // "QualityId": 3,
-  // "SzTypeId": 7,
-  // "MfgId": "999",
-  // "ACEPNo": "ACEP-2025-001",
-  // "MFgName": "MAERSK",
-  // "Comments": "Unit requires cleaning and painting.",
-  // "ErrorMsg": "No errors detected.",
-  // "CSCPlateNo": "CSC123456",
-  // "EstimateNo": "EST-2025-0001",
-  // "ManfMonthYr": "04/2020",
-  // "Estimatedtls": "Some detail reference or serialized object",
-  // "EstimateNoOut": "EST-2025-OUT-0001",
-  // "ESTSTATUSTYPE": "DRAFT",
-  // "EstimateDoneBy": "JohnDoe",
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
   private initForm(): void {
     this.containerForm = this.fb.group({
@@ -95,15 +79,53 @@ export class AddContainerComponent {
     event.preventDefault(); // ⛔ Prevents default anchor navigation
   }
 
+  // Map form values to EstimateTransactionDto
+  private mapFormToDto(formValue: any): EstimateTransactionDto {
+    return {
+      OperatorId: 1,
+      ContainerNo: formValue.containerNumber,
+      OPSSizeType: formValue.containerIsoSize,
+      SzTypeId: formValue.depotSize,
+      QualityId: formValue.qualityCode,
+      DamageId: formValue.conditionCode,
+      PhysicalInFlw: !!formValue.inflowDate ,
+      CSCPlateNo: formValue.cscPlateNumber,
+      ManfMonthYr: formValue.yearOfManufacture,
+      ContPayLoad: formValue.containerPayload ? Number(formValue.containerPayload) : undefined,
+      ContTareWt: formValue.containerTareWeight ? Number(formValue.containerTareWeight) : undefined,
+      ACEPNo: formValue.acepNumber,
+      TranspName: formValue.transporterName,
+      TruckNo: formValue.truckNumber,
+      DriverName: formValue.driverName,
+      DriverLSCNo: formValue.driverLicenceNumber,
+      GeoId: 4,
+      EstimateId: undefined,
+      EstimateCategory: undefined,
+      EstimateType: undefined,
+      EIRNo: undefined,
+      EstimateStatus: undefined,
+      MfgDate: undefined,
+      MFgCode: undefined,
+      CrtBy: '4',
+      RequestId: undefined,
+      DepotDamageId: undefined,
+      PartCode: undefined,
+      ErrorMsg: undefined,
+      MaxQty: undefined,
+      UOMID: undefined,
+      PartUOMID: undefined
+    };
+  }
+
   onSubmit(): void {
-    if (this.containerForm.valid) {
-      console.log('Form submitted:', this.containerForm.value);
-      // Here you would typically call a service to save the data
-      // Then navigate to the view page
-      this.router.navigate(['/view', 'new-id']); // Replace 'new-id' with actual ID from service
-    } else {
-      this.markFormGroupTouched(this.containerForm);
-    }
+      debugger; 
+      const dto = this.mapFormToDto(this.containerForm.value);
+      this.estimateCreationService.saveContainer(dto).pipe(takeUntil(this.destroy$)).subscribe(data => { 
+        console.log('Form submitted:', dto);
+        // Here you would typically call a service to save the data
+        // Then navigate to the view page
+        this.router.navigate(['/view', 'new-id']); // Replace 'new-id' with actual ID from service
+      });
   }
 
   onCancel(): void {
@@ -122,17 +144,7 @@ export class AddContainerComponent {
       }
     });
   }
-
-  // Generate years for dropdown (e.g., last 20 years)
-  private generateYearOptions(): string[] {
-    const currentYear = new Date().getFullYear();
-    const years: string[] = [];
-    for (let i = 0; i < 20; i++) {
-      years.push((currentYear - i).toString());
-    }
-    return years;
-  }
-
+  
   // Check if a field is invalid and touched
   isFieldInvalid(fieldName: string): boolean {
     if (!this.containerForm) {
@@ -140,6 +152,60 @@ export class AddContainerComponent {
     }
     const control = this.containerForm.get(fieldName);
     return control ? control.invalid && control.touched : false;
+  }
+
+  private subscribeToDepotSizeChanges(): void {
+    this.containerForm.get('depotSize')!.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(selectedDepotSize => {
+        if (selectedDepotSize) {
+          this.estimateCreationService.getISOSizeTypeByDepotSize(selectedDepotSize)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe(data => {
+              this.containerSizeOptions = data.map((item: any) => item.ISOSzType);
+              this.containerForm.get('containerIsoSize')!.setValue('');
+            });
+        } else {
+          this.containerSizeOptions = [];
+          this.containerForm.get('containerIsoSize')!.setValue('');
+        }
+      });
+  }
+
+  private subscribeToConditionCode(): void {
+    this.estimateCreationService.getConditionCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.conditionCodeList = data.map((item: any) => item.DMGCode);
+    });
+  }
+
+  private subscribeToQualityCode(): void {
+    this.estimateCreationService.getQualityCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.qualityCodeList = data.map((item: any) => item.Code);
+    });
+  }
+
+  private subscribeToOperationCode(): void {
+    this.estimateCreationService.getOperationCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.operatorCodeList = data.map((item: any) => item.OperatorCodeName.split('/')[1]);
+    });
+  }
+
+  private subscribeToManufacturerYears(): void {
+    this.estimateCreationService.getManufactuerYears().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.yearOptions = data.map((item: any) => item);
+    });
+  }
+
+  private subscribeToDepotSizeOptions(): void {
+    this.estimateCreationService.getISOSizeType().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.depotSizeOptions = data.map((item: any) => item.operatorSizeType);
+    });
+  }
+
+  private subscribeToEstimateType(): void {
+    this.estimateCreationService.getEstimateType().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.estimateTypeOptions = data.map((item: any) => item);
+    });
   }
 
 }

@@ -9,7 +9,7 @@ export const API_URLS = {
   },
 
   APRV_PND_EST_WO: {
-    CONDITION_CODE: 'condition-codes',
+    CONDITION_CODE: 'ConditionCode',
     QUALITY_CODE: 'quality-codes',
     JOB_ORDERS: 'job-orders/pending',
     WORK_ORDERS: 'work-orders/pending',
@@ -45,9 +45,12 @@ export const API_URLS = {
     JOB_ASSIGN_BULK: 'job-assignment/bulk',
     UNBLOCK_ISS: 'unblock-issuance',
   },
-  EST_CREATE: {
-    CONDITION_CODE: 'condition-code',
-    QUALITY_CODE: 'quality-code',
+  EST_CREATE: {  // using this for external container
+    CONDITION_CODE: 'EstimateCreation/ConditionCode',
+    QUALITY_CODE: 'EstimateCreation/QualityCode',
+    OPERATOR_CODE: 'EstimateCreation/OperatorCode',
+    MANUFACTURER_YEARS: 'EstimateCreation/ManufactureYear',
+    ISO_SIZE_TYPE: 'EstimateCreation/ISOSizeType',
     ESTIMATES: 'estimate', //{estimateId}
     OPERATORS: 'operators',
     ESTIMATIONS: 'estimations', //{estimateId}/image,{estimateId}/damage-container-image
@@ -56,11 +59,14 @@ export const API_URLS = {
     GRADES: 'grades',
     REPAIR_STAFF: 'repair-staff',
     REPAIR_SETS: 'repair-sets',
-    ISO_SIZE_TYPES: 'iso-size-types',
+    ISO_SIZE_LIST: 'EstimateCreation/ISOList',
     LOV: 'lov',
     MANUFACTURER: 'manufacturer',
     CURRENCY_DMS: 'currency/dm',
     ISOS: 'isos',
+    SAVE_CONTAINER: 'EstimateCreation/SaveEstimateSA',
+    ESTIMATION_LIST: 'EstimateCreation/PendingEstimates',
+    ESTIMATE_TYPE: 'EstimateCreation/EstimateType',
   },
   EXCH_RATE: {
     EXCH_RATE: 'ExchangeRate/exchange-rate',
