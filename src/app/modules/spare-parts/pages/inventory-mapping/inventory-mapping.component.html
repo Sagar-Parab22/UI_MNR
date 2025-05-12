@@ -86,7 +86,7 @@
       <tbody>
         <ng-container *ngFor="let row of tableData; let i = index">
           <tr class="border border-border-grey text-center">
-            <td class="px-2 py-2 cursor-pointer" (click)="toggleRow(i, row.id)">
+            <td class="px-2 py-2 cursor-pointer" (click)="toggleRow(i)">
               <div class="flex items-center justify-center">
                 <span class="text-text-blue">
                   <ng-container *ngIf="expandedRows[i]; else plusIcon">
@@ -98,11 +98,11 @@
                 </span>
               </div>
             </td>
-            <td class="px-2 py-2 text-text-blue text-left">{{ row.OperatorID }}</td>
+            <td class="px-2 py-2 text-text-blue text-left">{{ row.Code }}</td>
             <td class="px-2 py-2">{{ row.MFgCode }}</td>
             <td class="px-2 py-2">{{ row.PartNo }}</td>
             <td class="px-2 py-2">{{ row.PartDescription }}</td>
-            <td class="px-2 py-2">{{ row.Code }}</td>
+            <td class="px-2 py-2">{{ row.StockPartCode }}</td>
             <td class="px-2 py-2">{{ row.ClosingQuantity }}</td>
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center items-center gap-2">
@@ -128,11 +128,11 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let child of childMappings[row.id]" class="bg-white">
-                    <td class="px-2 py-2">{{ child.operator }}</td>
-                    <td class="px-2 py-2">{{ child.repairMode }}</td>
-                    <td class="px-2 py-2">{{ child.repairCode }}</td>
-                    <td class="px-2 py-2">{{ child.partDescription }}</td>
+                  <tr *ngFor="let child of childMappings[row.StockPartCode]" class="bg-white">
+                    <td class="px-2 py-2">{{ child.MfgCode }}</td>
+                    <td class="px-2 py-2">{{ child.RepairMode }}</td>
+                    <td class="px-2 py-2">{{ child.RepairCode }}</td>
+                    <td class="px-2 py-2">{{ child.Description }}</td>
                   </tr>
                 </tbody>
               </table>

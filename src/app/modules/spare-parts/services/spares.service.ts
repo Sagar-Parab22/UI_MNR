@@ -159,12 +159,22 @@ export class SparesService {
   //   );
   // }
 
-  getInventoryMappingList(): Observable<InventoryData[]> {
-    return this.baseApiService.get(API_URLS.INVENTORY_MAPPING.INVENTORY_MAPPING);
+  getInventoryMappingList(): Observable<any[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.INVENTORY_MAPPING.INVENTORY_MAPPING,{
+      ID: '24',
+    });
   }
 
-  getChildMappings(parentId: number): Observable<any[]> {
-    return this.baseApiService.get(`${API_URLS.INVENTORY_MAPPING.LIST_STOCK_INVENTORY}/${parentId}`);
+  // getChildMappings(parentId: number): Observable<any[]> {
+  //   return this.baseApiService.get(`${API_URLS.INVENTORY_MAPPING.LIST_STOCK_INVENTORY}/${parentId}`);
+  // }
+
+  getChildMappings(StockPartCode:string ,OperatorId:number,SiteId:number ): Observable<any[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.INVENTORY_MAPPING.LIST_STOCK_INVENTORY,{
+      PartNo: StockPartCode,
+      OperatorId: OperatorId.toString(),
+      SiteId:SiteId.toString(),
+    });
   }
 
 }

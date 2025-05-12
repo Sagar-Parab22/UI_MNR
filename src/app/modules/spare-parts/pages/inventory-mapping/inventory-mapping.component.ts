@@ -13,10 +13,10 @@ import { SparesService } from '../../services/spares.service';
   styleUrl: './inventory-mapping.component.css',
 })
 export class InventoryMappingComponent {
-  tableData = new Array(10); // your row data
+  tableData : any[];
   expandedRows: { [key: number]: boolean } = {};
   sparesService = inject(SparesService);
-  childMappings: { [parentId: number]: any[] } = {};
+  childMappings: { [StockPartCode: string]: any[] } = {};
 
   constructor(private router: Router) {}
   ngOnInit(): void {
@@ -29,12 +29,17 @@ export class InventoryMappingComponent {
     });
   }
   
-  toggleRow(index: number, parentId: number): void {
+  toggleRow(index: number): void {
+    const StockPartCode = this.tableData[index].StockPartCode;
+    const OperatorID = this.tableData[index].OperatorID;
+    const SiteId = 4;
     this.expandedRows[index] = !this.expandedRows[index];
   
-    if (this.expandedRows[index] && !this.childMappings[parentId]) {
-      this.sparesService.getChildMappings(parentId).subscribe((data) => {
-        this.childMappings[parentId] = data;
+    if (this.expandedRows[index] && !this.childMappings[StockPartCode] && !this.childMappings[OperatorID]  && !this.childMappings[SiteId]) {
+      this.sparesService.getChildMappings(StockPartCode ,OperatorID,SiteId).subscribe((data) => {
+        debugger
+        this.childMappings[StockPartCode] = data;
+        console.log(data);
       });
     }
   }
