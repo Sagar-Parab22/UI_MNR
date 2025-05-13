@@ -1,22 +1,22 @@
 export interface Location {
-  code: string;
-  name: string;
-  longName: string;
+  Code: string;
+  Name: string;
+  LongName: string;
   frName: string;
-  active: string;
+  IsActive: string;
   mapComponentCode: string;
   repairItemMapping: string;
 }
 
 export interface LocationResponse {
-  code: string;
-  name: string;
-  longName: string;
-  isActive: boolean;
+  Code: string;
+  Name: string;
+  LongName: string;
+  IsActive: boolean;
   mapComponentCode: string;
   repairItemMapping: string;
-  crtByTokenID: number;
-  crtDate: string;
+  CrtByTokenID: number;
+  CrtDate: string;
   mdByTokenID: number;
   mdDate: string;
 }

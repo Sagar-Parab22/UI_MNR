@@ -3,7 +3,7 @@ export interface Component {
   name: string;
   longName: string;
  // frName: string;
-  active: string;
+ IsActive: string;
  // mapComponentCode: string;
  // repairItemMapping: string;
 }
@@ -13,7 +13,7 @@ export interface ComponentResponse {
   code: string;
   name: string;
   longName: string;
-  isActive: boolean;
+  IsActive: boolean;
   crtByTokenID: number;
 
 }

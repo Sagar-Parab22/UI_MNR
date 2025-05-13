@@ -280,6 +280,20 @@ export class MastersService {
     );
   }
 
+  deleteLocation(id?: string | number): Observable<LocationResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj['LocationCodeID'] = encodedId;
+    } 
+
+    return this.baseApiService.deleteWithHeaders<LocationResponse[]>(
+      API_URLS.LOC_CODE.LOCATION,
+      headersObj
+    );
+  }
+  
+
   viewComponent(): Observable<ComponentResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.COMPO_CODE.LIST_COMPONENTS, {
       ComponentIdEncode: '0'

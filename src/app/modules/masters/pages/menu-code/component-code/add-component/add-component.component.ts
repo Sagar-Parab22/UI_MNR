@@ -90,13 +90,25 @@ export class AddComponentComponent {
     console.log('Form Data:', this.componentForm.value);
     if(this.operationType == 'Add'){
     this.masterService.addComponent(this.componentForm.value).subscribe({
-      next: (response) => {
+      next: (response: any) => {
+        if (response.messages && response.messages.length > 0) {
+          const message = response.messages[0];
+          if (message.description) {
+            this.sharedService.setSuccessMessage(message.description);
+            this.componentForm.reset();
+          }
+          if (message.code) {
+            let locationId = message.code;
+            console.log('Location ID:', locationId);
+          }
+        }
+        setTimeout(() => {
+          window.location.reload();
+        }, 2000);
         console.log('Component added successfully:', response);
         this.sharedService.triggerRefresh();
         this.isSubmitting = false;
         this.componentForm.reset();
-        this.sharedService.setSuccessMessage('Component Code added successfully.');
-        this.router.navigate(['masters/component/add-component']);
       },
       error: (error) => {
         console.error('Error adding component:', error);

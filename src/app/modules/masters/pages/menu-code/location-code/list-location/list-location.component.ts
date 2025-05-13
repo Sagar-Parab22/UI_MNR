@@ -10,6 +10,7 @@ import { TableColumnSort } from '../../../../models/table-col-sort';
 import { MastersService } from '../../../../services/masters.service';
 import { LIST_LOCATION_COLUMNS } from '../../../../table-configs/list-location.columns';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-list-location',
@@ -31,7 +32,10 @@ export class ListLocationComponent {
   canEditRow = true;
   canDeleteRow = true;
   successMessage: string | null = null;
-
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
   columns: TableColumnSort[] = LIST_LOCATION_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
@@ -71,6 +75,12 @@ export class ListLocationComponent {
     });
   }
 
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get('status')?.setValue(selectedValue);
+    this.getLocation();
+  }
+
   handleLinkClick(row: any): void {
     
     this.router.navigate(['masters/location/view'], {
@@ -78,23 +88,58 @@ export class ListLocationComponent {
     });
   }
 
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+
   deleteRow(row: any): void {
-    const confirmDelete = confirm(
-      `Are you sure you want to delete ${row.locationCode}?`
-    );
-    if (confirmDelete) {
-      // Implement delete logic here
-      console.log('Deleting row:', row);
-    }
+    debugger; 
+    this.pendingDeleteRow = row;
+
   }
 
   getLocation() {
-    this.locationData$ = this.masterService.getLocation();
+    const status = this.searchForm.get('status')?.value;
+    this.locationData$ = this.masterService.getLocation().pipe(
+      map(locations => {
+        if (status === 'Active') {
+          return locations.filter(loc => loc.IsActive === true);
+        } else if (status === 'Inactive') {
+          return locations.filter(loc => loc.IsActive === false);
+        }
+        return locations;
+      })
+    );
   }
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
       console.log('Form changes:', values);
     });
+  }
+
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.currencyCode; // adjust if key is different
+    this.pendingDeleteId = row.ID;
+  }
+
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.masterService.deleteLocation(this.pendingDeleteRow.ID).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+          this.getLocation();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.clearDeletePrompt();
+        }
+      });
+    }
   }
 }

@@ -14,6 +14,7 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
 import { getAuditFields } from '../../../../../../shared/utils/form.utils';
 import { ActivatedRoute } from '@angular/router';
 import { MultiSelectDropdownComponent } from '../../../../../../shared/components/multi-select-dropdown/multi-select-dropdown.component';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-add-location',
@@ -40,6 +41,7 @@ export class AddLocationComponent {
   operationType: string;
   locationData:any;
   select_id: any
+  private location = inject(Location);
 
   repairForm: FormGroup;
 
@@ -73,11 +75,18 @@ export class AddLocationComponent {
           this.masterService.viewLocationById(this.locationId).subscribe(
             (data: any) => {
               this.locationData = data[0];
-              this.locationForm.patchValue(data[0]);
-              console.log(this.locationData);
+              this.locationForm.patchValue({
+                Code: data[0].code,
+                Name: data[0].name,
+                LongName: data[0].longName,
+                IsActive: data[0].isActive,
+                componentIds: data[0].mapComponentCode,
+                repairIds: data[0].repairItemMapping
+              });
+              console.log('Location Data:', this.locationData);
             },
             (error) => {
-              console.error('Error fetching component data:', error);
+              console.error('Error fetching location data:', error);
             }
           );
         }
@@ -103,12 +112,26 @@ export class AddLocationComponent {
     console.log('Form Data:', this.locationForm.value);
     if(this.operationType == 'Add'){
     this.masterService.addLocation(this.locationForm.value).subscribe({
-      next: (response) => {
+      next: (response: any) => {
+        if (response.messages && response.messages.length > 0) {
+          const message = response.messages[0];
+          if (message.description) {
+            this.sharedService.setSuccessMessage(message.description);
+            this.locationForm.reset();
+          }
+          setTimeout(() => {
+            window.location.reload();
+          }, 2000); // 5 seconds delay
+
+          if (message.code) {
+            let locationId = message.code;
+            console.log('Location ID:', locationId);
+          }
+        }
         console.log('Component added successfully:', response);
         this.sharedService.triggerRefresh();
         this.isSubmitting = false;
         this.locationForm.reset();
-        this.sharedService.setSuccessMessage('Component Code added successfully.');
       },
       error: (error) => {
         console.error('Error adding component:', error);
