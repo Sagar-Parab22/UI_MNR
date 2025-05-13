@@ -12,26 +12,24 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class InventoryPoViewComponent {
   fileData: any;  
-  fileId: string;
+  fileId: any;
   constructor(private spare: SparesService,private route: ActivatedRoute) { }
   
   ngOnInit(): void {
-    debugger
     this.route.queryParams.subscribe(params => {
       this.fileId = params['id'];
-    });
-debugger
-    this.spare.getInventoryListById(this.fileId).subscribe(
-      (data: any) => {
-        this.fileData = data[0];
-        console.log( this.fileData);
-        
-      },
-      (error: any) => {
-        console.error('Error fetching gas tool data:', error);
+  
+      if (this.fileId) {
+        this.spare.getInventoryListById(this.fileId).subscribe(
+          (data: any) => {
+            this.fileData = data;
+            console.log(this.fileData);
+          },
+          (error: any) => {
+            console.error('Error fetching inventory data:', error);
+          }
+        );
       }
-    );
-    }
-
-
+    });
+  }
 }

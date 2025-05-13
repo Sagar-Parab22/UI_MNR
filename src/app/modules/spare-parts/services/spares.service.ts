@@ -96,11 +96,14 @@ export class SparesService {
     return this.http.get<any>(`${API_URLS.SPAREPARTS_INVENTORY}/${id}`);
   }
 
-  
-
   uploadInventory(formData: FormData) {
     debugger
     return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOADINVENTORY}`, formData);
+  }
+
+  uploadStock(formData: FormData) {
+    debugger
+    return this.http.post(`${API_URLS.INVENTORY_MAPPING.STOCK_UPLOAD}`, formData);
   }
 
   getInventoryList(): Observable<any[]> {
@@ -111,12 +114,11 @@ export class SparesService {
     const headers = { 'ID': '0', 'IsApproval': 'true'}; 
     return this.http.get<any[]>(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, { headers });
   }
-  getInventoryListById(id?: string | number): Observable<any[]> {
-    let headersObj: { [key: string]: string } = {};
-    if (id !== undefined && id !== null) {
-      headersObj['ID'] = id.toString();
-      headersObj['IsApproval'] = false.toString();
-    }
+  getInventoryListById(id: string | number): Observable<any> {
+    const headersObj = {
+      ID: id.toString(),
+      IsApproval: 'false'
+    };
     return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, headersObj);
   }
   getSiteList(): Observable<any[]> {
