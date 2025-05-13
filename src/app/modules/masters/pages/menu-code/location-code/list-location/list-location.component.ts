@@ -84,7 +84,7 @@ export class ListLocationComponent {
   handleLinkClick(row: any): void {
     
     this.router.navigate(['masters/location/view'], {
-      queryParams: { id: row.id }
+      queryParams: { id: row.ID }
     });
   }
 
