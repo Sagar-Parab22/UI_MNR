@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
@@ -13,16 +13,33 @@ import { MastersService } from '../../../../services/masters.service';
   templateUrl: './add-mode-code.component.html',
   styleUrl: './add-mode-code.component.css',
 })
-export class AddModeCodeComponent {
+export class AddModeCodeComponent implements OnInit{
   showForm: boolean = true;
   form:FormGroup;
   isSubmitting = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
-
+  fb = inject(FormBuilder);
 
   toggleForm(): void {
     this.showForm = !this.showForm;
+  }
+
+  ngOnInit(): void {
+    this.form = this.fb.group({
+      Code: ['', Validators.required],
+      Name: [''],
+      LongName: [''],
+      IsActive: [true],
+      componentIds: [''],
+      repairIds: [''],
+      trial: [''],
+      iron: [''],
+      grossProfit: [''],
+      doorHandle: [''],
+      doorLock: [''],
+      doorLatch: [''],
+    });
   }
 
   get isPanelOpen(): boolean {

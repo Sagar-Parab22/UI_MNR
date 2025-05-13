@@ -27,12 +27,13 @@
       <label class="text-400 block">Contract Code <span class="text-text-red">*</span></label>
       <select 
         class="textbox-180 w-[200px] text-400" 
-        formControlName="ContractCode"
+        formControlName="ContractCode" 
+        (change)="getContractData()"
         [class.border-red-500]="partForm.get('ContractCode')?.invalid && partForm.get('ContractCode')?.touched"
       >
         <option value="">Select</option>
-        <option *ngFor="let item of contractCodeList" [value]="item.contractCode">
-          {{item.contractName}}
+        <option *ngFor="let item of contractCodeList" [value]="item.ID">
+          {{item.Code}}
         </option>
       </select>
       <div *ngIf="partForm.get('ContractCode')?.invalid && partForm.get('ContractCode')?.touched" class="text-text-red text-400 mt-1">

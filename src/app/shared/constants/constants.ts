@@ -147,6 +147,9 @@ export const API_URLS = {
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',
     PART_CONTRACT: 'PartCode/UpdatePartContract',
     HOUR_CONTRACT: 'HourCode/UpdateHourContract',
+    PARTCONTRACT_CODE: 'HourCode/ContractById',
+    PARTCONTRACT_CODE_LIST: 'PartCode/GetContractCode',
+    OPERATOR_CODE_LIST: 'RepairContract/OperatorCodeList',
   },
 
   // Reports

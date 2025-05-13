@@ -19,11 +19,13 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
     NzIconModule,
     SortIconComponent,
     SortableTableComponent,
+    ReactiveFormsModule,
   ],
   templateUrl: './code-cost-list.component.html',
   styleUrl: './code-cost-list.component.css',
 })
 export class CodeCostListComponent {
+  searchForm: FormGroup;
   codeCostData$ = new Observable<any>();
 
   canEditRow = true;
@@ -88,6 +90,12 @@ deleteMessage: string | null = null;
         }
       });
     }
+  }
+
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get('status')?.setValue(selectedValue);
+    this.getCodeCost();
   }
   
   cancelDelete(): void {

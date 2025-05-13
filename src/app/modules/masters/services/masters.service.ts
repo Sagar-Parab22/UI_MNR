@@ -421,6 +421,27 @@ getedi(id?: string): Observable<EdiResponse[]> {
       API_URLS.CONTRACT.REPAIR_CONTRACT, formData);
   }
 
+  getOperatorCodeList(): Observable<any[]> {
+    const headers = new HttpHeaders({ 
+      'SiteID': '4'
+    });
+    return this.baseApiService.getHeaders(API_URLS.CONTRACT.OPERATOR_CODE_LIST, { headers });
+  }
+
+  getContractCodeList(): Observable<any[]> {
+    const headers = new HttpHeaders({
+      'MMContractId': '4'
+    });
+    return this.baseApiService.getHeaders<any>(API_URLS.CONTRACT.PARTCONTRACT_CODE, { headers });
+  }
+
+  getContractCodeListById(): Observable<any[]> {
+    const headers = new HttpHeaders({
+      'SiteID': '4'
+    });
+    return this.baseApiService.getHeaders<any>(API_URLS.CONTRACT.PARTCONTRACT_CODE_LIST, { headers });
+  }
+
   addPartsContract(contractBody: any, file: any): Observable<ContractResponse> {
 
     const formData = new FormData();

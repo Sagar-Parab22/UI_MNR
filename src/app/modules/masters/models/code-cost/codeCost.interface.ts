@@ -11,7 +11,7 @@ export interface CodeCostResponse {
   name: string;
   currency: string;
   cost: string;
-  isActive: boolean;
+  Active: boolean;
   crtByTokenID: number;
   crtDate: string;
   mdByTokenID: number;

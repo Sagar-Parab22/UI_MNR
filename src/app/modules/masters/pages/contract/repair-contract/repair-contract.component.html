@@ -52,10 +52,9 @@
         formControlName="OperatorId"
         [class.border-red-500]="form.get('OperatorId')?.invalid && form.get('OperatorId')?.touched"
       >
-        <option value="">Select</option>
-        <option [value]="1">Operator 1</option>
-        <option [value]="2">Operator 2</option>
-        <option [value]="3">Operator 3</option>
+        <option *ngFor="let item of operatorCodeList" [value]="item.ID">
+          {{item.OperatorName}}
+        </option>
       </select>
       <div *ngIf="form.get('OperatorId')?.invalid && form.get('OperatorId')?.touched" class="text-text-red text-400 mt-1">
         Operator code is required

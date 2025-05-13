@@ -40,12 +40,15 @@ export class RepairContractComponent {
   isSubmitting: boolean = false;
   errorMessage: string | null = null;
 
+  operatorCodeList: any[] = [];
+
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
   private readonly location = inject(Location);
 
   ngOnInit(): void {
     this.initForm();
+    this.getOperatorCodeList();
   }
 
   private initForm(): void {
@@ -94,6 +97,12 @@ export class RepairContractComponent {
     } else {
       this.resetFileInput();
     }
+  }
+
+  getOperatorCodeList(): void {
+    this.masterService.getOperatorCodeList().subscribe((response) => {
+      this.operatorCodeList = response;
+    });
   }
 
   private resetFileInput(): void {

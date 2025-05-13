@@ -44,21 +44,9 @@ export class PartsContractComponent {
   fileUploaded: File | null = null;
   isSubmitting: boolean = false;
   errorMessage: string | null = null;
-
-  contractCodeList: ContractCode[] = [
-    {
-      contractCode: 'AUD1',
-      contractName: 'Contract 1',
-    },
-    {
-      contractCode: 'AUD2',
-      contractName: 'Contract 2',
-    },
-    {
-      contractCode: 'AUD3',
-      contractName: 'Contract 3',
-    },
-  ];
+  contractCodeList: any[] = [];
+  operatorCodeList: any[] = [];
+  PartsContractData: any[] = [];
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
@@ -66,12 +54,13 @@ export class PartsContractComponent {
 
   ngOnInit(): void {
     this.initForm();
+    this.getContractCodeList();
   }
 
   private initForm(): void {
     this.partForm = this.fb.group(
       {
-        ContractCode: ['', [Validators.required, Validators.minLength(3)]],
+        ContractCode: ['', [Validators.required]],
         ContractName: ['', [Validators.required, Validators.minLength(3)]],
         OperatorId: ['1', Validators.required],
         ValidFrom: ['', Validators.required],
@@ -139,12 +128,42 @@ export class PartsContractComponent {
     }
   }
 
+
+  
+  getContractCodeList(): void {
+    this.masterService.getContractCodeListById().subscribe((response) => {
+      console.log(response);
+      this.contractCodeList = response;
+    });
+  }
+
+  getContractData(): void {
+    this.masterService.getContractCodeList().subscribe((response) => {
+      console.log(response);
+      this.PartsContractData = response;
+      this.partForm.patchValue({ ContractName: this.PartsContractData[0].Name });
+    });
+  }
+
   onSubmit(): void {
     if (this.partForm.valid && this.fileUploaded) {
       this.isSubmitting = true;
       this.errorMessage = null;
 
-      this.masterService.addPartsContract(this.partForm.value, this.fileUploaded)
+      const formData = {
+        objPartContract: {
+          ContractCode: this.partForm.get('ContractCode')?.value?.trim(),
+          ContractName: this.partForm.get('ContractName')?.value?.trim(),
+          OperatorId: this.partForm.get('OperatorId')?.value,
+          ValidFrom: this.partForm.get('ValidFrom')?.value,
+          ValidUntil: this.partForm.get('ValidUntil')?.value,
+          ContractCodeId: this.partForm.get('ContractCodeId')?.value,
+          SiteID: this.partForm.get('SiteID')?.value,
+          CrtByTokenID: this.partForm.get('CrtByTokenID')?.value
+        }
+      };
+
+      this.masterService.addPartsContract(formData, this.fileUploaded)
         .pipe(
           finalize(() => this.isSubmitting = false)
         )
@@ -152,26 +171,40 @@ export class PartsContractComponent {
           next: (response) => {
             console.log('Parts contract added successfully:', response);
             this.onReset();
-            // TODO: Add success notification
+            this.location.back();
           },
           error: (error) => {
             console.error('Error adding parts contract:', error);
             if (error.error?.errors) {
-              // Format validation errors
               const errorMessages = Object.entries(error.error.errors)
-                .map(([field, messages]) => `${field}: ${(messages as string[]).join(', ')}`)
+                .map(([field, messages]) => {
+                  const fieldName = field.replace('objPartContract.', '');
+                  return `${fieldName}: ${(messages as string[]).join(', ')}`;
+                })
                 .join('\n');
               this.errorMessage = errorMessages;
             } else {
               this.errorMessage = 'Failed to add parts contract. Please try again.';
             }
-            // TODO: Add error notification
           }
         });
     } else {
       this.markFormGroupTouched(this.partForm);
       if (!this.fileUploaded) {
         this.errorMessage = 'Please select a file';
+      }
+      // Add validation error messages
+      const contractCode = this.partForm.get('ContractCode');
+      const contractName = this.partForm.get('ContractName');
+      
+      if (contractCode?.errors?.['required']) {
+        this.errorMessage = 'Contract Code is required';
+      } else if (contractCode?.errors?.['minlength']) {
+        this.errorMessage = 'Contract Code must be at least 3 characters';
+      } else if (contractName?.errors?.['required']) {
+        this.errorMessage = 'Contract Name is required';
+      } else if (contractName?.errors?.['minlength']) {
+        this.errorMessage = 'Contract Name must be at least 3 characters';
       }
     }
   }
