@@ -74,14 +74,14 @@ export class AddLocationComponent {
           
           this.masterService.viewLocationById(this.locationId).subscribe(
             (data: any) => {
-              this.locationData = data[0];
+              this.locationData = data;
               this.locationForm.patchValue({
-                Code: data[0].code,
-                Name: data[0].name,
-                LongName: data[0].longName,
-                IsActive: data[0].isActive,
-                componentIds: data[0].mapComponentCode,
-                repairIds: data[0].repairItemMapping
+                Code: data.code,
+                Name: data.name,
+                LongName: data.longName,
+                IsActive: data.isActive,
+                componentIds: data.componentIds,
+                repairIds: data.repairIds
               });
               console.log('Location Data:', this.locationData);
             },
@@ -113,8 +113,8 @@ export class AddLocationComponent {
     if(this.operationType == 'Add'){
     this.masterService.addLocation(this.locationForm.value).subscribe({
       next: (response: any) => {
-        if (response.messages && response.messages.length > 0) {
-          const message = response.messages[0];
+        if (response.messages && response.messages.length5> 0) {
+         const message = response.messages[0];
           if (message.description) {
             this.sharedService.setSuccessMessage(message.description);
             this.locationForm.reset();

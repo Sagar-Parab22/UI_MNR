@@ -71,7 +71,7 @@ export class ListLocationComponent {
   editRow(row: any): void {
     console.log('Editing row:', row);
     this.router.navigate(['masters/location/add-location'], {
-      queryParams: { id: row.id }
+      queryParams: { id: row.ID }
     });
   }
 
