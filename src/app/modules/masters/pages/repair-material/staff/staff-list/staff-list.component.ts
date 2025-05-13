@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 import { TableColumnSort } from '../../../../models/table-col-sort';
@@ -125,7 +125,28 @@ export class StaffListComponent {
     });
   }
 
+  // getStaffList() {
+  //   this.staffData$ = this.masterService.getStaffList();
+  // }
+
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get('status')?.setValue(selectedValue);
+    this.getStaffList();
+  }
+
+
   getStaffList() {
-    this.staffData$ = this.masterService.getStaffList();
+    const status = this.searchForm.get('status')?.value;
+    this.staffData$ = this.masterService.getStaffList().pipe(
+      map(staff => {
+        if (status === 'Active') {
+          return staff.filter(loc => loc.IsActive === true);
+        } else if (status === 'Inactive') {
+          return staff.filter(loc => loc.IsActive === false);
+        }
+        return staff;
+      })
+    );
   }
 }

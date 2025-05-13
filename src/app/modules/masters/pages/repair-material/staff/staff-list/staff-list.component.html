@@ -22,6 +22,7 @@
         <select
           class="textbox-180 w-[200px] text-400 mb-0"
           formControlName="status"
+          (change)="onStatusChange($event)"
         >
           <option value="All">All</option>
           <option value="Active">Active</option>

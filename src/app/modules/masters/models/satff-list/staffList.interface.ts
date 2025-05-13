@@ -11,7 +11,7 @@ export interface StaffResponse {
   name: string;
   category: string;
   level: string;
-  isActive: boolean;
+  IsActive: boolean;
   crtByTokenID: number;
   crtDate: string;
   mdByTokenID: number;

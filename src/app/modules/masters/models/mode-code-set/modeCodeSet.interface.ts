@@ -12,7 +12,7 @@ export interface ModeCodeSetResponse {
   id: number;
   code: number;
   name: string; 
-  isActive: boolean;
+  IsActive: boolean;
   isMode: boolean;
   isBoxUnitReq: boolean;
   isPartReq: boolean;

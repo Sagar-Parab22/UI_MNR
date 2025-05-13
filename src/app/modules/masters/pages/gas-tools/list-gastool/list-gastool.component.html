@@ -13,7 +13,7 @@
       <!-- Status Dropdown -->
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Status</label>
-        <select class="textbox-150 text-400 mb-0" formControlName="status">
+        <select class="textbox-150 text-400 mb-0" formControlName="status" (change)="onStatusChange($event)">
           <option>All</option>
           <option>Active</option>
           <option>Inactive</option>

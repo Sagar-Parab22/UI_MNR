@@ -21,7 +21,7 @@ export interface GasToolsResponse {
   loud: string;
   controlDate: string;
   dateOfPurchase: string;
-  isActive: boolean;
+  IsActive: boolean;
   crtByTokenID: number;
   crtDate: string;
   mdByTokenID: number;

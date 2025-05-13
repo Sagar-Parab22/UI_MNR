@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { TableColumnSort } from '../../../../models/table-col-sort';
 import { MastersService } from '../../../../services/masters.service';
 import { MODE_CODE_SET_COLUMNS } from '../../../../table-configs/mode-code-set.columns';
@@ -117,7 +117,28 @@ export class ModeCodeSetListComponent {
     });
   }
 
+  // getModeCodeSet() {
+  //   this.modeCodeSetList$ = this.masterService.viewModeCodeSet();
+  // }
+
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get('status')?.setValue(selectedValue);
+    this.getModeCodeSet();
+  }
+
+
   getModeCodeSet() {
-    this.modeCodeSetList$ = this.masterService.viewModeCodeSet();
+    const status = this.searchForm.get('status')?.value;
+    this.modeCodeSetList$ = this.masterService.viewModeCodeSet().pipe(
+      map(locations => {
+        if (status === 'Active') {
+          return locations.filter(loc => loc.IsActive === true);
+        } else if (status === 'Inactive') {
+          return locations.filter(loc => loc.IsActive === false);
+        }
+        return locations;
+      })
+    );
   }
 }
