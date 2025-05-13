@@ -32,10 +32,8 @@ export class InventoryFilesComponent {
   }
   createForm(): void {
     this.inventoryForm = this.fb.group({
-      poNumber: ['', Validators.required],
-      grNumber: ['', Validators.required],
-      remark: [''],
-      files: [''],
+      files: ['', Validators.required],
+      remark: ['', Validators.required],
     });
   }
 
@@ -74,21 +72,22 @@ export class InventoryFilesComponent {
   }
 
   onSubmit(): void {
-    if (this.inventoryForm.invalid || !this.fileUploaded) return;
-
+    if (!this.inventoryForm.valid || !this.fileUploaded) return;
     const formData = new FormData();
-    formData.append('poNumber', this.inventoryForm.get('poNumber')?.value);
-    formData.append('grNumber', this.inventoryForm.get('grNumber')?.value);
-    formData.append('remark', this.inventoryForm.get('remark')?.value);
     formData.append('files', this.fileUploaded);
-
-    try {
-      this.sparesService.uploadInventory(formData).toPromise();
-      alert('File uploaded successfully.');
-      this.onReset();
-    } catch (error) {
-      console.error('File upload failed:', error);
-      alert('File upload failed. Please try again.');
-    }
+    formData.append('Remark', this.inventoryForm.get('remark')?.value);
+  
+    this.sparesService.uploadInventory(formData).subscribe({
+      next: () => {
+        alert('File uploaded successfully.');
+        this.onReset();
+      },
+      error: (err) => {
+        console.error('File upload failed:', err);
+        alert('File upload failed. Please try again.');
+      }
+    });
+  
   }
+  
 }

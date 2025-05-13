@@ -55,10 +55,9 @@
       <div>
         <label class="text-400 block">Currency</label>
         <select formControlName="CurrencyID" class="textbox-180 text-400">
-          <option value="">Select</option>
-          <option value=1>USD</option>
-          <option value=2>INR</option>
-          <!-- Add more as needed -->
+          <option *ngFor="let currency of currencyList " [value]="currency.ID">
+            {{ currency.Code }}
+          </option>
         </select>
       </div>
 
@@ -82,15 +81,15 @@
           </label> -->
 
           <!-- Add Vendor Button -->
-          <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="addItem()">
+          <!-- <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="addItem()">
             + Add Vendor
-          </button>
-          <button *ngIf="items.length > 1" type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="removeItem(i)">
+          </button> -->
+          <!-- <button *ngIf="items.length > 1" type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="removeItem(i)">
             - Remove Vendor
           </button>
-          <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4" (click)="saveVendors()">
+          <button type="button" class="btn-cancel textbox-150 w-[100px] mb-4 whitespace-nowrap" (click)="saveVendors()">
             + Save Vendor
-          </button>
+          </button> -->
         </div>
       </div>
     </div>

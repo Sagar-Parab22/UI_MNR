@@ -99,6 +99,7 @@ export class SparesService {
   
 
   uploadInventory(formData: FormData) {
+    debugger
     return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOADINVENTORY}`, formData);
   }
 
@@ -168,6 +169,12 @@ export class SparesService {
     API_URLS.INVENTORY_MAPPING.UPDATE_STOCK_UPLOAD,
     body
   );
+  }
+
+  getCurrencyList(): Observable<any[]> {
+    debugger
+    const headers = { 'CurrencyID': '0' }; 
+    return this.http.get<any[]>(API_URLS.CURRENCY.CURRENCY, { headers });
   }
 
 }

@@ -15,40 +15,10 @@
 
   <!-- Reactive Form Body -->
   <form [formGroup]="inventoryForm">
-    <div class="flex flex-row">
-      <div class="w-[25%]">
-        <label class="text-400 block">PO Number</label>
-        <input
-          type="text"
-          class="textbox-180 text-400"
-          formControlName="poNumber"
-        />
-      </div>
-      <div class="w-[25%]">
-        <label class="text-400 block">GR Number</label>
-        <input
-          type="text"
-          class="textbox-180 text-400"
-          formControlName="grNumber"
-        />
-      </div>
-      <div class="w-[25%]">
-        <label class="flex items-center gap-1 text-400 block">
-          Download a Template
-        </label>
-        <button
-          type="button"
-          class="bg-bg-grey text-400 px-4 py-1 textbox-150 hover:bg-gray-400"
-        >
-          Download
-        </button>
-      </div>
-    </div>
 
-    <!-- File and Remark -->
     <div class="flex flex-row gap-2 mt-2">
       <div class="flex-1">
-        <label class="block text-400 w-[25%]">Select File</label>
+        <label class="block text-400 w-[25%] mb-0">Select File</label>
         <div class="flex items-center gap-2">
           <input
             type="text"
@@ -83,6 +53,39 @@
         </div>
       </div>
     </div>
+
+    <div class="flex flex-row">
+      <!-- <div class="w-[25%]">
+        <label class="text-400 block">PO Number</label>
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="poNumber"
+        />
+      </div>
+      <div class="w-[25%]">
+        <label class="text-400 block">GR Number</label>
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="grNumber"
+        />
+      </div> -->
+      <div class="w-[25%]">
+        <label class="flex items-center gap-1 text-400 block">
+          Download a Template
+        </label>
+        <button
+          type="button"
+          class="bg-bg-grey text-400 px-4 py-1 textbox-150 hover:bg-gray-400"
+        >
+          Download
+        </button>
+      </div>
+    </div>
+
+    <!-- File and Remark -->
+    
 
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4 mt-4"
