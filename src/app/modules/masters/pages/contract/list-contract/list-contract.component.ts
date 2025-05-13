@@ -49,14 +49,14 @@ export class ListContractComponent {
     this.maerskForm = this.fb.group(
       {
         search: [''],
-        contractType: ['All'],
+        contractType: ['repair'],
         contractValidFrom: ['', Validators.required],
         contractValidTill: ['', Validators.required],
         recordsPerPage: [10],
       },
-      { validators: this.dateTimeRangeValidator } // Apply custom validator on the entire form group
+      { validators: this.dateTimeRangeValidator }
     );
-    this.getContract();
+    this.contractData$ = this.masterService.getRepairList();
   }
 
   // Custom validator to ensure end date is after start date
@@ -92,6 +92,18 @@ export class ListContractComponent {
     );
     if (confirmDelete) {
       //this.rows = this.rows.filter((r) => r !== row);
+    }
+  }
+  
+  getContractList(event: any) {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+
+    if (selectedValue === 'repair') {
+      this.contractData$ = this.masterService.getRepairList();
+    } else if (selectedValue === 'part') {
+      this.contractData$ = this.masterService.getPartList();
+    } else if (selectedValue === 'hour') {
+      this.contractData$ = this.masterService.getHourList();
     }
   }
 

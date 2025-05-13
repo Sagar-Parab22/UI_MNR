@@ -22,12 +22,12 @@
           <label class="text-400 mb-0">Contract Type</label>
           <select
             class="textbox-150 text-400 mb-0"
-            formControlName="contractType"
+            formControlName="contractType" (change)="getContractList($event)"
           >
-            <option>All</option>
-            <option>Repair Code</option>
-            <option>Parts Contract</option>
-            <option>Hours Contract</option>
+            <!-- <option>All</option> -->
+            <option default value="repair">Repair Code</option>
+            <option value="part">Parts Contract</option>
+            <option value="hour">Hours Contract</option>
           </select>
         </div>
       </div>
@@ -37,7 +37,7 @@
         <button
           type="button"
           class="h-6 btn-add px-2 py-1 text-400 mb-0"
-          (click)="contractType('repair')"
+            (click)="contractType('repair')"
         >
           + Repair Code Contract
         </button>

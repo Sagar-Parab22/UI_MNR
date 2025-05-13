@@ -142,6 +142,8 @@ export const API_URLS = {
   },
   CONTRACT: {
     REPAIR_CONTRACT_LIST: 'RepairContract',
+    PART_CONTRACT_LIST: 'PartCode/GetPartList',
+    HOUR_CONTRACT_LIST: 'HourCode/HrList',
     REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',
     PART_CONTRACT: 'PartCode/UpdatePartContract',
     HOUR_CONTRACT: 'HourCode/UpdateHourContract',
@@ -184,12 +186,14 @@ INVENTORY_CREDIT : {
   // SparePart/inventory
   
   INVENTORY_MAPPING : {
-  SITE_LIST: 'SparePart/site',
-  OPERATOR_LIST: 'SparePart/operator', 
-  PART_CODE_LIST: 'SparePart/partno',
-  GAS_TYPE_LIST: 'SparePart/GetGASType',
-  LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
-  INVENTORY_MAPPING:'SparePart/inventory'
-  },  
+    SITE_LIST: 'SparePart/site',
+    OPERATOR_LIST: 'SparePart/operator', 
+    PART_CODE_LIST: 'SparePart/partno',
+    GAS_TYPE_LIST: 'SparePart/GetGASType',
+    STOCK_LIST: 'SparePart/stock',
+    LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
+    INVENTORY_MAPPING:'SparePart/inventory',
+    UPDATE_STOCK_UPLOAD:'SparePart/inventory'
+    },  
 
 }

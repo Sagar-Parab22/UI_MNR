@@ -4,12 +4,14 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { TableColumnSort } from '../../../../models/table-col-sort';
 import { MastersService } from '../../../../services/masters.service';
 import { LIST_COMPONENT_COLUMNS } from '../../../../table-configs/list-component.columns';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { ComponentResponse } from '../../../../models/component-code/list-component.interface';
 
 @Component({
   selector: 'app-list-component',
@@ -71,7 +73,6 @@ export class ListComponentComponent {
   }
 
   editRow(row: any): void {
-    console.log('Editing row:', row);
     this.router.navigate(['masters/component/add-component'], {
       queryParams: { id: row.ID }
     });
@@ -106,6 +107,15 @@ export class ListComponentComponent {
   //       }
   //     });
   // }
+
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get('status')?.setValue(selectedValue);
+    this.getComponent();
+  }
+
+
+
 
   promptDelete(row: any): void {
     this.pendingDeleteCode = row.currencyCode; // adjust if key is different
@@ -142,7 +152,18 @@ export class ListComponentComponent {
   
 
   getComponent() {
-    this.componentData$ = this.masterService.viewComponent();
+    const status = this.searchForm.get('status')?.value;
+    this.componentData$ = this.masterService.viewComponent().pipe(
+      map((components: ComponentResponse[]) => {
+        if (status === 'Active') {
+          return components.filter(comp => comp.IsActive);
+        } else if (status === 'Inactive') {
+          return components.filter(comp => !comp.IsActive);
+        }
+        return components;
+      })
+    );
+    console.log(this.componentData$);
   }
 
   private listenToFormChanges(): void {

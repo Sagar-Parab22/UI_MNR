@@ -108,6 +108,10 @@ export class PartsContractComponent {
     this.location.back();
   }
 
+  cancel(): void {
+    this.location.back();
+  }
+
   triggerFileInput(): void {
     this.fileInput.nativeElement.click();
   }
@@ -140,33 +144,7 @@ export class PartsContractComponent {
       this.isSubmitting = true;
       this.errorMessage = null;
 
-      // Get form values
-      const formValues = this.partForm.value;
-      console.log('Form Values:', formValues);
-
-      // Create the payload matching backend expectations
-      const payload = {
-        objPartContract: {
-          ContractCode: formValues.ContractCode || '',
-          ContractName: formValues.ContractName || '',
-          OperatorId: formValues.OperatorId || '',
-          ValidFrom: formValues.ValidFrom || '',
-          ValidUntil: formValues.ValidUntil || '',
-          ContractCodeId: formValues.ContractCodeId || '',
-          SiteID: formValues.SiteID || '',
-          CrtByTokenID: Number(formValues.CrtByTokenID) || 0
-        }
-      };
-
-      // Log the complete payload
-      console.log('Complete Payload:', payload);
-
-      // Create FormData for file upload
-      const formData = new FormData();
-      formData.append('objPartContract', JSON.stringify(payload.objPartContract));
-      formData.append('files', this.fileUploaded);
-
-      this.masterService.addPartsContract(formData, this.fileUploaded)
+      this.masterService.addPartsContract(this.partForm.value, this.fileUploaded)
         .pipe(
           finalize(() => this.isSubmitting = false)
         )

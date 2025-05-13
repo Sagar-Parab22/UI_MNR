@@ -28,8 +28,6 @@ export class StaffViewComponent {
     this.master.viewStaffById(this.staffId).subscribe(
       (data: any) => {
         this.staffData = data[0];
-        console.log( this.staffData);
-        
       },
       (error: any) => {
         console.error('Error fetching component data:', error);

@@ -144,14 +144,17 @@
     <button type="button" class="btn-cancel" (click)="onReset()" [disabled]="isSubmitting">
       Reset
     </button>
+    <div class="flex gap-2">
+      <button class="btn-cancel" type="button" (click)="cancel()">Cancel</button>
+
     <button
       type="button"
       class="btn-add"
       (click)="onSubmit()"
       [disabled]="partForm.invalid || !isFileSelected || isSubmitting"
     >
-      <span *ngIf="isSubmitting">Uploading...</span>
-      <span *ngIf="!isSubmitting">Upload</span>
+      <span *ngIf="!isSubmitting">Submit</span>
     </button>
+    </div>
   </div>
 </form>

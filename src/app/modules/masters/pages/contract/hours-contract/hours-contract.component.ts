@@ -90,6 +90,10 @@ export class HoursContractComponent {
     this.fileInput.nativeElement.click();
   }
 
+  cancel(): void {
+    this.location.back();
+  }
+
   handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {

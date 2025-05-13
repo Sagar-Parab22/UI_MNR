@@ -28,8 +28,6 @@ export class CodeCostViewComponent {
     this.master.viewCodeCostById(this.codeCostId).subscribe(
       (data: any) => {
         this.codeCostData = data[0];
-        console.log( this.codeCostData);
-        
       },
       (error: any) => {
         console.error('Error fetching component data:', error);

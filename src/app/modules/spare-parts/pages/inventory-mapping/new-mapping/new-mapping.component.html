@@ -119,11 +119,11 @@
           <select 
             id="inventaire"
             class="textbox-180 text-400 w-full" 
-            formControlName="inventaire"
+            formControlName="inventory"
             aria-label="Select inventory">
             <option value="">Select Inventory</option>
-            <option *ngFor="let inventory of inventories" [value]="inventory.value">
-              {{ inventory.value }}
+            <option *ngFor="let inventory of inventoryList" [value]="inventory.id">
+              {{ inventory.stockName }}
             </option>
           </select>
         </div>

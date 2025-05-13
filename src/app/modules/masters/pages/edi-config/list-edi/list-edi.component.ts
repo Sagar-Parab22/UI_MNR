@@ -58,7 +58,9 @@ export class ListEdiComponent implements OnInit {
   }
 
   editRow(row: EdiResponse): void {
-    this.router.navigate(['masters/edi-configuration/edit'], { state: { row } });
+    this.router.navigate(['masters/edi-configuration/edit'], { 
+      queryParams: { id: row.ID }
+     });
   }
 
   deleteRow(row: EdiResponse): void {

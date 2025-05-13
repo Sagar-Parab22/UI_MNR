@@ -13,6 +13,7 @@ import { VendorListComponent } from '../vendor-list/vendor-list.component';
 import { MastersService } from '../../../masters/services/masters.service';
 import { InventoryService } from '../../services/inventory.service';
 import { VendorData } from '../../models/inventoryData/inventory.interface';
+import { SparesService } from '../../services/spares.service';
 
 interface VendorFormItem {
   Vendor: string;
@@ -36,9 +37,11 @@ export class AddVendorComponent implements OnInit {
   formArrayForm: FormGroup;
   currencies: any[] = [];
   isSubmitting = false;
+  currencyList: any[] = [];
 
   private readonly masterService = inject(MastersService);
   private readonly inventoryService = inject(InventoryService);
+  SparesService = inject(SparesService)
   @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
 
   constructor(
@@ -60,8 +63,9 @@ export class AddVendorComponent implements OnInit {
   private loadCurrencies(): void {
     this.masterService.viewCurrency().subscribe({
       next: (response: any) => {
-        this.currencies = response;
-        console.log('Currencies loaded:', this.currencies);
+        debugger
+        this.currencyList = response;
+        console.log('Currencies loaded:', this.currencyList);
       },
       error: (error: any) => {
         console.error('Error loading currencies:', error);
@@ -100,6 +104,20 @@ export class AddVendorComponent implements OnInit {
     this.inventoryService.setVendorsData(this.formArrayForm.value.items);
     this.vendorsUpdated.emit(this.formArrayForm.value.items); // 
   }
+
+  // getCurrency(): void {
+  //   this.SparesService.getCurrencyList().subscribe({
+  //     next: (data: any[]) => {
+  //       debugger
+  //       this.currencyList = data;
+  //       console.log('Gas types loaded:', this.currencyList);
+  //     },
+  //     error: (error) => {
+  //       console.error('Error fetching gas type list:', error);
+  //     }
+  //   });
+  // }
+
   
   private markFormGroupTouched(formGroup: FormGroup | FormArray): void {
     Object.keys(formGroup.controls).forEach(key => {

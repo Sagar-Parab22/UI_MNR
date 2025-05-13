@@ -11,7 +11,7 @@ import {
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { EdiResponse } from '../../../models/edi/edi.interface';
 import { MastersService } from '../../../services/masters.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 import { finalize, takeUntil } from 'rxjs/operators';
 import { pipe, Subject } from 'rxjs';
@@ -31,6 +31,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   frequencyOptions: any[] = [];
   private destroy$ = new Subject<void>();
   emailRecipients: string[] = [];
+  ediID: string;
+  operationType: string;
+  ediData: any;
 
   communicationVisibility = {
     ftpPath: false,
@@ -45,9 +48,41 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private sharedService = inject(SharedDataService);
   private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
 
   constructor() {
     this.initializeForm();
+  }
+
+  ngOnInit(): void {
+    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+
+    this.route.queryParams.subscribe(params => {
+      this.ediID = params['id'];
+      if(Number(this.ediID) > 0 ){
+        this.operationType = 'Edit';
+        
+        this.masterService.getedi(this.ediID).subscribe(
+          (data: any) => {
+            this.ediData = data[0];
+            this.operatorForm.patchValue(data[0]);
+            console.log(this.ediData);
+          },
+          (error) => {
+            console.error('Error fetching component data:', error);
+          }
+        );
+      }
+      else{
+        this.operationType = 'Add';
+      }
+    });
+
+
+    this.getEdi();
+    this.getCommunicationType();
+    this.getLoadFrequency();
+    this.onCommunicationTypeChange();
   }
 
   get emailRecipientsFormArray(): FormArray {
@@ -132,8 +167,8 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     });
   }
 
-  onCommunicationTypeChange(event: Event): void {
-    const selectedOption = (event.target as HTMLSelectElement).value;
+  onCommunicationTypeChange(event?: Event): void {
+    const selectedOption = event ? (event.target as HTMLSelectElement).value : this.operatorForm.get('CommunicationID')?.value;
     this.communicationVisibility = {
       ftpPath: false,
       sftpKeyPath: false,
@@ -162,12 +197,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
         this.communicationVisibility.sftpHost = true;
         break;
     }
-  }
-
-  ngOnInit(): void {
-    this.getEdi();
-    this.getCommunicationType();
-    this.getLoadFrequency();
   }
 
   ngOnDestroy(): void {
@@ -293,7 +322,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
 
     // Format the data according to the backend requirements
     const formData = {
-      ID: 0,
+      ID: this.ediID,
       SiteID: 4,
       OperatorID: 101,
       Frequency: this.operatorForm.get('Frequency')?.value || '',

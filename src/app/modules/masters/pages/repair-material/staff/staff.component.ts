@@ -64,7 +64,6 @@ export class StaffComponent {
           (data: any) => {
             this.staffData = data[0];
             this.repairStaffForm.patchValue(data[0]);
-            console.log(this.staffData);
           },
           (error) => {
             console.error('Error fetching component data:', error);
@@ -117,12 +116,9 @@ export class StaffComponent {
     }
 
     this.isSubmitting = true;
-
-    console.log('Form Data:', this.repairStaffForm.value);
     if(this.operationType == 'Add'){
     this.masterService.addStaff(this.repairStaffForm.value).subscribe({
       next: (response) => {
-        console.log('Component added successfully:', response);
         this.sharedService.triggerRefresh();
         this.isSubmitting = false;
         this.repairStaffForm.reset();
@@ -138,8 +134,6 @@ export class StaffComponent {
     else{
       this.masterService.updateStaff( this.repairStaffForm.value).subscribe({
         next: (response) => {
-          
-          console.log('Component updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.repairStaffForm.reset();

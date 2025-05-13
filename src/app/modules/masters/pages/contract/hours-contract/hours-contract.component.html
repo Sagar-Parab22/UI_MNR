@@ -136,13 +136,16 @@
     <button type="button" class="btn-cancel" (click)="hourForm.reset()">
       Reset
     </button>
+    <div class="flex gap-2">
+      <button class="btn-cancel" type="button" (click)="cancel()">Cancel</button>
     <button
       type="button"
       class="btn-add"
       (click)="onSubmit()"
       [disabled]="hourForm.invalid || !isFileSelected"
     >
-      Upload
+      Submit
     </button>
+    </div>
   </div>
 </form>

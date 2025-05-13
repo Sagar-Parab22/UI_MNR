@@ -37,8 +37,8 @@ interface PartCode {
 }
 
 interface Inventory {
-  code: string;
-  value: string;
+  stockName: string;
+  id: string;
 }
 
 @Component({
@@ -56,17 +56,10 @@ export class NewMappingComponent implements OnInit {
   siteList: Site[] = [];
   operatorList: Operator[] = [];
   partCodeList: PartCode[] = [];
+  inventoryList: Inventory[] = [];
+  ID: number;
 
-  inventories: Inventory[] = [{ code: '89900', value: '89900/565675567877' }];
-
-  tableData: PartData[] = [{
-    partCode: '565675567877',
-    cedexCode: '89900',
-    vendor: 'ARC',
-    buyingPrice: 10,
-    closingQuality: 10,
-    currency: 'USD/US Dollars'
-  }];
+  tableData: any[] ; 
 
   constructor(private fb: FormBuilder) { }
 
@@ -76,6 +69,7 @@ export class NewMappingComponent implements OnInit {
     this.getSiteList();
     this.getOperatorList();
     this.getpartcodeList();
+    this.getInventory();
   }
 
   toggleForm(): void {
@@ -115,6 +109,17 @@ export class NewMappingComponent implements OnInit {
     });
   }
 
+  getInventory(): void {
+    this.SparesService.getInventory().subscribe({
+      next: (data: Inventory[]) => {
+        this.inventoryList = data;
+      },
+      error: (error) => {
+        console.error('Error fetching site list:', error);
+      }
+    });
+  }
+
   get isPanelOpen(): boolean {
     return this.showForm;
   }
@@ -127,7 +132,7 @@ export class NewMappingComponent implements OnInit {
       partDescription: [''],
       partPrice: [0],
       partCurrency: [''],
-      inventaire: ['', Validators.required]
+      inventory: ['', Validators.required]
     });
   }
 
@@ -145,14 +150,16 @@ export class NewMappingComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (this.mappingForm.valid) {
-      const formValue = this.mappingForm.getRawValue();
-      console.log('Form submitted:', formValue);
-      // TODO: Implement service call
-      alert('Form submitted successfully!');
-    } else {
-      this.markFormGroupTouched(this.mappingForm);
-    }
+      this.SparesService.viewComponentById(this.ID).subscribe(
+      (data: any) => {
+        this.tableData = data[0];
+        this.mappingForm.patchValue(data[0]);
+        console.log(this.tableData);
+      },
+      (error) => {
+        console.error('Error fetching component data:', error);
+      }
+    );
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {

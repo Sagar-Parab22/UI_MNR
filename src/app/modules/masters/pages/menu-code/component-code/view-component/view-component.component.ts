@@ -21,6 +21,7 @@ export class ViewComponentComponent implements OnInit{
 
 
   ngOnInit(): void {
+    debugger
     this.route.queryParams.subscribe(params => {
       this.componentId = params['id'];
     });

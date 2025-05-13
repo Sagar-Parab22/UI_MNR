@@ -54,6 +54,7 @@ export class AddInventoryComponent implements OnInit {
       GasType: ['', Validators.required],
       MaxQuantity: [0],
       IsConsumable: [false],
+      stockInventory :[''],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
 
     });

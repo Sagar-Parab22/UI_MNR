@@ -131,7 +131,6 @@ export class RepairContractComponent {
         )
         .subscribe({
           next: (response) => {
-            console.log('Contract added successfully:', response);
             this.onReset();
             // TODO: Add success notification
           },
@@ -153,5 +152,9 @@ export class RepairContractComponent {
         this.markFormGroupTouched(control);
       }
     });
+  }
+
+  cancel(): void {
+    this.location.back();
   }
 }

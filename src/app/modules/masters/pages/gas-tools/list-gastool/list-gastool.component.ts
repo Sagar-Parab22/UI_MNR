@@ -3,7 +3,7 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../services/masters.service';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
 import { sortByColumn } from '../../../../../shared/utils/sort.utils';
 import { TableColumnSort } from '../../../models/table-col-sort';
@@ -133,14 +133,35 @@ export class ListGastoolComponent {
   }
 
 
-  getGasTools() {
-    this.gasToolsData$ = this.masterService.viewGasTools();
+  // getGasTools() {
+  //   this.gasToolsData$ = this.masterService.viewGasTools();
 
-  }
+  // }
 
    private listenToFormChanges(): void {
     this.filterForm.valueChanges.subscribe((values) => {
       console.log('Form changes:', values);
     });
+  }
+
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.filterForm.get('status')?.setValue(selectedValue);
+    this.getGasTools();
+  }
+
+
+  getGasTools() {
+    const status = this.filterForm.get('status')?.value;
+    this.gasToolsData$ = this.masterService.viewGasTools().pipe(
+      map(locations => {
+        if (status === 'Active') {
+          return locations.filter(loc => loc.IsActive === true);
+        } else if (status === 'Inactive') {
+          return locations.filter(loc => loc.IsActive === false);
+        }
+        return locations;
+      })
+    );
   }
 }
