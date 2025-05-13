@@ -36,7 +36,7 @@
 
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SparesService } from '../../../services/spares.service';
 
@@ -51,13 +51,14 @@ export class InventoryFileListComponent implements OnInit {
   rows: any[] = []; // Ensured rows is always an array
   editingIndex: number | null = null;
 
-  constructor(private sparesService: SparesService) {}
+  constructor(private sparesService: SparesService,private router: Router) {}
 
   ngOnInit(): void {
     this.loadInventoryListData();
   }
 
   loadInventoryListData(): void {
+    debugger
     this.sparesService.getInventoryList().subscribe(
       (data: any) => {
         // Ensure data is properly formatted as an array
@@ -75,5 +76,12 @@ export class InventoryFileListComponent implements OnInit {
         this.rows = [];
       }
     );
+  }
+
+  
+  handleLinkClick(row: any): void {
+    this.router.navigate(['/spares/inventory/po-view'], {
+      queryParams: { id: row }
+    });
   }
 }

@@ -98,9 +98,15 @@
         <td class="px-2 py-2">
           {{ row.grNumber }}
         </td>
-        <td class="px-2 py-2">
-          {{ row.fileName }}
+        <td class="border-r border-white px-2 py-2">
+          <a
+            class="text-blue-600 underline hover:text-blue-800 cursor-pointer"
+            (click)="handleLinkClick(row.id)"
+          >
+            {{ row.fileName }}
+          </a>
         </td>
+              
         <td class="px-2 py-2">
           {{ row.remark }}
         </td>

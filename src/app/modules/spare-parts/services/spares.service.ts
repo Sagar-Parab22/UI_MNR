@@ -111,6 +111,14 @@ export class SparesService {
     const headers = { 'ID': '0', 'IsApproval': 'true'}; 
     return this.http.get<any[]>(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, { headers });
   }
+  getInventoryListById(id?: string | number): Observable<any[]> {
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      headersObj['ID'] = id.toString();
+      headersObj['IsApproval'] = false.toString();
+    }
+    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, headersObj);
+  }
   getSiteList(): Observable<any[]> {
     const headers = { 'SiteID': '4' }; 
     return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.SITE_LIST, { headers });
