@@ -3,6 +3,9 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SparesService } from '../../../services/spares.service';
+import { switchMap, takeUntil, tap } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+
 
 interface PartData {
   partCode: string;
@@ -57,10 +60,11 @@ export class NewMappingComponent implements OnInit {
   operatorList: Operator[] = [];
   partCodeList: PartCode[] = [];
   inventoryList: Inventory[] = [];
+  selectedInventoryId: number | null = null;
   ID: number;
 
   tableData: any[] ; 
-
+  private destroy$ = new Subject<void>();
   constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
@@ -70,6 +74,7 @@ export class NewMappingComponent implements OnInit {
     this.getOperatorList();
     this.getpartcodeList();
     this.getInventory();
+    this.getStockDetails();
   }
 
   toggleForm(): void {
@@ -114,21 +119,50 @@ export class NewMappingComponent implements OnInit {
       next: (data: Inventory[]) => {
         this.inventoryList = data;
       },
-      error: (error) => {
-        console.error('Error fetching site list:', error);
+      error: (err) => {
+        console.error('Error fetching inventory list:', err);
       }
     });
   }
+  
 
+ getStockDetails(): void {
+   
+    this.mappingForm.get('inventory')!.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((selectedInventoryId: any) => {
+        debugger
+        const id = parseInt(selectedInventoryId, 10);
+  
+        if (!isNaN(id)) {
+          this.selectedInventoryId = id;
+  
+          this.SparesService.getStock(id)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+              next: (stock) => {
+                this.tableData = stock;
+              },
+              error: (err) => {
+                console.error('Error fetching stock data:', err);
+              }
+            });
+        } else {
+          this.tableData = [];
+        }
+      });
+  }
+  
+  
   get isPanelOpen(): boolean {
     return this.showForm;
   }
 
   private initForm(): void {
     this.mappingForm = this.fb.group({
-      site: ['', Validators.required],
-      operator: ['', Validators.required],
-      partCode: ['', Validators.required],
+      SiteId: ['', Validators.required],
+      OperatorId: ['', Validators.required],
+      Code: ['', Validators.required],
       partDescription: [''],
       partPrice: [0],
       partCurrency: [''],
@@ -150,7 +184,7 @@ export class NewMappingComponent implements OnInit {
   }
 
   onSubmit(): void {
-      this.SparesService.viewComponentById(this.ID).subscribe(
+      this.SparesService.updateInventoryMapping(this.mappingForm.value).subscribe(
       (data: any) => {
         this.tableData = data[0];
         this.mappingForm.patchValue(data[0]);
@@ -173,8 +207,8 @@ export class NewMappingComponent implements OnInit {
 
   resetForm(): void {
     this.mappingForm.reset({
-      site: '',
-      operator: '',
+      SiteId: '',
+      OperatorId: '',
       partCode: '',
       partDescription: '',
       partPrice: 0,

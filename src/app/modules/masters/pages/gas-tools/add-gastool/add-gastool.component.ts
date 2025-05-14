@@ -12,7 +12,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { GasTools } from '../../../models/gas-tools/add-gastools.interface';
 import { MastersService } from '../../../services/masters.service';
 import { SharedDataService } from '../../../../../shared/service/shared-data.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { getAuditFields } from '../../../../../shared/utils/form.utils';
 
 @Component({
@@ -40,7 +40,7 @@ export class AddGastoolComponent {
   gasToolData:any;
 
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder , private router:Router) {}
 
   ngOnInit(): void {
 
@@ -149,6 +149,11 @@ export class AddGastoolComponent {
         },
       })
     }
+  }
+
+  onCancel(): void {
+    this.onReset();
+    this.router.navigate(['masters/gas-tools']);
   }
 
   // Reset form fields

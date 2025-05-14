@@ -10,7 +10,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { StaffListComponent } from './staff-list/staff-list.component';
 import { MastersService } from '../../../services/masters.service';
 import { getAuditFields } from '../../../../../shared/utils/form.utils';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 
 @Component({
@@ -36,7 +36,7 @@ export class StaffComponent {
   operationType: string;
   staffData:any;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder,private router:Router) {}
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
@@ -80,6 +80,11 @@ export class StaffComponent {
 
   toggleForm() {
     this.isPanelOpen = !this.isPanelOpen;
+  }
+
+  onCancel(): void {
+    this.repairStaffForm.reset({ IsActive: true});
+    this.router.navigate(['masters/repair-material']);
   }
 
   onReset() {

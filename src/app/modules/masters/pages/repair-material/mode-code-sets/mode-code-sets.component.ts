@@ -120,6 +120,11 @@ export class ModeCodeSetsComponent {
       })
     }
   }
+
+  onCancel(): void {
+    this.repairForm.reset({ IsActive: true});
+    this.router.navigate(['masters/repair-material']);
+  }
   onReset(): void {
     this.repairForm.reset({
       active: true,

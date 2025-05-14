@@ -32,7 +32,7 @@
           <select 
             id="site"
             class="textbox-180 text-400 w-full" 
-            formControlName="site"
+            formControlName="SiteId"
             aria-label="Select site">
             <option value="">Select Site</option>
             <option *ngFor="let site of siteList" [value]="site.value">
@@ -47,7 +47,7 @@
           <select 
             id="operator"
             class="textbox-180 text-400 w-full" 
-            formControlName="operator"
+            formControlName="OperatorId"
             aria-label="Select operator">
             <option value="">Select Operator</option>
             <option *ngFor="let operator of operatorList" [value]="operator.value">
@@ -65,7 +65,7 @@
           <select 
             id="partCode"
             class="textbox-180 text-400 w-full" 
-            formControlName="partCode"
+            formControlName="Code"
             aria-label="Select part code">
             <option value="">Select Part Code</option>
             <option *ngFor="let part of partCodeList" [value]="part.code">
@@ -120,6 +120,7 @@
             id="inventaire"
             class="textbox-180 text-400 w-full" 
             formControlName="inventory"
+            (change)="getStockDetails()"
             aria-label="Select inventory">
             <option value="">Select Inventory</option>
             <option *ngFor="let inventory of inventoryList" [value]="inventory.id">

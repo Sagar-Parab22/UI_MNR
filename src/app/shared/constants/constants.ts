@@ -174,6 +174,7 @@ SPAREPARTS_INVENTORY_FILES: {
 GETSTCOKINVENTORYFILE: 'uploadList',
 UPLOADINVENTORY: 'SparePart/UploadInventory',
 VIEWINVENTORY: 'SparePart/uploadList',
+STOCK_DETAIL:'SparePart/stock/StockId',
 },
 
 
@@ -196,7 +197,7 @@ INVENTORY_CREDIT : {
     STOCK_LIST: 'SparePart/stock',
     LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
     INVENTORY_MAPPING:'SparePart/inventory',
-    UPDATE_STOCK_UPLOAD:'SparePart/inventory',
+    UPDATE_STOCK_UPLOAD:'SparePart/UpdateInventoryMapping',
     STOCK_UPLOAD:'SparePart/InventoryStockUpload',
     },  
 

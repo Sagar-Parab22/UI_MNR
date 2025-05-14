@@ -10,7 +10,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { CodeCostListComponent } from './code-cost-list/code-cost-list.component';
 import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 import { MastersService } from '../../../services/masters.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { getAuditFields } from '../../../../../shared/utils/form.utils';
 
 @Component({
@@ -35,7 +35,7 @@ export class CodeCostComponent {
   operationType: string;
   codeCost:any;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder , private router:Router) {}
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
@@ -120,6 +120,11 @@ export class CodeCostComponent {
             },
           })
         }
+    }
+
+    onCancel(): void {
+      this.repairForm.reset({ IsActive: true});
+      this.router.navigate(['masters/repair-material']);
     }
 
   onReset(): void {

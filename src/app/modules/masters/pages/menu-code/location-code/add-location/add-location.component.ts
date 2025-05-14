@@ -152,6 +152,10 @@ export class AddLocationComponent {
     }
   }
 
+  onCancel(): void {
+    this.location.back();
+  }
+
   onReset(): void {
     this.locationForm.reset({ IsActive: 'yes' });
   }

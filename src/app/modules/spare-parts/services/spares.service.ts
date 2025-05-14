@@ -119,7 +119,13 @@ export class SparesService {
       ID: id.toString(),
       IsApproval: 'false'
     };
-    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, headersObj);
+    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.STOCK_DETAIL, headersObj);
+  }
+  getStock(id: string | number): Observable<any> {
+    const headersObj = {
+      StockId: id.toString(),
+    };
+    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.STOCK_DETAIL, headersObj);
   }
   getSiteList(): Observable<any[]> {
     const headers = { 'SiteID': '4' }; 

@@ -131,6 +131,10 @@ export class AddComponentComponent {
     }
   }
 
+  onCancel(): void {
+    this.componentForm.reset({ IsActive: true});
+    this.router.navigate(['masters/component/add-component']);
+  }
   onReset(): void {
     this.componentForm.reset({ IsActive: true});
   }
