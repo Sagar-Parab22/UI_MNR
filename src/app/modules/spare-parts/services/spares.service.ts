@@ -135,6 +135,15 @@ export class SparesService {
     const headers = { 'SiteID': '4' }; 
     return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.STOCK_LIST, { headers });
   }
+  getPartNoDetails(PartNo:string): Observable<any[]> {
+    debugger
+    let headersObj: { [key: string]: string } = {};
+    if (PartNo!== undefined && PartNo!== null) {
+      headersObj['PartNo'] = PartNo;
+    }
+    return this.baseApiService.getWithHeaders<any[]>(API_URLS.INVENTORY_MAPPING.PART_NO_DETAILS, headersObj);
+    
+  }
 
   getOperatorList(): Observable<any[]> {
     const headers = { 'SiteID': '4' }; 

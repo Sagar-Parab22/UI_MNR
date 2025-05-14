@@ -66,6 +66,7 @@
             id="partCode"
             class="textbox-180 text-400 w-full" 
             formControlName="Code"
+            (change)="getPartNoDetails()"
             aria-label="Select part code">
             <option value="">Select Part Code</option>
             <option *ngFor="let part of partCodeList" [value]="part.code">
@@ -81,7 +82,7 @@
             type="text" 
             id="partDescription"
             class="textbox-180 text-400 w-full" 
-            formControlName="partDescription"
+            formControlName="Name"
             readonly 
             aria-label="Part description" />
         </div>
@@ -93,7 +94,7 @@
             type="text" 
             id="partPrice"
             class="textbox-180 text-400 w-full" 
-            formControlName="partPrice"
+            formControlName="SellingPrice"
             readonly 
             aria-label="Part price" />
         </div>
@@ -105,7 +106,7 @@
             type="text" 
             id="partCurrency"
             class="textbox-180 text-400 w-full" 
-            formControlName="partCurrency"
+            formControlName="Currency"
             readonly 
             aria-label="Part currency" />
         </div>

@@ -195,11 +195,12 @@ INVENTORY_CREDIT : {
     OPERATOR_LIST: 'SparePart/operator', 
     PART_CODE_LIST: 'SparePart/partno',
     GAS_TYPE_LIST: 'SparePart/GetGASType',
+    PART_NO_DETAILS: 'SparePart/PartNoDetails',
     STOCK_LIST: 'SparePart/stock',
     LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
     INVENTORY_MAPPING:'SparePart/inventory',
     UPDATE_STOCK_UPLOAD:'SparePart/UpdateInventoryMapping',
     STOCK_UPLOAD:'SparePart/InventoryStockUpload',
-    },  
+    }, 
 
 }
