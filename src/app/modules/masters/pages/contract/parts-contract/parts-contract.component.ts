@@ -150,20 +150,19 @@ export class PartsContractComponent {
       this.isSubmitting = true;
       this.errorMessage = null;
 
-      const formData = {
-        objPartContract: {
-          ContractCode: this.partForm.get('ContractCode')?.value?.trim(),
-          ContractName: this.partForm.get('ContractName')?.value?.trim(),
-          OperatorId: this.partForm.get('OperatorId')?.value,
-          ValidFrom: this.partForm.get('ValidFrom')?.value,
-          ValidUntil: this.partForm.get('ValidUntil')?.value,
-          ContractCodeId: this.partForm.get('ContractCodeId')?.value,
-          SiteID: this.partForm.get('SiteID')?.value,
-          CrtByTokenID: this.partForm.get('CrtByTokenID')?.value
-        }
-      };
-
-      this.masterService.addPartsContract(formData, this.fileUploaded)
+      // const formData = {
+      //   objPartContract: {
+      //     ContractCode: this.partForm.get('ContractCode')?.value?.trim(),
+      //     ContractName: this.partForm.get('ContractName')?.value?.trim(),
+      //     OperatorId: this.partForm.get('OperatorId')?.value,
+      //     ValidFrom: this.partForm.get('ValidFrom')?.value,
+      //     ValidUntil: this.partForm.get('ValidUntil')?.value,
+      //     ContractCodeId: this.partForm.get('ContractCodeId')?.value,
+      //     SiteID: this.partForm.get('SiteID')?.value,
+      //     CrtByTokenID: this.partForm.get('CrtByTokenID')?.value
+      //   }
+      // };
+      this.masterService.addPartsContract(this.partForm.value, this.fileUploaded)
         .pipe(
           finalize(() => this.isSubmitting = false)
         )

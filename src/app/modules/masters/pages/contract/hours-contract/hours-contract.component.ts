@@ -28,23 +28,11 @@ export class HoursContractComponent {
 
   constructor(private location: Location, private fb: FormBuilder) {}
 
-  contractCodeList=[
-    {
-      contractCode: 'AUD1',
-      contractName: 'Contract 1',
-    },
-    {
-      contractCode: 'AUD2',
-      contractName: 'Contract 2',
-    },
-    {
-      contractCode: 'AUD3',
-      contractName: 'Contract 3',
-    },
-  ]
+  contractCodeList: any[] = [];
 
   ngOnInit(): void {
     this.initForm();
+    this.getContractCodeList();
   }
 
   initForm(): void {
@@ -84,6 +72,13 @@ export class HoursContractComponent {
   goBack(event: Event): void {
     event.preventDefault();
     this.location.back();
+  }
+
+  getContractCodeList(): void {
+    this.masterService.getContractCodeListById().subscribe((response) => {
+      console.log(response);
+      this.contractCodeList = response;
+    });
   }
 
   triggerFileInput(): void {

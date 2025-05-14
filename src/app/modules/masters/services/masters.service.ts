@@ -128,7 +128,7 @@ export class MastersService {
   }
 
   getCurrencyLists() {
-     ;
+    ;
     this.baseApiService.getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
       CurrencyID: '0'
     }).subscribe((response: any) => {
@@ -285,14 +285,14 @@ export class MastersService {
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj['LocationCodeID'] = encodedId;
-    } 
+    }
 
     return this.baseApiService.deleteWithHeaders<LocationResponse[]>(
       API_URLS.LOC_CODE.LOCATION,
       headersObj
     );
   }
-  
+
 
   viewComponent(): Observable<ComponentResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.COMPO_CODE.LIST_COMPONENTS, {
@@ -357,22 +357,22 @@ export class MastersService {
   //   });
   // }
 
-// ... existing code ...
-getedi(id?: string): Observable<EdiResponse[]> {
-  let headersObj: { [key: string]: string } = {};
-  headersObj["SiteID"] = "4";
-  headersObj["OperatorId"] = "1";
-  headersObj["EDITypeId"] = "1";
-  if (id) {
-    headersObj["ID"] = id;
-  }
+  // ... existing code ...
+  getedi(id?: string): Observable<EdiResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["OperatorId"] = "1";
+    headersObj["EDITypeId"] = "1";
+    if (id) {
+      headersObj["ID"] = id;
+    }
 
-  return this.baseApiService.getWithHeaders<EdiResponse[]>(
-    API_URLS.EDI_CONFIG.EDI_CONFIG,
-    headersObj
-  );
-}
-// ... existing code ...
+    return this.baseApiService.getWithHeaders<EdiResponse[]>(
+      API_URLS.EDI_CONFIG.EDI_CONFIG,
+      headersObj
+    );
+  }
+  // ... existing code ...
 
   getCommunicationType(): Observable<any[]> {
     return this.baseApiService.get(API_URLS.EDI_CONFIG.COMMUNICATION_TYPE);
@@ -422,7 +422,7 @@ getedi(id?: string): Observable<EdiResponse[]> {
   }
 
   getOperatorCodeList(): Observable<any[]> {
-    const headers = new HttpHeaders({ 
+    const headers = new HttpHeaders({
       'SiteID': '4'
     });
     return this.baseApiService.getHeaders(API_URLS.CONTRACT.OPERATOR_CODE_LIST, { headers });
@@ -442,19 +442,16 @@ getedi(id?: string): Observable<EdiResponse[]> {
     return this.baseApiService.getHeaders<any>(API_URLS.CONTRACT.PARTCONTRACT_CODE_LIST, { headers });
   }
 
-  addPartsContract(contractBody: any, file: any): Observable<ContractResponse> {
-
+  addPartsContract(contractBody: any, file: File): Observable<ContractResponse> {
     const formData = new FormData();
 
-    //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
-    formData.append('objPartContract', JSON.stringify(contractBody));
-    formData.append('files', file);
-
+    // Append individual form fields
     for (const key in contractBody) {
       if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
         formData.append(key, contractBody[key].toString());
       }
     }
+    formData.append('files', file);
 
     return this.baseApiService.postFile(
       API_URLS.CONTRACT.PART_CONTRACT,
@@ -465,20 +462,13 @@ getedi(id?: string): Observable<EdiResponse[]> {
   addHourContract(contractBody: any, file: any): Observable<HourContractUpdateRequest> {
 
     const formData = new FormData();
-    //const ObjCodeContract = contractBody;
-    console.log('contractBody', contractBody);
-    console.log('files', file);
-
-    //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
-    formData.append('objHRContract', JSON.stringify(contractBody));
-    formData.append('files', file);
 
     for (const key in contractBody) {
       if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
         formData.append(key, contractBody[key].toString());
       }
     }
-
+    formData.append('files', file);
 
     return this.baseApiService.postFile(
       API_URLS.CONTRACT.HOUR_CONTRACT, formData);
@@ -687,7 +677,7 @@ getedi(id?: string): Observable<EdiResponse[]> {
     let headersObj: { [key: string]: string } = {};
     headersObj["SiteID"] = "4";
     headersObj["CountryIdEnCode"] = "NA==";
-    
+
     return this.baseApiService.getWithHeaders<any[]>(
       API_URLS.CONTRACT.REPAIR_CONTRACT_LIST + '?Contract=0',
       headersObj
@@ -708,7 +698,7 @@ getedi(id?: string): Observable<EdiResponse[]> {
     let headersObj: { [key: string]: string } = {};
     headersObj["SiteID"] = "4";
     headersObj["Contract"] = "4";
-    return this.baseApiService.getWithHeaders<any[]>(  
+    return this.baseApiService.getWithHeaders<any[]>(
       API_URLS.CONTRACT.PART_CONTRACT_LIST,
       headersObj
     );

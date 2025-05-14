@@ -23,9 +23,9 @@
       <label class="text-400 block">Contract Code</label>
       <select class="textbox-180 w-[200px] text-400" formControlName="ContractCode">
         <option>All</option>
-        <option *ngFor="let item of contractCodeList" [value]="item.contractCode">{{item.contractName}}</option>
-        <!-- <option [value]="2">Contract 2</option>
-        <option [value]="3">Contract 3</option> -->
+        <option *ngFor="let item of contractCodeList" [value]="item.ID">
+          {{item.Code}}
+        </option>
       </select>
     </div>
     <div class="w-[50%]">
