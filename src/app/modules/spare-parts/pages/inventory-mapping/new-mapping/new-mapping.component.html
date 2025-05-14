@@ -65,7 +65,7 @@
           <select 
             id="partCode"
             class="textbox-180 text-400 w-full" 
-            formControlName="Code"
+            formControlName="PartNo"
             (change)="getPartNoDetails()"
             aria-label="Select part code">
             <option value="">Select Part Code</option>
@@ -120,7 +120,7 @@
           <select 
             id="inventaire"
             class="textbox-180 text-400 w-full" 
-            formControlName="inventory"
+            formControlName="StockId"
             (change)="getStockDetails()"
             aria-label="Select inventory">
             <option value="">Select Inventory</option>
@@ -146,11 +146,11 @@
           </thead>
           <tbody>
             <tr *ngFor="let row of tableData" class="border border-border-grey">
-              <td class="px-2 py-2">{{ row.partCode }}</td>
+              <td class="px-2 py-2">{{ row.partNo }}</td>
               <td class="px-2 py-2">{{ row.cedexCode }}</td>
               <td class="px-2 py-2">{{ row.vendor }}</td>
-              <td class="px-2 py-2">{{ row.buyingPrice }}</td>
-              <td class="px-2 py-2">{{ row.closingQuality }}</td>
+              <td class="px-2 py-2">{{ row.price }}</td>
+              <td class="px-2 py-2">{{ row.closingQuantity }}</td>
               <td class="px-2 py-2">{{ row.currency }}</td>
             </tr>
           </tbody>

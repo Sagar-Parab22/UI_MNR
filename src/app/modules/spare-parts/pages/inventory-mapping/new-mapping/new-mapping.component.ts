@@ -105,6 +105,7 @@ export class NewMappingComponent implements OnInit {
   }
 
   getpartcodeList(): void {
+    debugger
     this.SparesService.getPartCodeList().subscribe({
       next: (data: PartCode[]) => {
         this.partCodeList = data;
@@ -117,11 +118,11 @@ export class NewMappingComponent implements OnInit {
   }
 
   getPartNoDetails(): void {
-    this.mappingForm.get('Code')!.valueChanges
+    this.mappingForm.get('PartNo')!.valueChanges
       .pipe(takeUntil(this.destroy$))
-      .subscribe((code: string) => {
-        if (code && code.trim() !== '') {
-          this.SparesService.getPartNoDetails(code).subscribe({
+      .subscribe((PartNo: any) => {
+        if (PartNo && PartNo.trim() !== '') {
+          this.SparesService.getPartNoDetails(PartNo).subscribe({
             next: (data: PartCode[]) => {
               // this.partCodeList = data;
               this.mappingForm.patchValue({
@@ -154,16 +155,16 @@ export class NewMappingComponent implements OnInit {
   }  
 
  getStockDetails(): void {
-    this.mappingForm.get('inventory')!.valueChanges
+    this.mappingForm.get('StockId')!.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe((selectedInventoryId: any) => {
         debugger
-        const id = parseInt(selectedInventoryId, 10);
+        const StockId = parseInt(selectedInventoryId, 10);
   
-        if (!isNaN(id)) {
-          this.selectedInventoryId = id;
+        if (!isNaN(StockId)) {
+          this.selectedInventoryId = StockId;
   
-          this.SparesService.getStock(id)
+          this.SparesService.getStock(StockId)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
               next: (stock) => {
@@ -187,13 +188,14 @@ export class NewMappingComponent implements OnInit {
 
   private initForm(): void {
     this.mappingForm = this.fb.group({
+      ID: 0,
       SiteId: ['', Validators.required],
       OperatorId: ['', Validators.required],
-      Code: ['', Validators.required],
+      PartNo: ['', Validators.required],
       Name: [''],
       SellingPrice: [],
       Currency: [''],
-      inventory: ['', Validators.required]
+      StockId: ['']
     });
   }
 

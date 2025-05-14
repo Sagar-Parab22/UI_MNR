@@ -121,9 +121,9 @@ export class SparesService {
     };
     return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.STOCK_DETAIL, headersObj);
   }
-  getStock(id: string | number): Observable<any> {
+  getStock(StockId: string | number): Observable<any> {
     const headersObj = {
-      StockId: id.toString(),
+      StockId: StockId.toString(),
     };
     return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.STOCK_DETAIL, headersObj);
   }
@@ -190,7 +190,7 @@ export class SparesService {
 
   updateInventoryMapping(body: NewInventoryData): Observable<NewInventoryDataResponse> {
     debugger;
-  return this.baseApiService.put<typeof body, NewInventoryDataResponse>(
+  return this.baseApiService.post<typeof body, NewInventoryDataResponse>(
     API_URLS.INVENTORY_MAPPING.UPDATE_STOCK_UPLOAD,
     body
   );
