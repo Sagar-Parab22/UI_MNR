@@ -33,8 +33,8 @@ export class ViewContainerListComponent implements OnInit,OnDestroy {
   fetchEstimationList(): void {
     debugger; 
     this.estimateCreationService.getEstimationList().pipe(takeUntil(this.destroy$)).subscribe((data: any) => {
-      debugger;
       console.log(data);
+      this.containerList = data;
     });
   }
 

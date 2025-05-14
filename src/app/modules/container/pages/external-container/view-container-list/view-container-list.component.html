@@ -67,22 +67,22 @@
     <tbody>
       <tr *ngFor="let row of containerList" class="even:bg-[#DEFAFF]">
         <td class="px-4 py-2 text-text-blue cursor-pointer underline" (click)="handleLinkClick($event)">
-          {{ row.containerNo }}
+          {{ row.ContainerNo }}
         </td>
-        <td class="px-4 py-2">{{ row.operator }}</td>
-        <td class="px-4 py-2 text-center">{{ row.isoSizeType }}</td>
-        <td class="px-4 py-2">{{ row.estimationId }}</td>
+        <td class="px-4 py-2">{{ row.OperatorCodeName }}</td>
+        <td class="px-4 py-2 text-center">{{ row.ISOSzType }}</td>
+        <td class="px-4 py-2">{{ row.EstimateNo }}</td>
         <td class="px-4 py-2 text-center">
           <span
             [ngClass]="{
               'text-text-green': row.estimationStatus === 'Approved',
               'text-text-grey': row.estimationStatus === '-'
             }"
-            >{{ row.estimationStatus }}</span
+            >{{ row.EstimateStatus }}</span
           >
         </td>
-        <td class="px-4 py-2">{{ row.conditionCode }}</td>
-        <td class="px-4 py-2">{{ row.qualityCode }}</td>
+        <td class="px-4 py-2">{{ row.ConditionCode }}</td>
+        <td class="px-4 py-2">{{ row.QualityCode }}</td>
         <td class="px-4 py-2">
           <span
             [ngClass]="{

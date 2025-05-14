@@ -6,6 +6,40 @@ import { EstimateCreationService } from '../../../services/estimate_creation.ser
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { EstimateTransactionDto } from '../../../models/estimation-creation/estimation_creation.interface';
+import { ContainerService } from '../../../services/container.service';
+
+interface IsoSizeType {
+  Id: number;
+  ISOSzType: string;
+  OperatorSizeType: string;
+  IsRefCargo: string;
+}
+
+interface EstimateType {
+  Id: number;
+  Desc: string;
+}
+
+interface IsoSizeTypeList {
+  Id: number;
+  ISOSzType: string;
+  OperatorSizeType: string;
+  IsRefCargo: string;
+}
+
+interface QualityCode {
+  ID: number;
+  Name: string;
+  Code: string;
+}
+
+interface ConditionCode {
+  DMDamageId: number;
+  DMGCode: string;
+  DamageCode: string;
+}
+
+
 
 @Component({
   selector: 'app-add-container',
@@ -18,13 +52,23 @@ import { EstimateTransactionDto } from '../../../models/estimation-creation/esti
 export class AddContainerComponent implements OnInit, OnDestroy {
   containerForm!: FormGroup; // Using the definite assignment assertion
   yearOptions :string[] = [];
-  conditionCodeList: string[] = [];
-  qualityCodeList: string[] = [];
+  // conditionCodeList: string[] = [];
+  // qualityCodeList: string[] = [];
   operatorCodeList: string[] = [];
   containerSizeOptions: string[] = [];
   depotSizeOptions: string[] = [];
-  estimateTypeOptions: string[] = [];
   private destroy$ = new Subject<void>();
+
+  /////////////////// New Code ///////////////////
+  isoSizeTypeOptions: IsoSizeType[] = [];
+  estimateTypeOptions: EstimateType[] = [];
+  isoSizeList: IsoSizeTypeList[] = [];
+  qualityCodeList: QualityCode[] = [];
+  conditionCodeList: ConditionCode[] = [];
+  yearOfManufactureList: string[] = [];
+
+  private containerService = inject(ContainerService);
+  /////////////////// New Code ///////////////////
 
   constructor(
     private fb: FormBuilder,
@@ -35,13 +79,17 @@ export class AddContainerComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.initForm();
-    this.subscribeToConditionCode();
-    this.subscribeToQualityCode();
     this.subscribeToOperationCode();
     this.subscribeToManufacturerYears();
     this.subscribeToDepotSizeOptions();
-    this.subscribeToDepotSizeChanges();
-    this.subscribeToEstimateType();
+
+    /////////////////// New Code ///////////////////
+    // this.getIsoSizeType();
+    this.getQualityCode();
+    this.getConditionCode();
+    this.getYearOfManufacture();
+    this.getEstimateType();
+    /////////////////// New Code ///////////////////
   }
 
   ngOnDestroy(): void {
@@ -58,6 +106,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
       qualityCode: ['', Validators.required],
       conditionCode: ['', Validators.required],
       inflowDate: ['', Validators.required],
+      estimateType: ['', Validators.required],
       // cscPlateNumber: ['', Validators.pattern(/^[A-Z0-9-]+$/)],
       cscPlateNumber: [''],
       yearOfManufacture: ['', Validators.required],
@@ -154,36 +203,6 @@ export class AddContainerComponent implements OnInit, OnDestroy {
     return control ? control.invalid && control.touched : false;
   }
 
-  private subscribeToDepotSizeChanges(): void {
-    this.containerForm.get('depotSize')!.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(selectedDepotSize => {
-        if (selectedDepotSize) {
-          this.estimateCreationService.getISOSizeTypeByDepotSize(selectedDepotSize)
-            .pipe(takeUntil(this.destroy$))
-            .subscribe(data => {
-              this.containerSizeOptions = data.map((item: any) => item.ISOSzType);
-              this.containerForm.get('containerIsoSize')!.setValue('');
-            });
-        } else {
-          this.containerSizeOptions = [];
-          this.containerForm.get('containerIsoSize')!.setValue('');
-        }
-      });
-  }
-
-  private subscribeToConditionCode(): void {
-    this.estimateCreationService.getConditionCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.conditionCodeList = data.map((item: any) => item.DMGCode);
-    });
-  }
-
-  private subscribeToQualityCode(): void {
-    this.estimateCreationService.getQualityCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.qualityCodeList = data.map((item: any) => item.Code);
-    });
-  }
-
   private subscribeToOperationCode(): void {
     this.estimateCreationService.getOperationCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.operatorCodeList = data.map((item: any) => item.OperatorCodeName.split('/')[1]);
@@ -202,10 +221,69 @@ export class AddContainerComponent implements OnInit, OnDestroy {
     });
   }
 
-  private subscribeToEstimateType(): void {
-    this.estimateCreationService.getEstimateType().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.estimateTypeOptions = data.map((item: any) => item);
+  //////////////////////// New Code ////////////////////////
+
+  onOperatorCodeChange(event: Event): void {
+    const selectedOperatorCode = (event.target as HTMLSelectElement).value;
+
+    this.getIsoSizeType();
+  }
+
+  onDepotSizeChange(event: Event): void {
+    const selectedDepotSize = (event.target as HTMLSelectElement).value;
+    const isoSizeTypeOption = this.isoSizeTypeOptions.find(option => option.Id === Number(selectedDepotSize));
+    if (isoSizeTypeOption) {
+      this.getIsoSizeList(isoSizeTypeOption.OperatorSizeType);
+    }
+  }
+
+  getIsoSizeType(): void {
+    this.containerService.getIsoSizeType()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: IsoSizeType[]) => {
+          this.isoSizeTypeOptions = data;
+        },
+        error: (error) => {
+          console.error('Error fetching ISO Size Type:', error);
+        }
+      });
+  }
+
+  getEstimateType(): void {
+    this.containerService.getEstimateType().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.estimateTypeOptions = data;
     });
   }
 
+  getIsoSizeList(estimateType: string): void {
+    this.containerService.getIsoSizeList(estimateType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any[]) => {
+          this.isoSizeList = data;
+        },
+        error: (error) => {
+          console.error('Error fetching ISO Size List:', error);
+        }
+      });
+  }
+
+  getQualityCode(): void {
+    this.containerService.getQualityCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.qualityCodeList = data;
+    });
+  }
+
+  getConditionCode(): void {
+    this.containerService.getConditionCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.conditionCodeList = data;
+    });
+  }
+  
+  getYearOfManufacture(): void {
+    this.containerService.getManufacturerYears().pipe(takeUntil(this.destroy$)).subscribe(data => {
+      this.yearOfManufactureList = data;
+    });
+  }
 }

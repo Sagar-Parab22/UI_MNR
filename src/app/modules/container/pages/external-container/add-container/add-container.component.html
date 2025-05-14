@@ -17,7 +17,9 @@
     <!-- Row 1 -->
     <div>
       <label class="block text-400">Operator Code/Name</label>
-      <select formControlName="operatorCode" class="textbox-180 text-400">
+      <select formControlName="operatorCode" class="textbox-180 text-400"
+        (change)="onOperatorCodeChange($event)"
+      >
         <option value="">Select</option>
         <option *ngFor="let option of operatorCodeList" [value]="option">
           {{ option }}
@@ -25,6 +27,21 @@
       </select>
       <div
         *ngIf="isFieldInvalid('operatorCode')"
+        class="text-red-500 text-sm mt-1"
+      >
+        Required field
+      </div>
+    </div>
+    <div>
+      <label class="block text-400">Estimate Type</label>
+      <select formControlName="estimateType" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of estimateTypeOptions" [value]="option.Id">
+          {{ option.Desc }}
+        </option>
+      </select>
+      <div
+        *ngIf="isFieldInvalid('estimateType')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -40,10 +57,11 @@
     </div>
     <div>
       <label class="block text-400">Depot Size/Type</label>
-      <select formControlName="depotSize" class="textbox-180 text-400">
+      <select formControlName="depotSize" class="textbox-180 text-400"
+        (change)="onDepotSizeChange($event)">
         <option value="">Select</option>
-        <option *ngFor="let option of depotSizeOptions" [value]="option">
-          {{ option }}
+        <option *ngFor="let option of isoSizeTypeOptions" [value]="option.Id">
+          {{ option.OperatorSizeType }}
         </option>
       </select>
       <div
@@ -58,8 +76,8 @@
       <label class="block text-400">Container ISO Size/Type</label>
       <select formControlName="containerIsoSize" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of containerSizeOptions" [value]="option">
-          {{ option }}
+        <option *ngFor="let option of isoSizeList" [value]="option.Id">
+          {{ option.ISOSzType }}
         </option>
       </select>
       <div
@@ -75,8 +93,8 @@
       <label class="block text-400">Quality Code</label>
       <select formControlName="qualityCode" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of qualityCodeList" [value]="option">
-          {{ option }}
+        <option *ngFor="let option of qualityCodeList" [value]="option.ID">
+          {{ option.Name }}
         </option>
       </select>
       <div
@@ -90,8 +108,8 @@
       <label class="block text-400">Condition Code</label>
       <select formControlName="conditionCode" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of conditionCodeList" [value]="option">
-          {{ option }}
+        <option *ngFor="let option of conditionCodeList" [value]="option.DMDamageId">
+          {{ option.DamageCode }}
         </option>
       </select>
       <div
@@ -135,7 +153,7 @@
       <label class="block text-400">Year of Manufacture</label>
       <select formControlName="yearOfManufacture" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of yearOptions" [value]="option">
+        <option *ngFor="let option of yearOfManufactureList" [value]="option">
           {{ option }}
         </option>
       </select>
@@ -255,21 +273,7 @@
         Valid phone number required
       </div>
     </div>
-    <div>
-      <label class="block text-400">Estimate Type</label>
-      <select formControlName="estimateType" class="textbox-180 text-400">
-        <option value="">Select</option>
-        <option *ngFor="let option of containerSizeOptions" [value]="option">
-          {{ option }}
-        </option>
-      </select>
-      <div
-        *ngIf="isFieldInvalid('estimateType')"
-        class="text-red-500 text-sm mt-1"
-      >
-        Required field
-      </div>
-    </div>
+
   </form>
 
   <!-- Buttons -->
