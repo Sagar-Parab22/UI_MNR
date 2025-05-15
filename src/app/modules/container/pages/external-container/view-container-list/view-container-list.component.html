@@ -49,51 +49,13 @@
 
 <!-- Table -->
 <div class="overflow-auto">
-  <table
-    class="min-w-full text-400 mb-1 border border-border-grey border-collapse"
-  >
-    <thead class="bg-bg-grey text-center">
-      <tr>
-        <th class="px-4 py-2 border-r border-white">Container No.</th>
-        <th class="px-4 py-2 border-r border-white">Operator</th>
-        <th class="px-4 py-2 border-r border-white">Container ISO Size/Type</th>
-        <th class="px-4 py-2 border-r border-white">Estimation ID</th>
-        <th class="px-4 py-2 border-r border-white">Estimation Status</th>
-        <th class="px-4 py-2 border-r border-white">Condition Code</th>
-        <th class="px-4 py-2 border-r border-white">Quality Code</th>
-        <th class="px-4 py-2">WO/JO Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let row of containerList" class="even:bg-[#DEFAFF]">
-        <td class="px-4 py-2 text-text-blue cursor-pointer underline" (click)="handleLinkClick($event)">
-          {{ row.ContainerNo }}
-        </td>
-        <td class="px-4 py-2">{{ row.OperatorCodeName }}</td>
-        <td class="px-4 py-2 text-center">{{ row.ISOSzType }}</td>
-        <td class="px-4 py-2">{{ row.EstimateNo }}</td>
-        <td class="px-4 py-2 text-center">
-          <span
-            [ngClass]="{
-              'text-text-green': row.estimationStatus === 'Approved',
-              'text-text-grey': row.estimationStatus === '-'
-            }"
-            >{{ row.EstimateStatus }}</span
-          >
-        </td>
-        <td class="px-4 py-2">{{ row.ConditionCode }}</td>
-        <td class="px-4 py-2">{{ row.QualityCode }}</td>
-        <td class="px-4 py-2">
-          <span
-            [ngClass]="{
-              'text-text-red': row.wojoStatus === 'Pending',
-              'text-text-grey': row.wojoStatus === '-'
-            }"
-            >{{ row.wojoStatus }}</span
-          >
-        </td>
-      </tr>
-    </tbody>
-  </table>
 </div>
+
+
+<app-sortable-table
+[data$]="ContainerListData$"
+[columns]="columns"
+(linkClick)="handleLinkClick($event)"
+></app-sortable-table>
+
 <app-pagination></app-pagination>

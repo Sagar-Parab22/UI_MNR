@@ -52,6 +52,7 @@ export const API_URLS = {
     MANUFACTURER_YEARS: 'EstimateCreation/ManufactureYear',
     ISO_SIZE_TYPE: 'EstimateCreation/ISOSizeType',
     PENDING_ESTIMATES: 'EstimateCreation/PendingEstimates',
+    GET_BY_CONTAINER: 'EstimateCreation/ViewPendingEstimationDetail',
     ESTIMATES: 'estimate', //{estimateId}
     OPERATORS: 'operators',
     ESTIMATIONS: 'estimations', //{estimateId}/image,{estimateId}/damage-container-image

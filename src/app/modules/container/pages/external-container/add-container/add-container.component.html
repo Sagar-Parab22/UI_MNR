@@ -15,18 +15,18 @@
 
   <form [formGroup]="containerForm" class="grid grid-cols-4 gap-4 p-2">
     <!-- Row 1 -->
-    <div>
+     <div>
       <label class="block text-400">Operator Code/Name</label>
-      <select formControlName="operatorCode" class="textbox-180 text-400"
+      <select formControlName="OperatorId" class="textbox-180 text-400"
         (change)="onOperatorCodeChange($event)"
       >
         <option value="">Select</option>
-        <option *ngFor="let option of operatorCodeList" [value]="option">
-          {{ option }}
+        <option *ngFor="let option of operatorCodeList" [value]="option.Id  ">
+          {{ option.OperatorCodeName }}
         </option>
       </select>
       <div
-        *ngIf="isFieldInvalid('operatorCode')"
+        *ngIf="isFieldInvalid('OperatorId')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -34,14 +34,15 @@
     </div>
     <div>
       <label class="block text-400">Estimate Type</label>
-      <select formControlName="estimateType" class="textbox-180 text-400">
+      <select formControlName="EstimateType" class="textbox-180 text-400"
+      (change)="onEstimateTypeChange($event)">
         <option value="">Select</option>
         <option *ngFor="let option of estimateTypeOptions" [value]="option.Id">
-          {{ option.Desc }}
+          {{ option.Code }}
         </option>
       </select>
       <div
-        *ngIf="isFieldInvalid('estimateType')"
+        *ngIf="isFieldInvalid('EstimateType')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -51,13 +52,13 @@
       <label class="block text-400">Container Number/ID</label>
       <input
         type="text"
-        formControlName="containerNumber"
+        formControlName="ContainerNo"
         class="textbox-180 text-400"
       />
     </div>
     <div>
       <label class="block text-400">Depot Size/Type</label>
-      <select formControlName="depotSize" class="textbox-180 text-400"
+      <select formControlName="OPSSizeType" class="textbox-180 text-400"
         (change)="onDepotSizeChange($event)">
         <option value="">Select</option>
         <option *ngFor="let option of isoSizeTypeOptions" [value]="option.Id">
@@ -65,7 +66,7 @@
         </option>
       </select>
       <div
-        *ngIf="isFieldInvalid('depotSize')"
+        *ngIf="isFieldInvalid('OPSSizeType')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -74,14 +75,14 @@
 
     <div>
       <label class="block text-400">Container ISO Size/Type</label>
-      <select formControlName="containerIsoSize" class="textbox-180 text-400">
+      <select formControlName="SzTypeId" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of isoSizeList" [value]="option.Id">
           {{ option.ISOSzType }}
         </option>
       </select>
       <div
-        *ngIf="isFieldInvalid('containerIsoSize')"
+        *ngIf="isFieldInvalid('SzTypeId')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -91,14 +92,14 @@
     <!-- Row 2 -->
     <div>
       <label class="block text-400">Quality Code</label>
-      <select formControlName="qualityCode" class="textbox-180 text-400">
+      <select formControlName="QualityId" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of qualityCodeList" [value]="option.ID">
           {{ option.Name }}
         </option>
       </select>
       <div
-        *ngIf="isFieldInvalid('qualityCode')"
+        *ngIf="isFieldInvalid('QualityId')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -106,14 +107,14 @@
     </div>
     <div>
       <label class="block text-400">Condition Code</label>
-      <select formControlName="conditionCode" class="textbox-180 text-400">
+      <select formControlName="DamageId" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of conditionCodeList" [value]="option.DMDamageId">
           {{ option.DamageCode }}
         </option>
       </select>
       <div
-        *ngIf="isFieldInvalid('conditionCode')"
+        *ngIf="isFieldInvalid('DamageId')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -123,11 +124,11 @@
       <label class="block text-400">Physical Inflow Date & Time</label>
       <input
         type="date"
-        formControlName="inflowDate"
+        formControlName="PhysicalInFlw"
         class="textbox-180 text-400 text-text-grey"
       />
       <div
-        *ngIf="isFieldInvalid('inflowDate')"
+        *ngIf="isFieldInvalid('PhysicalInFlw')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -137,11 +138,11 @@
       <label class="block text-400">CSC Plate Number</label>
       <input
         type="text"
-        formControlName="cscPlateNumber"
+        formControlName="CSCPlateNo"
         class="textbox-180 text-400"
       />
       <div
-        *ngIf="isFieldInvalid('cscPlateNumber')"
+        *ngIf="isFieldInvalid('CSCPlateNo')"
         class="text-red-500 text-sm mt-1"
       >
         Invalid format
@@ -151,14 +152,14 @@
     <!-- Row 3 -->
     <div>
       <label class="block text-400">Year of Manufacture</label>
-      <select formControlName="yearOfManufacture" class="textbox-180 text-400">
+      <select formControlName="ManfMonthYr" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of yearOfManufactureList" [value]="option">
           {{ option }}
         </option>
       </select>
       <div
-        *ngIf="isFieldInvalid('yearOfManufacture')"
+        *ngIf="isFieldInvalid('ManfMonthYr')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -169,11 +170,11 @@
       <input
         type="number"
         min="0"
-        formControlName="containerPayload"
+        formControlName="ContPayLoad"
         class="textbox-180 text-400"
       />
       <div
-        *ngIf="isFieldInvalid('containerPayload')"
+        *ngIf="isFieldInvalid('ContPayLoad')"
         class="text-red-500 text-sm mt-1"
       >
         Valid number required
@@ -184,11 +185,11 @@
       <input
         type="number"
         min="0"
-        formControlName="containerTareWeight"
+        formControlName="ContTareWt"
         class="textbox-180 text-400"
       />
       <div
-        *ngIf="isFieldInvalid('containerTareWeight')"
+        *ngIf="isFieldInvalid('ContTareWt')"
         class="text-red-500 text-sm mt-1"
       >
         Valid number required
@@ -198,11 +199,11 @@
       <label class="block text-400">ACEP Number</label>
       <input
         type="text"
-        formControlName="acepNumber"
+        formControlName="ACEPNo"
         class="textbox-180 text-400"
       />
       <div
-        *ngIf="isFieldInvalid('acepNumber')"
+        *ngIf="isFieldInvalid('ACEPNo')"
         class="text-red-500 text-sm mt-1"
       >
         Invalid format
@@ -214,11 +215,11 @@
       <label class="block text-400">Transporter Name</label>
       <input
         type="text"
-        formControlName="transporterName"
+        formControlName="TranspName"
         class="textbox-180 text-400"
       />
       <div
-        *ngIf="isFieldInvalid('transporterName')"
+        *ngIf="isFieldInvalid('TranspName')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -228,7 +229,7 @@
       <label class="block text-400">Truck Number</label>
       <input
         type="text"
-        formControlName="truckNumber"
+        formControlName="TruckNo"
         class="textbox-180 text-400"
       />
     </div>
@@ -236,7 +237,7 @@
       <label class="block text-400">Driver Name</label>
       <input
         type="text"
-        formControlName="driverName"
+        formControlName="DriverName" 
         class="textbox-180 text-400"
       />
     </div>
@@ -244,11 +245,11 @@
       <label class="block text-400">Driver's Licence Number</label>
       <input
         type="text"
-        formControlName="driverLicenceNumber"
+        formControlName="DriverLSCNo"
         class="textbox-180 text-400"
       />
       <div
-        *ngIf="isFieldInvalid('driverLicenceNumber')"
+        *ngIf="isFieldInvalid('DriverLSCNo')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
@@ -256,9 +257,7 @@
     </div>
 
     <!-- Row 5 -->
-
-    <!-- Row 5 -->
-    <div>
+    <!-- <div>
       <label class="block text-400">Driver's Contact Number</label>
       <input
         type="number"
@@ -272,13 +271,13 @@
       >
         Valid phone number required
       </div>
-    </div>
+    </div> -->
 
   </form>
 
   <!-- Buttons -->
   <div class="flex justify-end gap-2 mt-4">
     <button class="btn-cancel" (click)="onCancel()">Cancel</button>
-    <button class="btn-add" (click)="onSubmit()">Add</button>
+    <button class="btn-add" (click)="Submit()">Add</button>
   </div>
 </div>

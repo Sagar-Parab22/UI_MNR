@@ -1,4 +1,5 @@
 export const environment = {
     production: true,
-    apiBaseUrl: 'https://api.example.com'  // ✅ base URL for production
+    apiBaseUrl: 'http://172.16.23.54:7007/mnr' ,
+    apiVersion: 'v1' // ✅ base URL for development
   };

@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URLS } from '../../../shared/constants/constants';
 import { BaseApiService } from '../../../shared/service/base-api.service';
+import { EstimateTransactionDto, EstimateTransactionResponse } from '../models/estimation-creation/estimation_creation.interface';
+import { Location } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -55,7 +57,30 @@ export class ContainerService {
     return this.baseApiService.get(API_URLS.EST_CREATE.ESTIMATE_TYPE);
   }
 
-  
+  saveContainer(mnrTransaction: EstimateTransactionDto): Observable<EstimateTransactionResponse> {
+    return this.baseApiService.post(API_URLS.EST_CREATE.SAVE_CONTAINER, mnrTransaction );
+  }
 
+    getOperatorCode(): Observable<any[]> {
+      const headers = new HttpHeaders({ 
+        'SiteID': '4'
+      });
+      return this.baseApiService.getHeaders(API_URLS.EST_CREATE.OPERATOR_CODE, { headers });
+    }
+
+    getEstimationList() : Observable<any> {
+      debugger;
+      return this.baseApiService.getWithHeaders(API_URLS.EST_CREATE.ESTIMATION_LIST,{SiteID: '4'});
+    }
+
+    getByContainer(): Observable<any[]> {
+      const headers = new HttpHeaders({ 
+        'SiteID': '4',
+        'EstimateID': '2',
+        'IsStandAlone': 'true'
+
+      });
+      return this.baseApiService.getHeaders(API_URLS.EST_CREATE.GET_BY_CONTAINER, { headers });
+    }
 
 }

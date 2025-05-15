@@ -16,7 +16,7 @@ const routes: Routes = [
   {path:'add', component:AddContainerComponent},
   {path:'list', component:ViewContainerListComponent},
   {path:'edit/:id', component:AddContainerComponent},
-  {path:'view/:id', component:ViewContainerComponent},
+  {path:'view', component:ViewContainerComponent},
   {path:'depot',component:DepotContainerComponent},
   {path:'depot/add',component:AddDepotContainerComponent},
   {path:'pending-est',component:PendingEstimationComponent},

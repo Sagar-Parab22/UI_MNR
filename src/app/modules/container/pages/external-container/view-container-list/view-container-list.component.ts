@@ -1,23 +1,33 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit,OnDestroy } from '@angular/core';
+import { Component, OnInit,OnDestroy, inject } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
 import { Router } from '@angular/router';
 import { BaseApiService } from '../../../../../shared/service/base-api.service';
-import { Subject, takeUntil } from 'rxjs';
+import { Observable, Subject, takeUntil } from 'rxjs';
 import { EstimateCreationListService } from '../../../services/estimation_creation_list.service';
+import { ContainerService } from '../../../services/container.service';
+import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from '../../../table-configs/external-containers.columns';
+import { TableColumnSort } from '../../../../masters/models/table-col-sort';
+import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 
 @Component({
   selector: 'app-view-container-list',
   standalone: true,
-  imports: [CommonModule, NzIconModule, PaginationComponent],
+  imports: [CommonModule, NzIconModule, PaginationComponent, SortableTableComponent],
   templateUrl: './view-container-list.component.html',
   styleUrl: './view-container-list.component.css',
 })
 export class ViewContainerListComponent implements OnInit,OnDestroy {
   containerList: any[] = [];
   private destroy$ = new Subject<void>();
-  constructor(private baseApiService: BaseApiService,private estimateCreationService: EstimateCreationListService,private router: Router) {
+  ContainerListData$ = new Observable<any>();
+  private containerService = inject(ContainerService);
+  columns: TableColumnSort[] = LIST_EXTERNAL_CONTAINERS_COLUMNS;
+
+
+  constructor(private baseApiService: BaseApiService,
+    private router: Router) {
   }
 
   ngOnDestroy(): void {
@@ -31,43 +41,28 @@ export class ViewContainerListComponent implements OnInit,OnDestroy {
   }
 
   fetchEstimationList(): void {
-    debugger; 
-    this.estimateCreationService.getEstimationList().pipe(takeUntil(this.destroy$)).subscribe((data: any) => {
-      console.log(data);
-      this.containerList = data;
-    });
+    // this.containerService.getEstimationList().pipe(takeUntil(this.destroy$)).subscribe((data: any) => {
+    //   console.log(data);
+    //   this.containerList = data;
+      this.ContainerListData$ = this.containerService.getEstimationList().pipe(
+        // map(locations => {
+        //   if (status === 'Active') {
+        //     return locations.filter(loc => loc.IsActive === true);
+        //   } else if (status === 'Inactive') {
+        //     return locations.filter(loc => loc.IsActive === false);
+        //   }
+        //   return locations;
+        // })
+      );
   }
 
-  // containerList = [
-  //   {
-  //     containerNo: 'ATTU4939303',
-  //     operator: 'MAERSK INDIA LTD.',
-  //     isoSizeType: '2000',
-  //     estimationId: '231232331',
-  //     estimationStatus: 'Approved',
-  //     conditionCode: 'DAMAGE',
-  //     qualityCode: 'DAMAGE',
-  //     wojoStatus: 'Pending',
-  //   },
-  //   {
-  //     containerNo: 'ATTU4939303',
-  //     operator: 'MAERSK INDIA LTD.',
-  //     isoSizeType: '2000',
-  //     estimationId: '231232331',
-  //     estimationStatus: '-',
-  //     conditionCode: 'DAMAGE',
-  //     qualityCode: 'DAMAGE',
-  //     wojoStatus: '-',
-  //   },
-  //   // ...more rows
-  // ];
 
   addNewContainer() {
     this.router.navigate(['/container/add']);
   }
 
   handleLinkClick(row: any): void {
-    this.router.navigate(['container/view/:id'], {
+    this.router.navigate(['container/view'], {
       queryParams: { id: row.ID }
     });
   }
