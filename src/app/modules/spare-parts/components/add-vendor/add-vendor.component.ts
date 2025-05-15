@@ -39,8 +39,8 @@ export class AddVendorComponent implements OnInit {
   isSubmitting = false;
   currencyList: any[] = [];
 
-  private readonly masterService = inject(MastersService);
-  private readonly inventoryService = inject(InventoryService);
+   readonly masterService = inject(MastersService);
+   readonly inventoryService = inject(InventoryService);
   SparesService = inject(SparesService)
   @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
 
@@ -54,13 +54,13 @@ export class AddVendorComponent implements OnInit {
     this.loadCurrencies();
   }
 
-  private initializeForm(): void {
+   initializeForm(): void {
     this.formArrayForm = this.fb.group({
       items: this.fb.array([this.createItem()]),
     });
   }
   
-  private loadCurrencies(): void {
+   loadCurrencies(): void {
     this.masterService.viewCurrency().subscribe({
       next: (response: any) => {
         debugger
@@ -119,7 +119,7 @@ export class AddVendorComponent implements OnInit {
   // }
 
   
-  private markFormGroupTouched(formGroup: FormGroup | FormArray): void {
+   markFormGroupTouched(formGroup: FormGroup | FormArray): void {
     Object.keys(formGroup.controls).forEach(key => {
       const control = formGroup.get(key);
       if (control instanceof FormGroup || control instanceof FormArray) {

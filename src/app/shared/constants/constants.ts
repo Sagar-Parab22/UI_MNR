@@ -173,7 +173,10 @@ export const API_URLS = {
 
 SPAREPARTS_INVENTORY_FILES: {
 GETSTCOKINVENTORYFILE: 'uploadList',
-UPLOADINVENTORY: 'SparePart/UploadInventory',
+UPLOAD_INVENTORY: 'SparePart/UploadInventory',
+DOWNLOAD_INVENTORY: 'SparePart/SparePartStockMapping',
+DOWNLOAD_TEMPLATE: 'SparePart/SparePartStockList',
+UPLOAD_CHANGE_INVENTORY: 'SparePart/uploadStatusChange',
 VIEWINVENTORY: 'SparePart/uploadList',
 STOCK_DETAIL:'SparePart/stock/StockId',
 },
@@ -195,11 +198,13 @@ INVENTORY_CREDIT : {
     OPERATOR_LIST: 'SparePart/operator', 
     PART_CODE_LIST: 'SparePart/partno',
     GAS_TYPE_LIST: 'SparePart/GetGASType',
+    PART_NO_DETAILS: 'SparePart/PartNoDetails',
     STOCK_LIST: 'SparePart/stock',
     LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
     INVENTORY_MAPPING:'SparePart/inventory',
     UPDATE_STOCK_UPLOAD:'SparePart/UpdateInventoryMapping',
     STOCK_UPLOAD:'SparePart/InventoryStockUpload',
-    },  
+    DELETE_STOCK_INVENTORY:'SparePart/InventoryDetailStatusChange',
+    }, 
 
 }

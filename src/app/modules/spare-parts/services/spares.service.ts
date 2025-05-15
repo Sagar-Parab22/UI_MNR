@@ -98,8 +98,21 @@ export class SparesService {
 
   uploadInventory(formData: FormData) {
     debugger
-    return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOADINVENTORY}`, formData);
+    return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOAD_INVENTORY}`, formData);
   }
+
+  downloadInventory():Observable<any>{
+    return this.http.get(API_URLS.SPAREPARTS_INVENTORY_FILES.DOWNLOAD_INVENTORY , {
+      responseType: 'blob',
+    });
+  }
+
+  downloadTemplate():Observable<any>{
+    return this.http.get(API_URLS.SPAREPARTS_INVENTORY_FILES.DOWNLOAD_TEMPLATE , {
+      responseType: 'blob',
+    });
+  }
+
 
   uploadStock(formData: FormData) {
     debugger
@@ -119,11 +132,12 @@ export class SparesService {
       ID: id.toString(),
       IsApproval: 'false'
     };
-    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.STOCK_DETAIL, headersObj);
+    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, headersObj);
   }
-  getStock(id: string | number): Observable<any> {
+  getStock(StockId: string | number): Observable<any> {
+    debugger
     const headersObj = {
-      StockId: id.toString(),
+      StockId: StockId.toString(),
     };
     return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.STOCK_DETAIL, headersObj);
   }
@@ -134,6 +148,15 @@ export class SparesService {
   getInventory(): Observable<any[]> {
     const headers = { 'SiteID': '4' }; 
     return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.STOCK_LIST, { headers });
+  }
+  getPartNoDetails(PartNo:string): Observable<any[]> {
+    debugger
+    let headersObj: { [key: string]: string } = {};
+    if (PartNo!== undefined && PartNo!== null) {
+      headersObj['PartNo'] = PartNo;
+    }
+    return this.baseApiService.getWithHeaders<any[]>(API_URLS.INVENTORY_MAPPING.PART_NO_DETAILS, headersObj);
+    
   }
 
   getOperatorList(): Observable<any[]> {
@@ -181,7 +204,7 @@ export class SparesService {
 
   updateInventoryMapping(body: NewInventoryData): Observable<NewInventoryDataResponse> {
     debugger;
-  return this.baseApiService.put<typeof body, NewInventoryDataResponse>(
+  return this.baseApiService.post<typeof body, NewInventoryDataResponse>(
     API_URLS.INVENTORY_MAPPING.UPDATE_STOCK_UPLOAD,
     body
   );
@@ -192,5 +215,20 @@ export class SparesService {
     const headers = { 'CurrencyID': '0' }; 
     return this.http.get<any[]>(API_URLS.CURRENCY.CURRENCY, { headers });
   }
+
+  inventoryStatusUpdate(body: any): Observable<any> {
+    return this.baseApiService.post(API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOAD_CHANGE_INVENTORY, body);
+  }
+
+  deleteStockInventory(id?: string | number): Observable<any> {
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      // const encodedId = btoa(id.toString());
+      headersObj['ID'] = id.toString();
+    }
+    return this.baseApiService.deleteWithHeaders<any[]>(API_URLS.INVENTORY_MAPPING.DELETE_STOCK_INVENTORY, headersObj);
+  }
+
+  
 
 }

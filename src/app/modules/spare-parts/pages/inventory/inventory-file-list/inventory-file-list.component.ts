@@ -84,4 +84,5 @@ export class InventoryFileListComponent implements OnInit {
       queryParams: { id: row }
     });
   }
+  
 }

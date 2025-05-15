@@ -16,7 +16,7 @@
           >
             {{ col.label }}
             <span *ngIf="col.isSortable" class="text-text-grey">
-              {{ sortDirection[col.field] === "desc" ? "▼" : "▲" }}
+              {{ sortDirection[col.field] === 'desc' ? '▼' : '▲' }}
             </span>
           </th>
         </ng-container>
@@ -30,16 +30,16 @@
           <td
             class="px-2 py-2"
             [ngClass]="
-        col?.field === 'IsActive'
-          ? row[col.field] === true
-            ? 'text-text-green'
-            : row[col.field] === false
-            ? 'text-text-red'
-            : ''
-          : col?.isLink
-          ? 'text-text-blue text-left cursor-pointer'
-          : ''
-      "
+              col?.field === 'IsActive'
+                ? row[col.field] === true
+                  ? 'text-text-green'
+                  : row[col.field] === false
+                  ? 'text-text-red'
+                  : ''
+                : col?.isLink
+                ? 'text-text-blue text-left cursor-pointer'
+                : ''
+            "
           >
             <ng-container *ngIf="col?.isLink; else plainText">
               <a (click)="linkClick.emit(row)">
@@ -47,37 +47,41 @@
               </a>
             </ng-container>
             <ng-template #plainText>
+              <!-- IsActive -->
               <ng-container *ngIf="col?.field === 'IsActive'">
                 {{ row[col.field] ? 'Active' : 'Inactive' }}
               </ng-container>
-            
+
+              <!-- IsRefrigerant -->
+              <ng-container *ngIf="col?.field === 'IsRefrigerant'">
+                {{ row[col.field] ? 'Yes' : 'No' }}
+              </ng-container>
+
+              <!-- Dates -->
               <ng-container *ngIf="col?.field === 'CrtDate' || col?.field === 'LastEditedOn'">
                 {{ row[col.field] | date: 'dd MMM yyyy HH:mm' }}
               </ng-container>
-            
-              <ng-container *ngIf="col?.field !== 'IsActive' && col?.field !== 'CrtDate' && col?.field !== 'LastEditedOn'">
+
+              <!-- All other fields -->
+              <ng-container
+                *ngIf="col?.field !== 'IsActive'
+                      && col?.field !== 'IsRefrigerant'
+                      && col?.field !== 'CrtDate'
+                      && col?.field !== 'LastEditedOn'"
+              >
                 {{ row[col.field] }}
               </ng-container>
             </ng-template>
-            
           </td>
         </ng-container>
 
         <td>
           <div class="flex justify-center items-center gap-2">
             <button *ngIf="canEdit" (click)="handleEdit(row)" class="p-1">
-              <nz-icon
-                nzType="edit"
-                nzTheme="outline"
-                class="text-text-blue"
-              ></nz-icon>
+              <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue"></nz-icon>
             </button>
             <button *ngIf="canDelete" (click)="handleDelete(row)" class="p-1">
-              <nz-icon
-                nzType="delete"
-                nzTheme="outline"
-                class="text-text-red"
-              ></nz-icon>
+              <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
             </button>
           </div>
         </td>
@@ -93,12 +97,12 @@
   (pageChange)="onPageChange($event)"
 ></app-pagination>
 
-<!-- 🔄 Use your custom loading component here -->
+<!-- 🔄 Loading -->
 <ng-template #loading>
   <app-loader></app-loader>
 </ng-template>
 
-<!-- ❌ No data fallback -->
+<!-- ❌ No Data -->
 <ng-template #noData>
   <div class="text-center py-6 text-text-grey">No records found.</div>
 </ng-template>

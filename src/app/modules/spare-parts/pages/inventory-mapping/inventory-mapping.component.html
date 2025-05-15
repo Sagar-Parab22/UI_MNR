@@ -8,6 +8,7 @@
       <button class="h-6 btn-add px-3 py-1" (click)="newMapping()">+New</button>
       <button
         class="bg-bg-grey border border-border-grey text-400 px-3 py-1 hover:bg-gray-400"
+        (click)="downloadStock()"
       >
         Download Stock
       </button>
@@ -106,12 +107,12 @@
             <td class="px-2 py-2">{{ row.ClosingQuantity }}</td>
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center items-center gap-2">
-                <!-- <button (click)="editRow(row)">
+                <button (click)="editRow()">
                   <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue p-1"></nz-icon>
-                </button> -->
-                <!-- <button (click)="deleteRow(row.id)">
+                </button> 
+                <button (click)="deleteRow()">
                   <nz-icon nzType="delete" nzTheme="outline" class="text-text-red p-1"></nz-icon>
-                </button> -->
+                </button>
               </div>
             </td>
           </tr>

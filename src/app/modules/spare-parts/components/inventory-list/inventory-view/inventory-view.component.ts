@@ -36,7 +36,6 @@ export class InventoryViewComponent {
       this.inventoryID = params['id'];
     });
 
-
       this.SparesService.getPartById(this.inventoryID).subscribe(
         (data) => {
           this.partDetails = data;

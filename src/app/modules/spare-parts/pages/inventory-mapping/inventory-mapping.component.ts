@@ -13,12 +13,12 @@ import { SparesService } from '../../services/spares.service';
   styleUrl: './inventory-mapping.component.css',
 })
 export class InventoryMappingComponent {
-  tableData : any[];
+  tableData: any[];
   expandedRows: { [key: number]: boolean } = {};
   sparesService = inject(SparesService);
   childMappings: { [StockPartCode: string]: any[] } = {};
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
   ngOnInit(): void {
     this.loadInventoryMappings();
   }
@@ -28,15 +28,15 @@ export class InventoryMappingComponent {
       this.tableData = data;
     });
   }
-  
+
   toggleRow(index: number): void {
     const StockPartCode = this.tableData[index].StockPartCode;
     const OperatorID = this.tableData[index].OperatorID;
     const SiteId = 4;
     this.expandedRows[index] = !this.expandedRows[index];
-  
-    if (this.expandedRows[index] && !this.childMappings[StockPartCode] && !this.childMappings[OperatorID]  && !this.childMappings[SiteId]) {
-      this.sparesService.getChildMappings(StockPartCode ,OperatorID,SiteId).subscribe((data) => {
+
+    if (this.expandedRows[index] && !this.childMappings[StockPartCode] && !this.childMappings[OperatorID] && !this.childMappings[SiteId]) {
+      this.sparesService.getChildMappings(StockPartCode, OperatorID, SiteId).subscribe((data) => {
         debugger
         this.childMappings[StockPartCode] = data;
         console.log(data);
@@ -53,4 +53,30 @@ export class InventoryMappingComponent {
     console.log('Upload Stock clicked:');
     this.router.navigate(['spares/mapping/upload']);
   }
+
+  downloadStock(): void {
+    debugger
+    this.sparesService.downloadInventory().subscribe({
+      next: (blob: Blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'StockMapping.xlsx';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: (err) => {
+        console.error('Download failed:', err);
+        alert('Failed to download inventory file.');
+      }
+    });
+  }
+
+  editRow() {
+  
+  }
+  deleteRow() {
+
+  }
+
 }

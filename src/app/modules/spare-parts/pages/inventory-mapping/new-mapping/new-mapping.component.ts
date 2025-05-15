@@ -34,9 +34,9 @@ interface Operator {
 
 interface PartCode {
   code: string;
-  description: string;
-  price: number;
-  currency: string;
+  Name: string;
+  SellingPrice: number;
+  Currency: string;
 }
 
 interface Inventory {
@@ -69,12 +69,13 @@ export class NewMappingComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    this.setupFormListeners();
+    // this.setupFormListeners();
     this.getSiteList();
     this.getOperatorList();
     this.getpartcodeList();
     this.getInventory();
     this.getStockDetails();
+    this.getPartNoDetails();
   }
 
   toggleForm(): void {
@@ -104,6 +105,7 @@ export class NewMappingComponent implements OnInit {
   }
 
   getpartcodeList(): void {
+    debugger
     this.SparesService.getPartCodeList().subscribe({
       next: (data: PartCode[]) => {
         this.partCodeList = data;
@@ -112,8 +114,35 @@ export class NewMappingComponent implements OnInit {
         console.error('Error fetching operator list:', error);
       }
     });
+    
   }
 
+  getPartNoDetails(): void {
+    this.mappingForm.get('PartNo')!.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((PartNo: any) => {
+        if (PartNo && PartNo.trim() !== '') {
+          this.SparesService.getPartNoDetails(PartNo).subscribe({
+            next: (data: PartCode[]) => {
+              // this.partCodeList = data;
+              this.mappingForm.patchValue({
+                code: data[0].code,
+                Name: data[0].Name,
+                SellingPrice: data[0].SellingPrice,
+                Currency: data[0].Currency,
+              });
+            },
+            error: (err) => {
+              console.error('Error fetching inventory list:', err);
+            }
+          });
+        } else {
+          // this.partCodeList = [];
+        }
+      });
+      
+  }
+  
   getInventory(): void {
     this.SparesService.getInventory().subscribe({
       next: (data: Inventory[]) => {
@@ -123,25 +152,25 @@ export class NewMappingComponent implements OnInit {
         console.error('Error fetching inventory list:', err);
       }
     });
-  }
-  
+  }  
 
  getStockDetails(): void {
-   
-    this.mappingForm.get('inventory')!.valueChanges
+    this.mappingForm.get('StockId')!.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe((selectedInventoryId: any) => {
         debugger
-        const id = parseInt(selectedInventoryId, 10);
+        const StockId = parseInt(selectedInventoryId, 10);
   
-        if (!isNaN(id)) {
-          this.selectedInventoryId = id;
+        if (StockId) {
+          this.selectedInventoryId = StockId;
   
-          this.SparesService.getStock(id)
+          this.SparesService.getStock(StockId)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
               next: (stock) => {
+
                 this.tableData = stock;
+                this.getInventory();
               },
               error: (err) => {
                 console.error('Error fetching stock data:', err);
@@ -153,35 +182,35 @@ export class NewMappingComponent implements OnInit {
       });
   }
   
-  
   get isPanelOpen(): boolean {
     return this.showForm;
   }
 
   private initForm(): void {
     this.mappingForm = this.fb.group({
+      ID: 0,
       SiteId: ['', Validators.required],
       OperatorId: ['', Validators.required],
-      Code: ['', Validators.required],
-      partDescription: [''],
-      partPrice: [0],
-      partCurrency: [''],
-      inventory: ['', Validators.required]
+      PartNo: ['', Validators.required],
+      Name: [''],
+      SellingPrice: [],
+      Currency: [''],
+      StockId: ['']
     });
   }
 
-  private setupFormListeners(): void {
-    this.mappingForm.get('partCode')?.valueChanges.subscribe(code => {
-      const selectedPart = this.partCodeList.find(part => part.code === code);
-      if (selectedPart) {
-        this.mappingForm.patchValue({
-          partDescription: selectedPart.description,
-          partPrice: selectedPart.price,
-          partCurrency: selectedPart.currency
-        });
-      }
-    });
-  }
+  // private setupFormListeners(): void {
+  //   this.mappingForm.get('partCode')?.valueChanges.subscribe(code => {
+  //     const selectedPart = this.partCodeList.find(part => part.code === code);
+  //     if (selectedPart) {
+  //       this.mappingForm.patchValue({
+  //         partDescription: selectedPart.description,
+  //         partPrice: selectedPart.price,
+  //         partCurrency: selectedPart.currency
+  //       });
+  //     }
+  //   });
+  // }
 
   onSubmit(): void {
       this.SparesService.updateInventoryMapping(this.mappingForm.value).subscribe(

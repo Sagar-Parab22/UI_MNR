@@ -27,12 +27,12 @@ const routes: Routes = [
   { path: 'inventory/pending-approvals', component: PendingApprovalsComponent },
   { path: 'inventory/file-view', component: InventoryFileViewComponent },
   { path: 'inventory/po-view', component: InventoryPoViewComponent },
+  { path: 'inventory/view', component: InventoryViewComponent },
   { path: 'dac', component: DebitCreditComponent },
   { path: 'mapping', component: InventoryMappingComponent },
   { path: 'mapping/add', component: NewMappingComponent },
   { path: 'mapping/upload', component: UploadStockComponent },
   { path: 'cerfa', component: CerfaCertificateComponent },
-  { path: 'inventory/loc5/:partNo', component: InventoryViewComponent },
 ];
 
 @NgModule({
