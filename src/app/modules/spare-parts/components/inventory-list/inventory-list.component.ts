@@ -49,6 +49,10 @@ export class InventoryListComponent implements OnInit {
   sparePartsList$ = new Observable<any>();
   canEditRow = true;
   canDeleteRow = true;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
 
   private readonly sparesService = inject(SparesService);
   private readonly router = inject(Router);
@@ -69,12 +73,42 @@ export class InventoryListComponent implements OnInit {
     this.router.navigate(['spares/inventory/catalogue']);
   }
 
-  deleteRow(row: any): void {
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
 
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+
+  deleteRow(row: any): void {
+    debugger; 
+    this.pendingDeleteRow = row;
+
+  }
+  promptDelete(row: any): void {
+    // this.pendingDeleteCode = row.currencyCode; // adjust if key is different
+    this.pendingDeleteId = row.ID;
+  }
+
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.sparesService.deleteStockInventory(this.pendingDeleteRow.ID).subscribe({
+        next: () => {
+          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+          this.loadSpareParts();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.clearDeletePrompt();
+        }
+      });
+    }
   }
 
   goToPartView(partNo: string): void {
-    this.router.navigate(['spares/inventory/loc5', partNo]);
+    this.router.navigate(['spares/inventory/edit', partNo]);
   }
 
   editPart(partNo: any): void {

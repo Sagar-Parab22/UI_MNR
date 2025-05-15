@@ -1,78 +1,84 @@
-<!-- inventory-form.component.html -->
-<div>
-  <!-- Breadcrumb -->
-  <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline">Spare Parts Inventory</a>
-    &gt;&gt;
-    <span>JK5555</span>
-  </div>
+<!-- Breadcrumb -->
+<div class="text-400-breadcrumb mb-2">
+  <a routerLink="/spare-parts/inventory" class="text-text-blue hover:underline">
+    Spare Parts Inventory
+  </a>
+  &gt;&gt;
+  <span>{{ partDetails?.PartNo }}</span>
 </div>
+
 <!-- Main Container -->
 <div class="w-full border border-border-grey p-2 bg-white">
   <!-- Header -->
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
-      <h2 class="text-700-title">JK5555</h2>
-      <a href="#" class="text-700-title text-text-blue underline">Edit</a>
+      <h2 class="text-700-title">{{ partDetails?.PartNo }}</h2>
+      <a 
+        class="text-700-title text-text-blue underline">
+        Edit
+      </a>
     </div>
-    <p class="text-400">Added On - 13 Dec 2024, Last Edited - 13 Jan 2025</p>
+    <p class="text-400">
+      Added On - {{ partDetails?.CrtDate }},
+      Last Edited - {{ partDetails?.LastEditedOn }}
+    </p>
   </div>
 
-  <!-- Form Content -->
+  <!-- Row 1 -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Part Code</p>
-      <p class="text-700">JK5555</p>
+      <p class="text-700">{{ partDetails?.PartNo }}</p>
     </div>
     <div>
       <p class="text-400">Part Name</p>
-      <p class="text-700">Cooling Unit</p>
+      <p class="text-700">{{ partDetails?.PartDescription }}</p>
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ partDetails?.CrtBy }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ partDetails?.LastEditedBy }}</p>
     </div>
   </div>
 
-  <!-- Next row -->
+  <!-- Row 2 -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Part Description</p>
-      <p class="text-700">Container Part</p>
+      <p class="text-700">{{ partDetails?.PartDescription }}</p>
     </div>
     <div>
       <p class="text-400">Refrigerant</p>
-      <p class="text-700">Yes</p>
+      <p class="text-700">{{ partDetails?.IsRefrigerant ? 'Yes' : 'No' }}</p>
     </div>
     <div>
       <p class="text-400">GAS Type</p>
-      <p class="text-700">CO2</p>
+      <p class="text-700">{{ partDetails?.GasType }}</p>
     </div>
     <div>
       <p class="text-400">Status</p>
-      <p class="text-text-green text-700">Active</p>
+      <p class="text-700">
+        {{ partDetails?.IsActive ? 'Active' : 'Inactive' }}
+      </p>
     </div>
   </div>
 
-  <!-- Mapping & Repair items -->
+  <!-- Row 3 -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Cedex Code</p>
-      <p class="text-700">58HD</p>
+      <p class="text-700">{{ partDetails?.CedexCode }}</p>
     </div>
     <div>
       <p class="text-400">Minimum Quantity</p>
-      <p class="text-700">5</p>
+      <p class="text-700">{{ partDetails?.MaxQuantity }}</p>
     </div>
     <div>
       <p class="text-400">Consumable</p>
-      <p class="text-700">Yes</p>
+      <p class="text-700">{{ partDetails?.IsConsumable ? 'Yes' : 'No' }}</p>
     </div>
   </div>
 </div>

@@ -89,5 +89,24 @@ export class InventoryFilesComponent {
     });
   
   }
+
+  downloadTemplate(): void {
+    debugger
+    this.sparesService.downloadTemplate().subscribe({
+      next: (blob: Blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'StockMappingTemplate.xlsx';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: (err) => {
+        console.error('Download failed:', err);
+        alert('Failed to download inventory file.');
+      }
+    });
+  }
+
   
 }

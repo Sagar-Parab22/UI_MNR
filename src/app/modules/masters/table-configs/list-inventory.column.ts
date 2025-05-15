@@ -10,5 +10,5 @@ export const LIST_INVENTORY_COLUMNS: TableColumnSort[] = [
   { field: 'ReservedQuantity', label: 'Reserved Quantity', isSortable: true },
   { field: 'IssuanceQuantity', label: 'Issuance Quantity', isSortable: true },
   { field: 'ConsumedQuantity', label: 'Consumed Quantity', isSortable: true },
-
+  { field: 'IsActive', label: 'Status', isSortable: true },
 ];

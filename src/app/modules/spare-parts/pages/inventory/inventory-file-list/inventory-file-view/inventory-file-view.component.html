@@ -14,32 +14,34 @@
   </div>
 
   <!-- Data Table -->
-  <div class="overflow-x-auto">
-    <table
-      class="min-w-full border-collapse text-400 border border-border-grey"
-    >
+  <div class="overflow-x-auto" *ngIf="partList.length > 0">
+    <table class="min-w-full border-collapse text-400 border border-border-grey">
       <thead>
         <tr class="bg-bg-grey">
           <th class="border-r border-white px-2 py-2">Part Code</th>
-          <th class="border-r border-white px-2 py-2">Part description</th>
+          <th class="border-r border-white px-2 py-2">Part Description</th>
           <th class="border-r border-white px-2 py-2">Cedex Code</th>
           <th class="border-r border-white px-2 py-2">Vendor</th>
           <th class="border-r border-white px-2 py-2">Buying Price</th>
           <th class="border-r border-white px-2 py-2">Currency</th>
-          <th class="px-3 py-2">Stock in Quality</th>
+          <th class="px-3 py-2">Stock in Quantity</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="border border-border-grey">
-          <td class="px-2 py-2">JK5555</td>
-          <td class="px-2 py-2">Machine Part</td>
-          <td class="px-2 py-2 text-center">58HD</td>
-          <td class="px-2 py-2">JIGAS</td>
-          <td class="px-2 py-2 text-center">5000</td>
-          <td class="px-2 py-2 text-center">EUR/EURO</td>
-          <td class="px-2 py-2 text-center">1000</td>
+        <tr *ngFor="let part of partList" class="border border-border-grey">
+          <td class="px-2 py-2">{{ part.PartNo }}</td>
+          <td class="px-2 py-2">{{ part.PartDescription }}</td>
+          <td class="px-2 py-2 text-center">{{ part.CedexCode }}</td>
+          <td class="px-2 py-2">{{ part.Vendor }}</td>
+          <td class="px-2 py-2 text-center">{{ part.Price }}</td>
+          <td class="px-2 py-2 text-center">{{ part.Currency }}</td>
+          <td class="px-2 py-2 text-center">{{ part.MaxQuantity }}</td>
         </tr>
       </tbody>
     </table>
+  </div>
+  
+  <div *ngIf="partList.length === 0" class="text-400 text-center py-4">
+    No parts available.
   </div>
 </div>

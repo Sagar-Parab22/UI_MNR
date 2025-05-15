@@ -161,7 +161,7 @@ export class NewMappingComponent implements OnInit {
         debugger
         const StockId = parseInt(selectedInventoryId, 10);
   
-        if (!isNaN(StockId)) {
+        if (StockId) {
           this.selectedInventoryId = StockId;
   
           this.SparesService.getStock(StockId)

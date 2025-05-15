@@ -98,8 +98,21 @@ export class SparesService {
 
   uploadInventory(formData: FormData) {
     debugger
-    return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOADINVENTORY}`, formData);
+    return this.http.post(`${API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOAD_INVENTORY}`, formData);
   }
+
+  downloadInventory():Observable<any>{
+    return this.http.get(API_URLS.SPAREPARTS_INVENTORY_FILES.DOWNLOAD_INVENTORY , {
+      responseType: 'blob',
+    });
+  }
+
+  downloadTemplate():Observable<any>{
+    return this.http.get(API_URLS.SPAREPARTS_INVENTORY_FILES.DOWNLOAD_TEMPLATE , {
+      responseType: 'blob',
+    });
+  }
+
 
   uploadStock(formData: FormData) {
     debugger
@@ -119,9 +132,10 @@ export class SparesService {
       ID: id.toString(),
       IsApproval: 'false'
     };
-    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.STOCK_DETAIL, headersObj);
+    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, headersObj);
   }
   getStock(StockId: string | number): Observable<any> {
+    debugger
     const headersObj = {
       StockId: StockId.toString(),
     };
@@ -201,5 +215,20 @@ export class SparesService {
     const headers = { 'CurrencyID': '0' }; 
     return this.http.get<any[]>(API_URLS.CURRENCY.CURRENCY, { headers });
   }
+
+  inventoryStatusUpdate(body: any): Observable<any> {
+    return this.baseApiService.post(API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOAD_CHANGE_INVENTORY, body);
+  }
+
+  deleteStockInventory(id?: string | number): Observable<any> {
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      // const encodedId = btoa(id.toString());
+      headersObj['ID'] = id.toString();
+    }
+    return this.baseApiService.deleteWithHeaders<any[]>(API_URLS.INVENTORY_MAPPING.DELETE_STOCK_INVENTORY, headersObj);
+  }
+
+  
 
 }
