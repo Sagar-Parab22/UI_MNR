@@ -97,7 +97,7 @@ export class InventoryFilesComponent {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'StockMappingTemplate.xlsx';
+        a.download = 'SparePartStockMapping.xlsx';
         a.click();
         window.URL.revokeObjectURL(url);
       },

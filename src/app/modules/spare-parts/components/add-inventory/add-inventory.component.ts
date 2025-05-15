@@ -45,49 +45,60 @@ export class AddInventoryComponent implements OnInit {
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
-
+  
     this.inventoryForm = this.fb.group({
       PartNo: ['', Validators.required],
       PartDescription: ['', Validators.required],
       CedexCode: ['', Validators.required],
       IsRefrigerant: [false],
-      GasType: ['', Validators.required],
+      GasType: [{ value: '', disabled: true }, Validators.required],  // 🔹 Initially disabled
       MaxQuantity: [0],
       IsConsumable: [false],
-      
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
-
     });
-
-    // Check if we're in edit mode
+  
+    // Subscribe to IsRefrigerant change
+    this.inventoryForm.get('IsRefrigerant')?.valueChanges.subscribe((isRef: boolean) => {
+      const gasControl = this.inventoryForm.get('GasType');
+      if (isRef) {
+        gasControl?.enable();
+      } else {
+        gasControl?.disable();
+        gasControl?.reset(); // Optional: clear value when disabled
+      }
+    });
+  
+    // If Edit mode, fetch existing values
     this.route.queryParams.subscribe(params => {
       this.inventoryId = params['id'];
-      if(Number(this.inventoryId) > 0 ){
+      if (Number(this.inventoryId) > 0) {
         this.operationType = 'Edit';
-        
+  
         this.SparesService.viewComponentById(this.inventoryId as string).subscribe(
           (data: any) => {
             this.sparepartsData = data[0];
             this.inventoryForm.patchValue(data[0]);
+            if (!data[0]?.IsRefrigerant) {
+              this.inventoryForm.get('GasType')?.disable();
+            }
           },
           (error) => {
             console.error('Error fetching component data:', error);
           }
         );
-      }
-      else{
+      } else {
         this.operationType = 'Add';
       }
     });
-
-    // Subscribe to vendor data changes
+  
+    // Load vendor data
     this.InventoryService.currentVendorsData.subscribe(vendors => {
       console.log('Received vendor data:', vendors);
       this.vendorData = vendors;
     });
-
+  
     this.getGasTypeList();
-  }
+  }  
 
   private loadInventoryData(): void {
     const navigation = this.router.getCurrentNavigation();
@@ -169,7 +180,7 @@ export class AddInventoryComponent implements OnInit {
       request$.subscribe({
         next: (response) => {
           console.log('Data saved successfully:', response);
-          this.router.navigate(['/spare-parts/inventory']);
+          this.router.navigate(['/spares/inventory']);
         },
         error: (error) => {
           console.error('Error saving data:', error);
@@ -189,5 +200,9 @@ export class AddInventoryComponent implements OnInit {
         control?.markAsTouched();
       }
     });
+  }
+
+  cancel() {
+    this.router.navigate(['/spares/inventory']);
   }
 }
