@@ -1,104 +1,99 @@
-
-
-
-
-
-<form [formGroup]="formArrayForm">
-  <div formArrayName="items">
-    <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
-  <div class="border-b border-gray-300 mb-4">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-      <div>
-        <label class="text-400 block">Vendor</label>
-        <input type="text" formControlName="Vendor" class="textbox-180" />
-      </div>
-      <div>
-        <label class="text-400 block">Manufacturer Name</label>
-        <input
-          type="text"
-          formControlName="ManufacturerName"
-          class="textbox-180"
-        />
-      </div>
-      <div>
-        <label class="text-400 block">Manufacturer Part No</label>
-        <input
-          type="text"
-          formControlName="ManufacturerPartNo"
-          class="textbox-180"
-        />
-      </div>
-      <div>
-        <label class="text-400 block">Opening Quantity</label>
-        <input
-          type="text"
-          formControlName="OpeningQuantity"
-          class="textbox-180"
-        />
-      </div>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-      <div>
-        <label class="text-400 block">Stock In Quantity</label>
-        <input
-          type="text"
-          formControlName="StockInQuantity"
-          class="bg-bg-grey textbox-180"
-        />
-      </div>
-      <div>
-        <label class="text-400 block">Buying Price</label>
-        <input type="text" formControlName="Price" class="textbox-180" />
-      </div>
-
-      <!-- Currency -->
-      <div>
-        <label class="text-400 block">Currency</label>
-        <select formControlName="CurrencyID" class="textbox-180 text-400">
-          <option *ngFor="let currency of currencyList " [value]="currency.ID">
-            {{ currency.Code }}
-          </option>
-        </select>
-      </div>
-
-      <!-- Active Status & Add Vendor Button -->
-      <div>
-        <!-- <label class="text-400 block">Active</label> -->
-        <div class="flex gap-4 flex-wrap">
-          <!-- Yes -->
-          <!-- <label class="flex items-center text-400 gap-1">
+<form>
+  <div>
+    <div>
+      <div class="border-b border-gray-300 mb-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+          <div>
+            <label class="text-400 block">Vendor</label>
+            <input type="text" [(ngModel)]="vendorForm.Vendor" name="vendor" class="textbox-180" />
+          </div>
+          <div>
+            <label class="text-400 block">Manufacturer Name</label>
             <input
-              type="radio"
-              [value]="true"
-              checked
+              type="text"
+              [(ngModel)]="vendorForm.ManufacturerName"
+              name="manufacturerName"
+              class="textbox-180"
             />
-            Yes
-          </label> -->
+          </div>
+          <div>
+            <label class="text-400 block">Manufacturer Part No</label>
+            <input
+              type="text"
+              [(ngModel)]="vendorForm.ManufacturerPartNo"
+              name="manufacturerPartNo"
+              class="textbox-180"
+            />
+          </div>
+          <div>
+            <label class="text-400 block">Opening Quantity</label>
+            <input
+              type="text"
+              [(ngModel)]="vendorForm.OpeningQuantity"
+              name="openingQuantity"
+              class="textbox-180"
+            />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="text-400 block">Stock In Quantity</label>
+            <input
+              type="text"
+              [(ngModel)]="vendorForm.StockInQuantity"
+              name="stockInQuantity"
+              class="bg-bg-grey textbox-180"
+            />
+          </div>
+          <div>
+            <label class="text-400 block">Buying Price</label>
+            <input 
+              type="text" 
+              [(ngModel)]="vendorForm.Price" 
+              name="price"
+              class="textbox-180" 
+            />
+          </div>
 
-          <!-- No -->
-          <!-- <label class="flex items-center text-400 gap-1">
-            <input type="radio" formControlName="isActive" [value]="false" /> No
-          </label> -->
+          <!-- Currency -->
+          <div>
+            <label class="text-400 block">Currency</label>
+            <select 
+              [(ngModel)]="vendorForm.CurrencyID" 
+              name="currencyId"
+              class="textbox-180 text-400"
+            >
+              <option *ngFor="let currency of currencyList" [value]="currency.ID">
+                {{ currency.Code }}
+              </option>
+            </select>
+          </div>
 
           <!-- Add Vendor Button -->
-          <button type="button" class="btn-cancel textbox-150" (click)="addItem()">
-            + Add Vendor
-          </button>
-          <button *ngIf="items.length > 1" type="button" class="btn-cancel textbox-150" (click)="removeItem(i)">
-            - Remove Vendor
-          </button>
-          <button type="button" class="btn-cancel textbox-150 mb-4" (click)="saveVendors()">
-            + Save Vendor
-          </button>
+          <div>
+            <div class="flex gap-4 flex-wrap">
+              <button type="button" class="btn-cancel textbox-150" (click)="saveVendors()">
+                {{ isEditMode ? 'Update' : 'Add' }} Vendor
+              </button>
+              <button type="button" class="btn-cancel textbox-150 mb-4" (click)="resetForm()">
+                Reset
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- <app-vendor-list></app-vendor-list> -->
-  </div>
-  </div>
 </form>
+
+
+<hr>
+
+<app-vendor-list></app-vendor-list>
+
+
+
+
 
 
 

@@ -8,6 +8,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CombinedData, InventoryData } from '../models/inventoryData/inventory.interface';
 import { SparePartInventoryResponse } from '../../masters/models/spare-parts-Inventory/sparepart-inventory.interface';
 import { NewInventoryData, NewInventoryDataResponse } from '../models/newMapping/newMapping.interface';
+import {  VendorFormItem } from '../models/vendor/vendor.interface';
 
 
 @Injectable({
@@ -23,6 +24,8 @@ export class SparesService {
 
   baseApiService = inject(BaseApiService);
   constructor(private http: HttpClient) {}
+  private storageKey = 'employees';
+
 
   getCreditList(): Observable<any[]> {
     const headers = { 'ID': '-1' }; 
@@ -188,6 +191,20 @@ export class SparesService {
     );
   }
 
+
+  viewinventoryById(id?: string | number): Observable<SparePartInventoryResponse[]> {
+    const headersObj: { [key: string]: string } = {};
+    
+    if (id !== undefined && id !== null) {
+      headersObj['ID'] = id.toString();
+    }
+
+    return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
+      API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY,
+      headersObj
+    );
+  }
+
   getInventoryMappingList(): Observable<any[]> {
     return this.baseApiService.getWithHeaders(API_URLS.INVENTORY_MAPPING.INVENTORY_MAPPING,{
       ID: '24',
@@ -229,6 +246,38 @@ export class SparesService {
     return this.baseApiService.deleteWithHeaders<any[]>(API_URLS.INVENTORY_MAPPING.DELETE_STOCK_INVENTORY, headersObj);
   }
 
-  
+  /////////////// vendor ///////////////
+
+  addVendor(vendor: VendorFormItem) {
+    const vendors = this.getVendors();
+    vendor.id = vendors.length > 0 ? vendors[vendors.length - 1].id + 1 : 1;
+    vendors.push(vendor);
+    localStorage.setItem(this.storageKey, JSON.stringify(vendors));
+  } 
+
+  // Read
+
+  getVendors(): VendorFormItem[] {
+    return JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+  }
+
+
+  updateVendor(updatedVendor: VendorFormItem) {
+    const vendors = this.getVendors();
+    const index = vendors.findIndex(vendor => vendor.id === updatedVendor.id);
+    if (index !== -1) {
+      vendors[index] = updatedVendor;
+      localStorage.setItem(this.storageKey, JSON.stringify(vendors));
+    }
+  }
+
+  // Delete
+
+  deleteVendor(id: number) {
+    const vendors = this.getVendors().filter(vendor => vendor.id !== id);
+    localStorage.setItem(this.storageKey, JSON.stringify(vendors));
+  }
+
+  /////////////// vendor ///////////////
 
 }

@@ -26,36 +26,18 @@
   </div>
 </div>
 
-<!-- Settings -->
-<div
-  class="flex items-center justify-between border border-border-grey p-2 mb-2"
->
-  <div class="flex items-center gap-2 text-400 mb-0">
-    <label>Show</label>
-    <select class="textbox-180 w-[60px]">
-      <option>10</option>
-      <option>25</option>
-      <option>50</option>
-    </select>
-    <span>Records per page</span>
-  </div>
-  <!-- Settings Icon Placeholder -->
-  <div>
-    <button class="hover:bg-gray-100 p-1 rounded">
-      <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
-    </button>
-  </div>
-</div>
+
 
 <!-- Table -->
 <div class="overflow-auto">
+  <app-sortable-table
+  [data$]="ContainerListData$"
+  [columns]="columns"
+  (linkClick)="handleLinkClick($event)"
+  ></app-sortable-table>
+  
+  <!-- <app-pagination></app-pagination> -->
 </div>
 
 
-<app-sortable-table
-[data$]="ContainerListData$"
-[columns]="columns"
-(linkClick)="handleLinkClick($event)"
-></app-sortable-table>
 
-<app-pagination></app-pagination>

@@ -7,6 +7,7 @@ import {
   Validators,
   FormArray,
   AbstractControl,
+  FormsModule
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { VendorListComponent } from '../vendor-list/vendor-list.component';
@@ -14,132 +15,105 @@ import { MastersService } from '../../../masters/services/masters.service';
 import { InventoryService } from '../../services/inventory.service';
 import { VendorData } from '../../models/inventoryData/inventory.interface';
 import { SparesService } from '../../services/spares.service';
-
-interface VendorFormItem {
-  Vendor: string;
-  ManufacturerName: string;
-  ManufacturerPartNo: string;
-  OpeningQuantity: string;
-  StockInQuantity: string;
-  Price: string;
-  CurrencyID: number;
-  MaxQuantity: string;
-}
+import { VendorFormItem } from '../../models/vendor/vendor.interface';
 
 @Component({
   selector: 'app-add-vendor',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, VendorListComponent],
+  imports: [CommonModule, ReactiveFormsModule, VendorListComponent, FormsModule],
   templateUrl: './add-vendor.component.html',
   styleUrl: './add-vendor.component.css',
 })
 export class AddVendorComponent implements OnInit {
-  formArrayForm: FormGroup;
+  readonly masterService = inject(MastersService);
+  readonly inventoryService = inject(InventoryService);
+  readonly sparesService = inject(SparesService);
+
+  @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
+
+  vendorForm: VendorFormItem = {
+    id: 0,
+    Vendor: '',
+    ManufacturerName: '',
+    ManufacturerPartNo: '',
+    OpeningQuantity: '',
+    StockInQuantity: '',
+    Price: '',
+    CurrencyID: 0,
+    MaxQuantity: ''
+  };
+
   currencies: any[] = [];
   isSubmitting = false;
   currencyList: any[] = [];
-
-   readonly masterService = inject(MastersService);
-   readonly inventoryService = inject(InventoryService);
-  SparesService = inject(SparesService)
-  @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
+  vendorForms: VendorFormItem[] = [];
+  isEditMode = false;
 
   constructor(
     private readonly fb: FormBuilder,
     private readonly router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    this.initializeForm();
     this.loadCurrencies();
+    this.loadVendors();
   }
 
-   initializeForm(): void {
-    this.formArrayForm = this.fb.group({
-      items: this.fb.array([this.createItem()]),
-    });
-  }
-  
-   loadCurrencies(): void {
+  loadCurrencies(): void {
     this.masterService.viewCurrency().subscribe({
       next: (response: any) => {
-        debugger
         this.currencyList = response;
-        console.log('Currencies loaded:', this.currencyList);
       },
       error: (error: any) => {
         console.error('Error loading currencies:', error);
       }
     });
   }
-  
-  createItem(): FormGroup {
-    return this.fb.group({
-      Vendor: ['', [Validators.required, Validators.minLength(2)]],
-      ManufacturerName: ['', [Validators.required, Validators.minLength(2)]],
-      ManufacturerPartNo: [''],
-      OpeningQuantity: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-      StockInQuantity: ['', [Validators.required, Validators.pattern('^[0-9]*$')]],
-      Price: ['', [Validators.required, Validators.pattern('^[0-9]+(\\.[0-9]{1,2})?$')]],
-      CurrencyID: [1, Validators.required],
-      MaxQuantity: ['', [Validators.required, Validators.pattern('^[0-9]*$')]]
-    });
-  }
- 
-  addItem(): void {
-    this.items.push(this.createItem());
-  }
-  
-  removeItem(index: number): void {
-    if (this.items.length > 1) {
-      this.items.removeAt(index);
-    }
-  }
-  
-  get items(): FormArray {
-    return this.formArrayForm.get('items') as FormArray;
-  }
 
   saveVendors(): void {
-    this.inventoryService.setVendorsData(this.formArrayForm.value.items);
-    this.vendorsUpdated.emit(this.formArrayForm.value.items); // 
+    if (this.isEditMode) {
+      this.sparesService.updateVendor(this.vendorForm);
+      this.isEditMode = false;
+    } else {
+      this.sparesService.addVendor(this.vendorForm);
+      console.log(this.vendorForm);
+      this.vendorForms.push(this.vendorForm);
+    this.loadVendors();
+
+    }
+    this.resetForm();
+    this.loadVendors();
   }
 
-  // getCurrency(): void {
-  //   this.SparesService.getCurrencyList().subscribe({
-  //     next: (data: any[]) => {
-  //       debugger
-  //       this.currencyList = data;
-  //       console.log('Gas types loaded:', this.currencyList);
-  //     },
-  //     error: (error) => {
-  //       console.error('Error fetching gas type list:', error);
-  //     }
-  //   });
-  // }
 
-  
-   markFormGroupTouched(formGroup: FormGroup | FormArray): void {
-    Object.keys(formGroup.controls).forEach(key => {
-      const control = formGroup.get(key);
-      if (control instanceof FormGroup || control instanceof FormArray) {
-        this.markFormGroupTouched(control);
-      } else {
-        control?.markAsTouched();
-      }
-    });
+  loadVendors(): void {
+    this.vendorForms = this.sparesService.getVendors();
   }
 
-  getErrorMessage(control: AbstractControl): string {
-    if (control.hasError('required')) {
-      return 'This field is required';
+  deleteVendor(id: number): void {
+    if (confirm('Are you sure you want to delete this vendor?')) {
+      this.sparesService.deleteVendor(id);
+      this.loadVendors();
     }
-    if (control.hasError('pattern')) {
-      return 'Please enter a valid number';
-    }
-    if (control.hasError('minlength')) {
-      return 'Minimum length is 2 characters';
-    }
-    return '';
+  }
+
+  editVendor(vendor: VendorFormItem): void {
+    this.vendorForm = { ...vendor };
+    this.isEditMode = true;
+  }
+
+  resetForm(): void {
+    this.vendorForm = {
+      id: 0,
+      Vendor: '',
+      ManufacturerName: '',
+      ManufacturerPartNo: '',
+      OpeningQuantity: '',
+      StockInQuantity: '',
+      Price: '',
+      CurrencyID: 0,
+      MaxQuantity: ''
+    };
+    this.isEditMode = false;
   }
 }

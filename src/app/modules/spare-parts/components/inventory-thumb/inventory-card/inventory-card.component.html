@@ -1,59 +1,72 @@
+<!-- Loading State -->
+<div *ngIf="isLoading" class="flex justify-center items-center w-full h-[240px]">
+  <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+</div>
 
-<!-- @for (item of SparesService.parts; track item) { -->
-<div *ngFor="let item of SparesService.parts" class="relative w-full max-w-xs sm:max-w-sm md:max-w-[200px] h-[240px] border border-border-grey rounded-[10px] shadow-md bg-white p-3 mb-4">
-  <!-- Diagonal Ribbon (Top-Left) -->
-  <div class="absolute top-0 left-0 w-[100px] h-[100px] overflow-hidden">
-    <div
-      class="absolute -left-[45px] top-[15px] w-[140px] -rotate-45 text-[9px] text-white text-center py-[2px] uppercase"
-      [ngStyle]="{
-        'background-color': item.status === 'REFRIGERANT' ? '#2262CC' : ''
-      }"
-    >
-      {{ item.status }}
+<!-- Error State -->
+<div *ngIf="error" class="w-full max-w-xs sm:max-w-sm md:max-w-[200px] h-[240px] border border-red-300 rounded-[10px] bg-red-50 p-4 mb-4">
+  <p class="text-red-600 text-center">{{ error }}</p>
+  <button (click)="refreshData()" class="mt-4 px-4 py-2 bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors">
+    Retry
+  </button>
+</div>
+
+<!-- Spare Parts Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+  <div *ngFor="let item of spareParts" class="relative w-full max-w-xs sm:max-w-sm md:max-w-[200px] h-[240px] border border-border-grey rounded-[10px] shadow-md bg-white p-3 mb-4 hover:shadow-lg transition-shadow">
+    <!-- Refrigerant Badge -->
+    <div *ngIf="item.IsRefrigerant" class="absolute top-0 left-0 w-[100px] h-[100px] overflow-hidden">
+      <div class="absolute -left-[45px] top-[15px] w-[140px] -rotate-45 text-[9px] text-white text-center py-[2px] uppercase bg-blue-600">
+        Refrigerant
+      </div>
+    </div>
+
+    <!-- Menu Icon -->
+    <div class="absolute top-2 right-2">
+      <img
+        src="assets/icons/menu-dots.svg"
+        alt="Menu options"
+        class="w-4 h-4 cursor-pointer hover:opacity-75 transition-opacity"
+      />
+    </div>
+
+    <!-- Part Details -->
+    <div class="text-center pb-2">
+      <p class="text-text-blue font-semibold mb-2 truncate" [title]="item.PartNo">{{ item.PartNo }}</p>
+      <p class="text-gray-600 text-sm mb-1 truncate" [title]="item.PartDescription">{{ item.PartDescription }}</p>
+    </div>
+
+    <!-- Specifications -->
+    <div class="space-y-1 text-sm">
+      <div class="flex justify-between items-center">
+        <span class="text-gray-500">Cedex Code:</span>
+        <span class="font-medium">{{ item.CedexCode }}</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-gray-500">Opening Qty:</span>
+        <span class="font-medium">{{ item.OpeningQuantity }}</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-gray-500">Stock in Qty:</span>
+        <span class="font-medium">{{ item.StockInQuantity }}</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-gray-500">Reserved Qty:</span>
+        <span class="font-medium">{{ item.ReservedQuantity }}</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-gray-500">Issuance Qty:</span>
+        <span class="font-medium">{{ item.IssuanceQuantity }}</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-gray-500">Consumed Qty:</span>
+        <span class="font-medium">{{ item.ConsumedQuantity }}</span>
+      </div>
     </div>
   </div>
-
-  <!-- 3-dot Menu Icon -->
-  <div class="absolute top-2 right-2">
-    <img
-      src="assets/icons/menu-dots.svg"
-      alt="3-dot menu icon"
-      class="w-4 h-4 cursor-pointer"
-    />
-  </div>
-
-  <!-- Part Code & Name -->
-  <div class="text-center pb-2">
-    <p class="text-text-blue text-700 mb-2">{{ item.code }}</p>
-    <p class="text-400 mb-1">{{ item.name }}</p>
-  </div>
-
-  <!-- Specs List -->
-  <div class="mb-2">
-    <p class="flex justify-between">
-      <span class="text-400 mb-2">Cedex Code:</span>
-      <span class="text-700 mb-2">{{ item.CedexCode }}</span>
-    </p>
-    <p class="flex justify-between">
-      <span class="text-400 mb-2">Opening Qty:</span>
-      <span class="text-700 mb-2">{{ item.OpeningQuantity }}</span>
-    </p>
-    <p class="flex justify-between">
-      <span class="text-400 mb-2">Stock in Qty:</span>
-      <span class="text-700 mb-2">{{ item.StockInQuantity }}</span>
-    </p>
-    <p class="flex justify-between">
-      <span class="text-400 mb-2">Reserved Qty:</span>
-      <span class="text-700 mb-2">{{ item.ReservedQuantity }}</span>
-    </p>
-    <p class="flex justify-between">
-      <span class="text-400 mb-2">Issuance Qty:</span>
-      <span class="text-700 mb-2">{{ item.IssuanceQuantity }}</span>
-    </p>
-    <p class="flex justify-between">
-      <span class="text-400 mb-2">Consumed Qty:</span>
-      <span class="text-700 mb-2">{{ item.ConsumedQuantity }}</span>
-    </p>
-  </div>
 </div>
-<!-- } -->
+
+<!-- Empty State -->
+<div *ngIf="!isLoading && !error && spareParts.length === 0" class="text-center py-8">
+  <p class="text-gray-500">No spare parts found</p>
+</div>

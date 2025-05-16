@@ -1,15 +1,19 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { VendorFormItem } from '../../models/vendor/vendor.interface';
+import { SparesService } from '../../services/spares.service';
+import { VendorData } from '../../models/inventoryData/inventory.interface';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-vendor-list',
   standalone: true,
-  imports: [CommonModule, NzIconModule],
+  imports: [CommonModule, NzIconModule,FormsModule],
   templateUrl: './vendor-list.component.html',
   styleUrl: './vendor-list.component.css',
 })
-export class VendorListComponent {
+export class VendorListComponent implements OnInit {
   vendors = [
     {
       vendor: 'JIGAS',
@@ -35,11 +39,30 @@ export class VendorListComponent {
     },
   ];
 
+  vendorForms: VendorFormItem[] = [];
+  readonly sparesService = inject(SparesService);
+
+  @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
+
+
+  ngOnInit(): void {
+    debugger
+    this.loadVendors();
+  }
+
   editVendor(vendor: any): void {
     console.log('Edit clicked:', vendor);
   }
 
   deleteVendor(vendor: any): void {
-    this.vendors = this.vendors.filter((v) => v !== vendor);
+    debugger
+    if (confirm('Are you sure you want to delete this vendor?')) {
+      this.sparesService.deleteVendor(vendor);
+      this.loadVendors();
+    }
+  }
+
+  loadVendors(): void {
+    this.vendorForms = this.sparesService.getVendors();
   }
 }

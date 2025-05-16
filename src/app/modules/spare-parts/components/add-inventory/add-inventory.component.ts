@@ -65,7 +65,7 @@ export class AddInventoryComponent implements OnInit {
       if(Number(this.inventoryId) > 0 ){
         this.operationType = 'Edit';
         
-        this.SparesService.viewComponentById(this.inventoryId as string).subscribe(
+        this.SparesService.viewinventoryById(this.inventoryId as string).subscribe(
           (data: any) => {
             this.sparepartsData = data[0];
             this.inventoryForm.patchValue(data[0]);
