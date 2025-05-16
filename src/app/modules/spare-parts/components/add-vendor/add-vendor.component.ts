@@ -75,25 +75,33 @@ export class AddVendorComponent implements OnInit {
       this.sparesService.updateVendor(this.vendorForm);
       this.isEditMode = false;
     } else {
-      this.sparesService.addVendor(this.vendorForm);
-      console.log(this.vendorForm);
-      this.vendorForms.push(this.vendorForm);
-    this.loadVendors();
-
+      const newId = this.vendorForms.length > 0 
+        ? Math.max(...this.vendorForms.map(v => v.id)) + 1 
+        : 1;
+      
+      const newVendor = {
+        ...this.vendorForm,
+        id: newId
+      };
+      
+      this.sparesService.addVendor(newVendor);
+      this.vendorForms = [...this.vendorForms, newVendor];
     }
     this.resetForm();
-    this.loadVendors();
   }
 
-
   loadVendors(): void {
-    this.vendorForms = this.sparesService.getVendors();
+    const vendors = this.sparesService.getVendors();
+    this.vendorForms = vendors.map((vendor, index) => ({
+      ...vendor,
+      id: vendor.id || index + 1
+    }));
   }
 
   deleteVendor(id: number): void {
     if (confirm('Are you sure you want to delete this vendor?')) {
       this.sparesService.deleteVendor(id);
-      this.loadVendors();
+      this.vendorForms = this.vendorForms.filter(vendor => vendor.id !== id);
     }
   }
 

@@ -77,10 +77,20 @@
   <app-inventory-thumb></app-inventory-thumb>
 </ng-container>
 
+<div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
+<div *ngIf="pendingActivateRow" class="delete relative flex items-center justify-between">
+  <span>Do you want to Activate <strong></strong></span>
+  <div class="flex gap-2">
+    <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">Yes, Delete</button>
+    <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelActivate()">No, Cancel</button>
+  </div>
+</div>
+</div>
+
 <!-- Table View -->
 <div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
   <div *ngIf="pendingDeleteRow" class="delete relative flex items-center justify-between">
-    <span>Do you want to delete <strong>{{ pendingDeleteRow?.Code }}</strong> Component Code?</span>
+    <span>Do you want to Inactivate <strong></strong></span>
     <div class="flex gap-2">
       <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">Yes, Delete</button>
       <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">No, Cancel</button>

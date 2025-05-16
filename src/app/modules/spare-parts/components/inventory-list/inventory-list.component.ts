@@ -7,12 +7,13 @@ import { PaginationComponent } from '../../../../shared/components/pagination/pa
 import { Router } from '@angular/router';
 import { MastersService } from '../../../masters/services/masters.service';
 import { SparesService } from '../../services/spares.service';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { TableColumnSort } from '../../models/table-col-sort';
 import { LIST_INVENTORY_COLUMNS } from '../../../masters/table-configs/list-inventory.column';
 import { SortableTableComponent } from '../../../../shared/components/sortable-table/sortable-table.component';
 
 interface SparePart {
+  ID: number;
   PartNo: string;
   PartDescription: string;
   CedexCode: string;
@@ -22,6 +23,8 @@ interface SparePart {
   ReservedQuantity: number;
   IssuanceQuantity: number;
   ConsumedQuantity: number;
+  IsActive: boolean;
+  currencyCode?: string;
 }
 
 @Component({
@@ -46,23 +49,27 @@ export class InventoryListComponent implements OnInit {
   loading: boolean = false;
   error: string | null = null;
   columns: TableColumnSort[] = LIST_INVENTORY_COLUMNS;
-  sparePartsList$ = new Observable<any>();
+  sparePartsList$: Observable<SparePart[]>;
+  ActiveStatus: Observable<SparePart[]>;
   canEditRow = true;
   canDeleteRow = true;
-  pendingDeleteRow: any = null;
+  pendingDeleteRow: SparePart | null = null;
+  pendingActivateRow: boolean = false;
   deleteMessage: string | null = null;
   pendingDeleteCode: string | null = null;
-  pendingDeleteId: string | number | null = null;
+  pendingDeleteId: number | null = null;
 
   private readonly sparesService = inject(SparesService);
   private readonly router = inject(Router);
 
   ngOnInit(): void {
     this.loadSpareParts();
+
   }
 
   private loadSpareParts(): void {
     this.sparePartsList$ = this.sparesService.getSpareParts();
+    console.log(this.sparePartsList$, 'sparePartsList$');
   }
 
   newInventory(): void {
@@ -77,54 +84,77 @@ export class InventoryListComponent implements OnInit {
     this.clearDeletePrompt();
   }
 
+  cancelActivate(): void {
+    this.pendingActivateRow = false;
+  }
+
   private clearDeletePrompt(): void {
     this.pendingDeleteRow = null;
+    this.pendingDeleteId = null;
+    this.deleteMessage = null;
   }
 
-  deleteRow(row: any): void {
-    debugger; 
+  deleteRow(row: SparePart): void {
     this.pendingDeleteRow = row;
-
-  }
-  promptDelete(row: any): void {
-    // this.pendingDeleteCode = row.currencyCode; // adjust if key is different
     this.pendingDeleteId = row.ID;
   }
 
   confirmDelete(): void {
-    if (this.pendingDeleteRow?.ID) {
-      this.sparesService.deleteStockInventory(this.pendingDeleteRow.ID).subscribe({
+    if (this.pendingDeleteId) {
+      this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
         next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+          this.deleteMessage = 'Inventory deleted successfully.';
           this.loadSpareParts();
           this.clearDeletePrompt();
         },
         error: (err) => {
           console.error('Delete failed:', err);
+          this.error = 'Failed to delete inventory.';
           this.clearDeletePrompt();
         }
       });
     }
   }
 
+  confirmActivate(): void {
+    if (this.pendingDeleteId) {
+      this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
+        next: () => {
+          this.deleteMessage = 'Inventory deleted successfully.';
+          this.loadSpareParts();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error('Delete failed:', err);
+          this.error = 'Failed to delete inventory.';
+          this.clearDeletePrompt();
+        }
+      });
+    }
+  }
+
+
   goToPartView(partNo: string): void {
     this.router.navigate(['spares/inventory/edit', partNo]);
   }
 
-  editPart(partNo: any): void {
-     
-    this.router.navigate(['spares/inventory/add'], {
-      queryParams: { id: partNo.ID }
-    });
+  editPart(part: SparePart): void {
+    if(part.IsActive == false){
+    this.pendingActivateRow = true;
+      this.confirmActivate();
+    }else if(part.IsActive == true){
+      this.router.navigate(['spares/inventory/add'], {
+        queryParams: { id: part.ID }
+      });
+    }
   }
 
+
   deletePart(partNo: string): void {
-    // TODO: Implement delete functionality
     console.log('Delete part:', partNo);
   }
 
   addStock(partNo: string): void {
-    // TODO: Implement add stock functionality
     console.log('Add stock for part:', partNo);
   }
 }

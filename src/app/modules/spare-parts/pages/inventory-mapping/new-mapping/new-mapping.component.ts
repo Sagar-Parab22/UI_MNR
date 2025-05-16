@@ -105,7 +105,6 @@ export class NewMappingComponent implements OnInit {
   }
 
   getpartcodeList(): void {
-    debugger
     this.SparesService.getPartCodeList().subscribe({
       next: (data: PartCode[]) => {
         this.partCodeList = data;
@@ -158,7 +157,6 @@ export class NewMappingComponent implements OnInit {
     this.mappingForm.get('StockId')!.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe((selectedInventoryId: any) => {
-        debugger
         const StockId = parseInt(selectedInventoryId, 10);
   
         if (StockId) {
