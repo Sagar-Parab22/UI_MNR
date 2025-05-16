@@ -106,6 +106,7 @@ export class HoursContractComponent {
       this.masterService.addHourContract(this.hourForm.value,this.fileUploaded).subscribe({
         next: (res) => {
           console.log(res);
+          this.location.back();    
         },
         error: (err) => {
           console.log(err);

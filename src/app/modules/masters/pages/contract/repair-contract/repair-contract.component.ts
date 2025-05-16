@@ -141,6 +141,7 @@ export class RepairContractComponent {
         .subscribe({
           next: (response) => {
             this.onReset();
+            this.location.back();
             // TODO: Add success notification
           },
           error: (error) => {

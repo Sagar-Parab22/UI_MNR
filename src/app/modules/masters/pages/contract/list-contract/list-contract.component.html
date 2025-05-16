@@ -83,60 +83,9 @@
 
     <!-- Table -->
     <div class="overflow-x-auto">
-      <!-- <table class="min-w-full text-400 border border-border-grey">
-        <thead class="bg-bg-grey">
-          <tr>
-            <th class="border-r border-white px-2 py-2">Contract Code</th>
-            <th class="border-r border-white px-2 py-2">Operator Name</th>
-            <th class="border-r border-white px-2 py-2">Contract Type</th>
-            <th class="border-r border-white px-2 py-2">Valid from</th>
-            <th class="border-r border-white px-2 py-2">Valid till</th>
-            <th class="border border-border-grey px-2 py-2 text-center">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            *ngFor="let row of rows; let i = index"
-            class="border border-border-grey text-center"
-          >
-            <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
-              <a href="#">{{ row.contractCode }}</a>
-            </td>
-            <td class="px-2 py-2">{{ row.operatorName }}</td>
-            <td class="px-2 py-2">{{ row.contractType }}</td>
-            <td class="px-2 py-2">{{ row.validFrom }}</td>
-            <td class="px-2 py-2">{{ row.validTill }}</td>
-            <td class="px-2 py-2 text-center align-middle">
-              <div class="flex justify-center items-center gap-2">
-                <button (click)="editRow(i)">
-                  <nz-icon
-                    nzType="edit"
-                    nzTheme="outline"
-                    class="text-text-blue"
-                  ></nz-icon>
-                </button>
-                <button (click)="deleteRow(row)" class="p-1">
-                  <nz-icon
-                    nzType="delete"
-                    nzTheme="outline"
-                    class="text-text-red"
-                  ></nz-icon>
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table> -->
-
       <app-sortable-table
         [data$]="contractData$"
         [columns]="columns"
-        [canEdit]="canEditRow"
-        [canDelete]="canDeleteRow"
-        (editRow)="editRow($event)"
-        (deleteRow)="deleteRow($event)"
       ></app-sortable-table>
     </div>
   </div>
