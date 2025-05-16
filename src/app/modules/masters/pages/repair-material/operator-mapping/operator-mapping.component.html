@@ -1,1 +1,95 @@
-<p>operator-mapping works!</p>
+<form [formGroup]="operatorMappingForm">
+    <div class="w-full border border-border-grey p-4 bg-white">
+        <!-- Header -->
+        <div class="flex justify-between items-center border-b border-border-grey mb-4">
+            <h2 class="text-700-title">{{ operationType }} Operator Mapping</h2>
+            <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200" type="button">
+                <nz-icon [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'" nzTheme="outline"
+                    class="up-down-circle"></nz-icon>
+            </button>
+        </div>
+
+        <!-- Form Panel -->
+        <div [ngClass]="{
+          'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
+          'max-h-[500px] opacity-100 overflow-visible': isPanelOpen
+        }" class="transition-all duration-500 ease-in-out">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Operator Code -->
+                <div>
+                    <label class="block text-400">Operator Code Name</label>
+                    <select formControlName="OperatorCode" class="textbox-180 text-400">
+                        <option value="">Select</option>
+                        <option *ngFor="let op of operatorList" [value]="op.value">{{ op.label }}</option>
+                    </select>
+                </div>
+
+                <!-- Repair Code -->
+                <div>
+                    <label class="block text-400">Repair (Mode+Code) Set Code/Name</label>
+                    <select formControlName="RepairCode" class="textbox-180 text-400 ">
+                        <option value="">Select</option>
+                        <option *ngFor="let repair of repairList" [value]="repair.value">{{ repair.label }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Add Row -->
+            <div class="grid grid-cols-4 gap-4 mt-4">
+                <div>
+                    <label class="block text-400">ISO Size</label>
+                    <input type="text" formControlName="ISOSize" class="textbox-180 text-400" />
+                </div>
+
+                <!-- Depo Size -->
+                <div>
+                    <label class="block text-400">Depo Size</label>
+                    <input type="text" formControlName="DepoSize" class="textbox-180 text-400" />
+                </div>
+
+                <div>
+                    <label class="block text-400">New Mode + Code Operator</label>
+                    <input formControlName="ModeCodeOperator" class="textbox-180 text-400" readonly />
+                </div>
+
+                <div class="flex items-end">
+                    <button class="btn-add" type="button" (click)="addMappingRow()">Add</button>
+                  </div>
+            </div>
+
+            <!-- Mappings Table -->
+            <div class="overflow-x-auto mt-4">
+                <table class="min-w-full text-400 border border-border-grey mb-2">
+                    <thead class="bg-bg-grey">
+                        <tr>
+                            <th class="px-2 py-2 border">New Mode + Code Operator</th>
+                            <th class="px-2 py-2 border">ISO Size</th>
+                            <th class="px-2 py-2 border">Depo Size</th>
+                            <th class="px-2 py-2 border text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let row of mappedRows; let i = index" class="border">
+                            <td class="px-2 py-2">{{ row.ModeCodeOperator }}</td>
+                            <td class="px-2 py-2">{{ row.ISOSize }}</td>
+                            <td class="px-2 py-2">{{ row.DepoSize }}</td>
+                            <td class="px-2 py-2 text-center">
+                                <button class="text-red-600" (click)="removeRow(i)">
+                                    <nz-icon nzType="delete" nzTheme="outline"></nz-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-between mt-4">
+                <button type="button" class="btn-cancel">Reset</button>
+                <button type="button" class="btn-add" (click)="onSave()" [disabled]="mappedRows.length === 0">
+                    Save
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
