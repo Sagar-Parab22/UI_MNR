@@ -90,24 +90,28 @@ export class AddContainerComponent implements OnInit, OnDestroy {
     this.containerService
       .getEstimateType()
       .pipe(takeUntil(this.destroy$))
-      .subscribe({next : (data) => {
-        this.estimateTypeOptions = data;
-      },
-      error : (error) =>{
-        this.logger.error(error);
-      }
-    });
+      .subscribe({
+        next: (data) => {
+          this.estimateTypeOptions = data;
+        },
+        error: (error) => {
+          this.logger.error(error);
+        },
+      });
   }
 
   getOperatorCode(): void {
     this.containerService
       .getOperatorCode()
       .pipe(takeUntil(this.destroy$))
-      .subscribe({next : (data) => {
-        this.operatorCodeList = data;
-      },error : (error) =>{
-        this.logger.error(error);
-      }});
+      .subscribe({
+        next: (data) => {
+          this.operatorCodeList = data;
+        },
+        error: (error) => {
+          this.logger.error(error);
+        },
+      });
   }
 
   onOperatorCodeChange(event: Event): void {
@@ -174,26 +178,28 @@ export class AddContainerComponent implements OnInit, OnDestroy {
     this.containerService
       .getConditionCode()
       .pipe(takeUntil(this.destroy$))
-      .subscribe({ next : (data) => {
-        this.conditionCodeList = data;
-      },
-      error : (error) =>{
-        this.logger.error(error)
-      }
-    });
+      .subscribe({
+        next: (data) => {
+          this.conditionCodeList = data;
+        },
+        error: (error) => {
+          this.logger.error(error);
+        },
+      });
   }
 
   getYearOfManufacture(): void {
     this.containerService
       .getManufacturerYears()
       .pipe(takeUntil(this.destroy$))
-      .subscribe({ next : (data) => {
-        this.yearOfManufactureList = data;
-      },
-      error : (error) =>{
-        this.logger.error(error);
-      }
-    });
+      .subscribe({
+        next: (data) => {
+          this.yearOfManufactureList = data;
+        },
+        error: (error) => {
+          this.logger.error(error);
+        },
+      });
   }
 
   onEstimateTypeChange(event: Event): void {
