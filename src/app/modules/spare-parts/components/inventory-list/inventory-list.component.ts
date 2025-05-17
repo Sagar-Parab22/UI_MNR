@@ -86,6 +86,8 @@ export class InventoryListComponent implements OnInit {
 
   cancelActivate(): void {
     this.pendingActivateRow = false;
+    this.pendingDeleteId = null;
+    this.deleteMessage = null;
   }
 
   private clearDeletePrompt(): void {

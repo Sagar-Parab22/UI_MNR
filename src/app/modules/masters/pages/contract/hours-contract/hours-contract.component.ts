@@ -85,8 +85,14 @@ export class HoursContractComponent {
     this.fileInput.nativeElement.click();
   }
 
-  cancel(): void {
+  back(): void {
     this.location.back();
+  }
+
+  cancel(): void {
+    this.hourForm.reset();
+    this.selectedFileName = '';
+    this.isFileSelected = false;
   }
 
   handleFileInput(event: Event): void {

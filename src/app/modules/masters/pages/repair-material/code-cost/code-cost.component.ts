@@ -45,7 +45,7 @@ export class CodeCostComponent {
       ID:[0],
       Code: ['', Validators.required,Validators.maxLength(3)],
       Name: ['', Validators.required],
-      CurrencyID: [],
+      CurrencyID: [null, Validators.required],
       LongName: [''],
       Amount: ['', [Validators.required, Validators.min(0)]],
       IsActive: [true],

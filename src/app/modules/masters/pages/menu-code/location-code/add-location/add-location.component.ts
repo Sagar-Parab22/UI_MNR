@@ -59,7 +59,7 @@ export class AddLocationComponent {
   
       this.locationForm = this.fb.group({
         Code: ['', Validators.required],
-        Name: [''],
+        Name: ['', Validators.required],
         LongName: [''],
         IsActive: [true],
         componentIds: [''],

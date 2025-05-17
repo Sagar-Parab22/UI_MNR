@@ -20,7 +20,7 @@
       <!-- First Row -->
       <div class="flex flex-row">
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Description</label>
+          <label class="text-400 block">Description <span class="text-text-red">*</span></label>
           <input
             type="text"
             class="textbox-180"
@@ -28,15 +28,15 @@
           />
         </div>
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">N’s Series</label>
+          <label class="text-400 block">N’s Series <span class="text-text-red">*</span></label>
           <input type="text" class="textbox-180" formControlName="Nsseries" />
         </div>
         <div class="w-[25%]">
-          <label class="text-400 block">N’Piece</label>
+          <label class="text-400 block">N’Piece <span class="text-text-red">*</span></label>
           <input type="text" class="textbox-180" formControlName="NPiece" />
         </div>
         <div class="w-[25%]">
-          <label class="text-400 block">Role Models</label>
+          <label class="text-400 block">Role Models <span class="text-text-red">*</span></label>
           <input type="text" class="textbox-180" formControlName="RoleModel" />
         </div>
       </div>
@@ -44,11 +44,11 @@
       <!-- Second Row - 3 columns -->
       <div class="flex flex-row w-full mt-2">
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Loud</label>
+          <label class="text-400 block">Loud <span class="text-text-red">*</span></label>
           <input type="text" class="textbox-180" formControlName="Loud" />
         </div>
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Control Date of GAS Tool</label>
+          <label class="text-400 block">Control Date of GAS Tool <span class="text-text-red">*</span></label>
           <input
             type="datetime-local"
             class="px-3 py-2 border border-border-grey textbox-180 text-400"
@@ -56,7 +56,7 @@
           />
         </div>
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Date of Purchase of GAS Tool</label>
+          <label class="text-400 block">Date of Purchase of GAS Tool <span class="text-text-red">*</span></label>
           <input
             type="datetime-local"
             class="px-3 py-2 border border-border-grey textbox-180 text-400"
@@ -78,12 +78,12 @@
 
       <!-- Footer Buttons -->
       <div class="flex justify-between mt-4">
-        <button type="button" class="btn-cancel" (click)="onReset()" >
-          Reset
+        <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'">
+          Back
         </button>
         <div class="flex gap-2">
-        <button type="button" class="btn-cancel" (click)="onCancel()" *ngIf="operationType=='Edit'" >
-          Cancel
+        <button type="button" class="btn-cancel" (click)="onCancel()"  >
+          Clear
         </button>
         <button
           type="button"

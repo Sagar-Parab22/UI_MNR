@@ -11,12 +11,12 @@
     <!-- Row 1 -->
     <div class="flex flex-row w-full">
       <div class="w-[25%]">
-        <label class="text-400 block">Code</label>
+        <label class="text-400 block">Code <span class="text-text-red">*</span></label>
         <input type="text" class="textbox-180 text-400" formControlName="Code" [readonly]="operationType === 'Edit'"
           [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }" />
       </div>
       <div class="w-[25%]">
-        <label class="text-400 block">Name</label>
+        <label class="text-400 block">Name <span class="text-text-red">*</span></label>
         <input type="text" class="textbox-180 text-400" formControlName="Name" />
       </div>
       <div class="w-[50%]">

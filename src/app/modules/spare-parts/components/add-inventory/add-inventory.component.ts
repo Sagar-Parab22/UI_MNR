@@ -142,7 +142,7 @@ export class AddInventoryComponent implements OnInit {
       // Update vendor data with inventory form data
       const updatedVendorData = this.vendorData.map(vendor => ({
         ...vendor,
-        MaxQuantity: formData.MaxQuantity || 0,
+        MaxQuantity: formData.MaxQuantity,
         PartNo: formData.PartNo,
         CedexCode: formData.CedexCode,
         PartDescription: formData.PartDescription

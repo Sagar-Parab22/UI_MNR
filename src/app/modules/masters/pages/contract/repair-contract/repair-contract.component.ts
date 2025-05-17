@@ -120,13 +120,8 @@ export class RepairContractComponent {
     this.location.back();
   }
 
-  onReset(): void {
-    this.form.reset({
-      SiteID: '4',
-      CrtByTokenID: 4
-    });
-    this.resetFileInput();
-    this.errorMessage = null;
+  back(): void {
+    this.location.back();
   }
 
   onSubmit(): void {
@@ -140,7 +135,7 @@ export class RepairContractComponent {
         )
         .subscribe({
           next: (response) => {
-            this.onReset();
+            this.cancel();
             this.location.back();
             // TODO: Add success notification
           },
@@ -165,6 +160,9 @@ export class RepairContractComponent {
   }
 
   cancel(): void {
-    this.location.back();
+    this.form.reset({
+      SiteID: '4',
+      CrtByTokenID: 4
+    });
   }
 }
