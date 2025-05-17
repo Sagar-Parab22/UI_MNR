@@ -212,7 +212,6 @@ export class AddContainerComponent implements OnInit, OnDestroy {
   }
 
   Submit(): void {
-    debugger;
     if (this.containerForm.valid) {
       const formValue = this.containerForm.value;
 
@@ -231,7 +230,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
       };
 
       this.containerService.saveContainer(dto).subscribe({
-        next: (response) => {
+        next: () => {
           this.router.navigate(['/container/list']);
         },
         error: (error) => {
