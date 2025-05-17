@@ -50,8 +50,6 @@ export class ViewContainerComponent implements OnInit, OnDestroy {
             },
           });
       }
-      // else{
-      // }
     });
   }
 
