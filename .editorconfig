@@ -1,16 +1,27 @@
-# Editor configuration, see https://editorconfig.org
+# EditorConfig helps maintain consistent coding styles
 root = true
 
+# All files
 [*]
 charset = utf-8
-indent_style = space
-indent_size = 2
+end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
 
-[*.ts]
-quote_type = single
+# TypeScript, JavaScript, JSON, HTML, and CSS
+[*.{ts,js,json,html,css,scss}]
+indent_style = space
+indent_size = 2
 
+# Markdown files (don't trim trailing whitespace — needed for MD formatting)
 [*.md]
-max_line_length = off
 trim_trailing_whitespace = false
+indent_style = space
+indent_size = 2
+
+# YAML files (used in GitHub Actions, Angular schematics)
+[*.yml]
+indent_style = space
+indent_size = 2
