@@ -4,7 +4,7 @@
       <div class="border-b border-gray-300 mb-4">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
           <div>
-            <label class="text-400 block">Vendor</label>
+            <label class="text-400 block">Vendor <span class="text-text-red">*</span></label>
             <input type="text" [(ngModel)]="vendorForm.Vendor" name="vendor" class="textbox-180" />
           </div>
           <div>
@@ -26,7 +26,7 @@
             />
           </div>
           <div>
-            <label class="text-400 block">Opening Quantity</label>
+            <label class="text-400 block">Opening Quantity <span class="text-text-red">*</span></label>
             <input
               type="text"
               [(ngModel)]="vendorForm.OpeningQuantity"
@@ -46,7 +46,7 @@
             />
           </div>
           <div>
-            <label class="text-400 block">Buying Price</label>
+            <label class="text-400 block">Buying Price <span class="text-text-red">*</span></label>
             <input 
               type="text" 
               [(ngModel)]="vendorForm.Price" 
@@ -57,7 +57,7 @@
 
           <!-- Currency -->
           <div>
-            <label class="text-400 block">Currency</label>
+            <label class="text-400 block">Currency <span class="text-text-red">*</span></label>
             <select 
               [(ngModel)]="vendorForm.CurrencyID" 
               name="currencyId"

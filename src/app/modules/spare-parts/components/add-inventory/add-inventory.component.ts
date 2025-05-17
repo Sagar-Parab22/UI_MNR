@@ -52,7 +52,7 @@ export class AddInventoryComponent implements OnInit {
       CedexCode: ['', Validators.required],
       IsRefrigerant: [false],
       GasType: [{ value: '', disabled: true }, Validators.required],  // 🔹 Initially disabled
-      MaxQuantity: [0],
+      MaxQuantity: ['', Validators.required], 
       IsConsumable: [false],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });

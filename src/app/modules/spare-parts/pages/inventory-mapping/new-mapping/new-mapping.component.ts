@@ -193,7 +193,7 @@ export class NewMappingComponent implements OnInit {
       Name: [''],
       SellingPrice: [],
       Currency: [''],
-      StockId: ['']
+      StockId: ['', Validators.required]
     });
   }
 
