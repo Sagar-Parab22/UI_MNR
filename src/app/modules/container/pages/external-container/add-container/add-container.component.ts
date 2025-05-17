@@ -14,7 +14,6 @@ import {
   QualityCode,
 } from './add-container.types';
 import { LoggerService } from '../../../../../shared/service/logger.service';
-import { error } from '@ant-design/icons-angular';
 
 @Component({
   selector: 'app-add-container',
