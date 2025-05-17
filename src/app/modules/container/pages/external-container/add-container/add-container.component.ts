@@ -55,7 +55,6 @@ interface operatorCode {
 export class AddContainerComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
-   /////////////////// New Code ///////////////////
    isoSizeTypeOptions: IsoSizeType[] = [];
    estimateTypeOptions: EstimateType[] = [];
    isoSizeList: IsoSizeTypeList[] = [];
@@ -65,9 +64,9 @@ export class AddContainerComponent implements OnInit, OnDestroy {
    operatorCodeList: operatorCode[] = [];
  
    private containerService = inject(ContainerService);
-   private route = inject(ActivatedRoute);
 
-   /////////////////// New Code ///////////////////
+   private filterNames : string[] = ["Estimated","Damage"];
+
   containerForm: FormGroup;
   estimateType: string | undefined = '';
   containerID: string | undefined = '';
@@ -170,7 +169,10 @@ export class AddContainerComponent implements OnInit, OnDestroy {
 
   getQualityCode(): void {
     this.containerService.getQualityCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
-      this.qualityCodeList = data;
+      const filteredNames = data
+      .filter(item => this.filterNames.includes(item.Name));
+      debugger;
+      this.qualityCodeList = filteredNames;
     });
   }
 
