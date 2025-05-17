@@ -1,49 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, OnDestroy } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ContainerService } from '../../../services/container.service';
 import { EstimateTransactionDto } from '../../../models/estimation-creation/estimation_creation.interface';
 import { Subject, takeUntil } from 'rxjs';
-
-
-interface IsoSizeType {
-  Id: number;
-  ISOSzType: string;
-  OperatorSizeType: string;
-  IsRefCargo: string;
-}
-
-interface EstimateType {
-  Id: number;
-  Desc: string;
-  Code : string;
-}
-
-interface IsoSizeTypeList {
-  Id: number;
-  ISOSzType: string;
-  OperatorSizeType: string;
-  IsRefCargo: string;
-}
-
-interface QualityCode {
-  ID: number;
-  Name: string;
-  Code: string;
-}
-
-interface ConditionCode {
-  DMDamageId: number;
-  DMGCode: string;
-  DamageCode: string;
-}
-
-interface operatorCode {
-  Id: number;
-  OperatorCode: string;
-  OperatorCodeName: string;
-}
+import { ConditionCode, EstimateType, IsoSizeType, IsoSizeTypeList, operatorCode, QualityCode } from './add-container.types';
 
 @Component({
   selector: 'app-add-container',
@@ -114,7 +76,6 @@ export class AddContainerComponent implements OnInit, OnDestroy {
     this.router.navigate(['/container']);
   }
 
-  /////////////////// New Code ///////////////////
   getEstimateType(): void {
     this.containerService.getEstimateType().pipe(takeUntil(this.destroy$)).subscribe(data => {
       this.estimateTypeOptions = data;
@@ -171,7 +132,6 @@ export class AddContainerComponent implements OnInit, OnDestroy {
     this.containerService.getQualityCode().pipe(takeUntil(this.destroy$)).subscribe(data => {
       const filteredNames = data
       .filter(item => this.filterNames.includes(item.Name));
-      debugger;
       this.qualityCodeList = filteredNames;
     });
   }
@@ -188,7 +148,6 @@ export class AddContainerComponent implements OnInit, OnDestroy {
     });
   }
 
-  /////////////////// New Code ///////////////////
   onEstimateTypeChange(event: Event): void {
     const selectedEstimateType = (event.target as HTMLSelectElement).value;
     
