@@ -34,6 +34,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   ediID: string;
   operationType: string;
   ediData: any;
+  comId: any;
 
   communicationVisibility = {
     ftpPath: false,
@@ -55,6 +56,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    debugger
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
 
     this.route.queryParams.subscribe(params => {
@@ -64,8 +66,10 @@ export class EditEdiComponent implements OnInit, OnDestroy {
         
         this.masterService.getedi(this.ediID).subscribe(
           (data: any) => {
-            this.ediData = data[0];
-            this.operatorForm.patchValue(data[0]);
+            this.ediData = data;
+            this.comId = this.ediData.CommunicationID;
+            this.operatorForm.patchValue(data);
+            this.onCommunicationTypeChange(this.comId);
             console.log(this.ediData);
           },
           (error) => {
@@ -82,7 +86,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     this.getEdi();
     this.getCommunicationType();
     this.getLoadFrequency();
-    this.onCommunicationTypeChange();
   }
 
   get emailRecipientsFormArray(): FormArray {
@@ -167,8 +170,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     });
   }
 
-  onCommunicationTypeChange(event?: Event): void {
-    const selectedOption = event ? (event.target as HTMLSelectElement).value : this.operatorForm.get('CommunicationID')?.value;
+  onCommunicationTypeChange(value: any): void {
+    this.comId = value;
+    let selectedOption = String(this.comId);
     this.communicationVisibility = {
       ftpPath: false,
       sftpKeyPath: false,

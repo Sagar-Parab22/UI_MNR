@@ -26,8 +26,8 @@ import { ExchangeRateComponent } from './exchange-rate/exchange-rate.component';
 })
 export class MenuCodeComponent {
   tabs = [
-    { label: 'Location Code' },
     { label: 'Component Code' },
+    { label: 'Location Code' },
     { label: 'Country Code' },
     { label: 'City Code' },
     { label: 'Currency Code' },
