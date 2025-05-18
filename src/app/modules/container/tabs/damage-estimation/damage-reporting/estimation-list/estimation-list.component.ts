@@ -15,15 +15,12 @@ import { LocationCode } from '../damage-reporting.interface';
 export class EstimationListComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit,OnDestroy  {
   
   private destroy$ = new Subject<void>();
-  // private LocationCodeList : LocationCode[];
 
   constructor(public inject : Injector){
     super(inject);
-    debugger
   }
 
   ngOnInit(): void {
-    // this.getLocationCode();
   }
 
   estimationList = [
@@ -40,26 +37,9 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
     },
   ];
 
-
   removeItem(item: any) {
     this.estimationList = this.estimationList.filter((est) => est !== item);
   }
-
-  // getLocationCode(){
-  //   let siteID : number  = 4;
-  //   let LocationCode : string  = "";
-
-  //   this.estimation_list.getLocationCode(siteID,LocationCode).pipe(takeUntil(this.destroy$)).subscribe({
-  //     next: (data) => {
-  //       debugger
-  //       this.LocationCodeList = data
-  //     },
-  //     error: (error) => {
-  //       this.logger?.error("Error Occured",error,this.constructor.name,"getLocationCode");
-  //     },
-  //   })
-  // }
-
 
   ngOnDestroy(): void {
     this.destroy$.next();

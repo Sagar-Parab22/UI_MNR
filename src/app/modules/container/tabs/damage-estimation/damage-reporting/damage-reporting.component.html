@@ -80,8 +80,8 @@
       <label class="block text-400">UOM</label>
       <select class="textbox-180 text-400">
         <option>Select</option>
-        <option *ngFor="let uom of UOMList" [value]="uom.LOVId">
-          {{ uom.LovCode }}
+        <option *ngFor="let uom of UOMList" [value]="uom.ID">
+          {{ uom.Code }}
         </option>
       </select>
     </div>

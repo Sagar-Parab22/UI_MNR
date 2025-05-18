@@ -31,8 +31,8 @@ export interface ResponsibleType {
 }
 
 export interface UOMType {
-  LOVId: number;
-  LovCode: string;
+  ID: number;
+  Code: string;
 }
 
 export interface ComponentCodeType {

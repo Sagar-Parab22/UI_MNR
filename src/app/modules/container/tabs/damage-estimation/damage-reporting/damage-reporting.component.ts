@@ -148,7 +148,6 @@ export class DamageReportingComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any) => {
-          debugger;
           this.ReponsibleList = data;
         },
         error: (error) => {
@@ -196,7 +195,6 @@ export class DamageReportingComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any) => {
-          debugger;
           this.ComponentCodeList = data;
         },
         error: (error) => {
@@ -232,7 +230,6 @@ export class DamageReportingComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any) => {
-          debugger;
           this.RepairModeCodeDataList = data;
         },
         error: (error) => {
