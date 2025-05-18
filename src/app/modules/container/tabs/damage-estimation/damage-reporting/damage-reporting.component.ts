@@ -1,10 +1,17 @@
-import { Component, Injector, OnDestroy, OnInit } from "@angular/core";
+import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
 import { UploadImageComponent } from "./upload-image/upload-image.component";
 import { AddPartComponent } from "./add-part/add-part.component";
 import { CommonModule } from "@angular/common";
 import { EstimationListComponent } from "./estimation-list/estimation-list.component";
 import { Subject, takeUntil } from "rxjs";
-import { LocationCode } from "./estiamtion-list.interface";
+import {
+  ComponentCodeType,
+  DamageType,
+  LocationCode,
+  RepairType,
+  ResponsibleType,
+  UOMType,
+} from "./damage-reporting.interface";
 import { DamageReportingService } from "./service/damage-reporting.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { LogClass } from "../../../../../shared/utils/logger";
@@ -33,6 +40,12 @@ export class DamageReportingComponent
   parts: number[] = [];
   private destroy$ = new Subject<void>();
   LocationCodeList: LocationCode[];
+  RepairModeCodeList: string[];
+  DamageTypeList: DamageType[];
+  RepairTypeList: RepairType[];
+  ReponsibleList: ResponsibleType[];
+  UOMList: UOMType[];
+  ComponentCodeList: ComponentCodeType[];
 
   constructor(
     public inject: Injector,
@@ -43,6 +56,10 @@ export class DamageReportingComponent
 
   ngOnInit(): void {
     this.getLocationCode();
+    this.getDamageType();
+    this.getRepairType();
+    this.getResponsible();
+    this.getUOM();
   }
 
   addPartComponent() {
@@ -61,8 +78,7 @@ export class DamageReportingComponent
       .getLocationCode(siteID, LocationCode)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (data) => {
-          debugger;
+        next: (data: any) => {
           this.LocationCodeList = data;
         },
         error: (error) => {
@@ -74,6 +90,158 @@ export class DamageReportingComponent
           );
         },
       });
+  }
+
+  getDamageType() {
+    let DamageType: string = "";
+
+    this.damage_reporting
+      .getDamageType(DamageType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          this.DamageTypeList = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error Occured",
+            error,
+            this.constructor.name,
+            "getDamageType"
+          );
+        },
+      });
+  }
+
+  getRepairType() {
+    let RepairTypeItem: string = "";
+
+    this.damage_reporting
+      .getRepairType(RepairTypeItem)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          this.RepairTypeList = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error Occured",
+            error,
+            this.constructor.name,
+            "getRepairType"
+          );
+        },
+      });
+  }
+
+  getResponsible() {
+    let LovType: string = "Responsible";
+
+    this.damage_reporting
+      .GetResponsible(LovType)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          debugger;
+          this.ReponsibleList = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error Occured",
+            error,
+            this.constructor.name,
+            "getResponsible"
+          );
+        },
+      });
+  }
+
+  getUOM() {
+    this.damage_reporting
+      .GetUOM()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          debugger;
+          this.UOMList = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error Occured",
+            error,
+            this.constructor.name,
+            "getUOM"
+          );
+        },
+      });
+  }
+
+  getComponentCode(event: Event) {
+    const selectElement = event.target as HTMLSelectElement;
+    const LocationCode =
+      selectElement.options[selectElement.selectedIndex].text;
+
+    debugger;
+    let SiteID: number = 4;
+    let ComponentCode: string = "";
+
+    this.damage_reporting
+      .GetComponentCode(SiteID, LocationCode, ComponentCode)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          debugger;
+          this.ComponentCodeList = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error Occured",
+            error,
+            this.constructor.name,
+            "getComponentCode"
+          );
+        },
+      });
+  }
+
+  getRepairModeCode(event: Event) {
+    const selectElement = event.target as HTMLSelectElement;
+    const LocationCode =
+      selectElement.options[selectElement.selectedIndex].text;
+
+    let Text: string = "";
+    const isLiveRefer = "";
+    let OperatorCode: number = 1;
+    let EstimateId: string = "";
+
+    this.damage_reporting
+      .GetRepairModeCode(
+        OperatorCode,
+        Text,
+        isLiveRefer,
+        EstimateId,
+        LocationCode
+      )
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          debugger;
+          this.ComponentCodeList = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error Occured",
+            error,
+            this.constructor.name,
+            "getRepairModeCode"
+          );
+        },
+      });
+  }
+
+  fillLocationCodeDependent(event: Event) {
+    this.getComponentCode(event);
+    this.getRepairModeCode(event);
   }
 
   ngOnDestroy(): void {

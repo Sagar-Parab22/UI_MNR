@@ -1,4 +1,4 @@
-import { inject, Injectable } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { BaseApiService } from "../../../../../../shared/service/base-api.service";
 import { Observable } from "rxjs";
 import { API_URLS } from "../../../../../../shared/constants/constants";
@@ -7,10 +7,6 @@ import { API_URLS } from "../../../../../../shared/constants/constants";
   providedIn: "root",
 })
 export class DamageReportingService {
-  parts: any[];
-  sparepartsFiles: any[];
-  debitList: any[];
-  creditList: any[];
 
   constructor(private baseApiService : BaseApiService) {}
 
@@ -24,4 +20,53 @@ export class DamageReportingService {
       headersObj
     );
   }
+
+  GetComponentCode(SiteID : number,LocationCode :string , ComponentCode : string) : Observable<any>{
+    const headersObj : {[key : string] : string} = {};
+
+    headersObj["SiteID"] = SiteID.toString();
+    headersObj["LocationCode"] = LocationCode;
+    headersObj["ComponentCode"] = ComponentCode;
+
+    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.COMPONENT_CODE,headersObj);
+  }
+  
+  getDamageType(DamageType : string) : Observable<any>{
+    const headersObj : {[key : string] :string} = {};
+
+    headersObj["DamageType"] = DamageType;
+    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.DAMAGE_TYPE,headersObj);
+  }
+
+  getRepairType(RepairTypeItem : string) : Observable<any>{
+    const headersObj : {[key : string] :string} = {};
+
+    headersObj["RepairTypeItem"] = RepairTypeItem;
+    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.REPAIR_TYPE,headersObj);
+  }
+
+  GetResponsible(Responsible : string) : Observable<any>{
+    const headersObj : {[key : string] :string} = {};
+    headersObj["LovType"] = Responsible;
+    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.RESPONSIBLE_TYPE,headersObj);
+  }
+
+
+  GetUOM() : Observable<any>{
+    return this.baseApiService.get(API_URLS.ESTIMATION_CREATION.UOM);
+  }
+
+  GetRepairModeCode(OperatorID :number,Text : string,IsLiveReefer :string, EstimateId : string,LocationCode : string){
+    const headersObj : {[key : string] :string} = {};
+    headersObj["OperatorId"] = OperatorID.toString();
+    headersObj["Text"] = Text;
+    headersObj["IsLiveReefer"] = IsLiveReefer;
+    headersObj["EstimateId"] = EstimateId;
+    headersObj["LocationCode"] = LocationCode;
+
+    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.REPAIRMODE_CODE,headersObj);
+  }
+
+
+
 }

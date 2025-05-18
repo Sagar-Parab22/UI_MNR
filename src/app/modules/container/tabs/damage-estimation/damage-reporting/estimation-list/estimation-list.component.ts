@@ -3,7 +3,7 @@ import { Component, Injector, OnDestroy, OnInit } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { LoggerHolderMixin } from '../../../../../../shared/mixins/Logger.mixin';
 import { Subject, takeUntil } from 'rxjs';
-import { LocationCode } from '../estiamtion-list.interface';
+import { LocationCode } from '../damage-reporting.interface';
 
 @Component({
   selector: 'app-estimation-list',

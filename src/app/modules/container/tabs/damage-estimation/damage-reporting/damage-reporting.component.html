@@ -5,7 +5,7 @@
     <!-- Row 1 -->
     <div>
       <label class="block text-400">Location Code</label>
-      <select class="textbox-180 text-400 location-select" >
+      <select class="textbox-180 text-400 location-select" (change)="fillLocationCodeDependent($event)">
         <option>Select</option>
         <option *ngFor="let loc of LocationCodeList" [value]="loc.ID">
           {{ loc.Name }}
@@ -19,17 +19,23 @@
       </select>
     </div>
     <div>
-      <label class="block text-400">Comp Code</label>
-      <select class="textbox-180 text-400">
+      <label class="block text-400" >Comp Code</label>
+      <select class="textbox-180 text-400" >
         <option>Select</option>
+        <option *ngFor="let component of ComponentCodeList" [value]="component.ID">
+          {{ component.Name }}
+        </option>
       </select>
     </div>
 
     <!-- Row 2 -->
     <div>
-      <label class="block text-400">Damage Mode</label>
+      <label class="block text-400">Damage Type</label>
       <select class="textbox-180 text-400">
         <option>Select</option>
+        <option *ngFor="let loc of DamageTypeList" [value]="loc.ID">
+          {{ loc.LongName }}
+        </option>
       </select>
     </div>
     <div class="flex gap-2">
@@ -50,21 +56,30 @@
         <label class="block text-400">Repair Type</label>
         <select class="textbox-180 text-400 w-full">
           <option>Select</option>
+          <option *ngFor="let repairItem of RepairTypeList" [value]="repairItem.ID">
+            {{ repairItem.LongName }}
+          </option>
         </select>
       </div>
     </div>
-    <div>
+    <!-- <div>
       <label class="block text-400">Damage Type</label>
       <select class="textbox-180 text-400">
         <option>Select</option>
+        <option *ngFor="let loc of DamageTypeList" [value]="loc.ID">
+          {{ loc.LongName }}
+        </option>
       </select>
-    </div>
+    </div> -->
 
     <!-- Row 3 -->
     <div>
       <label class="block text-400">UOM</label>
       <select class="textbox-180 text-400">
         <option>Select</option>
+        <option *ngFor="let uom of UOMList" [value]="uom.LOVId">
+          {{ uom.LovCode }}
+        </option>
       </select>
     </div>
 
@@ -74,6 +89,9 @@
         <label class="block text-400">Responsible</label>
         <select class="textbox-180 text-400">
           <option>Select</option>
+          <option *ngFor="let responsible of ReponsibleList" [value]="responsible.Code">
+            {{ responsible.Desc }}
+          </option>
         </select>
       </div>
       <div class="ml-10">
