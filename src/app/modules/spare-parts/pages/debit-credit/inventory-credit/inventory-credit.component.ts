@@ -5,11 +5,16 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SparesService } from '../../../services/spares.service';
 import { MastersService } from '../../../../masters/services/masters.service';
 import { Credit } from '../../../models/credit/credit.interface';
+import { SortableTableComponent, TableColumnSort } from '../../../../../shared/components/sortable-table/sortable-table.component';
+import { Observable } from 'rxjs';
+import { LIST_CREDIT_COLUMNS } from '../../../table-configs/credit.coulmns';
+import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
 
 @Component({
   selector: 'app-inventory-credit',
   standalone: true,
-  imports: [CommonModule, FormsModule, NzIconModule],
+  imports: [CommonModule, FormsModule, NzIconModule, 
+    PaginationComponent, SortableTableComponent],
   templateUrl: './inventory-credit.component.html',
   styleUrl: './inventory-credit.component.css',
 })
@@ -18,6 +23,13 @@ export class InventoryCreditComponent implements OnInit{
   editingIndex: number | null = null;
   operationType: string;
   SparesService = inject(SparesService)  
+  inventoryCredit$ = new Observable<any>();
+
+  canEditRow = true;
+  canDeleteRow = true;
+  successMessage: string | null = null;
+
+  columns: TableColumnSort[] = LIST_CREDIT_COLUMNS;
   // MastersService = inject(MastersService)  
   constructor(private sparesService: SparesService) {}
   // ngOnInit(): void {
@@ -30,6 +42,9 @@ export class InventoryCreditComponent implements OnInit{
   }
 
   loadCreditData(): void {
+
+    this.inventoryCredit$ = this.sparesService.getCreditList();
+
     this.sparesService.getCreditList().subscribe(
       (data: any[]) => {
         this.rows = data;
@@ -62,6 +77,16 @@ export class InventoryCreditComponent implements OnInit{
   cancelEdit(): void {
     this.editingIndex = null;
   }
+
+  handleLinkClick(event: any): void {
+    console.log(event);
+  }
+
+  deleteRow(event: any): void {
+    console.log(event);
+  }
+
+
 
 }
  

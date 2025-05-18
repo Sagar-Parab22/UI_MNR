@@ -21,7 +21,7 @@
     <!-- First Row -->
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
-        <label class="text-400 block">Country Code</label>
+        <label class="text-400 block">Country Code <span class="text-text-red">*</span></label>
         <input type="text" class="textbox-180" formControlName="Code" />
         <div
           *ngIf="
@@ -34,7 +34,7 @@
         </div>
       </div>
       <div class="w-[25%] pr-2">
-        <label class="text-400 block">Country Name</label>
+        <label class="text-400 block">Country Name <span class="text-text-red">*</span></label>
         <input type="text" class="textbox-180" formControlName="Name" />
         <div
           *ngIf="

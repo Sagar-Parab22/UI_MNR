@@ -6,7 +6,7 @@
       Back
     </a>
     &gt;&gt;
-    <span>New Repair Code Contract</span>
+    <span>New Repair Contract</span>
   </div>
 </div>
 
@@ -14,7 +14,7 @@
 <form [formGroup]="form" class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
-    <h2 class="text-700-title py-2">Repair Code Contract</h2>
+    <h2 class="text-700-title py-2">Repair Contract</h2>
   </div>
  
   <!-- First Row -->
@@ -138,11 +138,11 @@
 
   <!-- Buttons Outside but Aligned -->
   <div class="flex justify-between mt-4">
-    <button type="button" class="btn-cancel" (click)="onReset()" [disabled]="isSubmitting">
-      Reset
+    <button type="button" class="btn-cancel" (click)="back()">
+      Back
     </button>
     <div class="flex gap-2">
-      <button class="btn-cancel" type="button" (click)="cancel()">Cancel</button>
+      <button class="btn-cancel" type="button" (click)="cancel()" [disabled]="isSubmitting">Clear</button>
     <button
       type="button"
       class="btn-add"

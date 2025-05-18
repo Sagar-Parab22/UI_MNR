@@ -59,8 +59,8 @@ export class AddGastoolComponent {
       NPiece: ['', Validators.required],
       RoleModel: ['', Validators.required],
       Loud: ['', Validators.required],
-      ControlDate: [''],
-      DateOfPurchase: [''],
+      ControlDate: ['', Validators.required],
+      DateOfPurchase: ['', Validators.required],
       IsActive:[true],
       CrtByTokenID: [0],
       MdByTokenID: [null],
@@ -152,12 +152,13 @@ export class AddGastoolComponent {
   }
 
   onCancel(): void {
-    this.onReset();
-    this.router.navigate(['masters/gas-tools']);
+    this.gasToolForm.reset({ IsActive: true });
+
   }
 
   // Reset form fields
   onReset(): void {
-    this.gasToolForm.reset({ IsActive: true });
+    this.router.navigate(['masters/gas-tools']);
+
   }
 }

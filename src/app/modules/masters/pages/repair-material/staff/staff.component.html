@@ -28,7 +28,7 @@
           <!-- Column 1: Code & Active -->
           <div class="flex flex-col gap-2 w-[25%]">
             <div>
-              <label class="text-400 block">Repair Staff Code</label>
+              <label class="text-400 block">Repair Staff Code <span class="text-text-red">*</span></label>
               <input
                 type="text"
                 maxlength="5"
@@ -54,7 +54,7 @@
 
           <!-- Column 2: Staff Name -->
           <div class="w-[25%]">
-            <label class="text-400 block">Repair Staff Name</label>
+            <label class="text-400 block">Repair Staff Name <span class="text-text-red">*</span></label>
             <input
               type="text"
               class="textbox-180 text-400"
@@ -64,7 +64,7 @@
 
           <!-- Column 3: Category  -->
           <div class="w-[25%]">
-            <label class="text-400 block">Staff Category</label>
+            <label class="text-400 block">Staff Category <span class="text-text-red">*</span></label>
             <select formControlName="CategoryId" class="textbox-180 text-400">
               <option value="">-- Select Category --</option>
               <option *ngFor="let category of masterService.staffList" [value]="category.Code">
@@ -75,7 +75,7 @@
 
           <!-- Column 4: Skill -->
           <div class="w-[25%]">
-            <label class="text-400 block">Staff Skill Level</label>
+            <label class="text-400 block">Staff Skill Level <span class="text-text-red">*</span></label>
             <input
               type="text"
               class="textbox-180 text-400"

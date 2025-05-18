@@ -47,7 +47,7 @@ export class StaffComponent {
       Code: ['', Validators.required],
       IsActive: [true, Validators.required],
       Name: ['', Validators.required],
-      CategoryId: [],
+      CategoryId: [null, Validators.required],
       SkillLevel: ['', [Validators.required, Validators.min(1)]],
       SiteId: [Number('4')],// change to siteId
       crtByTokenID: [Number('1234')],

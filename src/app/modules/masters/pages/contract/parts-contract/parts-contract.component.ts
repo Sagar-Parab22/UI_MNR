@@ -97,7 +97,7 @@ export class PartsContractComponent {
     this.location.back();
   }
 
-  cancel(): void {
+  back(): void {
     this.location.back();
   }
 

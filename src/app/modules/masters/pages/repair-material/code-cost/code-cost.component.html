@@ -30,7 +30,7 @@
         <!-- Form Grid -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-400">Repair Material Code</label>
+            <label class="block text-400">Repair Material Code <span class="text-text-red">*</span></label>
             <input
               type="text"
               maxlength="3"
@@ -42,7 +42,7 @@
           </div>
 
           <div>
-            <label class="block text-400">Repair Material Name</label>
+            <label class="block text-400">Repair Material Name <span class="text-text-red">*</span></label>
             <input
               type="text"
               class="textbox-180 text-400"
@@ -53,7 +53,7 @@
           </div>
 
           <div>
-            <label class="block text-400">Repair Material Currency</label>
+            <label class="block text-400">Repair Material Currency <span class="text-text-red">*</span></label>
               <select formControlName="CurrencyID" class="textbox-180 text-400">
               <option value="">-- Select Currency --</option>
               <option *ngFor="let currency of masterService.activeCurrencies" [value]="currency.ID">
@@ -63,7 +63,7 @@
           </div>
 
           <div>
-            <label class="block text-400">Repair Material Cost/Amount</label>
+            <label class="block text-400">Repair Material Cost/Amount <span class="text-text-red">*</span></label>
             <input
               type="number"
               class="textbox-180 text-400"

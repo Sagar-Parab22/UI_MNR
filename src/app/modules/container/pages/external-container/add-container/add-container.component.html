@@ -38,7 +38,7 @@
       (change)="onEstimateTypeChange($event)">
         <option value="">Select</option>
         <option *ngFor="let option of estimateTypeOptions" [value]="option.Id">
-          {{ option.Code }}
+          {{ option.Desc }}
         </option>
       </select>
       <div

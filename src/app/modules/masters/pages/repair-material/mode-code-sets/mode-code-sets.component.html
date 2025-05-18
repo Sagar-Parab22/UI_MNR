@@ -18,12 +18,12 @@
         <!-- Grid Layout -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-400">Repair Mode + Code Set Code</label>
+            <label class="block text-400">Repair Mode + Code Set Code <span class="text-text-red">*</span></label>
             <input type="text" maxlength="3" class="textbox-180 text-400" formControlName="Code"
               [readonly]="operationType === 'Edit'" [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }" />
           </div>
           <div>
-            <label class="block text-400">Repair Mode + Code Set Name</label>
+            <label class="block text-400">Repair Mode + Code Set Name <span class="text-text-red">*</span></label>
             <input type="text" class="textbox-180 text-400" formControlName="Name" />
           </div>
           <div>

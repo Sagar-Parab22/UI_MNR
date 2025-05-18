@@ -29,7 +29,7 @@ export class AddCityComponent {
   ngOnInit(): void {
     this.cityForm = this.fb.group({
       ID:[0],
-      CountryId:[],
+      CountryId:[null, Validators.required],
       Code: ['', Validators.required],
       Name: ['', Validators.required],
       LongName:[],

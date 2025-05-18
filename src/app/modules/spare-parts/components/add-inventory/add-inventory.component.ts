@@ -52,7 +52,7 @@ export class AddInventoryComponent implements OnInit {
       CedexCode: ['', Validators.required],
       IsRefrigerant: [false],
       GasType: [{ value: '', disabled: true }, Validators.required],  // 🔹 Initially disabled
-      MaxQuantity: [0],
+      MaxQuantity: ['', Validators.required], 
       IsConsumable: [false],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
     });
@@ -142,7 +142,7 @@ export class AddInventoryComponent implements OnInit {
       // Update vendor data with inventory form data
       const updatedVendorData = this.vendorData.map(vendor => ({
         ...vendor,
-        MaxQuantity: formData.MaxQuantity || 0,
+        MaxQuantity: formData.MaxQuantity,
         PartNo: formData.PartNo,
         CedexCode: formData.CedexCode,
         PartDescription: formData.PartDescription

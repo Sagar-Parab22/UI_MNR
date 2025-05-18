@@ -142,11 +142,10 @@
 
   <!-- Buttons -->
   <div class="flex justify-between mt-4">
-    <button type="button" class="btn-cancel" (click)="onReset()" [disabled]="isSubmitting">
-      Reset
-    </button>
+    <button type="button" class="btn-cancel" (click)="back()" > Back </button>
+      
     <div class="flex gap-2">
-      <button class="btn-cancel" type="button" (click)="cancel()">Cancel</button>
+      <button class="btn-cancel" type="button" (click)="onReset()" [disabled]="isSubmitting">Clear</button>
 
     <button
       type="button"
