@@ -206,6 +206,17 @@ INVENTORY_CREDIT : {
     UPDATE_STOCK_UPLOAD:'SparePart/UpdateInventoryMapping',
     STOCK_UPLOAD:'SparePart/InventoryStockUpload',
     DELETE_STOCK_INVENTORY:'SparePart/InventoryDetailStatusChange',
+    EDIT_SPAREPART_MAPPING:'SparePart/inventory/inventoryId',
     }, 
+
+    ESTIMATION_CREATION :{
+      LOCATION_CODE : 'EstimateCreation/LocationCode',
+      COMPONENT_CODE : 'EstimateCreation/ComponentCodeList',
+      DAMAGE_TYPE : 'EstimateCreation/DamageType',
+      REPAIR_TYPE : 'EstimateCreation/RepairTypeItem',
+      RESPONSIBLE_TYPE : 'EstimateCreation/LOVDetail',
+      UOM : 'EstimateCreation/EstimationUOM',
+      REPAIRMODE_CODE : 'EstimateCreation/RepairSetItem',
+    }
 
 }

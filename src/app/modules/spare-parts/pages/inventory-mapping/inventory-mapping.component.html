@@ -76,6 +76,7 @@
         <tr>
           <th class="border-r border-white px-2 py-2 w-10">#</th>
           <th class="border-r border-white px-2 py-2">Operator</th>
+          <!-- <th class="border-r border-white px-2 py-2">Stock ID</th> -->
           <th class="border-r border-white px-2 py-2">MFG Code</th>
           <th class="border-r border-white px-2 py-2">Part code</th>
           <th class="border-r border-white px-2 py-2">Part Description</th>
@@ -100,6 +101,7 @@
               </div>
             </td>
             <td class="px-2 py-2 text-text-blue text-left">{{ row.Code }}</td>
+            <!-- <td class="px-2 py-2">{{ row.StockID }}</td> -->
             <td class="px-2 py-2">{{ row.MFgCode }}</td>
             <td class="px-2 py-2">{{ row.PartNo }}</td>
             <td class="px-2 py-2">{{ row.PartDescription }}</td>
@@ -107,10 +109,10 @@
             <td class="px-2 py-2">{{ row.ClosingQuantity }}</td>
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center items-center gap-2">
-                <button (click)="editRow()">
+                <button (click)="editRow(row.ID)">
                   <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue p-1"></nz-icon>
                 </button> 
-                <button (click)="deleteRow()">
+                <button (click)="deleteRow(row.ID)">
                   <nz-icon nzType="delete" nzTheme="outline" class="text-text-red p-1"></nz-icon>
                 </button>
               </div>

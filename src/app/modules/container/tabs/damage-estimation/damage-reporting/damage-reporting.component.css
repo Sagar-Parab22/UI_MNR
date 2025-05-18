@@ -1,0 +1,5 @@
+.location-select {
+  overflow-y: auto;
+  height: auto;
+  max-height: 150px; /* adjust if needed */
+}

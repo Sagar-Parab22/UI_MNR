@@ -1,51 +1,45 @@
-import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { SparesService } from '../../../services/spares.service';
+import {
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { SparesService } from "../../../services/spares.service";
 
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
   Validators,
-} from '@angular/forms';
-
-interface Site {
-  disabled: boolean;
-  group: string | null;
-  selected: boolean;
-  text: string;
-  value: string;
-}
-
-interface Operator {
-  disabled: boolean;
-  group: string | null;
-  selected: boolean;
-  text: string;
-  value: string;
-}
+} from "@angular/forms";
+import { Operator, Site } from "./model";
+import { LoggerService } from "../../../../../shared/service/logger.service";
+import { error } from "@ant-design/icons-angular";
 
 @Component({
-  selector: 'app-upload-stock',
+  selector: "app-upload-stock",
   standalone: true,
   imports: [ReactiveFormsModule, CommonModule],
-  templateUrl: './upload-stock.component.html',
-  styleUrl: './upload-stock.component.css',
+  templateUrl: "./upload-stock.component.html",
+  styleUrl: "./upload-stock.component.css",
 })
 export class UploadStockComponent implements OnInit {
   form: FormGroup;
-  selectedFileName: string = '';
+  selectedFileName: string = "";
   siteList: Site[] = [];
   operatorList: Operator[] = [];
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
-  SparesService = inject(SparesService)  
+  SparesService = inject(SparesService);
 
-  constructor(private fb: FormBuilder) {
+
+  constructor(private fb: FormBuilder,private logger : LoggerService) {
     this.form = this.fb.group({
-      site: ['', Validators.required],
-      operator: ['', Validators.required],
+      site: ["", Validators.required],
+      operator: ["", Validators.required],
       files: [null, Validators.required],
     });
   }
@@ -65,7 +59,8 @@ export class UploadStockComponent implements OnInit {
         this.siteList = data;
       },
       error: (error) => {
-      }
+        this.logger.error(error);
+      },
     });
   }
 
@@ -73,6 +68,9 @@ export class UploadStockComponent implements OnInit {
     this.SparesService.getOperatorList().subscribe({
       next: (data: Operator[]) => {
         this.operatorList = data;
+      },
+      error : (error) =>{
+        this.logger.error(error);
       }
     });
   }
@@ -83,49 +81,41 @@ export class UploadStockComponent implements OnInit {
       this.selectedFileName = input.files[0].name;
       this.fileUploaded = input.files[0];
       this.isFileSelected = true;
-      this.form.get('files')?.setValue(input.files[0]);
+      this.form.get("files")?.setValue(input.files[0]);
     } else {
-      this.selectedFileName = '';
+      this.selectedFileName = "";
       this.isFileSelected = false;
       this.fileUploaded = null;
-      this.form.get('files')?.setValue(null);
+      this.form.get("files")?.setValue(null);
     }
   }
 
-  // onSubmit() {
-  //   if (this.form.valid) {
-  //     console.log(this.form.value);
-  //   }
-  // }
-
   onSubmit(): void {
-    debugger
+    debugger;
     if (!this.form.valid || !this.fileUploaded) return;
     const formData = new FormData();
-    formData.append('files', this.fileUploaded);
-    formData.append('SiteID', this.form.get('site')?.value);
-    formData.append('OperatorID', this.form.get('operator')?.value);
-  
+    formData.append("files", this.fileUploaded);
+    formData.append("SiteID", this.form.get("site")?.value);
+    formData.append("OperatorID", this.form.get("operator")?.value);
+
     this.SparesService.uploadStock(formData).subscribe({
       next: () => {
-        alert('File uploaded successfully.');
+        alert("File uploaded successfully.");
         this.onReset();
       },
       error: (err) => {
-        console.error('File upload failed:', err);
-        alert('File upload failed. Please try again.');
-      }
+        this.logger.error(err);
+        alert("File upload failed. Please try again.");
+      },
     });
-  
   }
-  
 
   onReset(): void {
     this.form.reset({
-      site: '',
-      operator: '',
+      site: "",
+      operator: "",
       file: null,
     });
-    this.selectedFileName = '';
+    this.selectedFileName = "";
   }
 }

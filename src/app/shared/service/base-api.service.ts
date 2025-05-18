@@ -83,6 +83,22 @@ export class BaseApiService {
     return this.http.put<TResponse>(url, body);
   }
 
+  putWithHeaders< TResponse>(
+    url: string,
+    headersObj: { [key: string]: string },
+    id?: string | number
+  ): Observable<TResponse> {
+    if (id !== undefined && id !== null) {
+      const encodedId = encodeBase64(id.toString());
+      headersObj['EncodedId'] = encodedId; // Or use a custom header key
+    }
+  
+    const headers = new HttpHeaders(headersObj);
+  
+    return this.http.put<TResponse>(url, { headers });
+  }
+
+
   // 5. DELETE — with headers + typed response
   deleteWithHeaders<TResponse>(
     url: string,
