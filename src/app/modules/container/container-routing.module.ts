@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
-import { AddContainerComponent } from './pages/external-container/add-container/add-container.component';
+import AddContainerComponent from './pages/external-container/add-container/add-container.component';
 import { ViewContainerListComponent } from './pages/external-container/view-container-list/view-container-list.component';
 import { ViewContainerComponent } from './pages/external-container/view-container/view-container.component';
 import { NotFoundComponent } from '../../shared/components/not-found/not-found.component';

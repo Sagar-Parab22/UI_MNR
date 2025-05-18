@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, Injector } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ContainerService } from '../../../services/container.service';
@@ -14,6 +14,7 @@ import {
   QualityCode,
 } from './add-container.types';
 import { LoggerService } from '../../../../../shared/service/logger.service';
+import { LoggerHolderMixin } from '../../../../../shared/mixins/Logger.mixin';
 
 @Component({
   selector: 'app-add-container',
@@ -22,7 +23,11 @@ import { LoggerService } from '../../../../../shared/service/logger.service';
   templateUrl: './add-container.component.html',
   styleUrl: './add-container.component.css',
 })
-export class AddContainerComponent implements OnInit, OnDestroy {
+export class AddContainerComponent extends LoggerHolderMixin(
+  class {
+    constructor(public injector: Injector) {}
+  }
+)  implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   isoSizeTypeOptions: IsoSizeType[] = [];
@@ -41,11 +46,12 @@ export class AddContainerComponent implements OnInit, OnDestroy {
   containerID: string | undefined = '';
   containerData: any;
 
-  constructor(
+  constructor(public inject : Injector,
     private fb: FormBuilder,
     private router: Router,
-    private logger: LoggerService
-  ) {}
+  ) {
+    super(inject);
+  }
 
   ngOnInit(): void {
     this.initForm();
@@ -94,7 +100,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.estimateTypeOptions = data;
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
   }
@@ -108,7 +114,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.operatorCodeList = data;
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
   }
@@ -127,7 +133,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.isoSizeTypeOptions = data;
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
   }
@@ -151,7 +157,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.isoSizeList = data;
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
   }
@@ -168,7 +174,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.qualityCodeList = filteredNames;
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
   }
@@ -182,7 +188,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.conditionCodeList = data;
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
   }
@@ -196,7 +202,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.yearOfManufactureList = data;
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
   }
@@ -233,7 +239,7 @@ export class AddContainerComponent implements OnInit, OnDestroy {
           this.router.navigate(['/container/list']);
         },
         error: (error) => {
-          this.logger.error(error);
+          this.logger?.error(error);
         },
       });
     } else {
