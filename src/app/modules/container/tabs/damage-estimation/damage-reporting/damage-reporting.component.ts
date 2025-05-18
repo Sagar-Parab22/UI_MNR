@@ -1,4 +1,4 @@
-import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
+import { Component, Injector, OnDestroy, OnInit } from "@angular/core";
 import { UploadImageComponent } from "./upload-image/upload-image.component";
 import { AddPartComponent } from "./add-part/add-part.component";
 import { CommonModule } from "@angular/common";
@@ -10,11 +10,13 @@ import {
   LocationCode,
   RepairType,
   ResponsibleType,
+  SharedDataType,
   UOMType,
 } from "./damage-reporting.interface";
 import { DamageReportingService } from "./service/damage-reporting.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { LogClass } from "../../../../../shared/utils/logger";
+import { SharedService } from "./service/Estimation-DataShare.service";
 
 @LogClass()
 @Component({
@@ -46,10 +48,12 @@ export class DamageReportingComponent
   ReponsibleList: ResponsibleType[];
   UOMList: UOMType[];
   ComponentCodeList: ComponentCodeType[];
+  receivedData: SharedDataType | null = null;
 
   constructor(
     public inject: Injector,
-    private damage_reporting: DamageReportingService
+    private damage_reporting: DamageReportingService,
+    private sharedService: SharedService
   ) {
     super(inject);
   }
@@ -211,8 +215,8 @@ export class DamageReportingComponent
 
     let Text: string = "";
     const isLiveRefer = "";
-    let OperatorCode: number = 1;
-    let EstimateId: string = "";
+    let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
+    let EstimateId: string = this.receivedData?.EstimationID ?? "";
 
     this.damage_reporting
       .GetRepairModeCode(
@@ -241,7 +245,27 @@ export class DamageReportingComponent
 
   fillLocationCodeDependent(event: Event) {
     this.getComponentCode(event);
+    debugger
+    this.getSharedData();
     this.getRepairModeCode(event);
+  }
+
+  getSharedData() {
+    this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
+      next: (data) => {
+        this.receivedData = data;
+        debugger;
+        console.log("Received:", this.receivedData);
+      },
+      error: (error) => {
+        this.logger?.error(
+          "Error Occured",
+          error,
+          this.constructor.name,
+          "getSharedData"
+        );
+      },
+    });
   }
 
   ngOnDestroy(): void {

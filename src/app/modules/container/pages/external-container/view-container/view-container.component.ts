@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
 import { TabsComponent } from "../../../tabs/tabs.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import {  ReactiveFormsModule } from "@angular/forms";
+import { ReactiveFormsModule } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
 import { Subject, takeUntil } from "rxjs";
@@ -19,7 +19,14 @@ import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
 })
-export class ViewContainerComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit, OnDestroy {
+export class ViewContainerComponent
+  extends LoggerHolderMixin(
+    class {
+      constructor(public injector: Injector) {}
+    }
+  )
+  implements OnInit, OnDestroy
+{
   showForm: boolean = true;
   containerID: string | undefined = "";
   containerData: any;
@@ -28,13 +35,12 @@ export class ViewContainerComponent extends LoggerHolderMixin(class{constructor(
   private containerService = inject(ContainerService);
   private destroy$ = new Subject<void>();
 
-  constructor(public inject : Injector,private sharedService : SharedService
-  ) {
+  constructor(public inject: Injector, private sharedService: SharedService) {
     super(inject);
   }
 
   ngOnInit(): void {
-    debugger
+    debugger;
     this.getByContainer();
   }
 
@@ -50,7 +56,12 @@ export class ViewContainerComponent extends LoggerHolderMixin(class{constructor(
               this.containerData = data[0];
             },
             error: (error) => {
-              this.logger?.error("Error occured : ",error,this.constructor.name,"getByContainer");
+              this.logger?.error(
+                "Error occured : ",
+                error,
+                this.constructor.name,
+                "getByContainer"
+              );
             },
           });
       }
@@ -67,8 +78,8 @@ export class ViewContainerComponent extends LoggerHolderMixin(class{constructor(
 
   sendData() {
     const data: SharedDataType = {
-      OperatorID : this.containerData.OperatorID,
-      EstimationID : this.containerData.EstimateId,
+      OperatorID: this.containerData.OperatorID,
+      EstimationID: this.containerData.EstimateId,
     };
     this.sharedService?.setData(data);
   }
