@@ -1,6 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, Injector, OnDestroy, OnInit } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { LoggerHolderMixin } from '../../../../../../shared/mixins/Logger.mixin';
+import { Subject, takeUntil } from 'rxjs';
+import { LocationCode } from '../estiamtion-list.interface';
 
 @Component({
   selector: 'app-estimation-list',
@@ -9,7 +12,20 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   templateUrl: './estimation-list.component.html',
   styleUrl: './estimation-list.component.css',
 })
-export class EstimationListComponent {
+export class EstimationListComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit,OnDestroy  {
+  
+  private destroy$ = new Subject<void>();
+  // private LocationCodeList : LocationCode[];
+
+  constructor(public inject : Injector){
+    super(inject);
+    debugger
+  }
+
+  ngOnInit(): void {
+    // this.getLocationCode();
+  }
+
   estimationList = [
     {
       modeCode: '03-5121',
@@ -23,7 +39,32 @@ export class EstimationListComponent {
       height: '0.00',
     },
   ];
+
+
   removeItem(item: any) {
     this.estimationList = this.estimationList.filter((est) => est !== item);
+  }
+
+  // getLocationCode(){
+  //   let siteID : number  = 4;
+  //   let LocationCode : string  = "";
+
+  //   this.estimation_list.getLocationCode(siteID,LocationCode).pipe(takeUntil(this.destroy$)).subscribe({
+  //     next: (data) => {
+  //       debugger
+  //       this.LocationCodeList = data
+  //     },
+  //     error: (error) => {
+  //       this.logger?.error("Error Occured",error,this.constructor.name,"getLocationCode");
+  //     },
+  //   })
+  // }
+
+
+
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

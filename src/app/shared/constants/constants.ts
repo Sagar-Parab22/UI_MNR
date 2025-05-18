@@ -209,4 +209,8 @@ INVENTORY_CREDIT : {
     EDIT_SPAREPART_MAPPING:'SparePart/inventory/inventoryId',
     }, 
 
+    ESTIMATION_CREATION :{
+      LOCATION_CODE : 'EstimateCreation/LocationCode'
+    }
+
 }

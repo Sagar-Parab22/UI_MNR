@@ -5,8 +5,11 @@
     <!-- Row 1 -->
     <div>
       <label class="block text-400">Location Code</label>
-      <select class="textbox-180 text-400">
+      <select class="textbox-180 text-400 location-select" >
         <option>Select</option>
+        <option *ngFor="let loc of LocationCodeList" [value]="loc.ID">
+          {{ loc.Name }}
+        </option>
       </select>
     </div>
     <div>

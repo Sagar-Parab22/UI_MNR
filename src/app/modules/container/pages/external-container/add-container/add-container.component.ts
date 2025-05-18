@@ -13,7 +13,6 @@ import {
   operatorCode,
   QualityCode,
 } from './add-container.types';
-import { LoggerService } from '../../../../../shared/service/logger.service';
 import { LoggerHolderMixin } from '../../../../../shared/mixins/Logger.mixin';
 
 @Component({
