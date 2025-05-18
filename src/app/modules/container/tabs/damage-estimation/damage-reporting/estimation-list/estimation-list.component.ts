@@ -61,8 +61,6 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
   // }
 
 
-
-
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();

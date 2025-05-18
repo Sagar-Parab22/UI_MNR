@@ -35,9 +35,14 @@ export interface UOMType {
   LovCode: string;
 }
 
-export interface ComponentCodeType{
-  ID:number;
-  Name :string;
-  Code :string;
-  LocationCode:string;
+export interface ComponentCodeType {
+  ID: number;
+  Name: string;
+  Code: string;
+  LocationCode: string;
+}
+
+export interface SharedDataType {
+  EstimationID: string;
+  OperatorID: number;
 }

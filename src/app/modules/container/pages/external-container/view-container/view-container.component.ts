@@ -1,13 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, OnDestroy, OnInit } from "@angular/core";
+import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
 import { TabsComponent } from "../../../tabs/tabs.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
-import { ActivatedRoute, Router } from "@angular/router";
+import {  ReactiveFormsModule } from "@angular/forms";
+import { ActivatedRoute } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
-import { LoggerService } from "../../../../../shared/service/logger.service";
 import { Subject, takeUntil } from "rxjs";
+import { SharedDataType } from "../../../tabs/damage-estimation/damage-reporting/damage-reporting.interface";
+import { LogClass } from "../../../../../shared/utils/logger";
+import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
+import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
 
+@LogClass()
 @Component({
   selector: "app-view-container",
   standalone: true,
@@ -15,7 +19,7 @@ import { Subject, takeUntil } from "rxjs";
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
 })
-export class ViewContainerComponent implements OnInit, OnDestroy {
+export class ViewContainerComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit, OnDestroy {
   showForm: boolean = true;
   containerID: string | undefined = "";
   containerData: any;
@@ -24,13 +28,13 @@ export class ViewContainerComponent implements OnInit, OnDestroy {
   private containerService = inject(ContainerService);
   private destroy$ = new Subject<void>();
 
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private logger: LoggerService
-  ) {}
+  constructor(public inject : Injector,private sharedService : SharedService
+  ) {
+    super(inject);
+  }
 
   ngOnInit(): void {
+    debugger
     this.getByContainer();
   }
 
@@ -46,7 +50,7 @@ export class ViewContainerComponent implements OnInit, OnDestroy {
               this.containerData = data[0];
             },
             error: (error) => {
-              this.logger.error(error);
+              this.logger?.error("Error occured : ",error,this.constructor.name,"getByContainer");
             },
           });
       }
@@ -61,6 +65,13 @@ export class ViewContainerComponent implements OnInit, OnDestroy {
     return this.showForm;
   }
 
+  sendData() {
+    const data: SharedDataType = {
+      OperatorID : this.containerData.OperatorID,
+      EstimationID : this.containerData.EstimateId,
+    };
+    this.sharedService?.setData(data);
+  }
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
