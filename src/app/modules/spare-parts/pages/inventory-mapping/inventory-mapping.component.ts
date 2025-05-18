@@ -1,13 +1,10 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, Injector } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
 import { Router } from "@angular/router";
 import { SparesService } from "../../services/spares.service";
-import { LoggerService } from "../../../../shared/service/logger.service";
 import { LoggerHolder } from "../../../../shared/utils/LogHolder";
 import { LogClass } from "../../../../shared/utils/logger";
-import { error } from "@ant-design/icons-angular";
 
 @LogClass()
 @Component({

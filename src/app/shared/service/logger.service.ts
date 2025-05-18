@@ -21,15 +21,30 @@ export class LoggerService {
     return `${match[1] || 'unknown'} ${match[2] || ''}`;
   }
 
-  private async getIpAddress(): Promise<string> {
-    try {
-      const response = await fetch('https://api.ipify.org?format=json');
-      const data = await response.json();
-      return data.ip;
-    } catch {
-      return 'IP not available';
-    }
+  // private async getIpAddress(): Promise<string> {
+  //   try {
+  //     const response = await fetch('https://api.ipify.org?format=json');
+  //     const data = await response.json();
+  //     return data.ip;
+  //   } catch {
+  //     return 'IP not available';
+  //   }
+  // }
+
+  private ipCache: string ;
+
+private async getIpAddress(): Promise<string> {
+  if (this.ipCache) return this.ipCache;
+  try {
+    const response = await fetch('https://api.ipify.org?format=json');
+    const data = await response.json();
+    this.ipCache = data.ip;
+    return this.ipCache;
+  } catch {
+    return 'IP not available';
   }
+}
+  
 
   private async enrichLog(level: string, message: string, className?: string, methodName?: string, error?: any) {
     const ip = await this.getIpAddress();
