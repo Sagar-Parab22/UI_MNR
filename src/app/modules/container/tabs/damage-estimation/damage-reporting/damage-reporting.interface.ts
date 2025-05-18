@@ -43,6 +43,6 @@ export interface ComponentCodeType {
 }
 
 export interface SharedDataType {
-  EstimationID: string;
+  EstimationID: number;
   OperatorID: number;
 }

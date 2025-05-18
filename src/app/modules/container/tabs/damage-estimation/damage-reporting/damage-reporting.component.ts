@@ -216,7 +216,7 @@ export class DamageReportingComponent
     let Text: string = "";
     const isLiveRefer = "";
     let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
-    let EstimateId: string = this.receivedData?.EstimationID ?? "";
+    let EstimateId: number = this.receivedData?.EstimationID ?? 0;
 
     this.damage_reporting
       .GetRepairModeCode(
@@ -245,7 +245,6 @@ export class DamageReportingComponent
 
   fillLocationCodeDependent(event: Event) {
     this.getComponentCode(event);
-    debugger
     this.getSharedData();
     this.getRepairModeCode(event);
   }
@@ -254,7 +253,6 @@ export class DamageReportingComponent
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;
-        debugger;
         console.log("Received:", this.receivedData);
       },
       error: (error) => {

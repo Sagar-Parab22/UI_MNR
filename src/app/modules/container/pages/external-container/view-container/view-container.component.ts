@@ -30,8 +30,9 @@ export class ViewContainerComponent
   showForm: boolean = true;
   containerID: string | undefined = "";
   containerData: any;
+  containerId!: number;
 
-  private route = inject(ActivatedRoute);
+  private route: ActivatedRoute = inject(ActivatedRoute);
   private containerService = inject(ContainerService);
   private destroy$ = new Subject<void>();
 
@@ -40,10 +41,9 @@ export class ViewContainerComponent
   }
 
   ngOnInit(): void {
-    debugger;
     this.getByContainer();
   }
-
+ 
   getByContainer(): void {
     this.route.queryParams.subscribe((params) => {
       this.containerID = params["id"];
@@ -54,6 +54,7 @@ export class ViewContainerComponent
           .subscribe({
             next: (data: any) => {
               this.containerData = data[0];
+              this.sendData();
             },
             error: (error) => {
               this.logger?.error(
@@ -78,11 +79,12 @@ export class ViewContainerComponent
 
   sendData() {
     const data: SharedDataType = {
-      OperatorID: this.containerData.OperatorID,
-      EstimationID: this.containerData.EstimateId,
+      OperatorID: this.containerData?.OperatorId,
+      EstimationID: Number(this.containerID) ?? 0 ,
     };
     this.sharedService?.setData(data);
   }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
