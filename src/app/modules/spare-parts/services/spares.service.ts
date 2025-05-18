@@ -280,4 +280,17 @@ export class SparesService {
 
   /////////////// vendor ///////////////
 
+
+
+
+
+  //-------------- EDIT & Delete ----------------
+  
+  
+  editSpareParts(id : number){
+    debugger
+    const headers = { 'ID': id.toString() }; 
+    return this.http.put(API_URLS.INVENTORY_MAPPING.EDIT_SPAREPART_MAPPING,null,{headers})
+  }
+
 }

@@ -206,6 +206,7 @@ INVENTORY_CREDIT : {
     UPDATE_STOCK_UPLOAD:'SparePart/UpdateInventoryMapping',
     STOCK_UPLOAD:'SparePart/InventoryStockUpload',
     DELETE_STOCK_INVENTORY:'SparePart/InventoryDetailStatusChange',
+    EDIT_SPAREPART_MAPPING:'SparePart/inventory/inventoryId',
     }, 
 
 }

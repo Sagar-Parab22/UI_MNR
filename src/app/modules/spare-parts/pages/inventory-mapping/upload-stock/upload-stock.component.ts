@@ -16,6 +16,7 @@ import {
 } from "@angular/forms";
 import { Operator, Site } from "./model";
 import { LoggerService } from "../../../../../shared/service/logger.service";
+import { error } from "@ant-design/icons-angular";
 
 @Component({
   selector: "app-upload-stock",
@@ -33,6 +34,7 @@ export class UploadStockComponent implements OnInit {
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
   SparesService = inject(SparesService);
+
 
   constructor(private fb: FormBuilder,private logger : LoggerService) {
     this.form = this.fb.group({
@@ -56,7 +58,9 @@ export class UploadStockComponent implements OnInit {
       next: (data: Site[]) => {
         this.siteList = data;
       },
-      error: (error) => {},
+      error: (error) => {
+        this.logger.error(error);
+      },
     });
   }
 
@@ -65,6 +69,9 @@ export class UploadStockComponent implements OnInit {
       next: (data: Operator[]) => {
         this.operatorList = data;
       },
+      error : (error) =>{
+        this.logger.error(error);
+      }
     });
   }
 
