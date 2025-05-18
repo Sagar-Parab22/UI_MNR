@@ -46,3 +46,10 @@ export interface SharedDataType {
   EstimationID: number;
   OperatorID: number;
 }
+
+export interface RepairItem {
+  Id: number;
+  RepairSetId: number;
+  ModeCode: string;
+  Description: string;
+}

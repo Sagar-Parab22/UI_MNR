@@ -8,6 +8,7 @@ import {
   ComponentCodeType,
   DamageType,
   LocationCode,
+  RepairItem,
   RepairType,
   ResponsibleType,
   SharedDataType,
@@ -48,6 +49,7 @@ export class DamageReportingComponent
   ReponsibleList: ResponsibleType[];
   UOMList: UOMType[];
   ComponentCodeList: ComponentCodeType[];
+  RepairModeCodeDataList : RepairItem[];
   receivedData: SharedDataType | null = null;
 
   constructor(
@@ -217,6 +219,7 @@ export class DamageReportingComponent
     const isLiveRefer = "";
     let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
     let EstimateId: number = this.receivedData?.EstimationID ?? 0;
+    let SiteID : number = 4 //TODO
 
     this.damage_reporting
       .GetRepairModeCode(
@@ -224,13 +227,13 @@ export class DamageReportingComponent
         Text,
         isLiveRefer,
         EstimateId,
-        LocationCode
+        LocationCode,SiteID
       )
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any) => {
           debugger;
-          this.ComponentCodeList = data;
+          this.RepairModeCodeDataList = data;
         },
         error: (error) => {
           this.logger?.error(
@@ -253,7 +256,6 @@ export class DamageReportingComponent
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;
-        console.log("Received:", this.receivedData);
       },
       error: (error) => {
         this.logger?.error(

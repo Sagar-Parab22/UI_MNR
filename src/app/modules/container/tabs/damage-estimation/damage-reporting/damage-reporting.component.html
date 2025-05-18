@@ -16,6 +16,9 @@
       <label class="block text-400">Repair Mode + Code /Description</label>
       <select class="textbox-420 text-400 w-full">
         <option>Select</option>
+        <option *ngFor="let repairCode of RepairModeCodeDataList" [value]="repairCode.Id">
+          {{ repairCode.ModeCode }}
+        </option>
       </select>
     </div>
     <div>

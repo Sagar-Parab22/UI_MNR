@@ -56,13 +56,14 @@ export class DamageReportingService {
     return this.baseApiService.get(API_URLS.ESTIMATION_CREATION.UOM);
   }
 
-  GetRepairModeCode(OperatorID :number,Text : string,IsLiveReefer :string, EstimateId : number,LocationCode : string){
+  GetRepairModeCode(OperatorID :number,Text : string,IsLiveReefer :string, EstimateId : number,LocationCode : string,SiteID : number){
     const headersObj : {[key : string] :string} = {};
     headersObj["OperatorId"] = OperatorID.toString();
     headersObj["Text"] = Text;
     headersObj["IsLiveReefer"] = IsLiveReefer;
     headersObj["EstimateId"] = EstimateId.toString();
     headersObj["LocationCode"] = LocationCode;
+    headersObj["SiteID"] = SiteID.toString();
 
     return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.REPAIRMODE_CODE,headersObj);
   }
