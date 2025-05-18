@@ -19,16 +19,13 @@ export class LoggerService {
 
     if (!stack || stack.length < 3) return { method: 'unknown', file: 'unknown' };
 
-    // Skip the first couple of lines to ignore LoggerService frames
     for (let i = 2; i < stack.length; i++) {
       const line = stack[i];
       if (!line.includes('logger.service')) {
         const match = this.stackLineRegex.exec(line);
         if (match) {
           const [, methodFull, filePath] = match;
-          // Clean method name, remove Object. prefix if exists
           const method = methodFull.replace('Object.', '');
-          // Extract file name from full path
           const file = filePath.substring(filePath.lastIndexOf('/') + 1).replace('.ts', '');
           return { method, file };
         }
