@@ -3,8 +3,8 @@ import { Component, inject, Injector } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { Router } from "@angular/router";
 import { SparesService } from "../../services/spares.service";
-import { LoggerHolder } from "../../../../shared/utils/LogHolder";
 import { LogClass } from "../../../../shared/utils/logger";
+import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 
 @LogClass()
 @Component({
@@ -14,14 +14,19 @@ import { LogClass } from "../../../../shared/utils/logger";
   templateUrl: "./inventory-mapping.component.html",
   styleUrl: "./inventory-mapping.component.css",
 })
-export class InventoryMappingComponent extends LoggerHolder {
+export class InventoryMappingComponent extends LoggerHolderMixin(
+  class {
+    constructor(public injector: Injector) {}
+  }
+) {
+  
   tableData: any[];
   expandedRows: { [key: number]: boolean } = {};
   sparesService = inject(SparesService);
   childMappings: { [StockPartCode: string]: any[] } = {};
 
-  constructor(public injector: Injector, private router: Router) {
-    super();
+  constructor(public inject: Injector, private router: Router) {
+    super(inject);
   }
   ngOnInit(): void {
     this.loadInventoryMappings();
@@ -80,7 +85,7 @@ export class InventoryMappingComponent extends LoggerHolder {
     });
   }
 
-  editRow(index: number)  {
+  editRow(index: number) {
     debugger;
     this.sparesService
       .editSpareParts(index)
@@ -89,9 +94,14 @@ export class InventoryMappingComponent extends LoggerHolder {
         next: (data) => {
           debugger;
         },
-        error : (error) =>{
-          this.logger?.error?.('Error in editRow', error, this.constructor.name, 'editRow');
-        }
+        error: (error) => {
+          this.logger?.error?.(
+            "Error in editRow",
+            error,
+            this.constructor.name,
+            "editRow"
+          );
+        },
       });
   }
 
