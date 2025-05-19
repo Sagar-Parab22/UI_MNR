@@ -225,9 +225,10 @@ export class DamageReportingComponent
 
   fillLocationCodeDependent(event: Event) {
     (async () => {
-    this.getComponentCode(event);
-    this.getSharedData();
-    this.getRepairModeCode(event);})();
+      this.getComponentCode(event);
+      this.getSharedData();
+      this.getRepairModeCode(event);
+    })();
   }
 
   async getSharedData() {
