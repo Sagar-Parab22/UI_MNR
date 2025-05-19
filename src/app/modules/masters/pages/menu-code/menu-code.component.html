@@ -19,12 +19,12 @@
   <!-- Tabs Content Area -->
   <div class="p-4 border border-[#009CB1] bg-white shadow-sm -mt-[1px]">
     <ng-container *ngIf="activeTab === 0">
-      <!-- Tab 1 content -->
-      <app-location-code></app-location-code>
-    </ng-container>
-    <ng-container *ngIf="activeTab === 1">
       <!-- Tab 2 content -->
       <app-component-code></app-component-code>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 1">
+      <!-- Tab 1 content -->
+      <app-location-code></app-location-code>
     </ng-container>
     <ng-container *ngIf="activeTab === 2">
       <!-- Tab 3 content -->
