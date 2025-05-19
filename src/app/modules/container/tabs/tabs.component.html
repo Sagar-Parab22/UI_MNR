@@ -1,33 +1,32 @@
 <div class="w-full">
-  <div class="flex border-b border-border-grey text-400-title">
+  <!-- Tabs Header -->
+  <div class="flex border-[#3799F5] mb-0">
     <ng-container *ngFor="let step of steps; let i = index">
       <button
-        class="flex-1 px-4 py-3 text-700 text-center border border-b-0 border-border-grey rounded-t-md mr-2"
-        [ngClass]="{
-          'bg-blue-500 text-white border-blue-500': step.status === 'completed',
-          'bg-white text-black border-gray-300': step.status === 'active',
-          'bg-blue-100 text-gray-400 border-blue-100 cursor-not-allowed':
-            step.status === 'disabled'
-        }"
-        [disabled]="step.status === 'disabled'"
         (click)="goToStep(i)"
+        [disabled]="step.status === 'disabled'"
+        class="h-[40px] px-6 py-2 text-400-title transition-all duration-150 mr-[5px] mb-0 rounded-tl-lg rounded-tr-lg"
+        [ngClass]="{
+          'bg-white text-black border border-b-0 border-[#0083FD] -mb-[1px]': currentStep === i,
+          'bg-[#3799F5] text-white hover:text-white': currentStep !== i && step.status !== 'disabled',
+          'bg-blue-100 text-gray-400 border border-blue-100 cursor-not-allowed': step.status === 'disabled'
+        }"
       >
         {{ step.label }}
       </button>
     </ng-container>
   </div>
 
-  <!-- Content Section -->
-  <div class="px-4 py-1 border border-t-0 border-border-grey rounded-b">
-    <div class="mt-4">
-      <ng-container [ngSwitch]="currentStep">
-        <app-damage-estimation *ngSwitchCase="0"></app-damage-estimation>
-        <app-approve-estimation *ngSwitchCase="1"></app-approve-estimation>
-        <app-wojo-orders *ngSwitchCase="2"></app-wojo-orders>
-        <app-closure *ngSwitchCase="3"></app-closure>
-      </ng-container>
-    </div>
+  <!-- Tabs Content Area -->
+  <div class="p-4 border border-border-grey bg-white shadow-sm -mt-[1px] rounded-b-md">
+    <ng-container [ngSwitch]="currentStep">
+      <app-damage-estimation *ngSwitchCase="0"></app-damage-estimation>
+      <app-approve-estimation *ngSwitchCase="1"></app-approve-estimation>
+      <app-wojo-orders *ngSwitchCase="2"></app-wojo-orders>
+      <app-closure *ngSwitchCase="3"></app-closure>
+    </ng-container>
 
+    <!-- Footer Actions -->
     <div class="mt-4 flex justify-end gap-2">
       <button
         class="btn-cancel"

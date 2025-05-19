@@ -52,6 +52,7 @@
       <label class="block text-400">Container Number/ID</label>
       <input
         type="text"
+        maxlength="11"
         formControlName="ContainerNo"
         class="textbox-180 text-400"
       />
@@ -278,6 +279,6 @@
   <!-- Buttons -->
   <div class="flex justify-end gap-2 mt-4">
     <button class="btn-cancel" (click)="onCancel()">Cancel</button>
-    <button class="btn-add" (click)="Submit()">Add</button>
+    <button class="btn-add" (click)="Submit()" [disabled]="containerForm.invalid || isSubmitting">Add</button>
   </div>
 </div>

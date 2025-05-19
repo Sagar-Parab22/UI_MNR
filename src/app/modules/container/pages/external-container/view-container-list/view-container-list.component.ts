@@ -10,6 +10,7 @@ import { ContainerService } from '../../../services/container.service';
 import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from '../../../table-configs/external-containers.columns';
 import { TableColumnSort } from '../../../../masters/models/table-col-sort';
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-view-container-list',
@@ -24,6 +25,9 @@ export class ViewContainerListComponent implements OnInit,OnDestroy {
   ContainerListData$ = new Observable<any>();
   private containerService = inject(ContainerService);
   columns: TableColumnSort[] = LIST_EXTERNAL_CONTAINERS_COLUMNS;
+  successMessage: string | null = null;
+  sharedService = inject(SharedDataService);
+
 
 
   constructor(private baseApiService: BaseApiService,
@@ -37,7 +41,31 @@ export class ViewContainerListComponent implements OnInit,OnDestroy {
 
 
   ngOnInit(): void {
-    this.fetchEstimationList();
+
+    this.sharedService.refresh$.subscribe(() => {
+      this.fetchEstimationList();
+    });
+
+    // Subscribe to success message stream
+    this.sharedService.successMessage$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((message) => {
+        this.successMessage = message;
+
+        if (message) {
+          setTimeout(() => {
+            this.successMessage = null;
+            this.sharedService.clearSuccessMessage();
+          }, 5000); // auto-clear after 5 sec
+        }
+      });
+
+    // Subscribe to refresh trigger
+    this.sharedService.refresh$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.ContainerListData$ = this.containerService.getEstimationList();
+      });
   }
 
   fetchEstimationList(): void {
