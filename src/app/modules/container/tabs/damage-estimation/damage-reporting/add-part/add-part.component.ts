@@ -5,7 +5,6 @@ import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin"
 import { firstValueFrom, Subject, takeUntil } from "rxjs";
 import { AddPartService } from "../service/Add-Part.service";
 import { PartCodeService } from "../service/Estimation-DataShare.service";
-import { PartCodeSharedType } from "../damage-reporting.interface";
 
 @LogClass()
 @Component({
@@ -53,7 +52,6 @@ export class AddPartComponent
       );
     }
   }
-
 
   async getPartCode(): Promise<void> {
     let siteID: number = 4;

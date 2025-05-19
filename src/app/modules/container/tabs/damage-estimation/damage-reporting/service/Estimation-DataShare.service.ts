@@ -20,7 +20,7 @@ export class PartCodeService {
   private dataSource = new BehaviorSubject<PartCodeSharedType | null>(null);
   sharedData$ = this.dataSource.asObservable();
 
-  public setData(data: PartCodeSharedType) {
+   public async setData(data: PartCodeSharedType) : Promise<void> {
     this.dataSource.next(data);
   }
 }

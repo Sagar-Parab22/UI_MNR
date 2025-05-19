@@ -217,6 +217,7 @@ export class DamageReportingComponent
         SiteID
       );
 
+      debugger
       this.RepairModeCodeDataList = data;
     } catch (error) {
       this.logger?.error(
@@ -228,21 +229,21 @@ export class DamageReportingComponent
     }
   }
 
-  fillLocationCodeDependent(event: Event) {
+  async fillLocationCodeDependent(event: Event) : Promise<void> {
     (async () => {
-      this.getComponentCode(event);
-      this.getSharedData();
-      this.getRepairModeCode(event);
+      await this.getComponentCode(event);
+      await this.getSharedData();
+      await this.getRepairModeCode(event);
     })();
   }
 
-  SetOnReapirModeCodeChange(event: Event) {
+  async SetOnReapirModeCodeChange(event: Event) : Promise<void> {
     (async () => {
-      this.setPartCodeData(event);
+      await this.setPartCodeData(event);
     })();
   }
 
-  setPartCodeData(event: Event) {
+  async setPartCodeData(event: Event) : Promise<void> {
     try {
       const selectElement = event.target as HTMLSelectElement;
       const ReapirModeCode =
@@ -253,7 +254,7 @@ export class DamageReportingComponent
         RepairModeCode: ReapirModeCode ?? "",
       };
 
-      this.partCodeService?.setData(data);
+      await this.partCodeService?.setData(data);
     } catch (error) {
       this.logger?.error(
         "Error Occured",
