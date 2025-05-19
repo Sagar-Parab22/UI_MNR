@@ -5,6 +5,9 @@
       <label class="block text-400">Part Number {{ partIndex + 1}}</label>
       <select class="textbox-180 text-400">
         <option>Select</option>
+        <option *ngFor="let part of PartCodeList" [value]="part.partId">
+          {{ part.partNo }}
+        </option>
       </select>
     </div>
 
@@ -28,6 +31,9 @@
       <label class="block text-400">Part Number {{ partIndex + 1}} UOM </label>
       <select class="textbox-180 text-400">
         <option>Select</option>
+        <option *ngFor="let part of PartNumberUOMList" [value]="part.Id">
+          {{ part.Code }}
+        </option>
       </select>
     </div>
   </div>

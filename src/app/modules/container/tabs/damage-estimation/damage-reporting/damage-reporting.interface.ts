@@ -58,3 +58,14 @@ export interface PartCodeSharedType{
   RepairModeCode : string;
   OperatorId : number | undefined;
 }
+
+export interface PartTypeData{
+  partNo : string;
+  partId : number
+}
+
+export interface PartNumberUOMData{
+  Id : number;
+  Code : string;
+  IsRefrigerant : number
+}

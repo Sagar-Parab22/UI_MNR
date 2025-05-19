@@ -9,21 +9,27 @@ export class AddPartService {
   baseApiService = inject(BaseApiService);
   constructor() {}
 
-  async getPartCode(
+   getPartCode(
     SiteID: number,
     OperatorId: number,
     MFgId: string ,
     RepairModeCode: string
-  ): Promise<any> {
+  ) {
     const headersObj: { [key: string]: string } = {};
 
     headersObj["RepairModeCode"] = RepairModeCode;
     headersObj["OperatorId"] = OperatorId.toString();
     headersObj["MFgId"] = MFgId;
     headersObj["SiteID"] = SiteID.toString();
-    return await this.baseApiService.getWithHeadersAsync(
-      API_URLS.ESTIMATION_CREATION.LOCATION_CODE,
+    return  this.baseApiService.getWithHeaders(
+      API_URLS.ESTIMATION_CREATION.PARTCODE,
       headersObj
     );
   }
+
+
+  getPartNumberUOM(){
+    return this.baseApiService.get(API_URLS.ESTIMATION_CREATION.PARTNUMBERUOM);
+  }
+
 }
