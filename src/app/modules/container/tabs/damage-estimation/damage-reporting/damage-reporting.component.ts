@@ -49,7 +49,7 @@ export class DamageReportingComponent
   ReponsibleList: ResponsibleType[];
   UOMList: UOMType[];
   ComponentCodeList: ComponentCodeType[];
-  RepairModeCodeDataList : RepairItem[];
+  RepairModeCodeDataList: RepairItem[];
   receivedData: SharedDataType | null = null;
 
   constructor(
@@ -63,10 +63,10 @@ export class DamageReportingComponent
   ngOnInit(): void {
     (async () => {
       await this.getLocationCode();
-      this.getDamageType();
-      this.getRepairType();
-      this.getResponsible();
-      this.getUOM();
+      await this.getDamageType();
+      await this.getRepairType();
+      await this.getResponsible();
+      await this.getUOM();
     })();
   }
 
@@ -78,38 +78,16 @@ export class DamageReportingComponent
     this.parts.splice(index, 1);
   }
 
-  // getLocationCode() {
-  //   let siteID: number = 4;
-  //   let LocationCode: string = "";
-
-  //   this.damage_reporting
-  //     .getLocationCode(siteID, LocationCode)
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe({
-  //       next: (data: any) => {
-  //         this.LocationCodeList = data;
-  //       },
-  //       error: (error) => {
-  //         this.logger?.error(
-  //           "Error Occured",
-  //           error,
-  //           this.constructor.name,
-  //           "getLocationCode"
-  //         );
-  //       },
-  //     });
-  // }
-
   async getLocationCode(): Promise<void> {
     let siteID: number = 4;
     let LocationCode: string = "";
-  
+
     try {
-      const data = await firstValueFrom(
-        this.damage_reporting
-          .getLocationCode(siteID, LocationCode)
-          .pipe(takeUntil(this.destroy$))
+      const data = await this.damage_reporting.getLocationCode(
+        siteID,
+        LocationCode
       );
+
       this.LocationCodeList = data;
     } catch (error) {
       this.logger?.error(
@@ -121,90 +99,73 @@ export class DamageReportingComponent
     }
   }
 
-  getDamageType() {
+  async getDamageType(): Promise<void> {
     let DamageType: string = "";
 
-    this.damage_reporting
-      .getDamageType(DamageType)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.DamageTypeList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getDamageType"
-          );
-        },
-      });
+    try {
+      const data = await this.damage_reporting.getDamageType(DamageType);
+
+      this.DamageTypeList = data;
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getDamageType"
+      );
+    }
   }
 
-  getRepairType() {
+  async getRepairType(): Promise<void> {
     let RepairTypeItem: string = "";
 
-    this.damage_reporting
-      .getRepairType(RepairTypeItem)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.RepairTypeList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getRepairType"
-          );
-        },
-      });
+    try {
+      const data = await this.damage_reporting.getRepairType(RepairTypeItem);
+
+      this.RepairTypeList = data;
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getRepairType"
+      );
+    }
   }
 
-  getResponsible() {
+  async getResponsible(): Promise<void> {
     let LovType: string = "Responsible";
 
-    this.damage_reporting
-      .GetResponsible(LovType)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.ReponsibleList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getResponsible"
-          );
-        },
-      });
+    try {
+      const data = await this.damage_reporting.GetResponsible(LovType);
+
+      this.ReponsibleList = data;
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getResponsible"
+      );
+    }
   }
 
-  getUOM() {
-    this.damage_reporting
-      .GetUOM()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          debugger;
-          this.UOMList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getUOM"
-          );
-        },
-      });
+  async getUOM(): Promise<void> {
+    try {
+      const data = await this.damage_reporting.GetUOM();
+
+      this.UOMList = data;
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getUOM"
+      );
+    }
   }
 
-  getComponentCode(event: Event) {
+  async getComponentCode(event: Event): Promise<void> {
     const selectElement = event.target as HTMLSelectElement;
     const LocationCode =
       selectElement.options[selectElement.selectedIndex].text;
@@ -212,25 +173,25 @@ export class DamageReportingComponent
     let SiteID: number = 4;
     let ComponentCode: string = "";
 
-    this.damage_reporting
-      .GetComponentCode(SiteID, LocationCode, ComponentCode)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.ComponentCodeList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getComponentCode"
-          );
-        },
-      });
+    try {
+      const data = await this.damage_reporting.GetComponentCode(
+        SiteID,
+        LocationCode,
+        ComponentCode
+      );
+
+      this.ComponentCodeList = data;
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getComponentCode"
+      );
+    }
   }
 
-  getRepairModeCode(event: Event) {
+  async getRepairModeCode(event: Event): Promise<void> {
     const selectElement = event.target as HTMLSelectElement;
     const LocationCode =
       selectElement.options[selectElement.selectedIndex].text;
@@ -239,52 +200,50 @@ export class DamageReportingComponent
     const isLiveRefer = "";
     let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
     let EstimateId: number = this.receivedData?.EstimationID ?? 0;
-    let SiteID : number = 4 //TODO
+    let SiteID: number = 4; //TODO
 
-    this.damage_reporting
-      .GetRepairModeCode(
+    try {
+      const data = await this.damage_reporting.GetRepairModeCode(
         OperatorCode,
         Text,
         isLiveRefer,
         EstimateId,
-        LocationCode,SiteID
-      )
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.RepairModeCodeDataList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getRepairModeCode"
-          );
-        },
-      });
+        LocationCode,
+        SiteID
+      );
+
+      this.RepairModeCodeDataList = data;
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getRepairModeCode"
+      );
+    }
   }
 
   fillLocationCodeDependent(event: Event) {
-    this.getComponentCode(event);
-    this.getSharedData();
-    this.getRepairModeCode(event);
+    (async () => {
+      this.getComponentCode(event);
+      this.getSharedData();
+      this.getRepairModeCode(event);
+    })();
   }
 
-  async  getSharedData() {
-    this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
-      next: (data) => {
-        this.receivedData = data;
-      },
-      error: (error) => {
-        this.logger?.error(
-          "Error Occured",
-          error,
-          this.constructor.name,
-          "getSharedData"
-        );
-      },
-    });
+  async getSharedData() {
+    try {
+      this.receivedData = await firstValueFrom(
+        this.sharedService.sharedData$.pipe(takeUntil(this.destroy$))
+      );
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getSharedData"
+      );
+    }
   }
 
   ngOnDestroy(): void {

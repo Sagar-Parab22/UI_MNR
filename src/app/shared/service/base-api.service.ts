@@ -1,20 +1,19 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { firstValueFrom, Observable } from 'rxjs';
-import { encodeBase64 } from '../utils/base64.util';
+import { HttpClient, HttpHeaders, HttpParams } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { firstValueFrom, Observable } from "rxjs";
+import { encodeBase64 } from "../utils/base64.util";
 //import { environment } from '../../../environment/environment';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class BaseApiService {
   //private readonly BASE_URL = `${environment.apiBaseUrl}/`;
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) {}
 
   private readonly httpOptions = {
-    headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
+    headers: new HttpHeaders({ "Content-Type": "application/json" }),
   };
 
   post<TRequest, TResponse>(
@@ -29,10 +28,11 @@ export class BaseApiService {
     body: any,
     options?: { headers?: HttpHeaders } // Make options optional and specify headers
   ): Observable<TResponse> {
-    const requestOptions = options ? { ...this.httpOptions, headers: options.headers } : this.httpOptions;
+    const requestOptions = options
+      ? { ...this.httpOptions, headers: options.headers }
+      : this.httpOptions;
     return this.http.post<TResponse>(url, body, requestOptions);
   }
-  
 
   postFile<TRequest, TResponse>(
     url: string,
@@ -43,6 +43,11 @@ export class BaseApiService {
 
   get<TResponse>(url: string): Observable<TResponse> {
     return this.http.get<TResponse>(url);
+  }
+
+  async getAsync<TResponse>(url: string): Promise<TResponse> {
+    const observable = (this.http.get<TResponse>(url));
+    return await firstValueFrom(observable) 
   }
 
   // 2. GET — with query parameters + typed response
@@ -74,8 +79,26 @@ export class BaseApiService {
       const encodedId = encodeBase64(id.toString());
       url = `${url}/${encodedId}`;
     }
-  
+
     return this.http.get<TResponse>(url, { headers });
+  }
+
+  async getWithHeadersAsync<TResponse>(
+    url: string,
+    headersObj: { [key: string]: string },
+    id?: string | number
+  ): Promise<TResponse> {
+    const headers = new HttpHeaders(headersObj);
+
+    // Append encoded ID if provided
+    if (id !== undefined && id !== null) {
+      const encodedId = encodeBase64(id.toString());
+      url = `${url}/${encodedId}`;
+    }
+
+    const observable = this.http.get<TResponse>(url, { headers });
+
+    return await firstValueFrom(observable);
   }
 
   // 4. PUT — body + typed response
@@ -83,21 +106,20 @@ export class BaseApiService {
     return this.http.put<TResponse>(url, body);
   }
 
-  putWithHeaders< TResponse>(
+  putWithHeaders<TResponse>(
     url: string,
     headersObj: { [key: string]: string },
     id?: string | number
   ): Observable<TResponse> {
     if (id !== undefined && id !== null) {
       const encodedId = encodeBase64(id.toString());
-      headersObj['EncodedId'] = encodedId; // Or use a custom header key
+      headersObj["EncodedId"] = encodedId; // Or use a custom header key
     }
-  
+
     const headers = new HttpHeaders(headersObj);
-  
+
     return this.http.put<TResponse>(url, { headers });
   }
-
 
   // 5. DELETE — with headers + typed response
   deleteWithHeaders<TResponse>(
@@ -107,14 +129,17 @@ export class BaseApiService {
   ): Observable<TResponse> {
     if (id !== undefined && id !== null) {
       const encodedId = encodeBase64(id.toString());
-      headersObj['EncodedId'] = encodedId; // or use any specific header name like 'ComponentIdEncode'
+      headersObj["EncodedId"] = encodedId; // or use any specific header name like 'ComponentIdEncode'
     }
     const headers = new HttpHeaders(headersObj);
-  
+
     return this.http.delete<TResponse>(url, { headers });
   }
 
-  getHeaders<T>(url: string, options: { headers?: HttpHeaders }): Observable<T> {
+  getHeaders<T>(
+    url: string,
+    options: { headers?: HttpHeaders }
+  ): Observable<T> {
     return this.http.get<T>(url, options);
   }
 
@@ -129,5 +154,4 @@ export class BaseApiService {
       throw error; // Re-throw the error to be caught by the calling service
     }
   }
-  
 }
