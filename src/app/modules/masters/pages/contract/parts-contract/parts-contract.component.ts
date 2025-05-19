@@ -47,6 +47,8 @@ export class PartsContractComponent {
   contractCodeList: any[] = [];
   operatorCodeList: any[] = [];
   PartsContractData: any[] = [];
+  ContractCodeId: number = 0;
+
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
@@ -60,14 +62,15 @@ export class PartsContractComponent {
   private initForm(): void {
     this.partForm = this.fb.group(
       {
-        ContractCode: ['', [Validators.required]],
-        ContractName: ['', [Validators.required, Validators.minLength(3)]],
-        OperatorId: ['1', Validators.required],
+        ContractCodeId: ['', this.ContractCodeId],
+        ContractCode: ['', Validators.required],
+        ContractName: [{value: '', disabled: true}],
+        OperatorName: [{value: '', disabled: true}],
         ValidFrom: ['', Validators.required],
         ValidUntil: ['', Validators.required],
-        ContractCodeId: ['1'],
         SiteID: ['4'],
-        CrtByTokenID: [1234],
+        OperatorId: [''],
+        CrtByTokenID: [Number('1234')],
         files: ['']
       },
       {
@@ -137,74 +140,51 @@ export class PartsContractComponent {
     });
   }
 
-  getContractData(): void {
-    this.masterService.getContractCodeList().subscribe((response) => {
+  getContractData(event: Event): void {
+    const selectedValue = +(event.target as HTMLSelectElement).value; 
+    this.partForm.patchValue({ 
+      ContractCodeId: selectedValue 
+    });
+    this.masterService.getContractCodeList(selectedValue).subscribe((response) => {
       console.log(response);
       this.PartsContractData = response;
-      this.partForm.patchValue({ ContractName: this.PartsContractData[0].Name });
+      this.partForm.patchValue(
+        { ContractName: this.PartsContractData[0].ContractName,
+          OperatorName: this.PartsContractData[0].OperatorName,
+        });
     });
   }
 
   onSubmit(): void {
-    if (this.partForm.valid && this.fileUploaded) {
-      this.isSubmitting = true;
-      this.errorMessage = null;
-
-      // const formData = {
-      //   objPartContract: {
-      //     ContractCode: this.partForm.get('ContractCode')?.value?.trim(),
-      //     ContractName: this.partForm.get('ContractName')?.value?.trim(),
-      //     OperatorId: this.partForm.get('OperatorId')?.value,
-      //     ValidFrom: this.partForm.get('ValidFrom')?.value,
-      //     ValidUntil: this.partForm.get('ValidUntil')?.value,
-      //     ContractCodeId: this.partForm.get('ContractCodeId')?.value,
-      //     SiteID: this.partForm.get('SiteID')?.value,
-      //     CrtByTokenID: this.partForm.get('CrtByTokenID')?.value
-      //   }
-      // };
-      this.masterService.addPartsContract(this.partForm.value, this.fileUploaded)
-        .pipe(
-          finalize(() => this.isSubmitting = false)
-        )
-        .subscribe({
-          next: (response) => {
-            console.log('Parts contract added successfully:', response);
-            this.onReset();
-            this.location.back();
-          },
-          error: (error) => {
-            console.error('Error adding parts contract:', error);
-            if (error.error?.errors) {
-              const errorMessages = Object.entries(error.error.errors)
-                .map(([field, messages]) => {
-                  const fieldName = field.replace('objPartContract.', '');
-                  return `${fieldName}: ${(messages as string[]).join(', ')}`;
-                })
-                .join('\n');
-              this.errorMessage = errorMessages;
-            } else {
-              this.errorMessage = 'Failed to add parts contract. Please try again.';
-            }
-          }
-        });
-    } else {
-      this.markFormGroupTouched(this.partForm);
-      if (!this.fileUploaded) {
-        this.errorMessage = 'Please select a file';
-      }
-      // Add validation error messages
-      const contractCode = this.partForm.get('ContractCode');
-      const contractName = this.partForm.get('ContractName');
+    if (this.partForm.valid) {
+      // Get the raw value including disabled controls
+      const formValue = this.partForm.getRawValue();
       
-      if (contractCode?.errors?.['required']) {
-        this.errorMessage = 'Contract Code is required';
-      } else if (contractCode?.errors?.['minlength']) {
-        this.errorMessage = 'Contract Code must be at least 3 characters';
-      } else if (contractName?.errors?.['required']) {
-        this.errorMessage = 'Contract Name is required';
-      } else if (contractName?.errors?.['minlength']) {
-        this.errorMessage = 'Contract Name must be at least 3 characters';
+      // Update with the latest data
+      const updatedValue = {
+        ...formValue,
+        OperatorId: this.PartsContractData[0].OperatorId,
+        ContractCode: this.PartsContractData[0].ContractCode,
+        ContractName: this.PartsContractData[0].ContractName,
+        OperatorName: this.PartsContractData[0].OperatorName,
+      };
+
+      if (!this.fileUploaded) {
+        console.error('No file uploaded');
+        return;
       }
+
+      this.masterService.addPartsContract(updatedValue, this.fileUploaded).subscribe({
+        next: (res) => {
+          console.log(res);
+          this.location.back();
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
+    } else {
+      console.log('Form is invalid');
     }
   }
 

@@ -21,8 +21,7 @@
   <div class="flex flex-row py-2">
     <div class="w-[25%]">
       <label class="text-400 block">Contract Code</label>
-      <select class="textbox-180 w-[200px] text-400" formControlName="ContractCode">
-        <option>All</option>
+      <select class="textbox-180 w-[200px] text-400" (change)="getContractData($event)" formControlName="ContractCode">
         <option *ngFor="let item of contractCodeList" [value]="item.ID">
           {{item.Code}}
         </option>
@@ -38,12 +37,12 @@
       />
     </div>
     <div class="w-[25%]">
-      <label class="text-400 block">Operator Code</label>
+      <label class="text-400 block">Operator Name</label>
       <input
         type="text"
         class="textbox-180 bg-bg-grey border border-btn-cancel-border"
         [disabled]="true"
-        formControlName="OperatorId"
+        formControlName="OperatorName"
       />
     </div>
   </div>
@@ -142,7 +141,7 @@
       type="button"
       class="btn-add"
       (click)="onSubmit()"
-      [disabled]="hourForm.invalid || !isFileSelected"
+     
     >
       Submit
     </button>

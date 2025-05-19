@@ -9,6 +9,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { MastersService } from '../../../services/masters.service';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-hours-contract',
@@ -25,8 +27,17 @@ export class HoursContractComponent {
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
+  PartsContractData: any[] = [];
+  ContractCodeId: number = 0;
+  isLoading: boolean = false;
+  error: string | null = null;
 
-  constructor(private location: Location, private fb: FormBuilder) {}
+  constructor(
+    private location: Location, 
+    private fb: FormBuilder,
+    private _spinner: NgxSpinnerService
+  ) {}
 
   contractCodeList: any[] = [];
 
@@ -36,32 +47,27 @@ export class HoursContractComponent {
   }
 
   initForm(): void {
-    this.hourForm = this.fb.group(
-      {
-        ContractCode: ['', Validators.required],
-        ContractName: ['', Validators.required],
-        OperatorId: ['1', Validators.required],
-        ValidFrom: ['', Validators.required],
-        ValidUntil: ['', Validators.required],
-        ContractCodeId: ['1'],
-        SiteID: ['4'],
-        CrtByTokenID: [Number('1234')],
-        files: ['']
-      },
-      {
-        validators: this.dateTimeRangeValidator,
-      }
-    );
+    this.hourForm = this.fb.group({
+      ContractCodeId: ['', this.ContractCodeId],
+      ContractCode: ['', Validators.required],
+      ContractName: [{value: '', disabled: true}],
+      OperatorName: [{value: '', disabled: true}],
+      ValidFrom: ['', Validators.required],
+      ValidUntil: ['', Validators.required],
+      SiteID: ['4'],
+      OperatorId: [''],
+      CrtByTokenID: [Number('1234')],
+      files: ['']
+    }, {
+      validators: this.dateTimeRangeValidator,
+    });
   }
 
-  // Custom validator to ensure end date is after start date
   dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = new Date(control.get('contractValidFrom')?.value);
-    const endDate = new Date(control.get('contractValidTill')?.value);
+    const startDate = new Date(control.get('ValidFrom')?.value);
+    const endDate = new Date(control.get('ValidUntil')?.value);
 
-    // Only validate if both dates are valid
     if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
-      // Check if end date is after start date
       if (endDate <= startDate) {
         return { dateTimeRange: true };
       }
@@ -89,6 +95,21 @@ export class HoursContractComponent {
     this.location.back();
   }
 
+  getContractData(event: Event): void {
+    const selectedValue = +(event.target as HTMLSelectElement).value;
+    this.hourForm.patchValue({
+      ContractCodeId: selectedValue,
+    });
+    this.masterService.getContractCodeList(selectedValue).subscribe((response) => {
+      console.log(response);
+      this.PartsContractData = response;
+      this.hourForm.patchValue(
+        { ContractName: this.PartsContractData[0].ContractName,
+          OperatorName: this.PartsContractData[0].OperatorName,
+      });
+    }); 
+  }
+
   cancel(): void {
     this.hourForm.reset();
     this.selectedFileName = '';
@@ -109,6 +130,9 @@ export class HoursContractComponent {
 
   onSubmit(): void {
     if (this.hourForm.valid) {
+      this.hourForm.patchValue({
+        OperatorId: this.PartsContractData[0].OperatorId,
+      });
       this.masterService.addHourContract(this.hourForm.value,this.fileUploaded).subscribe({
         next: (res) => {
           console.log(res);
