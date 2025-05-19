@@ -217,6 +217,8 @@ INVENTORY_CREDIT : {
       RESPONSIBLE_TYPE : 'EstimateCreation/LOVDetail',
       UOM : 'EstimateCreation/EstimationUOM',
       REPAIRMODE_CODE : 'EstimateCreation/RepairSetItem',
+      PARTCODE : 'EstimateCreation/PartCode',
+      PARTNUMBERUOM : 'EstimateCreation/PartNumberUOM'
     }
 
 }

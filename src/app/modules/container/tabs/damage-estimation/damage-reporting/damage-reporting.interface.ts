@@ -53,3 +53,8 @@ export interface RepairItem {
   ModeCode: string;
   Description: string;
 }
+
+export interface PartCodeSharedType{
+  RepairModeCode : string;
+  OperatorId : number;
+}

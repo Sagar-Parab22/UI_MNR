@@ -3,7 +3,7 @@ import { UploadImageComponent } from "./upload-image/upload-image.component";
 import { AddPartComponent } from "./add-part/add-part.component";
 import { CommonModule } from "@angular/common";
 import { EstimationListComponent } from "./estimation-list/estimation-list.component";
-import { Subject, takeUntil } from "rxjs";
+import { firstValueFrom, Subject, takeUntil } from "rxjs";
 import {
   ComponentCodeType,
   DamageType,
@@ -61,11 +61,13 @@ export class DamageReportingComponent
   }
 
   ngOnInit(): void {
-    this.getLocationCode();
-    this.getDamageType();
-    this.getRepairType();
-    this.getResponsible();
-    this.getUOM();
+    (async () => {
+      await this.getLocationCode();
+      this.getDamageType();
+      this.getRepairType();
+      this.getResponsible();
+      this.getUOM();
+    })();
   }
 
   addPartComponent() {
@@ -76,26 +78,47 @@ export class DamageReportingComponent
     this.parts.splice(index, 1);
   }
 
-  getLocationCode() {
+  // getLocationCode() {
+  //   let siteID: number = 4;
+  //   let LocationCode: string = "";
+
+  //   this.damage_reporting
+  //     .getLocationCode(siteID, LocationCode)
+  //     .pipe(takeUntil(this.destroy$))
+  //     .subscribe({
+  //       next: (data: any) => {
+  //         this.LocationCodeList = data;
+  //       },
+  //       error: (error) => {
+  //         this.logger?.error(
+  //           "Error Occured",
+  //           error,
+  //           this.constructor.name,
+  //           "getLocationCode"
+  //         );
+  //       },
+  //     });
+  // }
+
+  async getLocationCode(): Promise<void> {
     let siteID: number = 4;
     let LocationCode: string = "";
-
-    this.damage_reporting
-      .getLocationCode(siteID, LocationCode)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.LocationCodeList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getLocationCode"
-          );
-        },
-      });
+  
+    try {
+      const data = await firstValueFrom(
+        this.damage_reporting
+          .getLocationCode(siteID, LocationCode)
+          .pipe(takeUntil(this.destroy$))
+      );
+      this.LocationCodeList = data;
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "getLocationCode"
+      );
+    }
   }
 
   getDamageType() {
@@ -186,7 +209,6 @@ export class DamageReportingComponent
     const LocationCode =
       selectElement.options[selectElement.selectedIndex].text;
 
-    debugger;
     let SiteID: number = 4;
     let ComponentCode: string = "";
 
@@ -249,7 +271,7 @@ export class DamageReportingComponent
     this.getRepairModeCode(event);
   }
 
-  getSharedData() {
+  async  getSharedData() {
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;

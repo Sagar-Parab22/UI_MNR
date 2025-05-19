@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { SharedDataType } from '../damage-reporting.interface';
+import { PartCodeSharedType, SharedDataType } from '../damage-reporting.interface';
 
 @Injectable({ providedIn: 'root' })
 export class SharedService {
@@ -11,3 +11,15 @@ export class SharedService {
     this.dataSource.next(data);
   }
 }
+
+
+@Injectable({ providedIn: 'root' })
+export class PartCodeService {
+  private dataSource = new BehaviorSubject<PartCodeSharedType | null>(null);
+  sharedData$ = this.dataSource.asObservable();
+
+  public setData(data: PartCodeSharedType) {
+    this.dataSource.next(data);
+  }
+}
+

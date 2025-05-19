@@ -1,8 +1,8 @@
 <div>
   <div class="grid grid-cols-4 gap-4">
-    <!-- Damage Mode -->
+    <!-- Part Number -->
     <div>
-      <label class="block text-400">Damage Mode</label>
+      <label class="block text-400">Part Number {{ partIndex + 1}}</label>
       <select class="textbox-180 text-400">
         <option>Select</option>
       </select>
@@ -11,7 +11,7 @@
     <!-- Material Qty and Max Qty -->
     <div class="flex gap-2">
       <!-- Material Qty -->
-      <div class="w-[25%]">
+      <div class="w-[40%]">
         <label class="block text-400">Material Qty</label>
         <input type="number" class="textbox-150 w-full" value="0" />
       </div>
@@ -23,9 +23,9 @@
       </div>
     </div>
 
-    <!-- Repair Type -->
+    <!--Part Number UOM -->
     <div>
-      <label class="block text-400">Repair Type</label>
+      <label class="block text-400">Part Number {{ partIndex + 1}} UOM </label>
       <select class="textbox-180 text-400">
         <option>Select</option>
       </select>
