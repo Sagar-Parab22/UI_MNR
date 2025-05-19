@@ -130,10 +130,22 @@ export class HoursContractComponent {
 
   onSubmit(): void {
     if (this.hourForm.valid) {
-      this.hourForm.patchValue({
+      const formValue = this.hourForm.getRawValue();
+
+      const updatedValue = {
+        ...formValue,
         OperatorId: this.PartsContractData[0].OperatorId,
-      });
-      this.masterService.addHourContract(this.hourForm.value,this.fileUploaded).subscribe({
+        ContractCode: this.PartsContractData[0].ContractCode,
+        ContractName: this.PartsContractData[0].ContractName,
+        OperatorName: this.PartsContractData[0].OperatorName,
+        files: this.selectedFileName,
+      };
+
+      if (!this.fileUploaded) {
+        console.error('No file uploaded');
+        return;
+      }
+      this.masterService.addHourContract(updatedValue,this.fileUploaded).subscribe({
         next: (res) => {
           console.log(res);
           this.location.back();    
@@ -142,8 +154,7 @@ export class HoursContractComponent {
           console.log(err);
         },
       });
-      console.log('Form Submitted:', this.hourForm.value);
-    } else {
+      } else {
       console.log('Form is invalid');
     }
   }
