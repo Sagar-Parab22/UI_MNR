@@ -14,7 +14,7 @@
     </div>
     <div>
       <label class="block text-400">Repair Mode + Code /Description</label>
-      <select class="textbox-420 text-400 w-full">
+      <select class="textbox-420 text-400 w-full" (change)="SetOnReapirModeCodeChange($event)">
         <option>Select</option>
         <option *ngFor="let repairCode of RepairModeCodeDataList" [value]="repairCode.Id">
           {{ repairCode.ModeCode }}

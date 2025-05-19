@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, OnDestroy, Injector } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ContainerService } from '../../../services/container.service';
 import { EstimateTransactionDto } from '../../../models/estimation-creation/estimation_creation.interface';
@@ -14,6 +14,7 @@ import {
   QualityCode,
 } from './add-container.types';
 import { LoggerHolderMixin } from '../../../../../shared/mixins/Logger.mixin';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-add-container',
@@ -24,9 +25,9 @@ import { LoggerHolderMixin } from '../../../../../shared/mixins/Logger.mixin';
 })
 export class AddContainerComponent extends LoggerHolderMixin(
   class {
-    constructor(public injector: Injector) {}
+    constructor(public injector: Injector) { }
   }
-)  implements OnInit, OnDestroy {
+) implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   isoSizeTypeOptions: IsoSizeType[] = [];
@@ -44,8 +45,10 @@ export class AddContainerComponent extends LoggerHolderMixin(
   estimateType: string | undefined = '';
   containerID: string | undefined = '';
   containerData: any;
+  isSubmitting: boolean = false;
+  sharedService = inject(SharedDataService);
 
-  constructor(public inject : Injector,
+  constructor(public inject: Injector,
     private fb: FormBuilder,
     private router: Router,
   ) {
@@ -63,7 +66,7 @@ export class AddContainerComponent extends LoggerHolderMixin(
 
   private initForm(): void {
     this.containerForm = this.fb.group({
-      ContainerNo: [''], // Container Number/ID
+      ContainerNo: ['',Validators.required], // Container Number/ID
       EstimateType: [''], // Estimate Type
       OperatorId: [''], ///  Operator Code/Name
       OPSSizeType: [''], // Depot Size/Type
@@ -234,13 +237,38 @@ export class AddContainerComponent extends LoggerHolderMixin(
       };
 
       this.containerService.saveContainer(dto).subscribe({
-        next: () => {
-          this.router.navigate(['/container/list']);
+        next: (response: any) => {
+          if (response.messages && response.messages.length > 0) {
+            const message = response.messages[0];
+      
+            if (message.description) {
+            this.sharedService.setSuccessMessage(message.description);
+            this.containerForm.reset();
+
+            }
+      
+            if (message.code) {
+              const containerId = message.code;
+              console.log('Container ID:', containerId);
+            }
+      
+            setTimeout(() => {
+              window.location.reload(); // optional: only if needed
+            }, 2000);
+          }
+      
+          console.log('Container saved successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.containerForm.reset();
+          this.router.navigate(['/container']);
         },
         error: (error) => {
           this.logger?.error(error);
+          this.isSubmitting = false;
         },
       });
+      
     } else {
       this.markFormGroupTouched(this.containerForm);
     }

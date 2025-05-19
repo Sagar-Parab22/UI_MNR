@@ -1,43 +1,44 @@
-<!-- Breadcrumb -->
-<div class="flex items-center mb-2 text-700-title">
-  <!-- Left side: Arrow + Title -->
-  <!-- <div class="flex items-center">
-    <span class="text-primary cursor-pointer">&larr;</span>
-    <span class="ml-2">External Containers</span>
-  </div> -->
+<div class="w-full border border-border-grey p-4 bg-white">
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
+      <!-- <span class="text-primary cursor-pointer">&l</span> -->
+      <span class="text-700-title py-2">External Containers</span>
 
-  <!-- Right side: Button -->
-  <button class="ml-auto btn-add whitespace-nowrap" (click)="addNewContainer()" >+ New Container</button>
-</div>
+    <!-- Right side: Button -->
+    <button class="ml-auto btn-add whitespace-nowrap" (click)="addNewContainer()">+ New Container</button>
+  </div>
 
-<!-- Search + Filter + Button -->
-<div class="border border-border-grey p-2 mb-2">
-  <div class="flex flex-wrap gap-2 items-center text-400 mb-0">
-    <input type="text" placeholder="Search" class="textbox-150" />
-    <select class="textbox-150 text-gray-500">
-      <option>Estimation Status</option>
-    </select>
-    <select class="textbox-150 text-gray-500">
-      <option>Estimation Type</option>
-    </select>
-    <select class="textbox-150 text-gray-500">
-      <option>WO/JO Status</option>
-    </select>
+  <!-- Search + Filter + Button -->
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+
+    <div class="flex flex-wrap gap-2 items-center text-400 mb-0">
+      <input type="text" placeholder="Search" class="textbox-150" />
+      <select class="textbox-150 text-gray-500">
+        <option>Estimation Status</option>
+      </select>
+      <select class="textbox-150 text-gray-500">
+        <option>Estimation Type</option>
+      </select>
+      <select class="textbox-150 text-gray-500">
+        <option>WO/JO Status</option>
+      </select>
+    </div>
+    </div>  
+
+    <div
+    *ngIf="successMessage"
+    class="add relative flex items-center justify-between"
+  >
+    <span>{{ successMessage }} <a class="underline cursor-pointer" ></a></span>
+    <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
+  </div>
+  <!-- Table -->
+  <div class="overflow-auto">
+    <app-sortable-table [data$]="ContainerListData$" [columns]="columns"
+      (linkClick)="handleLinkClick($event)"
+      [showActions]="false"></app-sortable-table>
+
+    <!-- <app-pagination></app-pagination> -->
   </div>
 </div>
-
-
-
-<!-- Table -->
-<div class="overflow-auto">
-  <app-sortable-table
-  [data$]="ContainerListData$"
-  [columns]="columns"
-  (linkClick)="handleLinkClick($event)"
-  ></app-sortable-table>
-  
-  <!-- <app-pagination></app-pagination> -->
-</div>
-
-
-

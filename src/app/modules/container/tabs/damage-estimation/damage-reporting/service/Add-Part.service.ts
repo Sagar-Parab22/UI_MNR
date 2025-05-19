@@ -1,6 +1,5 @@
 import { inject, Injectable } from "@angular/core";
 import { BaseApiService } from "../../../../../../shared/service/base-api.service";
-import { Observable } from "rxjs";
 import { API_URLS } from "../../../../../../shared/constants/constants";
 
 @Injectable({
@@ -10,19 +9,19 @@ export class AddPartService {
   baseApiService = inject(BaseApiService);
   constructor() {}
 
-  getPartCode(
+  async getPartCode(
     SiteID: number,
     OperatorId: number,
     MFgId: string ,
     RepairModeCode: string
-  ): Observable<any> {
+  ): Promise<any> {
     const headersObj: { [key: string]: string } = {};
 
     headersObj["RepairModeCode"] = RepairModeCode;
     headersObj["OperatorId"] = OperatorId.toString();
     headersObj["MFgId"] = MFgId;
     headersObj["SiteID"] = SiteID.toString();
-    return this.baseApiService.getWithHeaders(
+    return await this.baseApiService.getWithHeadersAsync(
       API_URLS.ESTIMATION_CREATION.LOCATION_CODE,
       headersObj
     );

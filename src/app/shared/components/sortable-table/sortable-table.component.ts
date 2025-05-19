@@ -45,11 +45,14 @@ export class SortableTableComponent<T> implements OnChanges {
 
   @Input() canEdit?: boolean;
   @Input() canDelete?: boolean;
+  @Input() showActions: boolean = true;
+
 
   @Output() linkClick = new EventEmitter<any>();
 
   @Output() editRow = new EventEmitter<T>();
   @Output() deleteRow = new EventEmitter<T>();
+  
 
   private rawData: any[] = [];
   private tableDataSubject = new BehaviorSubject<any[]>([]);

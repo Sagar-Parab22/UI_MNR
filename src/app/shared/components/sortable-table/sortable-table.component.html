@@ -9,9 +9,13 @@
   >
     <thead class="bg-bg-grey">
       <tr>
-        <ng-container *ngFor="let col of columns">
+        <ng-container *ngFor="let col of columns; let last = last">
           <th
-            class="border-r border-white px-2 py-2 cursor-pointer"
+            class="px-2 py-2 cursor-pointer"
+            [ngClass]="{
+              'border-r border-white': !last || showActions,
+              'border border-border-grey': last && !showActions
+            }"
             (click)="col.isSortable && sort(col.field)"
           >
             {{ col.label }}
@@ -20,7 +24,8 @@
             </span>
           </th>
         </ng-container>
-        <th class="border px-2 py-2 text-center">Actions</th>
+        
+        <th *ngIf="showActions" class="border px-2 py-2 text-center">Actions</th>
       </tr>
     </thead>
 
@@ -74,8 +79,7 @@
             </ng-template>
           </td>
         </ng-container>
-
-        <td>
+        <td *ngIf="showActions">
           <div class="flex justify-center items-center gap-2">
             <button *ngIf="canEdit" (click)="handleEdit(row)" class="p-1">
               <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue"></nz-icon>
