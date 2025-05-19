@@ -150,9 +150,8 @@ export class RepairContractComponent {
               }
             } else {
               // Fallback message if no messages array returned
-              this.sharedService.setSuccessMessage('Hour Contract Uploaded successfully.');
+              this.sharedService.setSuccessMessage('Repair Contract Uploaded successfully.');
             }
-      
             this.sharedService.triggerRefresh();
             this.router.navigate(['masters/contract']);
           },
