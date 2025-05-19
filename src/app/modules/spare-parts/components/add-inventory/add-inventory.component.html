@@ -1,9 +1,9 @@
 <form [formGroup]="inventoryForm">
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a href="#" class="text-text-blue hover:underline">Spare Parts Inventory</a>
+    <a routerLink="/spares/inventory" class="text-text-blue hover:underline">Spare Parts Inventory</a>
     &gt;&gt;
-    <span>{{ isEditMode ? 'Edit Inventory' : 'Add New Inventory' }}</span>
+    <span>{{operationType}} New Inventory</span>
   </div>
 
   <!-- Main Container -->
@@ -12,7 +12,7 @@
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4"
     >
-      <h2 class="text-700-title py-2">{{ isEditMode ? 'Edit Inventory' : 'Add New Inventory' }}</h2>
+      <h2 class="text-700-title py-2">{{operationType}} New Inventory</h2>
     </div>
 
     <!-- Form Content -->

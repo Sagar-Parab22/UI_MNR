@@ -11,6 +11,8 @@ import {
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../services/masters.service';
 import { finalize } from 'rxjs/operators';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { Router } from '@angular/router';
 
 interface RepairContract {
   ContractCode: string;
@@ -39,12 +41,16 @@ export class RepairContractComponent {
   fileUploaded: File | null = null;
   isSubmitting: boolean = false;
   errorMessage: string | null = null;
+  sharedService = inject(SharedDataService);
+
 
   operatorCodeList: any[] = [];
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
   private readonly location = inject(Location);
+
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.initForm();
@@ -134,17 +140,26 @@ export class RepairContractComponent {
           finalize(() => this.isSubmitting = false)
         )
         .subscribe({
-          next: (response) => {
+          next: (res :any) => { 
             this.cancel();
             this.location.back();
-            // TODO: Add success notification
+            if (res?.messages && res.messages.length > 0) {
+              const message = res.messages[0];
+              if (message.description) {
+                this.sharedService.setSuccessMessage(message.description);
+              }
+            } else {
+              // Fallback message if no messages array returned
+              this.sharedService.setSuccessMessage('Repair Contract Uploaded successfully.');
+            }
+            this.sharedService.triggerRefresh();
+            this.router.navigate(['masters/contract']);
           },
-          error: (error) => {
-            console.error('Error adding contract:', error);
+          error: (err:any) => {
+            console.error('Error adding contract:', err);
             this.errorMessage = 'Failed to add contract. Please try again.';
             // TODO: Add error notification
-          }
-        });
+    }});
     } else {
       this.markFormGroupTouched(this.form);
     }

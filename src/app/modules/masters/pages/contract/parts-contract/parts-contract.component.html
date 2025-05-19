@@ -28,7 +28,7 @@
       <select 
         class="textbox-180 w-[200px] text-400" 
         formControlName="ContractCode" 
-        (change)="getContractData()"
+        (change)="getContractData($event)"
         [class.border-red-500]="partForm.get('ContractCode')?.invalid && partForm.get('ContractCode')?.touched"
       >
         <option value="">Select</option>
@@ -56,15 +56,15 @@
       </div>
     </div>
     <div class="w-[25%]">
-      <label class="text-400 block">Operator Code <span class="text-text-red">*</span></label>
+      <label class="text-400 block">Operator Name <span class="text-text-red">*</span></label>
       <input
         type="text"
         class="textbox-180 bg-bg-grey border border-btn-cancel-border"
         [disabled]="true"
-        formControlName="OperatorId"
-        [class.border-red-500]="partForm.get('OperatorId')?.invalid && partForm.get('OperatorId')?.touched"
+        formControlName="OperatorName"
+        [class.border-red-500]="partForm.get('OperatorName')?.invalid && partForm.get('OperatorName')?.touched"
       />
-      <div *ngIf="partForm.get('OperatorId')?.invalid && partForm.get('OperatorId')?.touched" class="text-text-red text-400 mt-1">
+      <div *ngIf="partForm.get('OperatorName')?.invalid && partForm.get('OperatorName')?.touched" class="text-text-red text-400 mt-1">
         Operator code is required
       </div>
     </div>

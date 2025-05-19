@@ -5,6 +5,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SparesService } from '../../../services/spares.service';
 import { switchMap, takeUntil, tap } from 'rxjs/operators';
 import { Subject } from 'rxjs';
+import { Router, RouterLink } from '@angular/router';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 
 
 interface PartData {
@@ -47,7 +49,7 @@ interface Inventory {
 @Component({
   selector: 'app-new-mapping',
   standalone: true,
-  imports: [NzIconModule, CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [NzIconModule, CommonModule, FormsModule, ReactiveFormsModule, RouterLink],
   templateUrl: './new-mapping.component.html',
   styleUrl: './new-mapping.component.css',
 })
@@ -55,6 +57,7 @@ export class NewMappingComponent implements OnInit {
   showForm: boolean = true;
   mappingForm!: FormGroup;
   SparesService = inject(SparesService);
+  sharedService = inject(SharedDataService);
 
   siteList: Site[] = [];
   operatorList: Operator[] = [];
@@ -65,7 +68,7 @@ export class NewMappingComponent implements OnInit {
 
   tableData: any[] ; 
   private destroy$ = new Subject<void>();
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder, private router:Router) { }
 
   ngOnInit(): void {
     this.initForm();
@@ -211,17 +214,32 @@ export class NewMappingComponent implements OnInit {
   // }
 
   onSubmit(): void {
-      this.SparesService.updateInventoryMapping(this.mappingForm.value).subscribe(
-      (data: any) => {
+    this.SparesService.updateInventoryMapping(this.mappingForm.value).subscribe({
+      next: (data: any) => {
         this.tableData = data[0];
         this.mappingForm.patchValue(data[0]);
-        console.log(this.tableData);
+  
+        // ✅ Success message handling
+        if (data?.messages && data.messages.length > 0) {
+          const message = data.messages[0];
+          if (message.description) {
+            this.sharedService.setSuccessMessage(message.description);
+          }
+        } else {
+          // Fallback message if no messages array returned
+          this.sharedService.setSuccessMessage('Inventory mapping updated successfully.');
+        }
+  
+        this.sharedService.triggerRefresh();
+        console.log('Mapping updated:', this.tableData);
+        this.router.navigate(['spares/mapping']);
       },
-      (error) => {
-        console.error('Error fetching component data:', error);
-      }
-    );
+      error: (error) => {
+        console.error('Error updating mapping:', error);
+      },
+    });
   }
+  
 
   private markFormGroupTouched(formGroup: FormGroup): void {
     Object.values(formGroup.controls).forEach(control => {

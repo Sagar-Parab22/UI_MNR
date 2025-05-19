@@ -90,8 +90,10 @@ export class ViewContainerListComponent implements OnInit,OnDestroy {
   }
 
   handleLinkClick(row: any): void {
+    debugger;
     this.router.navigate(['container/view'], {
       queryParams: { id: row.ID }
     });
   }
+
 }

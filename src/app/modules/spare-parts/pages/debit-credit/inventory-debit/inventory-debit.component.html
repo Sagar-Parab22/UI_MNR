@@ -1,4 +1,4 @@
-<div class="w-full border border-border-grey p-4 bg-white">
+<!-- <div class="w-full border border-border-grey p-4 bg-white"> -->
   <!-- Title -->
   <h2 class="text-700-title py-2">Inventory Debit</h2>
 
@@ -13,7 +13,7 @@
         class="textbox-150 text-400 mb-0"
       />
 
-      <div class="flex items-center gap-2">
+      <!-- <div class="flex items-center gap-2">
         <select class="textbox-150 text-400 mb-0 text-[#ABA6A6]">
           <option value="All">Status</option>
           <option value="Active">Active</option>
@@ -27,7 +27,7 @@
           <option value="Active">Active</option>
           <option value="Inactive">Inactive</option>
         </select>
-      </div>
+      </div> -->
     </div>
   </div>
 
@@ -52,7 +52,7 @@
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2">Part Code</th>
-          <th class="border-r border-white px-2 py-2 w-[10%]">Part Name</th>
+          <!-- <th class="border-r border-white px-2 py-2 w-[10%]">Part Name</th> -->
           <th class="border-r border-white px-2 py-2">Part Description</th>
           <th class="border-r border-white px-2 py-2">Cedex Code</th>
           <th class="border-r border-white px-2 py-2">Opening Quantity</th>
@@ -76,9 +76,9 @@
         <td class="px-2 py-2">
           {{ row.PartNo }}
         </td>
-        <td class="px-2 py-2">
+        <!-- <td class="px-2 py-2">
           {{ row.partName }}
-        </td>
+        </td> -->
         <td class="px-2 py-2">
           {{ row.PartDescription }}
         </td>
@@ -114,7 +114,7 @@
               *ngIf="editingIndex === i"
               type="number"
               [(ngModel)]="row.enterDebitQty"
-              class="w-full border border-border-grey"
+              class="w-full border border-border-grey w-[50px]"
             />
             <span *ngIf="editingIndex !== i">{{ row.enterDebitQty }}</span>
           </td>
@@ -124,7 +124,7 @@
               *ngIf="editingIndex === i"
               type="text"
               [(ngModel)]="row.remark"
-              class="w-full border border-border-grey"
+              class="w-full border border-border-grey w-[50px]"
             />
             <span *ngIf="editingIndex !== i">{{ row.remark }}</span>
           </td>
@@ -154,4 +154,4 @@
       </tbody>
     </table>
   </div>
-</div>
+<!-- </div> -->

@@ -1,9 +1,9 @@
 <!-- Breadcrumb -->
 <div class="text-400-breadcrumb mb-3">
   <!-- <span class="text-primary font-medium cursor-pointer">&larr;</span> -->
-  <span class="ml-2 text-text-blue cursor-pointer">External Containers</span>
+  <span (click)="back()" class="ml-2 text-text-blue cursor-pointer">External Containers</span>
   <span class="mx-1 text-text-grey">&gt;&gt;</span>
-  <span>645748489439</span>
+  <span>{{ containerData?.ContainerNo }}</span>
 </div>
 
 <div class="w-full border border-border-grey p-4 bg-white">
@@ -12,15 +12,17 @@
   >
     <!-- Title / ID -->
     <div class="flex items-center gap-2 py-2">
-      <h2 class="text-700-title">645748489439</h2>
+      <h2 class="text-700-title">{{ containerData?.ContainerNo }}</h2>
     </div>
     <!-- Right Side: Info + Toggle -->
     <div class="flex items-center gap-3">
       <p class="text-400">
-        Added On - <span>13 Dec 2024</span>, Last Edited -
-        <span>13 Jan 2025</span>
+        Added On -
+        <span>{{ containerData?.CrtDate | date: 'dd MMM yyyy' }}</span>,
+        Last Edited -
+        <span>{{ containerData?.LastEditedOn | date: 'dd MMM yyyy' }}</span>
       </p>
-
+      
       <!-- Toggle Button -->
       <button
         (click)="toggleForm()"

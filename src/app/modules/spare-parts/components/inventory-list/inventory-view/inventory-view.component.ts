@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SparesService } from '../../../services/spares.service';
 
 @Component({
   selector: 'app-inventory-view',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './inventory-view.component.html',
   styleUrl: './inventory-view.component.css',
 })
@@ -31,17 +31,16 @@ export class InventoryViewComponent {
   // }
 
   ngOnInit(): void {
-     
+    debugger
     this.route.queryParams.subscribe(params => {
       this.inventoryID = params['id'];
     });
-
       this.SparesService.getPartById(this.inventoryID).subscribe(
-        (data) => {
-          this.partDetails = data;
+        (data:any) => {
+          this.partDetails = data[0];
           console.log('Part details:', this.partDetails);
         },
-        (error) => {
+        (error:any) => {
           console.error('Error fetching part details:', error);
         }
       );

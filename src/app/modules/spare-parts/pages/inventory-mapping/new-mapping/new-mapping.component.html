@@ -1,6 +1,6 @@
 <!-- Breadcrumb -->
 <nav class="text-400-breadcrumb mb-2" aria-label="Breadcrumb">
-  <a href="#" class="text-text-blue hover:underline">Inventory Mapping List</a>
+  <a routerLink="/spares/mapping" class="text-text-blue hover:underline">Inventory Mapping List</a>
   <span class="text-text-grey"> &gt;&gt; </span>
   <span>Add New</span>
 </nav>
@@ -25,13 +25,13 @@
   <section *ngIf="showForm">
     <form [formGroup]="mappingForm" (ngSubmit)="onSubmit()" class="space-y-4">
       <!-- First Row -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <!-- Site -->
         <div class="form-group">
           <label for="site" class="text-400 block mb-1">Site <span class="text-text-red">*</span></label>
           <select 
             id="site"
-            class="textbox-180 text-400 w-full" 
+            class="textbox-180 text-400 bg-bg-grey" 
             formControlName="SiteId"
             aria-label="Select site">
             <option value="">Select Site</option>
@@ -46,7 +46,7 @@
           <label for="operator" class="text-400 block mb-1">Operator <span class="text-text-red">*</span></label>
           <select 
             id="operator"
-            class="textbox-180 text-400 w-full" 
+            class="textbox-180 text-400 " 
             formControlName="OperatorId"
             aria-label="Select operator">
             <option value="">Select Operator</option>
@@ -81,7 +81,7 @@
           <input 
             type="text" 
             id="partDescription"
-            class="textbox-180 text-400 w-full" 
+            class="textbox-180 text-400 bg-bg-grey" 
             formControlName="Name"
             readonly 
             aria-label="Part description" />
@@ -93,7 +93,7 @@
           <input 
             type="text" 
             id="partPrice"
-            class="textbox-180 text-400 w-full" 
+            class="textbox-180 text-400 bg-bg-grey" 
             formControlName="SellingPrice"
             readonly 
             aria-label="Part price" />
@@ -105,7 +105,7 @@
           <input 
             type="text" 
             id="partCurrency"
-            class="textbox-180 text-400 w-full" 
+            class="textbox-180 text-400 bg-bg-grey" 
             formControlName="Currency"
             readonly 
             aria-label="Part currency" />

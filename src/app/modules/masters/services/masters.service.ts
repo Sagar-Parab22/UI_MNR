@@ -428,9 +428,9 @@ export class MastersService {
     return this.baseApiService.getHeaders(API_URLS.CONTRACT.OPERATOR_CODE_LIST, { headers });
   }
 
-  getContractCodeList(): Observable<any[]> {
+  getContractCodeList(id?: number): Observable<any[]> {
     const headers = new HttpHeaders({
-      'MMContractId': '4'
+      'MMContractId': id?.toString() || '0'
     });
     return this.baseApiService.getHeaders<any>(API_URLS.CONTRACT.PARTCONTRACT_CODE, { headers });
   }

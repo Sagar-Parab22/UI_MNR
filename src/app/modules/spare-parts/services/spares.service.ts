@@ -74,8 +74,16 @@ export class SparesService {
       });
   }
 
-  getPartById(id: number): Observable<any> {
-    return this.baseApiService.get(`${API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY}/?ID=${id}`);
+  // getPartById(id: number): Observable<any> {
+  //   return this.baseApiService.get(`${API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY}/?ID=${id}`);
+  // }
+
+  getPartById(id: string | number): Observable<any> {
+    debugger
+    const headersObj = {
+      id: id.toString(),
+    };
+    return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY.VIEWSTCOKINVENTORY, headersObj);
   }
 
   sendInventoryData(data: CombinedData): Observable<CombinedData> {
