@@ -10,7 +10,7 @@ import {
 } from '@angular/forms';
 import { SparesService } from '../../services/spares.service';
 import { InventoryService } from '../../services/inventory.service';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { CombinedData, VendorData } from '../../models/inventoryData/inventory.interface';
 import { getAuditFields } from '../../../../shared/utils/form.utils';
 
@@ -23,7 +23,7 @@ interface GasType {
 @Component({
   selector: 'app-add-inventory',
   standalone: true,
-  imports: [AddVendorComponent, ReactiveFormsModule, CommonModule],
+  imports: [AddVendorComponent, ReactiveFormsModule, CommonModule, RouterLink],
   templateUrl: './add-inventory.component.html',
   styleUrl: './add-inventory.component.css',
 })

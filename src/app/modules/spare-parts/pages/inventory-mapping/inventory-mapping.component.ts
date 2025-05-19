@@ -5,6 +5,7 @@ import { Router } from "@angular/router";
 import { SparesService } from "../../services/spares.service";
 import { LogClass } from "../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
+import { SharedDataService } from "../../../../shared/service/shared-data.service";
 
 @LogClass()
 @Component({
@@ -24,12 +25,29 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   expandedRows: { [key: number]: boolean } = {};
   sparesService = inject(SparesService);
   childMappings: { [StockPartCode: string]: any[] } = {};
+  successMessage: string | null = null;
+  sharedService = inject(SharedDataService);
+
+
 
   constructor(public inject: Injector, private router: Router) {
     super(inject);
   }
   ngOnInit(): void {
     this.loadInventoryMappings();
+
+    this.sharedService.refresh$.subscribe(() => {
+      this.loadInventoryMappings();
+    });
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
   loadInventoryMappings(): void {

@@ -16,6 +16,7 @@ import { SortableTableComponent } from '../../../../../shared/components/sortabl
 import { TableColumnSort } from '../../../models/table-col-sort';
 import { MastersService } from '../../../services/masters.service';
 import { LIST_CONTRACT_COLUMNS } from '../../../table-configs/list-contract.columns';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
 
 @Component({
   selector: 'app-list-contract',
@@ -37,9 +38,11 @@ export class ListContractComponent {
 
   canEditRow = true;
   canDeleteRow = true; //(row: any) => row.canDelete === true;
-
+  successMessage: string | null = null;
   columns: TableColumnSort[] = LIST_CONTRACT_COLUMNS;
   masterService = inject(MastersService);
+  sharedService = inject(SharedDataService);
+
   fb: FormBuilder = inject(FormBuilder);
 
   constructor(private route: Router) {}
@@ -57,6 +60,15 @@ export class ListContractComponent {
       { validators: this.dateTimeRangeValidator }
     );
     this.contractData$ = this.masterService.getRepairList();
+
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
   }
 
   // Custom validator to ensure end date is after start date

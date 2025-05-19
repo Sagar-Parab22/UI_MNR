@@ -62,17 +62,23 @@ export class InventoryCreditComponent implements OnInit{
     const creditBody: Credit = {
       Id: updatedRow.ID,
       Quantity: updatedRow.enterCreditQty,
-      CrDrFlag: 'CREDIT', 
+      CrDrFlag: 'CREDIT',
       Remark: updatedRow.remark,
     };
   
     this.sparesService.updateCredit(creditBody).subscribe({
-      next: () => this.editingIndex = null,
-      error: (err) => console.error('Update failed:', err)
+      next: () => {
+        // Apply CREDIT addition without clearing the input fields
+        updatedRow.ClosingQuantity += creditBody.Quantity;
+        updatedRow.AvailableQuantity += creditBody.Quantity;
+  
+        this.editingIndex = null;
+      },
+      error: (err) => console.error('Update failed:', err),
     });
-
-    this.sparesService.getCreditList();
   }
+  
+  
   
   cancelEdit(): void {
     this.editingIndex = null;

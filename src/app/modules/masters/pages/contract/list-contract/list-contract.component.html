@@ -59,13 +59,19 @@
         </button>
       </div>
     </div> -->
-
+    <div
+    *ngIf="successMessage"
+    class="add relative flex items-center justify-between"
+  >
+    <span>{{ successMessage }} <a class="underline cursor-pointer" ></a></span>
+    <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
+  </div>
     <!-- Table -->
     <div class="overflow-x-auto">
       <app-sortable-table 
       [data$]="contractData$" 
-      [columns]="columns">
-
+      [columns]="columns"
+      [showActions]=false>
       </app-sortable-table>
     </div>
   </div>

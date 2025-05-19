@@ -11,6 +11,7 @@ import {
 import { MastersService } from '../../../services/masters.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-hours-contract',
@@ -36,7 +37,8 @@ export class HoursContractComponent {
   constructor(
     private location: Location, 
     private fb: FormBuilder,
-    private _spinner: NgxSpinnerService
+    private _spinner: NgxSpinnerService,
+    private router: Router,
   ) {}
 
   contractCodeList: any[] = [];
@@ -130,34 +132,35 @@ export class HoursContractComponent {
 
   onSubmit(): void {
     if (this.hourForm.valid) {
-      const formValue = this.hourForm.getRawValue();
-
-      const updatedValue = {
-        ...formValue,
-        OperatorId: this.PartsContractData[0].OperatorId,
-        ContractCode: this.PartsContractData[0].ContractCode,
-        ContractName: this.PartsContractData[0].ContractName,
-        OperatorName: this.PartsContractData[0].OperatorName,
-        files: this.selectedFileName,
-      };
-
-      if (!this.fileUploaded) {
-        console.error('No file uploaded');
-        return;
-      }
-      this.masterService.addHourContract(updatedValue,this.fileUploaded).subscribe({
-        next: (res) => {
+      this.masterService.addHourContract(this.hourForm.value,this.fileUploaded).subscribe({
+        next: (res:any) => {
           console.log(res);
           this.location.back();    
+
+          if (res?.messages && res.messages.length > 0) {
+            const message = res.messages[0];
+            if (message.description) {
+              this.sharedService.setSuccessMessage(message.description);
+            }
+          } else {
+            // Fallback message if no messages array returned
+            this.sharedService.setSuccessMessage('Hour Contract Uploaded successfully.');
+          }
+    
+          this.sharedService.triggerRefresh();
+          this.router.navigate(['masters/contract']);
         },
-        error: (err) => {
+        error: (err:any) => {
           console.log(err);
         },
       });
-      } else {
+      console.log('Form Submitted:', this.hourForm.value);
+    } else {
       console.log('Form is invalid');
     }
   }
+
+
 
   // Reset form fields
   onReset(): void {

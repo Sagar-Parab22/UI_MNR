@@ -73,10 +73,10 @@ export class ContainerService {
       return this.baseApiService.getWithHeaders(API_URLS.EST_CREATE.ESTIMATION_LIST,{SiteID: '4'});
     }
 
-    getByContainer(): Observable<any[]> {
+    getByContainer(id:any): Observable<any[]> {
       const headers = new HttpHeaders({ 
         'SiteID': '4',
-        'EstimateID': '2',
+        'EstimateID': id,
         'IsStandAlone': 'true'
 
       });

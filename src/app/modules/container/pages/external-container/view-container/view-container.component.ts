@@ -3,7 +3,7 @@ import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
 import { TabsComponent } from "../../../tabs/tabs.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ReactiveFormsModule } from "@angular/forms";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
 import { Subject, takeUntil } from "rxjs";
 import { SharedDataType } from "../../../tabs/damage-estimation/damage-reporting/damage-reporting.interface";
@@ -36,7 +36,7 @@ export class ViewContainerComponent
   private containerService = inject(ContainerService);
   private destroy$ = new Subject<void>();
 
-  constructor(public inject: Injector, private sharedService: SharedService) {
+  constructor(public inject: Injector, private sharedService: SharedService, private router:Router) {
     super(inject);
   }
 
@@ -45,11 +45,12 @@ export class ViewContainerComponent
   }
  
   getByContainer(): void {
+    debugger
     this.route.queryParams.subscribe((params) => {
       this.containerID = params["id"];
       if (Number(this.containerID) > 0) {
         this.containerService
-          .getByContainer()
+          .getByContainer(this.containerID)
           .pipe(takeUntil(this.destroy$))
           .subscribe({
             next: (data: any) => {
@@ -88,5 +89,10 @@ export class ViewContainerComponent
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  
+  back() {
+    this.router.navigate(['container']);
   }
 }

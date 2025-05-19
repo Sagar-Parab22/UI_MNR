@@ -39,7 +39,13 @@
       </select>
     </div>
   </div>
-
+  <div
+  *ngIf="successMessage"
+  class="add relative flex items-center justify-between"
+>
+  <span>{{ successMessage }} <a class="underline cursor-pointer" ></a></span>
+  <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
+</div>
   <!-- Filter -->
   <div
     class="flex items-center justify-between border-y border-border-grey py-2 mb-2"

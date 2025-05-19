@@ -10,6 +10,8 @@ import {
 } from '@angular/forms';
 import { MastersService } from '../../../services/masters.service';
 import { finalize } from 'rxjs/operators';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { Router } from '@angular/router';
 
 interface ContractCode {
   contractCode: string;
@@ -47,12 +49,15 @@ export class PartsContractComponent {
   contractCodeList: any[] = [];
   operatorCodeList: any[] = [];
   PartsContractData: any[] = [];
+  sharedService = inject(SharedDataService);
   ContractCodeId: number = 0;
 
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
   private readonly location = inject(Location);
+
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.initForm();
@@ -175,18 +180,33 @@ export class PartsContractComponent {
       }
 
       this.masterService.addPartsContract(updatedValue, this.fileUploaded).subscribe({
-        next: (res) => {
+        next: (res :any) => {
           console.log(res);
           this.location.back();
+
+          if (res?.messages && res.messages.length > 0) {
+            const message = res.messages[0];
+            if (message.description) {
+              this.sharedService.setSuccessMessage(message.description);
+            }
+          } else {
+            // Fallback message if no messages array returned
+            this.sharedService.setSuccessMessage('Hour Contract Uploaded successfully.');
+          }
+    
+          this.sharedService.triggerRefresh();
+          this.router.navigate(['masters/contract']);
         },
-        error: (err) => {
+        error: (err:any) => {
           console.log(err);
         },
       });
+      console.log('Form Submitted:', this.partForm.value);
     } else {
       console.log('Form is invalid');
     }
-  }
+  } 
+  
 
   onReset(): void {
     this.partForm.reset({
