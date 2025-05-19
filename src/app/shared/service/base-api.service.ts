@@ -46,8 +46,8 @@ export class BaseApiService {
   }
 
   async getAsync<TResponse>(url: string): Promise<TResponse> {
-    const observable = (this.http.get<TResponse>(url));
-    return await firstValueFrom(observable) 
+    const observable = this.http.get<TResponse>(url);
+    return await firstValueFrom(observable);
   }
 
   // 2. GET — with query parameters + typed response
@@ -97,7 +97,6 @@ export class BaseApiService {
     }
 
     const observable = this.http.get<TResponse>(url, { headers });
-
     return await firstValueFrom(observable);
   }
 

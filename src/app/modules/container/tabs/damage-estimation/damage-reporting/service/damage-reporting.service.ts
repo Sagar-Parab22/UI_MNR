@@ -1,14 +1,11 @@
 import { Injectable } from "@angular/core";
 import { BaseApiService } from "../../../../../../shared/service/base-api.service";
-import { async, Observable, Subject, takeUntil } from "rxjs";
 import { API_URLS } from "../../../../../../shared/constants/constants";
 
 @Injectable({
   providedIn: "root",
 })
 export class DamageReportingService {
-
-  private destroy$ = new Subject<void>();
 
   constructor(private baseApiService : BaseApiService) {}
 
