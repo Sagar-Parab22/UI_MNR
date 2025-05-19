@@ -44,7 +44,7 @@ export interface ComponentCodeType {
 
 export interface SharedDataType {
   EstimationID: number;
-  OperatorID: number;
+  OperatorID: number | undefined;
 }
 
 export interface RepairItem {
@@ -56,5 +56,5 @@ export interface RepairItem {
 
 export interface PartCodeSharedType{
   RepairModeCode : string;
-  OperatorId : number;
+  OperatorId : number | undefined;
 }

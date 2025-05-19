@@ -3,11 +3,12 @@ import { UploadImageComponent } from "./upload-image/upload-image.component";
 import { AddPartComponent } from "./add-part/add-part.component";
 import { CommonModule } from "@angular/common";
 import { EstimationListComponent } from "./estimation-list/estimation-list.component";
-import { firstValueFrom, Subject, takeUntil } from "rxjs";
+import { async, firstValueFrom, Subject, takeUntil } from "rxjs";
 import {
   ComponentCodeType,
   DamageType,
   LocationCode,
+  PartCodeSharedType,
   RepairItem,
   RepairType,
   ResponsibleType,
@@ -17,7 +18,10 @@ import {
 import { DamageReportingService } from "./service/damage-reporting.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { LogClass } from "../../../../../shared/utils/logger";
-import { SharedService } from "./service/Estimation-DataShare.service";
+import {
+  PartCodeService,
+  SharedService,
+} from "./service/Estimation-DataShare.service";
 
 @LogClass()
 @Component({
@@ -55,7 +59,8 @@ export class DamageReportingComponent
   constructor(
     public inject: Injector,
     private damage_reporting: DamageReportingService,
-    private sharedService: SharedService
+    private sharedService: SharedService,
+    private partCodeService: PartCodeService
   ) {
     super(inject);
   }
@@ -229,6 +234,34 @@ export class DamageReportingComponent
       this.getSharedData();
       this.getRepairModeCode(event);
     })();
+  }
+
+  SetOnReapirModeCodeChange(event: Event) {
+    (async () => {
+      this.setPartCodeData(event);
+    })();
+  }
+
+  setPartCodeData(event: Event) {
+    try {
+      const selectElement = event.target as HTMLSelectElement;
+      const ReapirModeCode =
+        selectElement.options[selectElement.selectedIndex].text;
+
+      const data: PartCodeSharedType = {
+        OperatorId: this.receivedData?.OperatorID,
+        RepairModeCode: ReapirModeCode ?? "",
+      };
+
+      this.partCodeService?.setData(data);
+    } catch (error) {
+      this.logger?.error(
+        "Error Occured",
+        error,
+        this.constructor.name,
+        "setPartCodeData"
+      );
+    }
   }
 
   async getSharedData() {

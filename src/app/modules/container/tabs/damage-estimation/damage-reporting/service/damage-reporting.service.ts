@@ -6,8 +6,7 @@ import { API_URLS } from "../../../../../../shared/constants/constants";
   providedIn: "root",
 })
 export class DamageReportingService {
-
-  constructor(private baseApiService : BaseApiService) {}
+  constructor(private baseApiService: BaseApiService) {}
 
   async getLocationCode(SiteID: number, LocationCode: string): Promise<any> {
     const headersObj: { [key: string]: string } = {};
@@ -20,42 +19,65 @@ export class DamageReportingService {
     );
   }
 
-  async GetComponentCode(SiteID : number,LocationCode :string , ComponentCode : string) : Promise<any>{
-    const headersObj : {[key : string] : string} = {};
+  async GetComponentCode(
+    SiteID: number,
+    LocationCode: string,
+    ComponentCode: string
+  ): Promise<any> {
+    const headersObj: { [key: string]: string } = {};
 
     headersObj["SiteID"] = SiteID.toString();
     headersObj["LocationCode"] = LocationCode;
     headersObj["ComponentCode"] = ComponentCode;
 
-    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.COMPONENT_CODE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(
+      API_URLS.ESTIMATION_CREATION.COMPONENT_CODE,
+      headersObj
+    );
   }
-  
-   async getDamageType(DamageType : string) : Promise<any>{
-    const headersObj : {[key : string] :string} = {};
+
+  async getDamageType(DamageType: string): Promise<any> {
+    const headersObj: { [key: string]: string } = {};
 
     headersObj["DamageType"] = DamageType;
-    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.DAMAGE_TYPE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(
+      API_URLS.ESTIMATION_CREATION.DAMAGE_TYPE,
+      headersObj
+    );
   }
 
-  async getRepairType(RepairTypeItem : string) : Promise<any>{
-    const headersObj : {[key : string] :string} = {};
+  async getRepairType(RepairTypeItem: string): Promise<any> {
+    const headersObj: { [key: string]: string } = {};
 
     headersObj["RepairTypeItem"] = RepairTypeItem;
-    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.REPAIR_TYPE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(
+      API_URLS.ESTIMATION_CREATION.REPAIR_TYPE,
+      headersObj
+    );
   }
 
-  async GetResponsible(Responsible : string) : Promise<any>{
-    const headersObj : {[key : string] :string} = {};
+  async GetResponsible(Responsible: string): Promise<any> {
+    const headersObj: { [key: string]: string } = {};
     headersObj["LovType"] = Responsible;
-    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.RESPONSIBLE_TYPE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(
+      API_URLS.ESTIMATION_CREATION.RESPONSIBLE_TYPE,
+      headersObj
+    );
   }
 
-  async GetUOM() : Promise<any>{
+  async GetUOM(): Promise<any> {
     return await this.baseApiService.getAsync(API_URLS.ESTIMATION_CREATION.UOM);
   }
 
-  async GetRepairModeCode(OperatorID :number,Text : string,IsLiveReefer :string, EstimateId : number,LocationCode : string,SiteID : number) : Promise<any>{
-    const headersObj : {[key : string] :string} = {};
+  async GetRepairModeCode(
+    OperatorID: number,
+    Text: string,
+    IsLiveReefer: string,
+    EstimateId: number,
+    LocationCode: string,
+    SiteID: number
+  ): Promise<any> {
+    const headersObj: { [key: string]: string } = {};
     headersObj["OperatorId"] = OperatorID.toString();
     headersObj["Text"] = Text;
     headersObj["IsLiveReefer"] = IsLiveReefer;
@@ -63,7 +85,9 @@ export class DamageReportingService {
     headersObj["LocationCode"] = LocationCode;
     headersObj["SiteID"] = SiteID.toString();
 
-    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.REPAIRMODE_CODE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(
+      API_URLS.ESTIMATION_CREATION.REPAIRMODE_CODE,
+      headersObj
+    );
   }
-
 }

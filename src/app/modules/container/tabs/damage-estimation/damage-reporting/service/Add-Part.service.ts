@@ -1,6 +1,5 @@
 import { inject, Injectable } from "@angular/core";
 import { BaseApiService } from "../../../../../../shared/service/base-api.service";
-import { Observable } from "rxjs";
 import { API_URLS } from "../../../../../../shared/constants/constants";
 
 @Injectable({
