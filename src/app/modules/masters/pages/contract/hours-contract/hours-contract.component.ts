@@ -160,8 +160,6 @@ export class HoursContractComponent {
     }
   }
 
-
-
   // Reset form fields
   onReset(): void {
     this.hourForm.reset();
