@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { BaseApiService } from "../../../../../../shared/service/base-api.service";
-import { Observable } from "rxjs";
+import { async, Observable, Subject, takeUntil } from "rxjs";
 import { API_URLS } from "../../../../../../shared/constants/constants";
 
 @Injectable({
@@ -8,55 +8,56 @@ import { API_URLS } from "../../../../../../shared/constants/constants";
 })
 export class DamageReportingService {
 
+  private destroy$ = new Subject<void>();
+
   constructor(private baseApiService : BaseApiService) {}
 
-  getLocationCode(SiteID: number, LocationCode: string): Observable<any> {
+  async getLocationCode(SiteID: number, LocationCode: string): Promise<any> {
     const headersObj: { [key: string]: string } = {};
 
     headersObj["SiteID"] = SiteID.toString();
     headersObj["LocationCode"] = LocationCode;
-    return this.baseApiService.getWithHeaders(
+    return await this.baseApiService.getWithHeadersAsync(
       API_URLS.ESTIMATION_CREATION.LOCATION_CODE,
       headersObj
     );
   }
 
-  GetComponentCode(SiteID : number,LocationCode :string , ComponentCode : string) : Observable<any>{
+  async GetComponentCode(SiteID : number,LocationCode :string , ComponentCode : string) : Promise<any>{
     const headersObj : {[key : string] : string} = {};
 
     headersObj["SiteID"] = SiteID.toString();
     headersObj["LocationCode"] = LocationCode;
     headersObj["ComponentCode"] = ComponentCode;
 
-    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.COMPONENT_CODE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.COMPONENT_CODE,headersObj);
   }
   
-  getDamageType(DamageType : string) : Observable<any>{
+   async getDamageType(DamageType : string) : Promise<any>{
     const headersObj : {[key : string] :string} = {};
 
     headersObj["DamageType"] = DamageType;
-    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.DAMAGE_TYPE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.DAMAGE_TYPE,headersObj);
   }
 
-  getRepairType(RepairTypeItem : string) : Observable<any>{
+  async getRepairType(RepairTypeItem : string) : Promise<any>{
     const headersObj : {[key : string] :string} = {};
 
     headersObj["RepairTypeItem"] = RepairTypeItem;
-    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.REPAIR_TYPE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.REPAIR_TYPE,headersObj);
   }
 
-  GetResponsible(Responsible : string) : Observable<any>{
+  async GetResponsible(Responsible : string) : Promise<any>{
     const headersObj : {[key : string] :string} = {};
     headersObj["LovType"] = Responsible;
-    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.RESPONSIBLE_TYPE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.RESPONSIBLE_TYPE,headersObj);
   }
 
-
-  GetUOM() : Observable<any>{
-    return this.baseApiService.get(API_URLS.ESTIMATION_CREATION.UOM);
+  async GetUOM() : Promise<any>{
+    return await this.baseApiService.getAsync(API_URLS.ESTIMATION_CREATION.UOM);
   }
 
-  GetRepairModeCode(OperatorID :number,Text : string,IsLiveReefer :string, EstimateId : number,LocationCode : string,SiteID : number){
+  async GetRepairModeCode(OperatorID :number,Text : string,IsLiveReefer :string, EstimateId : number,LocationCode : string,SiteID : number) : Promise<any>{
     const headersObj : {[key : string] :string} = {};
     headersObj["OperatorId"] = OperatorID.toString();
     headersObj["Text"] = Text;
@@ -65,9 +66,7 @@ export class DamageReportingService {
     headersObj["LocationCode"] = LocationCode;
     headersObj["SiteID"] = SiteID.toString();
 
-    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.REPAIRMODE_CODE,headersObj);
+    return await this.baseApiService.getWithHeadersAsync(API_URLS.ESTIMATION_CREATION.REPAIRMODE_CODE,headersObj);
   }
-
-
 
 }
