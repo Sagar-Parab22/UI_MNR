@@ -5,6 +5,7 @@ import { VendorFormItem } from '../../models/vendor/vendor.interface';
 import { SparesService } from '../../services/spares.service';
 import { VendorData } from '../../models/inventoryData/inventory.interface';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-vendor-list',
@@ -14,32 +15,67 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './vendor-list.component.css',
 })
 export class VendorListComponent implements OnInit, OnChanges {
-  @Input() vendorForms: VendorFormItem[] = [];
-  readonly sparesService = inject(SparesService);
+  // Output events to communicate with parent
+  @Output() vendorsUpdated = new EventEmitter<VendorFormItem[]>(); // Emits the updated vendor list
+  @Output() editVendorEvent = new EventEmitter<VendorFormItem>(); // Emits a vendor for editing
 
-  @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
+  // Input property to receive vendor data from parent
+  @Input() vendorForms: VendorFormItem[] = [];
+
+  readonly sparesService = inject(SparesService);
+  partNo: string | null = null;
+  partDetails: any;
+  inventoryID: number;
+
+  constructor(private route: ActivatedRoute) {}
 
   ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.inventoryID = +params['id'];
+      if (this.inventoryID) {
+        this.fetchPartDetails();
+      }
+    });
+  }
+
+  fetchPartDetails(): void {
+    this.sparesService.getPartById(this.inventoryID).subscribe({
+      next: (data: any[]) => {
+        this.partDetails = data;
+        console.log('Fetched part details:', this.partDetails);
+      },
+      error: (err) => {
+        console.error('Error fetching part details:', err);
+      }
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['vendorForms']) {
-      // Ensure each vendor has a unique ID if not already set
-      this.vendorForms = this.vendorForms.map((vendor, index) => ({
-        ...vendor,
-        id: vendor.id || index + 1
-      }));
+      // Ensure IDs are assigned properly
+      if (this.vendorForms) {
+        this.vendorForms = this.vendorForms.map((vendor, index) => ({
+          ...vendor,
+          id: vendor.id || index + 1
+        }));
+      }
     }
   }
 
+  // Method to handle edit request and emit to parent
   editVendor(vendor: VendorFormItem): void {
-    console.log('Edit clicked:', vendor);
+    this.editVendorEvent.emit({...vendor});
   }
 
+  // Method to handle delete with proper event emission
   deleteVendor(id: number): void {
     if (confirm('Are you sure you want to delete this vendor?')) {
       this.sparesService.deleteVendor(id);
-      this.vendorsUpdated.emit();
+      
+      // Update local array and emit to parent
+      const updatedVendors = this.vendorForms.filter(v => v.id !== id);
+      this.vendorForms = [...updatedVendors];
+      this.vendorsUpdated.emit(this.vendorForms);
     }
   }
 }

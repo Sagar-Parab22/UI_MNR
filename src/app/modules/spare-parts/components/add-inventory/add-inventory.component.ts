@@ -11,9 +11,27 @@ import {
 import { SparesService } from '../../services/spares.service';
 import { InventoryService } from '../../services/inventory.service';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
-import { CombinedData, VendorData } from '../../models/inventoryData/inventory.interface';
+import { CombinedData, InventoryData, StockInventory, VendorData } from '../../models/inventoryData/inventory.interface';
 import { getAuditFields } from '../../../../shared/utils/form.utils';
+import { VendorFormItem } from '../../models/vendor/vendor.interface';
 
+// Update CombinedData interface to match API
+interface ApiCombinedData {
+  ID: number;
+  PartNo: string;
+  PartDescription: string;
+  CedexCode: string;
+  GasType: string;
+  IsConsumable: boolean;
+  IsRefrigerant: boolean;
+  SiteID: number;
+  OpeningQuantity: number;
+  MaxQuantity: number;
+  Currency: number | null;
+  BuyingPrice: number;
+  mnrtSparePartStockInventories: StockInventory[];
+  DeleteID: number[];
+}
 
 interface GasType {
   gasTypeId: string;
@@ -29,6 +47,7 @@ interface GasType {
 })
 export class AddInventoryComponent implements OnInit {
   inventoryForm!: FormGroup;
+  vendorForms: VendorFormItem[] = [];
   vendorData: VendorData[] = [];
   isEditMode = false;
   inventoryId: string | null = null;
@@ -98,6 +117,26 @@ export class AddInventoryComponent implements OnInit {
     });
   
     this.getGasTypeList();
+    this.SparesService.getVendors().subscribe(vendors => {
+      const vendorData: VendorData[] = vendors.map(vendor => ({
+        ID: vendor.id || 0,
+        Vendor: vendor.Vendor,
+        ManufacturerName: vendor.ManufacturerName,
+        ManufacturerPartNo: vendor.ManufacturerPartNo,
+        OpeningQuantity: Number(vendor.OpeningQuantity) || 0,
+        StockInQuantity: Number(vendor.StockInQuantity) || 0,
+        Price: Number(vendor.Price) || 0,
+        CurrencyID: vendor.CurrencyID || 0,
+        CedexCode: '',
+        PartDescription: '',
+        PartNo: '',
+        MaxQuantity: Number(vendor.MaxQuantity) || 0,
+        AvailableQuantity: Number(vendor.OpeningQuantity) || 0,
+        ClosingQuantity: Number(vendor.OpeningQuantity) || 0
+      }));
+      this.vendorForms = vendors;
+      this.InventoryService.setVendorsData(vendorData);
+    });
   }  
 
   private loadInventoryData(): void {
@@ -135,42 +174,64 @@ export class AddInventoryComponent implements OnInit {
     });
   }
 
+  onVendorAdded(vendor: VendorFormItem): void {
+    console.log('New vendor added:', vendor);
+    // The vendor is already added to vendorForms through the service
+  }
+
+  onVendorsUpdated(vendors: VendorFormItem[]): void {
+    console.log('Vendors updated:', vendors);
+    this.vendorForms = vendors;
+  }
+
   submit() {
     if (this.inventoryForm.valid) {
       const formData = this.inventoryForm.value;
       
-      // Update vendor data with inventory form data
-      const updatedVendorData = this.vendorData.map(vendor => ({
-        ...vendor,
-        MaxQuantity: formData.MaxQuantity,
-        PartNo: formData.PartNo,
-        CedexCode: formData.CedexCode,
-        PartDescription: formData.PartDescription
+      // Create stock inventories from vendor forms
+      const stockInventories: StockInventory[] = this.vendorForms.map(vendor => ({
+        ID: vendor.id || 0,
+        CurrencyID: Number(vendor.CurrencyID) || 1,
+        OpeningQuantity: Number(vendor.OpeningQuantity) || 0,
+        StockInQuantity: Number(vendor.StockInQuantity) || 0,
+        StockOutQuantity: 0,
+        CurrentStock: Number(vendor.OpeningQuantity) || 0,
+        Price: Number(vendor.Price) || 0,
+        Vendor: vendor.Vendor || '',
+        ManufacturerName: vendor.ManufacturerName || '',
+        ManufacturerPartNo: vendor.ManufacturerPartNo || '',
+        MaxQuantity: Number(formData.MaxQuantity) || 0,
+        CedexCode: formData.CedexCode || '',
+        PartDescription: formData.PartDescription || '',
+        PartNo: formData.PartNo || '',
+        AvailableQuantity: Number(vendor.OpeningQuantity) || 0,
+        ClosingQuantity: Number(vendor.OpeningQuantity) || 0
       }));
 
-      // Create the combined data object
+      // Create the combined data object matching API structure
       const combinedData: CombinedData = {
         ID: this.isEditMode ? parseInt(this.inventoryId!) : 0,
-        PartNo: formData.PartNo,
-        PartDescription: formData.PartDescription,
-        CedexCode: formData.CedexCode,
-        GasType: formData.GasType,
-        Unit: formData.Unit,
-        Category: formData.Category,
-        SubCategory: formData.SubCategory,
-        Location: formData.Location,
-        Status: formData.Status,
+        PartNo: formData.PartNo || '',
+        PartDescription: formData.PartDescription || '',
+        CedexCode: formData.CedexCode || '',
+        GasType: formData.GasType || '',
         IsConsumable: formData.IsConsumable || false,
         IsRefrigerant: formData.IsRefrigerant || false,
         SiteID: 4,
+        OpeningQuantity: Number(formData.MaxQuantity) || 0,
+        MaxQuantity: Number(formData.MaxQuantity) || 0,
+        Currency: null,
+        BuyingPrice: 0,
+        mnrtSparePartStockInventories: stockInventories,
         DeleteID: [],
-        mnrtSparePartStockInventories: updatedVendorData
+        Unit: '',
+        Category: '',
+        SubCategory: '',
+        Location: '',
+        Status: ''
       };
 
       console.log('Combined Data:', combinedData);
-
-      // Save inventory data first
-      this.InventoryService.setInventoryData(formData);
 
       // Send the combined data
       const request$ = this.isEditMode 

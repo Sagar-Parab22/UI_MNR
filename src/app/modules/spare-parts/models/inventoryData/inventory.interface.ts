@@ -1,3 +1,5 @@
+import { VendorFormItem } from "../vendor/vendor.interface";
+
 export interface InventoryData {
   ID: number;
   PartNo: string;
@@ -36,14 +38,18 @@ export interface CombinedData {
   PartDescription: string;
   CedexCode: string;
   GasType: string;
+  IsConsumable: boolean;
+  IsRefrigerant: boolean;
+  SiteID: number;
+  OpeningQuantity: number;
+  MaxQuantity: number;
+  Currency: number | null;
+  BuyingPrice: number;
+  mnrtSparePartStockInventories: StockInventory[];
+  DeleteID: number[];
   Unit: string;
   Category: string;
   SubCategory: string;
   Location: string;
   Status: string;
-  IsConsumable: boolean;
-  IsRefrigerant: boolean;
-  SiteID: number;
-  DeleteID: number[];
-  mnrtSparePartStockInventories: StockInventory[];
 }

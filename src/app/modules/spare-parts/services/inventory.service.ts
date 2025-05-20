@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { CombinedData, InventoryData, StockInventory, VendorData } from '../models/inventoryData/inventory.interface';
+import { VendorFormItem } from '../models/vendor/vendor.interface';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../../../environment/environment';
@@ -12,7 +13,7 @@ import { API_URLS } from '../../../shared/constants/constants';
 })
 export class InventoryService {
   private apiUrl = environment.apiBaseUrl;
-
+  private http = inject(HttpClient);
 
   private inventoryDataSource = new BehaviorSubject<InventoryData>({} as InventoryData);
   currentInventoryData = this.inventoryDataSource.asObservable();
@@ -20,7 +21,11 @@ export class InventoryService {
   private vendorsDataSource = new BehaviorSubject<VendorData[]>([]);
   currentVendorsData = this.vendorsDataSource.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(private baseApiService: BaseApiService) {}
+
+  getVendors(): Observable<VendorData[]> {
+    return this.http.get<VendorData[]>(`${this.apiUrl}/spare-parts/vendors`);
+  }
 
   setInventoryData(data: InventoryData): void {
     this.inventoryDataSource.next(data);
@@ -49,22 +54,20 @@ export class InventoryService {
   // Helper method to combine inventory and vendor data
   combineInventoryAndVendorData(inventory: InventoryData, vendors: VendorData[]): CombinedData {
     const stockInventories: StockInventory[] = vendors.map(vendor => ({
-      ID: 0,
-      CurrencyID: vendor.CurrencyID || 1,
-      OpeningQuantity: vendor.OpeningQuantity || 0,
-      StockInQuantity: vendor.StockInQuantity || 0,
-      StockOutQuantity: 0,
-      CurrentStock: vendor.OpeningQuantity || 0,
-      Price: vendor.Price || 0,
+      ID: vendor.ID || 0,
+      CurrencyID: vendor.CurrencyID,
+      OpeningQuantity: vendor.OpeningQuantity,
+      StockInQuantity: vendor.StockInQuantity,
+      Price: vendor.Price,
       Vendor: vendor.Vendor,
       ManufacturerName: vendor.ManufacturerName,
       ManufacturerPartNo: vendor.ManufacturerPartNo,
-      MaxQuantity: vendor.MaxQuantity || 0,
-      CedexCode: inventory.CedexCode,
-      PartDescription: inventory.PartDescription,
-      PartNo: inventory.PartNo,
-      AvailableQuantity: vendor.OpeningQuantity || 0,
-      ClosingQuantity: vendor.OpeningQuantity || 0
+      MaxQuantity: vendor.MaxQuantity,
+      CedexCode: vendor.CedexCode,
+      PartDescription: vendor.PartDescription,
+      PartNo: vendor.PartNo,
+      AvailableQuantity: vendor.AvailableQuantity,
+      ClosingQuantity: vendor.ClosingQuantity
     }));
 
     return {
@@ -81,6 +84,10 @@ export class InventoryService {
       IsConsumable: inventory.IsConsumable,
       IsRefrigerant: inventory.IsRefrigerant,
       SiteID: 4,
+      OpeningQuantity: inventory.MaxQuantity,
+      MaxQuantity: inventory.MaxQuantity,
+      Currency: null,
+      BuyingPrice: 0,
       mnrtSparePartStockInventories: stockInventories,
       DeleteID: []
     };

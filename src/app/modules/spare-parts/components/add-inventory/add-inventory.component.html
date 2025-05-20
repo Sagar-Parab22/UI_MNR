@@ -79,7 +79,7 @@
         <div class="w-1/4 px-2">
           <label class="text-400 block">Minimum Quantity <span class="text-text-red">*</span></label>
           <input
-            type="number"
+            type="text"
             formControlName="MaxQuantity"
             class="textbox-180"
           />
@@ -111,7 +111,10 @@
 
       <!-- Add Vendor Component -->
       <div>
-        <app-add-vendor></app-add-vendor>
+        <app-add-vendor
+          (vendorAdded)="onVendorAdded($event)"
+          (vendorsUpdated)="onVendorsUpdated($event)"
+        ></app-add-vendor>
       </div>
 
       <!-- Footer Buttons -->

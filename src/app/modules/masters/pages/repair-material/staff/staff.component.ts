@@ -35,6 +35,8 @@ export class StaffComponent {
   staffId: string;
   operationType: string;
   staffData:any;
+  error: string | null = null;
+
 
   constructor(private fb: FormBuilder,private router:Router) {}
 
@@ -147,5 +149,27 @@ export class StaffComponent {
         },
       })
     }
+  }
+
+  checkCode(event: any): void {
+    let code = event.target.value;
+    if (!code) return;
+
+    // this.masterService.getRepairStaff().subscribe({
+    //   next: (response: any) => {
+    //     const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+    //     if (location) {
+    //       this.repairStaffForm.get('Code')?.setErrors({ duplicate: true });
+    //       this.error = 'This code already exists';
+    //     } else {
+    //       this.repairStaffForm.get('Code')?.setErrors(null);
+    //       this.error = null;
+    //     }
+    //   },
+    //   error: (err) => {
+    //     console.error('Error checking code:', err);
+    //     this.error = 'Error checking code availability';
+    //   }
+    // });
   }
 }

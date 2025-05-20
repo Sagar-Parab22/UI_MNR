@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { BaseApiService } from '../../../shared/service/base-api.service';
 import { Debit, DebitResponse } from '../models/debit/debit.interface';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { API_URLS } from '../../../shared/constants/constants';
 import { Credit, CreditResponse } from '../models/credit/credit.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -263,34 +263,33 @@ export class SparesService {
 
   /////////////// vendor ///////////////
 
-  addVendor(vendor: VendorFormItem) {
-    const vendors = this.getVendors();
+  getVendors(): Observable<VendorFormItem[]> {
+    return of(JSON.parse(localStorage.getItem(this.storageKey) || '[]'));
+  }
+
+  addVendor(vendor: VendorFormItem): Observable<VendorFormItem> {
+    const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
     vendor.id = vendors.length > 0 ? vendors[vendors.length - 1].id + 1 : 1;
     vendors.push(vendor);
     localStorage.setItem(this.storageKey, JSON.stringify(vendors));
-  } 
-
-  // Read
-
-  getVendors(): VendorFormItem[] {
-    return JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+    return of(vendor);
   }
 
-
-  updateVendor(updatedVendor: VendorFormItem) {
-    const vendors = this.getVendors();
-    const index = vendors.findIndex(vendor => vendor.id === updatedVendor.id);
+  updateVendor(updatedVendor: VendorFormItem): Observable<VendorFormItem> {
+    const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+    const index = vendors.findIndex((vendor: VendorFormItem) => vendor.id === updatedVendor.id);
     if (index !== -1) {
       vendors[index] = updatedVendor;
       localStorage.setItem(this.storageKey, JSON.stringify(vendors));
     }
+    return of(updatedVendor);
   }
 
-  // Delete
-
-  deleteVendor(id: number) {
-    const vendors = this.getVendors().filter(vendor => vendor.id !== id);
+  deleteVendor(id: number): Observable<void> {
+    const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]')
+      .filter((vendor: VendorFormItem) => vendor.id !== id);
     localStorage.setItem(this.storageKey, JSON.stringify(vendors));
+    return of(void 0);
   }
 
   /////////////// vendor ///////////////

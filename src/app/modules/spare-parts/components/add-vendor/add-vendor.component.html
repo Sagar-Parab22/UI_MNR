@@ -5,7 +5,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
           <div>
             <label class="text-400 block">Vendor <span class="text-text-red">*</span></label>
-            <input type="text" [(ngModel)]="vendorForm.Vendor" name="vendor" class="textbox-180" />
+            <input type="text" [(ngModel)]="vendorForm.Vendor" name="vendor" class="textbox-180" required />
           </div>
           <div>
             <label class="text-400 block">Manufacturer Name</label>
@@ -32,6 +32,7 @@
               [(ngModel)]="vendorForm.OpeningQuantity"
               name="openingQuantity"
               class="textbox-180"
+              required
             />
           </div>
         </div>
@@ -52,7 +53,8 @@
               type="number" 
               [(ngModel)]="vendorForm.Price" 
               name="price"
-              class="textbox-180" 
+              class="textbox-180"
+              required
             />
           </div>
 
@@ -64,7 +66,9 @@
               name="currencyId"
               class="textbox-180 text-400"
               (change)="onCurrencyChange($event)"
+              required
             >
+              <option [value]="0" disabled>Select Currency</option>
               <option *ngFor="let currency of currencyList" [value]="currency.ID">
                 {{ currency.Name }}
               </option>
@@ -88,14 +92,9 @@
   </div>
 </form>
 
-
-<hr>
-
-<app-vendor-list [vendorForms]="vendorForms" (vendorsUpdated)="loadVendors()"></app-vendor-list>
-
-
-
-
-
-
-
+<!-- Vendor List Component with proper input/output bindings -->
+<app-vendor-list
+  [vendorForms]="vendorForms"
+  (vendorsUpdated)="onVendorsUpdated($event)"
+  (editVendorEvent)="editVendor($event)"
+></app-vendor-list>
