@@ -2,7 +2,7 @@ import { Component, Injector, Input, OnDestroy, OnInit } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { LogClass } from "../../../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
-import {  Subject, takeUntil } from "rxjs";
+import { Subject, takeUntil } from "rxjs";
 import { AddPartService } from "../service/Add-Part.service";
 import { PartCodeService } from "../service/Estimation-DataShare.service";
 import { PartNumberUOMData, PartTypeData } from "../damage-reporting.interface";
@@ -12,7 +12,7 @@ import { NgFor } from "@angular/common";
 @Component({
   selector: "app-add-part",
   standalone: true,
-  imports: [NzIconModule,NgFor],
+  imports: [NzIconModule, NgFor],
   templateUrl: "./add-part.component.html",
   styleUrl: "./add-part.component.css",
 })
@@ -28,7 +28,7 @@ export class AddPartComponent
   private destroy$ = new Subject<void>();
   PartCodeList: PartTypeData[];
   receivedData: any;
-  PartNumberUOMList : PartNumberUOMData[]
+  PartNumberUOMList: PartNumberUOMData[];
 
   constructor(
     public inject: Injector,
@@ -97,7 +97,7 @@ export class AddPartComponent
       });
   }
 
-  getPartUOM(){
+  getPartUOM() {
     this.addPartService
       .getPartNumberUOM()
       .pipe(takeUntil(this.destroy$))
@@ -115,7 +115,7 @@ export class AddPartComponent
         },
       });
   }
- 
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
