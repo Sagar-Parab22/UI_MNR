@@ -97,6 +97,8 @@ export const API_URLS = {
     REPAIR_SET_ITEM: 'RepairModeCode/GetRepairSetItemList',
 
     STOCK_UPLOAD: 'stock-upload',
+    STOCK_UPLOAD_LIST: 'stock-upload',
+    ADD_MODE_CODE: 'RepairModeCode',
   },
 
   PART_CODE: {

@@ -90,8 +90,9 @@
 
 
 <hr>
+<app-vendor-list (vendorsUpdated)="loadVendors()"></app-vendor-list>
 
-<app-vendor-list [vendorForms]="vendorForms" (vendorsUpdated)="loadVendors()"></app-vendor-list>
+<!-- <app-vendor-list [vendorForms]="vendorForms" (vendorsUpdated)="loadVendors()"></app-vendor-list> -->
 
 
 

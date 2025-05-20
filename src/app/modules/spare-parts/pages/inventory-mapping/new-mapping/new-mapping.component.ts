@@ -214,7 +214,7 @@ export class NewMappingComponent implements OnInit {
   // }
 
   onSubmit(): void {
-    this.SparesService.updateInventoryMapping(this.mappingForm.value).subscribe({
+    this.SparesService.addInventoryMapping(this.mappingForm.value).subscribe({
       next: (data: any) => {
         this.tableData = data[0];
         this.mappingForm.patchValue(data[0]);

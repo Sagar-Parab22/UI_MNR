@@ -5,6 +5,7 @@ import { VendorFormItem } from '../../models/vendor/vendor.interface';
 import { SparesService } from '../../services/spares.service';
 import { VendorData } from '../../models/inventoryData/inventory.interface';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-vendor-list',
@@ -14,13 +15,48 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './vendor-list.component.css',
 })
 export class VendorListComponent implements OnInit, OnChanges {
-  @Input() vendorForms: VendorFormItem[] = [];
+  vendorForms: VendorFormItem[] = [];
+  // @Input() vendorForms: VendorFormItem[] = [];
   readonly sparesService = inject(SparesService);
 
   @Output() vendorsUpdated = new EventEmitter<VendorData[]>();
+  partNo: string | null = null;
+  SparesService = inject(SparesService);
+  partDetails: any;
+  inventoryID: number;
+
+
+
+  constructor(private route: ActivatedRoute) {}
+
 
   ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.inventoryID = +params['id'];
+      if (this.inventoryID) {
+        this.fetchPartDetails();
+      }
+    });
   }
+
+  fetchPartDetails(): void {
+    this.sparesService.getPartById(this.inventoryID).subscribe({
+      next: (data: any[]) => {
+        // Expecting data to be an array of vendor entries
+        this.partDetails = data;
+        console.log('Fetched part details:', this.partDetails);
+      },
+      error: (err) => {
+        console.error('Error fetching part details:', err);
+      }
+    });
+  }
+
+  // deleteVendor(id: number): void {
+  //   // Call your delete service here
+  //   console.log('Delete vendor with ID:', id);
+  // }
+
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['vendorForms']) {

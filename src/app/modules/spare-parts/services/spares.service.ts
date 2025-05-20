@@ -208,7 +208,7 @@ export class SparesService {
     }
 
     return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
-      API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY,
+      API_URLS.SPAREPARTS_INVENTORY.VIEWSTCOKINVENTORY,
       headersObj
     );
   }
@@ -227,7 +227,7 @@ export class SparesService {
     });
   }
 
-  updateInventoryMapping(body: NewInventoryData): Observable<NewInventoryDataResponse> {
+  addInventoryMapping(body: NewInventoryData): Observable<NewInventoryDataResponse> {
     debugger;
   return this.baseApiService.post<typeof body, NewInventoryDataResponse>(
     API_URLS.INVENTORY_MAPPING.UPDATE_STOCK_UPLOAD,
