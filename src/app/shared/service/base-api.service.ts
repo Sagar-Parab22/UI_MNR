@@ -80,6 +80,7 @@ export class BaseApiService {
       url = `${url}/${encodedId}`;
     }
 
+    debugger
     return this.http.get<TResponse>(url, { headers });
   }
 

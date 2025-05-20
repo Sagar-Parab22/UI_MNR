@@ -28,7 +28,7 @@
           <div>
             <label class="text-400 block">Opening Quantity <span class="text-text-red">*</span></label>
             <input
-              type="text"
+              type="number"
               [(ngModel)]="vendorForm.OpeningQuantity"
               name="openingQuantity"
               class="textbox-180"
@@ -39,16 +39,17 @@
           <div>
             <label class="text-400 block">Stock In Quantity</label>
             <input
-              type="text"
+              type="number"
               [(ngModel)]="vendorForm.StockInQuantity"
               name="stockInQuantity"
               class="bg-bg-grey textbox-180"
+              readonly
             />
           </div>
           <div>
             <label class="text-400 block">Buying Price <span class="text-text-red">*</span></label>
             <input 
-              type="text" 
+              type="number" 
               [(ngModel)]="vendorForm.Price" 
               name="price"
               class="textbox-180" 
