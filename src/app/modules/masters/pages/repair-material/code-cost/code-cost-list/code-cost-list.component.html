@@ -8,119 +8,50 @@
 
   <!-- Filter Section -->
   <form [formGroup]="searchForm">
-  <div class="flex flex-wrap items-center gap-4 mb-4">
-    <input
-      type="search"
-      placeholder="Search"
-      class="textbox-180 w-[200px] text-400 mb-0"
-    />
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      <input
+        type="search"
+        formControlName="search"
+        placeholder="Search"
+        class="textbox-180 w-[200px] text-400 mb-0"
+        (keyup)="onSearchChange($event)"
+      />
 
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Status</label>
-      <select class="textbox-180 w-[200px] text-400 mb-0" (change)="onStatusChange($event)">
-        <option value="All">All</option>
-        <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
-      </select>
+      <div class="flex items-center gap-2">
+        <label class="text-400 mb-0">Status</label>
+        <select 
+          formControlName="status"
+          class="textbox-180 w-[200px] text-400 mb-0" 
+          (change)="onStatusChange($event)">
+          <option value="All">All</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
     </div>
-  </div>
   </form>
 
-  <!-- Table Controls -->
-  <!-- <div
-    class="flex items-center justify-between border border-x-0 border-border-grey py-2 mb-2"
-  >
-    <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Show</label>
-      <select
-        class="textbox-180 w-[60px] text-400 mb-0"
-      >
-        <option [value]="10">10</option>
-        <option [value]="25">25</option>
-        <option [value]="50">50</option>
-      </select>
-      <span class="text-400 mb-0">Records per page</span>
-    </div>
-
-    <div>
-      <button class="hover:bg-gray-100 p-1 rounded" type="button">
-        <nz-icon
-          nzType="setting"
-          nzTheme="outline"
-          class="setting-icon"
-        ></nz-icon>
-      </button>
-    </div>
-  </div> -->
-
-  <!-- Table -->
-  <div class="overflow-x-auto">
-    <!-- <table class="min-w-full text-400 border border-border-grey text-center">
-      <thead class="bg-bg-grey">
-        <tr>
-          <th class="px-2 py-2 border-r border-white">Repair Material Code</th>
-          <th class="px-2 py-2 border-r border-white">Repair Material Name</th>
-          <th class="px-2 py-2 border-r border-white">Currency</th>
-          <th class="px-2 py-2 border-r border-white">Repair Material Cost</th>
-          <th class="px-2 py-2 border-r border-white">Status</th>
-          <th class="px-2 py-2 text-center">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          *ngFor="let item of rows"
-          class="border border-t-0 border-border-grey text-center"
-        >
-          <td class="px-2 py-2 text-text-blue cursor-pointer text-left">
-            {{ item.repairMaterialCode }}
-          </td>
-          <td class="px-2 py-2 text-left">
-            {{ item.repairMaterialName }}
-          </td>
-          <td class="px-2 py-2">
-            {{ item.currency }}
-          </td>
-          <td class="px-2 py-2">
-            {{ item.repairMaterialCost }}
-          </td>
-          <td class="px-2 py-2 text-text-green text-center">
-            {{ item.status }}
-          </td>
-          <td class="px-2 py-2 text-center align-middle">
-            <div class="flex justify-center items-center gap-2">
-              <button (click)="editRow(item)" class="p-1" type="button">
-                <nz-icon
-                  nzType="edit"
-                  nzTheme="outline"
-                  class="text-text-blue"
-                ></nz-icon>
-              </button>
-              <button (click)="deleteRow(item)" class="p-1" type="button">
-                <nz-icon
-                  nzType="delete"
-                  nzTheme="outline"
-                  class="text-text-red"
-                ></nz-icon>
-              </button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table> -->
-    <div
-    *ngIf="successMessage"
-    class="add relative flex items-center justify-between"
-    >
-    <span>{{ successMessage }} <a class="underline cursor-pointer" ></a></span>
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="add relative flex items-center justify-between mb-4">
+    <span>{{ successMessage }}</span>
     <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
-    </div>
-    <div *ngIf="pendingDeleteRow" class="delete relative flex items-center justify-between">
+  </div>
+
+  <div *ngIf="deleteMessage" class="delete relative flex items-center justify-between mb-4">
+    <span>{{ deleteMessage }}</span>
+    <button (click)="deleteMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
+  </div>
+
+  <div *ngIf="pendingDeleteRow" class="delete relative flex items-center justify-between mb-4">
     <span>Do you want to delete <strong>{{ pendingDeleteRow?.Code }}</strong> Repair Material Code?</span>
     <div class="flex gap-2">
       <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">Yes, Delete</button>
       <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">No, Cancel</button>
     </div>
-    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto">
     <app-sortable-table
       [data$]="codeCostData$"
       [columns]="columns"

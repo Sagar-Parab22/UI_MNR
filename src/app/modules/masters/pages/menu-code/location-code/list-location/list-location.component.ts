@@ -97,7 +97,6 @@ export class ListLocationComponent {
   }
 
   deleteRow(row: any): void {
-    debugger; 
     this.pendingDeleteRow = row;
 
   }

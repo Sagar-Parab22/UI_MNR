@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SparesService } from '../../../services/spares.service';
+import { VendorListComponent } from "../../vendor-list/vendor-list.component";
 
 @Component({
   selector: 'app-inventory-view',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, VendorListComponent],
   templateUrl: './inventory-view.component.html',
   styleUrl: './inventory-view.component.css',
 })

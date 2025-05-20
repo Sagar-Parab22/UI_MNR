@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Observable } from 'rxjs';
@@ -24,8 +24,8 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
   templateUrl: './code-cost-list.component.html',
   styleUrl: './code-cost-list.component.css',
 })
-export class CodeCostListComponent {
-  searchForm: FormGroup;
+export class CodeCostListComponent implements OnInit {
+  searchForm!: FormGroup;
   codeCostData$ = new Observable<any>();
 
   canEditRow = true;
@@ -41,18 +41,26 @@ pendingDeleteId: string | number | null = null;
 pendingDeleteRow: any = null;
 deleteMessage: string | null = null;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    this.initializeForm();
+  }
+
+  private initializeForm(): void {
+    this.searchForm = this.fb.group({
+      search: [''],
+      status: ['All']
+    });
+  }
 
   ngOnInit(): void {
+    this.getCodeCost();
 
     this.sharedService.refresh$.subscribe(() => {
-    this.getCodeCost();
+      this.getCodeCost();
     });
 
     this.sharedService.successMessage$.subscribe(message => {
       this.successMessage = message;
-  
-      // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
@@ -60,9 +68,9 @@ deleteMessage: string | null = null;
   }
 
   handleLinkClick(row: any): void {
-    this.router.navigate(['masters/repair-material/code-cost/view'],{
+    this.router.navigate(['masters/repair-material/code-cost/view'], {
       queryParams: { id: row.Id }
-  });
+    });
   }
 
   editRow(row: any): void {
@@ -71,11 +79,30 @@ deleteMessage: string | null = null;
     });
   }
 
-  promptDelete(row: any): void {
-    this.pendingDeleteCode = row.Code; // adjust if key is different
-    this.pendingDeleteId = row.Id;
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get('status')?.setValue(selectedValue);
+    this.getCodeCost();
+  }
+
+  onSearchChange(event: Event): void {
+    const searchValue = (event.target as HTMLInputElement).value;
+    this.searchForm.get('search')?.setValue(searchValue);
+    this.getCodeCost();
   }
   
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+  
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+  
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
+  }
+
   confirmDelete(): void {
     if (this.pendingDeleteRow?.Id) {
       this.masterService.deleteCodeCost(this.pendingDeleteRow.Id).subscribe({
@@ -90,24 +117,6 @@ deleteMessage: string | null = null;
         }
       });
     }
-  }
-
-  onStatusChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
-    this.searchForm.get('status')?.setValue(selectedValue);
-    this.getCodeCost();
-  }
-  
-  cancelDelete(): void {
-    this.clearDeletePrompt();
-  }
-  
-  private clearDeletePrompt(): void {
-    this.pendingDeleteRow = null;
-  }
-  
-  deleteRow(row: any): void {
-    this.pendingDeleteRow = row;
   }
 
   getCodeCost() {

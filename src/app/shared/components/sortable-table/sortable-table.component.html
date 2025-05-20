@@ -1,7 +1,3 @@
-<app-records-per-page
-  (pageSizeChange)="onPageSizeChange($event)"
-></app-records-per-page>
-
 <ng-container *ngIf="tableData$ | async as data; else loading">
   <table
     *ngIf="data.length > 0; else noData"
@@ -94,12 +90,22 @@
   </table>
 </ng-container>
 
-<app-pagination
-  [total]="rawDataLength"
-  [pageSize]="pageSize"
-  [currentPage]="currentPage"
-  (pageChange)="onPageChange($event)"
-></app-pagination>
+<div class="flex justify-between items-center">
+  <div class="flex justify-end items-center">
+    <app-pagination
+      [total]="rawDataLength"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+  <div>
+    <app-records-per-page
+      [totalRecords]="rawDataLength"
+      (pageSizeChange)="onPageSizeChange($event)"
+    ></app-records-per-page>
+  </div>
+</div>
 
 <!-- 🔄 Loading -->
 <ng-template #loading>

@@ -14,7 +14,7 @@
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ codeCostData?.Code }}</h2>
-      <a [routerLink]="['/masters/repair-material/edit']" class="text-700-title text-text-blue underline">Edit</a>
+      <a (click)="editCodeCost()" class="text-700-title text-text-blue underline">Edit</a>
     </div>
     <p class="text-400">
       Added On - {{ codeCostData?.CrtDate | date:'dd MMM yyyy' }},

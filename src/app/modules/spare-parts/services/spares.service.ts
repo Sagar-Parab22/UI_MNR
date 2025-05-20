@@ -145,7 +145,7 @@ export class SparesService {
     };
     return this.baseApiService.getWithHeaders(API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY, headersObj);
   }
-  getStock(StockId: string | number): Observable<any> {
+  getStock(StockId: any): Observable<any> {
     debugger
     const headersObj = {
       StockId: StockId.toString(),
@@ -208,7 +208,7 @@ export class SparesService {
     }
 
     return this.baseApiService.getWithHeaders<SparePartInventoryResponse[]>(
-      API_URLS.SPAREPARTS_INVENTORY.GETSTCOKINVENTORY,
+      API_URLS.SPAREPARTS_INVENTORY.VIEWSTCOKINVENTORY,
       headersObj
     );
   }
@@ -227,12 +227,19 @@ export class SparesService {
     });
   }
 
-  updateInventoryMapping(body: NewInventoryData): Observable<NewInventoryDataResponse> {
+  addInventoryMapping(body: NewInventoryData): Observable<NewInventoryDataResponse> {
     debugger;
   return this.baseApiService.post<typeof body, NewInventoryDataResponse>(
     API_URLS.INVENTORY_MAPPING.UPDATE_STOCK_UPLOAD,
     body
   );
+  }
+
+  getNewInventoryMappingList(id:any): Observable<any[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.INVENTORY_MAPPING.VIEW_INVENTORY_MAPPING,{
+      ID: id,
+      SiteID: '4',
+    });
   }
 
   getCurrencyList(): Observable<any[]> {

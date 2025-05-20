@@ -19,12 +19,21 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
             <label class="block text-400">Repair Mode + Code Set Code <span class="text-text-red">*</span></label>
-            <input type="text" maxlength="3" class="textbox-180 text-400" formControlName="Code"
+            <input type="text" maxlength="3" class="textbox-180 text-400" formControlName="Code" (click)="checkCode($event)"
               [readonly]="operationType === 'Edit'" [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }" />
+              <div *ngIf="repairForm.get('Code')?.errors && repairForm.get('Code')?.touched"
+              class="text-red-500 text-sm mt-1">
+              <span *ngIf="repairForm.get('Code')?.errors?.['required']">Code is required</span>
+              <span *ngIf="repairForm.get('Code')?.errors?.['duplicate']">This code already exists</span>
+            </div>
           </div>
           <div>
             <label class="block text-400">Repair Mode + Code Set Name <span class="text-text-red">*</span></label>
             <input type="text" class="textbox-180 text-400" formControlName="Name" />
+            <div *ngIf="repairForm.get('Name')?.errors && repairForm.get('Name')?.touched"
+              class="text-red-500 text-sm mt-1">
+              <span *ngIf="repairForm.get('Name')?.errors?.['required']">Name is required</span>
+            </div>
           </div>
           <div>
             <label class="block text-400">Is Mode Required?</label>

@@ -206,6 +206,7 @@ export class LayoutComponent {
   }
 
   logout() {
+    this.router.navigate(['/login']);
     //   this.http.post('http://127.0.0.1:8000/logout/', {}).subscribe({
     //     next: (response) => {
     //       console.log('Logout successful', response);

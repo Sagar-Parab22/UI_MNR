@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MastersService } from '../../../../services/masters.service';
 
 @Component({
@@ -18,6 +18,7 @@ export class ViewComponentComponent implements OnInit{
 
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
+  router = inject(Router);
 
 
   ngOnInit(): void {
@@ -36,6 +37,10 @@ export class ViewComponentComponent implements OnInit{
         console.error('Error fetching component data:', error);
       }
     );
+    }
+
+    editComponent(){
+      this.router.navigate(['/masters/component/add-component'], { queryParams: { id: this.componentId } });
     }
   }
 

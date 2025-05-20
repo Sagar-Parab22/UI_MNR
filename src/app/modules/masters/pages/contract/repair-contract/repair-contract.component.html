@@ -24,11 +24,13 @@
       <input
         type="text"
         class="textbox-180 text-400"
+        (keyup)="checkCode($event)"
         formControlName="ContractCode"
         [class.border-red-500]="form.get('ContractCode')?.invalid && form.get('ContractCode')?.touched"
       />
       <div *ngIf="form.get('ContractCode')?.invalid && form.get('ContractCode')?.touched" class="text-text-red text-400 mt-1">
         <span *ngIf="form.get('ContractCode')?.errors?.['required']">Contract code is required</span>
+        <span *ngIf="form.get('ContractCode')?.errors?.['duplicate']">This code already exists</span>
         <span *ngIf="form.get('ContractCode')?.errors?.['minlength']">Contract code must be at least 3 characters</span>
       </div>
     </div>

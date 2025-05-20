@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { MastersService } from '../../../../services/masters.service';
 import { CommonModule } from '@angular/common';
 
@@ -18,7 +18,7 @@ export class CodeCostViewComponent {
 
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
-
+  router = inject(Router);
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
@@ -33,6 +33,10 @@ export class CodeCostViewComponent {
         console.error('Error fetching component data:', error);
       }
     );
+    }
+
+    editCodeCost(){
+      this.router.navigate(['masters/repair-material/code-cost/add-component'], { queryParams: { id: this.codeCostId } });
     }
   }
 

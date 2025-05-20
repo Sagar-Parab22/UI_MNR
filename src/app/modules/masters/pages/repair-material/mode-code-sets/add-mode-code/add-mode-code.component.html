@@ -19,18 +19,19 @@
           <!-- Column 1 -->
           <div class="flex flex-col gap-2 w-[25%]">
             <div>
-              <label class="text-400 block">Repair Mode + Code <span class="text-text-red">*</span></label>
-              <input type="text" class="textbox-180 text-400" formControlName="repairModeCode" />
+              <label class="text-400 block">Repair Mode+Code Set Code <span class="text-text-red">*</span></label>
+              <input type="text" class="textbox-180 text-400" formControlName="RepairCode" />
             </div>
+            
 
             <div>
               <label class="text-400 block">Active</label>
               <div class="flex items-center pt-[5px]">
                 <label class="text-400 flex items-center gap-1 mr-4">
-                  <input type="radio" value="yes" formControlName="isActive" /> Yes
+                  <input type="radio" value="yes" formControlName="IsActive" /> Yes
                 </label>
                 <label class="text-400 flex items-center gap-1">
-                  <input type="radio" value="no" formControlName="isActive" /> No
+                  <input type="radio" value="no" formControlName="IsActive" /> No
                 </label>
               </div>
             </div>
@@ -38,12 +39,23 @@
 
           <!-- Column 2 -->
           <div class="w-[25%]">
-            <label class="text-400 block">Repair Mode+Code Description <span class="text-text-red">*</span></label>
-            <input type="text" class="textbox-180 text-400" formControlName="description" />
+            <label class="text-400 block">Repair Mode+Code Set Name <span class="text-text-red">*</span></label>
+            <input type="text" class="textbox-180 text-400" formControlName="RepairName" />
           </div>
-
+          <div>
+            <label class="text-400 block">Repair Mode <span class="text-text-red">*</span></label>
+            <input type="text" class="textbox-180 text-400" formControlName="RepairSetMode" />
+          </div>
+          <div>
+            <label class="text-400 block">Repair Code <span class="text-text-red">*</span></label>
+            <input type="text" class="textbox-180 text-400" formControlName="RepairSetCode" />
+          </div>
+          <div>
+            <label class="text-400 block">Repair Mode+Code Description <span class="text-text-red">*</span></label>
+            <input type="text" class="textbox-180 text-400" formControlName="RepairDescrption" />
+          </div>
           <!-- Column 3 -->
-          <div class="w-[50%] flex flex-col gap-2" formGroupName="multipliers">
+          <!-- <div class="w-[50%] flex flex-col gap-2" formGroupName="multipliers">
             <div class="flex items-center">
               <label class="text-400 block w-[60%]">00 / Trial Cost multiplier:</label>
               <input type="number" class="textbox-180 w-28 text-400" formControlName="trial" />
@@ -64,7 +76,7 @@
               <label class="text-400 block w-[60%]">CL0 / Maersk Cost multiplier:</label>
               <input type="number" class="textbox-180 w-28 text-400" formControlName="maersk" />
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
 

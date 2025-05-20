@@ -27,18 +27,18 @@ export class AddModeCodeComponent implements OnInit{
 
   ngOnInit(): void {
     this.form = this.fb.group({
-      Code: ['', Validators.required],
-      Name: [''],
-      LongName: [''],
+      RepairCode: ['', Validators.required],
+      RepairName: [''],
+      RepairSetMode: [''],
+      RepairSetCode: [''],
+      RepairDescrption: [''],
       IsActive: [true],
-      componentIds: [''],
-      repairIds: [''],
-      trial: [''],
-      iron: [''],
-      grossProfit: [''],
-      doorHandle: [''],
-      doorLock: [''],
-      doorLatch: [''],
+      // trial: [''],
+      // iron: [''],
+      // grossProfit: [''],
+      // doorHandle: [''],
+      // doorLock: [''],
+      // doorLatch: [''],
     });
   }
 
@@ -52,6 +52,18 @@ export class AddModeCodeComponent implements OnInit{
     }
     this.isSubmitting = true;
     console.log('Form Data:', this.form.value);
+
+    this.masterService.addModeCode(this.form.value).subscribe({
+      next: (res: any) => {
+        this.sharedService.setSuccessMessage('Mode Code Added Successfully');
+        this.onReset();
+        this.isSubmitting = false;
+      },
+      error: (err: any) => {
+        // this.sharedService.setErrorMessage('Something went wrong');
+        this.isSubmitting = false;
+      }
+    })
     
   }
 

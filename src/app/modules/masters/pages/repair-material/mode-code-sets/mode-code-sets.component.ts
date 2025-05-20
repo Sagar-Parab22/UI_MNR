@@ -36,6 +36,7 @@ export class ModeCodeSetsComponent {
   codeSetId: string;
   operationType: string;
   codeSetData:any;
+  error: string | null = null;
 
   constructor(private fb: FormBuilder, private router:Router) { }
 
@@ -119,6 +120,28 @@ export class ModeCodeSetsComponent {
         },
       })
     }
+  }
+
+  checkCode(event: any): void {
+    let code = event.target.value;
+    if (!code) return;
+
+    this.masterService.viewModeCodeSet().subscribe({
+      next: (response: any) => {
+        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        if (location) {
+          this.repairForm.get('Code')?.setErrors({ duplicate: true });
+          this.error = 'This code already exists';
+        } else {
+          this.repairForm.get('Code')?.setErrors(null);
+          this.error = null;
+        }
+      },
+      error: (err) => {
+        console.error('Error checking code:', err);
+        this.error = 'Error checking code availability';
+      }
+    });
   }
 
   onCancel(): void {

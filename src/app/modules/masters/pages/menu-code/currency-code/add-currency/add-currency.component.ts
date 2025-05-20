@@ -23,6 +23,7 @@ export class AddCurrencyComponent {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  error: string | null = null;
 
   constructor(private fb: FormBuilder) {}
 
@@ -65,6 +66,28 @@ export class AddCurrencyComponent {
       console.log('Form is invalid');
     }
     this.masterService.viewCurrency();
+  }
+
+  checkCode(event: any): void {
+    let code = event.target.value;
+    if (!code) return;
+
+    this.masterService.viewCurrency().subscribe({
+      next: (response: any) => {
+        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        if (location) {
+          this.currencyForm.get('Code')?.setErrors({ duplicate: true });
+          this.error = 'This code already exists';
+        } else {
+          this.currencyForm.get('Code')?.setErrors(null);
+          this.error = null;
+        }
+      },
+      error: (err) => {
+        console.error('Error checking code:', err);
+        this.error = 'Error checking code availability';
+      }
+    });
   }
 
   onReset(): void {

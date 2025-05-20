@@ -8,7 +8,7 @@
 <div class="w-full border border-border-grey p-4 bg-white rounded-lg">
   <!-- Header -->
   <header class="flex items-center justify-between border-b border-border-grey mb-4">
-    <h2 class="text-700-title">Add New Inventory Mapping</h2>
+    <h2 class="text-700-title">{{operationType}}  New Inventory Mapping</h2>
     <button 
       (click)="toggleForm()" 
       class="p-2 rounded hover:bg-gray-200"
@@ -31,8 +31,8 @@
           <label for="site" class="text-400 block mb-1">Site <span class="text-text-red">*</span></label>
           <select 
             id="site"
-            class="textbox-180 text-400 bg-bg-grey" 
-            formControlName="SiteId"
+            class="textbox-180 text-400" 
+            formControlName="SiteID"
             aria-label="Select site">
             <option value="">Select Site</option>
             <option *ngFor="let site of siteList" [value]="site.value">
@@ -47,7 +47,7 @@
           <select 
             id="operator"
             class="textbox-180 text-400 " 
-            formControlName="OperatorId"
+            formControlName="OperatorID"
             aria-label="Select operator">
             <option value="">Select Operator</option>
             <option *ngFor="let operator of operatorList" [value]="operator.value">
@@ -81,8 +81,8 @@
           <input 
             type="text" 
             id="partDescription"
-            class="textbox-180 text-400 bg-bg-grey" 
             formControlName="Name"
+            class="textbox-180 text-400 bg-bg-grey"
             readonly 
             aria-label="Part description" />
         </div>
@@ -93,8 +93,8 @@
           <input 
             type="text" 
             id="partPrice"
-            class="textbox-180 text-400 bg-bg-grey" 
             formControlName="SellingPrice"
+            class="textbox-180 text-400 bg-bg-grey" 
             readonly 
             aria-label="Part price" />
         </div>
@@ -105,8 +105,8 @@
           <input 
             type="text" 
             id="partCurrency"
-            class="textbox-180 text-400 bg-bg-grey" 
             formControlName="Currency"
+            class="textbox-180 text-400 bg-bg-grey" 
             readonly 
             aria-label="Part currency" />
         </div>
@@ -120,7 +120,7 @@
           <select 
             id="inventaire"
             class="textbox-180 text-400 w-full" 
-            formControlName="StockId"
+            formControlName="StockID"
             (change)="getStockDetails()"
             aria-label="Select inventory">
             <option value="">Select Inventory</option>
@@ -160,6 +160,14 @@
       <!-- Action Buttons -->
       <footer class="flex justify-between mt-4">
         <button 
+        type="button" 
+        class="btn-cancel" 
+        (click)="back()"
+        aria-label="Reset form">
+        Back
+      </button>
+      <div class="flex gap-2">
+        <button 
           type="button" 
           class="btn-cancel" 
           (click)="resetForm()"
@@ -173,6 +181,7 @@
           aria-label="Submit form">
           Add
         </button>
+      </div>
       </footer>
     </form>
   </section>

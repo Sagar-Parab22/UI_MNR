@@ -714,4 +714,8 @@ export class MastersService {
     );
   }
 
+  addModeCode(modeCodeBody: ModeCodeSetResponse): Observable<ModeCodeSet> {
+    return this.baseApiService.post(API_URLS.INV_MAP.ADD_MODE_CODE, modeCodeBody);
+  }
+
 }
