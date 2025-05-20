@@ -7,5 +7,7 @@ export interface VendorFormItem {
   StockInQuantity: string;
   Price: string;
   CurrencyID: number;
+  CurrencyCode: string;
   MaxQuantity: string;
+  
 }

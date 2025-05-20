@@ -40,7 +40,8 @@ export class AddVendorComponent implements OnInit {
     StockInQuantity: '',
     Price: '',
     CurrencyID: 0,
-    MaxQuantity: ''
+    MaxQuantity: '',
+    CurrencyCode: ''
   };
 
   currencies: any[] = [];
@@ -98,6 +99,15 @@ export class AddVendorComponent implements OnInit {
     }));
   }
 
+  onCurrencyChange(event: any): void {
+    debugger;
+    const selectedCurrency = this.currencyList.find(currency => currency.ID === Number(event.target.value));
+    if (selectedCurrency) {
+      this.vendorForm.CurrencyID = selectedCurrency.ID;
+      this.vendorForm.CurrencyCode = selectedCurrency.Code;
+    }
+  }
+
   deleteVendor(id: number): void {
     if (confirm('Are you sure you want to delete this vendor?')) {
       this.sparesService.deleteVendor(id);
@@ -120,7 +130,8 @@ export class AddVendorComponent implements OnInit {
       StockInQuantity: '',
       Price: '',
       CurrencyID: 0,
-      MaxQuantity: ''
+      MaxQuantity: '',
+      CurrencyCode: ''
     };
     this.isEditMode = false;
   }

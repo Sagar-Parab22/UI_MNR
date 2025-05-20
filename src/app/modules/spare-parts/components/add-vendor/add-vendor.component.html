@@ -62,9 +62,10 @@
               [(ngModel)]="vendorForm.CurrencyID" 
               name="currencyId"
               class="textbox-180 text-400"
+              (change)="onCurrencyChange($event)"
             >
               <option *ngFor="let currency of currencyList" [value]="currency.ID">
-                {{ currency.Code }}
+                {{ currency.Name }}
               </option>
             </select>
           </div>
