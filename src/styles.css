@@ -66,6 +66,7 @@
 
   .delete {
     @apply p-[10px] border border-delete-border bg-delete text-400 ;
+
   }
   
   

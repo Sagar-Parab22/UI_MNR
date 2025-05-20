@@ -41,9 +41,12 @@ export class CodeCostComponent {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
      
     this.repairForm = this.fb.group({
-      
-      ID:[0],
-      Code: ['', Validators.required,Validators.maxLength(3)],
+      ID: [0],
+      Code: ['', {
+        validators: [Validators.required, Validators.maxLength(3)],
+        asyncValidators: [],
+        updateOn: 'blur'
+      }],
       Name: ['', Validators.required],
       CurrencyID: [null, Validators.required],
       LongName: [''],
@@ -52,7 +55,6 @@ export class CodeCostComponent {
       SiteID: ['4'],
       CrtByTokenID: [0],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
-
     });
 
     this.route.queryParams.subscribe(params => {
@@ -64,7 +66,14 @@ export class CodeCostComponent {
         this.masterService.viewCodeCostById(this.codeCost).subscribe(
           (data: any) => {
             this.codeCost = data[0];
-            this.repairForm.patchValue(data[0]);
+            this.repairForm.patchValue(
+              {
+                Code: data[0].Code,
+                Name: data[0].Name,
+                CurrencyID: data[0].CurrencyId,
+                Amount: data[0].Amount,
+              }
+            );
           },
           (error) => {
             console.error('Error fetching component data:', error);
@@ -80,6 +89,52 @@ export class CodeCostComponent {
     this.masterService.viewCodeCost();
 
   }
+
+  
+
+  checkCode(event: any): void {
+
+    const code = event.target.value?.trim();
+
+    if (!code) return;
+
+
+
+    this.masterService.viewCodeCost().subscribe({
+
+      next: (response: any[]) => {
+
+        const existingCode = response.find(item => 
+
+          item.Code.toLowerCase() === code.toLowerCase() && 
+
+          item.ID !== this.repairForm.get('ID')?.value
+
+        );
+
+        
+
+        if (existingCode) {
+
+          this.repairForm.get('Code')?.setErrors({ duplicate: true });
+        } else {
+
+          this.repairForm.get('Code')?.setErrors(null);
+        }
+
+      },
+
+      error: (error) => {
+
+        console.error('Error checking code:', error);
+
+      }
+
+    });
+
+  }
+
+
 
   toggleForm() {
     this.isPanelOpen = !this.isPanelOpen;

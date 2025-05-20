@@ -12,7 +12,7 @@
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ componentData?.Code }}</h2>
-      <a [routerLink]="['/masters/component/edit']" class="text-700-title text-text-blue underline">Edit</a>
+      <a (click)="editComponent()" class="text-700-title text-text-blue underline">Edit</a>
     </div>
     <p class="text-400">
       Added On - {{ componentData?.createdOn | date:'dd MMM yyyy' }},
@@ -47,8 +47,8 @@
     </div> -->
     <div>
       <p class="text-400">Status</p>
-      <p class="text-700" [ngClass]="componentData?.isActive ? 'text-text-green' : 'text-text-red'">
-        {{ componentData?.isActive ? 'Active' : 'Inactive' }}
+      <p class="text-700" [ngClass]="componentData?.IsActive ? 'text-text-green' : 'text-text-red'">
+        {{ componentData?.IsActive ? 'Active' : 'Inactive' }}
       </p>
     </div>
   </div>

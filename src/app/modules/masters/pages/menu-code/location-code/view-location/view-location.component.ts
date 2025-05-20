@@ -50,4 +50,8 @@ export class ViewLocationComponent {
   back() {
     this.router.navigate(['location/add-location']);
   }
+
+  editLocation(){
+    this.router.navigate(['masters/location/add-location'], { queryParams: { id: this.locationId } });
+  }
 }

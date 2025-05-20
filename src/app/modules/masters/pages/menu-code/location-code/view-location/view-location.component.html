@@ -14,7 +14,7 @@
   >
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ locationData?.code }}</h2>
-      <!-- <a href="#" class="text-700-title text-text-blue underline">Edit</a> -->
+      <a (click)="editLocation()" class="text-700-title text-text-blue underline">Edit</a>
     </div>
     <p class="text-400">
       Added On - {{ locationData?.crtDate | date:'dd MMM yyyy' }},

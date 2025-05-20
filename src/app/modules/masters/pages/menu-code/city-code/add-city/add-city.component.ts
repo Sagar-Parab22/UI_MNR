@@ -23,6 +23,7 @@ export class AddCityComponent {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  error: string | null = null;
 
   constructor(private fb: FormBuilder) {}
 
@@ -65,6 +66,28 @@ export class AddCityComponent {
         this.isSubmitting = false;
       },
     })
+  }
+
+  checkCode(event: any): void {
+    let code = event.target.value;
+    if (!code) return;
+
+    this.masterService.viewCity().subscribe({
+      next: (response: any) => {
+        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        if (location) {
+          this.cityForm.get('Code')?.setErrors({ duplicate: true });
+          this.error = 'This code already exists';
+        } else {
+          this.cityForm.get('Code')?.setErrors(null);
+          this.error = null;
+        }
+      },
+      error: (err) => {
+        console.error('Error checking code:', err);
+        this.error = 'Error checking code availability';
+      }
+    });
   }
 
   onReset(): void {

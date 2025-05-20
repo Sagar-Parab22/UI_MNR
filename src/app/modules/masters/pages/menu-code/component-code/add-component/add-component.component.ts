@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NgxSpinnerService } from 'ngx-spinner';
 import {
   FormBuilder,
   FormGroup,
@@ -37,7 +38,11 @@ export class AddComponentComponent {
   componentId: string;
   operationType: string;
   componentData:any;
-  constructor(private fb: FormBuilder, private router:Router) { }
+
+  constructor(private fb: FormBuilder, private router:Router, 
+    private _spinner: NgxSpinnerService,
+
+  ) { }
 
   ngOnInit(): void {
 
@@ -86,56 +91,84 @@ export class AddComponentComponent {
     }
 
     this.isSubmitting = true;
+    this._spinner.show();
 
     console.log('Form Data:', this.componentForm.value);
     if(this.operationType == 'Add'){
-    this.masterService.addComponent(this.componentForm.value).subscribe({
-      next: (response: any) => {
-        if (response.messages && response.messages.length > 0) {
-          const message = response.messages[0];
-          if (message.description) {
-            this.sharedService.setSuccessMessage(message.description);
-            this.componentForm.reset();
+      this.masterService.addComponent(this.componentForm.value).subscribe({
+        next: (response: any) => {
+          if (response.messages && response.messages.length > 0) {
+            const message = response.messages[0];
+            if (message.description) {
+              this.sharedService.setSuccessMessage(message.description);
+              this.componentForm.reset();
+            }
+            if (message.code) {
+              let locationId = message.code;
+              console.log('Location ID:', locationId);
+            }
           }
-          if (message.code) {
-            let locationId = message.code;
-            console.log('Location ID:', locationId);
-          }
-        }
-        setTimeout(() => {
-          window.location.reload();
-        }, 2000);
-        console.log('Component added successfully:', response);
-        this.sharedService.triggerRefresh();
-        this.isSubmitting = false;
-        this.componentForm.reset();
-      },
-      error: (error) => {
-        console.error('Error adding component:', error);
-        this.isSubmitting = false;
-      },
-    })}
-    else{
-      this.masterService.updateComponent( this.componentForm.value).subscribe({
+          setTimeout(() => {
+            window.location.reload();
+          }, 2000);
+          console.log('Component added successfully:', response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.componentForm.reset();
+          this._spinner.hide();
+        },
+        error: (error) => {
+          console.error('Error adding component:', error);
+          this.isSubmitting = false;
+          this._spinner.hide();
+        },
+      });
+    } else {
+      this.masterService.updateComponent(this.componentForm.value).subscribe({
         next: (response) => {
-          
           console.log('Component updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.componentForm.reset();
           this.sharedService.setSuccessMessage('Component Code updated successfully.');
-         this.router.navigate(['masters/component/add-component']);
-
+          this.router.navigate(['masters/menu-code']);
+          this._spinner.hide();
         },
-      })
+        error: (error) => {
+          console.error('Error updating component:', error);
+          this.isSubmitting = false;
+          this._spinner.hide();
+        }
+      });
     }
   }
 
   onCancel(): void {
     this.componentForm.reset({ IsActive: true});
-    this.router.navigate(['masters/component/add-component']);
+    ;
   }
   onReset(): void {
     this.componentForm.reset({ IsActive: true});
+    this.router.navigate(['masters/menu-code']);
+  }
+
+  checkCode(event: any): void {
+    const code = event.target.value?.trim();
+    if (!code) return;
+    this.masterService.viewComponent().subscribe({
+      next: (response: any) => {
+        const existingCode = response.find((item: any) => 
+          item.Code.toLowerCase() === code.toLowerCase()
+        );
+        if (existingCode) {
+          this.componentForm.get('Code')?.setErrors({ duplicate: true }); 
+        } else {
+          this.componentForm.get('Code')?.setErrors(null);
+        }
+      },
+      error: (error) => {
+        console.error('Error checking code:', error);
+      }
+    });
   }
 }

@@ -12,6 +12,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ListCountryComponent } from '../list-country/list-country.component';
 import { MastersService } from '../../../../services/masters.service';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-add-country',
@@ -32,9 +33,11 @@ export class AddCountryComponent {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  error: string | null = null;
 
 
-  constructor(private fb: FormBuilder) {}
+
+  constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit(): void {
     this.countryForm = this.fb.group({
@@ -81,6 +84,28 @@ export class AddCountryComponent {
       console.log('Form is invalid');
     }
     this.masterService.viewCountry();
+  }
+
+  checkCode(event: any): void {
+    let code = event.target.value;
+    if (!code) return;
+
+    this.masterService.viewCountry().subscribe({
+      next: (response: any) => {
+        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        if (location) {
+          this.countryForm.get('Code')?.setErrors({ duplicate: true });
+          this.error = 'This code already exists';
+        } else {
+          this.countryForm.get('Code')?.setErrors(null);
+          this.error = null;
+        }
+      },
+      error: (err) => {
+        console.error('Error checking code:', err);
+        this.error = 'Error checking code availability';
+      }
+    });
   }
 
   onReset(): void {

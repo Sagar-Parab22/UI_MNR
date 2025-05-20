@@ -32,6 +32,7 @@ module.exports = {
         "delete":"#FFF2F2",
         "add-border": "#52692E",
         "delete-border": "#C30000",
+        "delete-border": "#C30000",
       },
       fontFamily: {
         arial: ["Arial"],

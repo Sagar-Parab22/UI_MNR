@@ -22,17 +22,13 @@
           type="text"
           class="textbox-180 text-400"
           formControlName="Code"
+          (keyup)="checkCode($event)"
           [readonly]="operationType === 'Edit'"
           [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
         />
-        <div
-          *ngIf="
-            componentForm.get('Code')?.invalid &&
-            componentForm.get('Code')?.touched
-          "
-          class="text-red-500 text-sm"
-        >
-          Code is required.
+        <div *ngIf="componentForm.get('Code')?.errors && componentForm.get('Code')?.touched" class="text-red-500 text-sm mt-1">
+          <span *ngIf="componentForm.get('Code')?.errors?.['required']">Code is required</span>
+          <span *ngIf="componentForm.get('Code')?.errors?.['duplicate']">This code already exists</span>
         </div>
       </div>
       <div class="w-[25%] pr-2">
@@ -93,12 +89,12 @@
 
     <!-- Footer Buttons -->
     <div class="flex justify-between mt-4">
-      <button type="button" class="btn-cancel" (click)="onReset()" >
-        Reset
+      <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'">
+        Back
       </button>
       <div class="flex gap-2">
-      <button type="button" class="btn-cancel" (click)="onCancel()" *ngIf="operationType=='Edit'" >
-        Cancel
+      <button type="button" class="btn-cancel" (click)="onCancel()"  >
+        Clear
       </button>
       <button
         type="button"

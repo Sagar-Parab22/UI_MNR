@@ -23,7 +23,7 @@
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Currency Code <span class="text-text-red">*</span></label>
-        <input type="text" class="textbox-180" formControlName="Code" />
+        <input type="text" (keyup)="checkCode($event)" class="textbox-180" formControlName="Code" />
         <div
           *ngIf="
             currencyForm.get('Code')?.invalid &&
@@ -31,7 +31,10 @@
           "
           class="text-red-500 text-sm"
         >
-          Currency Code is required.
+          <div *ngIf="currencyForm.get('Code')?.errors && currencyForm.get('Code')?.touched" class="text-red-500 text-sm mt-1">
+            <span *ngIf="currencyForm.get('Code')?.errors?.['required']">Code is required</span>
+            <span *ngIf="currencyForm.get('Code')?.errors?.['duplicate']">This code already exists</span>
+          </div>
         </div>
       </div>
       <div class="w-[25%] pr-2">
@@ -54,9 +57,9 @@
     ></div>
 
     <!-- Footer Buttons -->
-    <div class="flex justify-between mt-4">
+    <div class="flex gap-2">
       <button type="button" class="btn-cancel" (click)="onReset()">
-        Reset
+        Clear
       </button>
       <button
         type="button"

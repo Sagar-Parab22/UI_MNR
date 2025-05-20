@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, input, ViewChild } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -89,6 +89,29 @@ export class RepairContractComponent {
 
   triggerFileInput(): void {
     this.fileInput.nativeElement.click();
+  }
+
+  checkCode(event: any): void {
+    debugger;
+    const code = event.target.value?.trim();
+    if (!code) return;
+
+    this.masterService.getRepairList().subscribe({
+      next: (response: any) => {
+        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        if (location) {
+          this.form.get('ContractCode')?.setErrors({ duplicate: true });
+          this.errorMessage = 'This code already exists';
+        } else {
+          this.form.get('ContractCode')?.setErrors(null);
+          this.errorMessage = null;
+        }
+      },
+      error: (err) => {
+        console.error('Error checking code:', err);
+        this.errorMessage = 'Error checking code availability';
+      }
+    });
   }
 
   // Handle file input change event
