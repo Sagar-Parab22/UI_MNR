@@ -22,7 +22,7 @@
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Country Code <span class="text-text-red">*</span></label>
-        <input type="text" (keyup)="checkCode($event)" class="textbox-180" formControlName="Code" />
+        <input type="text" (keyup)="checkCode($event)" maxlength="5" class="textbox-180" formControlName="Code" />
         <div
           *ngIf="
             countryForm.get('Code')?.invalid &&
@@ -37,18 +37,23 @@
         </div>
       </div>
       <div class="w-[25%] pr-2">
-        <label class="text-400 block">Country Name <span class="text-text-red">*</span></label>
-        <input type="text" class="textbox-180" formControlName="Name" />
+        <label class="text-400 block">
+          Country Name <span class="text-text-red">*</span>
+        </label>
+        <input type="text" class="textbox-180" formControlName="Name"  (keypress)="allowOnlyAlphabets($event)"/>
+      
         <div
-          *ngIf="
-            countryForm.get('Name')?.invalid &&
-            countryForm.get('Name')?.touched
-          "
-          class="text-red-500 text-sm"
+          *ngIf="countryForm.get('Name')?.invalid && countryForm.get('Name')?.touched"
+          class="text-red-500 text-sm mt-1"
         >
-          Country Name is required.
+          <div *ngIf="countryForm.get('Name')?.errors?.['required']">
+            Country Name is required.
+          </div>
+          <div *ngIf="countryForm.get('Name')?.errors?.['pattern']">
+            Only alphabets (A-Z, a-z) are allowed.
+          </div>
         </div>
-      </div>
+      </div>      
     </div>
 
     <div

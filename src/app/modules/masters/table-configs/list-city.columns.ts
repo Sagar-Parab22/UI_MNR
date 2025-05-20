@@ -16,5 +16,5 @@ export const LIST_CITY_COLUMNS: TableColumnSort[] = [
   { field: 'CountryName', label: 'Country Name', isSortable: true },
   { field: 'IsActive', label: 'Status', isSortable: true },
   { field: 'CrtDate', label: 'Added On', isSortable: true },
-  { field: 'CrtBy', label: 'Added By', isSortable: true },
+  // { field: 'CrtBy', label: 'Added By', isSortable: true },
 ];

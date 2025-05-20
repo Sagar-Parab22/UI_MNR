@@ -42,8 +42,15 @@ export class AddCountryComponent {
   ngOnInit(): void {
     this.countryForm = this.fb.group({
       ID:[0],
-      Code: ['', Validators.required],
-      Name: ['', Validators.required],
+      Code: ['', Validators.required,Validators.maxLength(5)],
+      Name: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(/^[A-Za-z]+( [A-Za-z]+)*( )?$/)
+        ]
+      ],
+      
       IsActive: [true],
       CrtByTokenID: [Number(sessionStorage.getItem('userTokenID'))],
       MdByTokenID: [null],
@@ -51,7 +58,27 @@ export class AddCountryComponent {
     });
     
   }
-
+  allowOnlyAlphabets(event: KeyboardEvent) {
+    const char = String.fromCharCode(event.keyCode || event.which);
+    const input = event.target as HTMLInputElement;
+    const currentValue = input.value;
+  
+    const isAlpha = /^[a-zA-Z]$/.test(char);
+    const isSpace = char === ' ';
+  
+    // Prevent non-alpha and non-space
+    if (!isAlpha && !isSpace) {
+      event.preventDefault();
+      return;
+    }
+  
+    // Prevent multiple spaces in a row
+    if (isSpace && currentValue.endsWith(' ')) {
+      event.preventDefault();
+    }
+  }
+  
+  
   toggleForm(): void {
     this.showForm = !this.showForm;
   }

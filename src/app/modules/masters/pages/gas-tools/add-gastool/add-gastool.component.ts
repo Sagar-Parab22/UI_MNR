@@ -145,7 +145,7 @@ export class AddGastoolComponent {
           this.gasToolForm.reset();
           this.masterService.viewGasTools();
           this.sharedService.setSuccessMessage('Gas Tool updated successfully.');
-          
+          this.router.navigate(['masters/gas-tools']);
         },
       })
     }
