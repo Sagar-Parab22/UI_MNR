@@ -112,7 +112,7 @@ export const API_URLS = {
     TIMESHEETS: 'timesheets',
   },
   REP_MAT_CD_COST: {
-    REPAIR_MAT_COST: 'RepairMaterialCodeCosts', //{Id}
+    REPAIR_MAT_COST: 'RepairMaterialCodeCosts',
     VIEW_REPAIR_MAT_COST: 'RepairMaterialCodeCosts/RepairMaterialID', //{Id}
 
   },
