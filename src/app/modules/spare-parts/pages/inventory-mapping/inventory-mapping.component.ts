@@ -103,24 +103,34 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
     });
   }
 
-  editRow(index: number) {
-    debugger;
-    this.sparesService
-      .editSpareParts(index)
-      .pipe()
-      .subscribe({
-        next: (data) => {
-          debugger;
-        },
-        error: (error) => {
-          this.logger?.error?.(
-            "Error in editRow",
-            error,
-            this.constructor.name,
-            "editRow"
-          );
-        },
-      });
+  // editRow(index: number) {
+  //   debugger;
+  //   this.sparesService
+  //     .editSpareParts(index)
+  //     .pipe()
+  //     .subscribe({
+  //       next: (data) => {
+  //         debugger;
+  //       },
+  //       error: (error) => {
+  //         this.logger?.error?.(
+  //           "Error in editRow",
+  //           error,
+  //           this.constructor.name,
+  //           "editRow"
+  //         );
+  //       },
+  //     });
+  // }
+
+  // editRow(index: number) {
+  //   this.router.navigate(["spares/mapping/edit", index]);
+  // }
+
+  editRow(row: any): void {
+    debugger
+    this.router.navigate(['spares/mapping/add'], { queryParams: { id: row } });
+
   }
 
   deleteRow(index: Number) {}

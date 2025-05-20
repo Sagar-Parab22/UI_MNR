@@ -5,8 +5,9 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SparesService } from '../../../services/spares.service';
 import { switchMap, takeUntil, tap } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, RouterModule } from '@angular/router';
 import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { getAuditFields } from '../../../../../shared/utils/form.utils';
 
 
 interface PartData {
@@ -49,7 +50,7 @@ interface Inventory {
 @Component({
   selector: 'app-new-mapping',
   standalone: true,
-  imports: [NzIconModule, CommonModule, FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [NzIconModule, CommonModule, FormsModule, ReactiveFormsModule, RouterLink, RouterModule],
   templateUrl: './new-mapping.component.html',
   styleUrl: './new-mapping.component.css',
 })
@@ -63,14 +64,19 @@ export class NewMappingComponent implements OnInit {
   operatorList: Operator[] = [];
   partCodeList: PartCode[] = [];
   inventoryList: Inventory[] = [];
+  operationType: string;
+
   selectedInventoryId: number | null = null;
   ID: number;
-
+  originalMappingData: any;
   tableData: any[] ; 
   private destroy$ = new Subject<void>();
+  route = inject(ActivatedRoute);
+
   constructor(private fb: FormBuilder, private router:Router) { }
 
   ngOnInit(): void {
+    debugger
     this.initForm();
     // this.setupFormListeners();
     this.getSiteList();
@@ -79,6 +85,61 @@ export class NewMappingComponent implements OnInit {
     this.getInventory();
     this.getStockDetails();
     this.getPartNoDetails();
+
+    this.route.queryParams.subscribe((params: { id?: string }) => {
+      debugger
+      const id = params['id'];
+      if (id) {
+        this.ID = +id;
+        this.operationType = 'Edit';
+        this.SparesService.getNewInventoryMappingList(this.ID).subscribe({
+          next: (data: any[]) => {
+            if (data && data.length > 0) {
+              this.originalMappingData = data[0];
+              this.mappingForm.patchValue({
+                PartNo: data[0].Code,
+              });
+              this.mappingForm.patchValue(this.originalMappingData);
+              this.getStockTable(this.originalMappingData.StockID);
+            }
+          },
+          error: (err) => {
+            console.error('Error fetching mapping for edit:', err);
+          }
+        });
+      } else {
+        this.operationType = 'Add';
+      }
+      
+    });
+  }
+
+  private initForm(): void {
+    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+    this.mappingForm = this.fb.group({
+      ID: 0,
+      SiteID: ['', Validators.required],
+      OperatorID: ['', Validators.required],
+      PartNo: ['', Validators.required],
+      SiteName: [''],
+      Name: [''],
+      SellingPrice: [''],
+      Currency: [''],
+      StockID: ['', Validators.required],
+      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+    });
+  }
+
+  getStockTable(StockID: any): void {
+    debugger
+    this.SparesService.getStock(StockID).subscribe({
+      next: (StockID) => {
+        this.tableData = StockID;
+      },
+      error: (err) => {
+        console.error('Error loading stock table for edit:', err);
+      }
+    });
   }
 
   toggleForm(): void {
@@ -157,7 +218,7 @@ export class NewMappingComponent implements OnInit {
   }  
 
  getStockDetails(): void {
-    this.mappingForm.get('StockId')!.valueChanges
+    this.mappingForm.get('StockID')!.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe((selectedInventoryId: any) => {
         const StockId = parseInt(selectedInventoryId, 10);
@@ -187,18 +248,7 @@ export class NewMappingComponent implements OnInit {
     return this.showForm;
   }
 
-  private initForm(): void {
-    this.mappingForm = this.fb.group({
-      ID: 0,
-      SiteId: ['', Validators.required],
-      OperatorId: ['', Validators.required],
-      PartNo: ['', Validators.required],
-      Name: [''],
-      SellingPrice: [],
-      Currency: [''],
-      StockId: ['', Validators.required]
-    });
-  }
+
 
   // private setupFormListeners(): void {
   //   this.mappingForm.get('partCode')?.valueChanges.subscribe(code => {
@@ -213,33 +263,69 @@ export class NewMappingComponent implements OnInit {
   //   });
   // }
 
+  // onSubmit(): void {
+  //   this.SparesService.addInventoryMapping(this.mappingForm.value).subscribe({
+  //     next: (data: any) => {
+  //       this.tableData = data[0];
+  //       this.mappingForm.patchValue(data[0]);
+  
+  //       // ✅ Success message handling
+  //       if (data?.messages && data.messages.length > 0) {
+  //         const message = data.messages[0];
+  //         if (message.description) {
+  //           this.sharedService.setSuccessMessage(message.description);
+  //         }
+  //       } else {
+  //         // Fallback message if no messages array returned
+  //         this.sharedService.setSuccessMessage('Inventory mapping updated successfully.');
+  //       }
+  
+  //       this.sharedService.triggerRefresh();
+  //       console.log('Mapping updated:', this.tableData);
+  //       this.router.navigate(['spares/mapping']);
+  //     },
+  //     error: (error) => {
+  //       console.error('Error updating mapping:', error);
+  //     },
+  //   });
+  // }
+
   onSubmit(): void {
-    this.SparesService.addInventoryMapping(this.mappingForm.value).subscribe({
+    const currentData = this.mappingForm.value;
+  
+    if (this.operationType === 'Edit') {
+      // If unchanged, don't call API
+      const isUnchanged = this.deepEqual(this.originalMappingData, currentData);
+      if (isUnchanged) {
+        this.sharedService.setSuccessMessage('No changes detected. Nothing to update.');
+        return;
+      }
+    }
+    // Proceed with add or update
+    this.SparesService.addInventoryMapping(currentData).subscribe({
       next: (data: any) => {
         this.tableData = data[0];
         this.mappingForm.patchValue(data[0]);
   
-        // ✅ Success message handling
-        if (data?.messages && data.messages.length > 0) {
-          const message = data.messages[0];
-          if (message.description) {
-            this.sharedService.setSuccessMessage(message.description);
-          }
+        if (data?.messages?.length) {
+          this.sharedService.setSuccessMessage(data.messages[0]?.description || 'Saved.');
         } else {
-          // Fallback message if no messages array returned
-          this.sharedService.setSuccessMessage('Inventory mapping updated successfully.');
+          this.sharedService.setSuccessMessage('Inventory mapping saved successfully.');
         }
   
         this.sharedService.triggerRefresh();
-        console.log('Mapping updated:', this.tableData);
+        console.log('Mapping saved:', this.tableData);
         this.router.navigate(['spares/mapping']);
       },
       error: (error) => {
-        console.error('Error updating mapping:', error);
+        console.error('Error saving mapping:', error);
       },
     });
   }
   
+  deepEqual(obj1: any, obj2: any): boolean {
+    return JSON.stringify(obj1) === JSON.stringify(obj2);
+  }
 
   private markFormGroupTouched(formGroup: FormGroup): void {
     Object.values(formGroup.controls).forEach(control => {
@@ -248,6 +334,10 @@ export class NewMappingComponent implements OnInit {
         this.markFormGroupTouched(control);
       }
     });
+  }
+
+  back(): void {
+    this.router.navigate(['spares/mapping']);
   }
 
   resetForm(): void {

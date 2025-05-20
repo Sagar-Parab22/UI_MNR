@@ -207,6 +207,7 @@ INVENTORY_CREDIT : {
     LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
     INVENTORY_MAPPING:'SparePart/inventory',
     UPDATE_STOCK_UPLOAD:'SparePart/UpdateInventoryMapping',
+    VIEW_INVENTORY_MAPPING:'SparePart/InventoryDetails/ID',
     STOCK_UPLOAD:'SparePart/InventoryStockUpload',
     DELETE_STOCK_INVENTORY:'SparePart/InventoryDetailStatusChange',
     EDIT_SPAREPART_MAPPING:'SparePart/inventory/inventoryId',
