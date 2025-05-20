@@ -17,7 +17,7 @@
       <select class="textbox-420 text-400 w-full" (change)="SetOnReapirModeCodeChange($event)">
         <option>Select</option>
         <option *ngFor="let repairCode of RepairModeCodeDataList" [value]="repairCode.Id">
-          {{ repairCode.ModeCode }}
+          {{ repairCode.ModeCodeDescription }}
         </option>
       </select>
     </div>
@@ -148,15 +148,15 @@
   <div class="flex items-start gap-8">
     <div class="flex flex-col">
       <label class="text-400">Length</label>
-      <input type="text" class="textbox-180" />
+      <input type="number" class="textbox-180" />
     </div>
     <div class="flex flex-col">
       <label class="text-400">Width</label>
-      <input type="text" class="textbox-180" />
+      <input type="number" class="textbox-180" />
     </div>
     <div class="flex flex-col">
       <label class="text-400">Height</label>
-      <input type="text" class="textbox-180" />
+      <input type="number" class="textbox-180" />
     </div>
   </div>
 

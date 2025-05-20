@@ -27,9 +27,18 @@ export class AddPartService {
     );
   }
 
-
   getPartNumberUOM(){
     return this.baseApiService.get(API_URLS.ESTIMATION_CREATION.PARTNUMBERUOM);
+  }
+
+  getMaxQty(PartDetailId : number){
+    const headersObj: { [key: string]: string } = {};
+
+    headersObj["PartDtlId"] = PartDetailId.toString();
+    return  this.baseApiService.getWithHeaders(
+      API_URLS.ESTIMATION_CREATION.MAX_QTY,
+      headersObj
+    );
   }
 
 }

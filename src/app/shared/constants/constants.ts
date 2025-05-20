@@ -219,7 +219,8 @@ INVENTORY_CREDIT : {
       UOM : 'EstimateCreation/EstimationUOM',
       REPAIRMODE_CODE : 'EstimateCreation/RepairSetItem',
       PARTCODE : 'EstimateCreation/PartCode',
-      PARTNUMBERUOM : 'EstimateCreation/PartUOM'
+      PARTNUMBERUOM : 'EstimateCreation/PartUOM',
+      MAX_QTY: 'EstimateCreation/BindSelectedPartQty'
     }
 
 }

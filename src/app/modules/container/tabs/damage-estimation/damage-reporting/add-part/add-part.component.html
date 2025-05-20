@@ -3,7 +3,7 @@
     <!-- Part Number -->
     <div>
       <label class="block text-400">Part Number {{ partIndex + 1}}</label>
-      <select class="textbox-180 text-400">
+      <select class="textbox-180 text-400" (change)="GetMaxQty($event)">
         <option>Select</option>
         <option *ngFor="let part of PartCodeList" [value]="part.partId">
           {{ part.partNo }}
@@ -22,7 +22,9 @@
       <!-- Max Qty -->
       <div class="w-[25%]">
         <label class="block text-400">Max Qty</label>
-        <input type="number" class="textbox-150 w-full" value="0" />
+        <input type="number" class="textbox-150 w-full" value="0" [value]="maxQty"
+        [disabled]="isMaxQtyDisabled"     [ngClass]="{ 'bg-gray-200 text-gray-500': isMaxQtyDisabled }"
+        />
       </div>
     </div>
 

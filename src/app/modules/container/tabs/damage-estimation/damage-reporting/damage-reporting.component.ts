@@ -229,6 +229,7 @@ export class DamageReportingComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any) => {
+          debugger
           this.RepairModeCodeDataList = data;
         },
         error: (error) => {

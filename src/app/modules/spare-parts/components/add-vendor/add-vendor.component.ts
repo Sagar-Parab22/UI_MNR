@@ -104,7 +104,7 @@ export class AddVendorComponent implements OnInit {
     const selectedCurrency = this.currencyList.find(currency => currency.ID === Number(event.target.value));
     if (selectedCurrency) {
       this.vendorForm.CurrencyID = selectedCurrency.ID;
-      this.vendorForm.CurrencyCode = selectedCurrency.Code;
+      this.vendorForm.CurrencyCode = selectedCurrency.Name;
     }
   }
 

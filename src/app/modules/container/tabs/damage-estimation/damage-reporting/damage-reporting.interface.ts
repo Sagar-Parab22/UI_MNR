@@ -52,6 +52,7 @@ export interface RepairItem {
   RepairSetId: number;
   ModeCode: string;
   Description: string;
+  ModeCodeDescription:string;
 }
 
 export interface PartCodeSharedType{
@@ -68,4 +69,9 @@ export interface PartNumberUOMData{
   Id : number;
   Code : string;
   IsRefrigerant : number
+}
+
+export interface MaxQtyData{
+  MaxQty : number;
+  LOVId : number;
 }

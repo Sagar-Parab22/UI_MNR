@@ -5,14 +5,14 @@ import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin"
 import { Subject, takeUntil } from "rxjs";
 import { AddPartService } from "../service/Add-Part.service";
 import { PartCodeService } from "../service/Estimation-DataShare.service";
-import { PartNumberUOMData, PartTypeData } from "../damage-reporting.interface";
-import { NgFor } from "@angular/common";
+import { MaxQtyData, PartNumberUOMData, PartTypeData } from "../damage-reporting.interface";
+import { CommonModule, NgFor } from "@angular/common";
 
 @LogClass()
 @Component({
   selector: "app-add-part",
   standalone: true,
-  imports: [NzIconModule, NgFor],
+  imports: [NzIconModule, NgFor,CommonModule],
   templateUrl: "./add-part.component.html",
   styleUrl: "./add-part.component.css",
 })
@@ -28,7 +28,11 @@ export class AddPartComponent
   private destroy$ = new Subject<void>();
   PartCodeList: PartTypeData[];
   receivedData: any;
+  MaxQty : MaxQtyData[];
   PartNumberUOMList: PartNumberUOMData[];
+  maxQty : number = 0;
+  isMaxQtyDisabled : boolean = true
+
 
   constructor(
     public inject: Injector,
@@ -115,6 +119,36 @@ export class AddPartComponent
         },
       });
   }
+
+  GetMaxQty(event : Event){
+    debugger
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    const partDtlId : number = Number(selectedValue);
+
+    this.addPartService
+      .getMaxQty(partDtlId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          this.MaxQty = data;
+          if (data && data.length > 0) {
+            debugger
+            const firstItem = this.MaxQty[0];
+            this.maxQty = firstItem.MaxQty;
+          } 
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error Occured",
+            error,
+            this.constructor.name,
+            "GetMaxQty"
+          );
+        },
+      });
+  }
+
+
 
   ngOnDestroy(): void {
     this.destroy$.next();
