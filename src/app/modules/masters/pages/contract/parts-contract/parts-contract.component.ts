@@ -191,7 +191,7 @@ export class PartsContractComponent {
             }
           } else {
             // Fallback message if no messages array returned
-            this.sharedService.setSuccessMessage('Hour Contract Uploaded successfully.');
+            this.sharedService.setSuccessMessage('Part Contract Uploaded successfully.');
           }
     
           this.sharedService.triggerRefresh();

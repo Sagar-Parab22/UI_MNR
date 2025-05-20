@@ -4,11 +4,11 @@ export const LIST_CONTRACT_COLUMNS: TableColumnSort[] = [
   {
     field: 'Code',
     label: 'Contract Code',
-    // isSortable: true,
+    isSortable: true,
     // isLink: true,
   },
-  { field: 'Name', label: 'Operator Name' },
+  { field: 'Name', label: 'Operator Name' ,isSortable: true,},
   // { field: 'contractType', label: 'Contract Type' },
-  { field: 'ValidFrom', label: 'Valid from' },
-  { field: 'ValidUntil', label: 'Valid till' },
+  { field: 'ValidFrom', label: 'Valid from' , isSortable: true,},
+  { field: 'ValidUntil', label: 'Valid till', isSortable: true, },
 ];
