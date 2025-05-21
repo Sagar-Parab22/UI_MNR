@@ -68,8 +68,12 @@ export class InventoryListComponent implements OnInit {
   }
 
   private loadSpareParts(): void {
-    this.sparePartsList$ = this.sparesService.getSpareParts();
-    console.log(this.sparePartsList$, 'sparePartsList$');
+    this.sparePartsList$ = this.sparesService.getSpareParts().pipe(
+      map(spares => spares.map(spare => ({
+        ...spare,
+        canDelete: spare.IsActive
+      })))
+    );
   }
 
   newInventory(): void {
@@ -94,9 +98,14 @@ export class InventoryListComponent implements OnInit {
     this.pendingDeleteRow = null;
     this.pendingDeleteId = null;
     this.deleteMessage = null;
+    this.pendingActivateRow = false;
   }
 
   deleteRow(row: SparePart): void {
+    if (!row.IsActive) {
+      alert('Cannot delete inactive inventory items.');
+      return;
+    }
     this.pendingDeleteRow = row;
     this.pendingDeleteId = row.ID;
   }
@@ -118,40 +127,67 @@ export class InventoryListComponent implements OnInit {
     }
   }
 
-  confirmActivate(): void {
-    if (this.pendingDeleteId) {
-      this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
-        next: () => {
-          this.deleteMessage = 'Inventory deleted successfully.';
-          this.loadSpareParts();
-          this.clearDeletePrompt();
-        },
-        error: (err) => {
-          console.error('Delete failed:', err);
-          this.error = 'Failed to delete inventory.';
-          this.clearDeletePrompt();
-        }
-      });
-    }
-  }
-
-
   goToPartView(partNo: string): void {
     this.router.navigate(['spares/inventory/edit', partNo]);
   }
 
+  // editPart(part: SparePart): void {
+  //   debugger
+  //   if(part.IsActive == false){
+  //   this.pendingActivateRow = true;
+  //     this.confirmActivate();
+  //   }else if(part.IsActive == true){
+  //     this.router.navigate(['spares/inventory/add'], {
+  //       queryParams: { id: part.ID }
+  //     });
+  //   }
+  // }
+
   editPart(part: SparePart): void {
-    debugger
-    if(part.IsActive == false){
-    this.pendingActivateRow = true;
-      this.confirmActivate();
-    }else if(part.IsActive == true){
-      this.router.navigate(['spares/inventory/add'], {
-        queryParams: { id: part.ID }
+    if (!part.IsActive) {
+      this.pendingActivateRow = true;
+      this.pendingDeleteId = part.ID;
+      return;
+    }
+    this.router.navigate(['spares/inventory/add'], {
+      queryParams: { id: part.ID }
+    });
+  }
+  
+  confirmActivate(): void {
+    if (this.pendingDeleteId) {
+      this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
+        next: () => {
+          this.deleteMessage = 'Inventory activated successfully.';
+          this.loadSpareParts();
+          this.clearDeletePrompt(); // ✅ Use this instead of cancelActivate
+        },
+        error: (err) => {
+          console.error('Activation failed:', err);
+          this.error = 'Failed to activate inventory.';
+          this.clearDeletePrompt(); // ✅ Consistent cleanup
+        }
       });
     }
   }
+  
 
+   // confirmActivate(): void {
+  //   if (this.pendingDeleteId) {
+  //     this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
+  //       next: () => {
+  //         this.deleteMessage = 'Inventory deleted successfully.';
+  //         this.loadSpareParts();
+  //         this.clearDeletePrompt();
+  //       },
+  //       error: (err) => {
+  //         console.error('Delete failed:', err);
+  //         this.error = 'Failed to delete inventory.';
+  //         this.clearDeletePrompt();
+  //       }
+  //     });
+  //   }
+  // }
 
   deletePart(partNo: string): void {
     console.log('Delete part:', partNo);
