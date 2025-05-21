@@ -1,3 +1,5 @@
+  <form [formGroup]="searchForm">
+
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
@@ -5,7 +7,6 @@
   </div>
 
   <!-- Filter Row -->
-  <form [formGroup]="searchForm">
     <!-- Filter Section -->
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <input type="search" placeholder="Search" formControlName="searchTerm"
@@ -47,7 +48,6 @@
         </button>
       </div>
     </div> -->
-  </form>
 
   <!-- Table -->
   <div class="overflow-x-auto">
@@ -112,6 +112,7 @@
     </div>
     <app-sortable-table [data$]="modeCodeSetList$" [columns]="columns" [canEdit]="canEditRow" [canDelete]="canDeleteRow"
       (editRow)="editRow($event)" (deleteRow)="deleteRow($event)"
-      (linkClick)="handleLinkClick($event)"></app-sortable-table>
+      (linkClick)="handleLinkClick($event)" [searchTerm]="searchForm.get('searchTerm')?.value"></app-sortable-table>
   </div>
 </div>
+  </form>

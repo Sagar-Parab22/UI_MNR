@@ -1,3 +1,5 @@
+  <form [formGroup]="searchForm">
+
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
@@ -7,7 +9,6 @@
   </div>
 
   <!-- Filter Section -->
-  <form [formGroup]="searchForm">
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <input
         type="search"
@@ -29,7 +30,6 @@
         </select>
       </div>
     </div>
-  </form>
 
   <!-- Messages -->
   <div *ngIf="successMessage" class="add relative flex items-center justify-between mb-4">
@@ -60,6 +60,9 @@
       (editRow)="editRow($event)"
       (deleteRow)="deleteRow($event)"
       (linkClick)="handleLinkClick($event)"
+      [searchTerm]="searchForm.get('search')?.value"
     ></app-sortable-table>
   </div>
 </div>
+  </form>
+

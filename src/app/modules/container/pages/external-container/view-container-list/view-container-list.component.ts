@@ -11,23 +11,25 @@ import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from '../../../table-configs/externa
 import { TableColumnSort } from '../../../../masters/models/table-col-sort';
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-view-container-list',
   standalone: true,
-  imports: [CommonModule, NzIconModule, PaginationComponent, SortableTableComponent],
+  imports: [CommonModule, NzIconModule, PaginationComponent, SortableTableComponent,ReactiveFormsModule],
   templateUrl: './view-container-list.component.html',
   styleUrl: './view-container-list.component.css',
 })
 export class ViewContainerListComponent implements OnInit,OnDestroy {
   containerList: any[] = [];
+    searchForm: FormGroup;
   private destroy$ = new Subject<void>();
   ContainerListData$ = new Observable<any>();
   private containerService = inject(ContainerService);
   columns: TableColumnSort[] = LIST_EXTERNAL_CONTAINERS_COLUMNS;
   successMessage: string | null = null;
   sharedService = inject(SharedDataService);
-
+fb: FormBuilder = inject(FormBuilder);
 
 
   constructor(private baseApiService: BaseApiService,
@@ -44,6 +46,10 @@ export class ViewContainerListComponent implements OnInit,OnDestroy {
 
     this.sharedService.refresh$.subscribe(() => {
       this.fetchEstimationList();
+    });
+
+     this.searchForm = this.fb.group({
+      search: [''],
     });
 
     // Subscribe to success message stream

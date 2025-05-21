@@ -1,3 +1,5 @@
+  <form [formGroup]="searchForm">
+
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
@@ -7,7 +9,6 @@
   </div>
 
   <!-- Filter Row -->
-  <form [formGroup]="searchForm">
     <!-- Filter Section -->
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <input
@@ -55,7 +56,7 @@
         </button>
       </div>
     </div> -->
-  </form>
+  
 
   <!-- Table -->
   <div class="overflow-x-auto">
@@ -133,6 +134,8 @@ class="add relative flex items-center justify-between"
       (editRow)="editRow($event)"
       (deleteRow)="deleteRow($event)"
       (linkClick)="handleLinkClick($event)"
+      [searchTerm]="searchForm.get('searchTerm')?.value"
     ></app-sortable-table>
   </div>
 </div>
+</form>
