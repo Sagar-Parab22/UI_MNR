@@ -35,9 +35,12 @@
   </div>
   <!-- Table -->
   <div class="overflow-auto">
-    <app-sortable-table [data$]="ContainerListData$" [columns]="columns"
+    <app-sortable-table 
+    [data$]="ContainerListData$" 
+    [columns]="columns"
       (linkClick)="handleLinkClick($event)"
-      [showActions]=false></app-sortable-table>
+      [showActions]=false
+      ></app-sortable-table>
 
     <!-- <app-pagination></app-pagination> -->
   </div>

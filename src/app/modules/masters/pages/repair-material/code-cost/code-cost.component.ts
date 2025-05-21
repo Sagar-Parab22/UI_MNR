@@ -52,7 +52,7 @@ export class CodeCostComponent {
       CurrencyID: [null, Validators.required],
       LongName: [''],
       Amount: ['', [Validators.required, Validators.min(0)]],
-      Active: [true],
+      IsActive: [true],
       SiteID: ['4'],
       CrtByTokenID: [0],
       ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
@@ -73,7 +73,7 @@ export class CodeCostComponent {
                 Name: data[0].Name,
                 CurrencyID: data[0].CurrencyId,
                 Amount: data[0].Amount,
-                Active: data[0].Active,
+                IsActive: data[0].IsActive,
               }
             );
             console.log(this.codeCost);
@@ -96,45 +96,25 @@ export class CodeCostComponent {
  
  
   checkCode(event: any): void {
- 
     const code = event.target.value?.trim();
- 
     if (!code) return;
- 
- 
- 
     this.masterService.viewCodeCost().subscribe({
  
       next: (response: any[]) => {
- 
         const existingCode = response.find(item =>
- 
           item.Code.toLowerCase() === code.toLowerCase() &&
- 
           item.ID !== this.repairForm.get('ID')?.value
- 
         );
- 
-       
- 
         if (existingCode) {
- 
           this.repairForm.get('Code')?.setErrors({ duplicate: true });
         } else {
- 
           this.repairForm.get('Code')?.setErrors(null);
         }
- 
       },
- 
       error: (error) => {
- 
         console.error('Error checking code:', error);
- 
       }
- 
     });
- 
   }
  
  
@@ -183,13 +163,13 @@ export class CodeCostComponent {
     }
  
     onCancel(): void {
-      this.repairForm.reset({ IsActive: true});
+      this.repairForm.reset({ Active: true});
       this.router.navigate(['masters/repair-material']);
     }
  
   onReset(): void {
     this.repairForm.reset({
-      IsActive: true, // Default value for radio
+      Active: true, 
     });
   }
 }

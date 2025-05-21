@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MastersService } from '../../../services/masters.service';
 import { CommonModule } from '@angular/common';
 
@@ -18,6 +18,7 @@ export class ViewGastoolComponent {
 
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
+  router = inject(Router);
 
 
   ngOnInit(): void {
@@ -35,6 +36,10 @@ export class ViewGastoolComponent {
         console.error('Error fetching gas tool data:', error);
       }
     );
+    }
+
+    editGasTool(){
+      this.router.navigate(['masters/gas-tools/add-component'], { queryParams: { id: this.gasToolId } });
     }
   }
 

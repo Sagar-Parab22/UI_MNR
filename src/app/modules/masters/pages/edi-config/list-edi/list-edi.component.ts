@@ -39,6 +39,7 @@ export class ListEdiComponent implements OnInit {
   ngOnInit(): void {
     this.initializeForm();
     this.masterService.getOperatorList('4'); // load operators
+    
   }
 
   private initializeForm(): void {

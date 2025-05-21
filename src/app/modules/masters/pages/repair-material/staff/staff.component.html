@@ -92,12 +92,12 @@
 
         <!-- Footer Buttons -->
         <div class="flex justify-between mt-4">
-          <button type="button" class="btn-cancel" (click)="onReset()" >
-            Reset
+          <button type="button" class="btn-cancel" (click)="onCancel()"*ngIf="operationType=='Edit'" >
+            Back
           </button>
           <div class="flex gap-2">
-          <button type="button" class="btn-cancel" (click)="onCancel()" *ngIf="operationType=='Edit'" >
-            Cancel
+          <button type="button" class="btn-cancel" (click)="onReset()"  >
+            Clear
           </button>
           <button
             type="button"

@@ -75,6 +75,7 @@ export class SortableTableComponent<T> implements OnChanges {
   private _searchTerm: string = "";
 
   @Input() set searchTerm(value: string) {
+    debugger;
     this._searchTerm = value?.trim().toLowerCase() ?? "";
 
     if (!this._searchTerm) {

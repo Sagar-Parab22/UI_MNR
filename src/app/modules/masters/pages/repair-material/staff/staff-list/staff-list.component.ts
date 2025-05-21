@@ -80,10 +80,9 @@ export class StaffListComponent {
     });
   }
 
-  
   handleLinkClick(row: any): void {
     this.router.navigate(['masters/repair-material/staff/view'], {
-      queryParams: { id: row.id }
+      queryParams: { id: row.Id }
     });
   }
 
