@@ -25,9 +25,8 @@ import { SharedDataService } from '../../../../../shared/service/shared-data.ser
     NzIconModule,
     CommonModule,
     ReactiveFormsModule,
-    SortIconComponent,
-    SortableTableComponent,
-  ],
+    SortableTableComponent
+],
   templateUrl: './list-contract.component.html',
   styleUrl: './list-contract.component.css',
 })
