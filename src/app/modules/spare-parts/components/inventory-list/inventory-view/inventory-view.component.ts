@@ -48,6 +48,10 @@ export class InventoryViewComponent {
     });
   }
 
+  editInventory(){
+    this.router.navigate(['spares/inventory/add'], { queryParams: { id: this.inventoryID } });
+  }
+
   onReset(){
     this.router.navigate(['/spares/inventory']);
   }
