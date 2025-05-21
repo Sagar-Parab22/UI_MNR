@@ -11,7 +11,6 @@ import {
 import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { Observable } from 'rxjs';
-import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 import { TableColumnSort } from '../../../models/table-col-sort';
 import { MastersService } from '../../../services/masters.service';
@@ -45,8 +44,6 @@ export class ListContractComponent {
   fb: FormBuilder = inject(FormBuilder);
 
   constructor(private route: Router) {}
-
-  
 
   ngOnInit(): void {
     // Initialize the form with default values and validations

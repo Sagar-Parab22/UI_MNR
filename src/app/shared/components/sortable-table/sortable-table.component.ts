@@ -77,12 +77,9 @@ export class SortableTableComponent<T> implements OnChanges {
   @Input() set searchTerm(value: string) {
     this._searchTerm = value?.trim().toLowerCase() ?? "";
 
-    debugger
-    // Skip search logic if input is empty
     if (!this._searchTerm) {
       return;
     }
-    debugger;
     this._searchTerm = value?.toLowerCase() ?? "";
     this.updateView(); // Trigger filtering and refresh
   }
@@ -132,7 +129,6 @@ export class SortableTableComponent<T> implements OnChanges {
   }
 
   updateView(): void {
-    debugger
     let filtered = this.rawData;
 
     if (this.searchTerm.trim()) {
