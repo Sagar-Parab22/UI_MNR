@@ -75,6 +75,7 @@ export class InventoryListComponent implements OnInit {
   }
 
   private loadSpareParts(): void {
+    debugger
     this.sparePartsList$ = this.sparesService.getSpareParts().pipe(
       map(spares => spares.map(spare => ({
         ...spare,
