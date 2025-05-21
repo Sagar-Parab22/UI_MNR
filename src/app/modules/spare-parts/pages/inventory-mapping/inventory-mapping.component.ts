@@ -6,12 +6,14 @@ import { SparesService } from "../../services/spares.service";
 import { LogClass } from "../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { SharedDataService } from "../../../../shared/service/shared-data.service";
+import { RecordsPerPageComponent } from "../../../../shared/components/records-per-page/records-per-page.component";
+import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
 
 @LogClass()
 @Component({
   selector: "app-inventory-mapping",
   standalone: true,
-  imports: [CommonModule, NzIconModule],
+  imports: [CommonModule, NzIconModule, RecordsPerPageComponent, PaginationComponent],
   templateUrl: "./inventory-mapping.component.html",
   styleUrl: "./inventory-mapping.component.css",
 })
@@ -27,6 +29,9 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   childMappings: { [StockPartCode: string]: any[] } = {};
   successMessage: string | null = null;
   sharedService = inject(SharedDataService);
+  pageSize = 10;         
+  currentPage = 1; 
+  pagedRows: any[] = [];
 
 
 
@@ -50,12 +55,30 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
     });
   }
 
+  onPageChanged(page: number): void {
+    this.currentPage = page;
+    this.updatePagedRows();
+  }
+  
+  onPageSizeChanged(size: number): void {
+    this.pageSize = size;
+    this.currentPage = 1;
+    this.updatePagedRows();
+  }
+
   loadInventoryMappings(): void {
     this.sparesService.getInventoryMappingList().subscribe({
       next: (data) => {
         this.tableData = data;
+        this.updatePagedRows();  // ➕ slice based on current page
       },
     });
+  }
+
+  updatePagedRows(): void {
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.pagedRows = this.tableData.slice(startIndex, endIndex);
   }
 
   toggleRow(index: number): void {

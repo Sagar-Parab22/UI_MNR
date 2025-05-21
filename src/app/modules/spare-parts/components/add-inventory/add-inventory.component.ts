@@ -262,8 +262,12 @@ export class AddInventoryComponent implements OnInit {
       }
     });
   }
-
+  
   cancel() {
+    this.inventoryForm.reset();
+  }
+
+  onReset() {
     this.router.navigate(['/spares/inventory']);
   }
 }

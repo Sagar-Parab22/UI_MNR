@@ -118,8 +118,12 @@
       </div>
 
       <!-- Footer Buttons -->
-      <div class="flex justify-end mt-4">
-        <button type="button" class="btn-cancel mr-2" (click)="cancel()">Cancel</button>
+      <div class="flex justify-between mt-4">
+        <button type="button" class="btn-cancel" (click)="onReset()">
+          Back
+        </button>
+        <div class="flex gap-2">
+        <button type="button" class="btn-cancel mr-2" (click)="cancel()">Clear</button>
         <button (click)="submit()"
           type="submit"
           class="btn-add"
@@ -128,6 +132,7 @@
           {{ isEditMode ? 'Update' : 'Add' }}
         </button>
       </div>
+      </div>  
     </div>
   </div>
 </form>

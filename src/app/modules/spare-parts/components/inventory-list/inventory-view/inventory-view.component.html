@@ -13,8 +13,7 @@
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ partDetails?.PartNo }}</h2>
-      <a 
-        class="text-700-title text-text-blue underline">
+      <a class="text-700-title text-text-blue underline">
         Edit
       </a>
     </div>
@@ -83,4 +82,9 @@
   </div>
 
   <app-vendor-list></app-vendor-list>
+  <div class="py-2">
+    <button type="button" class="btn-cancel" (click)="onReset()">
+      Back
+    </button>
+  </div>
 </div>

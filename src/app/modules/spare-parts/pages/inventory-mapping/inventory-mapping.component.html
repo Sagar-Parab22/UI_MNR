@@ -50,7 +50,7 @@
   <div
     class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
   >
-    <div class="flex items-center gap-2">
+    <!-- <div class="flex items-center gap-2">
       <label class="text-400 mb-0">Show</label>
       <select
         formControlName="recordsPerPage"
@@ -61,10 +61,10 @@
         <option [value]="50">50</option>
       </select>
       <span class="text-400 mb-0">Records per page</span>
-    </div>
+    </div> -->
 
     <!-- Settings Icon -->
-    <div>
+    <!-- <div>
       <button class="hover:bg-gray-100 p-1 rounded" type="button">
         <nz-icon
           nzType="setting"
@@ -72,7 +72,13 @@
           class="setting-icon"
         ></nz-icon>
       </button>
-    </div>
+    </div> -->
+  
+    <app-records-per-page
+  [totalRecords]="tableData.length"
+  (pageSizeChange)="onPageSizeChanged($event)"
+></app-records-per-page>
+  
   </div>
 
   <!-- Main Table -->
@@ -92,7 +98,7 @@
         </tr>
       </thead>
       <tbody>
-        <ng-container *ngFor="let row of tableData; let i = index">
+        <ng-container *ngFor="let row of pagedRows; let i = index">
           <tr class="border border-border-grey text-center">
             <td class="px-2 py-2 cursor-pointer" (click)="toggleRow(i)">
               <div class="flex items-center justify-center">
@@ -106,7 +112,7 @@
                 </span>
               </div>
             </td>
-            <td class="px-2 py-2 text-text-blue text-left">{{ row.Code }}</td>
+            <td class="px-2 py-2 text-left">{{ row.Code }}</td>
             <!-- <td class="px-2 py-2">{{ row.StockID }}</td> -->
             <td class="px-2 py-2">{{ row.MFgCode }}</td>
             <td class="px-2 py-2">{{ row.PartNo }}</td>
@@ -153,6 +159,11 @@
       </tbody>
     </table>
   </div>
-
+  <app-pagination
+  [total]="tableData.length"
+  [pageSize]="pageSize"
+  [currentPage]="currentPage"
+  (pageChange)="onPageChanged($event)"
+></app-pagination>
   <!-- <app-pagination></app-pagination> -->
 </div>

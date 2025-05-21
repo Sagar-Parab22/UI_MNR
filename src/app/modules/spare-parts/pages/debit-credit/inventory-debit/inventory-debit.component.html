@@ -34,7 +34,7 @@
   <div
     class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
   >
-    <div class="flex items-center gap-2">
+    <!-- <div class="flex items-center gap-2">
       <label class="text-400 mb-0">Show</label>
       <select class="border border-border-grey px-2 py-1 text-400 mb-0">
         <option>10</option>
@@ -42,8 +42,19 @@
         <option>20</option>
       </select>
       <span class="text-400 mb-0">Records per page</span>
-    </div>
-    <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
+    </div> -->
+
+    <app-records-per-page
+  [totalRecords]="rows.length"
+  (pageSizeChange)="onPageSizeChanged($event)"
+></app-records-per-page>
+    
+    <!-- <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" /> -->
+  </div>
+
+  <div *ngIf="successMessage" class="add relative flex items-center justify-between">
+    <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
+    <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
   </div>
 
   <!-- Responsive Table -->
@@ -70,7 +81,7 @@
       </thead>
       <tbody>
         <tr
-          *ngFor="let row of rows; let i = index"
+        *ngFor="let row of pagedRows; let i = index"
           class="border border-border-grey text-center"
         >
         <td class="px-2 py-2">
@@ -153,5 +164,12 @@
         </tr>
       </tbody>
     </table>
+
+    <app-pagination
+  [total]="rows.length"
+  [pageSize]="pageSize"
+  [currentPage]="currentPage"
+  (pageChange)="onPageChanged($event)"
+></app-pagination>
   </div>
 <!-- </div> -->

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SparesService } from '../../../services/spares.service';
 import { VendorListComponent } from "../../vendor-list/vendor-list.component";
 
@@ -18,7 +18,7 @@ export class InventoryViewComponent {
   inventoryID: number;
 
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private router:Router) {}
 
   // ngOnInit(): void {
   //   this.partNo = this.route.snapshot.paramMap.get('partNo');
@@ -46,5 +46,9 @@ export class InventoryViewComponent {
         }
       );
 
+  }
+
+  onReset(){
+    this.router.navigate(['/spares/inventory']);
   }
 }
