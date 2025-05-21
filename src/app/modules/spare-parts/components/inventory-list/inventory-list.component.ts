@@ -1,11 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, Input, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { InventoryThumbComponent } from '../inventory-thumb/inventory-thumb.component';
 import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
 import { Router } from '@angular/router';
-import { MastersService } from '../../../masters/services/masters.service';
 import { SparesService } from '../../services/spares.service';
 import { Observable, map } from 'rxjs';
 import { TableColumnSort } from '../../models/table-col-sort';
@@ -36,7 +35,8 @@ interface SparePart {
     NzIconModule,
     InventoryThumbComponent,
     PaginationComponent,
-    SortableTableComponent
+    SortableTableComponent,
+    ReactiveFormsModule
   ],
   templateUrl: './inventory-list.component.html',
   styleUrl: './inventory-list.component.css',
@@ -44,6 +44,8 @@ interface SparePart {
 export class InventoryListComponent implements OnInit {
   tableViewEnabled: boolean = false;
   isTableView = true;
+  filterForm: FormGroup;
+  
   @Input() partNo: string;
   spareParts: SparePart[] = [];
   loading: boolean = false;
@@ -58,12 +60,17 @@ export class InventoryListComponent implements OnInit {
   deleteMessage: string | null = null;
   pendingDeleteCode: string | null = null;
   pendingDeleteId: number | null = null;
+    fb: FormBuilder = inject(FormBuilder);
+
 
   private readonly sparesService = inject(SparesService);
   private readonly router = inject(Router);
 
   ngOnInit(): void {
     this.loadSpareParts();
+    this.filterForm = this.fb.group({
+      search: [''],
+    });
 
   }
 

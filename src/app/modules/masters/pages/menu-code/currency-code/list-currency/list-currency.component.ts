@@ -9,6 +9,7 @@ import { PaginationComponent } from '../../../../../../shared/components/paginat
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-list-currency',
@@ -19,6 +20,7 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
     SortIconComponent,
     SortableTableComponent,
     PaginationComponent,
+    ReactiveFormsModule
   ],
   templateUrl: './list-currency.component.html',
   styleUrl: './list-currency.component.css',
@@ -33,10 +35,11 @@ export class ListCurrencyComponent {
   pendingDeleteId: string | number | null = null;
   pendingDeleteRow: any = null;
   deleteMessage: string | null = null;
-
+  searchForm: FormGroup;
   columns: TableColumnSort[] = LIST_CURRENCY_COLUMNS;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  fb: FormBuilder = inject(FormBuilder);
 
   constructor() {}
 
@@ -44,6 +47,10 @@ export class ListCurrencyComponent {
     
     this.sharedService.refresh$.subscribe(() => {
       this.getCurrency();
+    });
+
+    this.searchForm = this.fb.group({
+      search: [''],
     });
 
     this.sharedService.successMessage$.subscribe(message => {

@@ -1,4 +1,5 @@
 <!-- View Toggle & Action Buttons -->
+ <form [formGroup]="filterForm">
 <div class="flex flex-wrap items-center gap-3 mb-4">
   <div class="flex items-center">
     <span class="text-400-title mr-4 mt-2">Table View</span>
@@ -43,7 +44,7 @@
   *ngIf="!loading && !error"
   class="flex flex-wrap items-center gap-2 p-2 border border-x-0 border-border-grey"
 >
-  <input type="text" placeholder="Search" class="textbox-150 text-400 mb-0" />
+  <input formControlName="search" type="search" placeholder="Search" class="textbox-150 text-400 mb-0" />
   <select class="textbox-150 text-400 mb-0" disabled>
     <option>Vendors</option>
   </select>
@@ -105,9 +106,10 @@
       (editRow)="editPart($event)"
       (deleteRow)="deleteRow($event)"
       (linkClick)="handleLinkClick($event)"
+      [searchTerm]="filterForm.get('search')?.value"
     ></app-sortable-table>
 </div>
-
+</form>
 <!-- Empty State -->
 <!-- <div *ngIf="!loading && !error && spareParts.length === 0" class="text-center py-8">
   <p class="text-gray-500">No spare parts found</p>

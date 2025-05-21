@@ -9,6 +9,7 @@ import { SortIconComponent } from '../../../../../../shared/components/sort-icon
 import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
 import { PaginationComponent } from '../../../../../../shared/components/pagination/pagination.component';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-list-country',
@@ -19,12 +20,14 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
     SortIconComponent,
     SortableTableComponent,
     PaginationComponent,
+    ReactiveFormsModule
   ],
   templateUrl: './list-country.component.html',
   styleUrl: './list-country.component.css',
 })
 export class ListCountryComponent {
   countryData$ = new Observable<any>();
+  searchForm: FormGroup;
 
   canDeleteRow = true;
   successMessage: string | null = null;
@@ -36,6 +39,7 @@ export class ListCountryComponent {
   columns: TableColumnSort[] = LIST_COUNTRY_COLUMNS;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  fb: FormBuilder = inject(FormBuilder);
 
   constructor() {}
 
@@ -43,6 +47,11 @@ export class ListCountryComponent {
     this.sharedService.refresh$.subscribe(() => {
       this.getCountry();
     });
+
+    this.searchForm = this.fb.group({
+      search: [''],
+    });
+
 
     this.sharedService.successMessage$.subscribe(message => {
       this.successMessage = message;

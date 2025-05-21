@@ -1,3 +1,5 @@
+  <form [formGroup]="searchForm">
+
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div
@@ -6,10 +8,10 @@
     <div class="text-700-title py-2">Component Code List</div>
   </div>
   <!-- Filter Section -->
-  <form [formGroup]="searchForm">
     <!-- Filter Section -->
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <input
+      formControlName="search"
         type="search"
         placeholder="Search"
         class="textbox-180 w-[200px] text-400 mb-0"
@@ -50,7 +52,6 @@
         </button>
       </div>
     </div> -->
-  </form>
 
   <!-- Table Controls -->
   <div class="overflow-x-auto">
@@ -132,6 +133,9 @@
       (editRow)="editRow($event)"
       (deleteRow)="deleteRow($event)"
       (linkClick)="handleLinkClick($event)"
+      [searchTerm]="searchForm.get('search')?.value"
     ></app-sortable-table>
   </div>
 </div>
+  </form>
+

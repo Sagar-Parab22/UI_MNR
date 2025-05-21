@@ -11,6 +11,7 @@ import { LIST_CITY_COLUMNS } from '../../../../table-configs/list-city.columns';
 import { PaginationComponent } from '../../../../../../shared/components/pagination/pagination.component';
 import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-list-city',
@@ -21,16 +22,18 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
     SortIconComponent,
     SortableTableComponent,
     PaginationComponent,
+    ReactiveFormsModule
   ],
   templateUrl: './list-city.component.html',
   styleUrl: './list-city.component.css',
 })
 export class ListCityComponent {
   cityData$ = new Observable<any>();
+  searchForm : FormGroup;
 
   canEditRow = true;
   canDeleteRow = true;
-
+fb: FormBuilder = inject(FormBuilder);
 
   columns: TableColumnSort[] = LIST_CITY_COLUMNS;
   masterService = inject(MastersService);
@@ -56,6 +59,10 @@ export class ListCityComponent {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
     });
+    this.searchForm = this.fb.group({
+      search : ['']
+    }
+    )
   }
 
   promptDelete(row: any): void {

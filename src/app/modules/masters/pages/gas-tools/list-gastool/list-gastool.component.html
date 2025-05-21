@@ -1,3 +1,5 @@
+  <form [formGroup]="filterForm">
+
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div class="flex items-center justify-between border-b border-border-grey mb-2">
@@ -5,7 +7,6 @@
   </div>
 
   <!-- Filter Section (Reactive Form) -->
-  <form [formGroup]="filterForm">
     <div class="flex flex-wrap items-center gap-4 mb-2">
       <!-- Search Input -->
       <input formControlName="search" type="search" placeholder="Search" class="textbox-180 w-[200px] text-400 mb-0" />
@@ -38,7 +39,6 @@
         </select>
       </div> -->
     </div>
-  </form>
   <!-- Table Controls -->
 
   <!-- Table -->
@@ -108,7 +108,8 @@
     </div>
     <app-sortable-table [data$]="gasToolsData$" [columns]="columns" [canEdit]="rowActions.showEdit"
       [canDelete]="rowActions.showDelete" (editRow)="editRow($event)" (deleteRow)="deleteRow($event)"
-      (linkClick)="handleLinkClick($event)"></app-sortable-table>
+      (linkClick)="handleLinkClick($event)" [searchTerm]="filterForm.get('search')?.value"></app-sortable-table>
 
   </div>
 </div>
+  </form>

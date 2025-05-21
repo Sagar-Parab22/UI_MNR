@@ -1,3 +1,4 @@
+<form [formGroup]="searchForm">
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
@@ -5,7 +6,7 @@
   </div>
   <!-- Filter Section -->
   <div class="flex flex-wrap items-center gap-4 mb-4">
-    <input type="search" placeholder="Search" class="textbox-180 w-[200px] text-400 mb-0" />
+    <input type="search" formControlName ="search" placeholder="Search" class="textbox-180 w-[200px] text-400 mb-0" />
   </div>
 
   <!-- <div
@@ -89,6 +90,7 @@
     </div>
 
     <app-sortable-table [data$]="currencyData$" [columns]="columns" [canDelete]="canDeleteRow"
-      (deleteRow)="deleteRow($event)"></app-sortable-table>
+      (deleteRow)="deleteRow($event)" [searchTerm]="searchForm.get('search')?.value"></app-sortable-table>
   </div>
 </div>
+</form>
