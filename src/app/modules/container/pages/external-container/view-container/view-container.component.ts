@@ -81,7 +81,16 @@ export class ViewContainerComponent
   sendData() {
     const data: SharedDataType = {
       OperatorID: this.containerData?.OperatorId,
-      EstimationID: Number(this.containerID) ?? 0 ,
+      EstimationID: Number(this.containerID) ?? 0,
+      EstimationNo: this.containerData?.EstimationNo || '',
+      EstimateDoneBy: this.containerData?.EstimateDoneBy || '',
+      CSCPlateNo: this.containerData?.CSCPlateNo || '',
+      ManfMonthYr: this.containerData?.ManfMonthYr || '',
+      ContPayLoad: this.containerData?.ContPayLoad || 0,
+      ContTareWt: this.containerData?.ContTareWt || 0,
+      ACEPNo: this.containerData?.ACEPNo || '',
+      MfgId: this.containerData?.MfgId || '',
+      MFgName: this.containerData?.MFgName || ''
     };
     this.sharedService?.setData(data);
   }

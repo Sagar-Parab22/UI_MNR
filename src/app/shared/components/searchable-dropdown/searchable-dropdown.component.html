@@ -1,0 +1,37 @@
+<div class="dropdown-container" [class.disabled]="disabled">
+  <div class="dropdown-header" (click)="toggleDropdown()" (keydown)="onKeyDown($event)" tabindex="0">
+    <div class="dropdown-input">
+      <input 
+        *ngIf="isOpen"
+        type="text" 
+        [(ngModel)]="searchText"
+        (input)="onSearch($event)"
+        [placeholder]="placeholder"
+        class="search-input"
+        (click)="$event.stopPropagation()"
+      />
+      <div *ngIf="!isOpen" class="selected-value">
+        {{ getDisplayValue() }}
+      </div>
+    </div>
+    <div class="dropdown-actions">
+      <button *ngIf="selectedItem" class="clear-button" (click)="clearSelection(); $event.stopPropagation()">×</button>
+      <span class="dropdown-arrow" [class.open]="isOpen">▼</span>
+    </div>
+  </div>
+  
+  <div class="dropdown-list" *ngIf="isOpen">
+    <div 
+      *ngFor="let item of filteredItems; let i = index" 
+      class="dropdown-item"
+      (click)="selectItem(item)"
+      [class.selected]="item[valueField] === selectedItem?.[valueField]"
+      [class.focused]="i === focusedIndex"
+    >
+      {{ item[labelField] }}
+    </div>
+    <div *ngIf="filteredItems.length === 0" class="no-results">
+      No results found
+    </div>
+  </div>
+</div> 

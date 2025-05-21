@@ -1,4 +1,4 @@
-<div class="border border-border-grey overflow-hidden">
+<div class="border border-border-grey overflow-hidden" *ngIf="showVendors">
   <h3 class="text-700-title p-2">Added Vendors</h3>
 
   <table class="w-full table-auto text-400 border-t border-border-grey">
@@ -14,9 +14,8 @@
         <th class="px-2 py-2">Action</th>
       </tr>
     </thead>
-    <tbody>       
-      <!-- Changed from partDetails to vendorForms to match the input property -->
-      <tr *ngFor="let vendor of partDetails" class="border-t border-border-grey">
+    <tbody>
+      <tr *ngFor="let vendor of vendorForms" class="border-t border-border-grey">
         <td class="px-3 py-2">{{ vendor.Vendor }}</td>
         <td class="px-3 py-2">{{ vendor.ManufacturerName }}</td>
         <td class="px-3 py-2">{{ vendor.ManufacturerPartNo }}</td>
@@ -37,4 +36,48 @@
       </tr>
     </tbody>
   </table>
+</div>
+
+
+<div *ngIf="!showVendors">
+  <div class="border border-border-grey overflow-hidden">
+    <h3 class="text-700-title p-2">Added Vendors</h3>
+  
+    <table class="w-full table-auto text-400 border-t border-border-grey">
+      <thead>
+        <tr class="bg-bg-purple text-white text-center">
+          <th class="px-2 py-2 border-r border-white">Vendor</th>
+          <th class="px-2 py-2 border-r border-white">Manufacturer Name</th>
+          <th class="px-2 py-2 border-r border-white">Manufacturer Part No</th>
+          <th class="px-2 py-2 border-r border-white">Opening Quantity</th>
+          <th class="px-2 py-2 border-r border-white">Stock in Quantity</th>
+          <th class="px-2 py-2 border-r border-white">Buying Price</th>
+          <th class="px-2 py-2 border-r border-white">Currency</th>
+        <!-- <th class="px-2 py-2">Action</th> -->
+
+        </tr>
+      </thead>
+      <tbody>       
+        <tr *ngFor="let vendor of partDetails" class="border-t border-border-grey">
+          <td class="px-3 py-2">{{ vendor.Vendor }}</td>
+          <td class="px-3 py-2">{{ vendor.ManufacturerName }}</td>
+          <td class="px-3 py-2">{{ vendor.ManufacturerPartNo }}</td>
+          <td class="px-3 py-2">{{ vendor.OpeningQuantity }}</td>
+          <td class="px-3 py-2">{{ vendor.StockInQuantity }}</td>
+          <td class="px-3 py-2">{{ vendor.Price }}</td>
+          <td class="px-3 py-2">{{ vendor.CurrencyCode }}</td>
+          <!-- <td class="px-2 py-2 text-center align-middle">
+            <div class="flex justify-center items-center gap-2">
+              <button (click)="deleteVendor(vendor.id)" class="p-1" type="button">
+                <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
+              </button>
+              <button (click)="editVendor(vendor)" class="p-1" type="button">
+                <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue"></nz-icon>
+              </button>
+            </div>
+          </td> -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>

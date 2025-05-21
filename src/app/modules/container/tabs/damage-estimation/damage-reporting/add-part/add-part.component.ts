@@ -7,12 +7,19 @@ import { AddPartService } from "../service/Add-Part.service";
 import { PartCodeService } from "../service/Estimation-DataShare.service";
 import { MaxQtyData, PartNumberUOMData, PartTypeData } from "../damage-reporting.interface";
 import { CommonModule, NgFor } from "@angular/common";
+import { catchError, finalize } from 'rxjs/operators';
+import { SearchableDropdownComponent } from "../../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 
 @LogClass()
 @Component({
   selector: "app-add-part",
   standalone: true,
-  imports: [NzIconModule, NgFor,CommonModule],
+  imports: [
+    NzIconModule, 
+    NgFor, 
+    CommonModule,
+    SearchableDropdownComponent
+  ],
   templateUrl: "./add-part.component.html",
   styleUrl: "./add-part.component.css",
 })
@@ -26,13 +33,14 @@ export class AddPartComponent
 {
   @Input() partIndex!: number;
   private destroy$ = new Subject<void>();
-  PartCodeList: PartTypeData[];
+  PartCodeList: PartTypeData[] = [];
   receivedData: any;
-  MaxQty : MaxQtyData[];
-  PartNumberUOMList: PartNumberUOMData[];
-  maxQty : number = 0;
-  isMaxQtyDisabled : boolean = true
-
+  MaxQty: MaxQtyData[] = [];
+  PartNumberUOMList: PartNumberUOMData[] = [];
+  maxQty: number = 0;
+  isMaxQtyDisabled: boolean = true;
+  isLoading: boolean = false;
+  errorMessage: string = '';
 
   constructor(
     public inject: Injector,
@@ -54,10 +62,14 @@ export class AddPartComponent
       .subscribe({
         next: (data) => {
           this.receivedData = data;
+          // Refresh part code list when shared data changes
+          if (data) {
+            this.getPartCode();
+          }
         },
         error: (error) => {
           this.logger?.error(
-            "Error Occured",
+            "Error Occurred",
             error,
             this.constructor.name,
             "getSharedData"
@@ -67,6 +79,11 @@ export class AddPartComponent
   }
 
   getPartCode() {
+    if (!this.receivedData?.OperatorId) {
+      this.PartCodeList = [];
+      return;
+    }
+
     let siteID: number = 4;
     let MfgID: string = "";
     let OperatorID: number = this.receivedData?.OperatorId;
@@ -88,15 +105,16 @@ export class AddPartComponent
             };
           });
 
-          this.PartCodeList = result;
+          this.PartCodeList = result || [];
         },
         error: (error) => {
           this.logger?.error(
-            "Error Occured",
+            "Error Occurred",
             error,
             this.constructor.name,
             "getPartCode"
           );
+          this.PartCodeList = [];
         },
       });
   }
@@ -107,48 +125,66 @@ export class AddPartComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any) => {
-          this.PartNumberUOMList = data;
+          this.PartNumberUOMList = data || [];
         },
         error: (error) => {
           this.logger?.error(
-            "Error Occured",
+            "Error Occurred",
             error,
             this.constructor.name,
             "getPartUOM"
           );
+          this.PartNumberUOMList = [];
         },
       });
   }
 
-  GetMaxQty(event : Event){
-    debugger
-    const selectedValue = (event.target as HTMLSelectElement).value;
-    const partDtlId : number = Number(selectedValue);
+  GetMaxQty(selectedItem: any) {
+    this.isLoading = true;
+    this.errorMessage = '';
+    const partDtlId: number = selectedItem?.partId;
+
+    if (!partDtlId) {
+      this.isLoading = false;
+      this.maxQty = 0;
+      this.isMaxQtyDisabled = true;
+      return;
+    }
 
     this.addPartService
       .getMaxQty(partDtlId)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.MaxQty = data;
-          if (data && data.length > 0) {
-            debugger
-            const firstItem = this.MaxQty[0];
-            this.maxQty = firstItem.MaxQty;
-          } 
-        },
-        error: (error) => {
+      .pipe(
+        takeUntil(this.destroy$),
+        catchError(error => {
+          this.errorMessage = 'Failed to load maximum quantity. Please try again.';
           this.logger?.error(
-            "Error Occured",
+            "Error Occurred",
             error,
             this.constructor.name,
             "GetMaxQty"
           );
-        },
+          this.maxQty = 0;
+          this.isMaxQtyDisabled = true;
+          throw error;
+        }),
+        finalize(() => {
+          this.isLoading = false;
+        })
+      )
+      .subscribe({
+        next: (data: any) => {
+          this.MaxQty = data || [];
+          if (data && data.length > 0) {
+            const firstItem = this.MaxQty[0];
+            this.maxQty = firstItem.MaxQty;
+            this.isMaxQtyDisabled = false;
+          } else {
+            this.maxQty = 0;
+            this.isMaxQtyDisabled = true;
+          }
+        }
       });
   }
-
-
 
   ngOnDestroy(): void {
     this.destroy$.next();
