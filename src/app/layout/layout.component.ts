@@ -35,7 +35,7 @@ export class LayoutComponent {
     { label: 'Container', route: '/container', key: 'container' },
     { label: 'Masters', route: '/masters', key: 'masters' },
     { label: 'Spare Parts', route: '/spares', key: 'spares' },
-    { label: 'Reports', route: '/reports', key: 'reports' },
+    // { label: 'Reports', route: '/reports', key: 'reports' },
   ];
 
   containerTabs: TabLink[] = [

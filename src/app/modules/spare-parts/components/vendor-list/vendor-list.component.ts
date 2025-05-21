@@ -25,15 +25,26 @@ export class VendorListComponent implements OnInit, OnChanges {
   readonly sparesService = inject(SparesService);
   partNo: string | null = null;
   partDetails: any;
-  inventoryID: number;
-
+  inventoryID: number = 0;
+  showVendors: boolean = false;
   constructor(private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      this.inventoryID = +params['id'];
-      if (this.inventoryID) {
-        this.fetchPartDetails();
+      const id = params['id'];
+      this.inventoryID = id ? +id : 0;
+      
+      // Check if inventoryID is valid number
+      if (!isNaN(this.inventoryID)) {
+        if (this.inventoryID === 0) {
+          this.showVendors = true;
+        } else {
+          this.showVendors = false;
+          this.fetchPartDetails();
+        }
+      } else {
+        this.inventoryID = 0;
+        this.showVendors = true;
       }
     });
   }
@@ -70,12 +81,20 @@ export class VendorListComponent implements OnInit, OnChanges {
   // Method to handle delete with proper event emission
   deleteVendor(id: number): void {
     if (confirm('Are you sure you want to delete this vendor?')) {
-      this.sparesService.deleteVendor(id);
-      
-      // Update local array and emit to parent
-      const updatedVendors = this.vendorForms.filter(v => v.id !== id);
-      this.vendorForms = [...updatedVendors];
-      this.vendorsUpdated.emit(this.vendorForms);
+      this.sparesService.deleteVendor(id).subscribe({
+        next: () => {
+          // Update local array and emit to parent
+          const updatedVendors = this.vendorForms.filter(v => v.id !== id);
+          this.vendorForms = [...updatedVendors];
+          this.vendorsUpdated.emit(this.vendorForms);
+        },
+        error: (error) => {
+          console.error('Error deleting vendor:', error);
+        }
+      });
     }
   }
+
+
+
 }

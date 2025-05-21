@@ -3,3 +3,61 @@
   height: auto;
   max-height: 150px; /* adjust if needed */
 }
+
+/* ng-select styles */
+.ng-select {
+  width: 180px;
+  height: 25px;
+}
+
+.ng-select .ng-select-container {
+  border-radius: 3px;
+  border: 1px solid #d1d5db;
+  padding: 2px 10px;
+  height: 25px;
+  min-height: 25px;
+}
+
+.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  border-color: #009CB1;
+  box-shadow: 0 0 0 2px rgba(0, 156, 177, 0.2);
+}
+
+.ng-select .ng-dropdown-panel {
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  background-color: white;
+}
+
+.ng-select .ng-dropdown-panel .ng-dropdown-panel-items {
+  max-height: 200px;
+}
+
+.ng-select .ng-dropdown-panel .ng-option {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.ng-select .ng-dropdown-panel .ng-option.ng-option-selected {
+  background-color: #009CB1;
+  color: white;
+}
+
+.ng-select .ng-dropdown-panel .ng-option.ng-option-marked {
+  background-color: rgba(0, 156, 177, 0.1);
+}
+
+.ng-select .ng-select-container .ng-value-container {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.ng-select .ng-select-container .ng-value-container .ng-input {
+  height: 20px;
+  padding: 0;
+}
+
+.ng-select .ng-select-container .ng-value-container .ng-input input {
+  height: 20px;
+  font-size: 12px;
+}

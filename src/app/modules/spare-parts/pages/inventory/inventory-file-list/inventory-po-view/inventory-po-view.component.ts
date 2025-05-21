@@ -100,6 +100,9 @@ export class InventoryPoViewComponent {
     });
   }
   
+  back(): void {
+    this.router.navigate(['spares/inventory']);
+  }
   
    
 }

@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SparesService } from '../../../services/spares.service';
-import { VendorListComponent } from "../../vendor-list/vendor-list.component";
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-inventory-view',
   standalone: true,
-  imports: [RouterLink, VendorListComponent],
+  imports: [RouterLink, CommonModule],
   templateUrl: './inventory-view.component.html',
   styleUrl: './inventory-view.component.css',
 })
@@ -20,32 +20,36 @@ export class InventoryViewComponent {
 
   constructor(private route: ActivatedRoute, private router:Router) {}
 
-  // ngOnInit(): void {
-  //   this.partNo = this.route.snapshot.paramMap.get('partNo');
-  //   // Now you can use partNo to fetch the data from service
-  //   console.log('Viewing PartNo:', this.partNo);
-  //   if (this.partNo) {
-  //     this.SparesService.getById(this.partNo).subscribe(part => {
-  //       this.partDetails = part;
-  //     });
-  //   }
-  // }
-
-  ngOnInit(): void {
+   ngOnInit(): void {
     debugger
     this.route.queryParams.subscribe(params => {
       this.inventoryID = params['id'];
     });
-      this.SparesService.getPartById(this.inventoryID).subscribe(
-        (data:any) => {
-          this.partDetails = data[0];
-          console.log('Part details:', this.partDetails);
-        },
-        (error:any) => {
-          console.error('Error fetching part details:', error);
-        }
-      );
+    this.fetchPartDetails();
+  }
 
+  fetchPartDetails(): void {
+    debugger
+    this.SparesService.getPartById(this.inventoryID).subscribe({
+      next: (data: any[]) => {
+        this.partDetails = data;
+        this.partDetails.PartNo = data[0].PartNo;
+        this.partDetails.PartName = data[0].PartName;
+        this.partDetails.PartDescription = data[0].PartDescription;
+        this.partDetails.PartType = data[0].PartType;
+        this.partDetails.PartCategory = data[0].PartCategory;
+        this.partDetails.PartSubCategory = data[0].PartSubCategory;
+        
+        console.log('Fetched part details:', this.partDetails);
+      },
+      error: (err) => {
+        console.error('Error fetching part details:', err);
+      }
+    });
+  }
+
+  editInventory(){
+    this.router.navigate(['spares/inventory/add'], { queryParams: { id: this.inventoryID } });
   }
 
   onReset(){

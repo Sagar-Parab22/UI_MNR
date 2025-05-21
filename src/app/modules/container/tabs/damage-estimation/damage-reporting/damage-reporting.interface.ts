@@ -43,8 +43,17 @@ export interface ComponentCodeType {
 }
 
 export interface SharedDataType {
+  OperatorID: number;
   EstimationID: number;
-  OperatorID: number | undefined;
+  EstimationNo: string;
+  EstimateDoneBy: string;
+  CSCPlateNo: string;
+  ManfMonthYr: string;
+  ContPayLoad: number;
+  ContTareWt: number;
+  ACEPNo: string;
+  MfgId: string;
+  MFgName: string;
 }
 
 export interface RepairItem {

@@ -66,7 +66,7 @@
         <label class="text-400 block">EDI Rule Status</label>
         <select formControlName="Status" class="textbox-180 text-400 block">
           <option>Active</option>
-          <option>Inactive</option>
+          <option>InActive</option>
         </select>
       </div>
     </div>
@@ -140,11 +140,11 @@
   <!-- Footer Buttons -->
   <div class="flex justify-between mt-4">
     <!-- Left Side: Reset -->
-    <button class="btn-cancel" type="button" (click)="reset()">Reset</button>
+    <button class="btn-cancel" type="button" (click)="cancel()">Back</button>
 
     <!-- Right Side: Cancel + Save -->
     <div class="flex gap-2">
-      <button class="btn-cancel" type="button" (click)="cancel()">Cancel</button>
+      <button class="btn-cancel" type="button" (click)="reset()">Clear</button>
       <button class="btn-add" type="submit" (click)="onSubmit()">Save</button>
     </div>
   </div>

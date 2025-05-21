@@ -115,15 +115,12 @@
           (vendorAdded)="onVendorAdded($event)"
           (vendorsUpdated)="onVendorsUpdated($event)"
         ></app-add-vendor>
+        
       </div>
 
       <!-- Footer Buttons -->
-      <div class="flex justify-between mt-4">
-        <button type="button" class="btn-cancel" (click)="onReset()">
-          Back
-        </button>
-        <div class="flex gap-2">
-        <button type="button" class="btn-cancel mr-2" (click)="cancel()">Clear</button>
+      <div class="flex justify-end mt-4">
+        <button type="button" class="btn-cancel mr-2" (click)="cancel()">Cancel</button>
         <button (click)="submit()"
           type="submit"
           class="btn-add"
@@ -132,7 +129,6 @@
           {{ isEditMode ? 'Update' : 'Add' }}
         </button>
       </div>
-      </div>  
     </div>
   </div>
 </form>

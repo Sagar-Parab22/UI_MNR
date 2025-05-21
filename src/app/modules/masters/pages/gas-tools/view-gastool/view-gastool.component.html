@@ -1,7 +1,7 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a routerLink="/masters/gas-tool" class="text-text-blue hover:underline">Gas Tool</a>
+    <a routerLink="/masters/gas-tools" class="text-text-blue hover:underline">Gas Tool</a>
     &gt;&gt;
     <span>{{ gasToolData?.Description }}</span>
   </div>
@@ -12,7 +12,7 @@
   <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ gasToolData?.Description }}</h2>
-      <a [routerLink]="['/masters/gas-tool/edit']" class="text-700-title text-text-blue underline">Edit</a>
+      <a (click)="editGasTool()" class="text-700-title text-text-blue underline">Edit</a>
     </div>
     <p class="text-400">
       Added On - {{ gasToolData?.CrtDate | date:'dd MMM yyyy' }},

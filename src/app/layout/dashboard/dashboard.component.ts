@@ -12,24 +12,24 @@ export class DashboardComponent {
   estimations = [
     {
       label: 'Pending for Approval',
-      count: 5,
+      count: 0,
       color: 'text-[#D41C00]',
     },
     {
       label: 'Rejected (Do Not Repair)',
-      count: 3,
+      count: 0,
       color: 'text-btn-add-bg ',
     },
   ];
 
   repairStatus = [
-    { label: 'Completed', count: 3, color: 'text-blue-600' },
-    { label: 'Pending', count: 5, color: 'text-red-600' },
-    { label: 'In Progress', count: 5, color: 'text-red-600' },
+    { label: 'Completed', count: 0, color: 'text-blue-600' },
+    { label: 'Pending', count: 0, color: 'text-red-600' },
+    { label: 'In Progress', count: 0, color: 'text-red-600' },
   ];
 
   spareParts = {
-    pending: 3,
+    pending: 0,
     link: '/spare-parts-catalogue',
   };
 }

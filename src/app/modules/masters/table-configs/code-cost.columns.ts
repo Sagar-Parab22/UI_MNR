@@ -10,5 +10,5 @@ export const LIST_CODE_COST_COLUMNS: TableColumnSort[] = [
   { field: 'Name', label: 'Repair Material Name', isSortable: true },
   { field: 'Currency', label: 'Currency', isSortable: true },
   { field: 'Costs', label: 'Repair Material Cost', isSortable: true },
-  { field: 'Active', label: 'Status', isSortable: true },
+  { field: 'IsActive', label: 'Status', isSortable: true },
 ];

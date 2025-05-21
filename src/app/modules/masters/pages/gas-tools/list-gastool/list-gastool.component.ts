@@ -152,12 +152,13 @@ export class ListGastoolComponent {
 
 
   getGasTools() {
+    debugger;
     const status = this.filterForm.get('status')?.value;
     this.gasToolsData$ = this.masterService.viewGasTools().pipe(
       map(locations => {
         if (status === 'Active') {
           return locations.filter(loc => loc.IsActive === true);
-        } else if (status === 'Inactive') {
+        } else if (status === 'InActive') {
           return locations.filter(loc => loc.IsActive === false);
         }
         return locations;

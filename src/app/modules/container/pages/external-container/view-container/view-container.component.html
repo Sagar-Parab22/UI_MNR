@@ -42,62 +42,62 @@
     <form class="grid grid-cols-4 gap-4 px-2 mb-2">
       <div>
         <div class="block text-400">Operator Code/Name</div>
-        <div class="text-700">{{containerData.OperatorCodeName}}</div>
+        <div class="text-700">{{ containerData?.OperatorCodeName || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Estimate Type</div>
-        <div class="text-700">{{containerData.EstimateType}}</div>
+        <div class="text-700">{{ containerData?.EstimateType || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Container Number</div>
-        <div class="text-700">{{containerData.ContainerNo}}</div>
+        <div class="text-700">{{ containerData?.ContainerNo || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Container ISO Size/Type</div>
-        <div class="text-700">{{containerData.ISOSzType}}</div>
+        <div class="text-700">{{ containerData?.ISOSzType || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Depot Size/Type</div>
-        <div class="text-700">{{containerData.DepotSzTy}}</div>
+        <div class="text-700">{{ containerData?.DepotSzTy || '-' }}</div>
       </div>
 
       <div>
         <div class="block text-400">OPR Condition Code</div>
-        <div class="text-700">{{containerData.OPRConditionCode}}</div>
+        <div class="text-700">{{ containerData?.OPRConditionCode || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Depot Condition Code</div>
-        <div class="text-700">{{containerData.DepotConditionCode}}</div>
+        <div class="text-700">{{ containerData?.DepotConditionCode || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">EIR Number</div>
-        <div class="text-700">{{containerData.EIRNo}}</div>
+        <div class="text-700">{{ containerData?.EIRNo || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Physical Inflow Date & Time</div>
-        <div class="text-700">{{containerData.PhysicalInFlw}}</div>
+        <div class="text-700">{{ containerData?.PhysicalInFlw || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">CSC Plate Number</div>
-        <div class="text-700">{{containerData.CSCPlateNo}}</div>
+        <div class="text-700">{{ containerData?.CSCPlateNo || '-' }}</div>
       </div>
 
       <div>
         <div class="block text-400">Year of Manufacture</div>
-        <div class="text-700">{{containerData.ManfMonthYr}}</div>
+        <div class="text-700">{{ containerData?.ManfMonthYr || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Container Payload (Kgs)</div>
-        <div class="text-700">{{containerData.ContPayload}}</div>
+        <div class="text-700">{{ containerData?.ContPayload || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Container Tare Weight (kgs) </div>
-        <div class="text-700">{{containerData.ContTareWeight}}</div>
+        <div class="text-700">{{ containerData?.ContTareWeight || '-' }}</div>
       </div>
 
       <div>
         <div class="block text-400">ACEP Number</div>
-        <div class="text-700">{{containerData.ACEPNo}}</div>
+        <div class="text-700">{{ containerData?.ACEPNo || '-' }}</div>
       </div>
       <div>
         <div class="block text-400">Manufacturer</div>
@@ -113,13 +113,13 @@
       </div>
 
       <!-- <div class="col-span-4">
-        <div class="block text-400">Driver’s Contact Number</div>
+        <div class="block text-400">Driver's Contact Number</div>
         <div class="text-700">ABC Transport</div>
       </div> -->
 
       <div>
         <div class="block text-400">Comments </div>
-        <div class="text-700">{{containerData.Comments}}</div>
+        <div class="text-700">{{ containerData?.Comments || '-' }}</div>
       </div>
     </form>
   </div>  

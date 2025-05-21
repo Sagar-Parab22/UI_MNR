@@ -157,7 +157,7 @@ export class ListComponentComponent {
       map((components: ComponentResponse[]) => {
         if (status === 'Active') {
           return components.filter(comp => comp.IsActive);
-        } else if (status === 'Inactive') {
+        } else if (status === 'InActive') {
           return components.filter(comp => !comp.IsActive);
         }
         return components;

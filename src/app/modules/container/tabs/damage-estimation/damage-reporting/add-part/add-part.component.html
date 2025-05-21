@@ -3,12 +3,14 @@
     <!-- Part Number -->
     <div>
       <label class="block text-400">Part Number {{ partIndex + 1}}</label>
-      <select class="textbox-180 text-400" (change)="GetMaxQty($event)">
-        <option>Select</option>
-        <option *ngFor="let part of PartCodeList" [value]="part.partId">
-          {{ part.partNo }}
-        </option>
-      </select>
+      <app-searchable-dropdown
+        [items]="PartCodeList"
+        [labelField]="'partNo'"
+        [valueField]="'partId'"
+        [placeholder]="'Select Part Number'"
+        (selectionChange)="GetMaxQty($event)"
+        class="textbox-180 text-400">
+      </app-searchable-dropdown>
     </div>
 
     <!-- Material Qty and Max Qty -->
@@ -22,21 +24,34 @@
       <!-- Max Qty -->
       <div class="w-[25%]">
         <label class="block text-400">Max Qty</label>
-        <input type="number" class="textbox-150 w-full" value="0" [value]="maxQty"
-        [disabled]="isMaxQtyDisabled"     [ngClass]="{ 'bg-gray-200 text-gray-500': isMaxQtyDisabled }"
-        />
+        <div class="relative">
+          <input 
+            type="number" 
+            [value]="maxQty" 
+            [disabled]="isMaxQtyDisabled || isLoading"
+            class="textbox-150 w-full"
+            [class.opacity-50]="isLoading"
+          />
+          <div *ngIf="isLoading" class="absolute right-2 top-1/2 transform -translate-y-1/2">
+            <div class="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
+          </div>
+          <div *ngIf="errorMessage" class="text-red-500 text-sm mt-1">
+            {{ errorMessage }}
+          </div>
+        </div>
       </div>
     </div>
 
     <!--Part Number UOM -->
     <div>
       <label class="block text-400">Part Number {{ partIndex + 1}} UOM </label>
-      <select class="textbox-180 text-400">
-        <option>Select</option>
-        <option *ngFor="let part of PartNumberUOMList" [value]="part.Id">
-          {{ part.Code }}
-        </option>
-      </select>
+      <app-searchable-dropdown
+        [items]="PartNumberUOMList"
+        [labelField]="'Code'"
+        [valueField]="'Id'"
+        [placeholder]="'Select UOM'"
+        class="textbox-180 text-400">
+      </app-searchable-dropdown>
     </div>
   </div>
 

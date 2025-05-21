@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { AddModeCodeComponent } from "../add-mode-code/add-mode-code.component";
 import { ModeCodeListComponent } from "../mode-code-list/mode-code-list.component";
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MastersService } from '../../../../services/masters.service';
 import { CommonModule } from '@angular/common';
 
@@ -18,6 +18,7 @@ export class ModeCodeSetsViewComponent {
 
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
+  router = inject(Router);
 
 
   ngOnInit(): void {
@@ -35,5 +36,9 @@ export class ModeCodeSetsViewComponent {
         console.error('Error fetching component data:', error);
       }
     );
+    }
+
+    editModeCodeSet(){
+      this.router.navigate(['masters/repair-material/mode-code-sets/add-component'], { queryParams: { id: this.modeCodeSetId } });
     }
   }

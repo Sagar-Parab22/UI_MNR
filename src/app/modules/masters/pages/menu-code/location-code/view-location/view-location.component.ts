@@ -48,7 +48,7 @@ export class ViewLocationComponent {
   }
 
   back() {
-    this.router.navigate(['location/add-location']);
+    this.router.navigate(['masters/menu-code']);
   }
 
   editLocation(){

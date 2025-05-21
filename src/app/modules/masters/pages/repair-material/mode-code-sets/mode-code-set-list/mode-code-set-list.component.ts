@@ -40,6 +40,7 @@ export class ModeCodeSetListComponent {
   pendingDeleteId: string | number | null = null;
   pendingDeleteRow: any = null;
   deleteMessage: string | null = null;
+  
   constructor(private router: Router) {}
 
   ngOnInit(): void {

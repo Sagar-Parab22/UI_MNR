@@ -36,7 +36,9 @@
   </div>
   <!-- Table -->
   <div class="overflow-auto">
-    <app-sortable-table [data$]="ContainerListData$" [columns]="columns"
+    <app-sortable-table 
+    [data$]="ContainerListData$" 
+    [columns]="columns"
       (linkClick)="handleLinkClick($event)"
       [showActions]=false [searchTerm]="searchForm.get('search')?.value"></app-sortable-table>
 

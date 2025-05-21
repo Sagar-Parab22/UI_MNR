@@ -1,0 +1,124 @@
+.dropdown-container {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+}
+
+.dropdown-container.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  min-height: 32px;
+  padding: 0 8px;
+}
+
+.dropdown-header:focus {
+  outline: none;
+  border-color: #009CB1;
+  box-shadow: 0 0 0 2px rgba(0, 156, 177, 0.2);
+}
+
+.dropdown-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-input {
+  width: 100%;
+  border: none;
+  padding: 4px 0;
+  font-size: 14px;
+  outline: none;
+  background: transparent;
+}
+
+.selected-value {
+  padding: 4px 0;
+  font-size: 14px;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.clear-button {
+  background: none;
+  border: none;
+  color: #6B7280;
+  font-size: 18px;
+  padding: 0 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-button:hover {
+  color: #374151;
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  color: #6B7280;
+  transition: transform 0.2s;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  z-index: 1000;
+  margin-top: 4px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.dropdown-item {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #374151;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(0, 156, 177, 0.1);
+}
+
+.dropdown-item.selected {
+  background-color: #009CB1;
+  color: white;
+}
+
+.dropdown-item.focused {
+  background-color: rgba(0, 156, 177, 0.1);
+}
+
+.no-results {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #6B7280;
+  text-align: center;
+} 

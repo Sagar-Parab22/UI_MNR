@@ -82,7 +82,7 @@ fb: FormBuilder = inject(FormBuilder);
         // map(locations => {
         //   if (status === 'Active') {
         //     return locations.filter(loc => loc.IsActive === true);
-        //   } else if (status === 'Inactive') {
+        //   } else if (status === 'InActive') {
         //     return locations.filter(loc => loc.IsActive === false);
         //   }
         //   return locations;

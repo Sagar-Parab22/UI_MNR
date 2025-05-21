@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MastersService } from '../../../../services/masters.service';
 import { CommonModule } from '@angular/common';
 
@@ -18,9 +18,11 @@ export class StaffViewComponent {
 
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
+  router = inject(Router);
 
 
   ngOnInit(): void {
+    debugger
     this.route.queryParams.subscribe(params => {
       this.staffId = params['id'];
     });
@@ -33,5 +35,9 @@ export class StaffViewComponent {
         console.error('Error fetching component data:', error);
       }
     );
+    }
+
+    editStaffView(){
+      this.router.navigate(['masters/repair-material/staff'], { queryParams: { id: this.staffId } });
     }
   }
