@@ -47,6 +47,8 @@ export class ListContractComponent {
 
   constructor(private route: Router) {}
 
+  
+
   ngOnInit(): void {
     // Initialize the form with default values and validations
     this.maerskForm = this.fb.group(
