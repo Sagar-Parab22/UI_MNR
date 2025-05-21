@@ -6,11 +6,14 @@ import { SortIconComponent } from '../../../../../shared/components/sort-icon/so
 import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
 import { SparesService } from '../../../services/spares.service';
 import { Debit } from '../../../models/debit/debit.interface';
+import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
+import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
 
 @Component({
   selector: 'app-inventory-debit',
   standalone: true,
-  imports: [CommonModule, NzIconModule, FormsModule],
+  imports: [CommonModule, NzIconModule, FormsModule, RecordsPerPageComponent,PaginationComponent],
   templateUrl: './inventory-debit.component.html',
   styleUrl: './inventory-debit.component.css',
 })
@@ -18,25 +21,56 @@ export class InventoryDebitComponent implements OnInit{
   rows: any[] = [];
   editingIndex: number | null = null;
   operationType: 'DEBIT';
+  successMessage: string | null = null;   
+  pageSize = 10;         
+  currentPage = 1; 
+  pagedRows: any[] = [];
 
   SparesService = inject(SparesService)  
   // MastersService = inject(MastersService)  
-  constructor(private sparesService: SparesService) {}
+  constructor(private sparesService: SparesService, private sharedService:SharedDataService) {}
   // ngOnInit(): void {
   //   this.SparesService.getCredit1();
   //   this.MastersService.viewComponent()
   // }
 
   ngOnInit(): void {
-    this.loadDebitData();
+    this.sharedService.refresh$.subscribe(() => {
+      this.loadDebitData();
+    });
+    
+    this.sharedService.successMessage$.subscribe(message => {
+      this.successMessage = message;
+  
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
+  }
+
+  onPageChanged(page: number): void {
+    this.currentPage = page;
+    this.updatePagedRows();
+  }
+  
+  onPageSizeChanged(size: number): void {
+    this.pageSize = size;
+    this.currentPage = 1;
+    this.updatePagedRows();
   }
 
   loadDebitData(): void {
-    this.sparesService.getDebitList().subscribe(
-      (data: any[]) => {
-        this.rows = data;
-      },
-    );
+    this.sparesService.getDebitList().subscribe((data: any[]) => {
+      this.rows = data;
+      this.updatePagedRows();  // ➕ slice based on current page
+    });
+  }
+
+  updatePagedRows(): void {
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.pagedRows = this.rows.slice(startIndex, endIndex);
   }
   
   editRow(index: number): void {
@@ -54,7 +88,14 @@ export class InventoryDebitComponent implements OnInit{
     };
   
     this.sparesService.updateDedit(debitBody).subscribe({
-      next: () => this.editingIndex = null,
+      next: () => {
+        updatedRow.ClosingQuantity += debitBody.Quantity;
+        updatedRow.AvailableQuantity += debitBody.Quantity;
+  
+        this.editingIndex = null;
+        this.sharedService.setSuccessMessage('Inventory Debited successfully.');
+
+      },
       error: (err) => console.error('Update failed:', err)
     });
 

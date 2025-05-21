@@ -85,16 +85,17 @@
     <button 
       type="button" 
       class="btn-cancel" 
-      (click)="onReset()"
+      (click)="back()"
       aria-label="Reset form">
-      Reset
+      Back
     </button>
     <div class="flex gap-2">
       <button 
         type="button" 
         class="btn-cancel"
+        (click)="onReset()"
         aria-label="Cancel upload">
-        Cancel
+        Reset
       </button>
       <button 
         type="submit" 

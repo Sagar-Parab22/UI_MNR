@@ -7,7 +7,7 @@ import {
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { SparesService } from "../../../services/spares.service";
-
+import { Router } from '@angular/router';
 import {
   FormBuilder,
   FormGroup,
@@ -36,7 +36,7 @@ export class UploadStockComponent implements OnInit {
   SparesService = inject(SparesService);
 
 
-  constructor(private fb: FormBuilder,private logger : LoggerService) {
+  constructor(private fb: FormBuilder,private logger : LoggerService, private router : Router) {
     this.form = this.fb.group({
       site: ["", Validators.required],
       operator: ["", Validators.required],
@@ -108,6 +108,10 @@ export class UploadStockComponent implements OnInit {
         alert("File upload failed. Please try again.");
       },
     });
+  }
+
+  back(): void {
+    this.router.navigate(["/spares/mapping"]);
   }
 
   onReset(): void {
