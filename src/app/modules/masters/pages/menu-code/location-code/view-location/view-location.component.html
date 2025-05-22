@@ -14,12 +14,17 @@
   >
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ locationData?.code }}</h2>
-      <a (click)="editLocation()" class="text-700-title text-text-blue underline">Edit</a>
+      <a
+        (click)="editLocation()"
+        class="text-700-title text-text-blue underline"
+        >Edit</a
+      >
     </div>
     <p class="text-400">
-      Added On - {{ locationData?.crtDate | date:'dd MMM yyyy' }},
-      Last Edited - {{ locationData?.updatedOn | date:'dd MMM yyyy' }}
-    </p>  </div>
+      Added On - {{ locationData?.crtDate | date : "dd MMM yyyy" }}, Last Edited
+      - {{ locationData?.updatedOn | date : "dd MMM yyyy" }}
+    </p>
+  </div>
 
   <!-- Grid layout for content -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
@@ -49,8 +54,11 @@
     </div> -->
     <div>
       <p class="text-400">Status</p>
-      <p class="text-700" [ngClass]="locationData?.isActive ? 'text-text-green' : 'text-text-red'">
-        {{ locationData?.isActive ? 'Active' : 'Inactive' }}
+      <p
+        class="text-700"
+        [ngClass]="locationData?.isActive ? 'text-text-green' : 'text-text-red'"
+      >
+        {{ locationData?.isActive ? "Active" : "InActive" }}
       </p>
     </div>
   </div>

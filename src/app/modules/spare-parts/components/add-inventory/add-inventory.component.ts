@@ -1,19 +1,24 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { AddVendorComponent } from '../add-vendor/add-vendor.component';
-import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit } from "@angular/core";
+import { AddVendorComponent } from "../add-vendor/add-vendor.component";
+import { CommonModule } from "@angular/common";
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
   Validators,
   FormArray,
-} from '@angular/forms';
-import { SparesService } from '../../services/spares.service';
-import { InventoryService } from '../../services/inventory.service';
-import { Router, ActivatedRoute, RouterLink } from '@angular/router';
-import { CombinedData, InventoryData, StockInventory, VendorData } from '../../models/inventoryData/inventory.interface';
-import { getAuditFields } from '../../../../shared/utils/form.utils';
-import { VendorFormItem } from '../../models/vendor/vendor.interface';
+} from "@angular/forms";
+import { SparesService } from "../../services/spares.service";
+import { InventoryService } from "../../services/inventory.service";
+import { Router, ActivatedRoute, RouterLink } from "@angular/router";
+import {
+  CombinedData,
+  InventoryData,
+  StockInventory,
+  VendorData,
+} from "../../models/inventoryData/inventory.interface";
+import { getAuditFields } from "../../../../shared/utils/form.utils";
+import { VendorFormItem } from "../../models/vendor/vendor.interface";
 
 // Update CombinedData interface to match API
 interface ApiCombinedData {
@@ -39,11 +44,11 @@ interface GasType {
 }
 
 @Component({
-  selector: 'app-add-inventory',
+  selector: "app-add-inventory",
   standalone: true,
   imports: [AddVendorComponent, ReactiveFormsModule, CommonModule, RouterLink],
-  templateUrl: './add-inventory.component.html',
-  styleUrl: './add-inventory.component.css',
+  templateUrl: "./add-inventory.component.html",
+  styleUrl: "./add-inventory.component.css",
 })
 export class AddInventoryComponent implements OnInit {
   inventoryForm!: FormGroup;
@@ -55,70 +60,74 @@ export class AddInventoryComponent implements OnInit {
   sparepartsData: any;
   gasTypeList: GasType[] = [];
 
-  SparesService = inject(SparesService)
-  InventoryService = inject(InventoryService)
-  router = inject(Router)
-  route = inject(ActivatedRoute)
+  SparesService = inject(SparesService);
+  InventoryService = inject(InventoryService);
+  router = inject(Router);
+  route = inject(ActivatedRoute);
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
-    const isEditMode = this.route.snapshot.params['id'] ? true : false;
-  
+    const isEditMode = this.route.snapshot.params["id"] ? true : false;
+
     this.inventoryForm = this.fb.group({
-      PartNo: ['', Validators.required],
-      PartDescription: ['', Validators.required],
-      CedexCode: ['', Validators.required],
+      PartNo: ["", Validators.required],
+      PartDescription: ["", Validators.required],
+      CedexCode: ["", Validators.required],
       IsRefrigerant: [false],
-      GasType: [{ value: '', disabled: true }, Validators.required],  // 🔹 Initially disabled
-      MaxQuantity: ['', Validators.required], 
+      GasType: [{ value: "", disabled: true }, Validators.required], // 🔹 Initially disabled
+      MaxQuantity: ["", Validators.required],
       IsConsumable: [false],
-      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+      ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
-  
+
     // Subscribe to IsRefrigerant change
-    this.inventoryForm.get('IsRefrigerant')?.valueChanges.subscribe((isRef: boolean) => {
-      const gasControl = this.inventoryForm.get('GasType');
-      if (isRef) {
-        gasControl?.enable();
-      } else {
-        gasControl?.disable();
-        gasControl?.reset(); // Optional: clear value when disabled
-      }
-    });
-  
+    this.inventoryForm
+      .get("IsRefrigerant")
+      ?.valueChanges.subscribe((isRef: boolean) => {
+        const gasControl = this.inventoryForm.get("GasType");
+        if (isRef) {
+          gasControl?.enable();
+        } else {
+          gasControl?.disable();
+          gasControl?.reset(); // Optional: clear value when disabled
+        }
+      });
+
     // If Edit mode, fetch existing values
-    this.route.queryParams.subscribe(params => {
-      this.inventoryId = params['id'];
+    this.route.queryParams.subscribe((params) => {
+      this.inventoryId = params["id"];
       if (Number(this.inventoryId) > 0) {
-        this.operationType = 'Edit';
-        
-        this.SparesService.viewinventoryById(this.inventoryId as string).subscribe(
+        this.operationType = "Edit";
+
+        this.SparesService.viewinventoryById(
+          this.inventoryId as string
+        ).subscribe(
           (data: any) => {
             this.sparepartsData = data[0];
             this.inventoryForm.patchValue(data[0]);
             if (!data[0]?.IsRefrigerant) {
-              this.inventoryForm.get('GasType')?.disable();
+              this.inventoryForm.get("GasType")?.disable();
             }
           },
           (error) => {
-            console.error('Error fetching component data:', error);
+            console.error("Error fetching component data:", error);
           }
         );
       } else {
-        this.operationType = 'Add';
+        this.operationType = "Add";
       }
     });
-  
+
     // Load vendor data
-    this.InventoryService.currentVendorsData.subscribe(vendors => {
-      console.log('Received vendor data:', vendors);
+    this.InventoryService.currentVendorsData.subscribe((vendors) => {
+      console.log("Received vendor data:", vendors);
       this.vendorData = vendors;
     });
-  
+
     this.getGasTypeList();
-    this.SparesService.getVendors().subscribe(vendors => {
-      const vendorData: VendorData[] = vendors.map(vendor => ({
+    this.SparesService.getVendors().subscribe((vendors) => {
+      const vendorData: VendorData[] = vendors.map((vendor) => ({
         ID: vendor.id || 0,
         Vendor: vendor.Vendor,
         ManufacturerName: vendor.ManufacturerName,
@@ -127,22 +136,22 @@ export class AddInventoryComponent implements OnInit {
         StockInQuantity: Number(vendor.StockInQuantity) || 0,
         Price: Number(vendor.Price) || 0,
         CurrencyID: vendor.CurrencyID || 0,
-        CedexCode: '',
-        PartDescription: '',
-        PartNo: '',
+        CedexCode: "",
+        PartDescription: "",
+        PartNo: "",
         MaxQuantity: Number(vendor.MaxQuantity) || 0,
         AvailableQuantity: Number(vendor.OpeningQuantity) || 0,
-        ClosingQuantity: Number(vendor.OpeningQuantity) || 0
+        ClosingQuantity: Number(vendor.OpeningQuantity) || 0,
       }));
       this.vendorForms = vendors;
       this.InventoryService.setVendorsData(vendorData);
     });
-  }  
+  }
 
   private loadInventoryData(): void {
     const navigation = this.router.getCurrentNavigation();
     const state = navigation?.extras.state as { inventoryData: any };
-    
+
     if (state?.inventoryData) {
       const data = state.inventoryData;
       this.inventoryForm.patchValue({
@@ -152,7 +161,7 @@ export class AddInventoryComponent implements OnInit {
         IsRefrigerant: data.IsRefrigerant,
         GasType: data.GasType,
         MaxQuantity: data.MaxQuantity,
-        IsConsumable: data.IsConsumable
+        IsConsumable: data.IsConsumable,
       });
 
       if (data.mnrtSparePartStockInventories) {
@@ -166,55 +175,57 @@ export class AddInventoryComponent implements OnInit {
     this.SparesService.getGasTypeList().subscribe({
       next: (data: GasType[]) => {
         this.gasTypeList = data;
-        console.log('Gas types loaded:', this.gasTypeList);
+        console.log("Gas types loaded:", this.gasTypeList);
       },
       error: (error) => {
-        console.error('Error fetching gas type list:', error);
-      }
+        console.error("Error fetching gas type list:", error);
+      },
     });
   }
 
   onVendorAdded(vendor: VendorFormItem): void {
-    console.log('New vendor added:', vendor);
+    console.log("New vendor added:", vendor);
     // The vendor is already added to vendorForms through the service
   }
 
   onVendorsUpdated(vendors: VendorFormItem[]): void {
-    console.log('Vendors updated:', vendors);
+    console.log("Vendors updated:", vendors);
     this.vendorForms = vendors;
   }
 
   submit() {
     if (this.inventoryForm.valid) {
       const formData = this.inventoryForm.value;
-      
+
       // Create stock inventories from vendor forms
-      const stockInventories: StockInventory[] = this.vendorForms.map(vendor => ({
-        ID: vendor.id || 0,
-        CurrencyID: Number(vendor.CurrencyID) || 1,
-        OpeningQuantity: Number(vendor.OpeningQuantity) || 0,
-        StockInQuantity: Number(vendor.StockInQuantity) || 0,
-        StockOutQuantity: 0,
-        CurrentStock: Number(vendor.OpeningQuantity) || 0,
-        Price: Number(vendor.Price) || 0,
-        Vendor: vendor.Vendor || '',
-        ManufacturerName: vendor.ManufacturerName || '',
-        ManufacturerPartNo: vendor.ManufacturerPartNo || '',
-        MaxQuantity: Number(formData.MaxQuantity) || 0,
-        CedexCode: formData.CedexCode || '',
-        PartDescription: formData.PartDescription || '',
-        PartNo: formData.PartNo || '',
-        AvailableQuantity: Number(vendor.OpeningQuantity) || 0,
-        ClosingQuantity: Number(vendor.OpeningQuantity) || 0
-      }));
+      const stockInventories: StockInventory[] = this.vendorForms.map(
+        (vendor) => ({
+          ID: vendor.id || 0,
+          CurrencyID: Number(vendor.CurrencyID) || 1,
+          OpeningQuantity: Number(vendor.OpeningQuantity) || 0,
+          StockInQuantity: Number(vendor.StockInQuantity) || 0,
+          StockOutQuantity: 0,
+          CurrentStock: Number(vendor.OpeningQuantity) || 0,
+          Price: Number(vendor.Price) || 0,
+          Vendor: vendor.Vendor || "",
+          ManufacturerName: vendor.ManufacturerName || "",
+          ManufacturerPartNo: vendor.ManufacturerPartNo || "",
+          MaxQuantity: Number(formData.MaxQuantity) || 0,
+          CedexCode: formData.CedexCode || "",
+          PartDescription: formData.PartDescription || "",
+          PartNo: formData.PartNo || "",
+          AvailableQuantity: Number(vendor.OpeningQuantity) || 0,
+          ClosingQuantity: Number(vendor.OpeningQuantity) || 0,
+        })
+      );
 
       // Create the combined data object matching API structure
       const combinedData: CombinedData = {
         ID: this.isEditMode ? parseInt(this.inventoryId!) : 0,
-        PartNo: formData.PartNo || '',
-        PartDescription: formData.PartDescription || '',
-        CedexCode: formData.CedexCode || '',
-        GasType: formData.GasType || '',
+        PartNo: formData.PartNo || "",
+        PartDescription: formData.PartDescription || "",
+        CedexCode: formData.CedexCode || "",
+        GasType: formData.GasType || "",
         IsConsumable: formData.IsConsumable || false,
         IsRefrigerant: formData.IsRefrigerant || false,
         SiteID: 4,
@@ -224,28 +235,28 @@ export class AddInventoryComponent implements OnInit {
         BuyingPrice: 0,
         mnrtSparePartStockInventories: stockInventories,
         DeleteID: [],
-        Unit: '',
-        Category: '',
-        SubCategory: '',
-        Location: '',
-        Status: ''
+        Unit: "",
+        Category: "",
+        SubCategory: "",
+        Location: "",
+        Status: "",
       };
 
-      console.log('Combined Data:', combinedData);
+      console.log("Combined Data:", combinedData);
 
       // Send the combined data
-      const request$ = this.isEditMode 
+      const request$ = this.isEditMode
         ? this.SparesService.updateInventoryData(combinedData)
         : this.SparesService.sendInventoryData(combinedData);
 
       request$.subscribe({
         next: (response) => {
-          console.log('Data saved successfully:', response);
-          this.router.navigate(['/spares/inventory']);
+          console.log("Data saved successfully:", response);
+          this.router.navigate(["/spares/inventory"]);
         },
         error: (error) => {
-          console.error('Error saving data:', error);
-        }
+          console.error("Error saving data:", error);
+        },
       });
     } else {
       this.markFormGroupTouched(this.inventoryForm);
@@ -253,7 +264,7 @@ export class AddInventoryComponent implements OnInit {
   }
 
   markFormGroupTouched(formGroup: FormGroup | FormArray) {
-    Object.keys(formGroup.controls).forEach(key => {
+    Object.keys(formGroup.controls).forEach((key) => {
       const control = formGroup.get(key);
       if (control instanceof FormGroup || control instanceof FormArray) {
         this.markFormGroupTouched(control);
@@ -262,12 +273,16 @@ export class AddInventoryComponent implements OnInit {
       }
     });
   }
-  
+
   cancel() {
     this.inventoryForm.reset();
   }
 
   onReset() {
-    this.router.navigate(['/spares/inventory']);
+    this.router.navigate(["/spares/inventory"]);
+  }
+
+  back() {
+    this.router.navigate(["/spares/inventory"]);
   }
 }

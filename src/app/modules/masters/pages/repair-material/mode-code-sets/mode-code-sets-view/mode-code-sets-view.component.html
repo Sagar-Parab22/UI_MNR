@@ -1,7 +1,10 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a routerLink="/masters/repair-material" class="text-text-blue hover:underline">
+    <a
+      routerLink="/masters/repair-material"
+      class="text-text-blue hover:underline"
+    >
       Repair Mode + Code Sets
     </a>
     &gt;&gt;
@@ -11,14 +14,20 @@
 
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ modeCodeSetData?.Code }}</h2>
-      <a (click)="editModeCodeSet()" class="text-700-title text-text-blue underline">Edit</a>
+      <a
+        (click)="editModeCodeSet()"
+        class="text-700-title text-text-blue underline"
+        >Edit</a
+      >
     </div>
     <p class="text-400">
-      Added On - {{ modeCodeSetData?.CrtDate | date:'dd MMM yyyy' }},
-      Last Edited - {{ modeCodeSetData?.updatedOn | date:'dd MMM yyyy' }}
+      Added On - {{ modeCodeSetData?.CrtDate | date : "dd MMM yyyy" }}, Last
+      Edited - {{ modeCodeSetData?.updatedOn | date : "dd MMM yyyy" }}
     </p>
   </div>
 
@@ -30,8 +39,13 @@
     </div>
     <div>
       <p class="text-400">Status</p>
-      <p class="text-700" [ngClass]="modeCodeSetData?.IsActive ? 'text-text-green' : 'text-text-red'">
-        {{ modeCodeSetData?.IsActive ? 'Active' : 'Inactive' }}
+      <p
+        class="text-700"
+        [ngClass]="
+          modeCodeSetData?.IsActive ? 'text-text-green' : 'text-text-red'
+        "
+      >
+        {{ modeCodeSetData?.IsActive ? "Active" : "InActive" }}
       </p>
     </div>
     <div>
@@ -48,5 +62,7 @@
 <div class="py-2"></div>
 <app-add-mode-code></app-add-mode-code>
 <div class="py-2"></div>
-<app-mode-code-list *ngIf="modeCodeSetId" [modeCodeSetId]="modeCodeSetId"></app-mode-code-list>
-
+<app-mode-code-list
+  *ngIf="modeCodeSetId"
+  [modeCodeSetId]="modeCodeSetId"
+></app-mode-code-list>

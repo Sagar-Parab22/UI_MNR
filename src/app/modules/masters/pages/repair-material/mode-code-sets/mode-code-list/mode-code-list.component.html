@@ -1,6 +1,8 @@
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
     <div class="text-700-title py-2">Mode + Code List</div>
   </div>
 
@@ -8,11 +10,11 @@
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div class="flex flex-wrap items-center gap-4">
       <div class="flex items-center gap-2">
-        <label class="text-400">Status :</label>
+        <label class="text-400">Status</label>
         <select class="textbox-150 text-400">
           <option>All</option>
           <option>Active</option>
-          <option>Inactive</option>
+          <option>InActive</option>
         </select>
       </div>
       <input type="search" placeholder="Search" class="textbox-150 text-400" />
@@ -20,7 +22,9 @@
   </div>
 
   <!-- Records per page -->
-  <app-records-per-page (pageSizeChange)="onPageSizeChange($event)"></app-records-per-page>
+  <app-records-per-page
+    (pageSizeChange)="onPageSizeChange($event)"
+  ></app-records-per-page>
 
   <!-- Table -->
   <div class="overflow-x-auto">
@@ -30,11 +34,15 @@
           <th class="w-8 text-center"></th>
           <th class="border-r border-white px-2 py-2">Repair Mode</th>
           <th class="border-r border-white px-2 py-2">Repair Code</th>
-          <th class="border-r border-white px-2 py-2">Repair Mode + Code Description</th>
+          <th class="border-r border-white px-2 py-2">
+            Repair Mode + Code Description
+          </th>
           <th class="border-r border-white px-2 py-2">Added On & By</th>
           <th class="border-r border-white px-2 py-2">Last Edited On & By</th>
           <th class="border-r border-white px-2 py-2">Status</th>
-          <th class="border border-table-grey px-2 py-2 text-center">Actions</th>
+          <th class="border border-table-grey px-2 py-2 text-center">
+            Actions
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -44,29 +52,40 @@
             <td class="text-center">
               <button disabled class="cursor-not-allowed opacity-50">
                 <nz-icon
-                  [nzType]="editingRowId === row.ID ? 'up-circle' : 'down-circle'"
+                  [nzType]="
+                    editingRowId === row.ID ? 'up-circle' : 'down-circle'
+                  "
                   nzTheme="outline"
                   class="up-down-circle"
                 ></nz-icon>
               </button>
             </td>
-            <td class="px-2 py-2 text-text-blue underline cursor-pointer">{{ row.Mode }}</td>
+            <td class="px-2 py-2 text-text-blue underline cursor-pointer">
+              {{ row.Mode }}
+            </td>
             <td class="px-2 py-2">{{ row.Code }}</td>
             <td class="px-2 py-2 text-left">{{ row.Description }}</td>
             <td class="px-2 py-2 text-left">
-              {{ row.AddedOn | date: 'dd MMM yyyy HH:mm' }} <br />
+              {{ row.AddedOn | date : "dd MMM yyyy HH:mm" }} <br />
               By {{ row.AddedBy }}
             </td>
             <td class="px-2 py-2 text-left">
-              {{ row.EditedOn | date: 'dd MMM yyyy HH:mm' }} <br />
+              {{ row.EditedOn | date : "dd MMM yyyy HH:mm" }} <br />
               By {{ row.EditedBy }}
             </td>
-            <td class="px-2 py-2" [ngClass]="row.IsActive ? 'text-green-600' : 'text-red-600'">
-              {{ row.IsActive ? 'Active' : 'Inactive' }}
+            <td
+              class="px-2 py-2"
+              [ngClass]="row.IsActive ? 'text-green-600' : 'text-red-600'"
+            >
+              {{ row.IsActive ? "Active" : "InActive" }}
             </td>
             <td class="px-2 py-2 text-center">
               <button>
-                <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
+                <nz-icon
+                  nzType="delete"
+                  nzTheme="outline"
+                  class="text-text-red"
+                ></nz-icon>
               </button>
             </td>
           </tr>

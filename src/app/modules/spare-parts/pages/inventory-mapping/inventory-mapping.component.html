@@ -35,17 +35,22 @@
       <select class="textbox-150 text-400 mb-0" formControlName="status">
         <option value="All">All</option>
         <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
+        <option value="InActive">InActive</option>
       </select>
     </div>
   </div>
   <div
-  *ngIf="successMessage"
-  class="add relative flex items-center justify-between"
->
-  <span>{{ successMessage }} <a class="underline cursor-pointer" ></a></span>
-  <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
-</div>
+    *ngIf="successMessage"
+    class="add relative flex items-center justify-between"
+  >
+    <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
+    <button
+      (click)="successMessage = null"
+      class="ml-4 font-bold text-lg leading-none"
+    >
+      ✖
+    </button>
+  </div>
   <!-- Filter -->
   <div
     class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
@@ -73,12 +78,11 @@
         ></nz-icon>
       </button>
     </div> -->
-  
+
     <app-records-per-page
-  [totalRecords]="tableData.length"
-  (pageSizeChange)="onPageSizeChanged($event)"
-></app-records-per-page>
-  
+      [totalRecords]="tableData.length"
+      (pageSizeChange)="onPageSizeChanged($event)"
+    ></app-records-per-page>
   </div>
 
   <!-- Main Table -->
@@ -122,18 +126,28 @@
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center items-center gap-2">
                 <button (click)="editRow(row.ID)">
-                  <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue p-1"></nz-icon>
-                </button> 
+                  <nz-icon
+                    nzType="edit"
+                    nzTheme="outline"
+                    class="text-text-blue p-1"
+                  ></nz-icon>
+                </button>
                 <button (click)="deleteRow(row.ID)">
-                  <nz-icon nzType="delete" nzTheme="outline" class="text-text-red p-1"></nz-icon>
+                  <nz-icon
+                    nzType="delete"
+                    nzTheme="outline"
+                    class="text-text-red p-1"
+                  ></nz-icon>
                 </button>
               </div>
             </td>
           </tr>
-        
+
           <tr *ngIf="expandedRows[i]">
             <td colspan="8" class="px-2 py-2 bg-[#FFF4F4]">
-              <table class="w-full border border-border-grey text-center text-400 mb-0">
+              <table
+                class="w-full border border-border-grey text-center text-400 mb-0"
+              >
                 <thead class="bg-border-grey text-400">
                   <tr>
                     <th class="border-r border-white px-2 py-2">Operator</th>
@@ -143,7 +157,10 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let child of childMappings[row.StockPartCode]" class="bg-white">
+                  <tr
+                    *ngFor="let child of childMappings[row.StockPartCode]"
+                    class="bg-white"
+                  >
                     <td class="px-2 py-2">{{ child.MfgCode }}</td>
                     <td class="px-2 py-2">{{ child.RepairMode }}</td>
                     <td class="px-2 py-2">{{ child.RepairCode }}</td>
@@ -153,17 +170,15 @@
               </table>
             </td>
           </tr>
-          
         </ng-container>
-        
       </tbody>
     </table>
   </div>
   <app-pagination
-  [total]="tableData.length"
-  [pageSize]="pageSize"
-  [currentPage]="currentPage"
-  (pageChange)="onPageChanged($event)"
-></app-pagination>
+    [total]="tableData.length"
+    [pageSize]="pageSize"
+    [currentPage]="currentPage"
+    (pageChange)="onPageChanged($event)"
+  ></app-pagination>
   <!-- <app-pagination></app-pagination> -->
 </div>

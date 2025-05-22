@@ -1,23 +1,32 @@
-  <form [formGroup]="searchForm">
+<form [formGroup]="searchForm">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
+      <div class="text-700-title py-2">Repair Mode + Code Set List</div>
+    </div>
 
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Header -->
-  <div class="flex items-center justify-between border-b border-border-grey mb-4">
-    <div class="text-700-title py-2">Repair Mode + Code Set List</div>
-  </div>
-
-  <!-- Filter Row -->
+    <!-- Filter Row -->
     <!-- Filter Section -->
     <div class="flex flex-wrap items-center gap-4 mb-4">
-      <input type="search" placeholder="Search" formControlName="searchTerm"
-        class="textbox-180 w-[200px] text-400 mb-0" />
+      <input
+        type="search"
+        placeholder="Search"
+        formControlName="searchTerm"
+        class="textbox-180 w-[200px] text-400 mb-0"
+      />
 
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Status</label>
-        <select class="textbox-180 w-[200px] text-400 mb-0" formControlName="status" (change)="onStatusChange($event)">
+        <select
+          class="textbox-180 w-[200px] text-400 mb-0"
+          formControlName="status"
+          (change)="onStatusChange($event)"
+        >
           <option value="All">All</option>
           <option value="Active">Active</option>
-          <option value="Inactive">Inactive</option>
+          <option value="InActive">InActive</option>
         </select>
       </div>
     </div>
@@ -49,9 +58,9 @@
       </div>
     </div> -->
 
-  <!-- Table -->
-  <div class="overflow-x-auto">
-    <!-- <table class="min-w-full text-400 border border-border-grey text-center">
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <!-- <table class="min-w-full text-400 border border-border-grey text-center">
       <thead class="bg-bg-grey">
         <tr>
           <th class="px-2 py-2 border-r border-white">
@@ -99,20 +108,53 @@
         </tr>
       </tbody>
     </table> -->
-    <div *ngIf="successMessage" class="add relative flex items-center justify-between">
-      <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
-      <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
-    </div>
-    <div *ngIf="pendingDeleteRow" class="delete relative flex items-center justify-between">
-      <span>Do you want to delete <strong>{{ pendingDeleteRow?.Code }}</strong> Repair Mode Code?</span>
-      <div class="flex gap-2">
-        <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">Yes, Delete</button>
-        <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">No, Cancel</button>
+      <div
+        *ngIf="successMessage"
+        class="add relative flex items-center justify-between"
+      >
+        <span
+          >{{ successMessage }} <a class="underline cursor-pointer"></a
+        ></span>
+        <button
+          (click)="successMessage = null"
+          class="ml-4 font-bold text-lg leading-none"
+        >
+          ✖
+        </button>
       </div>
+      <div
+        *ngIf="pendingDeleteRow"
+        class="delete relative flex items-center justify-between"
+      >
+        <span
+          >Do you want to delete
+          <strong>{{ pendingDeleteRow?.Code }}</strong> Repair Mode Code?</span
+        >
+        <div class="flex gap-2">
+          <button
+            class="ml-4 bg-bg-grey px-3 py-1 rounded"
+            (click)="confirmDelete()"
+          >
+            Yes, Delete
+          </button>
+          <button
+            class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+            (click)="cancelDelete()"
+          >
+            No, Cancel
+          </button>
+        </div>
+      </div>
+      <app-sortable-table
+        [data$]="modeCodeSetList$"
+        [columns]="columns"
+        [canEdit]="canEditRow"
+        [canDelete]="canDeleteRow"
+        (editRow)="editRow($event)"
+        (deleteRow)="deleteRow($event)"
+        (linkClick)="handleLinkClick($event)"
+        [searchTerm]="searchForm.get('searchTerm')?.value"
+      ></app-sortable-table>
     </div>
-    <app-sortable-table [data$]="modeCodeSetList$" [columns]="columns" [canEdit]="canEditRow" [canDelete]="canDeleteRow"
-      (editRow)="editRow($event)" (deleteRow)="deleteRow($event)"
-      (linkClick)="handleLinkClick($event)" [searchTerm]="searchForm.get('searchTerm')?.value"></app-sortable-table>
   </div>
-</div>
-  </form>
+</form>

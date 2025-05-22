@@ -1,7 +1,10 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a routerLink="/masters/repair-material" class="text-text-blue hover:underline">
+    <a
+      routerLink="/masters/repair-material"
+      class="text-text-blue hover:underline"
+    >
       Repair Material Codes & Costs
     </a>
     &gt;&gt;
@@ -11,14 +14,20 @@
 
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ staffData?.Code }}</h2>
-      <a (click)="editStaffView()" class="text-700-title text-text-blue underline">Edit</a>
+      <a
+        (click)="editStaffView()"
+        class="text-700-title text-text-blue underline"
+        >Edit</a
+      >
     </div>
     <p class="text-400">
-      Added On - {{ staffData?.CrtDate | date:'dd MMM yyyy' }},
-      Last Edited - {{ staffData?.updatedOn | date:'dd MMM yyyy' }}
+      Added On - {{ staffData?.CrtDate | date : "dd MMM yyyy" }}, Last Edited -
+      {{ staffData?.updatedOn | date : "dd MMM yyyy" }}
     </p>
   </div>
 
@@ -38,8 +47,11 @@
     </div>
     <div>
       <p class="text-400">Status</p>
-      <p class="text-700" [ngClass]="staffData?.IsActive ? 'text-text-green' : 'text-text-red'">
-        {{ staffData?.IsActive ? 'Active' : 'Inactive' }}
+      <p
+        class="text-700"
+        [ngClass]="staffData?.IsActive ? 'text-text-green' : 'text-text-red'"
+      >
+        {{ staffData?.IsActive ? "Active" : "InActive" }}
       </p>
     </div>
   </div>

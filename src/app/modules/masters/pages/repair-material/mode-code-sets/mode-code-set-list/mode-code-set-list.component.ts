@@ -1,18 +1,18 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { map, Observable } from 'rxjs';
-import { TableColumnSort } from '../../../../models/table-col-sort';
-import { MastersService } from '../../../../services/masters.service';
-import { MODE_CODE_SET_COLUMNS } from '../../../../table-configs/mode-code-set.columns';
-import { Router } from '@angular/router';
-import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { map, Observable } from "rxjs";
+import { TableColumnSort } from "../../../../models/table-col-sort";
+import { MastersService } from "../../../../services/masters.service";
+import { MODE_CODE_SET_COLUMNS } from "../../../../table-configs/mode-code-set.columns";
+import { Router } from "@angular/router";
+import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 
 @Component({
-  selector: 'app-mode-code-set-list',
+  selector: "app-mode-code-set-list",
   standalone: true,
   imports: [
     NzIconModule,
@@ -21,15 +21,15 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
     SortIconComponent,
     SortableTableComponent,
   ],
-  templateUrl: './mode-code-set-list.component.html',
-  styleUrl: './mode-code-set-list.component.css',
+  templateUrl: "./mode-code-set-list.component.html",
+  styleUrl: "./mode-code-set-list.component.css",
 })
 export class ModeCodeSetListComponent {
   searchForm: FormGroup;
   modeCodeSetList$ = new Observable<any>();
 
   canEditRow = true;
-  canDeleteRow = true; 
+  canDeleteRow = true;
   successMessage: string | null = null;
 
   columns: TableColumnSort[] = MODE_CODE_SET_COLUMNS;
@@ -40,13 +40,13 @@ export class ModeCodeSetListComponent {
   pendingDeleteId: string | number | null = null;
   pendingDeleteRow: any = null;
   deleteMessage: string | null = null;
-  
+
   constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.searchForm = this.fb.group({
-      searchTerm: [''],
-      status: ['All'],
+      searchTerm: [""],
+      status: ["All"],
       recordsPerPage: [10],
     });
 
@@ -56,9 +56,9 @@ export class ModeCodeSetListComponent {
       this.getModeCodeSet();
     });
 
-    this.sharedService.successMessage$.subscribe(message => {
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
@@ -67,16 +67,19 @@ export class ModeCodeSetListComponent {
   }
 
   handleLinkClick(row: any): void {
-    this.router.navigate(['masters/repair-material/mode-code-sets/view'],{
-      queryParams: { id: row.ID }
+    this.router.navigate(["masters/repair-material/mode-code-sets/view"], {
+      queryParams: { id: row.ID },
     });
   }
 
   editRow(row: any): void {
-    console.log('Editing row:', row);
-    this.router.navigate(['masters/repair-material/mode-code-sets/add-component'], {
-      queryParams: { id: row.ID }
-    });
+    console.log("Editing row:", row);
+    this.router.navigate(
+      ["masters/repair-material/mode-code-sets/add-component"],
+      {
+        queryParams: { id: row.ID },
+      }
+    );
   }
 
   promptDelete(row: any): void {
@@ -93,9 +96,9 @@ export class ModeCodeSetListComponent {
           this.clearDeletePrompt();
         },
         error: (err) => {
-          console.error('Delete failed:', err);
+          console.error("Delete failed:", err);
           this.clearDeletePrompt();
-        }
+        },
       });
     }
   }
@@ -110,11 +113,11 @@ export class ModeCodeSetListComponent {
 
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
-  }  
+  }
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
-      console.log('Form changes:', values);
+      console.log("Form changes:", values);
     });
   }
 
@@ -124,19 +127,18 @@ export class ModeCodeSetListComponent {
 
   onStatusChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
-    this.searchForm.get('status')?.setValue(selectedValue);
+    this.searchForm.get("status")?.setValue(selectedValue);
     this.getModeCodeSet();
   }
 
-
   getModeCodeSet() {
-    const status = this.searchForm.get('status')?.value;
+    const status = this.searchForm.get("status")?.value;
     this.modeCodeSetList$ = this.masterService.viewModeCodeSet().pipe(
-      map(locations => {
-        if (status === 'Active') {
-          return locations.filter(loc => loc.IsActive === true);
-        } else if (status === 'Inactive') {
-          return locations.filter(loc => loc.IsActive === false);
+      map((locations) => {
+        if (status === "Active") {
+          return locations.filter((loc) => loc.IsActive === true);
+        } else if (status === "InActive") {
+          return locations.filter((loc) => loc.IsActive === false);
         }
         return locations;
       })

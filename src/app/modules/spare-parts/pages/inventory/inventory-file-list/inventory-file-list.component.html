@@ -21,18 +21,18 @@
       class="textbox-150 text-400 mb-0"
     />
 
-    <div class="flex items-center gap-2">
+    <!-- <div class="flex items-center gap-2">
       <select
         class="textbox-150 text-400 mb-0 text-text-grey"
         formControlName="status"
       >
         <option value="All">Status</option>
         <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
+        <option value="InActive">InActive</option>
       </select>
-    </div>
+    </div> -->
 
-    <div class="flex items-center gap-2">
+    <!-- <div class="flex items-center gap-2">
       <select
         class="textbox-150 text-400 mb-0 text-text-grey white-space-nowrap p-0"
         formControlName="approved"
@@ -41,7 +41,7 @@
         <option value="All">Approved</option>
         <option value="Active">Rejected</option>
       </select>
-    </div>
+    </div> -->
   </div>
 
   <!-- Top Controls -->
@@ -92,27 +92,27 @@
           *ngFor="let row of rows; let i = index"
           class="border border-border-grey text-center"
         >
-        <td class="px-2 py-2">
-          {{ row.poNumber }}
-        </td>
-        <td class="px-2 py-2">
-          {{ row.grNumber }}
-        </td>
-        <td class="border-r border-white px-2 py-2">
-          <a
-            class="text-blue-600 underline hover:text-blue-800 cursor-pointer"
-            (click)="handleLinkClick(row.id)"
-          >
-            {{ row.fileName }}
-          </a>
-        </td>
-              
-        <td class="px-2 py-2">
-          {{ row.remark }}
-        </td>
-        <td class="px-2 py-2">
-          {{ row.status }}
-        </td>
+          <td class="px-2 py-2">
+            {{ row.poNumber }}
+          </td>
+          <td class="px-2 py-2">
+            {{ row.grNumber }}
+          </td>
+          <td class="border-r border-white px-2 py-2">
+            <a
+              class="text-blue-600 underline hover:text-blue-800 cursor-pointer"
+              (click)="handleLinkClick(row.id)"
+            >
+              {{ row.fileName }}
+            </a>
+          </td>
+
+          <td class="px-2 py-2">
+            {{ row.remark }}
+          </td>
+          <td class="px-2 py-2">
+            {{ row.status }}
+          </td>
           <!-- <td class="px-2 py-2">
             {{ row.approver }}
           </td> -->

@@ -1,9 +1,11 @@
 <form [formGroup]="inventoryForm">
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a routerLink="/spares/inventory" class="text-text-blue hover:underline">Spare Parts Inventory</a>
+    <a routerLink="/spares/inventory" class="text-text-blue hover:underline"
+      >Spare Parts Inventory</a
+    >
     &gt;&gt;
-    <span>{{operationType}} New Inventory</span>
+    <span>{{ operationType }} New Inventory</span>
   </div>
 
   <!-- Main Container -->
@@ -12,7 +14,7 @@
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4"
     >
-      <h2 class="text-700-title py-2">{{operationType}} New Inventory</h2>
+      <h2 class="text-700-title py-2">{{ operationType }} New Inventory</h2>
     </div>
 
     <!-- Form Content -->
@@ -20,7 +22,9 @@
       <!-- Row 1 -->
       <div class="flex flex-wrap -mx-2">
         <div class="w-1/4 px-2">
-          <label class="text-400 block">Part Code <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Part Code <span class="text-text-red">*</span></label
+          >
           <input
             type="text"
             formControlName="PartNo"
@@ -28,7 +32,9 @@
           />
         </div>
         <div class="w-1/4 px-2">
-          <label class="text-400 block">Part Description <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Part Description <span class="text-text-red">*</span></label
+          >
           <input
             type="text"
             formControlName="PartDescription"
@@ -36,7 +42,9 @@
           />
         </div>
         <div class="w-1/4 px-2">
-          <label class="text-400 block">Cedex Code <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Cedex Code <span class="text-text-red">*</span></label
+          >
           <input
             type="text"
             formControlName="CedexCode"
@@ -71,13 +79,18 @@
         <div class="w-1/4 px-2">
           <label class="text-400 block">GAS Type</label>
           <select formControlName="GasType" class="textbox-180 text-400">
-            <option *ngFor="let gas of gasTypeList | keyvalue" [value]="gas.key">
+            <option
+              *ngFor="let gas of gasTypeList | keyvalue"
+              [value]="gas.key"
+            >
               {{ gas.key }}
             </option>
           </select>
         </div>
         <div class="w-1/4 px-2">
-          <label class="text-400 block">Minimum Quantity <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Minimum Quantity <span class="text-text-red">*</span></label
+          >
           <input
             type="text"
             formControlName="MaxQuantity"
@@ -115,19 +128,24 @@
           (vendorAdded)="onVendorAdded($event)"
           (vendorsUpdated)="onVendorsUpdated($event)"
         ></app-add-vendor>
-        
       </div>
 
       <!-- Footer Buttons -->
-      <div class="flex justify-end mt-4">
-        <button type="button" class="btn-cancel mr-2" (click)="cancel()">Cancel</button>
-        <button (click)="submit()"
-          type="submit"
-          class="btn-add"
-          [disabled]="inventoryForm.invalid"
-        >
-          {{ isEditMode ? 'Update' : 'Add' }}
-        </button>
+      <div class="flex justify-between mt-4">
+        <button type="button" class="btn-cancel" (click)="back()">Back</button>
+        <div class="flex">
+          <button type="button" class="btn-cancel mr-2" (click)="cancel()">
+            Cancel
+          </button>
+          <button
+            (click)="submit()"
+            type="submit"
+            class="btn-add"
+            [disabled]="inventoryForm.invalid"
+          >
+            {{ isEditMode ? "Update" : "Add" }}
+          </button>
+        </div>
       </div>
     </div>
   </div>

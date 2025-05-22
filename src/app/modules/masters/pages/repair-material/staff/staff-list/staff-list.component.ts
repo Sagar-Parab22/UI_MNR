@@ -1,19 +1,24 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { map, Observable } from 'rxjs';
-import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
-import { TableColumnSort } from '../../../../models/table-col-sort';
-import { MastersService } from '../../../../services/masters.service';
-import { LIST_CONTRACT_COLUMNS } from '../../../../table-configs/list-contract.columns';
-import { LIST_REPAIR_STAFF_COLUMNS } from '../../../../table-configs/repair-staff.columns';
-import { Router } from '@angular/router';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { map, Observable } from "rxjs";
+import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
+import { TableColumnSort } from "../../../../models/table-col-sort";
+import { MastersService } from "../../../../services/masters.service";
+import { LIST_CONTRACT_COLUMNS } from "../../../../table-configs/list-contract.columns";
+import { LIST_REPAIR_STAFF_COLUMNS } from "../../../../table-configs/repair-staff.columns";
+import { Router } from "@angular/router";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 
 @Component({
-  selector: 'app-staff-list',
+  selector: "app-staff-list",
   standalone: true,
   imports: [
     CommonModule,
@@ -21,10 +26,10 @@ import { SharedDataService } from '../../../../../../shared/service/shared-data.
     ReactiveFormsModule,
     SortIconComponent,
     SortableTableComponent,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
-  templateUrl: './staff-list.component.html',
-  styleUrl: './staff-list.component.css',
+  templateUrl: "./staff-list.component.html",
+  styleUrl: "./staff-list.component.css",
 })
 export class StaffListComponent {
   searchForm: FormGroup;
@@ -43,30 +48,30 @@ export class StaffListComponent {
   fb: FormBuilder = inject(FormBuilder);
   sharedService = inject(SharedDataService);
 
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
   ngOnInit(): void {
     this.searchForm = this.fb.group({
-      searchTerm: [''],
-      status: ['All'],
+      searchTerm: [""],
+      status: ["All"],
       recordsPerPage: [10],
     });
 
     this.repairStaffForm = this.fb.group({
-      Code: ['',Validators.required],
-      Name: ['', Validators.required],
-      CategoryId: ['', Validators.required],
-      SkillLevel: ['', Validators.required],
-      IsActive: [true]
+      Code: ["", Validators.required],
+      Name: ["", Validators.required],
+      CategoryId: ["", Validators.required],
+      SkillLevel: ["", Validators.required],
+      IsActive: [true],
     });
 
     this.listenToFormChanges();
-  
+
     this.sharedService.refresh$.subscribe(() => {
       this.getStaffList();
     });
-    this.sharedService.successMessage$.subscribe(message => {
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
@@ -75,14 +80,14 @@ export class StaffListComponent {
   }
 
   editRow(row: any): void {
-    this.router.navigate(['masters/repair-material/staff'], {
-      queryParams: { id: row.Id }
+    this.router.navigate(["masters/repair-material/staff"], {
+      queryParams: { id: row.Id },
     });
   }
 
   handleLinkClick(row: any): void {
-    this.router.navigate(['masters/repair-material/staff/view'], {
-      queryParams: { id: row.Id }
+    this.router.navigate(["masters/repair-material/staff/view"], {
+      queryParams: { id: row.Id },
     });
   }
 
@@ -90,7 +95,7 @@ export class StaffListComponent {
     this.pendingDeleteCode = row.Code; // adjust if key is different
     this.pendingDeleteId = row.id;
   }
-  
+
   confirmDelete(): void {
     if (this.pendingDeleteRow?.id) {
       this.masterService.deleteStaff(this.pendingDeleteRow.id).subscribe({
@@ -100,28 +105,27 @@ export class StaffListComponent {
           this.clearDeletePrompt();
         },
         error: (err) => {
-          console.error('Delete failed:', err);
+          console.error("Delete failed:", err);
           this.clearDeletePrompt();
-        }
+        },
       });
     }
   }
-  
+
   cancelDelete(): void {
     this.clearDeletePrompt();
   }
-  
+
   private clearDeletePrompt(): void {
     this.pendingDeleteRow = null;
   }
-  
+
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
   }
 
   private listenToFormChanges(): void {
-    this.searchForm.valueChanges.subscribe((values) => {
-    });
+    this.searchForm.valueChanges.subscribe((values) => {});
   }
 
   // getStaffList() {
@@ -130,19 +134,18 @@ export class StaffListComponent {
 
   onStatusChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
-    this.searchForm.get('status')?.setValue(selectedValue);
+    this.searchForm.get("status")?.setValue(selectedValue);
     this.getStaffList();
   }
 
-
   getStaffList() {
-    const status = this.searchForm.get('status')?.value;
+    const status = this.searchForm.get("status")?.value;
     this.staffData$ = this.masterService.getStaffList().pipe(
-      map(staff => {
-        if (status === 'Active') {
-          return staff.filter(loc => loc.IsActive === true);
-        } else if (status === 'Inactive') {
-          return staff.filter(loc => loc.IsActive === false);
+      map((staff) => {
+        if (status === "Active") {
+          return staff.filter((loc) => loc.IsActive === true);
+        } else if (status === "InActive") {
+          return staff.filter((loc) => loc.IsActive === false);
         }
         return staff;
       })

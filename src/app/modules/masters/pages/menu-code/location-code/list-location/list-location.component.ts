@@ -1,19 +1,19 @@
-import { Component, inject } from '@angular/core';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
-import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
-import { TableColumnSort } from '../../../../models/table-col-sort';
-import { MastersService } from '../../../../services/masters.service';
-import { LIST_LOCATION_COLUMNS } from '../../../../table-configs/list-location.columns';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
-import { map } from 'rxjs/operators';
+import { Component, inject } from "@angular/core";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { CommonModule } from "@angular/common";
+import { Router } from "@angular/router";
+import { Observable } from "rxjs";
+import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
+import { TableColumnSort } from "../../../../models/table-col-sort";
+import { MastersService } from "../../../../services/masters.service";
+import { LIST_LOCATION_COLUMNS } from "../../../../table-configs/list-location.columns";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
+import { map } from "rxjs/operators";
 
 @Component({
-  selector: 'app-list-location',
+  selector: "app-list-location",
   standalone: true,
   imports: [
     NzIconModule,
@@ -22,8 +22,8 @@ import { map } from 'rxjs/operators';
     SortIconComponent,
     SortableTableComponent,
   ],
-  templateUrl: './list-location.component.html',
-  styleUrls: ['./list-location.component.css'],
+  templateUrl: "./list-location.component.html",
+  styleUrls: ["./list-location.component.css"],
 })
 export class ListLocationComponent {
   searchForm: FormGroup;
@@ -45,22 +45,22 @@ export class ListLocationComponent {
   ngOnInit(): void {
     // Initialize the filter form
     this.searchForm = this.fb.group({
-      searchTerm: [''],
-      status: ['All'],
+      searchTerm: [""],
+      status: ["All"],
       recordsPerPage: [10],
-      currency: ['All'],
+      currency: ["All"],
     });
 
     // Implement filtering based on form values
     this.listenToFormChanges();
-   
+
     this.sharedService.refresh$.subscribe(() => {
       this.getLocation();
     });
 
-    this.sharedService.successMessage$.subscribe(message => {
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
@@ -69,22 +69,21 @@ export class ListLocationComponent {
   }
 
   editRow(row: any): void {
-    console.log('Editing row:', row);
-    this.router.navigate(['masters/location/add-location'], {
-      queryParams: { id: row.ID }
+    console.log("Editing row:", row);
+    this.router.navigate(["masters/location/add-location"], {
+      queryParams: { id: row.ID },
     });
   }
 
   onStatusChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
-    this.searchForm.get('status')?.setValue(selectedValue);
+    this.searchForm.get("status")?.setValue(selectedValue);
     this.getLocation();
   }
 
   handleLinkClick(row: any): void {
-    
-    this.router.navigate(['masters/location/view'], {
-      queryParams: { id: row.ID }
+    this.router.navigate(["masters/location/view"], {
+      queryParams: { id: row.ID },
     });
   }
 
@@ -98,17 +97,16 @@ export class ListLocationComponent {
 
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
-
   }
 
   getLocation() {
-    const status = this.searchForm.get('status')?.value;
+    const status = this.searchForm.get("status")?.value;
     this.locationData$ = this.masterService.getLocation().pipe(
-      map(locations => {
-        if (status === 'Active') {
-          return locations.filter(loc => loc.IsActive === true);
-        } else if (status === 'Inactive') {
-          return locations.filter(loc => loc.IsActive === false);
+      map((locations) => {
+        if (status === "Active") {
+          return locations.filter((loc) => loc.IsActive === true);
+        } else if (status === "InActive") {
+          return locations.filter((loc) => loc.IsActive === false);
         }
         return locations;
       })
@@ -117,7 +115,7 @@ export class ListLocationComponent {
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
-      console.log('Form changes:', values);
+      console.log("Form changes:", values);
     });
   }
 
@@ -135,9 +133,9 @@ export class ListLocationComponent {
           this.clearDeletePrompt();
         },
         error: (err) => {
-          console.error('Delete failed:', err);
+          console.error("Delete failed:", err);
           this.clearDeletePrompt();
-        }
+        },
       });
     }
   }

@@ -1,20 +1,20 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { TableColumnSort } from '../../../../models/table-col-sort';
-import { MastersService } from '../../../../services/masters.service';
-import { LIST_COMPONENT_COLUMNS } from '../../../../table-configs/list-component.columns';
-import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
-import { ComponentResponse } from '../../../../models/component-code/list-component.interface';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { Router } from "@angular/router";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
+import { TableColumnSort } from "../../../../models/table-col-sort";
+import { MastersService } from "../../../../services/masters.service";
+import { LIST_COMPONENT_COLUMNS } from "../../../../table-configs/list-component.columns";
+import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
+import { ComponentResponse } from "../../../../models/component-code/list-component.interface";
 
 @Component({
-  selector: 'app-list-component',
+  selector: "app-list-component",
   standalone: true,
   imports: [
     NzIconModule,
@@ -23,13 +23,13 @@ import { ComponentResponse } from '../../../../models/component-code/list-compon
     SortIconComponent,
     SortableTableComponent,
   ],
-  templateUrl: './list-component.component.html',
-  styleUrl: './list-component.component.css',
+  templateUrl: "./list-component.component.html",
+  styleUrl: "./list-component.component.css",
 })
 export class ListComponentComponent {
   searchForm: FormGroup;
   componentData$ = new Observable<any>();
-  
+
   canEditRow = true;
   canDeleteRow = true;
   successMessage: string | null = null;
@@ -43,15 +43,15 @@ export class ListComponentComponent {
   pendingDeleteRow: any = null;
   deleteMessage: string | null = null;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     // Initialize the filter form
     this.searchForm = this.fb.group({
-      search: [''],
-      status: ['All'],
+      search: [""],
+      status: ["All"],
       recordsPerPage: [10],
-      currency: ['All'],
+      currency: ["All"],
     });
 
     // Implement filtering based on form values
@@ -61,27 +61,25 @@ export class ListComponentComponent {
       this.getComponent();
     });
 
-    this.sharedService.successMessage$.subscribe(message => {
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
     });
-
   }
 
   editRow(row: any): void {
-    this.router.navigate(['masters/component/add-component'], {
-      queryParams: { id: row.ID }
+    this.router.navigate(["masters/component/add-component"], {
+      queryParams: { id: row.ID },
     });
   }
 
   handleLinkClick(row: any): void {
-    
-    this.router.navigate(['masters/component/view'], {
-      queryParams: { id: row.ID }
+    this.router.navigate(["masters/component/view"], {
+      queryParams: { id: row.ID },
     });
   }
 
@@ -110,12 +108,9 @@ export class ListComponentComponent {
 
   onStatusChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
-    this.searchForm.get('status')?.setValue(selectedValue);
+    this.searchForm.get("status")?.setValue(selectedValue);
     this.getComponent();
   }
-
-
-
 
   promptDelete(row: any): void {
     this.pendingDeleteCode = row.currencyCode; // adjust if key is different
@@ -131,9 +126,9 @@ export class ListComponentComponent {
           this.clearDeletePrompt();
         },
         error: (err) => {
-          console.error('Delete failed:', err);
+          console.error("Delete failed:", err);
           this.clearDeletePrompt();
-        }
+        },
       });
     }
   }
@@ -149,16 +144,15 @@ export class ListComponentComponent {
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
   }
-  
 
   getComponent() {
-    const status = this.searchForm.get('status')?.value;
+    const status = this.searchForm.get("status")?.value;
     this.componentData$ = this.masterService.viewComponent().pipe(
       map((components: ComponentResponse[]) => {
-        if (status === 'Active') {
-          return components.filter(comp => comp.IsActive);
-        } else if (status === 'InActive') {
-          return components.filter(comp => !comp.IsActive);
+        if (status === "Active") {
+          return components.filter((comp) => comp.IsActive);
+        } else if (status === "InActive") {
+          return components.filter((comp) => !comp.IsActive);
         }
         return components;
       })
@@ -168,7 +162,7 @@ export class ListComponentComponent {
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
-      console.log('Form changes:', values);
+      console.log("Form changes:", values);
     });
   }
 }

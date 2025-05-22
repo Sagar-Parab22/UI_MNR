@@ -29,13 +29,15 @@
       >
         <option value="All">Status</option>
         <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
+        <option value="InActive">InActive</option>
       </select>
     </div>
   </div>
   <div class="py-2 text-400 mb-0">
     <div class="flex justify-end space-x-2">
-      <button class="btn-cancel" type="button" (click)="cancelAction()">Cancel</button>
+      <button class="btn-cancel" type="button" (click)="cancelAction()">
+        Cancel
+      </button>
       <button class="btn-cancel" type="submit">Delete</button>
       <button class="btn-warning" type="submit">Do not Repair</button>
       <button class="btn-add" type="submit">Approve</button>
@@ -95,7 +97,7 @@
           <td class="px-2 py-2">
             <input type="checkbox" />
           </td>
-      
+
           <td class="px-2 py-2">
             {{ file.poNumber }}
           </td>
@@ -111,7 +113,7 @@
           <td class="px-2 py-2">
             {{ file.status }}
           </td>
-          
+
           <td class="px-2 py-2">
             <button class="p-1" (click)="deleteFile(file)">
               <nz-icon
