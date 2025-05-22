@@ -53,7 +53,6 @@ export class SortableTableComponent<T> implements OnChanges {
 
   private rawData: any[] = [];
   private tableDataSubject = new BehaviorSubject<any[]>([]);
-  //tableData: any[] = [];
   tableData$: Observable<any[]> = this.tableDataSubject.asObservable();
   sortDirection: { [key: string]: "asc" | "desc" } = {};
 
@@ -75,14 +74,13 @@ export class SortableTableComponent<T> implements OnChanges {
   private _searchTerm: string = "";
 
   @Input() set searchTerm(value: string) {
-    debugger
     this._searchTerm = value?.trim().toLowerCase() ?? "";
 
     if (!this._searchTerm) {
       return;
     }
     this._searchTerm = value?.toLowerCase() ?? "";
-    this.updateView(); // Trigger filtering and refresh
+    this.updateView();
   }
   get searchTerm(): string {
     return this._searchTerm;
@@ -96,7 +94,6 @@ export class SortableTableComponent<T> implements OnChanges {
     );
     this.rawData = sortedData;
     this.sortDirection = { [column]: newDirection };
-    //this.tableDataSubject.next([...this.rawData]);
     this.updateView();
   }
 

@@ -1,5 +1,4 @@
 <!-- View Toggle & Action Buttons -->
- <form [formGroup]="filterForm">
 <div class="flex flex-wrap items-center gap-3 mb-4">
   <div class="flex items-center">
     <span class="text-400-title mr-4 mt-2">Table View</span>
@@ -40,6 +39,8 @@
 </div>
 
 <!-- Filter Row -->
+<form [formGroup]="filterForm">
+
 <div
   *ngIf="!loading && !error"
   class="flex flex-wrap items-center gap-2 p-2 border border-x-0 border-border-grey"
