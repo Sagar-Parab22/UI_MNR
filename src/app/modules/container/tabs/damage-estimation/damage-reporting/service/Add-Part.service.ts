@@ -13,7 +13,8 @@ export class AddPartService {
     SiteID: number,
     OperatorId: number,
     MFgId: string ,
-    RepairModeCode: string
+    RepairModeCode: string,
+    
   ) {
     const headersObj: { [key: string]: string } = {};
 

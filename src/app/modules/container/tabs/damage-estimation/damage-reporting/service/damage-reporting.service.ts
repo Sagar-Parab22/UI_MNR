@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { BaseApiService } from "../../../../../../shared/service/base-api.service";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { API_URLS } from "../../../../../../shared/constants/constants";
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: "root",
@@ -10,7 +11,7 @@ export class DamageReportingService {
 
   private destroy$ = new Subject<void>();
 
-  constructor(private baseApiService : BaseApiService) {}
+  constructor(private baseApiService : BaseApiService, private http: HttpClient) {}
 
    getLocationCode(SiteID: number, LocationCode: string): Observable<any> {
     const headersObj: { [key: string]: string } = {};
@@ -70,6 +71,8 @@ export class DamageReportingService {
     return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.REPAIRMODE_CODE,headersObj);
   }
 
-
+  submitEstimate(payload: any): Observable<any> {
+    return this.http.post(API_URLS.EST_CREATE.ADD_ESTIMATION, payload);
+  }
 
 }

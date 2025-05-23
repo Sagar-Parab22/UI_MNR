@@ -69,6 +69,7 @@ export const API_URLS = {
     SAVE_CONTAINER: 'EstimateCreation/SaveEstimateSA',
     ESTIMATION_LIST: 'EstimateCreation/PendingEstimates',
     ESTIMATE_TYPE: 'EstimateCreation/EstimateType',
+    ADD_ESTIMATION: 'EstimateCreation/UpdateEstimate',
   },
   EXCH_RATE: {
     EXCH_RATE: 'ExchangeRate/exchange-rate',

@@ -1,46 +1,78 @@
-<div class="border border-border-grey overflow-hidden mt-2">
-  <div class="text-700-title px-4 py-2 border-b border-border-grey">
-    Estimation
+<div class="border border-border-grey rounded-lg shadow-sm overflow-hidden mt-4">
+  <div class="text-700-title px-4 py-3 border-b border-border-grey bg-gray-50">
+    Estimation List
   </div>
-  <table
-    class="w-full text-700 text-center border-separate border-spacing-0 mt-2"
-  >
-    <thead class="bg-cyan-500 text-white">
-      <tr>
-        <th class="px-4 py-2 border-r border-white">Mode + Code</th>
-        <th class="px-4 py-2 border-r border-white">Mode + Code Description</th>
-        <th class="px-4 py-2 border-r border-white">Location Code</th>
-        <th class="px-4 py-2 border-r border-white">Comp Code</th>
-        <th class="px-4 py-2 border-r border-white">Damage Type</th>
-        <th class="px-4 py-2 border-r border-white">Repair Type</th>
-        <th class="px-4 py-2 border-r border-white">Length</th>
-        <th class="px-4 py-2 border-r border-white">Width</th>
-        <th class="px-4 py-2 border-r border-white">Height</th>
-        <th class="px-4 py-2 text-center">Action</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        *ngFor="let item of estimationList"
-        class="bg-white border border-cyan-100 text-400"
-      >
-        <td class="px-4 py-2 align-top text-left">{{ item.modeCode }}</td>
-        <td class="px-4 py-2 align-top whitespace-pre-line text-left">
-          {{ item.modeDescription }}
-        </td>
-        <td class="px-4 py-2 align-top">{{ item.locationCode }}</td>
-        <td class="px-4 py-2 align-top">{{ item.compCode }}</td>
-        <td class="px-4 py-2 align-top">{{ item.damageType }}</td>
-        <td class="px-4 py-2 align-top">{{ item.repairType }}</td>
-        <td class="px-4 py-2 align-top">{{ item.length }}</td>
-        <td class="px-4 py-2 align-top">{{ item.width }}</td>
-        <td class="px-4 py-2 align-top">{{ item.height }}</td>
-        <td class="px-4 py-2 text-center">
-          <button (click)="removeItem(item)">
-            <nz-icon nzType="close" nzTheme="outline" style="color: #cc0909" />
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- Table Container -->
+  <div class="relative" style="height: calc(100vh - 300px);">
+    <div class="absolute inset-0 overflow-auto">
+      <table class="w-full text-700 text-center border-separate border-spacing-0">
+        <thead class="bg-cyan-600 text-white sticky top-0 z-10">
+          <tr>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Mode + Code</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Description</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Loc Code</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Comp Code</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Damage Type</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Repair Type</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">L(Length)</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">W(Width)</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">H(Height)</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Qty</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Max</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Part Number1</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Part Number2</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Part Number3</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Part Number4</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Part Number5</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Responsible</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Material Rate</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Labour Hrs</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Material Charges</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Labour Charges</th>
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">Total Charges</th>
+            <th class="px-4 py-3 text-center font-medium whitespace-nowrap">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of estimationList" 
+              class="hover:bg-gray-50 transition-colors duration-150">
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
+              {{ item.ModeCode }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.ModeDescription }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.LocationCode }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.CompCode }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.RP1 }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.RP2 }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.Length }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.Width }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.Height }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.Qty }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.Max }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.PartNo1 }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.PartNo2 }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.PartNo3 }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.PartNo4 }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.PartNo5 }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.Responsible }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.MaterialRate }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.LabourHrs }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.MaterialCharges }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.LabourCharges }}</td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">{{ item.TotalCharges }}</td>
+            <td class="px-4 py-3 text-center border-b border-gray-100 whitespace-nowrap">
+              <button (click)="removeItem(item)" 
+                      class="text-red-500 hover:text-red-700 transition-colors duration-150">
+                <nz-icon nzType="delete" nzTheme="outline" />
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="estimationList.length === 0">
+            <td colspan="23" class="px-4 py-8 text-gray-500 text-center">
+              No estimations found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>

@@ -4,6 +4,7 @@ import { ClosureComponent } from "./closure/closure.component";
 import { ApproveEstimationComponent } from "./approve-estimation/approve-estimation.component";
 import { WojoOrdersComponent } from "./wojo-orders/wojo-orders.component";
 import { DamageEstimationComponent } from "./damage-estimation/damage-estimation.component";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tabs',
@@ -21,6 +22,7 @@ export class TabsComponent {
   ];
 
   currentStep = 1;
+  constructor(private router: Router) {}
 
   goToStep(index: number) {
     if (this.steps[index].status !== 'disabled') {
@@ -42,5 +44,6 @@ export class TabsComponent {
     if (this.currentStep > 0) {
       this.currentStep -= 1;
     }
+    this.router.navigate(['/container']);
   }
 }

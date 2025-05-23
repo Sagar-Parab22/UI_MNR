@@ -3,7 +3,37 @@ import { Component, Injector, OnDestroy, OnInit } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { LoggerHolderMixin } from '../../../../../../shared/mixins/Logger.mixin';
 import { Subject, takeUntil } from 'rxjs';
-import { LocationCode } from '../damage-reporting.interface';
+import { IndexDbServiceService } from '../service/index-db-service.service';
+
+interface ContainerData {
+  ID: number;
+  ContainerNo: string;
+  Code: string;
+  ISOSzType: string;
+  EstimateNo: string;
+  ModeCode?: string;
+  ModeDescription?: string;
+  LocationCode?: string;
+  CompCode?: string;
+  RP1?: string;
+  RP2?: string;
+  Length?: number;
+  Width?: number;
+  Height?: number;
+  Qty?: number;
+  Max?: number;
+  PartNo1?: string;
+  PartNo2?: string;
+  PartNo3?: string;
+  PartNo4?: string;
+  PartNo5?: string;
+  Responsible?: string;
+  MaterialRate?: number;
+  LabourHrs?: number;
+  MaterialCharges?: number;
+  LabourCharges?: number;
+  TotalCharges?: number;
+}
 
 @Component({
   selector: 'app-estimation-list',
@@ -12,33 +42,58 @@ import { LocationCode } from '../damage-reporting.interface';
   templateUrl: './estimation-list.component.html',
   styleUrl: './estimation-list.component.css',
 })
-export class EstimationListComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit,OnDestroy  {
-  
+export class EstimationListComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
+  estimationList: ContainerData[] = [];
+  isLoading: boolean = false;
+  errorMessage: string = '';
 
-  constructor(public inject : Injector){
+  constructor(
+    public inject: Injector,
+    private indexDbService: IndexDbServiceService
+  ) {
     super(inject);
   }
 
   ngOnInit(): void {
+    this.loadEstimations();
   }
 
-  estimationList = [
-    {
-      modeCode: '03-5121',
-      modeDescription: `Door Panel - Replace –\n1954x943x2.0 mm (For 8'6" containers)`,
-      locationCode: 'LT5N',
-      compCode: 'Roof bow holder',
-      damageType: 'BU – Bulged',
-      repairType: 'AC - Air clean',
-      length: '0.00',
-      width: '0.00',
-      height: '0.00',
-    },
-  ];
+  loadEstimations(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
 
-  removeItem(item: any) {
-    this.estimationList = this.estimationList.filter((est) => est !== item);
+    this.indexDbService.getData("T_Container", "MNRKey")
+      .then((res) => {
+        if (res) {
+          // Ensure we always have an array
+          this.estimationList = Array.isArray(res) ? res : [res];
+          console.log('Loaded estimation data:', this.estimationList);
+        } else {
+          this.estimationList = [];
+        }
+      })
+      .catch((error) => {
+        this.logger?.error(
+          "Error loading estimations",
+          error,
+          this.constructor.name,
+          "loadEstimations"
+        );
+        this.errorMessage = 'Failed to load estimations';
+        this.estimationList = [];
+      })
+      .finally(() => {
+        this.isLoading = false;
+      });
+  }
+
+  removeItem(item: ContainerData): void {
+    const index = this.estimationList.indexOf(item);
+    if (index > -1) {
+      this.estimationList.splice(index, 1);
+      // Here you can add logic to persist the change to IndexDB if needed
+    }
   }
 
   ngOnDestroy(): void {
