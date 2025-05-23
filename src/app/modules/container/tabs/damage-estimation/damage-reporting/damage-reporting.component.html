@@ -46,6 +46,7 @@
             [labelField]="'Name'" 
             [valueField]="'ID'"
             [placeholder]="'Select Component Code'" 
+            (selectionChange)="fillComponentCodeDependent($event)"
             formControlName="CompCode" 
             class="w-full">
           </app-searchable-dropdown>
@@ -63,6 +64,7 @@
             [labelField]="'LongName'" 
             [valueField]="'ID'"
             [placeholder]="'Select Damage Type'" 
+            (selectionChange)="fillDamageTypeDependent($event)"
             formControlName="RP1" 
             class="w-full">
           </app-searchable-dropdown>
@@ -106,6 +108,7 @@
             [valueField]="'ID'"
             [placeholder]="'Select Repair Type'" 
             formControlName="RP2" 
+            (selectionChange)="fillRepairTypeDependent($event)"
             class="w-full">
           </app-searchable-dropdown>
           <div *ngIf="damageForm.get('RP2')?.invalid && damageForm.get('RP2')?.touched"
@@ -123,6 +126,7 @@
             [valueField]="'ID'"
             [placeholder]="'Select UOM'" 
             formControlName="UOMID" 
+            (selectionChange)="fillUOMDependent($event)"
             class="w-full">
           </app-searchable-dropdown>
           <div *ngIf="damageForm.get('UOMID')?.invalid && damageForm.get('UOMID')?.touched"
@@ -140,6 +144,7 @@
             [valueField]="'Code'"
             [placeholder]="'Select Responsible'" 
             formControlName="Responsible" 
+            (selectionChange)="fillResponsibleDependent($event)"
             class="w-full">
           </app-searchable-dropdown>
         </div>
@@ -203,7 +208,7 @@
   </div>
 
   <div class="flex justify-end">
-    <button (click)="Submit()"
+    <button (click)="addGridData()"
     class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
 Add
 </button>

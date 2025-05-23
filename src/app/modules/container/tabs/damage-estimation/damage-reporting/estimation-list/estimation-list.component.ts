@@ -4,6 +4,8 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { LoggerHolderMixin } from '../../../../../../shared/mixins/Logger.mixin';
 import { Subject, takeUntil } from 'rxjs';
 import { IndexDbServiceService } from '../service/index-db-service.service';
+import { SharedService, EstimationData, GridData } from '../service/Estimation-DataShare.service';
+import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, AbstractControl } from '@angular/forms';
 
 interface ContainerData {
   ID: number;
@@ -38,63 +40,137 @@ interface ContainerData {
 @Component({
   selector: 'app-estimation-list',
   standalone: true,
-  imports: [CommonModule, NzIconModule],
+  imports: [CommonModule, NzIconModule, ReactiveFormsModule],
   templateUrl: './estimation-list.component.html',
   styleUrl: './estimation-list.component.css',
 })
 export class EstimationListComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
-  estimationList: ContainerData[] = [];
+  estimationList: EstimationData[] = [];
   isLoading: boolean = false;
   errorMessage: string = '';
+  estimateForm: FormGroup;
 
   constructor(
     public inject: Injector,
-    private indexDbService: IndexDbServiceService
+    private sharedService: SharedService,
+    private fb: FormBuilder
   ) {
     super(inject);
   }
 
-  ngOnInit(): void {
-    this.loadEstimations();
+  // ngOnInit(): void {
+  //   this.subscribeToEstimationData();
+  // }
+
+  // private subscribeToEstimationData(): void {
+  //   debugger;
+  //   this.sharedService.estimationData$
+  //     .pipe(takeUntil(this.destroy$))
+  //     .subscribe({
+  //       next: (data) => {
+  //         if (data) {
+  //           this.estimationList = [data];
+  //           console.log('Received estimation data:', this.estimationList);
+  //         }
+  //       },
+  //       error: (error) => {
+  //         this.logger?.error(
+  //           "Error receiving estimation data",
+  //           error,
+  //           this.constructor.name,
+  //           "subscribeToEstimationData"
+  //         );
+  //         this.errorMessage = 'Failed to load estimation data';
+  //       }
+  //     });
+  // }
+
+
+
+  // new code ////
+  ngOnInit() {
+    this.estimateForm = this.fb.group({
+      ACEPNo: [''],
+      CSCPlateNo: [''],
+      Comments: [''],
+      CompleteUpdate: [''],
+      ContPayLoad: [0],
+      ContTareWt: [0],
+      CrtBy: [''],
+      DMCurrencyId: [0],
+      ESTSTATUSTYPE: [''],
+      EstimateDoneBy: [''],
+      EstimateId: [0],
+      EstimateNo: [''],
+      GeoId: [0],
+      MFgName: [''],
+      ManfMonthYr: [''],
+      MfgId: [0],
+      PendingEstimationCompletion: this.fb.array([]),
+    });
+
+    // this.sharedService.estimationData$
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe(data => {
+    //     if (data) {
+    //       this.setFormData(data);
+    //     }
+    //   });
+    this.sharedService.gridData$.pipe(takeUntil(this.destroy$)).subscribe(data => {
+      if (data) {
+        this.setFormData(data);
+      }
+    });
   }
 
-  loadEstimations(): void {
-    this.isLoading = true;
-    this.errorMessage = '';
-
-    this.indexDbService.getData("T_Container", "MNRKey")
-      .then((res) => {
-        if (res) {
-          // Ensure we always have an array
-          this.estimationList = Array.isArray(res) ? res : [res];
-          console.log('Loaded estimation data:', this.estimationList);
-        } else {
-          this.estimationList = [];
-        }
-      })
-      
-      .catch((error) => {
-        this.logger?.error(
-          "Error loading estimations",
-          error,
-          this.constructor.name,
-          "loadEstimations"
-        );
-        this.errorMessage = 'Failed to load estimations';
-        this.estimationList = [];
-      })
-      .finally(() => {
-        this.isLoading = false;
-      });
-  }
-
-  removeItem(item: ContainerData): void {
-    const index = this.estimationList.indexOf(item);
-    if (index > -1) {
-      this.estimationList.splice(index, 1);
-      // Here you can add logic to persist the change to IndexDB if needed
+  setFormData(data: GridData) {
+    if (!data?.formData) return;
+    
+    const formData = data.formData;
+    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+    
+    // Clear existing items
+    while (pendingItems.length) {
+      pendingItems.removeAt(0);
     }
+
+    // Add new item
+    const newItem = this.fb.group({
+      EstimateId: [0],
+      EstimateDtlID: [0],
+      RepairSetItemId: [0],
+      RepairModeCode: [formData.repairModeCodes],
+      RepairModeCodedesc: [formData.repairModeCodeName],
+      LocationCode: [formData.locationCodeName],
+      CompCode: [formData.componentCodeName],
+      RP1: [formData.damageTypeName],
+      RP2: [formData.repairTypeName],
+      Comments: [''],
+      Height: [0],
+      LabourHrs: [0],
+      LabourRate: [0],
+      LabourValue: [0],
+      MaterialRate: [0],
+      MaterialValue: [0],
+      TotalValue: [0],
+      Parts: this.fb.array([])
+    });
+
+    pendingItems.push(newItem);
+  }
+
+  get pendingItems(): FormArray {
+    return this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+  }
+
+  getPartsArray(item: AbstractControl): FormArray {
+    return item.get('Parts') as FormArray;
+  }
+
+  removeRow(index: number) {
+    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+    pendingItems.removeAt(index);
   }
 
   ngOnDestroy(): void {

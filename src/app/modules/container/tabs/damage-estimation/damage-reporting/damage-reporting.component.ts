@@ -91,6 +91,17 @@ interface EstimatePayload {
   PendingEstimationCompletion: PendingEstimation[];
 }
 
+export interface FormSelectionData {
+  locationCodeName: string;
+  repairModeCodeName: string;
+  repairModeCodes: string;
+  componentCodeName: string;
+  damageTypeName: string;
+  repairTypeName: string;
+  uomName: string;
+  responsibleName: string;
+}
+
 @LogClass()
 @Component({
   selector: "app-damage-reporting",
@@ -119,6 +130,7 @@ export class DamageReportingComponent
   parts: any[] = [];
   private destroy$ = new Subject<void>();
   LocationCodeList: any[] = [];
+
   RepairModeCodeList: string[];
   DamageTypeList: any[] = [];
   RepairTypeList: any[] = [];
@@ -128,6 +140,17 @@ export class DamageReportingComponent
   RepairModeCodeDataList: any[] = [];
   receivedData: SharedDataType | null = null;
   damageForm: FormGroup;
+
+  formSelectionData: FormSelectionData = {
+    locationCodeName: '',
+    repairModeCodeName: '',
+    repairModeCodes: '',
+    componentCodeName: '',
+    damageTypeName: '',
+    repairTypeName: '',
+    uomName: '',
+    responsibleName: ''
+  };
 
   constructor(
     public inject: Injector,
@@ -331,7 +354,6 @@ export class DamageReportingComponent
   }
 
   onPartDataReceived(data: any, index: number): void {
-    debugger;
     if (data) {
       // Ensure the parts array has enough elements
       while (this.parts.length <= index) {
@@ -346,15 +368,24 @@ export class DamageReportingComponent
     }
   }
 
+
+  addGridData() {
+    let formData = this.formSelectionData;
+    const mainFormData = this.damageForm.value;
+
+    const gridDataSave = {
+      formData,
+      // mainFormData,
+    }
+
+    this.sharedService.setGridData(gridDataSave);      
+
+
+  }
+
   Submit() {
     if (this.damageForm.value) {
-
-      const finalValue = {
-        ...this.containerData,
-        ...this.damageForm.value,
-        ...this.parts
-      }
-      
+      let formData = this.formSelectionData
       const mainFormData = this.damageForm.value;
       
       // Filter out empty parts and ensure we have valid data
@@ -425,8 +456,9 @@ export class DamageReportingComponent
           PendingEstimationCompletion: [pendingEstimation]
       };
 
-      console.log('Submitting payload:', finalPayload);
-      
+      // Share the data with the estimation list component
+      // this.sharedService.setEstimationData(finalPayload);
+
       // Call the API service
       this.damage_reporting.submitEstimate(finalPayload)
         .pipe(takeUntil(this.destroy$))
@@ -444,7 +476,6 @@ export class DamageReportingComponent
   
 
   getRepairModeCode(selectedItem: any) {
-    debugger;
     const LocationCode = selectedItem.Name;
     let Text: string = "";
     const isLiveRefer = "";
@@ -479,7 +510,7 @@ export class DamageReportingComponent
   }
 
   fillLocationCodeDependent(selectedItem: any) {
-    debugger;
+    this.formSelectionData.locationCodeName = selectedItem.Name;
     if (!selectedItem) {
       this.ComponentCodeList = [];
       this.RepairModeCodeDataList = [];
@@ -503,6 +534,9 @@ export class DamageReportingComponent
   }
 
   SetOnReapirModeCodeChange(selectedItem: any) {
+    this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
+    this.formSelectionData.repairModeCodeName = selectedItem.ModeCodeDescription;
+
     if (!selectedItem) {
       return;
     }
@@ -533,6 +567,26 @@ export class DamageReportingComponent
         );
       },
     });
+  }
+
+  fillComponentCodeDependent(selectedItem: any) {
+    this.formSelectionData.componentCodeName = selectedItem.Name;
+  }
+
+  fillDamageTypeDependent(selectedItem: any) {
+    this.formSelectionData.damageTypeName = selectedItem.LongName;
+  }
+
+  fillRepairTypeDependent(selectedItem: any) {
+    this.formSelectionData.repairTypeName = selectedItem.LongName;
+  }
+
+  fillUOMDependent(selectedItem: any) {
+    this.formSelectionData.uomName = selectedItem.Code;
+  }
+
+  fillResponsibleDependent(selectedItem: any) {
+    this.formSelectionData.responsibleName = selectedItem.Desc;
   }
 
   // onSubmit() {

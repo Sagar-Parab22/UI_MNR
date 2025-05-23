@@ -4,14 +4,79 @@ import {
   PartCodeSharedType,
   SharedDataType,
 } from "../damage-reporting.interface";
+import { FormSelectionData } from "../damage-reporting.component";
+
+export interface GridData {
+  formData: FormSelectionData;
+  // mainFormData: any;
+}
+
+export interface EstimationData {
+  GeoId: number;
+  EstimateId: number;
+  EstimateNo: string;
+  EstimateDoneBy: string;
+  CSCPlateNo: string;
+  ManfMonthYr: string;
+  ContPayLoad: number;
+  ContTareWt: number;
+  ACEPNo: string;
+  CompleteUpdate: string;
+  ESTSTATUSTYPE: string;
+  CrtBy: string;
+  MfgId: string;
+  DMCurrencyId: number;
+  SiteID: number;
+  MFgName: string;
+  Comments: string;
+  ErrorMsg: string | null;
+  EstimateNoOut: string;
+  PendingEstimationCompletion: any[];
+}
+
+export interface gridDataSave {
+  GeoId: number;
+  EstimateId: number;
+  EstimateNo: string;
+  EstimateDoneBy: string;
+  CSCPlateNo: string;
+  ManfMonthYr: string;
+  componentCodeName: string;
+  damageTypeName: string;
+  locationCodeName: string;
+  repairTypeName: string;
+  uomName: string;
+  responsibleName: string;
+  PartNo: string;
+  Qty: number;
+  
+}
 
 @Injectable({ providedIn: "root" })
 export class SharedService {
   private dataSource = new BehaviorSubject<SharedDataType | null>(null);
   sharedData$ = this.dataSource.asObservable();
 
+  private estimationDataSubject = new BehaviorSubject<EstimationData | null>(null);
+  estimationData$ = this.estimationDataSubject.asObservable();
+
+  private gridDataSubject = new BehaviorSubject<GridData | null>(null);
+  gridData$ = this.gridDataSubject.asObservable();
+
   public setData(data: SharedDataType) {
     this.dataSource.next(data);
+  }
+
+  setEstimationData(data: EstimationData) {
+    this.estimationDataSubject.next(data);
+  }
+
+  setGridData(data: GridData) {
+    this.gridDataSubject.next(data);
+  }
+
+  getEstimationData() {
+    return this.estimationDataSubject.value;
   }
 }
 
