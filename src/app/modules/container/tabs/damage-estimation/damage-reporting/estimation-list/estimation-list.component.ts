@@ -73,6 +73,7 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
           this.estimationList = [];
         }
       })
+      
       .catch((error) => {
         this.logger?.error(
           "Error loading estimations",
