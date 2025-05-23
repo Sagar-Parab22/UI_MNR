@@ -38,6 +38,11 @@ export class LayoutComponent {
     // { label: 'Reports', route: '/reports', key: 'reports' },
   ];
 
+  dashboardTabs: TabLink[] = [
+    { name: 'Overview', link: 'dashboard' },
+    { name: 'Analytics', link: 'dashboard/analytics' },
+  ];
+
   containerTabs: TabLink[] = [
     { name: 'External Containers', link: 'container' },
     { name: 'Depot Containers', link: 'container/depot' },
@@ -106,6 +111,9 @@ export class LayoutComponent {
   // }
   setDefaultSubTab(menu: string) {
     switch (menu) {
+      case 'dashboard':
+        this.activeSubTab = this.dashboardTabs?.[0];
+        break;  
       case 'container':
         this.activeSubTab = this.containerTabs?.[0];
         break;
@@ -133,6 +141,16 @@ export class LayoutComponent {
     }
     //   }
     this.setDefaultSubTab(menu);
+  }
+
+  get activeTabList() {
+    switch (this.activeMenu) {
+      case 'dashboard': return this.dashboardTabs;
+      case 'container': return this.containerTabs;
+      case 'masters': return this.masterTab;
+      case 'spares': return this.spareTab;
+      default: return [];
+    }
   }
 
   get topLevelRoute(): string {

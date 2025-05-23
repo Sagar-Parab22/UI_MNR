@@ -117,57 +117,36 @@
     <!-- Dynamic Sidebar -->
     <div *ngIf="showSidebar">
       <ng-container [ngSwitch]="activeMenu">
-
-        <!-- Dashboard Sidebar -->
         <ng-container *ngSwitchCase="'dashboard'">
-          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Overview</button>
-          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Analytics</button>
+          <ng-container *ngTemplateOutlet="sidebarTemplate; context: { items: dashboardTabs }"></ng-container>
         </ng-container>
-
-        <!-- Container Sidebar -->
         <ng-container *ngSwitchCase="'container'">
-
-          <div class="border-2 border-[#009CB1] rounded-sm w-48 shadow-md mt-2 ml-2 overflow-hidden">
-            <button *ngFor="let item of containerTabs" (click)="setActiveSubTab(item)" [ngClass]="{
-                'sidebar-tab-active': activeSubTab === item,
-                'sidebar-tab-inactive': activeSubTab !== item
-              }" class="sidebar-tab">
-              {{ item.name }}
-            </button>
-          </div>
+          <ng-container *ngTemplateOutlet="sidebarTemplate; context: { items: containerTabs }"></ng-container>
         </ng-container>
-
-        <!-- Masters Sidebar -->
         <ng-container *ngSwitchCase="'masters'">
-          <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
-            <button *ngFor="let item of masterTab" (click)="setActiveSubTab(item)" [ngClass]="{
-                    'sidebar-tab-active': activeSubTab === item,
-                    'sidebar-tab-inactive': activeSubTab !== item
-                  }" class="sidebar-tab">
-              {{ item.name }}
-            </button>
-          </div>
+          <ng-container *ngTemplateOutlet="sidebarTemplate; context: { items: masterTab }"></ng-container>
         </ng-container>
-
-        <!-- Spares Sidebar -->
         <ng-container *ngSwitchCase="'spares'">
-          <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
-            <button *ngFor="let item of spareTab" (click)="setActiveSubTab(item)" [ngClass]="{
-                    'sidebar-tab-active': activeSubTab === item,
-                    'sidebar-tab-inactive': activeSubTab !== item
-                  }" class="sidebar-tab">
-              {{ item.name }}
-            </button>
-          </div>
+          <ng-container *ngTemplateOutlet="sidebarTemplate; context: { items: spareTab }"></ng-container>
         </ng-container>
-
-        <!-- Reports Sidebar -->
-        <ng-container *ngSwitchCase="'reports'">
-          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Summary</button>
-          <button class="text-left px-4 py-2 hover:bg-[#DFF6FB] text-sm">Audit Logs</button>
-        </ng-container>
-
       </ng-container>
+      
+      <ng-template #sidebarTemplate let-items="items">
+        <div class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
+          <button
+            *ngFor="let item of items"
+            (click)="setActiveSubTab(item)"
+            [ngClass]="{
+              'sidebar-tab-active': activeSubTab === item,
+              'sidebar-tab-inactive': activeSubTab !== item
+            }"
+            class="sidebar-tab"
+          >
+            {{ item.name }}
+          </button>
+        </div>
+      </ng-template>
+      
     </div>
     <div>
     </div>
