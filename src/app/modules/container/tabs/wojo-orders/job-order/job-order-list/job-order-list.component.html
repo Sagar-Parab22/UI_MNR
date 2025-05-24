@@ -1,44 +1,9 @@
 <div class="p-4 space-y-3">
   <div *ngFor="let jo of jobOrder; let i = index" class="border rounded px-4 py-2">
-    <div class="flex justify-between items-start gap-4">
-
-      <!-- Left info area -->
-      <div class="flex items-start gap-2 flex-wrap flex-grow">
-        <input type="checkbox" [(ngModel)]="jo.selected" (change)="onCheckboxChange($event, i)" class="mt-1" />
-        <div>
-          <p class="text-700-title">
-            Job Order ID - <span>{{ jobOrderId }}</span>
-          </p>
-          <p class="text-400">
-            Updated on & by - {{ jo.updatedOn }}, {{ jo.updatedBy }}
-          </p>
-        </div>
-        <!-- <p class="text-700-title font-bold">|</p>
-        <p class="text-orange-600 text-700-title">Pending</p>
-        <p class="text-700-title font-bold">|</p>
-        <p class="text-700-title">{{ jo.createdBy }}</p> -->
-      </div>
-
-      <!-- Right buttons + work order container -->
-      <div class="flex flex-col items-end">
-        <div class="flex items-center gap-2">
-          <button class="p-1">
-            <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
-          </button>
-          <p class="font-bold">|</p>
-          <button class="p-1" (click)="jo.show = !jo.show">
-            <nz-icon [nzType]="jo.show ? 'up-circle' : 'down-circle'" nzTheme="fill"></nz-icon>
-          </button>
-        </div>
-
-        <!-- Work order below buttons -->
-        
-      </div>
-    </div>
-    <div *ngIf="jo.show" class="mt-5 w-full">
-      <app-job-order [index]="i"
-      (onDelete)="deleteJobOrder(i)"
-      (onSelected)="handleSelection($event)" (SetJobOrderId)="onJobOrderUpdated($event)" #childRef></app-job-order>
+    
+    <div class="mt-5 w-full">
+      <app-job-order [index]="i" [jobOrder]="jo"
+      #childRef></app-job-order>
     </div>
   </div>
 </div>

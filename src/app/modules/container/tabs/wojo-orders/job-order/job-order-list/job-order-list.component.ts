@@ -1,5 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { Component, Injector, Input, ViewChild } from "@angular/core";
+import {
+  ChangeDetectorRef,
+  Component,
+  Injector,
+  Input,
+  ViewChild,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { JobOrderComponent } from "../job-order.component";
@@ -28,6 +34,7 @@ export class JobOrderListComponent extends LoggerHolderMixin(
   selectedJobOrders: any[] = [];
   jobOrderId: any;
   index!: number;
+  jo = { show: false };
   @ViewChild("childRef") childComponent!: JobOrderComponent;
 
   toggleWorkOrder(): void {
@@ -36,24 +43,25 @@ export class JobOrderListComponent extends LoggerHolderMixin(
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService
+    private orderService: WorkJobOrderService,
+    private cdr: ChangeDetectorRef
   ) {
     super(inject);
   }
 
-  handleSelection(jobOrder: any) {
-    const exists = this.selectedJobOrders.find((jo) => jo.id === jobOrder.id);
-    if (!exists) {
-      this.selectedJobOrders.push(jobOrder);
-    }
-  }
+  // handleSelection(jobOrder: any) {
+  //   const exists = this.selectedJobOrders.find((jo) => jo.id === jobOrder.id);
+  //   if (!exists) {
+  //     this.selectedJobOrders.push(jobOrder);
+  //   }
+  // }
 
-  deleteJobOrder(index: number) {
-    const deleted = this.jobOrder.splice(index, 1)[0];
-    this.selectedJobOrders = this.selectedJobOrders.filter(
-      (jo) => jo.id !== deleted.id
-    );
-  }
+  // deleteJobOrder(index: number) {
+  //   const deleted = this.jobOrder.splice(index, 1)[0];
+  //   this.selectedJobOrders = this.selectedJobOrders.filter(
+  //     (jo) => jo.id !== deleted.id
+  //   );
+  // }
 
   ngOnInit(): void {
     const estimateID: number = 59;
@@ -64,13 +72,13 @@ export class JobOrderListComponent extends LoggerHolderMixin(
       .subscribe({
         next: (data) => {
           this.jobOrder = data;
-          if (
-            Array.isArray(data) &&
-            data.length > 0 &&
-            this.index <= data.length
-          ) {
-            this.jobOrderId = data[this.index].JobOrder;
-          }
+          // if (
+          //   Array.isArray(data) &&
+          //   data.length > 0 &&
+          //   this.index <= data.length
+          // ) {
+          //   this.jobOrderId = data[this.index].JobOrder;
+          // }
         },
         error: (error) => {
           this.logger?.error(
@@ -83,14 +91,14 @@ export class JobOrderListComponent extends LoggerHolderMixin(
       });
   }
 
-  onCheckboxChange(event: any, index: number) {
-    const isChecked = (event.target as HTMLInputElement).checked;
-    this.childComponent.updateDataFromParent(isChecked);
-  }
+  // onCheckboxChange(event: any, index: number) {
+  //   const isChecked = (event.target as HTMLInputElement).checked;
+  //   this.childComponent.updateDataFromParent(isChecked);
+  // }
 
-  onJobOrderUpdated(updatedData: any) {
-    this.jobOrderId = updatedData;
-  }
+  // onJobOrderUpdated(updatedData: any) {
+  //   this.jobOrderId = updatedData;
+  // }
 
   ngOnDestroy(): void {
     this.destroy$.next();

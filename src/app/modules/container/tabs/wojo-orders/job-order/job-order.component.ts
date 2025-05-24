@@ -7,7 +7,12 @@ import {
   Input,
   Output,
 } from "@angular/core";
-import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { takeUntil } from "rxjs/internal/operators/takeUntil";
 import { Subject } from "rxjs/internal/Subject";
@@ -19,7 +24,7 @@ import { JobOrderService } from "../services/shared_data.service";
 @Component({
   selector: "app-job-order",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule],
+  imports: [CommonModule, NzIconModule, ReactiveFormsModule, FormsModule],
   templateUrl: "./job-order.component.html",
   styleUrl: "./job-order.component.css",
 })
@@ -137,12 +142,10 @@ export class JobOrderComponent extends LoggerHolderMixin(
   }
 
   updateDataFromParent(isChecked: boolean) {
-    debugger;
     if (isChecked) {
       this.sharedData.addIndex(this.index);
       this.setData();
     } else {
-      debugger;
       this.sharedData.removeIndex(this.index);
       this.sharedData.removeDataByIndex(this.index);
     }
@@ -157,6 +160,11 @@ export class JobOrderComponent extends LoggerHolderMixin(
       Remark: this.remark,
     };
     this.sharedData.setData(data);
+  }
+
+  onCheckboxChange(event: any) {
+    const isChecked = (event.target as HTMLInputElement).checked;
+    if (isChecked) this.setData();
   }
 
   ngOnDestroy(): void {
