@@ -92,6 +92,7 @@ export class WorkOrderComponent
           );
         },
       });
+    this.getForeManData();
   }
 
   getForeManData(): void {

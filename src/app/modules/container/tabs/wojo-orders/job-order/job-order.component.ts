@@ -1,12 +1,5 @@
 import { CommonModule } from "@angular/common";
-import {
-  Component,
-  EventEmitter,
-  inject,
-  Injector,
-  Input,
-  Output,
-} from "@angular/core";
+import { Component, inject, Injector, Input } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -40,12 +33,8 @@ export class JobOrderComponent extends LoggerHolderMixin(
   foremanData: ForemanData[] = [];
 
   @Input() jobOrder: any;
-  @Input() checkboxChange: any;
   @Input() index!: number;
 
-  @Output() onDelete = new EventEmitter<number>();
-  @Output() onSelected = new EventEmitter<any>();
-  @Output() SetJobOrderId = new EventEmitter<any>();
   selectedForemanId: string = "";
   remark: string = "";
 
@@ -95,7 +84,6 @@ export class JobOrderComponent extends LoggerHolderMixin(
             this.index <= data.length
           ) {
             this.jobOrderData = data[this.index];
-            this.SetJobOrderId.emit(this.jobOrderData.JobOrder);
             this.jobOrderData &&
               this.JobOrderForm.patchValue(this.jobOrderData);
           }
