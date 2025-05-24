@@ -60,3 +60,8 @@ export interface JobDetail {
   AssignedTo: string;
   Remark: string;
 }
+
+export interface ForemanData {
+  Id: number;
+  FullName: string;
+}

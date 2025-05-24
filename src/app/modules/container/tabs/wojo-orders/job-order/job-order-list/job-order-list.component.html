@@ -2,7 +2,6 @@
   <div *ngFor="let jo of jobOrder; let i = index" class="border rounded px-4 py-2">
     <div class="flex justify-between items-start gap-4">
 
-
       <!-- Left info area -->
       <div class="flex items-start gap-2 flex-wrap flex-grow">
         <input type="checkbox" [(ngModel)]="jo.selected" (change)="onCheckboxChange($event, i)" class="mt-1" />
@@ -14,10 +13,10 @@
             Updated on & by - {{ jo.updatedOn }}, {{ jo.updatedBy }}
           </p>
         </div>
-        <p class="text-700-title font-bold">|</p>
+        <!-- <p class="text-700-title font-bold">|</p>
         <p class="text-orange-600 text-700-title">Pending</p>
         <p class="text-700-title font-bold">|</p>
-        <p class="text-700-title">{{ jo.createdBy }}</p>
+        <p class="text-700-title">{{ jo.createdBy }}</p> -->
       </div>
 
       <!-- Right buttons + work order container -->

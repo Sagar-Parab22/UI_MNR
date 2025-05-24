@@ -5,7 +5,7 @@ import { BehaviorSubject } from "rxjs";
   providedIn: "root",
 })
 export class JobOrderService {
-  private data = new BehaviorSubject<number[]>([]);
+  private data = new BehaviorSubject<any[]>([]);
   data$ = this.data.asObservable();
 
   setData(data: any) {
@@ -22,5 +22,13 @@ export class JobOrderService {
   removeIndex(index: number) {
     const current = this.data.value.filter((i) => i !== index);
     this.data.next(current);
+  }
+
+  removeDataByIndex(indexToRemove: number) {
+    const currentData = this.data.getValue();
+    const filteredData = currentData.filter(
+      (item) => item.index !== indexToRemove
+    );
+    this.data.next(filteredData);
   }
 }

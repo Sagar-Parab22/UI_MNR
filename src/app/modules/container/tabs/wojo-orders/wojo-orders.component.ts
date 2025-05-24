@@ -39,22 +39,21 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   updateJobOrder() {
-    this.updateJobOrderFlagChange(true);
     debugger;
-    this.sharedData.data$.subscribe(
-      (value) => {
+    this.sharedData.data$.subscribe({
+      next: (value) => {
         this.jobOrderData = value;
         console.log("Received shared data:", value);
       },
-      (error) => {
+      error: (error) => {
         this.logger?.error(
           "Error Occured",
           error,
           this.constructor.name,
           "updateJobOrder"
         );
-      }
-    );
+      },
+    });
   }
 
   showReAssign() {

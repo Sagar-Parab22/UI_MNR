@@ -7,7 +7,6 @@ import { takeUntil } from "rxjs/internal/operators/takeUntil";
 import { Subject } from "rxjs";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
 import { WorkJobOrderService } from "../../../../services/wojo.service";
-import { JobOrderService } from "../../services/shared_data.service";
 
 @Component({
   selector: "app-job-order-list",
@@ -28,6 +27,7 @@ export class JobOrderListComponent extends LoggerHolderMixin(
   jobOrder: any[] = [];
   selectedJobOrders: any[] = [];
   jobOrderId: any;
+  index!: number;
   @ViewChild("childRef") childComponent!: JobOrderComponent;
 
   toggleWorkOrder(): void {
@@ -36,8 +36,7 @@ export class JobOrderListComponent extends LoggerHolderMixin(
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService,
-    private sharedData: JobOrderService
+    private orderService: WorkJobOrderService
   ) {
     super(inject);
   }
@@ -59,14 +58,19 @@ export class JobOrderListComponent extends LoggerHolderMixin(
   ngOnInit(): void {
     const estimateID: number = 59;
     const siteID: number = 4;
-    debugger;
     this.orderService
       .getJobOrder(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
           this.jobOrder = data;
+          if (
+            Array.isArray(data) &&
+            data.length > 0 &&
+            this.index <= data.length
+          ) {
+            this.jobOrderId = data[this.index].JobOrder;
+          }
         },
         error: (error) => {
           this.logger?.error(
@@ -81,14 +85,7 @@ export class JobOrderListComponent extends LoggerHolderMixin(
 
   onCheckboxChange(event: any, index: number) {
     const isChecked = (event.target as HTMLInputElement).checked;
-
-    if (event.target.checked) {
-      debugger;
-      this.sharedData.addIndex(index);
-      this.childComponent.updateDataFromParent(isChecked);
-    } else {
-      this.sharedData.removeIndex(index);
-    }
+    this.childComponent.updateDataFromParent(isChecked);
   }
 
   onJobOrderUpdated(updatedData: any) {

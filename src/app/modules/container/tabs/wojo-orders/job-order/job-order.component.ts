@@ -13,7 +13,7 @@ import { takeUntil } from "rxjs/internal/operators/takeUntil";
 import { Subject } from "rxjs/internal/Subject";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
-import { EstimateJob } from "../models/model.interface";
+import { EstimateJob, ForemanData } from "../models/model.interface";
 import { JobOrderService } from "../services/shared_data.service";
 
 @Component({
@@ -32,7 +32,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
   jobOrderData: EstimateJob;
   estimateID: number = 59;
   siteID: number = 4;
-  foremanData: any[] = [];
+  foremanData: ForemanData[] = [];
 
   @Input() jobOrder: any;
   @Input() checkboxChange: any;
@@ -109,9 +109,8 @@ export class JobOrderComponent extends LoggerHolderMixin(
   }
 
   onForemanChange(event: Event) {
-    debugger;
     const selectElement = event.target as HTMLSelectElement;
-    this.selectedForemanId = selectElement.id;
+    this.selectedForemanId = selectElement.value;
   }
 
   onTextareaInput(event: Event) {
@@ -124,7 +123,6 @@ export class JobOrderComponent extends LoggerHolderMixin(
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
           this.foremanData = data;
         },
         error: (error) => {
@@ -140,7 +138,14 @@ export class JobOrderComponent extends LoggerHolderMixin(
 
   updateDataFromParent(isChecked: boolean) {
     debugger;
-    if (isChecked) this.setData();
+    if (isChecked) {
+      this.sharedData.addIndex(this.index);
+      this.setData();
+    } else {
+      debugger;
+      this.sharedData.removeIndex(this.index);
+      this.sharedData.removeDataByIndex(this.index);
+    }
   }
 
   setData() {
@@ -148,10 +153,9 @@ export class JobOrderComponent extends LoggerHolderMixin(
       index: this.index,
       EstimateDtlId: this.jobOrderData?.EstimateDetailId,
       JobOrder: this.jobOrderData?.JobOrder,
-      AssignedTo: this.selectedForemanId,
+      AssignedTo: Number(this.selectedForemanId),
       Remark: this.remark,
     };
-    debugger;
     this.sharedData.setData(data);
   }
 
