@@ -1,5 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Injector,
+  Input,
+  Output,
+} from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { takeUntil } from "rxjs/internal/operators/takeUntil";
@@ -7,6 +14,7 @@ import { Subject } from "rxjs/internal/Subject";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { EstimateJob } from "../models/model.interface";
+import { JobOrderService } from "../services/shared_data.service";
 
 @Component({
   selector: "app-job-order",
@@ -21,7 +29,20 @@ export class JobOrderComponent extends LoggerHolderMixin(
   }
 ) {
   showForm: boolean = true;
-  jobOrder: EstimateJob;
+  jobOrderData: EstimateJob;
+  estimateID: number = 59;
+  siteID: number = 4;
+  foremanData: any[] = [];
+
+  @Input() jobOrder: any;
+  @Input() checkboxChange: any;
+  @Input() index!: number;
+
+  @Output() onDelete = new EventEmitter<number>();
+  @Output() onSelected = new EventEmitter<any>();
+  @Output() SetJobOrderId = new EventEmitter<any>();
+  selectedForemanId: string = "";
+  remark: string = "";
 
   toggleForm(): void {
     this.showForm = !this.showForm;
@@ -34,27 +55,45 @@ export class JobOrderComponent extends LoggerHolderMixin(
   JobOrderForm!: FormGroup;
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
+  @Input() data: any;
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService
+    private orderService: WorkJobOrderService,
+    private sharedData: JobOrderService
   ) {
     super(inject);
-    this.JobOrderForm = this.fb.group({});
+    this.JobOrderForm = this.fb.group({
+      AssignedTo: [""],
+      CurrencyName: [""],
+      Description: [""],
+      EstimateDetailId: [""],
+      JobOrder: [""],
+      LabourHours: [0],
+      LabourValue: [0],
+      MaterialValue: [0],
+      ModeCode: [""],
+      Qty: [0],
+      TotalValue: [0],
+    });
   }
 
   ngOnInit(): void {
-    const estimateID: number = 59;
-    const siteID: number = 4;
-    debugger;
     this.orderService
-      .getJobOrder(estimateID, siteID)
+      .getJobOrder(this.estimateID, this.siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
-          // this.jobOrder = data;
-          // this.JobOrderForm.patchValue(this.jobOrder);
+          if (
+            Array.isArray(data) &&
+            data.length > 0 &&
+            this.index <= data.length
+          ) {
+            this.jobOrderData = data[this.index];
+            this.SetJobOrderId.emit(this.jobOrderData.JobOrder);
+            this.jobOrderData &&
+              this.JobOrderForm.patchValue(this.jobOrderData);
+          }
         },
         error: (error) => {
           this.logger?.error(
@@ -65,6 +104,55 @@ export class JobOrderComponent extends LoggerHolderMixin(
           );
         },
       });
+
+    this.getForeManData();
+  }
+
+  onForemanChange(event: Event) {
+    debugger;
+    const selectElement = event.target as HTMLSelectElement;
+    this.selectedForemanId = selectElement.id;
+  }
+
+  onTextareaInput(event: Event) {
+    this.remark = (event.target as HTMLTextAreaElement).value;
+  }
+
+  getForeManData(): void {
+    this.orderService
+      .getStaffDetails(this.siteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+          this.foremanData = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "getForeManData"
+          );
+        },
+      });
+  }
+
+  updateDataFromParent(isChecked: boolean) {
+    debugger;
+    if (isChecked) this.setData();
+  }
+
+  setData() {
+    const data = {
+      index: this.index,
+      EstimateDtlId: this.jobOrderData?.EstimateDetailId,
+      JobOrder: this.jobOrderData?.JobOrder,
+      AssignedTo: this.selectedForemanId,
+      Remark: this.remark,
+    };
+    debugger;
+    this.sharedData.setData(data);
   }
 
   ngOnDestroy(): void {

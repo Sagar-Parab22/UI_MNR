@@ -33,11 +33,30 @@ export interface EstimateDetailDTO {
 }
 
 export interface EstimateJob {
-  AssignedTo: string | null;
+  AssignedTo: string | null; // e.g., null
+  CurrencyName: string; // e.g., "EURO"
   Description: string; // e.g., "Periodic Preventative Maintenance Service"
   EstimateDetailId: number; // e.g., 16
   JobOrder: string; // e.g., "ESXXROM250512361X.01-JO001"
   LabourHours: number; // e.g., 1.5
+  LabourValue: number; // e.g., 45
+  MaterialValue: number; // e.g., 51
   ModeCode: string; // e.g., "31/0952"
   Qty: number; // e.g., 2
+  TotalValue: number; // e.g., 96
+}
+
+export interface JobAssignment {
+  GeoId: number;
+  EstimateID: number;
+  StaffId: number;
+  Json_Values: JobDetail[];
+  CrtBy: string;
+}
+
+export interface JobDetail {
+  EstimateDtlID: number;
+  JobNo: string;
+  AssignedTo: string;
+  Remark: string;
 }

@@ -49,7 +49,7 @@ export class WorkJobOrderService {
     });
 
     return this.baseApiService.getHeaders(
-      API_URLS.WORKJOBORDER.GET_WORKORDERDATA,
+      API_URLS.WORKJOBORDER.GET_STAFFDETAILS,
       {
         headers,
       }

@@ -118,6 +118,9 @@
       <p class="text-400">Assign the Work Order to Foreman -</p>
       <select class="textbox-180 text-400">
         <option>Select</option>
+        <option *ngFor="let foreman of foremanData" [value]="foreman.Id">
+          {{ foreman.FullName }}
+        </option>
       </select>
     </div>
     <div>

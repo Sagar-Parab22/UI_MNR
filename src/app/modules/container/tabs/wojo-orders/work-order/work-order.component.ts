@@ -27,6 +27,8 @@ export class WorkOrderComponent
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
   workOrder: EstimateDetailDTO;
+  foremanData: any[] = [];
+  siteID: number = 4;
 
   constructor(
     public inject: Injector,
@@ -71,15 +73,12 @@ export class WorkOrderComponent
   ngOnInit(): void {
     const estimateID: number = 59;
     const siteID: number = 4;
-    debugger;
     this.orderService
       .getPendingWorkOrderDetails(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
           if (Array.isArray(data) && data.length > 0) {
-            debugger;
             this.workOrder = data[0];
             this.workOrder && this.WorkOrderForm.patchValue(this.workOrder);
           }
@@ -90,6 +89,25 @@ export class WorkOrderComponent
             error,
             this.constructor.name,
             "ngOnInit"
+          );
+        },
+      });
+  }
+
+  getForeManData(): void {
+    this.orderService
+      .getStaffDetails(this.siteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          this.foremanData = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "getForeManData"
           );
         },
       });
