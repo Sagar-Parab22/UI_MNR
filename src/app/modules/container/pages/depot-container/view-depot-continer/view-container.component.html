@@ -1,0 +1,138 @@
+<!-- Breadcrumb -->
+<div class="text-400-breadcrumb mb-3">
+  <!-- <span class="text-primary font-medium cursor-pointer">&larr;</span> -->
+  <span (click)="back()" class="ml-2 text-text-blue cursor-pointer"
+    >Depot Containers</span
+  >
+  <span class="mx-1 text-text-grey">&gt;&gt;</span>
+  <span>{{ depotContainer?.ContainerNo }}</span>
+</div>
+
+<div class="w-full border border-border-grey p-4 bg-white">
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <div class="flex items-center gap-2 py-2">
+      <h2 class="text-700-title">{{ depotContainer?.ContainerNo }}</h2>
+      <a
+        (click)="editDepotContainer()"
+        class="text-700-title text-text-blue underline"
+        >Edit</a
+      >
+    </div>
+    <!-- Right Side: Info + Toggle -->
+    <div class="flex items-center gap-3">
+      <p class="text-400">
+        Added On -
+        <span>{{ depotContainer?.CrtDate | date : "dd MMM yyyy" }}</span
+        >, Last Edited -
+        <span>{{ depotContainer?.LastEditedOn | date : "dd MMM yyyy" }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-4 gap-4 px-2 mb-2">
+    <div>
+      <div class="block text-400">Operator Code/Name</div>
+      <div class="text-700">{{ depotContainer?.OperatorCodeName }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Estimate Type</div>
+      <div class="text-700">{{ depotContainer?.EstimateType }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Estimate Number</div>
+      <!-- <div class="text-700">{{ depotContainer?.ContainerNo }}</div> -->
+    </div>
+    <div>
+      <div class="block text-400">Container Number</div>
+      <div class="text-700">{{ depotContainer?.ContainerNo }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Container ISO Size/Type</div>
+      <div class="text-700">{{ depotContainer?.ISOSizeType }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Depot Size/Type</div>
+      <div class="text-700">{{ depotContainer?.DepotSzTy }}</div>
+    </div>
+
+    <div>
+      <div class="block text-400">OPR Condition Code</div>
+      <div class="text-700">{{ depotContainer?.OPRConditionCode }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Depot Condition Code</div>
+      <div class="text-700">{{ depotContainer?.DepotConditionCode }}</div>
+    </div>
+    <div>
+      <div class="block text-400">EIR Number</div>
+      <div class="text-700">{{ depotContainer?.EIRNo }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Physical Inflow Date & Time</div>
+      <div class="text-700">{{ depotContainer?.PhysicalInFlw }}</div>
+    </div>
+    <div>
+      <div class="block text-400">CSC Plate Number</div>
+      <div class="text-700">{{ depotContainer?.CSCPlateNo }}</div>
+    </div>
+
+    <div>
+      <div class="block text-400">Year of Manufacture</div>
+      <div class="text-700">{{ depotContainer?.ManfMonthYr }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Container Payload (Kgs)</div>
+      <div class="text-700">{{ depotContainer?.ContPayload }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Container Tare Weight (kgs)</div>
+      <div class="text-700">{{ depotContainer?.ContTareWt }}</div>
+    </div>
+
+    <div>
+      <div class="block text-400">ACEP Number</div>
+      <div class="text-700">{{ depotContainer?.ACEPNo }}</div>
+    </div>
+    <div>
+      <div class="block text-400">Manufacturer</div>
+      <!-- <div class="text-700">{{depotContainer.TruckNumber}}</div> -->
+    </div>
+    <div>
+      <div class="block text-400">
+        Estimate Currency(as required by Operator)
+      </div>
+      <!-- <div class="text-700">{{depotContainer.TruckNumber}}</div> -->
+    </div>
+    <div>
+      <div class="block text-400">Material Charges(Operator Account)</div>
+      <!-- <div class="text-700">{{depotContainer.DriverName}}</div> -->
+    </div>
+    <div>
+      <div class="block text-400">Labour Charges(Operator Account)</div>
+      <!-- <div class="text-700">{{depotContainer.DriverLicenseNumber}}</div> -->
+    </div>
+    <div>
+      <div class="block text-400">Material Charges(3rd Party Account)</div>
+      <!-- <div class="text-700">{{depotContainer.DriverName}}</div> -->
+    </div>
+    <div>
+      <div class="block text-400">Labour Charges(3rd Party Account)</div>
+      <!-- <div class="text-700">{{depotContainer.DriverLicenseNumber}}</div> -->
+    </div>
+
+    <div>
+      <div class="block text-400">Total Charges for Job Order</div>
+      <!-- <div class="text-700">ABC Transport</div> -->
+    </div>
+
+    <div>
+      <div class="block text-400">Comments</div>
+      <div class="text-700">{{ depotContainer?.Comments }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="py-2"></div>
+<app-tabs></app-tabs>

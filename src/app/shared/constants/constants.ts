@@ -1,230 +1,229 @@
 export const API_URLS = {
   // Authentication
   AUTH: {
-    LOGIN: '/api/auth/login',
-    LOGOUT: '/api/auth/logout',
-    REGISTER: '/api/auth/register',
-    RESET: '/api/auth/reset-password',
-    FORGOT_PASSWORD: '/api/auth/forgot-password',
+    LOGIN: "/api/auth/login",
+    LOGOUT: "/api/auth/logout",
+    REGISTER: "/api/auth/register",
+    RESET: "/api/auth/reset-password",
+    FORGOT_PASSWORD: "/api/auth/forgot-password",
   },
 
   APRV_PND_EST_WO: {
-    CONDITION_CODE: 'ConditionCode',
-    QUALITY_CODE: 'quality-codes',
-    JOB_ORDERS: 'job-orders/pending',
-    WORK_ORDERS: 'work-orders/pending',
-    JO_ESTIMATE: 'job-estimates',
-    WO_ESTIMATE: 'work-estimates',
+    CONDITION_CODE: "ConditionCode",
+    QUALITY_CODE: "quality-codes",
+    JOB_ORDERS: "job-orders/pending",
+    WORK_ORDERS: "work-orders/pending",
+    JO_ESTIMATE: "job-estimates",
+    WO_ESTIMATE: "work-estimates",
   },
   CITY: {
-    CITY: 'city',
+    CITY: "city",
   },
   COUNTRY: {
-    COUNTRY: 'country',
+    COUNTRY: "country",
   },
   CURRENCY: {
-    CURRENCY: 'Currency',
+    CURRENCY: "Currency",
   },
   COMPO_CODE: {
-    COMPONENTS: 'ComponentCode',
-    LIST_COMPONENTS: 'ComponentCode', //{Camponent list},/info
-    VIEW_COMPONENTS: 'ComponentCode/ComponentIdEncode',
+    COMPONENTS: "ComponentCode",
+    LIST_COMPONENTS: "ComponentCode", //{Camponent list},/info
+    VIEW_COMPONENTS: "ComponentCode/ComponentIdEncode",
   },
   EDI_CONFIG: {
-    EDI_CONFIG: 'EDIConfiguration',
-    OPERATOR_EDI_CONFIG: 'EDIConfiguration/SiteID',
-    OPERATOR_EDI: 'operator-edi',
-    COMMUNICATION_TYPE: 'EDIConfiguration/GetCommunicationTypeList',
-    LOAD_FREQUENCY: 'EDIConfiguration/LoadFrequency',
+    EDI_CONFIG: "EDIConfiguration",
+    OPERATOR_EDI_CONFIG: "EDIConfiguration/SiteID",
+    OPERATOR_EDI: "operator-edi",
+    COMMUNICATION_TYPE: "EDIConfiguration/GetCommunicationTypeList",
+    LOAD_FREQUENCY: "EDIConfiguration/LoadFrequency",
   },
   EST_UNB_RES_QTY: {
-    CONDITION_CODE: 'condition-code',
-    QUALITY_CODE: 'quality-code',
-    EST_JOB: 'estimate-job',
-    JOB_ASSIGN: 'job-assignment',
-    JOB_ASSIGN_BULK: 'job-assignment/bulk',
-    UNBLOCK_ISS: 'unblock-issuance',
+    CONDITION_CODE: "condition-code",
+    QUALITY_CODE: "quality-code",
+    EST_JOB: "estimate-job",
+    JOB_ASSIGN: "job-assignment",
+    JOB_ASSIGN_BULK: "job-assignment/bulk",
+    UNBLOCK_ISS: "unblock-issuance",
   },
-  EST_CREATE: {  // using this for external container
-    CONDITION_CODE: 'EstimateCreation/ConditionCode',
-    QUALITY_CODE: 'EstimateCreation/QualityCode',
-    OPERATOR_CODE: 'EstimateCreation/OperatorCode',
-    MANUFACTURER_YEARS: 'EstimateCreation/ManufactureYear',
-    ISO_SIZE_TYPE: 'EstimateCreation/ISOSizeType',
-    PENDING_ESTIMATES: 'EstimateCreation/PendingEstimates',
-    GET_BY_CONTAINER: 'EstimateCreation/ViewPendingEstimationDetail',
-    ESTIMATES: 'estimate', //{estimateId}
-    OPERATORS: 'operators',
-    ESTIMATIONS: 'estimations', //{estimateId}/image,{estimateId}/damage-container-image
-    UOM_PARTS: 'units-of-measure/parts',
-    UOM_EST: 'units-of-measure/estimations',
-    GRADES: 'grades',
-    REPAIR_STAFF: 'repair-staff',
-    REPAIR_SETS: 'repair-sets',
-    ISO_SIZE_LIST: 'EstimateCreation/ISOList',
-    LOV: 'lov',
-    MANUFACTURER: 'manufacturer',
-    CURRENCY_DMS: 'currency/dm',
-    ISOS: 'isos',
-    SAVE_CONTAINER: 'EstimateCreation/SaveEstimateSA',
-    ESTIMATION_LIST: 'EstimateCreation/PendingEstimates',
-    ESTIMATE_TYPE: 'EstimateCreation/EstimateType',
-    ADD_ESTIMATION: 'EstimateCreation/UpdateEstimate',
+  EST_CREATE: {
+    // using this for external container
+    CONDITION_CODE: "EstimateCreation/ConditionCode",
+    QUALITY_CODE: "EstimateCreation/QualityCode",
+    OPERATOR_CODE: "EstimateCreation/OperatorCode",
+    MANUFACTURER_YEARS: "EstimateCreation/ManufactureYear",
+    ISO_SIZE_TYPE: "EstimateCreation/ISOSizeType",
+    PENDING_ESTIMATES: "EstimateCreation/PendingEstimates",
+    GET_BY_CONTAINER: "EstimateCreation/ViewPendingEstimationDetail",
+    ESTIMATES: "estimate", //{estimateId}
+    OPERATORS: "operators",
+    ESTIMATIONS: "estimations", //{estimateId}/image,{estimateId}/damage-container-image
+    UOM_PARTS: "units-of-measure/parts",
+    UOM_EST: "units-of-measure/estimations",
+    GRADES: "grades",
+    REPAIR_STAFF: "repair-staff",
+    REPAIR_SETS: "repair-sets",
+    ISO_SIZE_LIST: "EstimateCreation/ISOList",
+    LOV: "lov",
+    MANUFACTURER: "manufacturer",
+    CURRENCY_DMS: "currency/dm",
+    ISOS: "isos",
+    SAVE_CONTAINER: "EstimateCreation/SaveEstimateSA",
+    ESTIMATION_LIST: "EstimateCreation/PendingEstimates",
+    ESTIMATE_TYPE: "EstimateCreation/EstimateType",
+    ADD_ESTIMATION: "EstimateCreation/UpdateEstimate",
   },
   EXCH_RATE: {
-    EXCH_RATE: 'ExchangeRate/exchange-rate',
-    CURR_RATE: 'ExchangeRate/currency-rate',
+    EXCH_RATE: "ExchangeRate/exchange-rate",
+    CURR_RATE: "ExchangeRate/currency-rate",
   },
   GAS_TOOLS: {
-    GAS_TOOL: 'gas-tool', //{gasToolId}
-    GAS_TOOLS: 'GasTools', //{gasToolId}, {gasToolId}/info
-    VIEW_GAS_TOOL:'GasTools/gasToolIdEncode/info',
+    GAS_TOOL: "gas-tool", //{gasToolId}
+    GAS_TOOLS: "GasTools", //{gasToolId}, {gasToolId}/info
+    VIEW_GAS_TOOL: "GasTools/gasToolIdEncode/info",
   },
   HR_CODE: {},
   INV_MAP: {
-    INV_MAP: 'inventory-mapping', //{mappingId}
-    REPAIR_SETS: 'repair-sets',
-    SITES: 'sites',
-    OPERATOR: 'operator',
-    PART: 'part', //{partId}
-    STOCK: 'stock', //{stockId},{stockId}/vendors
-    VEND_PRICE: 'vendor/price',
-    SPARE_PARTS_MAP: 'spare-part/mapping',
-    SPARE_PARTS_STOCK_UPDT: 'spare-part/stock-update',
-    REPAIR_MODE: 'RepairModeCode/SaveRepairModeCode',
-    UPDATE_REPAIR_MODE: 'RepairModeCode',
-    LIST_REPAIR_MODE: 'RepairModeCode/GetRepairSetList',
-    VIEW_REPAIR_MODE:'RepairModeCode/GetRepairModeCodeSetById',
-    REPAIR_SET_ITEM: 'RepairModeCode/GetRepairSetItemList',
+    INV_MAP: "inventory-mapping", //{mappingId}
+    REPAIR_SETS: "repair-sets",
+    SITES: "sites",
+    OPERATOR: "operator",
+    PART: "part", //{partId}
+    STOCK: "stock", //{stockId},{stockId}/vendors
+    VEND_PRICE: "vendor/price",
+    SPARE_PARTS_MAP: "spare-part/mapping",
+    SPARE_PARTS_STOCK_UPDT: "spare-part/stock-update",
+    REPAIR_MODE: "RepairModeCode/SaveRepairModeCode",
+    UPDATE_REPAIR_MODE: "RepairModeCode",
+    LIST_REPAIR_MODE: "RepairModeCode/GetRepairSetList",
+    VIEW_REPAIR_MODE: "RepairModeCode/GetRepairModeCodeSetById",
+    REPAIR_SET_ITEM: "RepairModeCode/GetRepairSetItemList",
 
-    STOCK_UPLOAD: 'stock-upload',
-    STOCK_UPLOAD_LIST: 'stock-upload',
-    ADD_MODE_CODE: 'RepairModeCode',
+    STOCK_UPLOAD: "stock-upload",
+    STOCK_UPLOAD_LIST: "stock-upload",
+    ADD_MODE_CODE: "RepairModeCode",
   },
 
   PART_CODE: {
-    PART_CONTRACT: 'part-contract', //{partContractId}
+    PART_CONTRACT: "part-contract", //{partContractId}
   },
   PEND_JOB_ORD_COMP: {
-    QLTY_DAMAGE_CODE: 'quality-damage-code',
-    JOB_ORDERS: 'job-orders',
-    CONDITION_CODES: 'condition-codes',
-    QLTY_CODES: 'quality-codes',
-    TIMESHEETS: 'timesheets',
+    QLTY_DAMAGE_CODE: "quality-damage-code",
+    JOB_ORDERS: "job-orders",
+    CONDITION_CODES: "condition-codes",
+    QLTY_CODES: "quality-codes",
+    TIMESHEETS: "timesheets",
   },
   REP_MAT_CD_COST: {
-    REPAIR_MAT_COST: 'RepairMaterialCodeCosts',
-    VIEW_REPAIR_MAT_COST: 'RepairMaterialCodeCosts/RepairMaterialID', //{Id}
-
+    REPAIR_MAT_COST: "RepairMaterialCodeCosts",
+    VIEW_REPAIR_MAT_COST: "RepairMaterialCodeCosts/RepairMaterialID", //{Id}
   },
   REP_STAFF: {
-    REPAIR_STAFF: 'RepairStaff', //{staffId}
-    VIEW_REPAIR_STAFF: 'RepairStaff/RepairStaffIdEnCode', 
-    STAFF_CATEGORY: 'RepairStaff/GetMNRStaffCategory', 
+    REPAIR_STAFF: "RepairStaff", //{staffId}
+    VIEW_REPAIR_STAFF: "RepairStaff/RepairStaffIdEnCode",
+    STAFF_CATEGORY: "RepairStaff/GetMNRStaffCategory",
   },
   RP_CODE: {
-    REPAIR_CONTRACT: 'repair-contract', //{contractId}
+    REPAIR_CONTRACT: "repair-contract", //{contractId}
   },
 
   // User Management
   USER: {
-    GET_PROFILE: '/api/users/profile',
-    UPDATE_PROFILE: '/api/users/profile',
-    CHANGE_PASSWORD: '/api/users/change-password',
+    GET_PROFILE: "/api/users/profile",
+    UPDATE_PROFILE: "/api/users/profile",
+    CHANGE_PASSWORD: "/api/users/change-password",
   },
 
   // Dashboard
   DASHBOARD: {
-    SUMMARY: '/api/dashboard/summary',
-    STATISTICS: '/api/dashboard/statistics',
+    SUMMARY: "/api/dashboard/summary",
+    STATISTICS: "/api/dashboard/statistics",
+    GetEstimateForDoNotRepair: "EstimateCreation/GetEstimateForDoNotRepair",
+    GetEstimateForPendingForApproval:
+      "EstimateCreation/GetEstimateForPendingForApproval",
   },
 
   LOC_CODE: {
-    LOCATION: 'LocationCode',
-    VIEW_LOCATION: 'LocationCode/LocationIdEncode',
-    REPAIR_CODDES:'LocationCode/GetRepairCodes',
-    COMPONENT_CODES:'LocationCode/GetComponentCodes',
+    LOCATION: "LocationCode",
+    VIEW_LOCATION: "LocationCode/LocationIdEncode",
+    REPAIR_CODDES: "LocationCode/GetRepairCodes",
+    COMPONENT_CODES: "LocationCode/GetComponentCodes",
   },
   CONTRACT: {
-    REPAIR_CONTRACT_LIST: 'RepairContract',
-    PART_CONTRACT_LIST: 'PartCode/GetPartList',
-    HOUR_CONTRACT_LIST: 'HourCode/HrList',
-    REPAIR_CONTRACT: 'RepairContract/SaveCodeContract',
-    PART_CONTRACT: 'PartCode/UpdatePartContract',
-    HOUR_CONTRACT: 'HourCode/UpdateHourContract',
-    PARTCONTRACT_CODE: 'HourCode/ContractById',
-    PARTCONTRACT_CODE_LIST: 'PartCode/GetContractCode',
-    OPERATOR_CODE_LIST: 'RepairContract/OperatorCodeList',
+    REPAIR_CONTRACT_LIST: "RepairContract",
+    PART_CONTRACT_LIST: "PartCode/GetPartList",
+    HOUR_CONTRACT_LIST: "HourCode/HrList",
+    REPAIR_CONTRACT: "RepairContract/SaveCodeContract",
+    PART_CONTRACT: "PartCode/UpdatePartContract",
+    HOUR_CONTRACT: "HourCode/UpdateHourContract",
+    PARTCONTRACT_CODE: "HourCode/ContractById",
+    PARTCONTRACT_CODE_LIST: "PartCode/GetContractCode",
+    OPERATOR_CODE_LIST: "RepairContract/OperatorCodeList",
   },
 
   // Reports
   REPORTS: {
-    GENERATE: '/api/reports/generate',
-    DOWNLOAD: '/api/reports/download',
-    LIST: '/api/reports/list',
+    GENERATE: "/api/reports/generate",
+    DOWNLOAD: "/api/reports/download",
+    LIST: "/api/reports/list",
   },
 
   // Settings
   SETTINGS: {
-    GET: '/api/settings',
-    UPDATE: '/api/settings/update',
+    GET: "/api/settings",
+    UPDATE: "/api/settings/update",
   },
 
   SPAREPARTS_INVENTORY: {
-    GETSTCOKINVENTORY: 'StockInventory',
-    ADDSTCOKINVENTORY: 'StockInventory/SparePartSave',
-    VIEWSTCOKINVENTORY: 'StockInventory/id',
-},
-
-SPAREPARTS_INVENTORY_FILES: {
-GETSTCOKINVENTORYFILE: 'uploadList',
-UPLOAD_INVENTORY: 'SparePart/UploadInventory',
-DOWNLOAD_INVENTORY: 'SparePart/SparePartStockMapping',
-DOWNLOAD_TEMPLATE: 'SparePart/SparePartStockList',
-UPLOAD_CHANGE_INVENTORY: 'SparePart/uploadStatusChange',
-VIEWINVENTORY: 'SparePart/uploadList',
-STOCK_DETAIL:'SparePart/stock/StockId',
-},
-
-
-
-INVENTORY_CREDIT : {
-  CREDIT_LIST: 'SparePart/credititem',
-  DEBIT_LIST: 'SparePart/GetDebitItem',
-  CREDIT_DEBIT_UPDATE:'SparePart/UpdateCreditDebit',
+    GETSTCOKINVENTORY: "StockInventory",
+    ADDSTCOKINVENTORY: "StockInventory/SparePartSave",
+    VIEWSTCOKINVENTORY: "StockInventory/id",
   },
-  
-  
+
+  SPAREPARTS_INVENTORY_FILES: {
+    GETSTCOKINVENTORYFILE: "uploadList",
+    UPLOAD_INVENTORY: "SparePart/UploadInventory",
+    DOWNLOAD_INVENTORY: "SparePart/SparePartStockMapping",
+    DOWNLOAD_TEMPLATE: "SparePart/SparePartStockList",
+    UPLOAD_CHANGE_INVENTORY: "SparePart/uploadStatusChange",
+    VIEWINVENTORY: "SparePart/uploadList",
+    STOCK_DETAIL: "SparePart/stock/StockId",
+  },
+
+  INVENTORY_CREDIT: {
+    CREDIT_LIST: "SparePart/credititem",
+    DEBIT_LIST: "SparePart/GetDebitItem",
+    CREDIT_DEBIT_UPDATE: "SparePart/UpdateCreditDebit",
+  },
+
   ////////// ViewInventoryMapping ///////////
   // SparePart/inventory
-  
-  INVENTORY_MAPPING : {
-    SITE_LIST: 'SparePart/site',
-    OPERATOR_LIST: 'SparePart/operator', 
-    PART_CODE_LIST: 'SparePart/partno',
-    GAS_TYPE_LIST: 'SparePart/GetGASType',
-    PART_NO_DETAILS: 'SparePart/PartNoDetails',
-    STOCK_LIST: 'SparePart/stock',
-    LIST_STOCK_INVENTORY:'StockInventory/InventoryMappingRepairModeCode',
-    INVENTORY_MAPPING:'SparePart/inventory',
-    UPDATE_STOCK_UPLOAD:'SparePart/UpdateInventoryMapping',
-    VIEW_INVENTORY_MAPPING:'SparePart/InventoryDetails/ID',
-    STOCK_UPLOAD:'SparePart/InventoryStockUpload',
-    DELETE_STOCK_INVENTORY:'SparePart/InventoryDetailStatusChange',
-    EDIT_SPAREPART_MAPPING:'SparePart/inventory/inventoryId',
-    }, 
 
-    ESTIMATION_CREATION :{
-      LOCATION_CODE : 'EstimateCreation/LocationCode',
-      COMPONENT_CODE : 'EstimateCreation/ComponentCodeList',
-      DAMAGE_TYPE : 'EstimateCreation/DamageType',
-      REPAIR_TYPE : 'EstimateCreation/RepairTypeItem',
-      RESPONSIBLE_TYPE : 'EstimateCreation/LOVDetail',
-      UOM : 'EstimateCreation/EstimationUOM',
-      REPAIRMODE_CODE : 'EstimateCreation/RepairSetItem',
-      PARTCODE : 'EstimateCreation/PartCode',
-      PARTNUMBERUOM : 'EstimateCreation/PartUOM',
-      MAX_QTY: 'EstimateCreation/BindSelectedPartQty'
-    }
+  INVENTORY_MAPPING: {
+    SITE_LIST: "SparePart/site",
+    OPERATOR_LIST: "SparePart/operator",
+    PART_CODE_LIST: "SparePart/partno",
+    GAS_TYPE_LIST: "SparePart/GetGASType",
+    PART_NO_DETAILS: "SparePart/PartNoDetails",
+    STOCK_LIST: "SparePart/stock",
+    LIST_STOCK_INVENTORY: "StockInventory/InventoryMappingRepairModeCode",
+    INVENTORY_MAPPING: "SparePart/inventory",
+    UPDATE_STOCK_UPLOAD: "SparePart/UpdateInventoryMapping",
+    VIEW_INVENTORY_MAPPING: "SparePart/InventoryDetails/ID",
+    STOCK_UPLOAD: "SparePart/InventoryStockUpload",
+    DELETE_STOCK_INVENTORY: "SparePart/InventoryDetailStatusChange",
+    EDIT_SPAREPART_MAPPING: "SparePart/inventory/inventoryId",
+  },
 
-}
+  ESTIMATION_CREATION: {
+    LOCATION_CODE: "EstimateCreation/LocationCode",
+    COMPONENT_CODE: "EstimateCreation/ComponentCodeList",
+    DAMAGE_TYPE: "EstimateCreation/DamageType",
+    REPAIR_TYPE: "EstimateCreation/RepairTypeItem",
+    RESPONSIBLE_TYPE: "EstimateCreation/LOVDetail",
+    UOM: "EstimateCreation/EstimationUOM",
+    REPAIRMODE_CODE: "EstimateCreation/RepairSetItem",
+    PARTCODE: "EstimateCreation/PartCode",
+    PARTNUMBERUOM: "EstimateCreation/PartUOM",
+    MAX_QTY: "EstimateCreation/BindSelectedPartQty",
+  },
+};

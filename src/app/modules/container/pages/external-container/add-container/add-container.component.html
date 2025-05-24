@@ -15,13 +15,15 @@
 
   <form [formGroup]="containerForm" class="grid grid-cols-4 gap-4 p-2">
     <!-- Row 1 -->
-     <div>
+    <div>
       <label class="block text-400">Operator Code/Name</label>
-      <select formControlName="OperatorId" class="textbox-180 text-400"
+      <select
+        formControlName="OperatorId"
+        class="textbox-180 text-400"
         (change)="onOperatorCodeChange($event)"
       >
         <option value="">Select</option>
-        <option *ngFor="let option of operatorCodeList" [value]="option.Id  ">
+        <option *ngFor="let option of operatorCodeList" [value]="option.Id">
           {{ option.OperatorCodeName }}
         </option>
       </select>
@@ -34,8 +36,11 @@
     </div>
     <div>
       <label class="block text-400">Estimate Type</label>
-      <select formControlName="EstimateType" class="textbox-180 text-400"
-      (change)="onEstimateTypeChange($event)">
+      <select
+        formControlName="EstimateType"
+        class="textbox-180 text-400"
+        (change)="onEstimateTypeChange($event)"
+      >
         <option value="">Select</option>
         <option *ngFor="let option of estimateTypeOptions" [value]="option.Id">
           {{ option.Desc }}
@@ -59,8 +64,11 @@
     </div>
     <div>
       <label class="block text-400">Depot Size/Type</label>
-      <select formControlName="OPSSizeType" class="textbox-180 text-400"
-        (change)="onDepotSizeChange($event)">
+      <select
+        formControlName="OPSSizeType"
+        class="textbox-180 text-400"
+        (change)="onDepotSizeChange($event)"
+      >
         <option value="">Select</option>
         <option *ngFor="let option of isoSizeTypeOptions" [value]="option.Id">
           {{ option.OperatorSizeType }}
@@ -82,10 +90,7 @@
           {{ option.ISOSzType }}
         </option>
       </select>
-      <div
-        *ngIf="isFieldInvalid('SzTypeId')"
-        class="text-red-500 text-sm mt-1"
-      >
+      <div *ngIf="isFieldInvalid('SzTypeId')" class="text-red-500 text-sm mt-1">
         Required field
       </div>
     </div>
@@ -110,14 +115,14 @@
       <label class="block text-400">Condition Code</label>
       <select formControlName="DamageId" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of conditionCodeList" [value]="option.DMDamageId">
+        <option
+          *ngFor="let option of conditionCodeList"
+          [value]="option.DMDamageId"
+        >
           {{ option.DamageCode }}
         </option>
       </select>
-      <div
-        *ngIf="isFieldInvalid('DamageId')"
-        class="text-red-500 text-sm mt-1"
-      >
+      <div *ngIf="isFieldInvalid('DamageId')" class="text-red-500 text-sm mt-1">
         Required field
       </div>
     </div>
@@ -203,10 +208,7 @@
         formControlName="ACEPNo"
         class="textbox-180 text-400"
       />
-      <div
-        *ngIf="isFieldInvalid('ACEPNo')"
-        class="text-red-500 text-sm mt-1"
-      >
+      <div *ngIf="isFieldInvalid('ACEPNo')" class="text-red-500 text-sm mt-1">
         Invalid format
       </div>
     </div>
@@ -238,7 +240,7 @@
       <label class="block text-400">Driver Name</label>
       <input
         type="text"
-        formControlName="DriverName" 
+        formControlName="DriverName"
         class="textbox-180 text-400"
       />
     </div>
@@ -273,12 +275,17 @@
         Valid phone number required
       </div>
     </div> -->
-
   </form>
 
   <!-- Buttons -->
   <div class="flex justify-end gap-2 mt-4">
     <button class="btn-cancel" (click)="onCancel()">Cancel</button>
-    <button class="btn-add" (click)="Submit()" [disabled]="containerForm.invalid || isSubmitting">Add</button>
+    <button
+      class="btn-add"
+      (click)="Submit()"
+      [disabled]="containerForm.invalid || isSubmitting"
+    >
+      Add
+    </button>
   </div>
 </div>

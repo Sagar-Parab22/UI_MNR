@@ -1,103 +1,137 @@
 <!-- Header Section -->
-<div class="flex items-center mb-2 text-700-title">
-  <!-- Left side: Arrow + Title -->
-  <div class="flex items-center">
-    <span class="text-primary cursor-pointer">&larr;</span>
-    <span class="ml-2">Depot Containers</span>
-  </div>
+<form [formGroup]="searchForm">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
+      <span class="text-700-title py-2">Depot Containers</span>
+    </div>
 
-  <!-- Right side: Button -->
-  <button class="ml-auto btn-add whitespace-nowrap" (click)="addNewContainer()">+ New Container</button>
-</div>
+    <!-- Right side: Button -->
+    <!-- <button
+      class="ml-auto btn-add whitespace-nowrap"
+      (click)="addNewContainer()"
+    >
+      + New Container
+    </button> -->
 
-<!-- Search + Filter + Button -->
-<div class="border border-border-grey p-2 mb-2">
-  <div class="flex flex-wrap gap-2 items-center text-400 mb-0">
-    <input type="text" placeholder="Search" class="textbox-150" />
-    <select class="textbox-150 text-gray-500">
-      <option>Estimation Status</option>
-    </select>
-    <select class="textbox-150 text-gray-500">
-      <option>Estimation Type</option>
-    </select>
-    <select class="textbox-150 text-gray-500">
-      <option>WO/JO Status</option>
-    </select>
-  </div>
-</div>
+    <!-- Search + Filter + Button -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+      <div class="flex flex-wrap gap-2 items-center text-400 mb-0">
+        <input
+          formControlName="search"
+          type="text"
+          placeholder="Search"
+          class="textbox-150"
+        />
+        <select class="textbox-150 text-gray-500">
+          <option>Estimation Status</option>
+        </select>
+        <select class="textbox-150 text-gray-500">
+          <option>Estimation Type</option>
+        </select>
+        <select class="textbox-150 text-gray-500">
+          <option>WO/JO Status</option>
+        </select>
+      </div>
+    </div>
 
-<!-- Settings -->
-<div
-  class="flex items-center justify-between border border-border-grey p-2 mb-2"
->
-  <div class="flex items-center gap-2 text-400 mb-0">
-    <label>Show</label>
-    <select class="textbox-180 w-[60px]">
-      <option>10</option>
-      <option>25</option>
-      <option>50</option>
-    </select>
-    <span>Records per page</span>
-  </div>
-  <!-- Settings Icon Placeholder -->
-  <div>
-    <button class="hover:bg-gray-100 p-1 rounded">
-      <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
-    </button>
-  </div>
-</div>
-
-<!-- Table -->
-<div class="overflow-auto">
-  <table
-    class="min-w-full text-400 mb-1 border border-border-grey border-collapse"
+    <!-- Settings -->
+    <!-- <div
+    class="flex items-center justify-between border border-border-grey p-2 mb-2"
   >
-    <thead class="bg-bg-grey text-center">
-      <tr>
-        <th class="px-4 py-2 border-r border-white">Container No.</th>
-        <th class="px-4 py-2 border-r border-white">Operator</th>
-        <th class="px-4 py-2 border-r border-white">Container ISO Size/Type</th>
-        <th class="px-4 py-2 border-r border-white">Estimation ID</th>
-        <th class="px-4 py-2 border-r border-white">Estimation Status</th>
-        <th class="px-4 py-2 border-r border-white">Condition Code</th>
-        <th class="px-4 py-2 border-r border-white">Quality Code</th>
-        <th class="px-4 py-2">WO/JO Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let item of containerList" class="even:bg-[#DEFAFF]">
-        <td class="px-4 py-2 text-text-blue cursor-pointer underline">
-          {{ item.containerNo }}
-        </td>
-        <td class="px-4 py-2">{{ item.operator }}</td>
-        <td class="px-4 py-2">{{ item.size }}</td>
-        <td class="px-4 py-2">{{ item.estimationId }}</td>
-        <td class="px-4 py-2">
-          <span
-            [ngClass]="{
-              'text-text-green': item.estimationStatus === 'Approved',
-              'text-text-grey': item.estimationStatus === '-'
-            }"
-          >
-            {{ item.estimationStatus }}
-          </span>
-        </td>
-        <td class="px-4 py-2">DAMAGE</td>
-        <td class="px-4 py-2">DAMAGE</td>
-        <td class="px-4 py-2">
-          <span
-            [ngClass]="{
-              'text-text-red': item.wojoStatus === 'Pending',
-              'text-text-grey': item.wojoStatus === '-'
-            }"
-          >
-            {{ item.wojoStatus }}
-          </span>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+    <div class="flex items-center gap-2 text-400 mb-0">
+      <label>Show</label>
+      <select class="textbox-180 w-[60px]">
+        <option>10</option>
+        <option>25</option>
+        <option>50</option>
+      </select>
+      <span>Records per page</span>
+    </div>
+    <div>
+      <button class="hover:bg-gray-100 p-1 rounded">
+        <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" />
+      </button>
+    </div>
+  </div> -->
 
-<!-- Pagination -->
-<app-pagination></app-pagination>
+    <div
+      *ngIf="successMessage"
+      class="add relative flex items-center justify-between"
+    >
+      <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
+      <button
+        (click)="successMessage = null"
+        class="ml-4 font-bold text-lg leading-none"
+      >
+        ✖
+      </button>
+    </div>
+    <!-- Table -->
+    <div class="overflow-auto">
+      <!-- <table
+      class="min-w-full text-400 mb-1 border border-border-grey border-collapse"
+    >
+      <thead class="bg-bg-grey text-center">
+        <tr>
+          <th class="px-4 py-2 border-r border-white">Container No.</th>
+          <th class="px-4 py-2 border-r border-white">Operator</th>
+          <th class="px-4 py-2 border-r border-white">
+            Container ISO Size/Type
+          </th>
+          <th class="px-4 py-2 border-r border-white">Estimation ID</th>
+          <th class="px-4 py-2 border-r border-white">Estimation Status</th>
+          <th class="px-4 py-2 border-r border-white">Condition Code</th>
+          <th class="px-4 py-2 border-r border-white">Quality Code</th>
+          <th class="px-4 py-2">WO/JO Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of containerList" class="even:bg-[#DEFAFF]">
+          <td class="px-4 py-2 text-text-blue cursor-pointer underline">
+            {{ item.containerNo }}
+          </td>
+          <td class="px-4 py-2">{{ item.operator }}</td>
+          <td class="px-4 py-2">{{ item.size }}</td>
+          <td class="px-4 py-2">{{ item.estimationId }}</td>
+          <td class="px-4 py-2">
+            <span
+              [ngClass]="{
+                'text-text-green': item.estimationStatus === 'Approved',
+                'text-text-grey': item.estimationStatus === '-'
+              }"
+            >
+              {{ item.estimationStatus }}
+            </span>
+          </td>
+          <td class="px-4 py-2">DAMAGE</td>
+          <td class="px-4 py-2">DAMAGE</td>
+          <td class="px-4 py-2">
+            <span
+              [ngClass]="{
+                'text-text-red': item.wojoStatus === 'Pending',
+                'text-text-grey': item.wojoStatus === '-'
+              }"
+            >
+              {{ item.wojoStatus }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table> -->
+
+      <app-sortable-table
+        [data$]="DepotContainerListData$"
+        [columns]="columns"
+        (linkClick)="handleLinkClick($event)"
+        [searchTerm]="searchForm.get('search')?.value"
+        [canEdit]="canEditRow"
+        (editRow)="editRow($event)"
+      ></app-sortable-table>
+    </div>
+
+    <!-- Pagination -->
+    <!-- <app-pagination></app-pagination> -->
+  </div>
+</form>
