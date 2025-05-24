@@ -1,4 +1,4 @@
-import { Component, Injector, Input, OnDestroy, OnInit } from "@angular/core";
+import { Component, EventEmitter, Injector, Input, Output, OnDestroy, OnInit } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { LogClass } from "../../../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
@@ -9,16 +9,18 @@ import { MaxQtyData, PartNumberUOMData, PartTypeData } from "../damage-reporting
 import { CommonModule, NgFor } from "@angular/common";
 import { catchError, finalize } from 'rxjs/operators';
 import { SearchableDropdownComponent } from "../../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { ReactiveFormsModule } from "@angular/forms";
 
 @LogClass()
 @Component({
   selector: "app-add-part",
   standalone: true,
   imports: [
-    NzIconModule, 
-    NgFor, 
+    NzIconModule,
     CommonModule,
-    SearchableDropdownComponent
+    SearchableDropdownComponent,
+    ReactiveFormsModule
   ],
   templateUrl: "./add-part.component.html",
   styleUrl: "./add-part.component.css",
@@ -26,12 +28,12 @@ import { SearchableDropdownComponent } from "../../../../../../shared/components
 export class AddPartComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) {}
+      constructor(public injector: Injector) { }
     }
   )
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   @Input() partIndex!: number;
+  @Output() partData = new EventEmitter<any>();
   private destroy$ = new Subject<void>();
   PartCodeList: PartTypeData[] = [];
   receivedData: any;
@@ -41,11 +43,13 @@ export class AddPartComponent
   isMaxQtyDisabled: boolean = true;
   isLoading: boolean = false;
   errorMessage: string = '';
+  partForm: FormGroup;
 
   constructor(
     public inject: Injector,
     private addPartService: AddPartService,
-    private partCodeSharedService: PartCodeService
+    private partCodeSharedService: PartCodeService,
+    private fb: FormBuilder
   ) {
     super(inject);
   }
@@ -54,7 +58,78 @@ export class AddPartComponent
     this.getSharedData();
     this.getPartCode();
     this.getPartUOM();
+    this.initForm();
+    // this.setupFormSubscription();
   }
+
+  // new code ////
+  // private setupFormSubscription() {
+
+  //   this.partForm.valueChanges
+  //     .pipe(takeUntil(this.destroy$))
+  //     .subscribe(formValue => {
+  //       if (this.partForm.valid) {
+  //         const partData = {
+  //           partId: formValue.partId,
+  //           partNo: formValue.partNo,
+  //           PQt1: formValue.Qty,
+  //           Part1UOMID: formValue.PartUOMID,
+  //           comments: formValue.comments,
+  //           partIndex: this.partIndex
+  //         };
+
+  //         console.log('Emitting part data:', partData);
+  //         this.partData.emit(partData);
+  //       }
+  //     });
+  // }
+
+  private initForm() {
+
+    this.partForm = this.fb.group({
+
+      partNo: ['', Validators.required],
+
+      Qty: [0, [Validators.required, Validators.min(0)]],
+
+      MaxQty: [0, [Validators.required, Validators.min(0)]],
+
+      PartUOMID: [0, Validators.required],
+
+      comments: ['']
+
+    });
+
+
+
+    // Subscribe to PartNo changes
+
+    this.partForm.get('PartNo')?.valueChanges
+
+      .pipe(takeUntil(this.destroy$))
+
+      .subscribe(value => {
+
+        console.log('PartNo changed:', value);
+
+        if (value) {
+
+          const selectedPart = this.PartCodeList.find(part => part.partNo === value);
+
+          if (selectedPart) {
+
+            this.GetMaxQty(selectedPart);
+
+          }
+
+        }
+
+      });
+  }
+
+
+  // new code ////
+
 
   getSharedData() {
     this.partCodeSharedService.sharedData$
@@ -88,6 +163,7 @@ export class AddPartComponent
     let MfgID: string = "";
     let OperatorID: number = this.receivedData?.OperatorId;
     let RepairModeCode: string = this.receivedData?.RepairModeCode;
+    let RepairModeCodedesc: string = this.receivedData?.RepairModeCodedesc;
 
     this.addPartService
       .getPartCode(siteID, OperatorID, MfgID, RepairModeCode)
@@ -186,8 +262,21 @@ export class AddPartComponent
       });
   }
 
+  allDataGet() {
+   this.partForm.patchValue({
+    partNo: this.partForm.get('partNo')?.value,
+    partId: this.partForm.get('partId')?.value,
+    Qty: this.partForm.get('Qty')?.value,
+    PartUOMID: this.partForm.get('PartUOMID')?.value,
+    comments: this.partForm.get('comments')?.value,
+   });
+
+   this.partData.emit(this.partForm.value);
+  }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 }
+

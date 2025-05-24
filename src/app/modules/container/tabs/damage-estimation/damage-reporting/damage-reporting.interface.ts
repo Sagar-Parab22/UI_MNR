@@ -84,3 +84,18 @@ export interface MaxQtyData{
   MaxQty : number;
   LOVId : number;
 }
+
+export interface ContainerTypeData {
+  GeoId?: number;
+  EstimateId?: number;
+  EstimateNo?: string;
+  EstimateDoneBy?: string;
+  CSCPlateNo?: string;
+  ManfMonthYr?: string;
+  ContPayLoad?: number;
+  ContTareWt?: number;
+  ACEPNo?: string;
+  MfgId?: string;
+  MFgName?: string;
+  [key: string]: any;
+}

@@ -1,0 +1,205 @@
+<!-- Breadcrumb -->
+<div class="text-400-breadcrumb mb-3">
+  <span class="ml-2 text-text-blue cursor-pointer" (click)="goBack($event)">
+    Depot Containers
+  </span>
+  <span class="mx-1 text-gray-500">&gt;&gt;</span>
+  <span>{{ editForm.get("ContainerNo")?.value }}</span>
+</div>
+
+<div class="w-full border border-border-grey p-4 bg-white">
+  <!-- Heading -->
+  <h2 class="text-700-title py-2 border-b border-border-grey">
+    Edit Container
+  </h2>
+
+  <!-- Loading indicator -->
+  <!-- <div *ngIf="isLoading" class="text-center text-gray-500 py-4">
+    Loading container details...
+  </div> -->
+
+  <!-- Form -->
+  <form [formGroup]="editForm" class="grid grid-cols-4 gap-4 p-2">
+    <!-- Row 1 -->
+    <div>
+      <label class="block text-400">Operator Code/Name</label>
+      <input
+        formControlName="OperatorCodeName"
+        class="textbox-180 text-400 bg-bg-grey"
+        readonly
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Estimate Type</label>
+      <input
+        formControlName="EstimateType"
+        class="textbox-180 text-400 bg-bg-grey"
+        readonly
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Container Number</label>
+      <input
+        type="text"
+        maxlength="11"
+        formControlName="ContainerNo"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Depot Size/Type</label>
+      <input
+        formControlName="DepotSzTy"
+        class="textbox-180 text-400 bg-bg-grey"
+        readonly
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Container ISO Size/Type</label>
+      <input
+        formControlName="ISOSizeType"
+        class="textbox-180 text-400 bg-bg-grey"
+        readonly
+      />
+    </div>
+
+    <!-- Row 2 -->
+    <div>
+      <label class="block text-400">Quality Code</label>
+      <select formControlName="QualityId" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of qualityCodeList" [value]="option.ID">
+          {{ option.Name }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-400">Condition Code</label>
+      <select formControlName="DamageId" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option
+          *ngFor="let option of conditionCodeList"
+          [value]="option.DMDamageId"
+        >
+          {{ option.DamageCode }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-400">Physical Inflow Date & Time</label>
+      <input
+        type="date"
+        formControlName="PhysicalInFlw"
+        class="textbox-180 text-400 bg-bg-grey"
+        readonly
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">CSC Plate Number</label>
+      <input
+        type="text"
+        formControlName="CSCPlateNo"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <!-- Row 3 -->
+    <div>
+      <label class="block text-400">Year of Manufacture</label>
+      <select formControlName="ManfMonthYr" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of yearOfManufactureList" [value]="option">
+          {{ option }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-400">Container Payload (kgs)</label>
+      <input
+        type="number"
+        min="0"
+        formControlName="ContPayLoad"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Container Tare Weight (kgs)</label>
+      <input
+        type="number"
+        min="0"
+        formControlName="ContTareWt"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">ACEP Number</label>
+      <input
+        type="text"
+        formControlName="ACEPNo"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <!-- Row 4 -->
+    <div>
+      <label class="block text-400">Transporter Name</label>
+      <input
+        type="text"
+        formControlName="TranspName"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Truck Number</label>
+      <input
+        type="text"
+        formControlName="TruckNo"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Driver Name</label>
+      <input
+        type="text"
+        formControlName="DriverName"
+        class="textbox-180 text-400"
+      />
+    </div>
+
+    <div>
+      <label class="block text-400">Driver's Licence Number</label>
+      <input
+        type="text"
+        formControlName="DriverLSCNo"
+        class="textbox-180 text-400"
+      />
+    </div>
+  </form>
+
+  <!-- Buttons -->
+  <div class="flex justify-between gap-2 mt-4">
+    <button class="btn-cancel" (click)="goBack($event)">Back</button>
+    <div class="flex gap-2">
+      <button class="btn-cancel" (click)="reset()">Reset</button>
+      <button
+        class="btn-add"
+        (click)="onSubmit()"
+        [disabled]="editForm.invalid || isSubmitting"
+      >
+        Update
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,29 +1,25 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
   <!-- Estimations -->
   <div class="p-4 border border-border-yellow rounded-[5px]">
-    <h2 class="text-700-title text-[16px]">Estimations</h2>
-    <div class="flex">
+    <h2 class="text-700-title text-[16px] mb-2">Estimations</h2>
+    <div class="flex items-center justify-between">
       <!-- Left item -->
-      <div class="flex w-1/2 items-center pr-4 border-r border-gray-300">
-        <div
-          class="leading-tight break-words w-[70%] text-left text-400 text-[16px]"
-        >
-          {{ estimations[0].label }}
+      <div class="flex-1 flex items-center pr-4 border-r border-gray-300">
+        <div class="text-left text-400 text-[14px] leading-tight">
+          Pending for<br />Approval
         </div>
-        <div [ngClass]="[estimations[0].color, 'text-[22px]', 'ml-auto']">
-          {{ estimations[0].count }}
+        <div class="ml-auto text-red-600 text-[18px] font-semibold">
+          {{ pendingForApproval }}
         </div>
       </div>
 
       <!-- Right item -->
-      <div class="flex w-1/2 items-center pl-4">
-        <div
-          class="leading-tight break-words w-[70%] text-left text-400 text-[16px]"
-        >
-          {{ estimations[1].label }}
+      <div class="flex-1 flex items-center pl-4">
+        <div class="text-left text-400 text-[14px] leading-tight">
+          Rejected<br />(Do Not Repair)
         </div>
-        <div [ngClass]="[estimations[1].color, 'text-[22px]', 'ml-auto']">
-          {{ estimations[1].count }}
+        <div class="ml-auto text-blue-600 text-[18px] font-semibold">
+          {{ doNotRepair }}
         </div>
       </div>
     </div>

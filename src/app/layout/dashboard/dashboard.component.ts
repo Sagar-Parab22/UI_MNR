@@ -1,35 +1,60 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component } from "@angular/core";
+import { BaseApiService } from "../../shared/service/base-api.service";
+import { API_URLS } from "../../shared/constants/constants";
 
 @Component({
-  selector: 'app-dashboard',
+  selector: "app-dashboard",
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.css',
+  templateUrl: "./dashboard.component.html",
+  styleUrl: "./dashboard.component.css",
 })
 export class DashboardComponent {
-  estimations = [
-    {
-      label: 'Pending for Approval',
-      count: 0,
-      color: 'text-[#D41C00]',
-    },
-    {
-      label: 'Rejected (Do Not Repair)',
-      count: 0,
-      color: 'text-btn-add-bg ',
-    },
-  ];
+  doNotRepair: any[] = [];
+  pendingForApproval: any[] = [];
 
+  constructor(private BaseApiService: BaseApiService) {}
+
+  ngOnInit(): void {
+    this.fetchDoNotRepair();
+    this.fetchPendingForApproval();
+  }
+
+  fetchDoNotRepair(): void {
+    this.BaseApiService.get<any[]>(
+      API_URLS.DASHBOARD.GetEstimateForDoNotRepair
+    ).subscribe({
+      next: (data) => {
+        this.doNotRepair = data;
+      },
+      error: (error) => {
+        console.error("Failed to fetch estimations:", error);
+      },
+    });
+  }
+
+  fetchPendingForApproval(): void {
+    this.BaseApiService.get<any[]>(
+      API_URLS.DASHBOARD.GetEstimateForPendingForApproval
+    ).subscribe({
+      next: (data) => {
+        this.pendingForApproval = data;
+      },
+      error: (error) => {
+        console.error("Failed to fetch estimations:", error);
+      },
+    });
+  }
   repairStatus = [
-    { label: 'Completed', count: 0, color: 'text-blue-600' },
-    { label: 'Pending', count: 0, color: 'text-red-600' },
-    { label: 'In Progress', count: 0, color: 'text-red-600' },
+    { label: "Completed", count: 0, color: "text-blue-600" },
+    { label: "Pending", count: 0, color: "text-red-600" },
+    { label: "In Progress", count: 0, color: "text-red-600" },
   ];
 
   spareParts = {
     pending: 0,
-    link: '/spare-parts-catalogue',
+    link: "/spare-parts-catalogue",
   };
 }

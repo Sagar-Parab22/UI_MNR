@@ -1,4 +1,5 @@
 <div>
+  <form [formGroup]="partForm" class="space-y-4">
   <div class="grid grid-cols-4 gap-4">
     <!-- Part Number -->
     <div>
@@ -8,26 +9,28 @@
         [labelField]="'partNo'"
         [valueField]="'partId'"
         [placeholder]="'Select Part Number'"
+        formControlName="partNo"
         (selectionChange)="GetMaxQty($event)"
         class="textbox-180 text-400">
       </app-searchable-dropdown>
     </div>
-
+ 
     <!-- Material Qty and Max Qty -->
     <div class="flex gap-2">
       <!-- Material Qty -->
       <div class="w-[40%]">
         <label class="block text-400">Material Qty</label>
-        <input type="number" class="textbox-150 w-full" value="0" />
+        <input type="number" class="textbox-150 w-full" formControlName="Qty" value="0" />
       </div>
-
+ 
       <!-- Max Qty -->
       <div class="w-[25%]">
         <label class="block text-400">Max Qty</label>
         <div class="relative">
-          <input 
-            type="number" 
-            [value]="maxQty" 
+          <input
+            type="number"
+            [value]="maxQty"
+           
             [disabled]="isMaxQtyDisabled || isLoading"
             class="textbox-150 w-full"
             [class.opacity-50]="isLoading"
@@ -41,7 +44,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!--Part Number UOM -->
     <div>
       <label class="block text-400">Part Number {{ partIndex + 1}} UOM </label>
@@ -50,11 +53,15 @@
         [labelField]="'Code'"
         [valueField]="'Id'"
         [placeholder]="'Select UOM'"
-        class="textbox-180 text-400">
+        formControlName="PartUOMID"
+        class="textbox-180 text-400"
+        >
       </app-searchable-dropdown>
     </div>
   </div>
-
+  <button (click)="allDataGet()">Get Data</button>
+  </form>
+ 
   <!-- Close Button -->
   <button
     class="absolute top-2 right-2 w-5 h-5 bg-gray-800 text-white rounded-sm text-xs leading-none"
@@ -62,3 +69,4 @@
     ✖
   </button>
 </div>
+ 

@@ -1,5 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  inject,
+  Injector,
+  Input,
+  input,
+  OnDestroy,
+  OnInit,
+} from "@angular/core";
 import { TabsComponent } from "../../../tabs/tabs.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ReactiveFormsModule } from "@angular/forms";
@@ -10,6 +18,7 @@ import { SharedDataType } from "../../../tabs/damage-estimation/damage-reporting
 import { LogClass } from "../../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
+import { IndexDbServiceService } from "../../../tabs/damage-estimation/damage-reporting/service/index-db-service.service";
 
 @LogClass()
 @Component({
@@ -29,33 +38,48 @@ export class ViewContainerComponent
 {
   showForm: boolean = true;
   containerID: string | undefined = "";
-  containerData: any;
+  ContainerNo: string | undefined = "";
   containerId!: number;
 
   private route: ActivatedRoute = inject(ActivatedRoute);
   private containerService = inject(ContainerService);
   private destroy$ = new Subject<void>();
+  @Input() containerData!: any;
 
-  constructor(public inject: Injector, private sharedService: SharedService, private router:Router) {
+  constructor(
+    public inject: Injector,
+    private sharedService: SharedService,
+    private router: Router,
+    private indexdbService: IndexDbServiceService
+  ) {
     super(inject);
   }
 
   ngOnInit(): void {
     this.getByContainer();
   }
- 
+
   getByContainer(): void {
-    debugger
+    debugger;
     this.route.queryParams.subscribe((params) => {
-      this.containerID = params["id"];
-      if (Number(this.containerID) > 0) {
+      this.ContainerNo = params["id"];
+      if (Number(this.ContainerNo) > 0) {
         this.containerService
-          .getByContainer(this.containerID)
+          .getByContainer(this.ContainerNo)
           .pipe(takeUntil(this.destroy$))
           .subscribe({
-            next: (data: any) => {
+            next: async (data: any) => {
               this.containerData = data[0];
-              this.sendData();
+              try {
+                await this.indexdbService.addData(
+                  "T_Container",
+                  "MNRKey",
+                  this.containerData
+                );
+                this.sendData();
+              } catch (error) {
+                console.error("Error saving to IndexDB:", error);
+              }
             },
             error: (error) => {
               this.logger?.error(
@@ -82,15 +106,15 @@ export class ViewContainerComponent
     const data: SharedDataType = {
       OperatorID: this.containerData?.OperatorId,
       EstimationID: Number(this.containerID) ?? 0,
-      EstimationNo: this.containerData?.EstimationNo || '',
-      EstimateDoneBy: this.containerData?.EstimateDoneBy || '',
-      CSCPlateNo: this.containerData?.CSCPlateNo || '',
-      ManfMonthYr: this.containerData?.ManfMonthYr || '',
+      EstimationNo: this.containerData?.EstimationNo || "",
+      EstimateDoneBy: this.containerData?.EstimateDoneBy || "",
+      CSCPlateNo: this.containerData?.CSCPlateNo || "",
+      ManfMonthYr: this.containerData?.ManfMonthYr || "",
       ContPayLoad: this.containerData?.ContPayLoad || 0,
       ContTareWt: this.containerData?.ContTareWt || 0,
-      ACEPNo: this.containerData?.ACEPNo || '',
-      MfgId: this.containerData?.MfgId || '',
-      MFgName: this.containerData?.MFgName || ''
+      ACEPNo: this.containerData?.ACEPNo || "",
+      MfgId: this.containerData?.MfgId || "",
+      MFgName: this.containerData?.MFgName || "",
     };
     this.sharedService?.setData(data);
   }
@@ -100,8 +124,7 @@ export class ViewContainerComponent
     this.destroy$.complete();
   }
 
-  
   back() {
-    this.router.navigate(['container']);
+    this.router.navigate(["container"]);
   }
 }
