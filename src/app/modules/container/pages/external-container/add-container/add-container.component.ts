@@ -1,10 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, OnDestroy, Injector } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { ContainerService } from '../../../services/container.service';
-import { EstimateTransactionDto } from '../../../models/estimation-creation/estimation_creation.interface';
-import { Subject, takeUntil } from 'rxjs';
+import { CommonModule } from "@angular/common";
+import { Component, inject, OnInit, OnDestroy, Injector } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
+import { Router } from "@angular/router";
+import { ContainerService } from "../../../services/container.service";
+import { EstimateTransactionDto } from "../../../models/estimation-creation/estimation_creation.interface";
+import { Subject, takeUntil } from "rxjs";
 import {
   ConditionCode,
   EstimateType,
@@ -12,22 +17,26 @@ import {
   IsoSizeTypeList,
   operatorCode,
   QualityCode,
-} from './add-container.types';
-import { LoggerHolderMixin } from '../../../../../shared/mixins/Logger.mixin';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+} from "./add-container.types";
+import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { LoaderComponent } from "../../../../../shared/components/loader/loader.component";
 
 @Component({
-  selector: 'app-add-container',
+  selector: "app-add-container",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './add-container.component.html',
-  styleUrl: './add-container.component.css',
+  imports: [CommonModule, ReactiveFormsModule, LoaderComponent],
+  templateUrl: "./add-container.component.html",
+  styleUrl: "./add-container.component.css",
 })
-export class AddContainerComponent extends LoggerHolderMixin(
-  class {
-    constructor(public injector: Injector) { }
-  }
-) implements OnInit, OnDestroy {
+export class AddContainerComponent
+  extends LoggerHolderMixin(
+    class {
+      constructor(public injector: Injector) {}
+    }
+  )
+  implements OnInit, OnDestroy
+{
   private destroy$ = new Subject<void>();
 
   isoSizeTypeOptions: IsoSizeType[] = [];
@@ -37,20 +46,22 @@ export class AddContainerComponent extends LoggerHolderMixin(
   conditionCodeList: ConditionCode[] = [];
   yearOfManufactureList: string[] = [];
   operatorCodeList: operatorCode[] = [];
+  loading: boolean = false;
 
   private containerService = inject(ContainerService);
-  private filterNames: string[] = ['Estimated', 'Damage'];
+  private filterNames: string[] = ["Estimated", "Damage"];
 
   containerForm: FormGroup;
-  estimateType: string | undefined = '';
-  containerID: string | undefined = '';
+  estimateType: string | undefined = "";
+  containerID: string | undefined = "";
   containerData: any;
   isSubmitting: boolean = false;
   sharedService = inject(SharedDataService);
 
-  constructor(public inject: Injector,
+  constructor(
+    public inject: Injector,
     private fb: FormBuilder,
-    private router: Router,
+    private router: Router
   ) {
     super(inject);
   }
@@ -66,31 +77,31 @@ export class AddContainerComponent extends LoggerHolderMixin(
 
   private initForm(): void {
     this.containerForm = this.fb.group({
-      ContainerNo: ['',Validators.required], // Container Number/ID
-      EstimateType: [''], // Estimate Type
-      OperatorId: [''], ///  Operator Code/Name
-      OPSSizeType: [''], // Depot Size/Type
-      SzTypeId: [''], // Container ISO Size/Type
-      QualityId: [''], //  Quality Code
-      DamageId: [''], // Condition Code
-      CSCPlateNo: [''], // CSC Plate Number
-      ManfMonthYr: [''], // Year of Manufacture
-      ContPayLoad: [''], // Container Payload (kgs)
-      ContTareWt: [''], // Container Tare Weight (kgs)
-      TranspName: [''], // Transporter Name
-      ACEPNo: [''], //
-      TruckNo: [''], // Truck Number
-      DriverName: [''], // DriverName
-      DriverLSCNo: [''], // Driver's Licence Number
+      ContainerNo: ["", Validators.required], // Container Number/ID
+      EstimateType: [""], // Estimate Type
+      OperatorId: [""], ///  Operator Code/Name
+      OPSSizeType: [""], // Depot Size/Type
+      SzTypeId: [""], // Container ISO Size/Type
+      QualityId: [""], //  Quality Code
+      DamageId: [""], // Condition Code
+      CSCPlateNo: [""], // CSC Plate Number
+      ManfMonthYr: [""], // Year of Manufacture
+      ContPayLoad: [""], // Container Payload (kgs)
+      ContTareWt: [""], // Container Tare Weight (kgs)
+      TranspName: [""], // Transporter Name
+      ACEPNo: [""], //
+      TruckNo: [""], // Truck Number
+      DriverName: [""], // DriverName
+      DriverLSCNo: [""], // Driver's Licence Number
       GeoId: [4], //
-      CrtBy: [''], // Added for completeness
-      PhysicalInFlw: [''],
+      CrtBy: [""], // Added for completeness
+      PhysicalInFlw: [""],
     });
   }
 
   goBack(event: Event): void {
     event.preventDefault();
-    this.router.navigate(['/container']);
+    this.router.navigate(["/container"]);
   }
 
   getEstimateType(): void {
@@ -238,37 +249,38 @@ export class AddContainerComponent extends LoggerHolderMixin(
 
       this.containerService.saveContainer(dto).subscribe({
         next: (response: any) => {
+          this.loading = true;
           if (response.messages && response.messages.length > 0) {
             const message = response.messages[0];
-      
-            if (message.description) {
-            this.sharedService.setSuccessMessage(message.description);
-            this.containerForm.reset();
 
+            if (message.description) {
+              this.sharedService.setSuccessMessage(message.description);
+              this.containerForm.reset();
             }
-      
+
             if (message.code) {
               const containerId = message.code;
-              console.log('Container ID:', containerId);
+              console.log("Container ID:", containerId);
             }
-      
+
             setTimeout(() => {
               window.location.reload(); // optional: only if needed
             }, 2000);
           }
-      
-          console.log('Container saved successfully:', response);
+
+          console.log("Container saved successfully:", response);
           this.sharedService.triggerRefresh();
+          this.sharedService.setSuccessMessage("Container Added successfully.");
           this.isSubmitting = false;
           this.containerForm.reset();
-          this.router.navigate(['/container']);
+          this.router.navigate(["/container"]);
+          this.loading = false;
         },
         error: (error) => {
           this.logger?.error(error);
           this.isSubmitting = false;
         },
       });
-      
     } else {
       this.markFormGroupTouched(this.containerForm);
     }
@@ -276,7 +288,7 @@ export class AddContainerComponent extends LoggerHolderMixin(
 
   onCancel(): void {
     this.containerForm.reset();
-    this.router.navigate(['/container']);
+    this.router.navigate(["/container"]);
   }
 
   isFieldInvalid(fieldName: string): boolean {

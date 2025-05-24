@@ -13,13 +13,13 @@
         formControlName="search"
         type="search"
         placeholder="Search"
-        class="textbox-180 w-[200px] text-400 mb-0"
+        class="textbox-180 text-400 mb-0"
       />
 
       <div class="flex items-center gap-2">
         <label class="text-400 mb-0">Status</label>
         <select
-          class="textbox-180 w-[200px] text-400 mb-0"
+          class="textbox-180 text-400 mb-0"
           (change)="onStatusChange($event)"
         >
           <option value="All">All</option>
@@ -55,8 +55,9 @@
       </div>
     </div> -->
 
+    <app-loader [loading]="loading"></app-loader>
     <!-- Table Controls -->
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto" *ngIf="!loading">
       <!-- <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>

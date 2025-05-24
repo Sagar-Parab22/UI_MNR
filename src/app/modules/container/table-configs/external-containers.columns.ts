@@ -13,5 +13,9 @@ export const LIST_EXTERNAL_CONTAINERS_COLUMNS: TableColumnSort[] = [
   { field: "EstimateStatus", label: "Estimation Status", isSortable: true },
   { field: "ConditionCode", label: "Condition Code", isSortable: true },
   { field: "QualityCode", label: "Quality Code", isSortable: true },
-  { field: "wojoStatus", label: "WOJO Status", isSortable: true },
+  {
+    field: "PendingEstimationCompletion",
+    label: "WOJO Status",
+    isSortable: true,
+  },
 ];

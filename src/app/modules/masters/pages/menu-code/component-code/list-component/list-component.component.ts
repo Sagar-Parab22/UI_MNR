@@ -12,6 +12,7 @@ import { SortIconComponent } from "../../../../../../shared/components/sort-icon
 import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { ComponentResponse } from "../../../../models/component-code/list-component.interface";
+import { LoaderComponent } from "../../../../../../shared/components/loader/loader.component";
 
 @Component({
   selector: "app-list-component",
@@ -22,6 +23,7 @@ import { ComponentResponse } from "../../../../models/component-code/list-compon
     ReactiveFormsModule,
     SortIconComponent,
     SortableTableComponent,
+    LoaderComponent,
   ],
   templateUrl: "./list-component.component.html",
   styleUrl: "./list-component.component.css",
@@ -29,6 +31,7 @@ import { ComponentResponse } from "../../../../models/component-code/list-compon
 export class ListComponentComponent {
   searchForm: FormGroup;
   componentData$ = new Observable<any>();
+  loading: boolean = false;
 
   canEditRow = true;
   canDeleteRow = true;
@@ -146,6 +149,7 @@ export class ListComponentComponent {
   }
 
   getComponent() {
+    this.loading = true;
     const status = this.searchForm.get("status")?.value;
     this.componentData$ = this.masterService.viewComponent().pipe(
       map((components: ComponentResponse[]) => {
@@ -157,6 +161,7 @@ export class ListComponentComponent {
         return components;
       })
     );
+    this.loading = false;
     console.log(this.componentData$);
   }
 

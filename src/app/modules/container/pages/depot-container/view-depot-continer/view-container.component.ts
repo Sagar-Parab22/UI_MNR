@@ -6,16 +6,24 @@ import { TabsComponent } from "../../../tabs/tabs.component";
 import { CommonModule } from "@angular/common";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
+import { LoaderComponent } from "../../../../../shared/components/loader/loader.component";
 
 @Component({
   selector: "app-view-container",
   standalone: true,
-  imports: [CommonModule, TabsComponent, NzIconModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    TabsComponent,
+    NzIconModule,
+    ReactiveFormsModule,
+    LoaderComponent,
+  ],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
 })
 export class ViewDepotContainerComponent {
   depotContainer: any;
+  loading: boolean = false;
 
   depotContainerId: string;
   route = inject(ActivatedRoute);
@@ -30,8 +38,10 @@ export class ViewDepotContainerComponent {
 
     this.containerService.getContainerById(this.depotContainerId).subscribe(
       (data: any) => {
+        this.loading = true;
         this.depotContainer = data[0];
         console.log(this.depotContainer);
+        this.loading = false;
       },
       (error: any) => {
         console.error("Error fetching component data:", error);

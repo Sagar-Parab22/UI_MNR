@@ -7,7 +7,9 @@
   <span>{{ editForm.get("ContainerNo")?.value }}</span>
 </div>
 
-<div class="w-full border border-border-grey p-4 bg-white">
+<app-loader [loading]="loading"></app-loader>
+
+<div class="w-full border border-border-grey p-4 bg-white" *ngIf="!loading">
   <!-- Heading -->
   <h2 class="text-700-title py-2 border-b border-border-grey">
     Edit Container
