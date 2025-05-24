@@ -10,18 +10,18 @@ export interface EstimateDetailDTO {
   ContainerNo: string; // e.g., "HARU1369257"
   CrtByTokenID: number | null; // e.g., 4
   DIMValue: string; // e.g., "Damage"
-  EDILogCreatedDate: string | null;
+  EDILogCreatedDate: string | null; // e.g., null
   EIRNo: string; // e.g., ""
   EstimateCompletedOn: string; // e.g., "01 Jan 1900 00:00"
   EstimateCreatedDate: string; // e.g., "May 19 2025  8:21"
+  EstimateID: number; // e.g., 59
   EstimateSendBy: string; // e.g., ""
   EstimateStatus: string; // e.g., "Approved"
-  ID: number; // e.g., 59
   ISOSzType: string; // e.g., "22G0"
   InFlowDt: string; // e.g., "19 May 2025 00:00"
   LineLabourCharge: number; // e.g., 0
   LineMaterialCharge: number; // e.g., 0
-  LongName: string | null;
+  LongName: string | null; // e.g., null
   Number: string; // e.g., "ESXXROM250512361X.01"
   OPR: string; // e.g., "MSK/MAERSKLINE"
   OperatorSizeType: string; // e.g., "40OPEN"

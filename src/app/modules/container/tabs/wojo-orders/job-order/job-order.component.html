@@ -1,16 +1,16 @@
 <form [formGroup]="JobOrderForm">
 <!-- Job Order Header -->
-<div class="border-b border-border-grey pb-2 mb-4 relative">
-  <hr class="p-2" />
-  <div>
+<!-- <div class="border-b border-border-grey pb-2 mb-4 relative"> -->
+  <!-- <hr class="p-2" /> -->
+  <!-- <div>
     <h2 class="text-700-title">
       Job Order ID - <span>{{JobOrderForm.get("")?.value}}</span>
     </h2>
     <p class="text-400">Updated on & by - {{JobOrderForm.get("")?.value}}, User ID - {{JobOrderForm.get("")?.value}}</p>
-  </div>
+  </div> -->
 
   <!-- Button aligned to top-right -->
-  <button
+  <!-- <button
     (click)="toggleForm()"
     class="absolute top-0 right-0 p-2 rounded hover:bg-gray-200"
   >
@@ -19,12 +19,12 @@
       nzTheme="outline"
       class="up-down-circle"
     ></nz-icon>
-  </button>
-</div>
+  </button> -->
+<!-- </div> -->
 
 <!-- Job Order Info Grid -->
-<div *ngIf="showForm">
-  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-4 gap-x-8">
+<div *ngIf="showForm" class="p-4">
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-6 gap-x-8">
     <div>
       <p class="text-400">Assigned On</p>
       <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
@@ -60,6 +60,20 @@
     <div>
       <p class="text-400">Total Charges</p>
       <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
+    </div>
+  </div>
+
+  <div class=" grid md:grid-cols-4 gap-2 mt-8 ">
+    <div>
+      <!-- Your label -->
+      <p class="text-400">Assign the Work Order to Foreman -</p>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+    <div>
+      <p class="text-400">Remarks (if any)</p>
+      <textarea rows="3" class="w-full border border-border-grey rounded px-3 py-1 text-400"></textarea>
     </div>
   </div>
 </div>

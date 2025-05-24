@@ -6,11 +6,12 @@ import { WorkJobOrderService } from "../../../services/wojo.service";
 import { Subject } from "rxjs/internal/Subject";
 import { takeUntil } from "rxjs";
 import { EstimateDetailDTO } from "../models/model.interface";
+import { NzIconModule } from "ng-zorro-antd/icon";
 
 @Component({
   selector: "app-work-order",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, NzIconModule],
   templateUrl: "./work-order.component.html",
   styleUrl: "./work-order.component.css",
 })
@@ -33,36 +34,36 @@ export class WorkOrderComponent
   ) {
     super(inject);
     this.WorkOrderForm = this.fb.group({
-      ACEPNo: [""],
-      ApprovedBy: [""],
-      ApprovedTime: [""],
-      CSCPlateNo: [""],
-      Code: [""],
-      ContMfgYear: [""],
+      ACEPNo: ["-"],
+      ApprovedBy: ["-"],
+      ApprovedTime: ["-"],
+      CSCPlateNo: ["-"],
+      Code: ["-"],
+      ContMfgYear: ["-"],
       ContPayload: [0],
       ContTareWeight: [0],
-      ContainerNo: [""],
+      ContainerNo: ["-"],
       CrtByTokenID: [null],
-      DIMValue: [""],
+      DIMValue: ["-"],
       EDILogCreatedDate: [null],
-      EIRNo: [""],
-      EstimateCompletedOn: [""],
-      EstimateCreatedDate: [""],
-      EstimateSendBy: [""],
-      EstimateStatus: [""],
-      ID: [0],
-      ISOSzType: [""],
-      InFlowDt: [""],
+      EIRNo: ["-"],
+      EstimateCompletedOn: ["-"],
+      EstimateCreatedDate: ["-"],
+      EstimateID: [0],
+      EstimateSendBy: ["-"],
+      EstimateStatus: ["-"],
+      ISOSzType: ["-"],
+      InFlowDt: ["-"],
       LineLabourCharge: [0],
       LineMaterialCharge: [0],
       LongName: [null],
-      Number: [""],
-      OPR: [""],
-      OperatorSizeType: [""],
+      Number: ["-"],
+      OPR: ["-"],
+      OperatorSizeType: ["-"],
       PartyLabourCharge: [0],
       PartyMaterialCharge: [0],
-      RepairStaffName: [""],
-      SentOn: [""],
+      RepairStaffName: ["-"],
+      SentOn: ["-"],
       TotalCharges: [0],
     });
   }

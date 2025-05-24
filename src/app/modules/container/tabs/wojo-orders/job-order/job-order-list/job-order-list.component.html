@@ -1,52 +1,43 @@
 <div class="p-4 space-y-3">
-  <!-- Job Order List -->
-  <div
-    *ngFor="let jo of jobOrders"
-    class="border rounded flex justify-between items-start px-4 py-2 gap-4"
-  >
-    <div class="flex items-start gap-2">
-      <input type="checkbox" [(ngModel)]="jo.selected" class="mt-1" />
-      <div>
-        <p class="text-700-title">
-          Job Order ID - <span>{{ jo.id }}</span>
-        </p>
-        <p class="text-400">
-          Updated on & by - {{ jo.updatedOn }}, {{ jo.updatedBy }}
-        </p>
+  <div *ngFor="let jo of jobOrders" class="border rounded px-4 py-2">
+    <div class="flex justify-between items-start gap-4">
+
+
+      <!-- Left info area -->
+      <div class="flex items-start gap-2 flex-wrap flex-grow">
+        <input type="checkbox" [(ngModel)]="jo.selected" class="mt-1" />
+        <div>
+          <p class="text-700-title">
+            Job Order ID - <span>{{ jo.id }}</span>
+          </p>
+          <p class="text-400">
+            Updated on & by - {{ jo.updatedOn }}, {{ jo.updatedBy }}
+          </p>
+        </div>
+        <p class="text-700-title font-bold">|</p>
+        <p class="text-orange-600 text-700-title">Pending</p>
+        <p class="text-700-title font-bold">|</p>
+        <p class="text-700-title">{{ jo.createdBy }}</p>
       </div>
-      <p class="text-700-title font-bold">|</p>
 
-      <p class="text-orange-600 text-700-title">Pending</p>
-      <p class="text-700-title font-bold">|</p>
+      <!-- Right buttons + work order container -->
+      <div class="flex flex-col items-end">
+        <div class="flex items-center gap-2">
+          <button class="p-1">
+            <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
+          </button>
+          <p class="font-bold">|</p>
+          <button class="p-1" (click)="jo.show = !jo.show">
+            <nz-icon [nzType]="jo.show ? 'up-circle' : 'down-circle'" nzTheme="fill"></nz-icon>
+          </button>
+        </div>
 
-      <p class="text-700-title">{{ jo.createdBy }}</p>
+        <!-- Work order below buttons -->
+        
+      </div>
     </div>
-    <div class="flex justify-center items-center gap-2">
-      <button class="p-1">
-        <nz-icon
-          nzType="delete"
-          nzTheme="outline"
-          class="text-text-red"
-        ></nz-icon>
-      </button>
-      <p class="font-bold">|</p>
-      <button class="p-1">
-        <nz-icon nzType="up-circle" nzTheme="fill"></nz-icon>
-      </button>
+    <div *ngIf="jo.show" class="mt-5 w-full">
+      <app-job-order></app-job-order>
     </div>
   </div>
-
-  <app-job-order-reassign
-    [showReassignPanel]="showReassignPanel"
-  ></app-job-order-reassign>
-
-  <!-- Button Row -->
-  <!-- <div class="flex justify-between mt-4">
-      <button class="px-5 py-2 bg-gray-200 font-semibold rounded">Print</button>
-      <div class="space-x-4">
-        <button class="px-5 py-2 bg-gray-300 font-semibold rounded">Delete Job Order</button>
-        <button class="px-5 py-2 bg-gray-300 font-semibold rounded">Re-assign Job Order</button>
-        <button class="px-5 py-2 bg-blue-600 text-white font-semibold rounded">Update JO</button>
-      </div>
-    </div> -->
 </div>

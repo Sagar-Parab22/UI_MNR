@@ -23,14 +23,15 @@
 </div>
 
 <app-work-order *ngIf="selectedOrderType === 'work'"></app-work-order>
-<app-job-order *ngIf="selectedOrderType === 'job'"></app-job-order>
-<div class="py-2"></div>
+<app-job-order-list *ngIf="selectedOrderType === 'job'"></app-job-order-list>
+<!-- <app-job-order *ngIf="selectedOrderType === 'job'"></app-job-order> -->
+<!-- <div class="py-2"></div>
 <div class="border border-border-grey overflow-x-auto">
   <ng-container *ngIf="!updateJobOrderFlag">
     <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
 
     <!-- Materials Table -->
-    <table class="w-full text-left">
+    <!-- <table class="w-full text-left">
       <thead class="bg-purple-800 text-700 text-white">
         <tr>
           <th class="px-3 py-2 border-r border-white">Mode</th>
@@ -70,31 +71,31 @@
             ></nz-icon>
           </td>
         </tr>
-      </tbody>
+      </tbody> -->
 
       <!-- Totals Row -->
-      <tfoot>
+      <!-- <tfoot>
         <tr class="bg-purple-50 text-400 text-right">
           <td colspan="6"></td>
           <!-- Skip first 6 columns -->
-          <td class="px-3 py-2">Total</td>
+          <!-- <td class="px-3 py-2">Total</td> -->
           <!-- Issuance Remark col -->
-          <td class="px-3 py-2">0</td>
+          <!-- <td class="px-3 py-2">0</td> -->
           <!-- Issuance Qty col -->
-          <td class="px-3 py-2">0</td>
+          <!-- <td class="px-3 py-2">0</td> -->
           <!-- Consumed Qty col -->
-          <td colspan="2"></td>
+          <!-- <td colspan="2"></td> -->
           <!-- Remaining columns -->
-        </tr>
+        <!-- </tr>
       </tfoot>
     </table>
   </ng-container>
-</div>
+</div> --> 
 <!-- Form Section -->
-<div class="p-4 grid md:grid-cols-4 gap-2">
+<!-- <div class="p-4 grid md:grid-cols-4 gap-2">
   <div>
     <!-- Your label -->
-    <p class="text-400">Assign the Work Order to Foreman -</p>
+    <!-- <p class="text-400">Assign the Work Order to Foreman -</p>
     <select class="textbox-180 text-400">
       <option>Select</option>
     </select>
@@ -106,7 +107,7 @@
       class="w-full border border-border-grey rounded px-3 py-1 text-400"
     ></textarea>
   </div>
-</div>
+</div> -->
 <ng-container *ngIf="selectedOrderType === 'job' && updateJobOrderFlag">
   <app-job-order-list [showReassignPanel]="reAssignFlag"></app-job-order-list>
   <!-- <app-job-order-reassign></app-job-order-reassign> -->

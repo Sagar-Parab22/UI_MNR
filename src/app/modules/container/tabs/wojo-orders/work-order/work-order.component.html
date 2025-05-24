@@ -9,7 +9,7 @@
     <span class="text-green-600 px-3" *ngIf="true">RSC2/Harsh</span>
     <span class="text-green-600 px-3" *ngIf="true">Re-Assigned</span> -->
   </h2>
-  <p class="text-400">Updated on & by - {{WorkOrderForm.get("")?.value}}, User ID - John Doe</p>
+  <p class="text-400">Updated on & by - {{WorkOrderForm.get("ApprovedTime")?.value}}, User ID - John Doe</p>
 </div>
 
 <!-- Work Order Info Grid -->
@@ -18,7 +18,7 @@
 >
   <div>
     <p class="text-400">Estimation ID</p>
-    <p class="text-700">{{WorkOrderForm.get("ID")?.value}}</p>
+    <p class="text-700">{{WorkOrderForm.get("EstimateID")?.value}}</p>
   </div>
   <div>
     <p class="text-400">Estimate Created Date</p>
@@ -48,5 +48,82 @@
     <p class="text-400">Approval Updated By</p>
     <p class="text-700">{{WorkOrderForm.get("ApprovedBy")?.value}}</p>
   </div>
+</div>
+
+<div class="py-2"></div>
+<div class="border border-border-grey overflow-x-auto">
+  <!-- <ng-container *ngIf="!updateJobOrderFlag"> -->
+    <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
+
+    <!-- Materials Table -->
+    <table class="w-full text-left">
+      <thead class="bg-purple-800 text-700 text-white">
+        <tr>
+          <th class="px-3 py-2 border-r border-white">Mode</th>
+          <th class="px-3 py-2 border-r border-white">
+            Mode + Code Description
+          </th>
+          <th class="px-3 py-2 border-r border-white">Part Code</th>
+          <th class="px-3 py-2 border-r border-white">Part Description</th>
+          <th class="px-3 py-2 border-r border-white">Refrigerant?</th>
+          <th class="px-3 py-2 border-r border-white">Reserved Qty</th>
+          <th class="px-3 py-2 border-r border-white">Issuance Remark</th>
+          <th class="px-3 py-2 border-r border-white">Issuance Qty</th>
+          <th class="px-3 py-2 border-r border-white">Consumed Qty</th>
+          <th class="px-3 py-2 border-r border-white">Remark</th>
+          <th class="px-3 py-2">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-b border-border-grey text-400">
+          <td class="px-3 py-2 whitespace-nowrap">03-5121</td>
+          <td class="px-3 py-2">
+            Door Panel - Replace – 1954x943x2.0 mm (For 8'6" containers)
+          </td>
+          <td class="px-3 py-2">DRYDOO RRH 8'6 MRP</td>
+          <td class="px-3 py-2">DRYDOO RRH 8'6 MRP</td>
+          <td class="px-3 py-2">No</td>
+          <td class="px-3 py-2">4</td>
+          <td class="px-3 py-2">0</td>
+          <td class="px-3 py-2">0</td>
+          <td class="px-3 py-2">0</td>
+          <td class="px-3 py-2 whitespace-nowrap">Lorem ipsum</td>
+          <td class="px-3 py-2 text-center">
+            <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue"></nz-icon>
+          </td>
+        </tr>
+      </tbody>
+
+      <!-- Totals Row -->
+      <tfoot>
+        <tr class="bg-purple-50 text-400 text-right">
+          <td colspan="6"></td>
+          <!-- Skip first 6 columns -->
+          <td class="px-3 py-2">Total</td>
+          <!-- Issuance Remark col -->
+          <td class="px-3 py-2">0</td>
+          <!-- Issuance Qty col -->
+          <td class="px-3 py-2">0</td>
+          <!-- Consumed Qty col -->
+          <td colspan="2"></td>
+          <!-- Remaining columns -->
+        </tr>
+      </tfoot>
+    </table>
+  <!-- </ng-container> -->
+
+  <div class="p-4 grid md:grid-cols-4 gap-2">
+    <div>
+      <!-- Your label -->
+      <p class="text-400">Assign the Work Order to Foreman -</p>
+      <select class="textbox-180 text-400">
+        <option>Select</option>
+      </select>
+    </div>
+    <div>
+      <p class="text-400">Remarks (if any)</p>
+      <textarea rows="3" class="w-full border border-border-grey rounded px-3 py-1 text-400"></textarea>
+    </div>
+    </div>
 </div>
 </form>
