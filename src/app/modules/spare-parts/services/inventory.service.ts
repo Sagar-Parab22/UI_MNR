@@ -1,21 +1,28 @@
-import { inject, Injectable } from '@angular/core';
-import { CombinedData, InventoryData, StockInventory, VendorData } from '../models/inventoryData/inventory.interface';
-import { VendorFormItem } from '../models/vendor/vendor.interface';
-import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { environment } from '../../../../environment/environment';
-import { ComponentResponse } from '../../masters/models/component-code/list-component.interface';
-import { BaseApiService } from '../../../shared/service/base-api.service';
-import { API_URLS } from '../../../shared/constants/constants';
+import { inject, Injectable } from "@angular/core";
+import {
+  CombinedData,
+  InventoryData,
+  StockInventory,
+  VendorData,
+} from "../models/inventoryData/inventory.interface";
+import { VendorFormItem } from "../models/vendor/vendor.interface";
+import { HttpClient } from "@angular/common/http";
+import { BehaviorSubject, Observable } from "rxjs";
+import { environment } from "../../../../environment/environment";
+import { ComponentResponse } from "../../masters/models/component-code/list-component.interface";
+import { BaseApiService } from "../../../shared/service/base-api.service";
+import { API_URLS } from "../../../shared/constants/constants";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class InventoryService {
   private apiUrl = environment.apiBaseUrl;
   private http = inject(HttpClient);
 
-  private inventoryDataSource = new BehaviorSubject<InventoryData>({} as InventoryData);
+  private inventoryDataSource = new BehaviorSubject<InventoryData>(
+    {} as InventoryData
+  );
   currentInventoryData = this.inventoryDataSource.asObservable();
 
   private vendorsDataSource = new BehaviorSubject<VendorData[]>([]);
@@ -36,7 +43,10 @@ export class InventoryService {
   }
 
   sendInventoryData(data: CombinedData): Observable<CombinedData> {
-    return this.http.post<CombinedData>(`${this.apiUrl}/spare-parts/inventory`, data);
+    return this.http.post<CombinedData>(
+      `${this.apiUrl}/spare-parts/inventory`,
+      data
+    );
   }
 
   getInventoryData(): Observable<CombinedData> {
@@ -44,7 +54,10 @@ export class InventoryService {
   }
 
   updateInventoryData(data: CombinedData): Observable<CombinedData> {
-    return this.http.put<CombinedData>(`${this.apiUrl}/spare-parts/inventory/${data.ID}`, data);
+    return this.http.put<CombinedData>(
+      `${this.apiUrl}/spare-parts/inventory/${data.ID}`,
+      data
+    );
   }
 
   deleteInventoryData(id: number): Observable<void> {
@@ -52,8 +65,11 @@ export class InventoryService {
   }
 
   // Helper method to combine inventory and vendor data
-  combineInventoryAndVendorData(inventory: InventoryData, vendors: VendorData[]): CombinedData {
-    const stockInventories: StockInventory[] = vendors.map(vendor => ({
+  combineInventoryAndVendorData(
+    inventory: InventoryData,
+    vendors: VendorData[]
+  ): CombinedData {
+    const stockInventories: StockInventory[] = vendors.map((vendor) => ({
       ID: vendor.ID || 0,
       CurrencyID: vendor.CurrencyID,
       OpeningQuantity: vendor.OpeningQuantity,
@@ -67,7 +83,7 @@ export class InventoryService {
       PartDescription: vendor.PartDescription,
       PartNo: vendor.PartNo,
       AvailableQuantity: vendor.AvailableQuantity,
-      ClosingQuantity: vendor.ClosingQuantity
+      ClosingQuantity: vendor.ClosingQuantity,
     }));
 
     return {
@@ -76,11 +92,11 @@ export class InventoryService {
       PartDescription: inventory.PartDescription,
       CedexCode: inventory.CedexCode,
       GasType: inventory.GasType,
-      Unit: '',
-      Category: '',
-      SubCategory: '',
-      Location: '',
-      Status: '',
+      Unit: "",
+      Category: "",
+      SubCategory: "",
+      Location: "",
+      Status: "",
       IsConsumable: inventory.IsConsumable,
       IsRefrigerant: inventory.IsRefrigerant,
       SiteID: 4,
@@ -89,7 +105,7 @@ export class InventoryService {
       Currency: null,
       BuyingPrice: 0,
       mnrtSparePartStockInventories: stockInventories,
-      DeleteID: []
+      DeleteID: [],
     };
   }
 }

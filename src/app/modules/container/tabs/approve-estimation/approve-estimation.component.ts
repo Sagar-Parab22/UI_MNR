@@ -1,19 +1,175 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { OldEstimationComponent } from './old-estimation/old-estimation.component';
-import { NzIconModule } from 'ng-zorro-antd/icon';
+import { CommonModule } from "@angular/common";
+import { Component, inject, Injector, OnInit } from "@angular/core";
+import { OldEstimationComponent } from "./old-estimation/old-estimation.component";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { ApprovalService } from "../../services/approval.service";
+import { Estimate, EstimateHeaderDto } from "./models/models.interface";
+import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 @Component({
-  selector: 'app-approve-estimation',
+  selector: "app-approve-estimation",
   standalone: true,
-  imports: [CommonModule, OldEstimationComponent, NzIconModule],
-  templateUrl: './approve-estimation.component.html',
-  styleUrl: './approve-estimation.component.css',
+  imports: [
+    CommonModule,
+    OldEstimationComponent,
+    NzIconModule,
+    ReactiveFormsModule,
+  ],
+  templateUrl: "./approve-estimation.component.html",
+  styleUrl: "./approve-estimation.component.css",
 })
-export class ApproveEstimationComponent {
+export class ApproveEstimationComponent
+  extends LoggerHolderMixin(
+    class {
+      constructor(public injector: Injector) {}
+    }
+  )
+  implements OnInit
+{
   showOldEstimations = false;
+  EstimationID: number = 59;
+  SiteID: number = 4;
+  estimationData: Estimate | null = null;
+  estimationForm!: FormGroup;
+  private fb = inject(FormBuilder);
+
+  constructor(
+    public inject: Injector,
+    private approvalService: ApprovalService
+  ) {
+    super(inject);
+
+    this.estimationForm = this.fb.group({
+      EstimateID: [""],
+      OperatorName: [""],
+      EstimateType: [""],
+      Number: [""],
+      ContainerNo: [""],
+      ISOSzType: [""],
+      OPSSzType: [""],
+      DamageCode: [""],
+      DIMValue: [""],
+      EIRNo: [""],
+      InPhysicalTime: [""],
+      CSCPlateNo: [""],
+      ContMfgYear: [""],
+      ContPayload: [0],
+      ContTareWeight: [0],
+      ACEPNo: [""],
+      CurrencyCode: [""],
+      LineLabourCharge: [0],
+      LineMaterialCharge: [0],
+      PartyLabourCharge: [0],
+      PartyMaterialCharge: [0],
+      TotalCharges: [0],
+      EstimateStatus: [""],
+      CrtByTokenID: [0],
+      CrtDate: [""],
+      ToAddress: [""],
+    });
+  }
+
+  ngOnInit(): void {
+    this.approvalService
+      .getApprovalData(this.EstimationID, this.SiteID)
+      .subscribe({
+        next: (data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            debugger;
+            this.estimationData = data[0];
+            this.estimationData &&
+              this.estimationForm.patchValue(this.estimationData);
+          }
+        },
+        error: (error) => {
+          this.logger?.error("error", error, this.constructor.name, "ngOnInit");
+        },
+      });
+  }
 
   toggleOldEstimations() {
     this.showOldEstimations = !this.showOldEstimations;
+  }
+
+  onDelete() {
+    const estiamteDto: EstimateHeaderDto = {
+      estimateId: this.estimationForm.get("EstimationID")?.value,
+      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateStatus: "N",
+      flag: "N",
+      siteID: 5,
+      isActive: true,
+    };
+
+    this.approvalService.deleteEstimate(estiamteDto).subscribe({
+      next: (data) => {
+        debugger;
+      },
+      error: (error) => {
+        this.logger?.error("error", error, this.constructor.name, "onDelete");
+      },
+    });
+  }
+
+  doNotRepair() {
+    const estiamteDto: EstimateHeaderDto = {
+      estimateId: this.estimationForm.get("EstimationID")?.value,
+      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateStatus: "N",
+      flag: "N",
+      siteID: 5,
+      isActive: true,
+    };
+
+    this.approvalService.updateStatus(estiamteDto).subscribe({
+      next: (data) => {},
+      error: (error) => {
+        this.logger?.error(
+          "error",
+          error,
+          this.constructor.name,
+          "doNotRepair"
+        );
+      },
+    });
+  }
+
+  emailApprove() {}
+
+  reEstimate() {
+    const estiamteDto: EstimateHeaderDto = {
+      estimateId: this.estimationForm.get("EstimationID")?.value,
+      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateStatus: "R",
+      flag: "R",
+      siteID: 4,
+      isActive: true,
+    };
+
+    this.approvalService.updateStatus(estiamteDto).subscribe({
+      next: (data) => {},
+      error: (error) => {
+        this.logger?.error("error", error, this.constructor.name, "reEstimate");
+      },
+    });
+  }
+
+  approve() {
+    const estiamteDto: EstimateHeaderDto = {
+      estimateId: this.estimationForm.get("EstimationID")?.value,
+      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateStatus: "D",
+      flag: "D",
+      siteID: 4,
+      isActive: true,
+    };
+
+    this.approvalService.updateStatus(estiamteDto).subscribe({
+      next: (data) => {},
+      error: (error) => {
+        this.logger?.error("error", error, this.constructor.name, "approve");
+      },
+    });
   }
 }

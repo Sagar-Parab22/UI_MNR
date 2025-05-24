@@ -1,11 +1,12 @@
+<form [formGroup]="JobOrderForm">
 <!-- Job Order Header -->
 <div class="border-b border-border-grey pb-2 mb-4 relative">
   <hr class="p-2" />
   <div>
     <h2 class="text-700-title">
-      Job Order ID - <span>ESXRDAM250300005 - JO001</span>
+      Job Order ID - <span>{{JobOrderForm.get("")?.value}}</span>
     </h2>
-    <p class="text-400">Updated on & by - 13 Dec 2024, User ID</p>
+    <p class="text-400">Updated on & by - {{JobOrderForm.get("")?.value}}, User ID - {{JobOrderForm.get("")?.value}}</p>
   </div>
 
   <!-- Button aligned to top-right -->
@@ -26,39 +27,40 @@
   <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-4 gap-x-8">
     <div>
       <p class="text-400">Assigned On</p>
-      <p class="text-700">13 Mar 2025 13:02</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Mode + Code</p>
-      <p class="text-700">03/5121</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Material Quantity</p>
-      <p class="text-700">1</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Responsible</p>
-      <p class="text-700">Owner</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Labour Hours</p>
-      <p class="text-700">8</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Currency</p>
-      <p class="text-700">EUR</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Material Charges</p>
-      <p class="text-700">1</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Labour Charges</p>
-      <p class="text-700">100</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
     <div>
       <p class="text-400">Total Charges</p>
-      <p class="text-700">100</p>
+      <p class="text-700">{{JobOrderForm.get("")?.value}}</p>
     </div>
   </div>
 </div>
+</form>

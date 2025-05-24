@@ -1,3 +1,5 @@
+<form [formGroup]="estimationForm">
+
 <div
   class="text-text-blue text-400 flex items-center gap-1 cursor-pointer select-none mb-4"
   (click)="toggleOldEstimations()"
@@ -22,14 +24,15 @@
     <div class="mt-2">
       <h2 class="text-700-title">
         Estimation ID -
-        <span>475324545647</span>
+        <span>{{ estimationForm.get('EstimateID')?.value }}</span>
+        <!-- <span formControlName="currency">475324545647</span> -->
         <span class=""> | </span>
-        <span class="text-orange-600" *ngIf="true">Re-Estimated</span>
-        <span class="text-green-600" *ngIf="true">Approved</span>
+        <!-- <span class="text-orange-600" *ngIf="true">Re-Estimated</span>
+        <span class="text-green-600" *ngIf="true">Approved</span> -->
       </h2>
       <p class="text-400 mt-1">
-        Created On - 13 Dec 2024, Created by –
-        <span>User ID</span>
+        Created On - <span>{{ estimationForm.get('CrtDate')?.value }}</span> Created by –
+        <span>John Doe</span>
       </p>
     </div>
   </div>
@@ -39,45 +42,45 @@
 <div class="grid grid-cols-4 gap-x-6 gap-y-4 mt-6">
   <div>
     <p class="text-400">Estimation Type</p>
-    <p class="text-700">Box</p>
+    <p class="text-700">{{estimationForm.get('EstimateType')?.value}}</p>
   </div>
   <div>
-    <p class="text-400">EIR Number</p>
-    <p class="text-700">-</p>
+    <p class="text-400">Physical InTime</p>
+    <p class="text-700">{{estimationForm.get('InPhysicalTime')?.value}}</p>
   </div>
   <div>
     <p class="text-400">Currency (as required by Operator)</p>
-    <p class="text-700">EUR</p>
+    <p class="text-700">{{estimationForm.get('CurrencyCode')?.value}}</p>
   </div>
   <div>
-    <p class="text-400">Material Charges (Operator A/c)</p>
-    <p class="text-700">0.0000</p>
+    <p class="text-400">Line Labour Charges</p>
+    <p class="text-700">{{estimationForm.get('LineLabourCharge')?.value}}</p>
   </div>
 
   <div>
-    <p class="text-400">Labour Charges (Operator A/c)</p>
-    <p class="text-700">2.6000</p>
+    <p class="text-400">Line Material Charge</p>
+    <p class="text-700">{{estimationForm.get('LineMaterialCharge')?.value}}</p>
   </div>
   <div>
     <p class="text-400">Total Charges (Material + Labour)</p>
-    <p class="text-700">2.6000</p>
+    <p class="text-700">{{estimationForm.get('TotalCharges')?.value}}</p>
   </div>
   <div>
-    <p class="text-400">Material Charges (3rd Party Account)</p>
-    <p class="text-700">0.0000</p>
+    <p class="text-400">Operator Size Type</p>
+    <p class="text-700">{{estimationForm.get('OPSSzType')?.value}}</p>
   </div>
   <div>
-    <p class="text-400">Labour Charges (3rd Party Account)</p>
-    <p class="text-700">0.0000</p>
+    <p class="text-400">Operator</p>
+    <p class="text-700">{{estimationForm.get('OperatorName')?.value}}</p>
   </div>
 
   <div>
-    <p class="text-400">Labour Hours</p>
-    <p class="text-700">2</p>
+    <p class="text-400">Party Labour Charges</p>
+    <p class="text-700">{{estimationForm.get('PartyLabourCharge')?.value}}</p>
   </div>
   <div>
-    <p class="text-400">Comments (50 words)</p>
-    <p class="text-700">-</p>
+    <p class="text-400">Damage Code</p>
+    <p class="text-700">{{estimationForm.get('DamageCode')?.value}}</p>
   </div>
 </div>
 
@@ -86,10 +89,11 @@
   <button class="btn-cancel">Print</button>
 
   <div class="flex gap-2 ml-auto">
-    <button class="btn-cancel">Delete</button>
-    <button class="bg-red-600 btn-cancel text-white">Do Not Repair</button>
-    <button class="btn-cancel">Email Approve</button>
-    <button class="btn-cancel">Re-Estimate</button>
-    <button class="btn-add">Approve</button>
+    <button class="btn-cancel" (click)="onDelete()">Delete</button>
+    <button class="bg-red-600 btn-cancel text-white" (click)="doNotRepair()">Do Not Repair</button>
+    <button class="btn-cancel" (click)="emailApprove()">Email Approve</button>
+    <button class="btn-cancel" (click)="reEstimate()">Re-Estimate</button>
+    <button class="btn-add" (click)="approve()" >Approve</button>
   </div>
 </div>
+</form>

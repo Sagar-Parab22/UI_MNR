@@ -1,14 +1,15 @@
+<form [formGroup]="WorkOrderForm">
 <!-- Work Order Header -->
 <div class="border-b border-border-grey pb-2 mb-4">
   <hr class="p-2" />
   <h2 class="text-700-title">
-    Work Order ID - <span>ESXRDAM250300005 - JO001</span>
-    <span class="px-3"> | </span>
+    Work Order ID - <span>{{WorkOrderForm.get("")?.value}}</span>
+    <!-- <span class="px-3"> | </span>
     <span class="text-orange-600 px-3" *ngIf="true">Pending</span>
     <span class="text-green-600 px-3" *ngIf="true">RSC2/Harsh</span>
-    <span class="text-green-600 px-3" *ngIf="true">Re-Assigned</span>
+    <span class="text-green-600 px-3" *ngIf="true">Re-Assigned</span> -->
   </h2>
-  <p class="text-400">Updated on & by - 13 Dec 2024, User ID</p>
+  <p class="text-400">Updated on & by - {{WorkOrderForm.get("")?.value}}, User ID - John Doe</p>
 </div>
 
 <!-- Work Order Info Grid -->
@@ -17,34 +18,35 @@
 >
   <div>
     <p class="text-400">Estimation ID</p>
-    <p class="text-700">ESXRDAM250200017X</p>
+    <p class="text-700">{{WorkOrderForm.get("ID")?.value}}</p>
   </div>
   <div>
-    <p class="text-400">Re-Estimation ID</p>
-    <p class="text-700">ESXRDAM250200017X.X02</p>
+    <p class="text-400">Estimate Created Date</p>
+    <p class="text-700">{{WorkOrderForm.get("EstimateCreatedDate")?.value}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Completed On</p>
-    <p class="text-700">07 Feb 2025 17:15</p>
+    <p class="text-700">{{WorkOrderForm.get("EstimateCompletedOn")?.value}}</p>
   </div>
   <div>
-    <p class="text-400">Estimation Completed By</p>
-    <p class="text-700">JihedJebali</p>
+    <p class="text-400">Estimation Status</p>
+    <p class="text-700">{{WorkOrderForm.get("EstimateStatus")?.value}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Sent On</p>
-    <p class="text-700">07 Feb 2025 17:15</p>
+    <p class="text-700">{{WorkOrderForm.get("SentOn")?.value}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Sent By</p>
-    <p class="text-700">JihedJebali</p>
+    <p class="text-700">{{WorkOrderForm.get("EstimateSendBy")?.value}}</p>
   </div>
   <div>
     <p class="text-400">Approval Updated On</p>
-    <p class="text-700">07 Feb 2025 17:15</p>
+    <p class="text-700">{{WorkOrderForm.get("ApprovedTime")?.value}}</p>
   </div>
   <div>
     <p class="text-400">Approval Updated By</p>
-    <p class="text-700">John Doe</p>
+    <p class="text-700">{{WorkOrderForm.get("ApprovedBy")?.value}}</p>
   </div>
 </div>
+</form>

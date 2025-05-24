@@ -1,54 +1,51 @@
-import { inject, Injectable } from '@angular/core';
-import { BaseApiService } from '../../../shared/service/base-api.service';
-import { Observable } from 'rxjs';
+import { inject, Injectable } from "@angular/core";
+import { BaseApiService } from "../../../shared/service/base-api.service";
+import { Observable } from "rxjs";
 import {
   GasTools,
   GasToolsResponse,
-} from '../models/gas-tools/add-gastools.interface';
-import { API_URLS } from '../../../shared/constants/constants';
-import { LocationResponse } from '../models/location-code/list-location.interface';
+} from "../models/gas-tools/add-gastools.interface";
+import { API_URLS } from "../../../shared/constants/constants";
+import { LocationResponse } from "../models/location-code/list-location.interface";
 import {
   Component,
   ComponentResponse,
-} from '../models/component-code/list-component.interface';
+} from "../models/component-code/list-component.interface";
 import {
   Country,
   CountryResponse,
-} from '../models/country-code/country.interface';
-import { City, CityResponse } from '../models/city-code/city.interface';
+} from "../models/country-code/country.interface";
+import { City, CityResponse } from "../models/city-code/city.interface";
 import {
   Currency,
   CurrencyResponse,
-} from '../models/currency/currency.interface';
+} from "../models/currency/currency.interface";
 import {
   Exchange,
   ExchangeResponse,
-} from '../models/exchange-rate/exchangeRate.interface';
-import { Edi, EdiResponse } from '../models/edi/edi.interface';
+} from "../models/exchange-rate/exchangeRate.interface";
+import { Edi, EdiResponse } from "../models/edi/edi.interface";
 import {
   Contract,
   ContractResponse,
   HourContractUpdateRequest,
-} from '../models/contract/list-contract.interface';
+} from "../models/contract/list-contract.interface";
 import {
   CodeCost,
   CodeCostResponse,
-} from '../models/code-cost/codeCost.interface';
-import { Staff, StaffResponse } from '../models/satff-list/staffList.interface';
+} from "../models/code-cost/codeCost.interface";
+import { Staff, StaffResponse } from "../models/satff-list/staffList.interface";
 import {
   ModeCodeSet,
   ModeCodeSetResponse,
-} from '../models/mode-code-set/modeCodeSet.interface';
-import { encodeBase64 } from '../../../shared/utils/base64.util';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-
-
+} from "../models/mode-code-set/modeCodeSet.interface";
+import { encodeBase64 } from "../../../shared/utils/base64.util";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class MastersService {
-
   countryList: any[] = [];
   componentMapList: any[] = [];
   repairItemList: any[] = [];
@@ -59,17 +56,15 @@ export class MastersService {
   operatorList: any[] = [];
   staffList: any[] = [];
 
-
-  SiteID = '4'
-  UserID = '4'
+  SiteID = "4";
+  UserID = "4";
 
   viewDebit(): Observable<any> {
-    throw new Error('Method not implemented.');
+    throw new Error("Method not implemented.");
   }
   baseApiService = inject(BaseApiService);
 
-  constructor(private http: HttpClient) { }
-
+  constructor(private http: HttpClient) {}
 
   addGasTools(objGasTools: GasTools): Observable<GasToolsResponse> {
     return this.baseApiService.post(API_URLS.GAS_TOOLS.GAS_TOOLS, objGasTools);
@@ -79,7 +74,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['GasToolID'] = encodedId;
+      headersObj["GasToolID"] = encodedId;
     }
     return this.baseApiService.deleteWithHeaders<GasToolsResponse[]>(
       API_URLS.GAS_TOOLS.GAS_TOOLS,
@@ -93,7 +88,7 @@ export class MastersService {
 
   viewGasTools(): Observable<GasToolsResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.GAS_TOOLS.GAS_TOOLS, {
-      gasToolId: '0',
+      gasToolId: "0",
     });
   }
 
@@ -101,7 +96,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['gasToolIdEncode'] = encodedId;
+      headersObj["gasToolIdEncode"] = encodedId;
     }
 
     return this.baseApiService.getWithHeaders<GasToolsResponse[]>(
@@ -116,34 +111,37 @@ export class MastersService {
 
   viewCurrency(): Observable<CurrencyResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
-      CurrencyID: '0',
+      CurrencyID: "0",
     });
   }
 
   getCurrencyList() {
-    this.baseApiService.get(API_URLS.CURRENCY.CURRENCY).subscribe(
-      (response: any) => {
-        this.currencyList = response
+    this.baseApiService
+      .get(API_URLS.CURRENCY.CURRENCY)
+      .subscribe((response: any) => {
+        this.currencyList = response;
       });
   }
 
   getCurrencyLists() {
-    ;
-    this.baseApiService.getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
-      CurrencyID: '0'
-    }).subscribe((response: any) => {
-      this.currencyLists = response;
+    this.baseApiService
+      .getWithHeaders(API_URLS.CURRENCY.CURRENCY, {
+        CurrencyID: "0",
+      })
+      .subscribe((response: any) => {
+        this.currencyLists = response;
 
-      this.activeCurrencies = this.currencyLists.filter(currency => currency.IsActive == true);
-
-    });
+        this.activeCurrencies = this.currencyLists.filter(
+          (currency) => currency.IsActive == true
+        );
+      });
   }
 
   deleteCurrency(id?: string | number): Observable<CurrencyResponse[]> {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['CurrencyID'] = encodedId;
+      headersObj["CurrencyID"] = encodedId;
     }
     return this.baseApiService.deleteWithHeaders<CurrencyResponse[]>(
       API_URLS.CURRENCY.CURRENCY,
@@ -160,9 +158,10 @@ export class MastersService {
   }
 
   getcountryList() {
-    this.baseApiService.get(API_URLS.COUNTRY.COUNTRY).subscribe(
-      (response: any) => {
-        this.countryList = response
+    this.baseApiService
+      .get(API_URLS.COUNTRY.COUNTRY)
+      .subscribe((response: any) => {
+        this.countryList = response;
       });
   }
 
@@ -170,7 +169,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['CountryID'] = encodedId;
+      headersObj["CountryID"] = encodedId;
     }
     return this.baseApiService.deleteWithHeaders<CityResponse[]>(
       API_URLS.COUNTRY.COUNTRY,
@@ -184,7 +183,7 @@ export class MastersService {
 
   viewCity(): Observable<CityResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.CITY.CITY, {
-      ID: '0',
+      ID: "0",
     });
   }
 
@@ -192,7 +191,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['CityID'] = encodedId;
+      headersObj["CityID"] = encodedId;
     }
     return this.baseApiService.deleteWithHeaders<CityResponse[]>(
       API_URLS.CITY.CITY,
@@ -202,10 +201,12 @@ export class MastersService {
 
   addLocation(locationBody: Location): Observable<LocationResponse> {
     const headers = new HttpHeaders({
-      'SiteID': this.SiteID,
-      'UserID': this.UserID
+      SiteID: this.SiteID,
+      UserID: this.UserID,
     });
-    return this.baseApiService.posts(API_URLS.LOC_CODE.LOCATION, locationBody, { headers });
+    return this.baseApiService.posts(API_URLS.LOC_CODE.LOCATION, locationBody, {
+      headers,
+    });
   }
 
   updateLocation(locationBody: Location): Observable<LocationResponse> {
@@ -213,34 +214,36 @@ export class MastersService {
   }
 
   getMapList() {
-    this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.COMPONENT_CODES, {
-      SiteID: '4'
-    }).subscribe(
-      (response: any) => {
-
-        this.componentMapList = response
+    this.baseApiService
+      .getWithHeaders(API_URLS.LOC_CODE.COMPONENT_CODES, {
+        SiteID: "4",
+      })
+      .subscribe((response: any) => {
+        this.componentMapList = response;
       });
   }
 
   getRepairItemList() {
-    this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.REPAIR_CODDES, {
-      SiteID: '4'
-    }).subscribe((response: any) => {
-
-      this.repairItemList = response;
-    });
+    this.baseApiService
+      .getWithHeaders(API_URLS.LOC_CODE.REPAIR_CODDES, {
+        SiteID: "4",
+      })
+      .subscribe((response: any) => {
+        this.repairItemList = response;
+      });
   }
 
   getcomponentList() {
-    this.baseApiService.get(API_URLS.LOC_CODE.COMPONENT_CODES).subscribe(
-      (response: any) => {
-        this.componentIdsList = response
+    this.baseApiService
+      .get(API_URLS.LOC_CODE.COMPONENT_CODES)
+      .subscribe((response: any) => {
+        this.componentIdsList = response;
       });
   }
 
   getLocation(): Observable<LocationResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.LOC_CODE.LOCATION, {
-      SiteID: '4',
+      SiteID: "4",
     });
   }
 
@@ -249,7 +252,7 @@ export class MastersService {
     debugger;
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['LocationIdEncode'] = encodedId;
+      headersObj["LocationIdEncode"] = encodedId;
     }
 
     return this.baseApiService.getWithHeaders<LocationResponse[]>(
@@ -259,19 +262,24 @@ export class MastersService {
   }
 
   addComponent(componentBody: Component): Observable<ComponentResponse> {
-    return this.baseApiService.post(API_URLS.COMPO_CODE.COMPONENTS, componentBody);
+    return this.baseApiService.post(
+      API_URLS.COMPO_CODE.COMPONENTS,
+      componentBody
+    );
   }
 
   updateComponent(componentBody: Component): Observable<ComponentResponse> {
-    return this.baseApiService.put(API_URLS.COMPO_CODE.COMPONENTS, componentBody);
+    return this.baseApiService.put(
+      API_URLS.COMPO_CODE.COMPONENTS,
+      componentBody
+    );
   }
 
   deleteComponent(id?: string | number): Observable<ComponentResponse[]> {
-
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['ComponentId'] = encodedId;
+      headersObj["ComponentId"] = encodedId;
     }
 
     return this.baseApiService.deleteWithHeaders<ComponentResponse[]>(
@@ -284,7 +292,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['LocationCodeID'] = encodedId;
+      headersObj["LocationCodeID"] = encodedId;
     }
 
     return this.baseApiService.deleteWithHeaders<LocationResponse[]>(
@@ -293,20 +301,20 @@ export class MastersService {
     );
   }
 
-
   viewComponent(): Observable<ComponentResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.COMPO_CODE.LIST_COMPONENTS, {
-      ComponentIdEncode: '0'
-    }
+    return this.baseApiService.getWithHeaders(
+      API_URLS.COMPO_CODE.LIST_COMPONENTS,
+      {
+        ComponentIdEncode: "0",
+      }
     );
   }
 
   viewComponentById(id?: string | number): Observable<ComponentResponse[]> {
-
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['ComponentIdEncode'] = encodedId;
+      headersObj["ComponentIdEncode"] = encodedId;
     }
 
     return this.baseApiService.getWithHeaders<ComponentResponse[]>(
@@ -315,21 +323,15 @@ export class MastersService {
     );
   }
 
-
-
   addExchange(exchangeBody: Exchange): Observable<ExchangeResponse> {
-    return this.baseApiService.post(
-      API_URLS.EXCH_RATE.EXCH_RATE,
-      exchangeBody
-    );
+    return this.baseApiService.post(API_URLS.EXCH_RATE.EXCH_RATE, exchangeBody);
   }
 
   viewExchange(): Observable<ExchangeResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.EXCH_RATE.EXCH_RATE, {
-      DMCurrencyId: '4',
-      SiteID: '4'
+      DMCurrencyId: "4",
+      SiteID: "4",
     });
-
   }
 
   // addComponent(componentBody: Component): Observable<ComponentResponse> {
@@ -384,74 +386,103 @@ export class MastersService {
 
   updateEdi(ediBody: Edi): Observable<EdiResponse> {
     const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      'SiteID': '4',
-      'OperatorId': '1',
-      'EDITypeId': '1'
+      "Content-Type": "application/json",
+      SiteID: "4",
+      OperatorId: "1",
+      EDITypeId: "1",
     });
-    return this.baseApiService.posts<EdiResponse>(API_URLS.EDI_CONFIG.EDI_CONFIG, ediBody, { headers });
+    return this.baseApiService.posts<EdiResponse>(
+      API_URLS.EDI_CONFIG.EDI_CONFIG,
+      ediBody,
+      { headers }
+    );
   }
 
   getOperatorList(siteId: string): void {
     const headers = {
-      SiteID: siteId
+      SiteID: siteId,
     };
 
-    this.baseApiService.getWithHeaders(API_URLS.EDI_CONFIG.OPERATOR_EDI_CONFIG, headers)
+    this.baseApiService
+      .getWithHeaders(API_URLS.EDI_CONFIG.OPERATOR_EDI_CONFIG, headers)
       .subscribe((response: any) => {
         this.operatorList = response;
       });
   }
 
-  addRepairContract(contractBody: any, file: any): Observable<ContractResponse> {
-
+  addRepairContract(
+    contractBody: any,
+    file: any
+  ): Observable<ContractResponse> {
     const formData = new FormData();
 
     //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
-    formData.append('ObjCodeContract', JSON.stringify(contractBody));
-    formData.append('file', file);
+    formData.append("ObjCodeContract", JSON.stringify(contractBody));
+    formData.append("file", file);
 
     for (const key in contractBody) {
-      if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
+      if (
+        contractBody.hasOwnProperty(key) &&
+        contractBody[key] !== null &&
+        contractBody[key] !== undefined
+      ) {
         formData.append(key, contractBody[key].toString());
       }
     }
 
     return this.baseApiService.postFile(
-      API_URLS.CONTRACT.REPAIR_CONTRACT, formData);
+      API_URLS.CONTRACT.REPAIR_CONTRACT,
+      formData
+    );
   }
 
   getOperatorCodeList(): Observable<any[]> {
     const headers = new HttpHeaders({
-      'SiteID': '4'
+      SiteID: "4",
     });
-    return this.baseApiService.getHeaders(API_URLS.CONTRACT.OPERATOR_CODE_LIST, { headers });
+    return this.baseApiService.getHeaders(
+      API_URLS.CONTRACT.OPERATOR_CODE_LIST,
+      { headers }
+    );
   }
 
   getContractCodeList(id?: number): Observable<any[]> {
     const headers = new HttpHeaders({
-      'MMContractId': id?.toString() || '0'
+      MMContractId: id?.toString() || "0",
     });
-    return this.baseApiService.getHeaders<any>(API_URLS.CONTRACT.PARTCONTRACT_CODE, { headers });
+    return this.baseApiService.getHeaders<any>(
+      API_URLS.CONTRACT.PARTCONTRACT_CODE,
+      { headers }
+    );
   }
 
   getContractCodeListById(): Observable<any[]> {
     const headers = new HttpHeaders({
-      'SiteID': '4'
+      SiteID: "4",
     });
-    return this.baseApiService.getHeaders<any>(API_URLS.CONTRACT.PARTCONTRACT_CODE_LIST, { headers });
+    return this.baseApiService.getHeaders<any>(
+      API_URLS.CONTRACT.PARTCONTRACT_CODE_LIST,
+      { headers }
+    );
   }
 
-  addPartsContract(contractBody: any, file: File): Observable<ContractResponse> {
+  addPartsContract(
+    contractBody: any,
+    file: File
+  ): Observable<ContractResponse> {
     const formData = new FormData();
 
     // Append individual form fields
     for (const key in contractBody) {
-      if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
+      if (
+        contractBody.hasOwnProperty(key) &&
+        contractBody[key] !== null &&
+        contractBody[key] !== undefined
+      ) {
         formData.append(key, contractBody[key].toString());
       }
     }
-    formData.append('files', file);
+    formData.append("files", file);
 
     return this.baseApiService.postFile(
       API_URLS.CONTRACT.PART_CONTRACT,
@@ -459,28 +490,37 @@ export class MastersService {
     );
   }
 
-  addHourContract(contractBody: any, file: any): Observable<HourContractUpdateRequest> {
-
+  addHourContract(
+    contractBody: any,
+    file: any
+  ): Observable<HourContractUpdateRequest> {
     const formData = new FormData();
 
     for (const key in contractBody) {
-      if (contractBody.hasOwnProperty(key) && contractBody[key] !== null && contractBody[key] !== undefined) {
+      if (
+        contractBody.hasOwnProperty(key) &&
+        contractBody[key] !== null &&
+        contractBody[key] !== undefined
+      ) {
         formData.append(key, contractBody[key].toString());
       }
     }
-    formData.append('files', file);
+    formData.append("files", file);
 
     return this.baseApiService.postFile(
-      API_URLS.CONTRACT.HOUR_CONTRACT, formData);
+      API_URLS.CONTRACT.HOUR_CONTRACT,
+      formData
+    );
   }
 
   getCreditRows(): Observable<any[]> {
     const headers = new HttpHeaders({
-      'ID': '-1'
+      ID: "-1",
     });
-    return this.baseApiService.getHeaders<any>(API_URLS.EDI_CONFIG.EDI_CONFIG, { headers });
+    return this.baseApiService.getHeaders<any>(API_URLS.EDI_CONFIG.EDI_CONFIG, {
+      headers,
+    });
   }
-
 
   // viewContract(id?: string | number): Observable<ContractResponse[]> {
   //   let headersObj: { [key: string]: string } = {};
@@ -515,11 +555,10 @@ export class MastersService {
   }
 
   deleteCodeCost(id?: string | number): Observable<CodeCostResponse[]> {
-
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['RepairMaterialID'] = encodedId;
+      headersObj["RepairMaterialID"] = encodedId;
     }
 
     return this.baseApiService.deleteWithHeaders<CodeCostResponse[]>(
@@ -528,19 +567,21 @@ export class MastersService {
     );
   }
 
-
   viewCodeCost(): Observable<CodeCostResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST, {
-      SiteID: '4',
-    });
+    return this.baseApiService.getWithHeaders(
+      API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,
+      {
+        SiteID: "4",
+      }
+    );
   }
 
   viewCodeCostById(id?: string | number): Observable<CodeCostResponse[]> {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       // const encodedId = btoa(id.toString());
-      headersObj['RepairMaterialID'] = `${id}`;
-      headersObj['SiteID'] = '4'; //TODO
+      headersObj["RepairMaterialID"] = `${id}`;
+      headersObj["SiteID"] = "4"; //TODO
     }
 
     return this.baseApiService.getWithHeaders<CodeCostResponse[]>(
@@ -550,7 +591,10 @@ export class MastersService {
   }
 
   updateCodeCost(codeCostBody: CodeCost): Observable<CodeCostResponse> {
-    return this.baseApiService.put(API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST, codeCostBody);
+    return this.baseApiService.put(
+      API_URLS.REP_MAT_CD_COST.REPAIR_MAT_COST,
+      codeCostBody
+    );
   }
 
   addModeCodeSet(
@@ -562,24 +606,31 @@ export class MastersService {
     );
   }
 
-  updateModeCodeSet(modeCodeSetBody: ModeCodeSet): Observable<ModeCodeSetResponse> {
-    return this.baseApiService.put(API_URLS.INV_MAP.UPDATE_REPAIR_MODE, modeCodeSetBody);
+  updateModeCodeSet(
+    modeCodeSetBody: ModeCodeSet
+  ): Observable<ModeCodeSetResponse> {
+    return this.baseApiService.put(
+      API_URLS.INV_MAP.UPDATE_REPAIR_MODE,
+      modeCodeSetBody
+    );
   }
 
   viewModeCodeSet(): Observable<ModeCodeSetResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.LIST_REPAIR_MODE, {
-      RepairSetID: '0',
-      SiteID: '4',
-    });
+    return this.baseApiService.getWithHeaders(
+      API_URLS.INV_MAP.LIST_REPAIR_MODE,
+      {
+        RepairSetID: "0",
+        SiteID: "4",
+      }
+    );
   }
 
   viewModeCodeSetById(id?: string | number): Observable<ModeCodeSetResponse[]> {
-
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['RepairSetID'] = encodedId;
-      headersObj['SiteID'] = '4';
+      headersObj["RepairSetID"] = encodedId;
+      headersObj["SiteID"] = "4";
     }
 
     return this.baseApiService.getWithHeaders<ModeCodeSetResponse[]>(
@@ -591,9 +642,12 @@ export class MastersService {
   getModeCodeList(repairSetId: string | number): Observable<any[]> {
     const headers = {
       RepairSetID: repairSetId.toString(),
-      SiteID: '4'
+      SiteID: "4",
     };
-    return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.REPAIR_SET_ITEM, headers);
+    return this.baseApiService.getWithHeaders(
+      API_URLS.INV_MAP.REPAIR_SET_ITEM,
+      headers
+    );
   }
 
   getPaginatedModeCodeList(
@@ -603,14 +657,16 @@ export class MastersService {
   ): Observable<{ data: any[]; totalCount: number }> {
     const headers = {
       RepairSetID: repairSetId.toString(),
-      SiteID: '4',
+      SiteID: "4",
       Page: page.toString(),
-      PageSize: pageSize.toString()
+      PageSize: pageSize.toString(),
     };
 
-    return this.baseApiService.getWithHeaders(API_URLS.INV_MAP.REPAIR_SET_ITEM, headers);
+    return this.baseApiService.getWithHeaders(
+      API_URLS.INV_MAP.REPAIR_SET_ITEM,
+      headers
+    );
   }
-
 
   addStaff(staffBody: Staff): Observable<StaffResponse> {
     return this.baseApiService.post(API_URLS.REP_STAFF.REPAIR_STAFF, staffBody);
@@ -620,7 +676,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['RepairStaffID'] = encodedId;
+      headersObj["RepairStaffID"] = encodedId;
     }
     return this.baseApiService.deleteWithHeaders<StaffResponse[]>(
       API_URLS.REP_STAFF.REPAIR_STAFF,
@@ -633,14 +689,16 @@ export class MastersService {
   }
 
   getStaffList(): Observable<StaffResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.REP_STAFF.REPAIR_STAFF, { siteId: '4' })
+    return this.baseApiService.getWithHeaders(API_URLS.REP_STAFF.REPAIR_STAFF, {
+      siteId: "4",
+    });
   }
 
   viewStaffById(id?: string | number): Observable<StaffResponse[]> {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj['RepairStaffIdEnCode'] = encodedId;
+      headersObj["RepairStaffIdEnCode"] = encodedId;
     }
     return this.baseApiService.getWithHeaders<StaffResponse[]>(
       API_URLS.REP_STAFF.VIEW_REPAIR_STAFF,
@@ -649,29 +707,31 @@ export class MastersService {
   }
 
   getRepairStaff() {
-    this.baseApiService.get(API_URLS.REP_STAFF.STAFF_CATEGORY).subscribe(
-      (response: any) => {
-        this.staffList = response
+    this.baseApiService
+      .get(API_URLS.REP_STAFF.STAFF_CATEGORY)
+      .subscribe((response: any) => {
+        this.staffList = response;
       });
   }
-
 
   getByIdModel(methodName: any, obj: any) {
     return this.baseApiService.getByIdModel(methodName, obj);
   }
 
   async fetchDataForSite() {
-    const siteId = '4';
+    const siteId = "4";
     try {
-      const data = await this.getByIdModel(API_URLS.EDI_CONFIG.EDI_CONFIG, siteId);
+      const data = await this.getByIdModel(
+        API_URLS.EDI_CONFIG.EDI_CONFIG,
+        siteId
+      );
       const test = data;
-      console.log('Data received:', test); // Consider logging or further processing the data
+      console.log("Data received:", test); // Consider logging or further processing the data
     } catch (error) {
-      console.error('Error fetching data:', error);
+      console.error("Error fetching data:", error);
       // Handle the error appropriately (e.g., display a user-friendly message)
     }
   }
-
 
   getContract(): Observable<any[]> {
     let headersObj: { [key: string]: string } = {};
@@ -679,7 +739,7 @@ export class MastersService {
     headersObj["CountryIdEnCode"] = "NA==";
 
     return this.baseApiService.getWithHeaders<any[]>(
-      API_URLS.CONTRACT.REPAIR_CONTRACT_LIST + '?Contract=0',
+      API_URLS.CONTRACT.REPAIR_CONTRACT_LIST + "?Contract=0",
       headersObj
     );
   }
@@ -715,7 +775,9 @@ export class MastersService {
   }
 
   addModeCode(modeCodeBody: ModeCodeSetResponse): Observable<ModeCodeSet> {
-    return this.baseApiService.post(API_URLS.INV_MAP.ADD_MODE_CODE, modeCodeBody);
+    return this.baseApiService.post(
+      API_URLS.INV_MAP.ADD_MODE_CODE,
+      modeCodeBody
+    );
   }
-
 }

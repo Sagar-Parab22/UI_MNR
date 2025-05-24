@@ -135,6 +135,25 @@ export class BaseApiService {
     return this.http.delete<TResponse>(url, { headers });
   }
 
+  deleteWithBody<TResponse>(
+    url: string,
+    headersObj?: { [key: string]: string },
+    id?: string | number,
+    formBody?: any // include body here
+  ): Observable<TResponse> {
+    const headers = new HttpHeaders({
+      ...headersObj,
+      ...(id !== undefined && id !== null
+        ? { EncodedId: encodeBase64(id.toString()) }
+        : {}),
+    });
+
+    return this.http.delete<TResponse>(url, {
+      headers,
+      body: formBody, // Include body in delete request
+    });
+  }
+
   getHeaders<T>(
     url: string,
     options: { headers?: HttpHeaders }

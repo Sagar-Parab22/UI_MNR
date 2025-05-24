@@ -1,55 +1,55 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit,OnDestroy, inject } from '@angular/core';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
-import { Router } from '@angular/router';
-import { BaseApiService } from '../../../../../shared/service/base-api.service';
-import { Observable, Subject, takeUntil } from 'rxjs';
-import { EstimateCreationListService } from '../../../services/estimation_creation_list.service';
-import { ContainerService } from '../../../services/container.service';
-import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from '../../../table-configs/external-containers.columns';
-import { TableColumnSort } from '../../../../masters/models/table-col-sort';
-import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import { Component, OnInit, OnDestroy, inject } from "@angular/core";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
+import { Router } from "@angular/router";
+import { BaseApiService } from "../../../../../shared/service/base-api.service";
+import { Observable, Subject, takeUntil } from "rxjs";
+import { ContainerService } from "../../../services/container.service";
+import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from "../../../table-configs/external-containers.columns";
+import { TableColumnSort } from "../../../../masters/models/table-col-sort";
+import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 @Component({
-  selector: 'app-view-container-list',
+  selector: "app-view-container-list",
   standalone: true,
-  imports: [CommonModule, NzIconModule, PaginationComponent, SortableTableComponent,ReactiveFormsModule],
-  templateUrl: './view-container-list.component.html',
-  styleUrl: './view-container-list.component.css',
+  imports: [
+    CommonModule,
+    NzIconModule,
+    PaginationComponent,
+    SortableTableComponent,
+    ReactiveFormsModule,
+  ],
+  templateUrl: "./view-container-list.component.html",
+  styleUrl: "./view-container-list.component.css",
 })
-export class ViewContainerListComponent implements OnInit,OnDestroy {
+export class ViewContainerListComponent implements OnInit, OnDestroy {
   containerList: any[] = [];
-    searchForm: FormGroup;
+  searchForm: FormGroup;
   private destroy$ = new Subject<void>();
   ContainerListData$ = new Observable<any>();
   private containerService = inject(ContainerService);
   columns: TableColumnSort[] = LIST_EXTERNAL_CONTAINERS_COLUMNS;
   successMessage: string | null = null;
   sharedService = inject(SharedDataService);
-fb: FormBuilder = inject(FormBuilder);
+  fb: FormBuilder = inject(FormBuilder);
 
-
-  constructor(private baseApiService: BaseApiService,
-    private router: Router) {
-  }
+  constructor(private baseApiService: BaseApiService, private router: Router) {}
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-
   ngOnInit(): void {
-
     this.sharedService.refresh$.subscribe(() => {
       this.fetchEstimationList();
     });
 
-     this.searchForm = this.fb.group({
-      search: [''],
+    this.searchForm = this.fb.group({
+      search: [""],
     });
 
     // Subscribe to success message stream
@@ -67,39 +67,37 @@ fb: FormBuilder = inject(FormBuilder);
       });
 
     // Subscribe to refresh trigger
-    this.sharedService.refresh$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(() => {
-        this.ContainerListData$ = this.containerService.getEstimationList();
-      });
+    this.sharedService.refresh$.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      this.ContainerListData$ = this.containerService.getEstimationList();
+    });
   }
 
   fetchEstimationList(): void {
     // this.containerService.getEstimationList().pipe(takeUntil(this.destroy$)).subscribe((data: any) => {
     //   console.log(data);
     //   this.containerList = data;
-      this.ContainerListData$ = this.containerService.getEstimationList().pipe(
-        // map(locations => {
-        //   if (status === 'Active') {
-        //     return locations.filter(loc => loc.IsActive === true);
-        //   } else if (status === 'InActive') {
-        //     return locations.filter(loc => loc.IsActive === false);
-        //   }
-        //   return locations;
-        // })
-      );
+    this.ContainerListData$ = this.containerService
+      .getEstimationList()
+      .pipe
+      // map(locations => {
+      //   if (status === 'Active') {
+      //     return locations.filter(loc => loc.IsActive === true);
+      //   } else if (status === 'InActive') {
+      //     return locations.filter(loc => loc.IsActive === false);
+      //   }
+      //   return locations;
+      // })
+      ();
   }
 
-
   addNewContainer() {
-    this.router.navigate(['/container/add']);
+    this.router.navigate(["/container/add"]);
   }
 
   handleLinkClick(row: any): void {
     debugger;
-    this.router.navigate(['container/view'], {
-      queryParams: { id: row.ID }
+    this.router.navigate(["container/view"], {
+      queryParams: { id: row.ID },
     });
   }
-
 }
