@@ -1,90 +1,15 @@
-<div class="p-1 rounded-md text-sm text-gray-800 space-y-4 mb-4">
-  <!-- Header -->
-  <div class="border-b border-border-grey pb-2 mb-4 relative">
-    <hr class="p-2" />
-    <h2 class="text-700-title">
-      Work Order ID - <span>ESXRDAM250300005 - JO001</span>
-    </h2>
-    <p class="text-400">Updated on & by - 13 Dec 2024, User ID</p>
 
-    <button
-      class="absolute top-1/2 -translate-y-1/2 right-0 p-2 rounded hover:bg-gray-200"
-    >
-      <nz-icon
-        nzType="delete"
-        nzTheme="outline"
-        class="text-text-red"
-      ></nz-icon>
-    </button>
+  <div *ngFor="let entry of pendingJobOrderCompletionList , let i = index" >
+    <app-closure-item [index]="i"></app-closure-item>
   </div>
+  
 
-  <!-- Form Grid -->
-  <div class="grid grid-cols-4 gap-4 items-center">
-    <div>
-      <p class="text-400">Artisan Code/Name</p>
-      <div class="text-700">Select</div>
-    </div>
-    <div>
-      <p class="text-400">Artisan's Start Date & Time</p>
-      <input type="datetime-local" class="textbox-180" />
-    </div>
-    <div>
-      <p class="text-400">Artisan's End Date & Time</p>
-      <input type="datetime-local" class="textbox-180" />
-    </div>
-    <div>
-      <p class="text-400">Time Spent by Artisan</p>
-      <input type="text" class="textbox-180" placeholder="HH:MM" />
-    </div>
-  </div>
+<div class="flex justify-between mt-4">
+  <button class="btn-cancel">Print</button>
+  <div class="space-x-4">
+    <button class="btn-cancel">Delete Work Order</button>
 
-  <!-- Timesheet Table -->
-  <div>
-    <h3 class="border border-border-grey text-700-title p-2">Timesheet</h3>
-    <div class="overflow-x-auto border border-border-grey">
-      <table class="w-full text-700 text-center">
-        <thead class="bg-[#F4E3D2]">
-          <tr>
-            <th class="px-3 py-2 border-r border-white">Artisan Code/Name</th>
-            <th class="px-3 py-2 border-r border-white">
-              Artisan's Start Date & Time
-            </th>
-            <th class="px-3 py-2 border-r border-white">
-              Artisan's End Date & Time
-            </th>
-            <th class="px-3 py-2 border-r border-white">Time Spent</th>
-            <th class="px-3 py-2 border-r border-white">Created By</th>
-            <th class="px-3 py-2 border-r border-white">Created On</th>
-            <th class="px-3 py-2 text-center">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="text-400">
-            <td class="px-3 py-2">RSC2/Harsh</td>
-            <td class="px-3 py-2">13/03/2025 13:02</td>
-            <td class="px-3 py-2">17/03/2025 13:02</td>
-            <td class="px-3 py-2">114:13</td>
-            <td class="px-3 py-2">RSC2/Harsh</td>
-            <td class="px-3 py-2">13/03/2025</td>
-            <td
-              class="px-3 py-2 text-center text-red-600 text-lg cursor-pointer"
-            >
-              ✖
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- Footer Buttons -->
-  <div class="flex justify-between mt-4">
-    <button class="btn-cancel">Print</button>
-    <div class="space-x-4">
-      <button class="btn-cancel">Delete Work Order</button>
-
-      <button class="btn-cancel">Complete WO</button>
-      <button class="btn-add text-white">Complete & Close</button>
-    </div>
+    <button class="btn-cancel">Complete WO</button>
+    <button class="btn-add text-white">Complete & Close</button>
   </div>
 </div>

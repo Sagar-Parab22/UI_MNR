@@ -1,0 +1,75 @@
+import { HttpHeaders } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { API_URLS } from "../../../shared/constants/constants";
+import { BaseApiService } from "../../../shared/service/base-api.service";
+
+@Injectable({
+  providedIn: "root",
+})
+export class ClouserService {
+  constructor(private baseApiService: BaseApiService) {}
+
+  getPendingWorkOrderDetails(
+    estimateID: number,
+    siteID: number
+  ): Observable<any> {
+    const headers = new HttpHeaders({
+      SiteID: siteID.toString(),
+      EstimateID: estimateID.toString(),
+    });
+
+    return this.baseApiService.getHeaders(
+      API_URLS.WORKJOBORDER.GET_WORKORDERDATA,
+      {
+        headers,
+      }
+    );
+  }
+
+  getCompleteJobOrderList(estimateID: number, siteID: number): Observable<any> {
+    const headers = new HttpHeaders({
+      SiteID: siteID.toString(),
+      EstimateID: estimateID.toString(),
+    });
+
+    return this.baseApiService.getHeaders(
+      API_URLS.CLOUSER.PENDINGJOBOREDER_LIST,
+      {
+        headers,
+      }
+    );
+  }
+
+  getReassignJobOrderList(
+    StaffId: number,
+    siteID: number,
+    EstimateDtlID: number,
+    JONo: string
+  ): Observable<any> {
+    const headers = new HttpHeaders({
+      SiteID: siteID.toString(),
+      EstimateDtlID: EstimateDtlID.toString(),
+      StaffId: StaffId.toString(),
+      JONo: JONo,
+    });
+
+    return this.baseApiService.getHeaders(
+      API_URLS.CLOUSER.REASSIGNJOBOREDER_LIST,
+      {
+        headers,
+      }
+    );
+  }
+
+  getTimeSheet(JobNumber: string, StaffId: number): Observable<any> {
+    const headers = new HttpHeaders({
+      JobNumber: JobNumber.toString(),
+      StaffId: StaffId.toString(),
+    });
+
+    return this.baseApiService.getHeaders(API_URLS.CLOUSER.TIMESHEET_LIST, {
+      headers,
+    });
+  }
+}

@@ -245,4 +245,10 @@ export const API_URLS = {
     DELETE_JOBORDER: "PendingJobOrderCompletion/DeleteJobOrder",
     DELETE_WORKORDER: "ApprovePendingEstimateWO/DeleteWorkOrderOrEstimate",
   },
+
+  CLOUSER: {
+    PENDINGJOBOREDER_LIST: "PendingJobOrderCompletion",
+    REASSIGNJOBOREDER_LIST: "PendingJobOrderCompletion/ReassignJobOrderDetail",
+    TIMESHEET_LIST: "PendingJobOrderCompletion/TimeSheetList",
+  },
 };
