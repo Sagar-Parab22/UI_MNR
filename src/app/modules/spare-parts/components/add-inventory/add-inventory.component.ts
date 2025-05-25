@@ -196,29 +196,27 @@ export class AddInventoryComponent implements OnInit {
   submit() {
     if (this.inventoryForm.valid) {
       const formData = this.inventoryForm.value;
-
+  
       // Create stock inventories from vendor forms
-      const stockInventories: StockInventory[] = this.vendorForms.map(
-        (vendor) => ({
-          ID: vendor.id || 0,
-          CurrencyID: Number(vendor.CurrencyID) || 1,
-          OpeningQuantity: Number(vendor.OpeningQuantity) || 0,
-          StockInQuantity: Number(vendor.StockInQuantity) || 0,
-          StockOutQuantity: 0,
-          CurrentStock: Number(vendor.OpeningQuantity) || 0,
-          Price: Number(vendor.Price) || 0,
-          Vendor: vendor.Vendor || "",
-          ManufacturerName: vendor.ManufacturerName || "",
-          ManufacturerPartNo: vendor.ManufacturerPartNo || "",
-          MaxQuantity: Number(formData.MaxQuantity) || 0,
-          CedexCode: formData.CedexCode || "",
-          PartDescription: formData.PartDescription || "",
-          PartNo: formData.PartNo || "",
-          AvailableQuantity: Number(vendor.OpeningQuantity) || 0,
-          ClosingQuantity: Number(vendor.OpeningQuantity) || 0,
-        })
-      );
-
+      const stockInventories: StockInventory[] = this.vendorForms.map((vendor) => ({
+        ID: vendor.id || 0,
+        CurrencyID: Number(vendor.CurrencyID) || 1,
+        OpeningQuantity: Number(vendor.OpeningQuantity) || 0,
+        StockInQuantity: Number(vendor.StockInQuantity) || 0,
+        StockOutQuantity: 0,
+        CurrentStock: Number(vendor.OpeningQuantity) || 0,
+        Price: Number(vendor.Price) || 0,
+        Vendor: vendor.Vendor || "",
+        ManufacturerName: vendor.ManufacturerName || "",
+        ManufacturerPartNo: vendor.ManufacturerPartNo || "",
+        MaxQuantity: Number(formData.MaxQuantity) || 0,
+        CedexCode: formData.CedexCode || "",
+        PartDescription: formData.PartDescription || "",
+        PartNo: formData.PartNo || "",
+        AvailableQuantity: Number(vendor.OpeningQuantity) || 0,
+        ClosingQuantity: Number(vendor.OpeningQuantity) || 0,
+      }));
+  
       // Create the combined data object matching API structure
       const combinedData: CombinedData = {
         ID: this.isEditMode ? parseInt(this.inventoryId!) : 0,
@@ -241,17 +239,16 @@ export class AddInventoryComponent implements OnInit {
         Location: "",
         Status: "",
       };
-
+  
       console.log("Combined Data:", combinedData);
-
-      // Send the combined data
+  
       const request$ = this.isEditMode
         ? this.SparesService.updateInventoryData(combinedData)
         : this.SparesService.sendInventoryData(combinedData);
-
+  
       request$.subscribe({
         next: (response) => {
-          console.log("Data saved successfully:", response);
+        localStorage.clear()
           this.router.navigate(["/spares/inventory"]);
         },
         error: (error) => {

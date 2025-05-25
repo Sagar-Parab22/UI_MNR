@@ -18,18 +18,9 @@ import {
   ContainerTypeData,
 } from "./damage-reporting.interface";
 import { DamageReportingService } from "./service/damage-reporting.service";
-import {
-  PartCodeService,
-  SharedService,
-} from "./service/Estimation-DataShare.service";
-import {
-  FormBuilder,
-  FormGroup,
-  FormArray,
-  Validators,
-  ReactiveFormsModule,
-} from "@angular/forms";
-import { NzIconModule } from "ng-zorro-antd/icon";
+import { PartCodeService, SharedService } from "./service/Estimation-DataShare.service";
+import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import { input } from "@angular/core";
 import { IndexDbServiceService } from "./service/index-db-service.service";
 import { Router } from "@angular/router";
@@ -158,7 +149,9 @@ export interface Part {
   templateUrl: "./damage-reporting.component.html",
   styleUrl: "./damage-reporting.component.css",
 })
-export class DamageReportingComponent implements OnDestroy, OnInit {
+export class DamageReportingComponent
+
+  implements OnDestroy, OnInit {
   containerData: ContainerTypeData;
   parts: Part[] = [];
   private destroy$ = new Subject<void>();
@@ -174,6 +167,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   RepairModeCodeDataList: any[] = [];
   receivedData: SharedDataType | null = null;
   damageForm: FormGroup;
+  estimateDoneBy: any[] = [];
 
   formSelectionData: FormSelectionData = {
     locationCodeName: "",
@@ -255,6 +249,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       this.containerData = data;
     });
     this.getSharedData();
+    this.fillEstimateDoneBy();
   }
 
   private loadInitialData() {
@@ -295,7 +290,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.LocationCodeList = data;
         },
-        error: (error) => {},
+        error: (error) => {
+
+        },
       });
   }
 
@@ -309,7 +306,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.DamageTypeList = data;
         },
-        error: (error) => {},
+        error: (error) => {
+        },
       });
   }
 
@@ -323,7 +321,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.RepairTypeList = data;
         },
-        error: (error) => {},
+        error: (error) => {
+
+        },
       });
   }
 
@@ -337,7 +337,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.ReponsibleList = data;
         },
-        error: (error) => {},
+        error: (error) => {
+
+        },
       });
   }
 
@@ -349,7 +351,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.UOMList = data;
         },
-        error: (error) => {},
+        error: (error) => {
+
+        },
       });
   }
 
@@ -376,6 +380,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           this.ComponentCodeList = data || [];
         },
         error: (error) => {
+
           this.ComponentCodeList = [];
         },
       });
@@ -402,18 +407,21 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         ...this.parts[index],
         ...data,
       };
-      console.log("Updated parts array:", this.parts);
+      console.log('Updated parts array:', this.parts);
     }
   }
 
+  
   getSharedData() {
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;
       },
-      error: (error) => {},
+      error: (error) => {
+      },
     });
   }
+
 
   getRepairModeCode(selectedItem: any) {
     const LocationCode = selectedItem.Name;
@@ -425,12 +433,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
     this.damageReportingService
       .GetRepairModeCode(
-        OperatorCode,
-        Text,
-        isLiveRefer,
-        EstimateId,
-        LocationCode,
-        SiteID
+        OperatorCode, Text, isLiveRefer, EstimateId, LocationCode, SiteID
       )
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -438,6 +441,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           this.RepairModeCodeDataList = data || [];
         },
         error: (error) => {
+
           this.RepairModeCodeDataList = [];
         },
       });
@@ -460,7 +464,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   /// Repair Mode Code /////
   SetOnReapirModeCodeChange(selectedItem: any) {
-    debugger;
+    debugger
     this.formSelectionData.RepairSetItemId = selectedItem.Id;
     this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
     this.formSelectionData.repairModeCodeName = selectedItem.Description;
@@ -508,22 +512,25 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   /// Estimate Done By /////
-  fillEstimateDoneBy(selectedItem: any) {
-    let estimateDoneBy = selectedItem;
-    console.log("estimateDoneBy", estimateDoneBy);
+  fillEstimateDoneBy() {
+    this.damageReportingService.getEstimateDoneBy().subscribe((response: any) => {
+      console.log('Response:', response);
+      this.estimateDoneBy = response;
+    });
   }
 
-  ////  Material Rate and labour rate api ////
+
+
+  ////  Material Rate	and labour rate api ////
   repairSetItemDetails() {
     const headersObj: { [key: string]: string } = {};
-    headersObj["OperatorId"] = this.receivedData?.OperatorID.toString() || "";
-    headersObj["ISOSizeTypeId"] = this.containerData?.ISOSzType || "";
-    headersObj["RepairModeCode"] = this.formSelectionData.repairModeCodes || "";
-    headersObj["EstimateId"] = this.receivedData?.EstimationID.toString() || "";
-    headersObj["MFgId"] = this.containerData?.MfgId || "";
-    headersObj["SiteId"] = "4";
-    this.damageReportingService
-      .getRepairSetItemDetails(headersObj)
+    headersObj["OperatorId"] = this.receivedData?.OperatorID.toString() || '';
+    headersObj["ISOSizeTypeId"] = this.containerData?.ISOSzType || '';
+    headersObj["RepairModeCode"] = this.formSelectionData.repairModeCodes || '';
+    headersObj["EstimateId"] = this.receivedData?.EstimationID.toString() || '';
+    headersObj["MFgId"] = this.containerData?.MfgId || '';
+    headersObj["SiteId"] = '4';
+    this.damageReportingService.getRepairSetItemDetails(headersObj)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any[]) => {
@@ -698,8 +705,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         .pipe(takeUntil(this.destroy$))
         .subscribe({
           next: (response) => {
-            console.log("Estimate submitted successfully:", response);
-            this.router.navigate(["/container"]);
+            console.log('Estimate submitted successfully:', response);
+            this.router.navigate(['/container']);
           },
           error: (error) => {
             console.error("Error submitting estimate:", error);
@@ -707,6 +714,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         });
     }
   }
+
 
   // onSubmit() {
   //   if (this.damageForm.valid) {

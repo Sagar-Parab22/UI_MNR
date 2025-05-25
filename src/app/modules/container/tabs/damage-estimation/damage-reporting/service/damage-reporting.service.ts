@@ -110,4 +110,11 @@ export class DamageReportingService {
       headersObj
     );
   }
+
+  getEstimateDoneBy(): Observable<any> {
+    return this.baseApiService.getWithHeaders(
+      API_URLS.EST_CREATE.ESTIMATION_DONE_BY,
+      { SiteID: "4" }
+    );
+  }
 }

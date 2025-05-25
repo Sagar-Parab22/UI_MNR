@@ -102,6 +102,7 @@ export class ViewContainerComponent
           .subscribe({
             next: (response: any) => {
               console.log("Response:", response);
+              console.log("Response:", response);
             },
             error: (err: any) => {
               console.error("Upload error:", err);

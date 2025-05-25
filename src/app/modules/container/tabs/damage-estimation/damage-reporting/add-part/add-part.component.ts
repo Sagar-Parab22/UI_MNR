@@ -219,6 +219,8 @@ export class AddPartComponent
     this.isLoading = true;
     this.errorMessage = '';
     const partDtlId: number = selectedItem?.partId;
+    const partDtlNo: string = selectedItem?.partNo;
+
 
     if (!partDtlId) {
       this.isLoading = false;
