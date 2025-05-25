@@ -139,17 +139,6 @@
       </div>
     </form>
   </div>  
-
-<!-- damage-reporting.component.html -->
-<div class="upload-section" style="display: flex; align-items: center; gap: 16px;">
-  <input type="file" (change)="onFileSelected($event)" multiple>
-  <button (click)="onUpload()" [disabled]="!selectedFiles.length" style="background: linear-gradient(green, #006400); color: white; padding: 8px 32px; border: none; border-radius: 2px; font-size: 18px;">
-    Upload
-  </button>
-  <button (click)="onViewDamageImages()" style="background: linear-gradient(#1e3c72, #2a5298); color: white; padding: 8px 32px; border: none; border-radius: 2px; font-size: 18px;">
-    View Damage Images
-  </button>
-</div>
 </div>
 
 <div class="py-2"></div>

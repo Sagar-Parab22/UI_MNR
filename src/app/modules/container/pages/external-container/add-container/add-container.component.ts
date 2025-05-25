@@ -45,7 +45,6 @@ export class AddContainerComponent
   conditionCodeList: ConditionCode[] = [];
   yearOfManufactureList: string[] = [];
   operatorCodeList: operatorCode[] = [];
-  loading: boolean = false;
 
   private containerService = inject(ContainerService);
   private filterNames: string[] = ["Estimated", "Damage"];
@@ -248,7 +247,6 @@ export class AddContainerComponent
 
       this.containerService.saveContainer(dto).subscribe({
         next: (response: any) => {
-          this.loading = true;
           if (response.messages && response.messages.length > 0) {
             const message = response.messages[0];
 
@@ -269,7 +267,6 @@ export class AddContainerComponent
 
           console.log("Container saved successfully:", response);
           this.sharedService.triggerRefresh();
-          this.sharedService.setSuccessMessage("Container Added successfully.");
           this.isSubmitting = false;
           this.containerForm.reset();
           this.router.navigate(["/container"]);

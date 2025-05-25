@@ -1,228 +1,42 @@
-<form [formGroup]="estimateForm" class="border border-border-grey shadow-sm mt-4">
-  <div class="text-700-title px-4 py-3 border-b border-border-grey text-700">
-    Estimation
-  </div>
+<form [formGroup]="estimateForm">
+  <table class="table table-bordered table-sm">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Mode+Code</th>
+        <th>Description</th>
+        <th>Loc Code</th>
+        <th>Comp Code</th>
+        <th>Damage Type</th>
+        <th>Repair Type</th>
+        <th>L(Length)</th>
+        <th>W(Width)</th>
+        <th>H(Height)</th>
+        <th>Qty</th>
+      </tr>
+    </thead>
+    <tbody formArrayName="PendingEstimationCompletion">
+      <tr *ngFor="let repair of pendingItems.controls; let i = index" [formGroupName]="i">
+        <td><button class="btn btn-danger btn-sm" (click)="removeRow(i)">X</button></td>
+        <td><input formControlName="RepairModeCode" class="textbox-150 w-full" /></td>
+        <td><input formControlName="RepairModeCodedesc" class="textbox-150 w-full" /></td>
+        <td><input formControlName="LocationCode" class="textbox-150 w-full" /></td>
+        <td><input formControlName="CompCode" class="textbox-150 w-full" /></td>
+        <td><input formControlName="RP1" class="textbox-150 w-full" /></td>
+        <td><input formControlName="RP2" class="textbox-150 w-full" /></td>
+        <td><input formControlName="Length" class="textbox-150 w-full" type="number" /></td>
+        <td><input formControlName="Width" class="textbox-150 w-full" type="number" /></td>
+        <td><input formControlName="Height" class="textbox-150 w-full" type="number" /></td>
+        <td><input formControlName="Qty" class="textbox-150 w-full" type="number" /></td>
+      </tr>
+    </tbody>
+  </table>
 
-  <div class="relative" style="height: calc(100vh - 500px)">
-    <div class="absolute inset-0 overflow-auto">
-      <table class="min-w-full text-center border-separate border-spacing-0">
-        <thead class="bg-[#09ADD2] text-white sticky top-0 z-20">
-          <tr>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Actions
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Mode + Code
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Description
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Loc Code
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Comp Code
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Damage Type
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Repair Type
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              L(Length)
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              W(Width)
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              H(Height)
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Qty
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Max
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Part Number1
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Part Number2
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Part Number3
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Part Number4
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Part Number5
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Responsible
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Material Rate
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Labour Hrs
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Material Charges
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Labour Charges
-            </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
-              Total Charges
-            </th>
-            <th class="px-4 py-3 text-center font-medium whitespace-nowrap">
-              Action
-            </th>
-          </tr>
-        </thead>
-
-        <tbody formArrayName="PendingEstimationCompletion">
-          <tr *ngFor="let repair of pendingItems.controls; let i = index" [formGroupName]="i"
-            class="hover:bg-gray-50 transition-colors duration-150">
-            <td class="px-4 py-3 border-b border-gray-100 text-center sticky left-0 bg-white">
-              <button type="button" (click)="removeRow(i)"
-                class="text-red-500 hover:text-red-700 transition-colors duration-150 font-bold px-2 py-1 rounded">
-                X
-              </button>
-            </td>
-
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RepairModeCode" class="px-2 py-1 border border-gray-300 rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RepairModeCodedesc" class="px-2 py-1 border border-gray-300 rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="LocationCode" class="px-2 py-1 border border-gray-300 rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="CompCode" class="px-2 py-1 border border-gray-300 rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RP1" class="px-2 py-1 border border-gray-300 rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RP2" class="px-2 py-1 border border-gray-300 rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Length" class="px-2 py-1 border border-gray-300 rounded text-right" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Width" class="px-2 py-1 border border-gray-300 rounded text-right" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Height" class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Qty" class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Max" class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo1" class="px-2 py-1 border border-gray-300 rounded text-left" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo2" class="px-2 py-1 border border-gray-300 rounded text-left" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo3" class="px-2 py-1 border border-gray-300 rounded text-left" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo4" class="px-2 py-1 border border-gray-300 rounded text-left" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo5" class="px-2 py-1 border border-gray-300 rounded text-left" />
-            </td>
-
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="Responsible" class="px-2 py-1 border border-gray-300 rounded text-left" />
-            </td>
-
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-                <input type="number" formControlName="MaterialRate"
-                  class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="LabourHrs"
-                class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="MaterialValue"
-                class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-                <input type="number" formControlName="LabourRate"
-                  class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="TotalValue"
-                class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-          </tr>
-
-          <tr *ngIf="pendingItems.length === 0">
-            <td colspan="24" class="px-4 py-8 text-gray-500 text-center">
-              No estimations found
-            </td>
-          </tr>
-        </tbody>
-      </table>
+  <!-- <div formArrayName="Parts">
+    <div *ngFor="let part of getPartsArray(item).controls; let j = index" [formGroupName]="j">
+      <input formControlName="partNo" placeholder="Part No" />
+      <input formControlName="PartUOMID" placeholder="PartUOMID" />
+      <input formControlName="Qty" placeholder="Qty" />
     </div>
-  </div>
+  </div> -->
 </form>

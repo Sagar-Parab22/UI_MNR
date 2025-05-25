@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import {
   FormGroup,
   FormBuilder,
@@ -8,12 +8,11 @@ import {
 import { ActivatedRoute, Router } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
 import { CommonModule } from "@angular/common";
-import { LoaderComponent } from "../../../../../shared/components/loader/loader.component";
 
 @Component({
   selector: "app-edit-container",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, LoaderComponent],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: "./edit-container.component.html",
   styleUrl: "./edit-container.component.css",
 })
@@ -24,8 +23,6 @@ export class EditContainerComponent implements OnInit {
   conditionCodeList: any[] = [];
   qualityCodeList: any[] = [];
   yearOfManufactureList: any[] = [];
-  loading: boolean = false;
-
   private filterNames: string[] = ["Estimated", "Damage"];
 
   constructor(
@@ -36,7 +33,6 @@ export class EditContainerComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    debugger;
     this.initForm();
     this.getConditionCode();
     this.getQualityCode();
@@ -45,13 +41,11 @@ export class EditContainerComponent implements OnInit {
     this.route.queryParams.subscribe((params) => {
       debugger;
       this.containerId = params["id"];
-      this.loading = true;
-      if (this.containerId) {
+      if (this.containerId > 0 || " ") {
         this.containerService.getContainerById(this.containerId).subscribe(
           (data: any) => {
             this.containerId = data[0];
             this.editForm.patchValue(data[0]);
-            this.loading = false;
             console.log(this.containerId);
           },
           (error) => {

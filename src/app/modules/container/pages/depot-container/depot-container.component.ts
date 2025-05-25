@@ -4,7 +4,7 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
 import { Router } from "@angular/router";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { Observable, of } from "rxjs";
+import { Observable } from "rxjs";
 import { SharedDataService } from "../../../../shared/service/shared-data.service";
 import { TableColumnSort } from "../../../masters/models/table-col-sort";
 import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from "../../table-configs/external-containers.columns";
@@ -12,7 +12,6 @@ import { BaseApiService } from "../../../../shared/service/base-api.service";
 import { SortableTableComponent } from "../../../../shared/components/sortable-table/sortable-table.component";
 import { ContainerService } from "../../services/container.service";
 import { LIST_DEPOT_CONTAINERS_COLUMNS } from "../../table-configs/depot-containers.columns";
-import { LoaderComponent } from "../../../../shared/components/loader/loader.component";
 
 @Component({
   selector: "app-depot-container",
@@ -23,7 +22,6 @@ import { LoaderComponent } from "../../../../shared/components/loader/loader.com
     PaginationComponent,
     ReactiveFormsModule,
     SortableTableComponent,
-    LoaderComponent,
   ],
   templateUrl: "./depot-container.component.html",
   styleUrl: "./depot-container.component.css",
@@ -38,7 +36,6 @@ export class DepotContainerComponent {
   fb: FormBuilder = inject(FormBuilder);
   private containerService = inject(ContainerService);
   canEditRow = true;
-  loading: boolean = true;
 
   constructor(private baseApiService: BaseApiService, private router: Router) {}
 
@@ -70,20 +67,8 @@ export class DepotContainerComponent {
   }
 
   fetchEstimationList(): void {
-    this.loading = true;
-
-    this.containerService.getDepotContainers().subscribe({
-      next: (data) => {
-        this.DepotContainerListData$ = of(data); // wrap in `of()` if needed for async pipe
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error("Error fetching containers:", err);
-        this.loading = false;
-      },
-    });
+    this.DepotContainerListData$ = this.containerService.getDepotContainers();
   }
-
   addNewContainer() {
     this.router.navigate(["container/depot/add"]);
   }

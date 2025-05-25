@@ -1,14 +1,12 @@
 import { CommonModule } from "@angular/common";
 import {
   Component,
-  ElementRef,
   inject,
   Injector,
   Input,
   input,
   OnDestroy,
   OnInit,
-  ViewChild,
 } from "@angular/core";
 import { TabsComponent } from "../../../tabs/tabs.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
@@ -42,23 +40,17 @@ export class ViewContainerComponent
   containerID: string | undefined = "";
   ContainerNo: string | undefined = "";
   containerId!: number;
-  selectedFileName: string = '';
-  isFileSelected: boolean = false;
 
   private route: ActivatedRoute = inject(ActivatedRoute);
   private containerService = inject(ContainerService);
   private destroy$ = new Subject<void>();
   @Input() containerData!: any;
-  fileUploaded: File | null = null;
-  base64Image: string = '';
-  previewUrl: string | ArrayBuffer | null = null;
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   constructor(
     public inject: Injector,
     private sharedService: SharedService,
     private router: Router,
-    private indexdbService: IndexDbServiceService,
+    private indexdbService: IndexDbServiceService
   ) {
     super(inject);
   }
@@ -66,57 +58,6 @@ export class ViewContainerComponent
   ngOnInit(): void {
     this.getByContainer();
   }
-
-  getImageOfDamageContainer(): void {
-    this.containerService.getImageOfDamageContainer(this.containerData.ID).subscribe((response: any) => {
-      console.log('Response:', response);
-    });
-  }
-
-
-  /////////////////////// new code ///////////////////////
-  selectedFiles: File[] = [];
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files) {
-      this.selectedFiles = Array.from(input.files);
-    }
-  }
-
-  onUpload(): void {
-    if (this.selectedFiles.length === 0) return;
-
-    for (const file of this.selectedFiles) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64 = reader.result as string;
-        this.containerService.uploadImage(base64, this.containerData.ID)
-          .subscribe({
-            next: (response: any) => {
-              console.log('Response:', response);
-            },
-            error: (err: any) => {
-              console.error('Upload error:', err);
-            }
-            
-
-          });
-      };
-      reader.readAsDataURL(file);
-    }
-    this.selectedFiles = [];
-  }
-
-  onViewDamageImages(): void {
-    // Navigate to the damage images view or open a modal
-    // Example: this.router.navigate(['/damage-images']);
-    this.getImageOfDamageContainer();
-    alert('View Damage Images clicked!');
-  }
-
-
-  /////////////////////// new code ///////////////////////
 
   getByContainer(): void {
     debugger;
@@ -165,7 +106,7 @@ export class ViewContainerComponent
     const data: SharedDataType = {
       OperatorID: this.containerData?.OperatorId,
       EstimationID: Number(this.containerID) ?? 0,
-      EstimateNo: this.containerData?.EstimateNo || "",
+      EstimationNo: this.containerData?.EstimationNo || "",
       EstimateDoneBy: this.containerData?.EstimateDoneBy || "",
       CSCPlateNo: this.containerData?.CSCPlateNo || "",
       ManfMonthYr: this.containerData?.ManfMonthYr || "",

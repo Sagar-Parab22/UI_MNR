@@ -73,6 +73,7 @@ export const API_URLS = {
     ADD_ESTIMATION: "EstimateCreation/UpdateEstimate",
     UPLOAD_IMAGE: "EstimateCreation/UploadImage",
     IMAGE_OF_DAMAGE_CONTAINER: "EstimateCreation/ImageOfDamageContainer",
+    ESTIMATION_DONE_BY: "EstimateCreation/RepairStaff",
   },
   EXCH_RATE: {
     EXCH_RATE: "ExchangeRate/exchange-rate",
@@ -227,7 +228,7 @@ export const API_URLS = {
     PARTCODE: "EstimateCreation/PartCode",
     PARTNUMBERUOM: "EstimateCreation/PartUOM",
     MAX_QTY: "EstimateCreation/BindSelectedPartQty",
-    REPAIR_SET_ITEM_DETAILS: "EstimateCreation/RepairSetItemDetails",
+    REPAIR_SETITEM_DETAILS: "EstimateCreation/RepairSetItemDetails",
   },
 
   ESTIMATION_APPROVAL: {

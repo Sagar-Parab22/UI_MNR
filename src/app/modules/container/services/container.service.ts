@@ -131,19 +131,4 @@ export class ContainerService {
       { headers }
     );
   }
-
-  uploadImage(base64: string, id: any): Observable<any> {
-    const headers = new HttpHeaders({
-      EstimateID: id,
-    });
-    return this.http.post(API_URLS.EST_CREATE.UPLOAD_IMAGE, { base64 }, { headers });
-  }
-
-  getImageOfDamageContainer(id: any): Observable<any> {
-    const headers = new HttpHeaders({
-      EstimateID : id,
-      SiteID: "4",
-    });
-    return this.http.get(API_URLS.EST_CREATE.IMAGE_OF_DAMAGE_CONTAINER, { headers });
-  }
 }

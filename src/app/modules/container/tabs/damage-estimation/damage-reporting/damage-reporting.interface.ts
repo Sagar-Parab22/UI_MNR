@@ -62,28 +62,28 @@ export interface RepairItem {
   RepairSetId: number;
   ModeCode: string;
   Description: string;
-  ModeCodeDescription:string;
+  ModeCodeDescription: string;
 }
 
-export interface PartCodeSharedType{
-  RepairModeCode : string;
-  OperatorId : number | undefined;
+export interface PartCodeSharedType {
+  RepairModeCode: string;
+  OperatorId: number | undefined;
 }
 
-export interface PartTypeData{
-  partNo : string;
-  partId : number
+export interface PartTypeData {
+  partNo: string;
+  partId: number;
 }
 
-export interface PartNumberUOMData{
-  Id : number;
-  Code : string;
-  IsRefrigerant : number
+export interface PartNumberUOMData {
+  Id: number;
+  Code: string;
+  IsRefrigerant: number;
 }
 
-export interface MaxQtyData{
-  MaxQty : number;
-  LOVId : number;
+export interface MaxQtyData {
+  MaxQty: number;
+  LOVId: number;
 }
 
 export interface ContainerTypeData {
@@ -100,5 +100,6 @@ export interface ContainerTypeData {
   MfgName?: string;
   ISOSzType?: string;
   Comments?: string;
+  ID?: number;
   [key: string]: any;
 }

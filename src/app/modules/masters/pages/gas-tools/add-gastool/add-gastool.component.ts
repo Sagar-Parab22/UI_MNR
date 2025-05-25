@@ -37,10 +37,10 @@ export class AddGastoolComponent {
   route = inject(ActivatedRoute);
   gasToolId: string;
   operationType: string;
-  gasToolData: any;
+  gasToolData:any;
 
 
-  constructor(private fb: FormBuilder, private router: Router) { }
+  constructor(private fb: FormBuilder , private router:Router) {}
 
   ngOnInit(): void {
 
@@ -53,7 +53,7 @@ export class AddGastoolComponent {
     const isEditMode = this.route.snapshot.params['id'] ? true : false;
 
     this.gasToolForm = this.fb.group({
-      ID: [0],
+      ID:[0],
       Description: ['', Validators.required],
       Nsseries: ['', Validators.required],
       NPiece: ['', Validators.required],
@@ -61,7 +61,7 @@ export class AddGastoolComponent {
       Loud: ['', Validators.required],
       ControlDate: ['', Validators.required],
       DateOfPurchase: ['', Validators.required],
-      IsActive: [true],
+      IsActive:[true],
       CrtByTokenID: [0],
       MdByTokenID: [null],
       MdDate: [null],
@@ -70,9 +70,9 @@ export class AddGastoolComponent {
 
     this.route.queryParams.subscribe(params => {
       this.gasToolId = params['id'];
-      if (Number(this.gasToolId) > 0) {
+      if(Number(this.gasToolId) > 0 ){
         this.operationType = 'Edit';
-
+        
         this.masterService.viewGasToolById(this.gasToolId).subscribe(
           (data: any) => {
             this.gasToolData = data[0];
@@ -84,7 +84,7 @@ export class AddGastoolComponent {
           }
         );
       }
-      else {
+      else{
         this.operationType = 'Add';
       }
     });
@@ -120,26 +120,25 @@ export class AddGastoolComponent {
     this.isSubmitting = true;
 
     console.log('Form Data:', this.gasToolForm.value);
-    if (this.operationType == 'Add') {
-      this.masterService.addGasTools(this.gasToolForm.value).subscribe({
+    if(this.operationType == 'Add'){
+    this.masterService.addGasTools(this.gasToolForm.value).subscribe({
+      next: (response) => {
+        console.log('Component added successfully:', response);
+        this.sharedService.triggerRefresh();
+        this.isSubmitting = false;
+        this.gasToolForm.reset();
+        this.sharedService.setSuccessMessage('Gas Tool added successfully.');
+        this.masterService.viewGasTools();
+      },
+      error: (error) => {
+        console.error('Error adding component:', error);
+        this.isSubmitting = false;
+      },
+    })}
+    else{
+      this.masterService.updateGasTools( this.gasToolForm.value).subscribe({
         next: (response) => {
-          console.log('Component added successfully:', response);
-          this.sharedService.triggerRefresh();
-          this.isSubmitting = false;
-          this.gasToolForm.reset();
-          this.sharedService.setSuccessMessage('Gas Tool added successfully.');
-          this.masterService.viewGasTools();
-        },
-        error: (error) => {
-          console.error('Error adding component:', error);
-          this.isSubmitting = false;
-        },
-      })
-    }
-    else {
-      this.masterService.updateGasTools(this.gasToolForm.value).subscribe({
-        next: (response) => {
-
+           
           console.log('Gas Tool updated successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
@@ -153,11 +152,13 @@ export class AddGastoolComponent {
   }
 
   onCancel(): void {
-    this.router.navigate(['masters/gas-tools']);
+    this.gasToolForm.reset({ IsActive: true });
+
   }
 
   // Reset form fields
   onReset(): void {
-    this.gasToolForm.reset({ IsActive: true });
+    this.router.navigate(['masters/gas-tools']);
+
   }
 }

@@ -32,10 +32,9 @@ interface ContainerData {
   Responsible?: string;
   MaterialRate?: number;
   LabourHrs?: number;
-  LabourRate?: number;
-  LabourValue?: number;
-  MaterialValue?: number;
-  TotalValue?: number;
+  MaterialCharges?: number;
+  LabourCharges?: number;
+  TotalCharges?: number;
 }
 
 @Component({
@@ -131,7 +130,12 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
     const formData = data.formData;
     const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
     
-    // Add new item with form data
+    // Clear existing items
+    while (pendingItems.length) {
+      pendingItems.removeAt(0);
+    }
+
+    // Add new item
     const newItem = this.fb.group({
       EstimateId: [0],
       EstimateDtlID: [0],
@@ -143,23 +147,13 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
       RP1: [formData.damageTypeName],
       RP2: [formData.repairTypeName],
       Comments: [''],
-      Height: [formData.height || 0],
-      Width: [formData.width || 0],
-      Length: [formData.length || 0],
-      Qty: [formData.qty || 0],
-      Max: [formData.maxQty || 0],
-      PartNo1: [formData.partNumberName1 || ''],
-      PartNo2: [formData.partNumberName2 || ''],
-      PartNo3: [formData.partNumberName3 || ''],
-      PartNo4: [formData.partNumberName4 || ''],
-      PartNo5: [formData.partNumberName5 || ''],
-      Responsible: [formData.responsibleName || ''],
-      MaterialRate: [formData.materialRate || 0],
-      LabourHrs: [formData.labourHrs || 0],
-      LabourRate: [formData.labourRate || 0],
-      LabourValue: [formData.labourValue || 0],
-      MaterialValue: [formData.materialValue || 0],
-      TotalValue: [formData.totalValue || 0],
+      Height: [0],
+      LabourHrs: [0],
+      LabourRate: [0],
+      LabourValue: [0],
+      MaterialRate: [0],
+      MaterialValue: [0],
+      TotalValue: [0],
       Parts: this.fb.array([])
     });
 
@@ -172,41 +166,6 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
 
   getPartsArray(item: AbstractControl): FormArray {
     return item.get('Parts') as FormArray;
-  }
-
-  addNewRow() {
-    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
-    const newItem = this.fb.group({
-      EstimateId: [0],
-      EstimateDtlID: [0],
-      RepairSetItemId: [0],
-      RepairModeCode: [''],
-      RepairModeCodedesc: [''],
-      LocationCode: [''],
-      CompCode: [''],
-      RP1: [''],
-      RP2: [''],
-      Comments: [''],
-      Height: [0],
-      Width: [0],
-      Length: [0],
-      Qty: [0],
-      Max: [0],
-      PartNo1: [''],
-      PartNo2: [''],
-      PartNo3: [''],
-      PartNo4: [''],
-      PartNo5: [''],
-      Responsible: [''],
-      LabourHrs: [0],
-      LabourRate: [0],
-      LabourValue: [0],
-      MaterialRate: [0],
-      MaterialValue: [0],
-      TotalValue: [0],
-      Parts: this.fb.array([])
-    });
-    pendingItems.push(newItem);
   }
 
   removeRow(index: number) {

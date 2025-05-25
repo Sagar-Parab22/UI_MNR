@@ -96,7 +96,7 @@ export class WorkJobOrderService {
     debugger;
 
     return this.baseApiService.getWithHeaders(
-      API_URLS.ESTIMATION_CREATION.REPAIR_SET_ITEM_DETAILS,
+      API_URLS.ESTIMATION_CREATION.REPAIR_SETITEM_DETAILS,
       headersObj
     );
   }
