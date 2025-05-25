@@ -5,6 +5,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ClouserService } from "../../../../services/clouser.service";
 import { EstimateDetails, JobOrder } from "../../models/model.interface";
 import { CommonModule } from "@angular/common";
+import { ClosureSharedService } from "../../services/sharedService.service";
 
 @Component({
   selector: "app-closure-item",
@@ -33,7 +34,8 @@ export class ClosureItemComponent
   constructor(
     public inject: Injector,
     private fb: FormBuilder,
-    private clouserService: ClouserService
+    private clouserService: ClouserService,
+    private closureSharedService: ClosureSharedService
   ) {
     super(inject);
   }
@@ -139,11 +141,15 @@ export class ClosureItemComponent
       });
   }
 
+  setData() {
+    this.closureSharedService.setData(this.pendingJobOrderCompletionList);
+  }
+
   onCheckboxChange(event: any) {
     const isChecked = (event.target as HTMLInputElement).checked;
     this.check = isChecked;
-    // if (isChecked) this.setData();
-    // else this.sharedData.removeDataByIndex(this.index);
+    if (isChecked) this.setData();
+    else this.closureSharedService.removeDataByIndex(this.index);
   }
 
   ngOnDestroy(): void {
