@@ -217,9 +217,7 @@ Add
   <div class="py-2">
     <label class="block text-sm font-medium text-gray-700">Estimate Done By</label>
     <select class="textbox-150">
-      <option value="1">1</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
+      <option *ngFor="let item of estimateDoneBy" [value]="item.Id">{{item.StaffCodename}}</option>
     </select>
   </div>
 

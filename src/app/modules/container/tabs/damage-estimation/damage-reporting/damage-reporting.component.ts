@@ -167,6 +167,7 @@ export class DamageReportingComponent
   RepairModeCodeDataList: any[] = [];
   receivedData: SharedDataType | null = null;
   damageForm: FormGroup;
+  estimateDoneBy: any[] = [];
 
   formSelectionData: FormSelectionData = {
     locationCodeName: '',
@@ -248,6 +249,7 @@ export class DamageReportingComponent
       this.containerData = data;
     });
     this.getSharedData();
+    this.fillEstimateDoneBy();
   }
 
   private loadInitialData() {
@@ -510,10 +512,13 @@ export class DamageReportingComponent
   }
 
   /// Estimate Done By /////
-  fillEstimateDoneBy(selectedItem: any) {
-    let estimateDoneBy = selectedItem;
-    console.log('estimateDoneBy', estimateDoneBy);
+  fillEstimateDoneBy() {
+    this.damageReportingService.getEstimateDoneBy().subscribe((response: any) => {
+      console.log('Response:', response);
+      this.estimateDoneBy = response;
+    });
   }
+
 
 
   ////  Material Rate	and labour rate api ////
