@@ -134,9 +134,10 @@ export class ContainerService {
 
   uploadImage(base64: string, id: any): Observable<any> {
     const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
       EstimateID: id,
     });
-    return this.http.post(API_URLS.EST_CREATE.UPLOAD_IMAGE, { base64 }, { headers });
+    return this.http.post(API_URLS.EST_CREATE.UPLOAD_IMAGE, JSON.stringify(base64), { headers });
   }
 
   getImageOfDamageContainer(id: any): Observable<any> {

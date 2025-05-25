@@ -91,10 +91,16 @@ export class ViewContainerComponent
       const reader = new FileReader();
       reader.onload = () => {
         const base64 = reader.result as string;
-        this.containerService.uploadImage(base64, this.containerData.ID)
+        const base64String = (reader.result as string).split(',')[1];
+        const body = {
+          image: base64String  // key: 'image', value: base64 string
+        };
+        
+        this.containerService.uploadImage(base64String, this.containerData.ID)
           .subscribe({
             next: (response: any) => {
               console.log('Response:', response);
+              
             },
             error: (err: any) => {
               console.error('Upload error:', err);
