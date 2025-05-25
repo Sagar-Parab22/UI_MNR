@@ -12,6 +12,7 @@ import { Subject } from "rxjs/internal/Subject";
 import { takeUntil } from "rxjs";
 import { EstimateDetailDTO } from "../models/model.interface";
 import { NzIconModule } from "ng-zorro-antd/icon";
+import { IndexDbServiceService } from "../../damage-estimation/damage-reporting/service/index-db-service.service";
 
 @Component({
   selector: "app-work-order",
@@ -81,7 +82,8 @@ export class WorkOrderComponent
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService
+    private orderService: WorkJobOrderService,
+    private IDB: IndexDbServiceService
   ) {
     super(inject);
     this.WorkOrderForm = this.fb.group({
@@ -120,6 +122,12 @@ export class WorkOrderComponent
   }
 
   ngOnInit(): void {
+    this.getWorkOrderData();
+    this.getForeManData();
+    this.getRepairSetItemDetai();
+  }
+
+  private getWorkOrderData() {
     const estimateID: number = 59;
     const siteID: number = 4;
     this.orderService
@@ -141,7 +149,12 @@ export class WorkOrderComponent
           );
         },
       });
-    this.getForeManData();
+  }
+
+  async getRepairSetItemDetai() {
+    var data = await this.IDB.getData("T_Container", "MNRKey");
+    console.log(data);
+    debugger;
   }
 
   getForeManData(): void {

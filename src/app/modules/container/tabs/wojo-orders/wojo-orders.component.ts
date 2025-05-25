@@ -124,19 +124,23 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                 EstimateDtlID: jobOrder?.EstimateDtlId,
                 StaffId: jobOrder?.AssignedTo,
               };
-              debugger;
               return this.service.deleteJobOrder(data).pipe(
                 tap((res) => console.log("Updated:", res)),
                 catchError((err) => {
                   debugger;
-                  // console.error("Error updating job order:", err);
+                  this.logger?.error(
+                    "Error updating job order:",
+                    err,
+                    this.constructor.name,
+                    "deleteJobOrder"
+                  );
                   return [];
                 })
               );
             }, 2)
           )
           .subscribe({
-            // complete: () => console.log("All updates complete"),
+            complete: () => this.logger?.info("Job order deleted"),
           });
       },
     });

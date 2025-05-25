@@ -225,6 +225,7 @@ export const API_URLS = {
     PARTCODE: "EstimateCreation/PartCode",
     PARTNUMBERUOM: "EstimateCreation/PartUOM",
     MAX_QTY: "EstimateCreation/BindSelectedPartQty",
+    REPAIR_SETITEM_DETAIL: "EstimateCreation/RepairSetItemDetails",
   },
 
   ESTIMATION_APPROVAL: {
