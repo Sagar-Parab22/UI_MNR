@@ -11,7 +11,12 @@ import { takeUntil } from "rxjs/internal/operators/takeUntil";
 import { Subject } from "rxjs/internal/Subject";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
-import { EstimateJob, ForemanData } from "../models/model.interface";
+import {
+  Estimate,
+  EstimateJob,
+  ForemanData,
+  RepairItem,
+} from "../models/model.interface";
 import { JobOrderService } from "../services/shared_data.service";
 
 @Component({
@@ -31,6 +36,8 @@ export class JobOrderComponent extends LoggerHolderMixin(
   estimateID: number = 59;
   siteID: number = 4;
   foremanData: ForemanData[] = [];
+  repairItem: RepairItem[] = [];
+  workOrder: Estimate;
 
   @Input() jobOrder: any;
   @Input() index!: number;
@@ -76,6 +83,31 @@ export class JobOrderComponent extends LoggerHolderMixin(
   ngOnInit(): void {
     this.getJobOrderData();
     this.getForeManData();
+    this.getWorkOrderData();
+  }
+
+  private getWorkOrderData() {
+    const estimateID: number = 59;
+    const siteID: number = 4;
+    this.orderService
+      .getPendingWorkOrderDetails(estimateID, siteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            this.workOrder = data[0];
+            this.getRepairSetItemDetail();
+          }
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "getWorkOrderData"
+          );
+        },
+      });
   }
 
   private getJobOrderData() {
@@ -99,7 +131,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
             "Error occured ",
             error,
             this.constructor.name,
-            "ngOnInit"
+            "getJobOrderData"
           );
         },
       });
@@ -135,6 +167,39 @@ export class JobOrderComponent extends LoggerHolderMixin(
       });
   }
 
+  getRepairSetItemDetail() {
+    const data = {
+      siteID: this.siteID,
+      RepairModeCode: this.workOrder?.ModeCodeDescription,
+      ISOSizeTypeId: this.workOrder?.ISOSizeTypeId,
+      OperatorId: this.workOrder?.OperatorId,
+      EstimateId: this.workOrder?.EstimateID,
+    };
+
+    this.orderService
+      .getRepairSetItemDetails(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+          this.repairItem = data
+            //.filter((item: any) => item.PartCode !== null)
+            .map((item: any) => ({
+              ...item,
+              IsEditable: false,
+            }));
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "getRepairSetItemDetail"
+          );
+        },
+      });
+  }
+
   setData() {
     const data = {
       index: this.index,
@@ -151,6 +216,19 @@ export class JobOrderComponent extends LoggerHolderMixin(
     this.check = isChecked;
     if (isChecked) this.setData();
     else this.sharedData.removeDataByIndex(this.index);
+  }
+
+  validateValue(item: any) {
+    if (item.issuanceQty > item.reservedQty) {
+      item.issuanceQty = item.reservedQty;
+    }
+    if (item.issuanceQty < 0) {
+      item.issuanceQty = 0;
+    }
+  }
+
+  toggleEdit(item: any) {
+    item.IsEditable = !item.IsEditable;
   }
 
   ngOnDestroy(): void {
