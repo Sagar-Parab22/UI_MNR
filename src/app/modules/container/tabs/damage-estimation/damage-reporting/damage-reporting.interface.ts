@@ -100,5 +100,6 @@ export interface ContainerTypeData {
   MfgName?: string;
   ISOSzType?: string;
   Comments?: string;
+  ID?: number;
   [key: string]: any;
 }

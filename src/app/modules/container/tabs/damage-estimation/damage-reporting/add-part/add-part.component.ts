@@ -214,10 +214,11 @@ export class AddPartComponent
   }
 
   GetMaxQty(selectedItem: any) {
-    debugger
     this.isLoading = true;
     this.errorMessage = '';
     const partDtlId: number = selectedItem?.partId;
+    const partDtlNo: string = selectedItem?.partNo;
+
 
     if (!partDtlId) {
       this.isLoading = false;

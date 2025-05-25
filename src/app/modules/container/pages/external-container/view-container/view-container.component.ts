@@ -119,7 +119,6 @@ export class ViewContainerComponent
   /////////////////////// new code ///////////////////////
 
   getByContainer(): void {
-    debugger;
     this.route.queryParams.subscribe((params) => {
       this.ContainerNo = params["id"];
       if (Number(this.ContainerNo) > 0) {

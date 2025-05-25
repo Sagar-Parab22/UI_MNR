@@ -18,13 +18,12 @@ import {
   ContainerTypeData
 } from "./damage-reporting.interface";
 import { DamageReportingService } from "./service/damage-reporting.service";
-import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
-import { LogClass } from "../../../../../shared/utils/logger";
 import { PartCodeService, SharedService } from "./service/Estimation-DataShare.service";
 import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { input } from "@angular/core";
 import { IndexDbServiceService } from "./service/index-db-service.service";
+import { Router } from "@angular/router";
 
 interface PendingEstimation {
   EstimateId: number;
@@ -135,7 +134,6 @@ export interface Part {
   MaxQty: number;
 }
 
-@LogClass()
 @Component({
   selector: "app-damage-reporting",
   standalone: true,
@@ -152,11 +150,7 @@ export interface Part {
   styleUrl: "./damage-reporting.component.css",
 })
 export class DamageReportingComponent
-  extends LoggerHolderMixin(
-    class {
-      constructor(public injector: Injector) { }
-    }
-  )
+
   implements OnDestroy, OnInit {
   containerData: ContainerTypeData;
   parts: Part[] = [];
@@ -212,9 +206,9 @@ export class DamageReportingComponent
     private sharedService: SharedService,
     private partCodeService: PartCodeService,
     private fb: FormBuilder,
-    private indexDbService: IndexDbServiceService
+    private indexDbService: IndexDbServiceService,
+    private router: Router
   ) {
-    super(inject);
     this.initForm();
   }
 
@@ -253,6 +247,7 @@ export class DamageReportingComponent
       console.log(data);
       this.containerData = data;
     });
+    this.getSharedData();
   }
 
   private loadInitialData() {
@@ -294,12 +289,7 @@ export class DamageReportingComponent
           this.LocationCodeList = data;
         },
         error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getLocationCode"
-          );
+
         },
       });
   }
@@ -315,12 +305,6 @@ export class DamageReportingComponent
           this.DamageTypeList = data;
         },
         error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getDamageType"
-          );
         },
       });
   }
@@ -336,12 +320,7 @@ export class DamageReportingComponent
           this.RepairTypeList = data;
         },
         error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getRepairType"
-          );
+
         },
       });
   }
@@ -357,12 +336,7 @@ export class DamageReportingComponent
           this.ReponsibleList = data;
         },
         error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getResponsible"
-          );
+
         },
       });
   }
@@ -376,12 +350,7 @@ export class DamageReportingComponent
           this.UOMList = data;
         },
         error: (error) => {
-          this.logger?.error(
-            "Error Occured",
-            error,
-            this.constructor.name,
-            "getUOM"
-          );
+
         },
       });
   }
@@ -409,19 +378,13 @@ export class DamageReportingComponent
           this.ComponentCodeList = data || [];
         },
         error: (error) => {
-          this.logger?.error(
-            "Error Occurred",
-            error,
-            this.constructor.name,
-            "getComponentCode"
-          );
+
           this.ComponentCodeList = [];
         },
       });
   }
 
   onPartDataReceived(data: any, index: number): void {
-    debugger
     if (data) {
       // Ensure the parts array has enough elements
       while (this.parts.length <= index) {
@@ -446,15 +409,122 @@ export class DamageReportingComponent
     }
   }
 
+  
+  getSharedData() {
+    this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
+      next: (data) => {
+        this.receivedData = data;
+      },
+      error: (error) => {
+      },
+    });
+  }
+
+
+  getRepairModeCode(selectedItem: any) {
+    const LocationCode = selectedItem.Name;
+    let Text: string = "";
+    const isLiveRefer = "";
+    let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
+    let EstimateId: number = this.containerData.ID ?? 0;
+    let SiteID: number = 4;
+
+    this.damageReportingService
+      .GetRepairModeCode(
+        OperatorCode, Text, isLiveRefer, EstimateId, LocationCode, SiteID
+      )
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          this.RepairModeCodeDataList = data || [];
+        },
+        error: (error) => {
+
+          this.RepairModeCodeDataList = [];
+        },
+      });
+  }
+  /// All Dropdown Data /////
+  /// Location Code /////
+  fillLocationCodeDependent(selectedItem: any) {
+    if (!selectedItem) {
+      this.ComponentCodeList = [];
+      this.RepairModeCodeDataList = [];
+      return;
+    }
+    this.formSelectionData.locationCodeName = selectedItem.Code;
+    // Only call each API once
+    this.getSharedData();
+    this.getRepairModeCode(selectedItem);
+    this.getComponentCode(selectedItem);
+    // Hide loading spinner in each API's subscribe next/error
+  }
+
+  /// Repair Mode Code /////
+  SetOnReapirModeCodeChange(selectedItem: any) {
+    debugger
+    this.formSelectionData.RepairSetItemId = selectedItem.Id;
+    this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
+    this.formSelectionData.repairModeCodeName = selectedItem.Description;
+    if (!selectedItem) {
+      return;
+    }
+    const RepairModeCode = selectedItem.ModeCodeDescription;
+    if (!RepairModeCode) {
+      return;
+    }
+    const data: PartCodeSharedType = {
+      OperatorId: this.receivedData?.OperatorID,
+      RepairModeCode: RepairModeCode,
+    };
+    this.partCodeService?.setData(data);
+  }
+
+  /// Component Code /////
+  fillComponentCodeDependent(selectedItem: any) {
+    this.formSelectionData.componentCodeName = selectedItem.Name;
+    this.formSelectionData.compCode = selectedItem.Code;
+  }
+
+  /// Damage Type /////
+  fillDamageTypeDependent(selectedItem: any) {
+    this.formSelectionData.damageTypeName = selectedItem.LongName;
+    this.formSelectionData.damageTypeCode = selectedItem.Code;
+  }
+
+  /// Repair Type /////
+  fillRepairTypeDependent(selectedItem: any) {
+    this.formSelectionData.repairTypeName = selectedItem.LongName;
+    this.formSelectionData.repairTypeCode = selectedItem.Code;
+  }
+
+  /// UOM /////
+  fillUOMDependent(selectedItem: any) {
+    this.formSelectionData.uomName = selectedItem.Code;
+  }
+
+  /// Responsible /////
+  fillResponsibleDependent(selectedItem: any) {
+    this.formSelectionData.responsibleName = selectedItem.Desc;
+    this.formSelectionData.responsibleCode = selectedItem.Code;
+  }
+
+  /// Estimate Done By /////
+  fillEstimateDoneBy(selectedItem: any) {
+    let estimateDoneBy = selectedItem;
+    console.log('estimateDoneBy', estimateDoneBy);
+  }
+
+
   ////  Material Rate	and labour rate api ////
   repairSetItemDetails() {
-    const headersObj : {[key : string] :string} = {};
+    const headersObj: { [key: string]: string } = {};
     headersObj["OperatorId"] = this.receivedData?.OperatorID.toString() || '';
     headersObj["ISOSizeTypeId"] = this.containerData?.ISOSzType || '';
     headersObj["RepairModeCode"] = this.formSelectionData.repairModeCodes || '';
     headersObj["EstimateId"] = this.receivedData?.EstimationID.toString() || '';
     headersObj["MFgId"] = this.containerData?.MfgId || '';
-    headersObj["SiteId"] = '4'; 
+    headersObj["SiteId"] = '4';
     this.damageReportingService.getRepairSetItemDetails(headersObj)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -634,6 +704,7 @@ export class DamageReportingComponent
         .subscribe({
           next: (response) => {
             console.log('Estimate submitted successfully:', response);
+            this.router.navigate(['/container']);
           },
           error: (error) => {
             console.error('Error submitting estimate:', error);
@@ -642,129 +713,6 @@ export class DamageReportingComponent
     }
   }
 
-
-
-  getRepairModeCode(selectedItem: any) {
-    const LocationCode = selectedItem.Name;
-    let Text: string = "";
-    const isLiveRefer = "";
-    let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
-    let EstimateId: number = this.receivedData?.EstimationID ?? 0;
-    let SiteID: number = 4;
-
-    this.damageReportingService
-      .GetRepairModeCode(
-        OperatorCode,
-        Text,
-        isLiveRefer,
-        EstimateId,
-        LocationCode,
-        SiteID
-      )
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.RepairModeCodeDataList = data || [];
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error Occurred",
-            error,
-            this.constructor.name,
-            "getRepairModeCode"
-          );
-          this.RepairModeCodeDataList = [];
-        },
-      });
-  }
-
-  fillLocationCodeDependent(selectedItem: any) {
-    this.formSelectionData.locationCodeName = selectedItem.Code;
-    this.getRepairModeCode(selectedItem);
-
-    if (!selectedItem) {
-      this.ComponentCodeList = [];
-      this.RepairModeCodeDataList = [];
-      return;
-    }
-
-    try {
-      this.getComponentCode(selectedItem);
-      this.getSharedData();
-      this.getRepairModeCode(selectedItem);
-    } catch (error) {
-      // this.logger?.error(
-      //   "Error Occurred",
-      //   error,
-      //   this.constructor.name,
-      //   "fillLocationCodeDependent"
-      // );
-      this.ComponentCodeList = [];
-      this.RepairModeCodeDataList = [];
-    }
-  }
-
-  SetOnReapirModeCodeChange(selectedItem: any) {
-    debugger
-    this.formSelectionData.RepairSetItemId = selectedItem.Id;
-    this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
-    this.formSelectionData.repairModeCodeName = selectedItem.Description;
-
-    if (!selectedItem) {
-      return;
-    }
-
-    const RepairModeCode = selectedItem.ModeCodeDescription;
-    if (!RepairModeCode) {
-      return;
-    }
-
-    const data: PartCodeSharedType = {
-      OperatorId: this.receivedData?.OperatorID,
-      RepairModeCode: RepairModeCode,
-    };
-    this.partCodeService?.setData(data);
-  }
-
-  getSharedData() {
-    this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
-      next: (data) => {
-        this.receivedData = data;
-      },
-      error: (error) => {
-        this.logger?.error(
-          "Error Occured",
-          error,
-          this.constructor.name,
-          "getSharedData"
-        );
-      },
-    });
-  }
-
-  fillComponentCodeDependent(selectedItem: any) {
-    this.formSelectionData.componentCodeName = selectedItem.Name;
-    this.formSelectionData.compCode = selectedItem.Code;
-  }
-
-  fillDamageTypeDependent(selectedItem: any) {
-    this.formSelectionData.damageTypeName = selectedItem.LongName;
-    this.formSelectionData.damageTypeCode = selectedItem.Code;
-  }
-
-  fillRepairTypeDependent(selectedItem: any) {
-    this.formSelectionData.repairTypeName = selectedItem.LongName;
-    this.formSelectionData.repairTypeCode = selectedItem.Code;
-  }
-
-  fillUOMDependent(selectedItem: any) {
-    this.formSelectionData.uomName = selectedItem.Code;
-  }
-
-  fillResponsibleDependent(selectedItem: any) {
-    this.formSelectionData.responsibleName = selectedItem.Desc;
-    this.formSelectionData.responsibleCode = selectedItem.Code;
-  }
 
   // onSubmit() {
   //   if (this.damageForm.valid) {
