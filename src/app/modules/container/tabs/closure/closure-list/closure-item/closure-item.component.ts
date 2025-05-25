@@ -55,8 +55,13 @@ export class ClosureItemComponent
       .subscribe({
         next: (data) => {
           debugger;
-          this.jobOrderData = data;
-          this.getPendingJobOrderCompletionList();
+          if (Array.isArray(data) && data.length > 0) {
+            this.jobOrderData = data[this.index];
+            this.getPendingJobOrderCompletionList(
+              this.jobOrderData.EstimateID,
+              4
+            );
+          }
         },
         error: (error) => {
           this.logger?.error(
@@ -69,10 +74,7 @@ export class ClosureItemComponent
       });
   }
 
-  getPendingJobOrderCompletionList(): void {
-    const estimateID = 59;
-    const siteID = 4;
-    debugger;
+  getPendingJobOrderCompletionList(estimateID: number, siteID: number): void {
     this.clouserService
       .getCompleteJobOrderList(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
@@ -81,8 +83,16 @@ export class ClosureItemComponent
           debugger;
           if (Array.isArray(data) && data.length > 0) {
             this.pendingJobOrderCompletionList = data[this.index];
-            // this.getReassignJobOrderList();
-            // this.getTimeSheet();
+            this.getReassignJobOrderList(
+              4,
+              this.pendingJobOrderCompletionList.StaffId,
+              this.jobOrderData.EstimateDetailID,
+              this.pendingJobOrderCompletionList.JONumber
+            );
+            this.getTimeSheet(
+              this.pendingJobOrderCompletionList.StaffId,
+              this.pendingJobOrderCompletionList.JONumber
+            );
           }
         },
         error: (error) => {
@@ -96,18 +106,19 @@ export class ClosureItemComponent
       });
   }
 
-  getReassignJobOrderList(data: any): void {
-    const siteID = 4;
-    const staffId = 1;
-    const EstiamteDtlID = 1;
-    const JobNumber: string = "";
-
+  getReassignJobOrderList(
+    siteID: number = 4,
+    staffId: number,
+    EstimateDtlID: number,
+    JONo: string
+  ): void {
     this.clouserService
-      .getReassignJobOrderList(staffId, siteID, EstiamteDtlID, JobNumber)
+      .getReassignJobOrderList(staffId, siteID, EstimateDtlID, JONo)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          this.pendingJobOrderCompletionList = data;
+          debugger;
+          this.reassignJobOrderList = data;
         },
         error: (error) => {
           this.logger?.error(
@@ -120,15 +131,14 @@ export class ClosureItemComponent
       });
   }
 
-  getTimeSheet(data: any): void {
-    const staffId = 1;
-    const JobNumber: string = "";
+  getTimeSheet(staffId: number, JobNumber: string): void {
     this.clouserService
       .getTimeSheet(JobNumber, staffId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          this.pendingJobOrderCompletionList = data;
+          debugger;
+          this.timeSheet = data;
         },
         error: (error) => {
           this.logger?.error(

@@ -37,6 +37,7 @@ export interface EstimateDetails {
   RepairStaffName: string;
   SentOn: string;
   TotalCharges: number;
+  EstimateDetailID: number;
 }
 
 export interface JobOrder {
