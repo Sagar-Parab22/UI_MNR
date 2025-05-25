@@ -1,5 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Injector,
+  OnDestroy,
+  OnInit,
+  Output,
+} from "@angular/core";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import {
   FormBuilder,
@@ -37,6 +45,7 @@ export class WorkOrderComponent
   yourValue = 0;
   maxValue = 10;
   repairItem: RepairItem[] = [];
+  @Output() dataSent = new EventEmitter<string>();
 
   constructor(
     public inject: Injector,
@@ -126,7 +135,6 @@ export class WorkOrderComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
           this.repairItem = data
             .filter((item: any) => item.PartCode !== null)
             .map((item: any) => ({
@@ -151,6 +159,7 @@ export class WorkOrderComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
+          debugger;
           this.foremanData = data;
         },
         error: (error) => {
@@ -175,6 +184,13 @@ export class WorkOrderComponent
 
   toggleEdit(item: any) {
     item.IsEditable = !item.IsEditable;
+  }
+
+  onForemanChange(event: Event) {
+    debugger;
+
+    const selectElement = event.target as HTMLSelectElement;
+    this.dataSent.emit(selectElement.value);
   }
 
   ngOnDestroy(): void {

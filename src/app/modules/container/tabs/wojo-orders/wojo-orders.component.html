@@ -22,7 +22,7 @@
   </label>
 </div>
 
-<app-work-order *ngIf="selectedOrderType === 'work'"></app-work-order>
+<app-work-order  *ngIf="selectedOrderType === 'work'" (dataSent)="onWorkOrderData($event)"></app-work-order>
 <app-job-order-list *ngIf="selectedOrderType === 'job'"></app-job-order-list>
 
 <ng-container *ngIf="selectedOrderType === 'job' && updateJobOrderFlag">
@@ -38,7 +38,7 @@
   <ng-container *ngIf="selectedOrderType === 'work'">
     <div class="flex items-center space-x-2">
       <button class="btn-cancel bg-red-600 hover:bg-red-700 text-white " (click)="deleteWorkOrder()">Delete Work Order</button>
-      <button class="btn-add text-white">Update WO</button>
+      <button class="btn-add text-white" (click)="updateWorkOrderData()">Update WO</button>
     </div>
   </ng-container>
 

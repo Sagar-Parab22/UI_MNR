@@ -35,6 +35,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   updateJobOrderFlag: boolean = false;
   reAssignFlag: boolean = false;
   jobOrderData: any;
+  childData: string = "";
 
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
@@ -142,6 +143,33 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
           .subscribe({
             complete: () => this.logger?.info("Job order deleted"),
           });
+      },
+    });
+  }
+
+  onWorkOrderData($event: string) {
+    this.childData = $event;
+  }
+
+  updateWorkOrderData() {
+    debugger;
+    const data = {
+      GeoId: 4,
+      EstimateID: 59,
+      StaffId: this.childData,
+      CrtBy: 4,
+    };
+    this.service.updatejoborder(data).subscribe({
+      next: (res) => {
+        debugger;
+      },
+      error: (error) => {
+        this.logger?.error(
+          "Error Occured",
+          error,
+          this.constructor.name,
+          "updateJobOrder"
+        );
       },
     });
   }
