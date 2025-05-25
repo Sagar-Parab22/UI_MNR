@@ -37,14 +37,14 @@
   <!-- Right-aligned Actions -->
   <ng-container *ngIf="selectedOrderType === 'work'">
     <div class="flex items-center space-x-2">
-      <button class="btn-cancel">Delete Work Order</button>
+      <button class="btn-cancel bg-red-600 hover:bg-red-700 text-white " (click)="deleteWorkOrder()">Delete Work Order</button>
       <button class="btn-add text-white">Update WO</button>
     </div>
   </ng-container>
 
   <ng-container *ngIf="selectedOrderType === 'job'">
     <div class="flex items-center space-x-2">
-      <button class="btn-cancel">Delete Job Order</button>
+      <button class="btn-cancel bg-red-600 hover:bg-red-700 text-white "  (click)="deleteJobOrder()">Delete Job Order</button>
       <button
         *ngIf="updateJobOrderFlag"
         class="bg-gray-300 btn-cancel"

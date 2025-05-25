@@ -60,9 +60,7 @@
       <thead class="bg-purple-800 text-700 text-white">
         <tr>
           <th class="px-3 py-2 border-r border-white">Mode</th>
-          <th class="px-3 py-2 border-r border-white">
-            Mode + Code Description
-          </th>
+          <th class="px-3 py-2 border-r border-white">Mode + Code Description</th>
           <th class="px-3 py-2 border-r border-white">Part Code</th>
           <th class="px-3 py-2 border-r border-white">Part Description</th>
           <th class="px-3 py-2 border-r border-white">Refrigerant?</th>
@@ -75,41 +73,30 @@
         </tr>
       </thead>
       <tbody>
-        <tr class="border-b border-border-grey text-400">
-          <td class="px-3 py-2 whitespace-nowrap">03-5121</td>
+        <tr *ngFor="let item of tableData; let i = index" class="border-b border-border-grey text-400">
+          <td class="px-3 py-2 whitespace-nowrap">{{ item.mode }}</td>
+          <td class="px-3 py-2">{{ item.modeCodeDesc }}</td>
+          <td class="px-3 py-2">{{ item.partCode }}</td>
+          <td class="px-3 py-2">{{ item.partDesc }}</td>
+          <td class="px-3 py-2">{{ item.refrigerant }}</td>
+          <td class="px-3 py-2">{{ item.reservedQty }}</td>
+          <td class="px-3 py-2">{{ item.issuanceRemark }}</td>
           <td class="px-3 py-2">
-            Door Panel - Replace – 1954x943x2.0 mm (For 8'6" containers)
+            <input type="number" [(ngModel)]="item.issuanceQty" [min]="0" [max]="item.reservedQty"
+              [readonly]="!item.isEditable" (ngModelChange)="validateValue(item)" class="w-16 border rounded px-1 py-0.5" />
           </td>
-          <td class="px-3 py-2">DRYDOO RRH 8'6 MRP</td>
-          <td class="px-3 py-2">DRYDOO RRH 8'6 MRP</td>
-          <td class="px-3 py-2">No</td>
-          <td class="px-3 py-2">4</td>
-          <td class="px-3 py-2">0</td>
-          <td class="px-3 py-2">0</td>
-          <td class="px-3 py-2">0</td>
-          <td class="px-3 py-2 whitespace-nowrap">Lorem ipsum</td>
+          <td class="px-3 py-2">{{ item.consumedQty }}</td>
+          <td class="px-3 py-2 whitespace-nowrap">
+            <textarea class="w-full border rounded px-2 py-1 text-sm" rows="1" [readonly]="!item.isEditable" [(ngModel)]="item.remark">
+                      </textarea>     </td>
           <td class="px-3 py-2 text-center">
-            <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue"></nz-icon>
+            <button (click)="toggleEdit(item)" class="p-1 bg-transparent border-none cursor-pointer">
+              <nz-icon [nzType]="item.isEditable ? 'check' : 'edit'" nzTheme="outline" class="text-text-blue"></nz-icon>
+            </button>
           </td>
         </tr>
       </tbody>
-
-      <!-- Totals Row -->
-      <tfoot>
-        <tr class="bg-purple-50 text-400 text-right">
-          <td colspan="6"></td>
-          <!-- Skip first 6 columns -->
-          <td class="px-3 py-2">Total</td>
-          <!-- Issuance Remark col -->
-          <td class="px-3 py-2">0</td>
-          <!-- Issuance Qty col -->
-          <td class="px-3 py-2">0</td>
-          <!-- Consumed Qty col -->
-          <td colspan="2"></td>
-          <!-- Remaining columns -->
-        </tr>
-      </tfoot>
-    </table>
+      </table>
   <!-- </ng-container> -->
 
   <div class="p-4 grid md:grid-cols-4 gap-2">

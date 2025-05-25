@@ -55,4 +55,33 @@ export class WorkJobOrderService {
       }
     );
   }
+
+  updatejoborder(joborderBody: any): Observable<any> {
+    const headers = new HttpHeaders({
+      "Content-Type": "application/json",
+      SiteID: "4",
+    });
+    debugger;
+    return this.baseApiService.posts(
+      API_URLS.WORKJOBORDER.UPDATE_JOBORDER,
+      joborderBody,
+      { headers }
+    );
+  }
+
+  deleteWorkOrder(EstiamteID: number, SiteID: number): Observable<any> {
+    return this.baseApiService.deleteWithHeaders(
+      API_URLS.WORKJOBORDER.DELETE_WORKORDER,
+      { SiteID: SiteID.toString(), EstimateID: EstiamteID.toString() }
+    );
+  }
+
+  deleteJobOrder(data: any): Observable<any> {
+    return this.baseApiService.deleteWithBody(
+      API_URLS.WORKJOBORDER.DELETE_JOBORDER,
+      undefined,
+      undefined,
+      data
+    );
+  }
 }

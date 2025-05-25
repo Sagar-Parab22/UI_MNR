@@ -6,6 +6,12 @@ import { JobOrderListComponent } from "./job-order/job-order-list/job-order-list
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { JobOrderService } from "./services/shared_data.service";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
+import { WorkJobOrderService } from "../../services/wojo.service";
+import { from } from "rxjs/internal/observable/from";
+import { mergeMap } from "rxjs/internal/operators/mergeMap";
+import { tap } from "rxjs/internal/operators/tap";
+import { catchError } from "rxjs/internal/operators/catchError";
+import { take } from "rxjs/internal/operators/take";
 
 @Component({
   selector: "app-wojo-orders",
@@ -34,16 +40,43 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.updateJobOrderFlag = event;
   }
 
-  constructor(private sharedData: JobOrderService, public inject: Injector) {
+  constructor(
+    private sharedData: JobOrderService,
+    public inject: Injector,
+    private service: WorkJobOrderService
+  ) {
     super(inject);
   }
 
   updateJobOrder() {
-    debugger;
-    this.sharedData.data$.subscribe({
+    this.sharedData.data$.pipe(take(1)).subscribe({
       next: (value) => {
         this.jobOrderData = value;
-        console.log("Received shared data:", value);
+
+        if (Array.isArray(this.jobOrderData) && this.jobOrderData.length < 0)
+          return;
+        const dt = this.jobOrderData.map(({ index, ...rest }: any) => rest);
+
+        const data = {
+          GeoId: 4,
+          EstimateID: 59,
+          StaffId: dt?.AssignedTo,
+          Json_Values: dt,
+          CrtBy: 4,
+        };
+        this.service.updatejoborder(data).subscribe({
+          next: (res) => {
+            debugger;
+          },
+          error: (error) => {
+            this.logger?.error(
+              "Error Occured",
+              error,
+              this.constructor.name,
+              "updateJobOrder"
+            );
+          },
+        });
       },
       error: (error) => {
         this.logger?.error(
@@ -52,6 +85,59 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
           this.constructor.name,
           "updateJobOrder"
         );
+      },
+    });
+  }
+
+  deleteWorkOrder() {
+    const EstiamteID = 59;
+    const SiteID = 4;
+    this.service.deleteWorkOrder(EstiamteID, SiteID).subscribe({
+      next: (res) => {
+        debugger;
+      },
+      error: (error) => {
+        this.logger?.error(
+          "Error Occured",
+          error,
+          this.constructor.name,
+          "deleteWorkOrder"
+        );
+      },
+    });
+  }
+
+  deleteJobOrder(): void {
+    this.sharedData.data$.subscribe({
+      next: (value) => {
+        this.jobOrderData = value;
+
+        if (Array.isArray(this.jobOrderData) && this.jobOrderData.length < 0)
+          return;
+
+        from(value)
+          .pipe(
+            mergeMap(({ index, ...jobOrder }) => {
+              const data = {
+                EstimateId: 59,
+                JONo: jobOrder?.JobNo,
+                EstimateDtlID: jobOrder?.EstimateDtlId,
+                StaffId: jobOrder?.AssignedTo,
+              };
+              debugger;
+              return this.service.deleteJobOrder(data).pipe(
+                tap((res) => console.log("Updated:", res)),
+                catchError((err) => {
+                  debugger;
+                  // console.error("Error updating job order:", err);
+                  return [];
+                })
+              );
+            }, 2)
+          )
+          .subscribe({
+            // complete: () => console.log("All updates complete"),
+          });
       },
     });
   }

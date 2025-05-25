@@ -49,6 +49,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
   JobOrderForm!: FormGroup;
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
+  private check: boolean = false;
   @Input() data: any;
 
   constructor(
@@ -73,6 +74,11 @@ export class JobOrderComponent extends LoggerHolderMixin(
   }
 
   ngOnInit(): void {
+    this.getJobOrderData();
+    this.getForeManData();
+  }
+
+  private getJobOrderData() {
     this.orderService
       .getJobOrder(this.estimateID, this.siteID)
       .pipe(takeUntil(this.destroy$))
@@ -97,17 +103,17 @@ export class JobOrderComponent extends LoggerHolderMixin(
           );
         },
       });
-
-    this.getForeManData();
   }
 
   onForemanChange(event: Event) {
     const selectElement = event.target as HTMLSelectElement;
     this.selectedForemanId = selectElement.value;
+    if (this.check) this.setData();
   }
 
   onTextareaInput(event: Event) {
     this.remark = (event.target as HTMLTextAreaElement).value;
+    if (this.check) this.setData();
   }
 
   getForeManData(): void {
@@ -129,22 +135,12 @@ export class JobOrderComponent extends LoggerHolderMixin(
       });
   }
 
-  updateDataFromParent(isChecked: boolean) {
-    if (isChecked) {
-      this.sharedData.addIndex(this.index);
-      this.setData();
-    } else {
-      this.sharedData.removeIndex(this.index);
-      this.sharedData.removeDataByIndex(this.index);
-    }
-  }
-
   setData() {
     const data = {
       index: this.index,
       EstimateDtlId: this.jobOrderData?.EstimateDetailId,
-      JobOrder: this.jobOrderData?.JobOrder,
-      AssignedTo: Number(this.selectedForemanId),
+      JobNo: this.jobOrderData?.JobOrder,
+      AssignedTo: this.selectedForemanId,
       Remark: this.remark,
     };
     this.sharedData.setData(data);
@@ -152,7 +148,9 @@ export class JobOrderComponent extends LoggerHolderMixin(
 
   onCheckboxChange(event: any) {
     const isChecked = (event.target as HTMLInputElement).checked;
+    this.check = isChecked;
     if (isChecked) this.setData();
+    else this.sharedData.removeDataByIndex(this.index);
   }
 
   ngOnDestroy(): void {

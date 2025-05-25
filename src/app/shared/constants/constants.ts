@@ -237,5 +237,8 @@ export const API_URLS = {
     GET_WORKORDERDATA: "ApprovePendingEstimateWO/GetPendingWorkOrderDetails",
     GET_JOBORDERDATA: "ApprovePendingEstimateWO/GetPendingJobOrderDetails",
     GET_STAFFDETAILS: "ApprovePendingEstimateWO/GetStaffDetails",
+    UPDATE_JOBORDER: "ApprovePendingEstimateWO/AssignJobOrderToStaff",
+    DELETE_JOBORDER: "PendingJobOrderCompletion/DeleteJobOrder",
+    DELETE_WORKORDER: "ApprovePendingEstimateWO/DeleteWorkOrderOrEstimate",
   },
 };

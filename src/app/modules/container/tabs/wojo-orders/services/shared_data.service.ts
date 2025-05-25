@@ -9,25 +9,25 @@ export class JobOrderService {
   data$ = this.data.asObservable();
 
   setData(data: any) {
-    this.data.next(data);
-  }
+    debugger;
+    const currentData = this.data.getValue();
+    const existingIndex = currentData.findIndex(
+      (item) => item.index === data.index
+    );
 
-  addIndex(index: number) {
-    const current = this.data.value;
-    if (!current.includes(index)) {
-      this.data.next([...current, index]);
+    if (existingIndex !== -1) {
+      currentData[existingIndex] = data;
+    } else {
+      currentData.push(data);
     }
-  }
 
-  removeIndex(index: number) {
-    const current = this.data.value.filter((i) => i !== index);
-    this.data.next(current);
+    this.data.next([...currentData]);
   }
 
   removeDataByIndex(indexToRemove: number) {
     const currentData = this.data.getValue();
     const filteredData = currentData.filter(
-      (item) => item.index !== indexToRemove
+      (item) => +item.index !== +indexToRemove
     );
     this.data.next(filteredData);
   }

@@ -1,7 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, Injector, OnDestroy, OnInit } from "@angular/core";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
-import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from "@angular/forms";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { Subject } from "rxjs/internal/Subject";
 import { takeUntil } from "rxjs";
@@ -11,7 +16,7 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 @Component({
   selector: "app-work-order",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NzIconModule],
+  imports: [CommonModule, ReactiveFormsModule, NzIconModule, FormsModule],
   templateUrl: "./work-order.component.html",
   styleUrl: "./work-order.component.css",
 })
@@ -29,6 +34,50 @@ export class WorkOrderComponent
   workOrder: EstimateDetailDTO;
   foremanData: any[] = [];
   siteID: number = 4;
+  yourValue = 0;
+  maxValue = 10;
+
+  tableData = [
+    {
+      mode: "Manual",
+      modeCodeDesc: "Manual - Description A",
+      partCode: "PC001",
+      partDesc: "Part One Description",
+      refrigerant: true,
+      reservedQty: 10,
+      issuanceRemark: "Urgent",
+      issuanceQty: 8,
+      consumedQty: 7,
+      remark: "Check quality",
+      isEditable: false,
+    },
+    {
+      mode: "Auto",
+      modeCodeDesc: "Auto - Description B",
+      partCode: "PC002",
+      partDesc: "Part Two Description",
+      refrigerant: false,
+      reservedQty: 5,
+      issuanceRemark: "Normal",
+      issuanceQty: 5,
+      consumedQty: 5,
+      remark: "",
+      isEditable: false,
+    },
+    {
+      mode: "Semi-Auto",
+      modeCodeDesc: "Semi-Auto - Description C",
+      partCode: "PC003",
+      partDesc: "Part Three Description",
+      refrigerant: true,
+      reservedQty: 15,
+      issuanceRemark: "High priority",
+      issuanceQty: 14,
+      consumedQty: 13,
+      remark: "Handle with care",
+      isEditable: false,
+    },
+  ];
 
   constructor(
     public inject: Injector,
@@ -112,6 +161,19 @@ export class WorkOrderComponent
           );
         },
       });
+  }
+
+  validateValue(item: any) {
+    if (item.issuanceQty > item.reservedQty) {
+      item.issuanceQty = item.reservedQty;
+    }
+    if (item.issuanceQty < 0) {
+      item.issuanceQty = 0;
+    }
+  }
+
+  toggleEdit(item: any) {
+    item.isEditable = !item.isEditable;
   }
 
   ngOnDestroy(): void {

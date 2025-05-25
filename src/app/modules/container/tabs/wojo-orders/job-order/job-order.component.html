@@ -10,7 +10,7 @@
           Job Order ID - <span>{{ jobOrderData.JobOrder }}</span>
         </p>
         <p class="text-400">
-          Updated on & by - {{ jobOrder.updatedOn }}, {{ jobOrder.updatedBy }}
+          Updated on & by - {{ jobOrder.updatedOn }}, {{ "John Doe" }}
         </p>
       </div>
       <!-- <p class="text-700-title font-bold">|</p>
@@ -22,10 +22,10 @@
     <!-- Right buttons + work order container -->
     <div class="flex flex-col items-end">
       <div class="flex items-center gap-2">
-        <button class="p-1 mb-2">
+        <!-- <button class="p-1 mb-2">
           <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
         </button>
-        <p class="font-bold">|</p>
+        <p class="font-bold">|</p> -->
         <button class="p-1 mb-2" (click)="jobOrder.show = !jobOrder.show">
           <nz-icon [nzType]="jobOrder.show ? 'up-circle' : 'down-circle'" nzTheme="fill"></nz-icon>
         </button>
@@ -41,7 +41,9 @@
   <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-6 gap-x-8">
     <div>
       <p class="text-400">Assigned On</p>
-      <p class="text-700">{{JobOrderForm.get("AssignedTo")?.value}}</p>
+      <p class="text-700"> John Doe </p>
+
+      <!-- <p class="text-700">  {{JobOrderForm.get("AssignedTo")?.value}}</p> -->
     </div>
     <div>
       <p class="text-400">Mode + Code</p>
