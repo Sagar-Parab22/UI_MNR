@@ -10,9 +10,8 @@ import {
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { Subject } from "rxjs/internal/Subject";
 import { takeUntil } from "rxjs";
-import { EstimateDetailDTO } from "../models/model.interface";
+import { Estimate, RepairItem } from "../models/model.interface";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { IndexDbServiceService } from "../../damage-estimation/damage-reporting/service/index-db-service.service";
 
 @Component({
   selector: "app-work-order",
@@ -32,99 +31,60 @@ export class WorkOrderComponent
   WorkOrderForm!: FormGroup;
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
-  workOrder: EstimateDetailDTO;
+  workOrder: Estimate;
   foremanData: any[] = [];
   siteID: number = 4;
   yourValue = 0;
   maxValue = 10;
-
-  tableData = [
-    {
-      mode: "Manual",
-      modeCodeDesc: "Manual - Description A",
-      partCode: "PC001",
-      partDesc: "Part One Description",
-      refrigerant: true,
-      reservedQty: 10,
-      issuanceRemark: "Urgent",
-      issuanceQty: 8,
-      consumedQty: 7,
-      remark: "Check quality",
-      isEditable: false,
-    },
-    {
-      mode: "Auto",
-      modeCodeDesc: "Auto - Description B",
-      partCode: "PC002",
-      partDesc: "Part Two Description",
-      refrigerant: false,
-      reservedQty: 5,
-      issuanceRemark: "Normal",
-      issuanceQty: 5,
-      consumedQty: 5,
-      remark: "",
-      isEditable: false,
-    },
-    {
-      mode: "Semi-Auto",
-      modeCodeDesc: "Semi-Auto - Description C",
-      partCode: "PC003",
-      partDesc: "Part Three Description",
-      refrigerant: true,
-      reservedQty: 15,
-      issuanceRemark: "High priority",
-      issuanceQty: 14,
-      consumedQty: 13,
-      remark: "Handle with care",
-      isEditable: false,
-    },
-  ];
+  repairItem: RepairItem[] = [];
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService,
-    private IDB: IndexDbServiceService
+    private orderService: WorkJobOrderService
   ) {
     super(inject);
     this.WorkOrderForm = this.fb.group({
-      ACEPNo: ["-"],
-      ApprovedBy: ["-"],
-      ApprovedTime: ["-"],
-      CSCPlateNo: ["-"],
-      Code: ["-"],
-      ContMfgYear: ["-"],
+      EstimateID: [null],
+      ContainerNo: [""],
+      OPR: [""],
+      ISOSzType: [""],
+      Number: [""],
+      LongName: [""],
+      EstimateStatus: [""],
+      Code: [""],
+      DIMValue: [""],
+      OperatorSizeType: [""],
+      EIRNo: [""],
+      InFlowDt: [""],
+      CSCPlateNo: [""],
+      ContMfgYear: [""],
       ContPayload: [0],
       ContTareWeight: [0],
-      ContainerNo: ["-"],
-      CrtByTokenID: [null],
-      DIMValue: ["-"],
-      EDILogCreatedDate: [null],
-      EIRNo: ["-"],
-      EstimateCompletedOn: ["-"],
-      EstimateCreatedDate: ["-"],
-      EstimateID: [0],
-      EstimateSendBy: ["-"],
-      EstimateStatus: ["-"],
-      ISOSzType: ["-"],
-      InFlowDt: ["-"],
+      ACEPNo: [""],
+      RepairStaffName: [""],
+      EstimateCompletedOn: [""], // Adapted key without space
+      EstimateSendBy: [""],
+      SentOn: [""],
       LineLabourCharge: [0],
       LineMaterialCharge: [0],
-      LongName: [null],
-      Number: ["-"],
-      OPR: ["-"],
-      OperatorSizeType: ["-"],
       PartyLabourCharge: [0],
       PartyMaterialCharge: [0],
-      RepairStaffName: ["-"],
-      SentOn: ["-"],
       TotalCharges: [0],
+      ApprovedBy: [""],
+      ApprovedTime: [""],
+      CrtByTokenID: [null],
+      EstimateCreatedDate: [""],
+      EDILogCreatedDate: [""],
+      Name: [""],
+      OperatorId: [null],
+      ISOSizeTypeId: [null],
+      ModeCodeDescription: [""],
     });
   }
 
   ngOnInit(): void {
     this.getWorkOrderData();
     this.getForeManData();
-    this.getRepairSetItemDetai();
   }
 
   private getWorkOrderData() {
@@ -135,9 +95,11 @@ export class WorkOrderComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
+          debugger;
           if (Array.isArray(data) && data.length > 0) {
             this.workOrder = data[0];
             this.workOrder && this.WorkOrderForm.patchValue(this.workOrder);
+            this.getRepairSetItemDetail();
           }
         },
         error: (error) => {
@@ -151,10 +113,36 @@ export class WorkOrderComponent
       });
   }
 
-  async getRepairSetItemDetai() {
-    var data = await this.IDB.getData("T_Container", "MNRKey");
-    console.log(data);
-    debugger;
+  getRepairSetItemDetail() {
+    const data = {
+      siteID: this.siteID,
+      RepairModeCode: this.workOrder?.ModeCodeDescription,
+      ISOSizeTypeId: this.workOrder?.ISOSizeTypeId,
+      OperatorId: this.workOrder?.OperatorId,
+      EstimateId: this.WorkOrderForm.get("EstimateID")?.value,
+    };
+    this.orderService
+      .getRepairSetItemDetails(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+          this.repairItem = data
+            .filter((item: any) => item.PartCode !== null)
+            .map((item: any) => ({
+              ...item,
+              IsEditable: false,
+            }));
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "getRepairSetItemDetail"
+          );
+        },
+      });
   }
 
   getForeManData(): void {
@@ -186,7 +174,7 @@ export class WorkOrderComponent
   }
 
   toggleEdit(item: any) {
-    item.isEditable = !item.isEditable;
+    item.IsEditable = !item.IsEditable;
   }
 
   ngOnDestroy(): void {

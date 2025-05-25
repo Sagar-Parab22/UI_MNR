@@ -3,13 +3,13 @@
 <div class="border-b border-border-grey pb-2 mb-4">
   <hr class="p-2" />
   <h2 class="text-700-title">
-    Work Order ID - <span>{{WorkOrderForm.get("")?.value}}</span>
+    Work Order ID - <span>{{WorkOrderForm.get("Number")?.value}}</span>
     <!-- <span class="px-3"> | </span>
     <span class="text-orange-600 px-3" *ngIf="true">Pending</span>
     <span class="text-green-600 px-3" *ngIf="true">RSC2/Harsh</span>
     <span class="text-green-600 px-3" *ngIf="true">Re-Assigned</span> -->
   </h2>
-  <p class="text-400">Updated on & by - {{WorkOrderForm.get("ApprovedTime")?.value}}, User ID - John Doe</p>
+  <p class="text-400">Updated on - {{WorkOrderForm.get("ApprovedTime")?.value}}, User ID - John Doe</p>
 </div>
 
 <!-- Work Order Info Grid -->
@@ -65,7 +65,6 @@
           <th class="px-3 py-2 border-r border-white">Part Description</th>
           <th class="px-3 py-2 border-r border-white">Refrigerant?</th>
           <th class="px-3 py-2 border-r border-white">Reserved Qty</th>
-          <th class="px-3 py-2 border-r border-white">Issuance Remark</th>
           <th class="px-3 py-2 border-r border-white">Issuance Qty</th>
           <th class="px-3 py-2 border-r border-white">Consumed Qty</th>
           <th class="px-3 py-2 border-r border-white">Remark</th>
@@ -73,25 +72,24 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of tableData; let i = index" class="border-b border-border-grey text-400">
-          <td class="px-3 py-2 whitespace-nowrap">{{ item.mode }}</td>
-          <td class="px-3 py-2">{{ item.modeCodeDesc }}</td>
-          <td class="px-3 py-2">{{ item.partCode }}</td>
-          <td class="px-3 py-2">{{ item.partDesc }}</td>
-          <td class="px-3 py-2">{{ item.refrigerant }}</td>
-          <td class="px-3 py-2">{{ item.reservedQty }}</td>
-          <td class="px-3 py-2">{{ item.issuanceRemark }}</td>
+        <tr *ngFor="let item of repairItem; let i = index" class="border-b border-border-grey text-400">
+          <td class="px-3 py-2 whitespace-nowrap">{{ item.ModeCode }}</td>
+          <td class="px-3 py-2">{{ item.RepairSetItem }}</td>
+          <td class="px-3 py-2">{{ item.PartCode }}</td>
+          <td class="px-3 py-2">{{ item.Description }}</td>
+          <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
+          <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
           <td class="px-3 py-2">
-            <input type="number" [(ngModel)]="item.issuanceQty" [min]="0" [max]="item.reservedQty"
-              [readonly]="!item.isEditable" (ngModelChange)="validateValue(item)" class="w-16 border rounded px-1 py-0.5" />
-          </td>
-          <td class="px-3 py-2">{{ item.consumedQty }}</td>
+            <input type="number" [(ngModel)]="item.IsRefrigerant" 
+              [readonly]="!item.IsEditable" (ngModelChange)="validateValue(item)" class="w-16 border rounded px-1 py-0.5" />
+          </td> 
+          <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
           <td class="px-3 py-2 whitespace-nowrap">
-            <textarea class="w-full border rounded px-2 py-1 text-sm" rows="1" [readonly]="!item.isEditable" [(ngModel)]="item.remark">
+            <textarea class="w-full border rounded px-2 py-1 text-sm" rows="1" [readonly]="!item.IsEditable" [(ngModel)]="item.IsRefrigerant">
                       </textarea>     </td>
           <td class="px-3 py-2 text-center">
             <button (click)="toggleEdit(item)" class="p-1 bg-transparent border-none cursor-pointer">
-              <nz-icon [nzType]="item.isEditable ? 'check' : 'edit'" nzTheme="outline" class="text-text-blue"></nz-icon>
+              <nz-icon [nzType]="item.IsEditable ? 'check' : 'edit'" nzTheme="outline" class="text-text-blue"></nz-icon>
             </button>
           </td>
         </tr>
@@ -110,10 +108,10 @@
         </option>
       </select>
     </div>
-    <div>
+    <!-- <div>
       <p class="text-400">Remarks (if any)</p>
       <textarea rows="3" class="w-full border border-border-grey rounded px-3 py-1 text-400"></textarea>
-    </div>
+    </div> -->
     </div>
 </div>
 </form>

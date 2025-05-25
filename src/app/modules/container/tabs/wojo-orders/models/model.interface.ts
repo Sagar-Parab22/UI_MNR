@@ -65,3 +65,64 @@ export interface ForemanData {
   Id: number;
   FullName: string;
 }
+
+export interface Estimate {
+  EstimateID: number;
+  ContainerNo: string;
+  OPR: string;
+  ISOSzType: string;
+  Number: string;
+  LongName: string | null;
+  EstimateStatus: string;
+  Code: string;
+  DIMValue: string;
+  OperatorSizeType: string;
+  EIRNo: string;
+  InFlowDt: string;
+  CSCPlateNo: string;
+  ContMfgYear: string;
+  ContPayload: number;
+  ContTareWeight: number;
+  ACEPNo: string;
+  RepairStaffName: string;
+  EstimateCompletedOn: string;
+  EstimateSendBy: string;
+  SentOn: string;
+  LineLabourCharge: number;
+  LineMaterialCharge: number;
+  PartyLabourCharge: number;
+  PartyMaterialCharge: number;
+  TotalCharges: number;
+  ApprovedBy: string;
+  ApprovedTime: string;
+  CrtByTokenID: number;
+  EstimateCreatedDate: string;
+  EDILogCreatedDate: string | null;
+  Name: string | null;
+  OperatorId: number;
+  ISOSizeTypeId: number;
+  ModeCodeDescription: string;
+}
+
+export interface RepairItem {
+  Description: string;
+  GeoId: number;
+  ISoSizeTypeId: string;
+  Id: number;
+  IsRefrigerant: string;
+  LabourRate: number;
+  LovId: string;
+  ManHours: number;
+  MaterialRate: number;
+  MaxQty: number;
+  ModeCode: string;
+  OperatorId: string;
+  PartCode: string | null;
+  PartId: number | null;
+  PartNo: string;
+  PartPrice: number;
+  PartQty: number | null;
+  RepairSetId: number;
+  RepairSetItem: string;
+  IsEditable: boolean;
+}

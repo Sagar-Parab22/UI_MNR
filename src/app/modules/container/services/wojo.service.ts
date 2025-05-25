@@ -84,4 +84,20 @@ export class WorkJobOrderService {
       data
     );
   }
+
+  getRepairSetItemDetails(data: any): Observable<any> {
+    const headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = data.siteID.toString();
+    headersObj["EstimateId"] = data.EstimateId.toString();
+    headersObj["RepairModeCode"] = data.RepairModeCode.toString();
+    headersObj["MFgId"] = "0";
+    headersObj["ISOSizeTypeId"] = data.ISOSizeTypeId.toString();
+    headersObj["OperatorId"] = data.OperatorId.toString();
+    debugger;
+
+    return this.baseApiService.getWithHeaders(
+      API_URLS.ESTIMATION_CREATION.REPAIR_SET_ITEM_DETAILS,
+      headersObj
+    );
+  }
 }
