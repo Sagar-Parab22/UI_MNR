@@ -75,4 +75,10 @@ export class DamageReportingService {
     return this.http.post(API_URLS.EST_CREATE.ADD_ESTIMATION, payload);
   }
 
+  getRepairSetItemDetails(headersObj : {[key : string] :string}): Observable<any> {
+    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.REPAIR_SET_ITEM_DETAILS,headersObj);
+  }
+
+  
+
 }

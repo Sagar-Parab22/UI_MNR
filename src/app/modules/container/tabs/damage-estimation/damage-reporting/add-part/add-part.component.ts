@@ -128,8 +128,6 @@ export class AddPartComponent
   }
 
 
-  // new code ////
-
 
   getSharedData() {
     this.partCodeSharedService.sharedData$
@@ -216,6 +214,7 @@ export class AddPartComponent
   }
 
   GetMaxQty(selectedItem: any) {
+    debugger
     this.isLoading = true;
     this.errorMessage = '';
     const partDtlId: number = selectedItem?.partId;
