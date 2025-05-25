@@ -6,6 +6,7 @@ import { ApprovalService } from "../../services/approval.service";
 import { Estimate, EstimateHeaderDto } from "./models/models.interface";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-approve-estimation",
@@ -36,7 +37,8 @@ export class ApproveEstimationComponent
 
   constructor(
     public inject: Injector,
-    private approvalService: ApprovalService
+    private approvalService: ApprovalService,
+    private router : Router
   ) {
     super(inject);
 
@@ -135,7 +137,9 @@ export class ApproveEstimationComponent
     });
   }
 
-  emailApprove() {}
+  emailApprove() {
+    this.router.navigate(["container/email-approve"])
+    }
 
   reEstimate() {
     const estiamteDto: EstimateHeaderDto = {

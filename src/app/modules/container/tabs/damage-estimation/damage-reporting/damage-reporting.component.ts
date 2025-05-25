@@ -15,22 +15,14 @@ import {
   ResponsibleType,
   SharedDataType,
   UOMType,
-  ContainerTypeData,
+  ContainerTypeData
 } from "./damage-reporting.interface";
 import { DamageReportingService } from "./service/damage-reporting.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { LogClass } from "../../../../../shared/utils/logger";
-import {
-  PartCodeService,
-  SharedService,
-} from "./service/Estimation-DataShare.service";
-import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-  ReactiveFormsModule,
-} from "@angular/forms";
-import { NzIconModule } from "ng-zorro-antd/icon";
+import { PartCodeService, SharedService } from "./service/Estimation-DataShare.service";
+import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import { input } from "@angular/core";
 import { IndexDbServiceService } from "./service/index-db-service.service";
 
@@ -103,11 +95,44 @@ export interface FormSelectionData {
   locationCodeName: string;
   repairModeCodeName: string;
   repairModeCodes: string;
+  RepairSetItemId: string;
   componentCodeName: string;
+  compCode: string;
   damageTypeName: string;
+  damageTypeCode: string;
   repairTypeName: string;
+  repairTypeCode: string;
   uomName: string;
   responsibleName: string;
+  responsibleCode: string;
+  length: number;
+  width: number;
+  height: number;
+  qty: number;
+  maxQty: number;
+  partNumberName1: string;
+  partNumberName2: string;
+  partNumberName3: string;
+  partNumberName4: string;
+  partNumberName5: string;
+  materialRate: number;
+  labourHrs: number;
+  labourRate: number;
+  materialValue: number;
+  labourValue: number;
+  totalValue: number;
+}
+
+export interface Part {
+  PartUOMID: string;
+  Qty: number;
+  partNo: number;
+  partNo1: number;
+  partNo2: number;
+  partNo3: number;
+  partNo4: number;
+  partNo5: number;
+  MaxQty: number;
 }
 
 @LogClass()
@@ -121,7 +146,7 @@ export interface FormSelectionData {
     EstimationListComponent,
     ReactiveFormsModule,
     SearchableDropdownComponent,
-    NzIconModule,
+    NzIconModule
   ],
   templateUrl: "./damage-reporting.component.html",
   styleUrl: "./damage-reporting.component.css",
@@ -129,15 +154,15 @@ export interface FormSelectionData {
 export class DamageReportingComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) {}
+      constructor(public injector: Injector) { }
     }
   )
-  implements OnDestroy, OnInit
-{
+  implements OnDestroy, OnInit {
   containerData: ContainerTypeData;
-  parts: any[] = [];
+  parts: Part[] = [];
   private destroy$ = new Subject<void>();
   LocationCodeList: any[] = [];
+  estimateForm: FormGroup;
 
   RepairModeCodeList: string[];
   DamageTypeList: any[] = [];
@@ -150,19 +175,40 @@ export class DamageReportingComponent
   damageForm: FormGroup;
 
   formSelectionData: FormSelectionData = {
-    locationCodeName: "",
-    repairModeCodeName: "",
-    repairModeCodes: "",
-    componentCodeName: "",
-    damageTypeName: "",
-    repairTypeName: "",
-    uomName: "",
-    responsibleName: "",
+    locationCodeName: '',
+    repairModeCodeName: '',
+    RepairSetItemId: '',
+    repairModeCodes: '',
+    compCode: '',
+    componentCodeName: '',
+    damageTypeName: '',
+    damageTypeCode: '',
+    repairTypeCode: '',
+    repairTypeName: '',
+    responsibleCode: '',
+    uomName: '',
+    responsibleName: '',
+    length: 0,
+    width: 0,
+    height: 0,
+    qty: 0,
+    maxQty: 0,
+    partNumberName1: '',
+    partNumberName2: '',
+    partNumberName3: '',
+    partNumberName4: '',
+    partNumberName5: '',
+    materialRate: 0,
+    labourHrs: 0,
+    labourRate: 0,
+    materialValue: 0,
+    labourValue: 0,
+    totalValue: 0,
   };
 
   constructor(
     public inject: Injector,
-    private damage_reporting: DamageReportingService,
+    private damageReportingService: DamageReportingService,
     private sharedService: SharedService,
     private partCodeService: PartCodeService,
     private fb: FormBuilder,
@@ -174,16 +220,16 @@ export class DamageReportingComponent
 
   private initForm() {
     this.damageForm = this.fb.group({
-      LocationCode: ["", Validators.required],
-      RepairModeCodedesc: ["", Validators.required],
-      CompCode: ["", Validators.required],
-      RP1: ["", Validators.required],
+      LocationCode: ['', Validators.required],
+      RepairModeCodedesc: ['', Validators.required],
+      CompCode: ['', Validators.required],
+      RP1: ['', Validators.required],
       RP2: [0, [Validators.required, Validators.min(0)]],
       Qty: [0, [Validators.required, Validators.min(0)]],
       Max: [0, [Validators.required, Validators.min(0)]],
-      Responsible: [""],
-      PartNo: [""],
-      Comments: [""],
+      Responsible: [''],
+      PartNo: [''],
+      Comments: [''],
       UOMID: [0],
       Length: [0],
       Width: [0],
@@ -199,6 +245,9 @@ export class DamageReportingComponent
   }
 
   ngOnInit(): void {
+    this.estimateForm = this.fb.group({
+      PendingEstimationCompletion: this.fb.array([])
+    });
     this.loadInitialData();
     this.indexDbService.getData("T_Container", "MNRKey").then((data: any) => {
       console.log(data);
@@ -216,7 +265,17 @@ export class DamageReportingComponent
 
   addPartComponent() {
     const newIndex = this.parts.length;
-    this.parts.push({});
+    this.parts.push({
+      PartUOMID: '',
+      Qty: 0,
+      partNo: 0,
+      partNo1: 0,
+      partNo2: 0,
+      partNo3: 0,
+      partNo4: 0,
+      partNo5: 0,
+      MaxQty: 0
+    });
   }
 
   removePartComponent(index: number) {
@@ -227,7 +286,7 @@ export class DamageReportingComponent
     let siteID: number = 4;
     let LocationCode: string = "";
 
-    this.damage_reporting
+    this.damageReportingService
       .getLocationCode(siteID, LocationCode)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -248,7 +307,7 @@ export class DamageReportingComponent
   getDamageType() {
     let DamageType: string = "";
 
-    this.damage_reporting
+    this.damageReportingService
       .getDamageType(DamageType)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -269,7 +328,7 @@ export class DamageReportingComponent
   getRepairType() {
     let RepairTypeItem: string = "";
 
-    this.damage_reporting
+    this.damageReportingService
       .getRepairType(RepairTypeItem)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -290,7 +349,7 @@ export class DamageReportingComponent
   getResponsible() {
     let LovType: string = "Responsible";
 
-    this.damage_reporting
+    this.damageReportingService
       .GetResponsible(LovType)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -309,7 +368,7 @@ export class DamageReportingComponent
   }
 
   getUOM() {
-    this.damage_reporting
+    this.damageReportingService
       .GetUOM()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -342,7 +401,7 @@ export class DamageReportingComponent
     let SiteID: number = 4;
     let ComponentCode: string = "";
 
-    this.damage_reporting
+    this.damageReportingService
       .GetComponentCode(SiteID, LocationCode, ComponentCode)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -362,123 +421,228 @@ export class DamageReportingComponent
   }
 
   onPartDataReceived(data: any, index: number): void {
+    debugger
     if (data) {
       // Ensure the parts array has enough elements
       while (this.parts.length <= index) {
-        this.parts.push({});
+        this.parts.push({
+          PartUOMID: data.PartUOMID,
+          Qty: data.Qty,
+          partNo: data.partNo,
+          partNo1: data.partNo1,
+          partNo2: data.partNo2,
+          partNo3: data.partNo3,
+          partNo4: data.partNo4,
+          partNo5: data.partNo5,
+          MaxQty: data.MaxQty
+        });
       }
 
       this.parts[index] = {
         ...this.parts[index],
-        ...data,
+        ...data
       };
-      console.log("Updated parts array:", this.parts);
+      console.log('Updated parts array:', this.parts);
     }
   }
 
-  addGridData() {
-    let formData = this.formSelectionData;
-    const mainFormData = this.damageForm.value;
+  ////  Material Rate	and labour rate api ////
+  repairSetItemDetails() {
+    const headersObj : {[key : string] :string} = {};
+    headersObj["OperatorId"] = this.receivedData?.OperatorID.toString() || '';
+    headersObj["ISOSizeTypeId"] = this.containerData?.ISOSzType || '';
+    headersObj["RepairModeCode"] = this.formSelectionData.repairModeCodes || '';
+    headersObj["EstimateId"] = this.receivedData?.EstimationID.toString() || '';
+    headersObj["MFgId"] = this.containerData?.MfgId || '';
+    headersObj["SiteId"] = '4'; 
+    this.damageReportingService.getRepairSetItemDetails(headersObj)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any[]) => {
+          console.log('RepairSetItemDetails:', data);
+          if (data && data.length > 0) {
+            const firstItem = data[0];
+            this.formSelectionData.labourRate = firstItem.LabourRate || 0;
+            this.formSelectionData.materialRate = firstItem.MaterialRate || 0;
+            this.formSelectionData.labourHrs = firstItem.ManHours || 0;
 
+
+          }
+        },
+        error: (error) => {
+          console.error('Error fetching repair set item details:', error);
+        }
+      });
+  }
+
+  //// Grid Data ////
+  addGridData() {
+
+    this.repairSetItemDetails();
+
+    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+
+    // Update formSelectionData from damageForm before using it
+    this.formSelectionData = {
+      ...this.formSelectionData,
+      ...this.parts[0] || {},
+      partNumberName1: this.parts[0]?.partNo?.toString() || '',
+      partNumberName2: this.parts[0]?.partNo1?.toString() || '',
+      partNumberName3: this.parts[0]?.partNo2?.toString() || '',
+      partNumberName4: this.parts[0]?.partNo3?.toString() || '',
+      partNumberName5: this.parts[0]?.partNo4?.toString() || '',
+      qty: this.parts[0]?.Qty || 0,
+      maxQty: this.parts[0]?.MaxQty || 0,
+      uomName: this.parts[0]?.PartUOMID || '',
+
+      // labourRate: this.parts[0]?.labourRate || 0,
+      // materialRate: this.parts[0]?.materialRate || 0, 
+      // labourHrs: this.parts[0]?.labourHrs || 0,
+      // materialValue: this.parts[0]?.materialValue || 0,
+      // labourValue: this.parts[0]?.labourValue || 0,
+      // totalValue: this.parts[0]?.totalValue || 0,
+
+
+
+      length: this.damageForm.value.Length || 0,
+      height: this.damageForm.value.Height || 0,
+      width: this.damageForm.value.Width || 0,
+      // qty: this.damageForm.value.Qty || 0,
+
+    };
+    const partsData = this.parts
+      .filter(part => part && part.partNo)
+      .map(part => ({
+        partNo: String(part.partNo || ''),
+        Qty: part.Qty || 0,
+        PartUOMID: Number(part.PartUOMID) || 0
+      }));
+
+    // Ensure we have exactly 5 parts entries
+    while (partsData.length < 5) {
+      partsData.push({
+        partNo: '',
+        Qty: 0,
+        PartUOMID: 0
+      });
+    }
+
+
+    // Create a new item to push into the FormArray
+    const newItem = this.fb.group({
+      ...this.formSelectionData,
+      Height: [this.damageForm.value.Height || 0],
+      Width: [this.damageForm.value.Width || 0],
+      Length: [this.damageForm.value.Length || 0],
+      Parts: this.fb.array([])
+    });
+
+    // Push the item into the FormArray
+    pendingItems.push(newItem);
+
+    // Save or share the data (optional)
     const gridDataSave = {
-      formData,
-      // mainFormData,
+      formData: this.formSelectionData
     };
 
     this.sharedService.setGridData(gridDataSave);
   }
 
+
   Submit() {
-    debugger;
     if (this.damageForm.value) {
-      let formData = this.formSelectionData;
+      let formData = this.formSelectionData
       const mainFormData = this.damageForm.value;
 
       // Filter out empty parts and ensure we have valid data
       const partsData = this.parts
-        .filter((part) => part && part.PartNo)
-        .map((part) => ({
-          PartNo: part.PartNo || "",
-          Qty: part.PQt1 || 0,
-          PartUOMID: part.Part1UOMID || 0,
+        .filter(part => part && part.partNo)
+        .map(part => ({
+          PartNo: part.partNo || '',
+          Qty: part.Qty || 0,
+          PartUOMID: Number(part.PartUOMID) || 0
         }));
 
       // Ensure we have exactly 5 parts entries
       while (partsData.length < 5) {
         partsData.push({
-          PartNo: "",
+          PartNo: '',
           Qty: 0,
-          PartUOMID: 0,
+          PartUOMID: 0
         });
       }
 
       // Create the pending estimation object
       const pendingEstimation = {
-        EstimateId: this.receivedData?.EstimationID || 0,
-        RepairSetItemId: this.receivedData?.EstimationID || 0,
-        RepairModeCode: mainFormData?.RepairModeCodedesc || "",
-        RepairModeCodedesc: mainFormData?.RepairModeCodedesc || "",
-        LocationCode: mainFormData.LocationCode || "",
-        CompCode: mainFormData.CompCode || "",
-        RP1: mainFormData.RP1 || "",
-        RP2: mainFormData.RP2?.toString() || "",
-        Qty: mainFormData.Qty || 0,
-        Max: mainFormData.Max?.toString() || "0",
-        Responsible: mainFormData.Responsible || "",
-        Comments: mainFormData.Comments || "",
-        MaterialRate: 0,
-        LabourHrs: 0,
-        MaterialValue: 0,
-        LabourValue: 0,
-        TotalValue: 0,
-        LabourRate: 0,
+        EstimateId: Number(this.receivedData?.EstimationID) || 0,
+        RepairSetItemId: Number(this.formSelectionData?.RepairSetItemId) || 0,
+        RepairModeCode: String(this.formSelectionData?.repairModeCodes || ''),
+        RepairModeCodedesc: String(this.formSelectionData?.repairModeCodeName || ''),
+        LocationCode: String(this.formSelectionData?.locationCodeName || ''),
+        CompCode: String(this.formSelectionData?.compCode || ''),
+        RP1: String(this.formSelectionData?.damageTypeCode || ''),
+        RP2: String(this.formSelectionData?.repairTypeCode || ''),
+        Qty: Number(mainFormData.Qty) || 0,
+        Max: String(mainFormData?.Max || '0'),
+        Responsible: String(mainFormData?.Responsible || ''),
+        Comments: String(mainFormData?.Comments || ''),
+        MaterialRate: Number(this.formSelectionData?.materialRate) || 0,
+        LabourHrs: Number(this.formSelectionData?.labourHrs) || 0,
+        MaterialValue: Number(this.formSelectionData?.materialValue) || 0,
+        LabourValue: Number(this.formSelectionData?.labourValue) || 0,
+        TotalValue: Number(this.formSelectionData?.totalValue) || 0,
+        LabourRate: Number(this.formSelectionData?.labourRate) || 0,
         PartPrice: 0,
-        Length: mainFormData.Length || 0,
-        Width: mainFormData.Width || 0,
-        Height: mainFormData.Height || 0,
-        UOMID: mainFormData.UOMID || 0,
-        Parts: this.parts,
+        Length: Number(mainFormData.Length) || 0,
+        Width: Number(mainFormData.Width) || 0,
+        Height: Number(mainFormData.Height) || 0,
+        UOMID: Number(mainFormData.UOMID) || 0,
+        Parts: this.parts.map(part => ({
+          partNo: String(part.partNo || ''),
+          Qty: Number(part.Qty) || 0,
+          PartUOMID: Number(part.PartUOMID) || 0
+        }))
       };
 
       // Create the final payload
       const finalPayload = {
         GeoId: 4,
-        EstimateId: this.receivedData?.EstimationID || 0,
-        EstimateNo: this.receivedData?.EstimationNo || "",
-        EstimateDoneBy: this.containerData?.EstimateDoneBy || "4",
-        CSCPlateNo: this.containerData?.CSCPlateNo || "",
-        ManfMonthYr: this.containerData?.ManfMonthYr || "",
-        ContPayLoad: this.containerData?.ContPayLoad || 0,
-        ContTareWt: this.containerData?.ContTareWt || 0,
-        ACEPNo: this.containerData?.ACEPNo || "",
-        CompleteUpdate: "C",
-        ESTSTATUSTYPE: "A",
-        CrtBy: "admin",
-        MfgId: this.containerData?.MfgId || "",
+        EstimateId: Number(this.receivedData?.EstimationID) || 0,
+        EstimateNo: String(this.receivedData?.EstimateNo || ''),
+        EstimateDoneBy: String(this.containerData?.EstimateDoneBy || '4'),
+        CSCPlateNo: String(this.containerData?.CSCPlateNo || ''),
+        ManfMonthYr: String(this.containerData?.ContMfgYr || ''),
+        ContPayLoad: Number(this.containerData?.ContPayload) || 0,
+        ContTareWt: Number(this.containerData?.ContTareWeight) || 0,
+        ACEPNo: String(this.containerData?.ACEPNo || ''),
+        CompleteUpdate: 'C',
+        ESTSTATUSTYPE: 'A',
+        CrtBy: 'admin',
+        MfgId: String(this.containerData?.MfgId || ''),
         DMCurrencyId: 34,
         SiteID: 4,
-        MFgName: this.containerData?.MFgName || "",
-        Comments: mainFormData.Comments || "",
-        PendingEstimationCompletion: [pendingEstimation],
+        MFgName: String(this.containerData?.MfgName || ''),
+        Comments: String(this.containerData?.Comments || ''),
+        PendingEstimationCompletion: [pendingEstimation]
       };
 
-      // Share the data with the estimation list component
-      // this.sharedService.setEstimationData(finalPayload);
+      console.log('finalPayload', finalPayload);
 
       // Call the API service
-      this.damage_reporting
-        .submitEstimate(finalPayload)
+      this.damageReportingService.submitEstimate(finalPayload)
         .pipe(takeUntil(this.destroy$))
         .subscribe({
           next: (response) => {
-            console.log("Estimate submitted successfully:", response);
+            console.log('Estimate submitted successfully:', response);
           },
           error: (error) => {
-            console.error("Error submitting estimate:", error);
-          },
+            console.error('Error submitting estimate:', error);
+          }
         });
     }
   }
+
+
 
   getRepairModeCode(selectedItem: any) {
     const LocationCode = selectedItem.Name;
@@ -488,7 +652,7 @@ export class DamageReportingComponent
     let EstimateId: number = this.receivedData?.EstimationID ?? 0;
     let SiteID: number = 4;
 
-    this.damage_reporting
+    this.damageReportingService
       .GetRepairModeCode(
         OperatorCode,
         Text,
@@ -515,7 +679,9 @@ export class DamageReportingComponent
   }
 
   fillLocationCodeDependent(selectedItem: any) {
-    this.formSelectionData.locationCodeName = selectedItem.Name;
+    this.formSelectionData.locationCodeName = selectedItem.Code;
+    this.getRepairModeCode(selectedItem);
+
     if (!selectedItem) {
       this.ComponentCodeList = [];
       this.RepairModeCodeDataList = [];
@@ -527,21 +693,22 @@ export class DamageReportingComponent
       this.getSharedData();
       this.getRepairModeCode(selectedItem);
     } catch (error) {
-      this.logger?.error(
-        "Error Occurred",
-        error,
-        this.constructor.name,
-        "fillLocationCodeDependent"
-      );
+      // this.logger?.error(
+      //   "Error Occurred",
+      //   error,
+      //   this.constructor.name,
+      //   "fillLocationCodeDependent"
+      // );
       this.ComponentCodeList = [];
       this.RepairModeCodeDataList = [];
     }
   }
 
   SetOnReapirModeCodeChange(selectedItem: any) {
+    debugger
+    this.formSelectionData.RepairSetItemId = selectedItem.Id;
     this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
-    this.formSelectionData.repairModeCodeName =
-      selectedItem.ModeCodeDescription;
+    this.formSelectionData.repairModeCodeName = selectedItem.Description;
 
     if (!selectedItem) {
       return;
@@ -577,14 +744,17 @@ export class DamageReportingComponent
 
   fillComponentCodeDependent(selectedItem: any) {
     this.formSelectionData.componentCodeName = selectedItem.Name;
+    this.formSelectionData.compCode = selectedItem.Code;
   }
 
   fillDamageTypeDependent(selectedItem: any) {
     this.formSelectionData.damageTypeName = selectedItem.LongName;
+    this.formSelectionData.damageTypeCode = selectedItem.Code;
   }
 
   fillRepairTypeDependent(selectedItem: any) {
     this.formSelectionData.repairTypeName = selectedItem.LongName;
+    this.formSelectionData.repairTypeCode = selectedItem.Code;
   }
 
   fillUOMDependent(selectedItem: any) {
@@ -593,6 +763,7 @@ export class DamageReportingComponent
 
   fillResponsibleDependent(selectedItem: any) {
     this.formSelectionData.responsibleName = selectedItem.Desc;
+    this.formSelectionData.responsibleCode = selectedItem.Code;
   }
 
   // onSubmit() {

@@ -3,16 +3,9 @@
     <!-- Header -->
     <div class="flex justify-between items-center border-b border-border-grey mb-4">
       <h2 class="text-700-title">{{operationType}} Repair Material Code & Cost</h2>
-      <button 
-        type="button"
-        (click)="toggleForm()" 
-        class="p-2 rounded hover:bg-gray-200" 
-        [attr.aria-expanded]="isPanelOpen"
-        [attr.aria-label]="isPanelOpen ? 'Collapse form' : 'Expand form'">
-        <nz-icon 
-          [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'" 
-          nzTheme="outline"
-          class="up-down-circle">
+      <button type="button" (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200"
+        [attr.aria-expanded]="isPanelOpen" [attr.aria-label]="isPanelOpen ? 'Collapse form' : 'Expand form'">
+        <nz-icon [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle">
         </nz-icon>
       </button>
     </div>
@@ -21,8 +14,7 @@
     <div [ngClass]="{
         'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
         'max-h-[500px] opacity-100 overflow-visible': isPanelOpen
-      }" 
-      class="transition-all duration-500 ease-in-out px-4">
+      }" class="transition-all duration-500 ease-in-out px-4">
       <div *ngIf="isPanelOpen">
         <!-- Form Grid -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -31,21 +23,11 @@
             <label for="code" class="block text-400">
               Repair Material Code <span class="text-text-red" aria-hidden="true">*</span>
             </label>
-            <input 
-              id="code"
-              type="text" 
-              maxlength="3" 
-              class="textbox-180 text-400" 
-              (keyup)="checkCode($event)"
-              formControlName="Code" 
-              [readonly]="operationType === 'Edit'"
+            <input id="code" type="text" maxlength="3" class="textbox-180 text-400" (keyup)="checkCode($event)"
+              formControlName="Code" [readonly]="operationType === 'Edit'"
               [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
-              [attr.aria-invalid]="repairForm.get('Code')?.invalid"
-              [attr.aria-describedby]="'code-error'"
-            />
-            <div 
-              id="code-error"
-              *ngIf="repairForm.get('Code')?.errors && repairForm.get('Code')?.touched"
+              [attr.aria-invalid]="repairForm.get('Code')?.invalid" [attr.aria-describedby]="'code-error'" />
+            <div id="code-error" *ngIf="repairForm.get('Code')?.errors && repairForm.get('Code')?.touched"
               class="text-red-500 text-sm mt-1">
               <span *ngIf="repairForm.get('Code')?.errors?.['required']">Code is required</span>
               <span *ngIf="repairForm.get('Code')?.errors?.['maxlength']">Code cannot exceed 3 characters</span>
@@ -57,19 +39,10 @@
             <label for="name" class="block text-400">
               Repair Material Name <span class="text-text-red" aria-hidden="true">*</span>
             </label>
-            <input 
-              id="name"
-              type="text" 
-              class="textbox-180 text-400" 
-              formControlName="Name" 
-              [readonly]="operationType === 'Edit'"
-              [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
-              [attr.aria-invalid]="repairForm.get('Name')?.invalid"
-              [attr.aria-describedby]="'name-error'"
-            />
-            <div 
-              id="name-error"
-              *ngIf="repairForm.get('Name')?.invalid && repairForm.get('Name')?.touched"
+            <input id="name" type="text" class="textbox-180 text-400" formControlName="Name"
+              [readonly]="operationType === 'Edit'" [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
+              [attr.aria-invalid]="repairForm.get('Name')?.invalid" [attr.aria-describedby]="'name-error'" />
+            <div id="name-error" *ngIf="repairForm.get('Name')?.invalid && repairForm.get('Name')?.touched"
               class="text-red-500 text-sm">
               Name is required
             </div>
@@ -80,19 +53,14 @@
             <label for="currency" class="block text-400">
               Repair Material Currency <span class="text-text-red" aria-hidden="true">*</span>
             </label>
-            <select 
-              id="currency"
-              formControlName="CurrencyID" 
-              class="textbox-180 text-400"
-              [attr.aria-invalid]="repairForm.get('CurrencyID')?.invalid"
-              [attr.aria-describedby]="'currency-error'">
+            <select id="currency" formControlName="CurrencyID" class="textbox-180 text-400"
+              [attr.aria-invalid]="repairForm.get('CurrencyID')?.invalid" [attr.aria-describedby]="'currency-error'">
               <option value="">-- Select Currency --</option>
               <option *ngFor="let currency of masterService.activeCurrencies" [value]="currency.ID">
                 {{ currency.Name }}
               </option>
             </select>
-            <div 
-              id="currency-error"
+            <div id="currency-error"
               *ngIf="repairForm.get('CurrencyID')?.invalid && repairForm.get('CurrencyID')?.touched"
               class="text-red-500 text-sm">
               Currency is required
@@ -104,17 +72,9 @@
             <label for="amount" class="block text-400">
               Repair Material Cost/Amount <span class="text-text-red" aria-hidden="true">*</span>
             </label>
-            <input 
-              id="amount"
-              type="number" 
-              class="textbox-180 text-400" 
-              formControlName="Amount"
-              [attr.aria-invalid]="repairForm.get('Amount')?.invalid"
-              [attr.aria-describedby]="'amount-error'"
-            />
-            <div 
-              id="amount-error"
-              *ngIf="repairForm.get('Amount')?.invalid && repairForm.get('Amount')?.touched"
+            <input id="amount" type="number" class="textbox-180 text-400" formControlName="Amount"
+              [attr.aria-invalid]="repairForm.get('Amount')?.invalid" [attr.aria-describedby]="'amount-error'" />
+            <div id="amount-error" *ngIf="repairForm.get('Amount')?.invalid && repairForm.get('Amount')?.touched"
               class="text-red-500 text-sm">
               <span *ngIf="repairForm.get('Amount')?.errors?.['required']">Cost/Amount is required</span>
               <span *ngIf="repairForm.get('Amount')?.errors?.['min']">Amount must be greater than 0</span>
@@ -142,27 +102,17 @@
 
         <!-- Action Buttons -->
         <div class="flex justify-between mt-4">
-          <button 
-            type="button" 
-            class="btn-cancel" 
-            (click)="onCancel()" 
-            *ngIf="operationType === 'Edit'">
-            Back
+          <button type="button" class="btn-cancel" (click)="onReset()">
+            Reset
           </button>
           <div class="flex gap-2">
-            <button 
-              type="button" 
-              class="btn-cancel" 
-              (click)="onReset()">
-              Clear
+            <button type="button" class="btn-cancel" (click)="onCancel()" *ngIf="operationType === 'Edit'">
+              Cancel
             </button>
-            <button
-              type="submit"
-              class="btn-add"
-              [disabled]="repairForm.invalid || isSubmitting"
+            <button type="submit" class="btn-add" [disabled]="repairForm.invalid || isSubmitting"
               [attr.aria-busy]="isSubmitting">
-              <span *ngIf="operationType === 'Add'">Add</span> 
-              <span *ngIf="operationType === 'Edit'">Save</span> 
+              <span *ngIf="operationType === 'Add'">Add</span>
+              <span *ngIf="operationType === 'Edit'">Save</span>
             </button>
           </div>
         </div>

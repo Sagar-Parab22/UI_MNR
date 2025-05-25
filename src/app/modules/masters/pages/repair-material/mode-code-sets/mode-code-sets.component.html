@@ -87,12 +87,12 @@
 
         <!-- Action Buttons -->
         <div class="flex justify-between mt-4">
-          <button type="button" class="btn-cancel" (click)="onCancel()" *ngIf="operationType=='Edit'" >
-            Back
+          <button type="button" class="btn-cancel" (click)="onReset()"  >
+            Reset
           </button>
           <div class="flex gap-2">
-          <button type="button" class="btn-cancel" (click)="onReset()" >
-            Clear
+          <button type="button" class="btn-cancel" (click)="onCancel()" *ngIf="operationType=='Edit'" >
+            Cancel
           </button>
           <button
             type="button"

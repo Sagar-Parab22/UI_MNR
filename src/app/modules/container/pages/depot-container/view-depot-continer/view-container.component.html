@@ -8,7 +8,9 @@
   <span>{{ depotContainer?.ContainerNo }}</span>
 </div>
 
-<div class="w-full border border-border-grey p-4 bg-white">
+<app-loader [loading]="loading"></app-loader>
+
+<div class="w-full border border-border-grey p-4 bg-white" *ngIf="!loading">
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >

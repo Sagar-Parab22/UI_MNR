@@ -45,7 +45,7 @@ export interface ComponentCodeType {
 export interface SharedDataType {
   OperatorID: number;
   EstimationID: number;
-  EstimationNo: string;
+  EstimateNo: string;
   EstimateDoneBy: string;
   CSCPlateNo: string;
   ManfMonthYr: string;
@@ -54,6 +54,7 @@ export interface SharedDataType {
   ACEPNo: string;
   MfgId: string;
   MFgName: string;
+  ISOSzType?: string;
 }
 
 export interface RepairItem {
@@ -91,11 +92,13 @@ export interface ContainerTypeData {
   EstimateNo?: string;
   EstimateDoneBy?: string;
   CSCPlateNo?: string;
-  ManfMonthYr?: string;
-  ContPayLoad?: number;
-  ContTareWt?: number;
+  ContMfgYr?: string;
+  ContPayload?: number;
+  ContTareWeight?: number;
   ACEPNo?: string;
   MfgId?: string;
-  MFgName?: string;
+  MfgName?: string;
+  ISOSzType?: string;
+  Comments?: string;
   [key: string]: any;
 }
