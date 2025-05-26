@@ -3,6 +3,7 @@ import { HttpClient } from "@angular/common/http";
 import { Component } from "@angular/core";
 import { BaseApiService } from "../../shared/service/base-api.service";
 import { API_URLS } from "../../shared/constants/constants";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-dashboard",
@@ -16,10 +17,20 @@ export class DashboardComponent {
   pendingForApproval: any[] = [];
   pendingJobOrderCount: any[] = [];
   completedJobOrderCount: any[] = [];
+  UniqueKey = "";
 
-  constructor(private BaseApiService: BaseApiService) {}
+  constructor(
+    private BaseApiService: BaseApiService,
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit(): void {
+    this.route.queryParams.subscribe((params) => {
+      this.UniqueKey = params["Key"];
+      history.replaceState(null, "", window.location.pathname);
+      console.log(this.UniqueKey);
+    });
+
     this.fetchDoNotRepair();
     this.fetchPendingForApproval();
     this.fetchPendingForJobOrder();
