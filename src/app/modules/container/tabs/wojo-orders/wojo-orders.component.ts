@@ -12,6 +12,7 @@ import { mergeMap } from "rxjs/internal/operators/mergeMap";
 import { tap } from "rxjs/internal/operators/tap";
 import { catchError } from "rxjs/internal/operators/catchError";
 import { take } from "rxjs/internal/operators/take";
+import { filter, of } from "rxjs";
 
 @Component({
   selector: "app-wojo-orders",
@@ -49,45 +50,50 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     super(inject);
   }
 
-  updateJobOrder() {
-    this.sharedData.data$.pipe(take(1)).subscribe({
-      next: (value) => {
-        this.jobOrderData = value;
+  updateJobOrder(): void {
+    this.sharedData.data$
+      .pipe(
+        take(1),
+        filter((value) => Array.isArray(value) && value.length > 0),
+        mergeMap((jobOrders) => {
+          const records = jobOrders.map(({ index, ...rest }: any) => rest);
 
-        if (Array.isArray(this.jobOrderData) && this.jobOrderData.length < 0)
-          return;
-        const dt = this.jobOrderData.map(({ index, ...rest }: any) => rest);
+          debugger;
+          return from(records).pipe(
+            mergeMap((job) => {
+              const data = {
+                GeoId: 4,
+                EstimateID: 59,
+                StaffId: job.AssignedTo,
+                Json_Values: [job],
+                CrtBy: 4,
+              };
 
-        const data = {
-          GeoId: 4,
-          EstimateID: 59,
-          StaffId: dt?.AssignedTo,
-          Json_Values: dt,
-          CrtBy: 4,
-        };
-        this.service.updatejoborder(data).subscribe({
-          next: (res) => {
-            debugger;
-          },
-          error: (error) => {
-            this.logger?.error(
-              "Error Occured",
-              error,
-              this.constructor.name,
-              "updateJobOrder"
-            );
-          },
-        });
-      },
-      error: (error) => {
-        this.logger?.error(
-          "Error Occured",
-          error,
-          this.constructor.name,
-          "updateJobOrder"
-        );
-      },
-    });
+              return this.service.updatejoborder(data).pipe(
+                tap((res) => {
+                  this.logger?.info(
+                    "Successfully updating job order",
+                    res,
+                    this.constructor.name
+                  );
+                }),
+                catchError((error) => {
+                  this.logger?.error(
+                    "Error updating job order",
+                    error,
+                    this.constructor.name,
+                    "updateJobOrder"
+                  );
+                  return of(null);
+                })
+              );
+            }, 2) // Process 2 updates in parallel
+          );
+        })
+      )
+      .subscribe({
+        complete: () => this.logger?.info("All job orders processed"),
+      });
   }
 
   deleteWorkOrder() {
