@@ -59,7 +59,7 @@ export class ClosureItemComponent
             this.jobOrderData = data[this.index];
             this.getPendingJobOrderCompletionList(
               this.jobOrderData.EstimateID,
-              4
+              4 // TODO
             );
           }
         },

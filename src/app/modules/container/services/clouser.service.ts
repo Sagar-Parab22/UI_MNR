@@ -3,6 +3,7 @@ import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { API_URLS } from "../../../shared/constants/constants";
 import { BaseApiService } from "../../../shared/service/base-api.service";
+import { EstimateDetailDto } from "../tabs/closure/models/model.interface";
 
 @Injectable({
   providedIn: "root",
@@ -71,5 +72,19 @@ export class ClouserService {
     return this.baseApiService.getHeaders(API_URLS.CLOUSER.TIMESHEET_LIST, {
       headers,
     });
+  }
+
+  completeJobOrder(estimateDetailDto: EstimateDetailDto): Observable<any> {
+    return this.baseApiService.post(
+      API_URLS.CLOUSER.COMPLETEJOBOREDER,
+      estimateDetailDto
+    );
+  }
+
+  deleteJobOrder(estimateDetailDto: EstimateDetailDto): Observable<any> {
+    return this.baseApiService.post(
+      API_URLS.WORKJOBORDER.DELETE_JOBORDER,
+      estimateDetailDto
+    );
   }
 }

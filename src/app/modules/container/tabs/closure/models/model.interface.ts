@@ -56,3 +56,9 @@ export interface JobOrder {
   StaffId: number;
   TotalCharges: number;
 }
+
+export interface EstimateDetailDto {
+  estimateId: number;
+  jobOrderNo: string;
+  estimateDtlID: number;
+}
