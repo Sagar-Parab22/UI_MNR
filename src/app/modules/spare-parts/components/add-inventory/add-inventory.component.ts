@@ -68,6 +68,7 @@ export class AddInventoryComponent implements OnInit {
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
+    localStorage.clear()
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
 
     this.inventoryForm = this.fb.group({
@@ -194,6 +195,12 @@ export class AddInventoryComponent implements OnInit {
   }
 
   submit() {
+    debugger
+
+    this.SparesService.getVendors().subscribe((vendors) => {
+      this.vendorForms = vendors;
+    });
+
     if (this.inventoryForm.valid) {
       const formData = this.inventoryForm.value;
   
@@ -248,8 +255,8 @@ export class AddInventoryComponent implements OnInit {
   
       request$.subscribe({
         next: (response) => {
-        localStorage.clear()
           this.router.navigate(["/spares/inventory"]);
+          localStorage.clear()
         },
         error: (error) => {
           console.error("Error saving data:", error);

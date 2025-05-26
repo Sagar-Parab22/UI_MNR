@@ -1,10 +1,10 @@
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
   <!-- Estimations -->
-  <div class="p-4 border border-border-yellow rounded-[5px]">
+  <div class="p-4 border border-border-yellow rounded-[5px] w-f">
     <h2 class="text-700-title text-[16px] mb-2">Estimations</h2>
     <div class="flex items-center justify-between">
       <!-- Left item -->
-      <div class="flex-1 flex items-center pr-4 border-r border-gray-300">
+      <div class="flex-1 flex items-center p-4 border-r border-gray-300">
         <div class="text-left text-400 text-[14px] leading-tight">
           Pending for<br />Approval
         </div>
@@ -14,7 +14,7 @@
       </div>
 
       <!-- Right item -->
-      <div class="flex-1 flex items-center pl-4">
+      <div class="flex-1 flex items-center p-4 border-r border-gray-300">
         <div class="text-left text-400 text-[14px] leading-tight">
           Rejected<br />(Do Not Repair)
         </div>
@@ -22,11 +22,29 @@
           {{ doNotRepair }}
         </div>
       </div>
+
+      <div class="flex-1 flex items-center p-4 border-r border-gray-300">
+        <div class="text-left text-400 text-[14px] leading-tight">
+          Pending<br />(Job Order Count)
+        </div>
+        <div class="ml-auto text-blue-600 text-[18px] font-semibold">
+          {{ pendingJobOrderCount }}
+        </div>
+      </div>
+
+      <div class="flex-1 flex items-center pl-4">
+        <div class="text-left text-400 text-[14px] leading-tight">
+          Completed<br />(Job Order Count)
+        </div>
+        <div class="ml-auto text-blue-600 text-[18px] font-semibold">
+          {{ completedJobOrderCount }}
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Repair Status -->
-  <div class="p-4 border border-border-yellow rounded-[5px]">
+  <!-- <div class="p-4 border border-border-yellow rounded-[5px]">
     <h2 class="text-700-title">Repair Status</h2>
     <div *ngFor="let item of repairStatus" class="flex justify-between text-sm">
       <span>{{ item.label }}</span>
@@ -34,7 +52,7 @@
     </div>
   </div>
 
-  <!-- Spare Parts Inventory -->
+  Spare Parts Inventory
   <div class="p-4 border border-border-yellow rounded-[5px]">
     <h2 class="text-700-title">Spare Parts Inventory</h2>
     <div class="flex justify-between text-sm">
@@ -44,5 +62,5 @@
     <div class="mt-2 text-right">
       <a class="text-blue-600 text-xs underline">View Spare Parts Catalogue</a>
     </div>
-  </div>
+  </div> -->
 </div>

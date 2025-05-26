@@ -14,12 +14,16 @@ import { API_URLS } from "../../shared/constants/constants";
 export class DashboardComponent {
   doNotRepair: any[] = [];
   pendingForApproval: any[] = [];
+  pendingJobOrderCount: any[] = [];
+  completedJobOrderCount: any[] = [];
 
   constructor(private BaseApiService: BaseApiService) {}
 
   ngOnInit(): void {
     this.fetchDoNotRepair();
     this.fetchPendingForApproval();
+    this.fetchPendingForJobOrder();
+    this.fetchCompletedJobOrder();
   }
 
   fetchDoNotRepair(): void {
@@ -47,6 +51,33 @@ export class DashboardComponent {
       },
     });
   }
+
+  fetchPendingForJobOrder(): void {
+    this.BaseApiService.get<any[]>(
+      API_URLS.DASHBOARD.GetEstimateForPendingJobOrder
+    ).subscribe({
+      next: (data) => {
+        this.pendingJobOrderCount = data;
+      },
+      error: (error) => {
+        console.error("Failed to fetch estimations:", error);
+      },
+    });
+  }
+
+  fetchCompletedJobOrder(): void {
+    this.BaseApiService.get<any[]>(
+      API_URLS.DASHBOARD.GetEstimateForCompletedJobOrder
+    ).subscribe({
+      next: (data) => {
+        this.completedJobOrderCount = data;
+      },
+      error: (error) => {
+        console.error("Failed to fetch estimations:", error);
+      },
+    });
+  }
+
   repairStatus = [
     { label: "Completed", count: 0, color: "text-blue-600" },
     { label: "Pending", count: 0, color: "text-red-600" },

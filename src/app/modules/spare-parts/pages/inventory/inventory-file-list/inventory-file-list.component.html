@@ -11,7 +11,7 @@
       Spare Parts Files Pending for Approval
     </a>
   </div>
-
+ 
   <!-- Filters -->
   <div class="flex flex-wrap items-center gap-4 mb-4">
     <input
@@ -20,7 +20,7 @@
       formControlName="searchTerm"
       class="textbox-150 text-400 mb-0"
     />
-
+ 
     <!-- <div class="flex items-center gap-2">
       <select
         class="textbox-150 text-400 mb-0 text-text-grey"
@@ -31,7 +31,7 @@
         <option value="InActive">InActive</option>
       </select>
     </div> -->
-
+ 
     <!-- <div class="flex items-center gap-2">
       <select
         class="textbox-150 text-400 mb-0 text-text-grey white-space-nowrap p-0"
@@ -43,7 +43,7 @@
       </select>
     </div> -->
   </div>
-
+ 
   <!-- Top Controls -->
   <div
     class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
@@ -60,7 +60,7 @@
       </select>
       <span class="text-400 mb-0">Records per page</span>
     </div>
-
+ 
     <!-- Settings Icon -->
     <div>
       <button class="hover:bg-gray-100 p-1 rounded" type="button">
@@ -72,7 +72,7 @@
       </button>
     </div>
   </div>
-
+ 
   <!-- Table -->
   <div class="overflow-x-auto">
     <table class="min-w-full text-400 border border-border-grey">
@@ -101,12 +101,12 @@
           <td class="border-r border-white px-2 py-2">
             <a
               class="text-blue-600 underline hover:text-blue-800 cursor-pointer"
-              (click)="handleLinkClick(row.id)"
+              (click)="handleLinkClick(row)"
             >
               {{ row.fileName }}
             </a>
           </td>
-
+ 
           <td class="px-2 py-2">
             {{ row.remark }}
           </td>

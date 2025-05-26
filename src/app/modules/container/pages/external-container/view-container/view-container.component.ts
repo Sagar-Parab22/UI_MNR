@@ -42,23 +42,24 @@ export class ViewContainerComponent
   containerID: string | undefined = "";
   ContainerNo: string | undefined = "";
   containerId!: number;
-  selectedFileName: string = "";
+  selectedFileName: string = '';
   isFileSelected: boolean = false;
+  imageOfDamageContainer: string | null = null;
 
   private route: ActivatedRoute = inject(ActivatedRoute);
   private containerService = inject(ContainerService);
   private destroy$ = new Subject<void>();
   @Input() containerData!: any;
   fileUploaded: File | null = null;
-  base64Image: string = "";
+  base64Image: string = '';
   previewUrl: string | ArrayBuffer | null = null;
-  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   constructor(
     public inject: Injector,
     private sharedService: SharedService,
     private router: Router,
-    private indexdbService: IndexDbServiceService
+    private indexdbService: IndexDbServiceService,
   ) {
     super(inject);
   }
@@ -68,12 +69,25 @@ export class ViewContainerComponent
   }
 
   getImageOfDamageContainer(): void {
-    this.containerService
-      .getImageOfDamageContainer(this.containerData.ID)
+    this.containerService.getImageOfDamageContainer(this.containerData.ID)
       .subscribe((response: any) => {
-        console.log("Response:", response);
+        console.log('API Response:', response);
+  
+        const base64Data = response[0]?.BPhoto;
+  
+        if (base64Data && base64Data.length > 100) {
+          this.imageOfDamageContainer = 'data:image/jpeg;base64,' + base64Data;
+          console.log('Image URL:', this.imageOfDamageContainer);
+        } else {
+          console.warn('Invalid or empty base64 data');
+          this.imageOfDamageContainer = null;
+        }
+      }, error => {
+        console.error('Error fetching image:', error);
       });
   }
+  
+
 
   /////////////////////// new code ///////////////////////
   selectedFiles: File[] = [];
@@ -92,21 +106,22 @@ export class ViewContainerComponent
       const reader = new FileReader();
       reader.onload = () => {
         const base64 = reader.result as string;
-        const base64String = (reader.result as string).split(",")[1];
+        const base64String = (reader.result as string).split(',')[1];
         const body = {
-          image: base64String, // key: 'image', value: base64 string
+          image: base64String  // key: 'image', value: base64 string
         };
-
-        this.containerService
-          .uploadImage(base64String, this.containerData.ID)
+        
+        this.containerService.uploadImage(base64String, this.containerData.ID)
           .subscribe({
             next: (response: any) => {
-              console.log("Response:", response);
-              console.log("Response:", response);
+              console.log('Response:', response);
+
             },
             error: (err: any) => {
-              console.error("Upload error:", err);
-            },
+              console.error('Upload error:', err);
+            }
+            
+
           });
       };
       reader.readAsDataURL(file);
@@ -118,8 +133,9 @@ export class ViewContainerComponent
     // Navigate to the damage images view or open a modal
     // Example: this.router.navigate(['/damage-images']);
     this.getImageOfDamageContainer();
-    alert("View Damage Images clicked!");
+    alert('View Damage Images clicked!');
   }
+
 
   /////////////////////// new code ///////////////////////
 

@@ -42,7 +42,9 @@ export class AddVendorComponent implements OnInit {
     Price: '',
     CurrencyID: 0,
     MaxQuantity: '',
-    CurrencyCode: ''
+    CurrencyCode: '',
+    CedexCode: '',
+    Currency: ''
   };
  
   currencies: any[] = [];
@@ -77,6 +79,7 @@ export class AddVendorComponent implements OnInit {
   }
  
   saveVendors(): void {
+    debugger
     if (this.isEditMode) {
       // Update existing vendor
       this.sparesService.updateVendor(this.vendorForm);
@@ -150,7 +153,9 @@ export class AddVendorComponent implements OnInit {
       Price: '',
       CurrencyID: 0,
       MaxQuantity: '',
-      CurrencyCode: ''
+      CurrencyCode: '',
+      CedexCode: '',
+      Currency: ''
     };
     this.isEditMode = false;
   }

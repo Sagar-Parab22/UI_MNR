@@ -3,7 +3,7 @@ import { InventoryFileViewComponent } from "../inventory-file-view/inventory-fil
 import { SparesService } from '../../../../services/spares.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
+ 
 @Component({
   selector: 'app-inventory-po-view',
   standalone: true,
@@ -16,14 +16,15 @@ export class InventoryPoViewComponent {
   fileId: any;
   fileList: any[] = [];
   partList: any[] = [];
+ 
   constructor(private spare: SparesService, private route: ActivatedRoute, private router:Router) { }
-
+ 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.fileId = params['id'];
-  
+ 
       if (this.fileId) {
-        // 1. Get file metadata
+        // Get file metadata
         this.spare.getInventoryLists().subscribe({
           next: (data: any) => {
             const matched = data.find((item: any) => item.id === Number(this.fileId));
@@ -35,37 +36,42 @@ export class InventoryPoViewComponent {
             console.error('Error fetching inventory file list:', error);
           }
         });
-  
-        // 2. Get stock/parts associated with the file
-        this.spare.getStock(this.fileId).subscribe({
-          next: (data: any[]) => {
-            this.partList = Array.isArray(data) ? data : [];
+ 
+        // Get the uploaded spare part data
+        this.spare.uploadSparePart(this.fileId).subscribe({
+          next: (response: any) => {
+            console.log('Upload response:', response);
+            if (Array.isArray(response)) {
+              this.partList = response;
+            } else if (response && typeof response === 'object') {
+              this.partList = [response];
+            }
+            console.log('Part list updated:', this.partList);
           },
           error: (err) => {
-            console.error('Error fetching stock/parts:', err);
+            console.error('Error fetching spare part data:', err);
           }
         });
       }
     });
   }
-
+ 
   handleClick(): void {
     this.router.navigate(['spares/inventory/file-view'], {
       queryParams: { id: Number(this.fileId) }
     });
-    console.log('Button clicked:', event);
   }
-
+ 
   onApprove(): void {
     if (!this.fileData?.id) return;
-  
+ 
     const payload = {
       ID: this.fileData.id,
       IsApproval: true,
       Type:'A',
       Remark: this.fileData.remark || ''
     };
-  
+ 
     this.spare.inventoryStatusUpdate(payload).subscribe({
       next: () => {
         this.fileData.status = 'Approved';
@@ -77,17 +83,17 @@ export class InventoryPoViewComponent {
       }
     });
   }
-  
+ 
   onReject(): void {
     if (!this.fileData?.id) return;
-  
+ 
     const payload = {
       ID: this.fileData.id,
       IsApproval: false,
       Type:'R',
       Remark: this.fileData.remark || ''
     };
-  
+ 
     this.spare.inventoryStatusUpdate(payload).subscribe({
       next: () => {
         this.fileData.status = 'Rejected';
@@ -99,10 +105,8 @@ export class InventoryPoViewComponent {
       }
     });
   }
-  
+ 
   back(): void {
     this.router.navigate(['spares/inventory']);
   }
-  
-   
 }
