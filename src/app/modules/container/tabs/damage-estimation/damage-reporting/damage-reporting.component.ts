@@ -539,7 +539,7 @@ export class DamageReportingComponent
     headersObj["OperatorId"] = this.receivedData?.OperatorID.toString() || '';
     headersObj["ISOSizeTypeId"] = this.containerData?.ISOSzType || '';
     headersObj["RepairModeCode"] = this.formSelectionData.repairModeCodes || '';
-    headersObj["EstimateId"] = this.receivedData?.EstimationID.toString() || '';
+    headersObj["EstimateId"] = String(this.containerData?.ID || '');
     headersObj["MFgId"] = this.containerData?.MfgId || '';
     headersObj["SiteId"] = '4';
     this.damageReportingService.getRepairSetItemDetails(headersObj)
