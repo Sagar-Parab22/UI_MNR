@@ -21,12 +21,13 @@ import { LogClass } from "../../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
 import { IndexDbServiceService } from "../../../tabs/damage-estimation/damage-reporting/service/index-db-service.service";
+import { UploadImageComponent } from "../../../tabs/damage-estimation/damage-reporting/upload-image/upload-image.component";
 
 @LogClass()
 @Component({
   selector: "app-view-container",
   standalone: true,
-  imports: [CommonModule, TabsComponent, NzIconModule, ReactiveFormsModule],
+  imports: [CommonModule, TabsComponent,UploadImageComponent, NzIconModule, ReactiveFormsModule, UploadImageComponent],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
 })
