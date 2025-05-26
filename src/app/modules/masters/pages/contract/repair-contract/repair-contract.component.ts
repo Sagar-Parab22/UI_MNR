@@ -1,5 +1,5 @@
-import { CommonModule, Location } from '@angular/common';
-import { Component, ElementRef, inject, input, ViewChild } from '@angular/core';
+import { CommonModule, Location } from "@angular/common";
+import { Component, ElementRef, inject, input, ViewChild } from "@angular/core";
 import {
   AbstractControl,
   FormBuilder,
@@ -7,12 +7,12 @@ import {
   ReactiveFormsModule,
   ValidationErrors,
   Validators,
-} from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { MastersService } from '../../../services/masters.service';
-import { finalize } from 'rxjs/operators';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
-import { Router } from '@angular/router';
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { MastersService } from "../../../services/masters.service";
+import { finalize } from "rxjs/operators";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { Router } from "@angular/router";
 
 interface RepairContract {
   ContractCode: string;
@@ -26,23 +26,22 @@ interface RepairContract {
 }
 
 @Component({
-  selector: 'app-repair-contract',
+  selector: "app-repair-contract",
   standalone: true,
   imports: [NzIconModule, CommonModule, ReactiveFormsModule],
-  templateUrl: './repair-contract.component.html',
-  styleUrl: './repair-contract.component.css',
+  templateUrl: "./repair-contract.component.html",
+  styleUrl: "./repair-contract.component.css",
 })
 export class RepairContractComponent {
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
 
   form: FormGroup;
-  selectedFileName: string = '';
+  selectedFileName: string = "";
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
   isSubmitting: boolean = false;
   errorMessage: string | null = null;
   sharedService = inject(SharedDataService);
-
 
   operatorCodeList: any[] = [];
 
@@ -58,23 +57,28 @@ export class RepairContractComponent {
   }
 
   private initForm(): void {
-    this.form = this.fb.group({
-      ContractCode: ['', [Validators.required, Validators.minLength(3)]],
-      ContractName: ['', [Validators.required, Validators.minLength(3)]],
-      OperatorId: ['', Validators.required],
-      ValidFrom: ['', Validators.required],
-      ValidUntil: ['', Validators.required],
-      SiteID: ['4'],
-      CrtByTokenID: [4],
-      file: ['']
-    }, {
-      validators: this.dateTimeRangeValidator
-    });
+    this.form = this.fb.group(
+      {
+        ContractCode: ["", [Validators.required, Validators.minLength(3)]],
+        ContractName: ["", [Validators.required, Validators.minLength(3)]],
+        OperatorId: ["", Validators.required],
+        ValidFrom: ["", Validators.required],
+        ValidUntil: ["", Validators.required],
+        SiteID: ["4"],
+        CrtByTokenID: [4],
+        file: [""],
+      },
+      {
+        validators: this.dateTimeRangeValidator,
+      }
+    );
   }
 
-  private dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = control.get('ValidFrom')?.value;
-    const endDate = control.get('ValidUntil')?.value;
+  private dateTimeRangeValidator(
+    control: AbstractControl
+  ): ValidationErrors | null {
+    const startDate = control.get("ValidFrom")?.value;
+    const endDate = control.get("ValidUntil")?.value;
 
     if (!startDate || !endDate) return null;
 
@@ -98,19 +102,21 @@ export class RepairContractComponent {
 
     this.masterService.getRepairList().subscribe({
       next: (response: any) => {
-        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        const location = response.find(
+          (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
+        );
         if (location) {
-          this.form.get('ContractCode')?.setErrors({ duplicate: true });
-          this.errorMessage = 'This code already exists';
+          this.form.get("ContractCode")?.setErrors({ duplicate: true });
+          this.errorMessage = "This code already exists";
         } else {
-          this.form.get('ContractCode')?.setErrors(null);
+          this.form.get("ContractCode")?.setErrors(null);
           this.errorMessage = null;
         }
       },
       error: (err) => {
-        console.error('Error checking code:', err);
-        this.errorMessage = 'Error checking code availability';
-      }
+        console.error("Error checking code:", err);
+        this.errorMessage = "Error checking code availability";
+      },
     });
   }
 
@@ -135,12 +141,12 @@ export class RepairContractComponent {
   }
 
   private resetFileInput(): void {
-    this.selectedFileName = '';
+    this.selectedFileName = "";
     this.isFileSelected = false;
     this.fileUploaded = null;
-    this.form.patchValue({ file: '' });
+    this.form.patchValue({ file: "" });
     if (this.fileInput?.nativeElement) {
-      this.fileInput.nativeElement.value = '';
+      this.fileInput.nativeElement.value = "";
     }
   }
 
@@ -158,13 +164,12 @@ export class RepairContractComponent {
       this.isSubmitting = true;
       this.errorMessage = null;
 
-      this.masterService.addRepairContract(this.form.value, this.fileUploaded)
-        .pipe(
-          finalize(() => this.isSubmitting = false)
-        )
+      this.masterService
+        .addRepairContract(this.form.value, this.fileUploaded)
+        .pipe(finalize(() => (this.isSubmitting = false)))
         .subscribe({
-          next: (res :any) => { 
-            this.cancel();
+          next: (res: any) => {
+            this.onReset();
             this.location.back();
             if (res?.messages && res.messages.length > 0) {
               const message = res.messages[0];
@@ -173,23 +178,26 @@ export class RepairContractComponent {
               }
             } else {
               // Fallback message if no messages array returned
-              this.sharedService.setSuccessMessage('Repair Contract Uploaded successfully.');
+              this.sharedService.setSuccessMessage(
+                "Repair Contract Uploaded successfully."
+              );
             }
             this.sharedService.triggerRefresh();
-            this.router.navigate(['masters/contract']);
+            this.router.navigate(["masters/contract"]);
           },
-          error: (err:any) => {
-            console.error('Error adding contract:', err);
-            this.errorMessage = 'Failed to add contract. Please try again.';
+          error: (err: any) => {
+            console.error("Error adding contract:", err);
+            this.errorMessage = "Failed to add contract. Please try again.";
             // TODO: Add error notification
-    }});
+          },
+        });
     } else {
       this.markFormGroupTouched(this.form);
     }
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {
-    Object.values(formGroup.controls).forEach(control => {
+    Object.values(formGroup.controls).forEach((control) => {
       control.markAsTouched();
       if (control instanceof FormGroup) {
         this.markFormGroupTouched(control);
@@ -197,10 +205,10 @@ export class RepairContractComponent {
     });
   }
 
-  cancel(): void {
+  onReset(): void {
     this.form.reset({
-      SiteID: '4',
-      CrtByTokenID: 4
+      SiteID: "4",
+      CrtByTokenID: 4,
     });
   }
 }

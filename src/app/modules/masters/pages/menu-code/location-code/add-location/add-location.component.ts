@@ -1,24 +1,24 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { NzButtonModule } from 'ng-zorro-antd/button';
+import { Component, inject } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { NzButtonModule } from "ng-zorro-antd/button";
 import {
   FormBuilder,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
   Validators,
-} from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { MastersService } from '../../../../services/masters.service';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
-import { getAuditFields } from '../../../../../../shared/utils/form.utils';
-import { ActivatedRoute, Router } from '@angular/router';
-import { MultiSelectDropdownComponent } from '../../../../../../shared/components/multi-select-dropdown/multi-select-dropdown.component';
-import { Location } from '@angular/common';
-import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { MastersService } from "../../../../services/masters.service";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
+import { getAuditFields } from "../../../../../../shared/utils/form.utils";
+import { ActivatedRoute, Router } from "@angular/router";
+import { MultiSelectDropdownComponent } from "../../../../../../shared/components/multi-select-dropdown/multi-select-dropdown.component";
+import { Location } from "@angular/common";
+import { Subject, debounceTime, distinctUntilChanged, takeUntil } from "rxjs";
 
 @Component({
-  selector: 'app-add-location',
+  selector: "app-add-location",
   standalone: true,
   imports: [
     CommonModule,
@@ -26,10 +26,10 @@ import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
     FormsModule,
     ReactiveFormsModule,
     NzIconModule,
-    MultiSelectDropdownComponent
+    MultiSelectDropdownComponent,
   ],
-  templateUrl: './add-location.component.html',
-  styleUrl: './add-location.component.css',
+  templateUrl: "./add-location.component.html",
+  styleUrl: "./add-location.component.css",
 })
 export class AddLocationComponent {
   showForm: boolean = true;
@@ -43,9 +43,9 @@ export class AddLocationComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
-  
+
   locationId: string;
-  operationType: string = 'Add';
+  operationType: string = "Add";
   locationData: any;
   select_id: any;
   selectedRepairInfo: any[] = [];
@@ -54,7 +54,7 @@ export class AddLocationComponent {
 
   constructor() {
     this.repairForm = this.fb.group({
-      repairIds: [[], Validators.required]
+      repairIds: [[], Validators.required],
     });
   }
 
@@ -66,10 +66,10 @@ export class AddLocationComponent {
   }
 
   private loadLocationData(): void {
-    this.route.queryParams.subscribe(params => {
-      this.locationId = params['id'];
-      if(Number(this.locationId) > 0) {
-        this.operationType = 'Edit';
+    this.route.queryParams.subscribe((params) => {
+      this.locationId = params["id"];
+      if (Number(this.locationId) > 0) {
+        this.operationType = "Edit";
         this.loadLocationById(this.locationId);
       }
     });
@@ -85,13 +85,13 @@ export class AddLocationComponent {
           LongName: data.longName,
           IsActive: data.isActive,
           componentIds: data.componentIds,
-          repairIds: data.repairIds
+          repairIds: data.repairIds,
         });
       },
       error: (error) => {
-        console.error('Error fetching location data:', error);
-        this.error = 'Failed to load location data';
-      }
+        console.error("Error fetching location data:", error);
+        this.error = "Failed to load location data";
+      },
     });
   }
 
@@ -108,25 +108,29 @@ export class AddLocationComponent {
 
   private initForm(): void {
     this.locationForm = this.fb.group({
-      Code: ['', [Validators.required]],
-      Name: ['', Validators.required],
-      LongName: [''],
+      Code: ["", [Validators.required]],
+      Name: ["", Validators.required],
+      LongName: [""],
       IsActive: [true],
-      componentIds: [''],
-      repairIds: [''],
-      ...getAuditFields(this.fb, this.operationType === 'Edit' ? 'edit' : 'create').controls,
+      componentIds: [""],
+      repairIds: [""],
+      ...getAuditFields(
+        this.fb,
+        this.operationType === "Edit" ? "edit" : "create"
+      ).controls,
     });
   }
 
   private setupCodeValidation(): void {
-    this.locationForm.get('Code')?.valueChanges
-      .pipe(
+    this.locationForm
+      .get("Code")
+      ?.valueChanges.pipe(
         takeUntil(this.destroy$),
         debounceTime(500),
         distinctUntilChanged()
       )
-      .subscribe(code => {
-        if (code && this.operationType === 'Add') {
+      .subscribe((code) => {
+        if (code && this.operationType === "Add") {
           this.checkCode(code);
         }
       });
@@ -138,19 +142,21 @@ export class AddLocationComponent {
 
     this.masterService.getLocation().subscribe({
       next: (response: any) => {
-        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        const location = response.find(
+          (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
+        );
         if (location) {
-          this.locationForm.get('Code')?.setErrors({ duplicate: true });
-          this.error = 'This code already exists';
+          this.locationForm.get("Code")?.setErrors({ duplicate: true });
+          this.error = "This code already exists";
         } else {
-          this.locationForm.get('Code')?.setErrors(null);
+          this.locationForm.get("Code")?.setErrors(null);
           this.error = null;
         }
       },
       error: (err) => {
-        console.error('Error checking code:', err);
-        this.error = 'Error checking code availability';
-      }
+        console.error("Error checking code:", err);
+        this.error = "Error checking code availability";
+      },
     });
   }
 
@@ -163,11 +169,11 @@ export class AddLocationComponent {
     this.isSubmitting = true;
     this.error = null;
 
-    if(this.operationType == 'Add'){
+    if (this.operationType == "Add") {
       this.masterService.addLocation(this.locationForm.value).subscribe({
         next: (response: any) => {
-          if (response.messages && response.messages.length5> 0) {
-           const message = response.messages[0];
+          if (response.messages && response.messages.length5 > 0) {
+            const message = response.messages[0];
             if (message.description) {
               this.sharedService.setSuccessMessage(message.description);
               this.locationForm.reset();
@@ -178,36 +184,36 @@ export class AddLocationComponent {
 
             if (message.code) {
               let locationId = message.code;
-              console.log('Location ID:', locationId);
+              console.log("Location ID:", locationId);
             }
           }
-          console.log('Component added successfully:', response);
+          console.log("Component added successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.locationForm.reset();
         },
         error: (error) => {
-          console.error('Error adding component:', error);
-          this.error = 'Failed to add location';
+          console.error("Error adding component:", error);
+          this.error = "Failed to add location";
           this.isSubmitting = false;
         },
-      })}
-      else{
-        this.masterService.updateLocation( this.locationForm.value).subscribe({
-          next: (response) => {
-            
-            console.log('Component updated successfully:', response);
-            this.sharedService.triggerRefresh();
-            this.isSubmitting = false;
-            this.locationForm.reset();
-            this.sharedService.setSuccessMessage('Component Code updated successfully.');
-          },
-        })
-      }
+      });
+    } else {
+      this.masterService.updateLocation(this.locationForm.value).subscribe({
+        next: (response) => {
+          console.log("Component updated successfully:", response);
+          this.sharedService.triggerRefresh();
+          this.isSubmitting = false;
+          this.locationForm.reset();
+          this.sharedService.setSuccessMessage(
+            "Component Code updated successfully."
+          );
+        },
+      });
+    }
   }
 
-
-  onCancel(): void {
+  onReset(): void {
     this.navigateBack();
   }
 
@@ -215,8 +221,8 @@ export class AddLocationComponent {
     this.showForm = !this.showForm;
   }
 
-  onReset(): void {
-    if (this.operationType === 'Add') {
+  onCancel(): void {
+    if (this.operationType === "Add") {
       this.locationForm.reset({ IsActive: true });
       this.error = null;
     } else {
@@ -225,11 +231,11 @@ export class AddLocationComponent {
   }
 
   private navigateBack(): void {
-    this.router.navigate(['/masters/menu-code']);
+    this.router.navigate(["/masters/menu-code"]);
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {
-    Object.values(formGroup.controls).forEach(control => {
+    Object.values(formGroup.controls).forEach((control) => {
       control.markAsTouched();
       if (control instanceof FormGroup) {
         this.markFormGroupTouched(control);
@@ -238,7 +244,6 @@ export class AddLocationComponent {
   }
 
   repairTypeChanged(selectedOptions: any[]): void {
-     
     this.selectedRepairInfo = selectedOptions;
   }
 }
