@@ -9,5 +9,7 @@ export interface VendorFormItem {
   CurrencyID: number;
   CurrencyCode: string;
   MaxQuantity: string;
-  
+  CedexCode: string;
+  Currency: string;
+
 }
