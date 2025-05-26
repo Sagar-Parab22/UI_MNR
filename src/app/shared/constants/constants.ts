@@ -143,6 +143,9 @@ export const API_URLS = {
     GetEstimateForDoNotRepair: "EstimateCreation/GetEstimateForDoNotRepair",
     GetEstimateForPendingForApproval:
       "EstimateCreation/GetEstimateForPendingForApproval",
+    GetEstimateForPendingJobOrder: "EstimateCreation/GetPendingJobOrderCount",
+    GetEstimateForCompletedJobOrder:
+      "EstimateCreation/GetCompletedJobOrderCount",
   },
 
   LOC_CODE: {
