@@ -1,0 +1,64 @@
+export interface EstimateDetails {
+  ACEPNo: string;
+  ApprovedBy: string;
+  ApprovedTime: string;
+  CSCPlateNo: string;
+  Code: string;
+  ConsumedQuantity: number | null;
+  ContMfgYear: string;
+  ContPayload: number;
+  ContTareWeight: number;
+  ContainerNo: string;
+  CrtByTokenID: number;
+  DIMValue: string;
+  EDILogCreatedDate: string | null;
+  EIRNo: string;
+  EstimateCompletedOn: string;
+  EstimateCreatedDate: string;
+  EstimateID: number;
+  EstimateSendBy: string;
+  EstimateStatus: string;
+  ISOSizeTypeId: number;
+  ISOSzType: string;
+  InFlowDt: string;
+  IssuanceQuantity: number | null;
+  LineLabourCharge: number;
+  LineMaterialCharge: number;
+  LongName: string | null;
+  ModeCodeDescription: string;
+  Name: string | null;
+  Number: string;
+  OPR: string;
+  OperatorId: number;
+  OperatorSizeType: string;
+  PartCode: string | null;
+  PartyLabourCharge: number;
+  PartyMaterialCharge: number;
+  RepairStaffName: string;
+  SentOn: string;
+  TotalCharges: number;
+  EstimateDetailID: number;
+}
+
+export interface JobOrder {
+  AssignedOn: string;
+  AssignedTo: string;
+  Code: string;
+  ID: number;
+  JONumber: string;
+  JOStatus: string;
+  LabourCharges: number;
+  LabourHours: number;
+  MaterialCharges: number;
+  ModeCode: string;
+  Qty: number;
+  Responsible: string;
+  StaffId: number;
+  TotalCharges: number;
+}
+
+export interface EstimateDetailDto {
+  estimateId: number;
+  jobOrderNo: string;
+  estimateDtlID: number;
+}

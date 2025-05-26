@@ -7,7 +7,9 @@
 </div>
 
 <div class="w-full border border-border-grey p-4 bg-white">
-  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
     <!-- Title / ID -->
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ containerData?.ContainerNo }}</h2>
@@ -20,11 +22,18 @@
         Last Edited -
         <span>{{ containerData?.LastEditedOn | date: 'dd MMM yyyy' }}</span>
       </p>
-
+      
       <!-- Toggle Button -->
-      <button (click)="toggleForm()" class="px-2 rounded hover:bg-gray-100 transition-colors duration-150"
-        title="Toggle Form">
-        <nz-icon [nzType]="showForm ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle"></nz-icon>
+      <button
+        (click)="toggleForm()"
+        class="px-2 rounded hover:bg-gray-100 transition-colors duration-150"
+        title="Toggle Form"
+      >
+        <nz-icon
+          [nzType]="showForm ? 'up-circle' : 'down-circle'"
+          nzTheme="outline"
+          class="up-down-circle"
+        ></nz-icon>
       </button>
     </div>
   </div>
@@ -129,20 +138,25 @@
         <div class="text-700">{{ containerData?.Comments }}</div>
       </div>
     </form>
-  </div>
+  </div>  
 
-  <!-- damage-reporting.component.html -->
-  <div class="upload-section" style="display: flex; align-items: center; gap: 16px;">
-    <input type="file" (change)="onFileSelected($event)" multiple>
-    <button (click)="onUpload()" [disabled]="!selectedFiles.length"
-      style="background: linear-gradient(green, #006400); color: white; padding: 8px 32px; border: none; border-radius: 2px; font-size: 18px;">
-      Upload
-    </button>
-    <button (click)="getImageOfDamageContainer()"
-      style="background: linear-gradient(#1e3c72, #2a5298); color: white; padding: 8px 32px; border: none; border-radius: 2px; font-size: 18px;">
-      View Damage Images
-    </button>
-  </div>
+<!-- damage-reporting.component.html -->
+<div class="upload-section" style="display: flex; align-items: center; gap: 16px;">
+  <input type="file" (change)="onFileSelected($event)" multiple>
+  <button (click)="onUpload()" [disabled]="!selectedFiles.length" style="background: linear-gradient(green, #006400); color: white; padding: 8px 32px; border: none; border-radius: 2px; font-size: 18px;">
+    Upload
+  </button>
+  <img 
+  *ngIf="imageOfDamageContainer" 
+  [src]="imageOfDamageContainer" 
+  style="width: 100px; height: 100px; margin-top: 10px;" 
+  alt="Damage Container Image" />
+  <button 
+  (click)="getImageOfDamageContainer()" 
+  style="background: linear-gradient(#1e3c72, #2a5298); color: white; padding: 8px 32px; border: none; border-radius: 2px; font-size: 18px;">
+  View Damage Images
+</button>
+</div>
 </div>
 
 <div class="py-2"></div>

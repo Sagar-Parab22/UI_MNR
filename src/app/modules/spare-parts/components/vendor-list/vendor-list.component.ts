@@ -47,6 +47,11 @@ export class VendorListComponent implements OnInit, OnChanges {
         this.showVendors = true;
       }
     });
+
+    this.vendorForms = this.vendorForms.map((vendor, index) => ({
+      ...vendor,
+      id: vendor.id || index + 1
+    }));
   }
 
   fetchPartDetails(): void {

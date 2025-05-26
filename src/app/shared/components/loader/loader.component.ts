@@ -1,12 +1,13 @@
-import { Component } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { Component, Input } from "@angular/core";
 
 @Component({
-  selector: 'app-loader',
+  selector: "app-loader",
   standalone: true,
-  imports: [],
-  templateUrl: './loader.component.html',
-  styleUrl: './loader.component.css'
+  imports: [CommonModule],
+  templateUrl: "./loader.component.html",
+  styleUrl: "./loader.component.css",
 })
 export class LoaderComponent {
-
+  @Input() loading: boolean = false;
 }

@@ -100,4 +100,15 @@ export class WorkJobOrderService {
       headersObj
     );
   }
+
+  getSpDetails(EstimateID: number): Observable<any> {
+    const headersObj: { [key: string]: string } = {};
+    headersObj["EstimateID"] = EstimateID.toString();
+    headersObj["EstiamteDtlId"] = "0";
+
+    return this.baseApiService.getWithHeaders(
+      API_URLS.WORKJOBORDER.ApprovePendingEstimateWO,
+      headersObj
+    );
+  }
 }

@@ -31,13 +31,12 @@
 //   }
 
 // }
-
 import { CommonModule } from "@angular/common";
 import { Component, inject, OnInit } from "@angular/core";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { SparesService } from "../../../services/spares.service";
-
+ 
 @Component({
   selector: "app-inventory-file-list",
   standalone: true,
@@ -53,18 +52,18 @@ export class InventoryFileListComponent implements OnInit {
   pageSize = 10;
   currentPage = 1;
   totalPages = 1;
-
+ 
   constructor(
     private sparesService: SparesService,
     private router: Router,
     private route: ActivatedRoute
   ) {}
-
+ 
   ngOnInit(): void {
     this.loadInventoryListData();
     const id = this.route.snapshot.queryParamMap.get("id");
   }
-
+ 
   loadInventoryListData(): void {
     debugger;
     this.sparesService.getInventoryList().subscribe(
@@ -85,10 +84,28 @@ export class InventoryFileListComponent implements OnInit {
       }
     );
   }
-
+ 
   handleLinkClick(row: any): void {
-    this.router.navigate(["/spares/inventory/po-view"], {
-      queryParams: { id: row },
+    console.log('File clicked:', row);
+    console.log('File ID:', row.id);
+   
+    if (!row || !row.id) {
+      console.error('No row or ID found');
+      return;
+    }
+ 
+    this.sparesService.uploadSparePart(row.id).subscribe({
+      next: (response) => {
+        console.log('Upload successful:', response);
+        // Navigate to po-view page with the file ID
+        this.router.navigate(['/spares/inventory/po-view'], {
+          queryParams: { id: row.id }
+        });
+      },
+      error: (error) => {
+        console.error('Upload failed:', error);
+      }
     });
   }
 }
+ 

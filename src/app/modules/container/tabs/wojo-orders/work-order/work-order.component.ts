@@ -18,7 +18,11 @@ import {
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { Subject } from "rxjs/internal/Subject";
 import { takeUntil } from "rxjs";
-import { Estimate, RepairItem } from "../models/model.interface";
+import {
+  Estimate,
+  JobOrderDetail,
+  RepairItem,
+} from "../models/model.interface";
 import { NzIconModule } from "ng-zorro-antd/icon";
 
 @Component({
@@ -44,8 +48,10 @@ export class WorkOrderComponent
   siteID: number = 4;
   yourValue = 0;
   maxValue = 10;
-  repairItem: RepairItem[] = [];
+  repairItem: JobOrderDetail[] = [];
   @Output() dataSent = new EventEmitter<string>();
+
+  WorkOrderDataView = FormGroup;
 
   constructor(
     public inject: Injector,
@@ -94,6 +100,8 @@ export class WorkOrderComponent
   ngOnInit(): void {
     this.getWorkOrderData();
     this.getForeManData();
+    debugger;
+    this.getSpDetails();
   }
 
   private getWorkOrderData() {
@@ -104,11 +112,36 @@ export class WorkOrderComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
           if (Array.isArray(data) && data.length > 0) {
             this.workOrder = data[0];
             this.workOrder && this.WorkOrderForm.patchValue(this.workOrder);
             this.getRepairSetItemDetail();
+          }
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "ngOnInit"
+          );
+        },
+      });
+  }
+
+  getSpDetails() {
+    const EstiamteID: number = 58;
+
+    this.orderService
+      .getSpDetails(EstiamteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            this.repairItem = data.map((item: any) => ({
+              ...item,
+              IsEditable: false,
+            }));
           }
         },
         error: (error) => {
@@ -135,12 +168,12 @@ export class WorkOrderComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          this.repairItem = data
-            .filter((item: any) => item.PartCode !== null)
-            .map((item: any) => ({
-              ...item,
-              IsEditable: false,
-            }));
+          // this = data
+          //   .filter((item: any) => item.PartCode !== null)
+          //   .map((item: any) => ({
+          //     ...item,
+          //     IsEditable: false,
+          //   }));
         },
         error: (error) => {
           this.logger?.error(
@@ -187,8 +220,6 @@ export class WorkOrderComponent
   }
 
   onForemanChange(event: Event) {
-    debugger;
-
     const selectElement = event.target as HTMLSelectElement;
     this.dataSent.emit(selectElement.value);
   }
