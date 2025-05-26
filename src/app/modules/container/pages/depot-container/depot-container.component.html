@@ -68,8 +68,10 @@
         ✖
       </button>
     </div>
+
+    <app-loader [loading]="loading"></app-loader>
     <!-- Table -->
-    <div class="overflow-auto">
+    <div class="overflow-auto" *ngIf="!loading">
       <!-- <table
       class="min-w-full text-400 mb-1 border border-border-grey border-collapse"
     >
