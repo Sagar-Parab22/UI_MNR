@@ -3,7 +3,7 @@
   [formGroup]="componentForm"
 >
   <div class="flex items-center justify-between border-b border-gray-300 mb-4">
-    <h2 class="text-700-title"> {{operationType}}  Component Code</h2>
+    <h2 class="text-700-title">{{ operationType }} Component Code</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
@@ -17,7 +17,9 @@
     <!-- First Row -->
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
-        <label class="text-400 block">Code <span class="text-text-red">*</span></label>
+        <label class="text-400 block"
+          >Code <span class="text-text-red">*</span></label
+        >
         <input
           type="text"
           class="textbox-180 text-400"
@@ -26,13 +28,25 @@
           [readonly]="operationType === 'Edit'"
           [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
         />
-        <div *ngIf="componentForm.get('Code')?.errors && componentForm.get('Code')?.touched" class="text-red-500 text-sm mt-1">
-          <span *ngIf="componentForm.get('Code')?.errors?.['required']">Code is required</span>
-          <span *ngIf="componentForm.get('Code')?.errors?.['duplicate']">This code already exists</span>
+        <div
+          *ngIf="
+            componentForm.get('Code')?.errors &&
+            componentForm.get('Code')?.touched
+          "
+          class="text-red-500 text-sm mt-1"
+        >
+          <span *ngIf="componentForm.get('Code')?.errors?.['required']"
+            >Code is required</span
+          >
+          <span *ngIf="componentForm.get('Code')?.errors?.['duplicate']"
+            >This code already exists</span
+          >
         </div>
       </div>
       <div class="w-[25%] pr-2">
-        <label class="text-400 block">Name <span class="text-text-red">*</span></label>
+        <label class="text-400 block"
+          >Name <span class="text-text-red">*</span></label
+        >
         <input
           type="text"
           class="textbox-180 text-400"
@@ -89,24 +103,28 @@
 
     <!-- Footer Buttons -->
     <div class="flex justify-between mt-4">
-      <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'">
-        Back
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
       </button>
       <div class="flex gap-2">
-      <button type="button" class="btn-cancel" (click)="onCancel()"  >
-        Clear
-      </button>
-      <button
-        type="button"
-        class="btn-add"
-        (click)="onSubmit()"
-        [disabled]="componentForm.invalid || isSubmitting"
-      >
-       <span *ngIf="operationType=='Add'">Add</span> 
-       <span *ngIf="operationType=='Edit'">Save</span> 
-
-      </button>
-    </div>
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="onCancel()"
+          *ngIf="operationType == 'Edit'"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="btn-add"
+          (click)="onSubmit()"
+          [disabled]="componentForm.invalid || isSubmitting"
+        >
+          <span *ngIf="operationType == 'Add'">Add</span>
+          <span *ngIf="operationType == 'Edit'">Save</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
