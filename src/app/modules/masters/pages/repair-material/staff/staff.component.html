@@ -3,7 +3,7 @@
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
-    <h2 class="text-700-title">{{operationType}} Repair Staff</h2>
+    <h2 class="text-700-title">{{ operationType }} Repair Staff</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
@@ -28,7 +28,9 @@
           <!-- Column 1: Code & Active -->
           <div class="flex flex-col gap-2 w-[25%]">
             <div>
-              <label class="text-400 block">Repair Staff Code <span class="text-text-red">*</span></label>
+              <label class="text-400 block"
+                >Repair Staff Code <span class="text-text-red">*</span></label
+              >
               <input
                 type="text"
                 maxlength="5"
@@ -38,21 +40,40 @@
                 [readonly]="operationType === 'Edit'"
                 [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
               />
-              <div *ngIf="repairStaffForm.get('Code')?.errors && repairStaffForm.get('Code')?.touched"
-              class="text-red-500 text-sm mt-1">
-              <span *ngIf="repairStaffForm.get('Code')?.errors?.['required']">Code is required</span>
-              <span *ngIf="repairStaffForm.get('Code')?.errors?.['duplicate']">This code already exists</span>
-            </div>
+              <div
+                *ngIf="
+                  repairStaffForm.get('Code')?.errors &&
+                  repairStaffForm.get('Code')?.touched
+                "
+                class="text-red-500 text-sm mt-1"
+              >
+                <span *ngIf="repairStaffForm.get('Code')?.errors?.['required']"
+                  >Code is required</span
+                >
+                <span *ngIf="repairStaffForm.get('Code')?.errors?.['duplicate']"
+                  >This code already exists</span
+                >
+              </div>
             </div>
 
             <div class="w-[25%] pr-2" *ngIf="operationType !== 'Add'">
               <label class="text-400 block">Active</label>
               <div class="flex items-center pt-[5px]">
                 <label class="text-400 flex items-center gap-1 mr-4">
-                  <input type="radio" formControlName="IsActive" [value]="true" /> Yes
+                  <input
+                    type="radio"
+                    formControlName="IsActive"
+                    [value]="true"
+                  />
+                  Yes
                 </label>
                 <label class="text-400 flex items-center gap-1">
-                  <input type="radio" formControlName="IsActive" [value]="false" /> No
+                  <input
+                    type="radio"
+                    formControlName="IsActive"
+                    [value]="false"
+                  />
+                  No
                 </label>
               </div>
             </div>
@@ -60,7 +81,9 @@
 
           <!-- Column 2: Staff Name -->
           <div class="w-[25%]">
-            <label class="text-400 block">Repair Staff Name <span class="text-text-red">*</span></label>
+            <label class="text-400 block"
+              >Repair Staff Name <span class="text-text-red">*</span></label
+            >
             <input
               type="text"
               class="textbox-180 text-400"
@@ -70,10 +93,15 @@
 
           <!-- Column 3: Category  -->
           <div class="w-[25%]">
-            <label class="text-400 block">Staff Category <span class="text-text-red">*</span></label>
+            <label class="text-400 block"
+              >Staff Category <span class="text-text-red">*</span></label
+            >
             <select formControlName="CategoryId" class="textbox-180 text-400">
               <option value="">-- Select Category --</option>
-              <option *ngFor="let category of masterService.staffList" [value]="category.Code">
+              <option
+                *ngFor="let category of masterService.staffList"
+                [value]="category.Code"
+              >
                 {{ category.Name }}
               </option>
             </select>
@@ -81,7 +109,9 @@
 
           <!-- Column 4: Skill -->
           <div class="w-[25%]">
-            <label class="text-400 block">Staff Skill Level <span class="text-text-red">*</span></label>
+            <label class="text-400 block"
+              >Staff Skill Level <span class="text-text-red">*</span></label
+            >
             <input
               type="text"
               class="textbox-180 text-400"
@@ -92,24 +122,28 @@
 
         <!-- Footer Buttons -->
         <div class="flex justify-between mt-4">
-          <button type="button" class="btn-cancel" (click)="onCancel()"*ngIf="operationType=='Edit'" >
-            Back
+          <button type="button" class="btn-cancel" (click)="onReset()">
+            Reset
           </button>
           <div class="flex gap-2">
-          <button type="button" class="btn-cancel" (click)="onReset()"  >
-            Clear
-          </button>
-          <button
-            type="button"
-            class="btn-add"
-            (click)="onSubmit()"
-            [disabled]="repairStaffForm.invalid || isSubmitting"
-          >
-           <span *ngIf="operationType=='Add'">Add</span> 
-           <span *ngIf="operationType=='Edit'">Save</span> 
-    
-          </button>
-        </div>
+            <button
+              type="button"
+              class="btn-cancel"
+              (click)="onCancel()"
+              *ngIf="operationType == 'Edit'"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn-add"
+              (click)="onSubmit()"
+              [disabled]="repairStaffForm.invalid || isSubmitting"
+            >
+              <span *ngIf="operationType == 'Add'">Add</span>
+              <span *ngIf="operationType == 'Edit'">Save</span>
+            </button>
+          </div>
         </div>
       </form>
     </div>

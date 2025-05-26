@@ -21,18 +21,35 @@
     <!-- First Row -->
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
-        <label class="text-400 block">Country Code <span class="text-text-red">*</span></label>
-        <input type="text" (keyup)="checkCode($event)" maxlength="5" class="textbox-180" formControlName="Code" />
+        <label class="text-400 block"
+          >Country Code <span class="text-text-red">*</span></label
+        >
+        <input
+          type="text"
+          (keyup)="checkCode($event)"
+          maxlength="5"
+          class="textbox-180"
+          formControlName="Code"
+        />
         <div
           *ngIf="
-            countryForm.get('Code')?.invalid &&
-            countryForm.get('Code')?.touched
+            countryForm.get('Code')?.invalid && countryForm.get('Code')?.touched
           "
           class="text-red-500 text-sm"
         >
-          <div *ngIf="countryForm.get('Code')?.errors && countryForm.get('Code')?.touched" class="text-red-500 text-sm mt-1">
-            <span *ngIf="countryForm.get('Code')?.errors?.['required']">Code is required</span>
-            <span *ngIf="countryForm.get('Code')?.errors?.['duplicate']">This code already exists</span>
+          <div
+            *ngIf="
+              countryForm.get('Code')?.errors &&
+              countryForm.get('Code')?.touched
+            "
+            class="text-red-500 text-sm mt-1"
+          >
+            <span *ngIf="countryForm.get('Code')?.errors?.['required']"
+              >Code is required</span
+            >
+            <span *ngIf="countryForm.get('Code')?.errors?.['duplicate']"
+              >This code already exists</span
+            >
           </div>
         </div>
       </div>
@@ -40,10 +57,17 @@
         <label class="text-400 block">
           Country Name <span class="text-text-red">*</span>
         </label>
-        <input type="text" class="textbox-180" formControlName="Name"  (keypress)="allowOnlyAlphabets($event)"/>
-      
+        <input
+          type="text"
+          class="textbox-180"
+          formControlName="Name"
+          (keypress)="allowOnlyAlphabets($event)"
+        />
+
         <div
-          *ngIf="countryForm.get('Name')?.invalid && countryForm.get('Name')?.touched"
+          *ngIf="
+            countryForm.get('Name')?.invalid && countryForm.get('Name')?.touched
+          "
           class="text-red-500 text-sm mt-1"
         >
           <div *ngIf="countryForm.get('Name')?.errors?.['required']">
@@ -53,7 +77,7 @@
             Only alphabets (A-Z, a-z) are allowed.
           </div>
         </div>
-      </div>      
+      </div>
     </div>
 
     <div
@@ -61,9 +85,9 @@
     ></div>
 
     <!-- Footer Buttons -->
-    <div class="flex gap-2">
+    <div class="flex justify-between gap-2">
       <button type="button" class="btn-cancel" (click)="onReset()">
-        Clear
+        Reset
       </button>
       <button
         type="button"

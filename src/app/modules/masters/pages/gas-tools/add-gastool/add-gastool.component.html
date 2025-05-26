@@ -4,7 +4,7 @@
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
     <!-- Header with title and dropdown toggle -->
-    <h2 class="text-700-title py-2">{{operationType}} GAS Tool</h2>
+    <h2 class="text-700-title py-2">{{ operationType }} GAS Tool</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
@@ -20,7 +20,9 @@
       <!-- First Row -->
       <div class="flex flex-row">
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Description <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Description <span class="text-text-red">*</span></label
+          >
           <input
             type="text"
             class="textbox-180"
@@ -28,15 +30,21 @@
           />
         </div>
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">N’s Series <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >N’s Series <span class="text-text-red">*</span></label
+          >
           <input type="text" class="textbox-180" formControlName="Nsseries" />
         </div>
         <div class="w-[25%]">
-          <label class="text-400 block">N’Piece <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >N’Piece <span class="text-text-red">*</span></label
+          >
           <input type="text" class="textbox-180" formControlName="NPiece" />
         </div>
         <div class="w-[25%]">
-          <label class="text-400 block">Role Models <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Role Models <span class="text-text-red">*</span></label
+          >
           <input type="text" class="textbox-180" formControlName="RoleModel" />
         </div>
       </div>
@@ -44,11 +52,16 @@
       <!-- Second Row - 3 columns -->
       <div class="flex flex-row w-full mt-2">
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Loud <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Loud <span class="text-text-red">*</span></label
+          >
           <input type="text" class="textbox-180" formControlName="Loud" />
         </div>
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Control Date of GAS Tool <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Control Date of GAS Tool
+            <span class="text-text-red">*</span></label
+          >
           <input
             type="datetime-local"
             class="px-3 py-2 border border-border-grey textbox-180 text-400"
@@ -56,21 +69,26 @@
           />
         </div>
         <div class="w-[25%] pr-2">
-          <label class="text-400 block">Date of Purchase of GAS Tool <span class="text-text-red">*</span></label>
+          <label class="text-400 block"
+            >Date of Purchase of GAS Tool
+            <span class="text-text-red">*</span></label
+          >
           <input
             type="datetime-local"
             class="px-3 py-2 border border-border-grey textbox-180 text-400"
             formControlName="DateOfPurchase"
           />
         </div>
-        <div class="w-[25%] pr-2"*ngIf="operationType !== 'Add'">
+        <div class="w-[25%] pr-2" *ngIf="operationType !== 'Add'">
           <label class="text-400 block">Active</label>
           <div class="flex items-center pt-[5px]">
             <label class="text-400 flex items-center gap-1 mr-4">
-              <input type="radio" formControlName="IsActive" [value]="true"  /> Yes
+              <input type="radio" formControlName="IsActive" [value]="true" />
+              Yes
             </label>
             <label class="text-400 flex items-center gap-1">
-              <input type="radio" formControlName="IsActive" [value]="false"  /> No
+              <input type="radio" formControlName="IsActive" [value]="false" />
+              No
             </label>
           </div>
         </div>
@@ -78,24 +96,28 @@
 
       <!-- Footer Buttons -->
       <div class="flex justify-between mt-4">
-        <button type="button" class="btn-cancel" (click)="onReset()" *ngIf="operationType=='Edit'">
-          Back
+        <button type="button" class="btn-cancel" (click)="onReset()">
+          Reset
         </button>
         <div class="flex gap-2">
-        <button type="button" class="btn-cancel" (click)="onCancel()"  >
-          Clear
-        </button>
-        <button
-          type="button"
-          class="btn-add"
-          (click)="onSubmit()"
-          [disabled]="gasToolForm.invalid || isSubmitting"
-        >
-         <span *ngIf="operationType=='Add'">Add</span> 
-         <span *ngIf="operationType=='Edit'">Save</span> 
-  
-        </button>
-      </div>
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="onCancel()"
+            *ngIf="operationType == 'Edit'"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn-add"
+            (click)="onSubmit()"
+            [disabled]="gasToolForm.invalid || isSubmitting"
+          >
+            <span *ngIf="operationType == 'Add'">Add</span>
+            <span *ngIf="operationType == 'Edit'">Save</span>
+          </button>
+        </div>
       </div>
     </form>
   </div>

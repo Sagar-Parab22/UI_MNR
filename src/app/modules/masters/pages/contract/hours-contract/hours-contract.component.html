@@ -1,15 +1,16 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb">
-    <a  (click)="goBack($event)" class="text-text-blue hover:underline"
-      >Back</a
-    >
+    <a (click)="goBack($event)" class="text-text-blue hover:underline">Back</a>
     &gt;&gt;
     <span>New Hours Contract</span>
   </div>
 </div>
 
-<form [formGroup]="hourForm" class="w-full border border-border-grey p-4 bg-white">
+<form
+  [formGroup]="hourForm"
+  class="w-full border border-border-grey p-4 bg-white"
+>
   <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
@@ -21,9 +22,13 @@
   <div class="flex flex-row py-2">
     <div class="w-[25%]">
       <label class="text-400 block">Contract Code</label>
-      <select class="textbox-180 w-[200px] text-400" (change)="getContractData($event)" formControlName="ContractCode">
+      <select
+        class="textbox-180 w-[200px] text-400"
+        (change)="getContractData($event)"
+        formControlName="ContractCode"
+      >
         <option *ngFor="let item of contractCodeList" [value]="item.ID">
-          {{item.Code}}
+          {{ item.Code }}
         </option>
       </select>
     </div>
@@ -63,8 +68,8 @@
       </div>
       <div
         *ngIf="
-        hourForm.get('contractValidFrom')?.invalid &&
-        hourForm.get('contractValidFrom')?.touched
+          hourForm.get('contractValidFrom')?.invalid &&
+          hourForm.get('contractValidFrom')?.touched
         "
         class="text-text-red text-400 mt-1"
       >
@@ -85,8 +90,8 @@
       </div>
       <div
         *ngIf="
-        hourForm.get('ValidUntil')?.invalid &&
-        hourForm.get('ValidUntil')?.touched
+          hourForm.get('ValidUntil')?.invalid &&
+          hourForm.get('ValidUntil')?.touched
         "
         class="text-text-red text-400 mt-1"
       >
@@ -132,19 +137,10 @@
 
   <!-- Footer Buttons -->
   <div class="flex justify-between mt-4">
-    <button type="button" class="btn-cancel" (click)="back()">
-      Back
-    </button>
+    <button type="button" class="btn-cancel" (click)="onReset()">Reset</button>
     <div class="flex gap-2">
-      <button class="btn-cancel" type="button" (click)="cancel()">Clear</button>
-    <button
-      type="button"
-      class="btn-add"
-      (click)="onSubmit()"
-     
-    >
-      Submit
-    </button>
+      <!-- <button class="btn-cancel" type="button" (click)="cancel()">Clear</button> -->
+      <button type="button" class="btn-add" (click)="onSubmit()">Upload</button>
     </div>
   </div>
 </form>
