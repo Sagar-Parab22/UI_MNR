@@ -57,6 +57,7 @@ export class ClosureComponent
       .subscribe({
         next: (data) => {
           this.pendingJobOrderCompletionList = data;
+          console.log(this.pendingJobOrderCompletionList);
         },
         error: (error) => {
           this.logger?.error(

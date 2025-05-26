@@ -236,6 +236,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
   }
 
   onCheckboxChange(event: any) {
+    debugger;
     const isChecked = (event.target as HTMLInputElement).checked;
     this.check = isChecked;
     if (isChecked) this.setData();
