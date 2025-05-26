@@ -179,7 +179,6 @@ export class LayoutComponent {
   ngOnInit(): void {
     this.showSidebar = true;
     this.activeMenu = this.topLevelRoute;
-    document.body.style.overflow = "hidden";
 
     this.getSite();
     this.username = sessionStorage.getItem("username");
