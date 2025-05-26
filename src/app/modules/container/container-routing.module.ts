@@ -12,6 +12,7 @@ import { ContainerComponent } from "./container.component";
 import { EditContainerComponent } from "./pages/depot-container/edit-depot-container/edit-container.component";
 import { ViewDepotContainerComponent } from "./pages/depot-container/view-depot-continer/view-container.component";
 import { JobOrderListComponent } from "./tabs/wojo-orders/job-order/job-order-list/job-order-list.component";
+import { EmailApproveComponent } from "./tabs/approve-estimation/email-approve/email-approve.component";
 //import { ExternalContainerComponent } from './pages/external-container/external-container.component';
 
 const routes: Routes = [
@@ -26,6 +27,7 @@ const routes: Routes = [
   { path: "depot/view", component: ViewDepotContainerComponent },
   { path: "pending-est", component: PendingEstimationComponent },
   { path: "job-order-list", component: JobOrderListComponent },
+  { path: "email-approve", component: EmailApproveComponent },
   { path: "**", component: NotFoundComponent },
 ];
 
