@@ -84,6 +84,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
     this.getJobOrderData();
     this.getForeManData();
     this.getWorkOrderData();
+    this.getSpDetails();
   }
 
   private getWorkOrderData() {
@@ -209,6 +210,29 @@ export class JobOrderComponent extends LoggerHolderMixin(
       Remark: this.remark,
     };
     this.sharedData.setData(data);
+  }
+
+  getSpDetails() {
+    const EstiamteID: number = 58;
+    debugger;
+    this.orderService
+      .getSpDetails(EstiamteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            this.repairItem = data[this.index];
+          }
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "ngOnInit"
+          );
+        },
+      });
   }
 
   onCheckboxChange(event: any) {

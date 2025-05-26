@@ -244,6 +244,7 @@ export const API_URLS = {
     UPDATE_JOBORDER: "ApprovePendingEstimateWO/AssignJobOrderToStaff",
     DELETE_JOBORDER: "PendingJobOrderCompletion/DeleteJobOrder",
     DELETE_WORKORDER: "ApprovePendingEstimateWO/DeleteWorkOrderOrEstimate",
+    ApprovePendingEstimateWO: "ApprovePendingEstimateWO/SPDetail",
   },
 
   CLOUSER: {
