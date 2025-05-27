@@ -37,7 +37,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
   estimateID: number = 59;
   siteID: number = 4;
   foremanData: ForemanData[] = [];
-  repairItem: JobOrderDetail[] = [];
+  repairItem: JobOrderDetail;
   workOrder: Estimate;
 
   @Input() jobOrder: any;
@@ -183,13 +183,12 @@ export class JobOrderComponent extends LoggerHolderMixin(
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
-          this.repairItem = data
-            //.filter((item: any) => item.PartCode !== null)
-            .map((item: any) => ({
-              ...item,
-              IsEditable: false,
-            }));
+          // this.repairItem = data
+          //   //.filter((item: any) => item.PartCode !== null)
+          //   .map((item: any) => ({
+          //     ...item,
+          //     IsEditable: false,
+          //   }));
         },
         error: (error) => {
           this.logger?.error(
@@ -222,7 +221,9 @@ export class JobOrderComponent extends LoggerHolderMixin(
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
+            debugger;
             this.repairItem = data[this.index];
+            this.repairItem.IsEditable = false;
           }
         },
         error: (error) => {
@@ -237,7 +238,6 @@ export class JobOrderComponent extends LoggerHolderMixin(
   }
 
   onCheckboxChange(event: any) {
-    debugger;
     const isChecked = (event.target as HTMLInputElement).checked;
     this.check = isChecked;
     if (isChecked) this.setData();
