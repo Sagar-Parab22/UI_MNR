@@ -15,6 +15,7 @@ import {
   Estimate,
   EstimateJob,
   ForemanData,
+  JobOrderDetail,
   RepairItem,
 } from "../models/model.interface";
 import { JobOrderService } from "../services/shared_data.service";
@@ -36,7 +37,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
   estimateID: number = 59;
   siteID: number = 4;
   foremanData: ForemanData[] = [];
-  repairItem: RepairItem[] = [];
+  repairItem: JobOrderDetail[] = [];
   workOrder: Estimate;
 
   @Input() jobOrder: any;

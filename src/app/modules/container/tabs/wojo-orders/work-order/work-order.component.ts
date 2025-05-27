@@ -100,7 +100,6 @@ export class WorkOrderComponent
   ngOnInit(): void {
     this.getWorkOrderData();
     this.getForeManData();
-    debugger;
     this.getSpDetails();
   }
 
