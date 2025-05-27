@@ -7,7 +7,6 @@ import {
   EstimateTransactionDto,
   EstimateTransactionResponse,
 } from "../models/estimation-creation/estimation_creation.interface";
-import { Location } from "@angular/common";
 import { environment } from "../../../../environment/environment";
 
 @Injectable({

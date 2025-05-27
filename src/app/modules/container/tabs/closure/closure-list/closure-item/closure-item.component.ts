@@ -195,8 +195,13 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
+          if (!Array.isArray(data) && data.length <= 0) return;
+
           this.timeSheet = data;
+          const lastItem = this.timeSheet[this.timeSheet.length - 1];
+          this.ClosureForm.patchValue({
+            startTime: this.convertToDateTimeLocal(lastItem.ToTime),
+          });
         },
         error: (error) => {
           this.logger?.error(
