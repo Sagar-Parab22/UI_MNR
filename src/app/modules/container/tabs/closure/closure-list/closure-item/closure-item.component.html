@@ -11,7 +11,7 @@
             class=""
           />
           <h2 class="text-700-title">
-            Job Order ID - <span>{{ "entry.jobOrderId " }}</span>
+            Job Order ID - <span>{{ ClosureForm.get("JoNumber")?.value }}</span>
           </h2>
         </div>
         <p class="text-400">
@@ -23,15 +23,15 @@
       <div class="grid grid-cols-5 gap-3 items-center">
         <div>
           <p class="text-400">Artisan Code/Name</p>
-          <div class="text-700">{{ " entry.artisanName" }}</div>
+          <div class="text-700">{{ ClosureForm.get("AssignedTo")?.value }}</div>
         </div>
         <div>
           <p class="text-400">Artisan's Start Date & Time</p>
-          <input type="datetime-local" class="textbox-180" formControlName="startTime"  [min]="minDateTime" [max]="maxDateTime"/>
+          <input type="datetime-local" class="textbox-180" formControlName="startTime"  [min]="minDateTime" [max]="maxDateTime" onchange="onChange()"/>
         </div>
         <div>
           <p class="text-400">Artisan's End Date & Time</p>
-          <input type="datetime-local" class="textbox-180" formControlName="endTime" [min]="minDateTime" [max]="maxDateTime"/>
+          <input type="datetime-local" class="textbox-180" formControlName="endTime" [min]="minDateTime" [max]="maxDateTime" onchange="onChange()"/>
         </div>
         <div>
           <p class="text-400">Time Spent by Artisan</p>
@@ -65,12 +65,12 @@
             </thead>
             <tbody>
               <tr *ngFor="let t of timeSheet" class="text-400">
-                <td class="px-3 py-2">{{ t.artisanName }}</td>
-                <td class="px-3 py-2">{{ t.startDateTime }}</td>
-                <td class="px-3 py-2">{{ t.endDateTime }}</td>
-                <td class="px-3 py-2">{{ t.timeSpent }}</td>
-                <td class="px-3 py-2">{{ t.createdBy }}</td>
-                <td class="px-3 py-2">{{ t.createdOn }}</td>
+                <td class="px-3 py-2">{{ t.SttafCodeName }}</td>
+                <td class="px-3 py-2">{{ t.StartTime }}</td>
+                <td class="px-3 py-2">{{ t.ToTime }}</td>
+                <td class="px-3 py-2">{{ t.TotalTime }}</td>
+                <td class="px-3 py-2">{{"John Doe" }}</td>
+                <td class="px-3 py-2">{{ t.CrtDate }}</td>
                 <!-- <td
                   class="px-3 py-2 text-center text-red-600 text-lg cursor-pointer"
                 >
@@ -82,5 +82,14 @@
         </div>
       </div>
     </div>
+    <div class="flex justify-between mt-4">
+      <button class="btn-cancel">Print</button>
+      <div class="space-x-4">
+        <button class="btn-cancel" (click)="onDelete()">Delete JobOrder</button>
+    
+        <button class="btn-cancel" (click)="completeJobOrder()">Complete JobOrder</button>
+        <!-- <button class="btn-add text-white">Complete & Close</button> -->
+      </div>
+      </div>
   </div>
 </form>

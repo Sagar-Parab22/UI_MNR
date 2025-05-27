@@ -70,6 +70,9 @@ export class ClosureComponent
       });
   }
 
+  completeJobOrder() {}
+  onDelete() {}
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();

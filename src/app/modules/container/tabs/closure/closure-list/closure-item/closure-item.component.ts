@@ -14,6 +14,7 @@ import { ClouserService } from "../../../../services/clouser.service";
 import {
   EstimateDetails,
   JobOrder,
+  JobOrderTimeEntry,
   TimeSheetDTO,
 } from "../../models/model.interface";
 import { CommonModule } from "@angular/common";
@@ -39,13 +40,17 @@ export class ClosureItemComponent
   jobOrderData: EstimateDetails;
   pendingJobOrderCompletionList: JobOrder;
   reassignJobOrderList: any;
-  timeSheet: any;
+  timeSheet: JobOrderTimeEntry[] = [];
   ClosureForm!: FormGroup;
   check: boolean;
   dateValue: string = ""; // Must be in 'YYYY-MM-DDTHH:mm' format
   endValue: any;
   minDateTime!: string;
   maxDateTime!: string;
+  Flag: string = "Auto";
+  EstimateDetailID: number;
+  EstimateID: number;
+  // Time: JobOrderTimeEntry;
 
   constructor(
     public inject: Injector,
@@ -62,6 +67,8 @@ export class ClosureItemComponent
         startTime: [""],
         endTime: [""],
         timeSpent: ["", [this.timeFormatValidator()]],
+        JoNumber: [""],
+        AssignedTo: [""],
       },
       {
         validators: [this.dateTimeRangeValidator("startTime", "endTime")],
@@ -91,7 +98,8 @@ export class ClosureItemComponent
               this.jobOrderData.EstimateID,
               4 // TODO
             );
-
+            this.EstimateID = this.jobOrderData.EstimateID;
+            this.EstimateDetailID = this.jobOrderData.EstimateDetailID;
             this.ClosureForm.patchValue({
               startTime: this.convertToDateTimeLocal(
                 this.jobOrderData.EstimateCreatedDate
@@ -125,6 +133,14 @@ export class ClosureItemComponent
           debugger;
           if (Array.isArray(data) && data.length > 0) {
             this.pendingJobOrderCompletionList = data[this.index];
+
+            this.ClosureForm.get("JoNumber")?.setValue(
+              this.pendingJobOrderCompletionList.JONumber
+            );
+            this.ClosureForm.get("AssignedTo")?.setValue(
+              this.pendingJobOrderCompletionList.AssignedTo
+            );
+
             this.getReassignJobOrderList(
               4,
               this.pendingJobOrderCompletionList.StaffId,
@@ -246,7 +262,7 @@ export class ClosureItemComponent
     if (cleaned.length > 5) {
       cleaned = cleaned.slice(0, 5);
     }
-
+    this.Flag = "Manual";
     this.ClosureForm.patchValue({ timeSpent: cleaned });
   }
 
@@ -285,16 +301,17 @@ export class ClosureItemComponent
 
   InsertTimeSheet(): void {
     const timeSheetDto: TimeSheetDTO = {
-      EstimateDtlId: this.timeSheet.EstimateDtlId,
+      EstimateDtlId: this.EstimateDetailID,
       ArtisanStartDate: this.ClosureForm.get("startTime")?.value,
       ArtisanEndDate: this.ClosureForm.get("endTime")?.value,
       TimeSpent: this.ClosureForm.get("timeSpent")?.value,
       StaffId: this.pendingJobOrderCompletionList.StaffId,
       CrtBy: "4",
       GeoId: 4,
-      Flag: this.timeSheet.Flag,
+      Flag: this.Flag,
       JONo: this.pendingJobOrderCompletionList.JONumber,
     };
+    debugger;
 
     this.clouserService
       .InsertTimeSheet(timeSheetDto)
@@ -302,8 +319,6 @@ export class ClosureItemComponent
       .subscribe({
         next: (data) => {
           debugger;
-          //this.timeSheet = data;
-
           this.getTimeSheet(
             this.pendingJobOrderCompletionList.StaffId,
             this.pendingJobOrderCompletionList.JONumber
@@ -338,5 +353,62 @@ export class ClosureItemComponent
         return null;
       }
     };
+  }
+
+  completeJobOrder() {
+    var data: any = {
+      EstimateId: this.EstimateID,
+      JobOrderNo: this.pendingJobOrderCompletionList.JONumber,
+      EstimateDtlID: this.EstimateDetailID,
+    };
+
+    this.clouserService
+      .completeJobOrder(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "InsertTimeSheet"
+          );
+        },
+      });
+    // throw new Error("Method not implemented.");
+  }
+  onDelete() {
+    const data: any = {
+      JONo: this.pendingJobOrderCompletionList.JONumber,
+      StaffId: this.pendingJobOrderCompletionList.StaffId,
+      EstimateDtlID: this.EstimateDetailID,
+      EstimateId: this.EstimateID,
+    };
+
+    this.clouserService
+      .deleteJobOrder(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "deleteJobOrder"
+          );
+        },
+      });
+
+    throw new Error("Method not implemented.");
+  }
+
+  onChange(): void {
+    this.Flag = "Auto";
   }
 }

@@ -85,8 +85,10 @@ export class ClouserService {
   }
 
   deleteJobOrder(estimateDetailDto: EstimateDetailDto): Observable<any> {
-    return this.baseApiService.post(
+    return this.baseApiService.deleteWithBody(
       API_URLS.WORKJOBORDER.DELETE_JOBORDER,
+      undefined,
+      undefined,
       estimateDetailDto
     );
   }
@@ -97,4 +99,8 @@ export class ClouserService {
       timeSheet
     );
   }
+
+  // deleteJobOrder(EstimateDetail: EstimateDetailDto): Observable<any> {
+  //   return this.baseApiService.get(API_URLS.WORKJOBORDER.DELETE_JOBORDER);
+  // }
 }

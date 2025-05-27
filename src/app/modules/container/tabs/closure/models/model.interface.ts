@@ -75,3 +75,26 @@ export interface TimeSheetDTO {
   ErrorMessage?: string | null;
   JONo?: string | null;
 }
+
+export interface JobOrderTimeEntry {
+  CrtBy: string;
+  CrtDate: string;
+  JobOrder: string;
+  StartTime: string;
+  SttafCodeName: string;
+  ToTime: string;
+  TotalTime: string;
+}
+
+export interface EstimateDetailDto {
+  EstimateId: number;
+  JobOrderNo: string;
+  EstimateDtlID: number;
+}
+
+export interface JobOrderDto {
+  JONo: string;
+  StaffId: number;
+  EstimateDtlID: number;
+  EstimateId: number;
+}
