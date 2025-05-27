@@ -7,6 +7,7 @@ import {
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
+  ValidationErrors,
   ValidatorFn,
 } from "@angular/forms";
 import { ClouserService } from "../../../../services/clouser.service";
@@ -15,7 +16,7 @@ import {
   JobOrder,
   TimeSheetDTO,
 } from "../../models/model.interface";
-import { CommonModule, Time } from "@angular/common";
+import { CommonModule } from "@angular/common";
 import { ClosureSharedService } from "../../services/sharedService.service";
 
 @Component({
@@ -43,6 +44,8 @@ export class ClosureItemComponent
   check: boolean;
   dateValue: string = ""; // Must be in 'YYYY-MM-DDTHH:mm' format
   endValue: any;
+  minDateTime!: string;
+  maxDateTime!: string;
 
   constructor(
     public inject: Injector,
@@ -61,7 +64,7 @@ export class ClosureItemComponent
         timeSpent: ["", [this.timeFormatValidator()]],
       },
       {
-        validators: this.dateRangeValidator("startTime", "endTime"),
+        validators: [this.dateTimeRangeValidator("startTime", "endTime")],
       }
     );
 
@@ -95,6 +98,11 @@ export class ClosureItemComponent
               ),
               endTime: this.getCurrentDateTimeLocal(),
             });
+
+            this.minDateTime = this.convertToDateTimeLocal(
+              this.jobOrderData.EstimateCreatedDate
+            );
+            this.maxDateTime = this.getCurrentDateTimeLocal();
           }
         },
         error: (error) => {
@@ -281,11 +289,11 @@ export class ClosureItemComponent
       ArtisanStartDate: this.ClosureForm.get("startTime")?.value,
       ArtisanEndDate: this.ClosureForm.get("endTime")?.value,
       TimeSpent: this.ClosureForm.get("timeSpent")?.value,
-      StaffId: this.timeSheet.StaffId,
-      CrtBy: this.timeSheet.CrtBy,
+      StaffId: this.pendingJobOrderCompletionList.StaffId,
+      CrtBy: "4",
       GeoId: 4,
       Flag: this.timeSheet.Flag,
-      JONo: this.timeSheet.JONo,
+      JONo: this.pendingJobOrderCompletionList.JONumber,
     };
 
     this.clouserService
@@ -294,9 +302,12 @@ export class ClosureItemComponent
       .subscribe({
         next: (data) => {
           debugger;
-          this.timeSheet = data;
+          //this.timeSheet = data;
 
-          this.getTimeSheet(this.timeSheet.StaffId, this.timeSheet.JONo);
+          this.getTimeSheet(
+            this.pendingJobOrderCompletionList.StaffId,
+            this.pendingJobOrderCompletionList.JONumber
+          );
         },
         error: (error) => {
           this.logger?.error(
@@ -309,14 +320,23 @@ export class ClosureItemComponent
       });
   }
 
-  dateRangeValidator(startKey: string, endKey: string): ValidatorFn {
-    return (group: AbstractControl): { [key: string]: any } | null => {
-      const start = new Date(group.get(startKey)?.value);
-      const end = new Date(group.get(endKey)?.value);
-      if (!start || !end || isNaN(start.getTime()) || isNaN(end.getTime())) {
+  dateTimeRangeValidator(startKey: string, endKey: string): ValidatorFn {
+    return (group: AbstractControl): ValidationErrors | null => {
+      const start = group.get(startKey)?.value;
+      const end = group.get(endKey)?.value;
+
+      if (!start || !end) return null;
+
+      const startDate = new Date(start);
+      const endDate = new Date(end);
+
+      if (endDate < startDate) {
+        group.get(endKey)?.setErrors({ invalidRange: true });
+        return { invalidRange: true };
+      } else {
+        group.get(endKey)?.setErrors(null);
         return null;
       }
-      return end >= start ? null : { dateRangeInvalid: true };
     };
   }
 }

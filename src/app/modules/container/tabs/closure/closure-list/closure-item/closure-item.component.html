@@ -20,24 +20,25 @@
       </div>
 
       <!-- Form Grid -->
-      <div class="grid grid-cols-4 gap-4 items-center">
+      <div class="grid grid-cols-5 gap-3 items-center">
         <div>
           <p class="text-400">Artisan Code/Name</p>
           <div class="text-700">{{ " entry.artisanName" }}</div>
         </div>
         <div>
           <p class="text-400">Artisan's Start Date & Time</p>
-          <input type="datetime-local" class="textbox-180" formControlName="startTime"  [min]="ClosureForm.get('startTime')?.value" [max]="ClosureForm.get('endTime')?.value"/>
+          <input type="datetime-local" class="textbox-180" formControlName="startTime"  [min]="minDateTime" [max]="maxDateTime"/>
         </div>
         <div>
           <p class="text-400">Artisan's End Date & Time</p>
-          <input type="datetime-local" class="textbox-180" formControlName="endTime" [min]="ClosureForm.get('startTime')?.value" [max]="ClosureForm.get('endTime')?.value"/>
+          <input type="datetime-local" class="textbox-180" formControlName="endTime" [min]="minDateTime" [max]="maxDateTime"/>
         </div>
         <div>
           <p class="text-400">Time Spent by Artisan</p>
           <input type="text" class="textbox-180" placeholder="HH:MM" maxlength="5" formControlName="timeSpent" (input)="onTimeInput($event)"
           />
         </div>
+        <button class="btn-add mt-4 " (click)="InsertTimeSheet()">Insert</button>
       </div>
 
       <!-- Timesheet Table -->
