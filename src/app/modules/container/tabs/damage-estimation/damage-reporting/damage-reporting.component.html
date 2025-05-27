@@ -5,7 +5,7 @@
         <!-- Location Code -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Location Code</label>
-          <app-searchable-dropdown [items]="LocationCodeList" [labelField]="'Name'" [valueField]="'ID'"
+          <app-searchable-dropdown [items]="LocationCodeList" [labelField]="'Name'" [valueField]="'Code'"
             [placeholder]="'Select Location Code'" (selectionChange)="fillLocationCodeDependent($event)"
             formControlName="LocationCode" class="w-full">
           </app-searchable-dropdown>
@@ -31,7 +31,7 @@
         <!-- Component Code -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Component Code</label>
-          <app-searchable-dropdown [items]="ComponentCodeList" [labelField]="'Name'" [valueField]="'ID'"
+          <app-searchable-dropdown [items]="ComponentCodeList" [labelField]="'Name'" [valueField]="'Code'"
             [placeholder]="'Select Component Code'" (selectionChange)="fillComponentCodeDependent($event)"
             formControlName="CompCode" class="w-full">
           </app-searchable-dropdown>
