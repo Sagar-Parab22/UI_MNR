@@ -255,5 +255,6 @@ export const API_URLS = {
     REASSIGNJOBOREDER_LIST: "PendingJobOrderCompletion/ReassignJobOrderDetail",
     TIMESHEET_LIST: "PendingJobOrderCompletion/TimeSheetList",
     COMPLETEJOBOREDER: "PendingJobOrderCompletion/CompleteJobOrder",
+    INSERTTIMESHEET: " PendingJobOrderCompletion/InsertTimeSheet",
   },
 };

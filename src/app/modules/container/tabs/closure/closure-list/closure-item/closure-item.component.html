@@ -27,15 +27,16 @@
         </div>
         <div>
           <p class="text-400">Artisan's Start Date & Time</p>
-          <input type="datetime-local" class="textbox-180" />
+          <input type="datetime-local" class="textbox-180" formControlName="startTime"  [min]="ClosureForm.get('startTime')?.value" [max]="ClosureForm.get('endTime')?.value"/>
         </div>
         <div>
           <p class="text-400">Artisan's End Date & Time</p>
-          <input type="datetime-local" class="textbox-180" />
+          <input type="datetime-local" class="textbox-180" formControlName="endTime" [min]="ClosureForm.get('startTime')?.value" [max]="ClosureForm.get('endTime')?.value"/>
         </div>
         <div>
           <p class="text-400">Time Spent by Artisan</p>
-          <input type="text" class="textbox-180" placeholder="HH:MM" />
+          <input type="text" class="textbox-180" placeholder="HH:MM" maxlength="5" formControlName="timeSpent" (input)="onTimeInput($event)"
+          />
         </div>
       </div>
 
