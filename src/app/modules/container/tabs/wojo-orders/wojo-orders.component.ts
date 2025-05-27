@@ -86,7 +86,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                   return of(null);
                 })
               );
-            }, 2) // Process 2 updates in parallel
+            }, 1) // Process 2 updates in parallel
           );
         })
       )
