@@ -6,7 +6,7 @@ import { ApprovalService } from "../../services/approval.service";
 import { Estimate, EstimateHeaderDto } from "./models/models.interface";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { Router } from "@angular/router";
+import { Router, ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-approve-estimation",
@@ -29,12 +29,13 @@ export class ApproveEstimationComponent
   implements OnInit
 {
   showOldEstimations = false;
-  EstimationID: number = 59;
+  EstimationID: number = 0;
   SiteID: number = 4;
   estimationData: Estimate | null = null;
   estimationForm!: FormGroup;
   private fb = inject(FormBuilder);
   private route = inject(Router);
+  private activatedRoute = inject(ActivatedRoute);
 
   constructor(
     public inject: Injector,
@@ -73,6 +74,11 @@ export class ApproveEstimationComponent
   }
 
   ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      const containerId = params["id"];
+      this.EstimationID = containerId;
+    });
+
     this.approvalService
       .getApprovalData(this.EstimationID, this.SiteID)
       .subscribe({

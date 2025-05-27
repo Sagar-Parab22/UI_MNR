@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
-import { Observable } from "rxjs";
+import { Observable, takeUntil, Subject, BehaviorSubject, switchMap, tap, of } from "rxjs";
 import { API_URLS } from "../../../shared/constants/constants";
 import { BaseApiService } from "../../../shared/service/base-api.service";
 import {
@@ -9,6 +9,7 @@ import {
 } from "../models/estimation-creation/estimation_creation.interface";
 import { Location } from "@angular/common";
 import { environment } from "../../../../environment/environment";
+import { ActivatedRoute } from "@angular/router";
 
 @Injectable({
   providedIn: "root",
@@ -16,7 +17,15 @@ import { environment } from "../../../../environment/environment";
 export class ContainerService {
   private apiUrl = environment.DMSUrl;
   http = inject(HttpClient);
-  constructor(private baseApiService: BaseApiService) {}
+  ContainerNo: string;
+  private containerDataSubject = new BehaviorSubject<any>(null);
+  containerData$ = this.containerDataSubject.asObservable();
+  private destroy$ = new Subject<void>();
+
+  constructor(
+    private baseApiService: BaseApiService,
+    private route: ActivatedRoute,
+  ) {}
 
   getDepotContainers(): Observable<any[]> {
     const params = new HttpParams()
@@ -34,10 +43,6 @@ export class ContainerService {
         .set("GeoId", "50"),
     });
   }
-
-  // updateContainer(containerData: any): Observable<any> {
-  //   return this.http.put(`${this.apiUrl}/update`, containerData);
-  // }
 
   getIsoSizeType(): Observable<any[]> {
     const headers = new HttpHeaders({
@@ -120,6 +125,22 @@ export class ContainerService {
     );
   }
 
+  getByContainerData(): Observable<any> {
+    return this.route.queryParams.pipe(
+      switchMap(params => {
+        const containerId = params["id"];
+        if (Number(containerId) > 0) {
+          return this.getByContainer(containerId).pipe(
+            tap(data => {
+              this.containerDataSubject.next(data[0]);
+            })
+          );
+        }
+        return of(null);
+      })
+    );
+  }
+
   getByContainer(id: any): Observable<any[]> {
     const headers = new HttpHeaders({
       SiteID: "4",
@@ -131,6 +152,7 @@ export class ContainerService {
       { headers }
     );
   }
+
 
   uploadImage(base64: string, id: any): Observable<any> {
     const headers = new HttpHeaders({

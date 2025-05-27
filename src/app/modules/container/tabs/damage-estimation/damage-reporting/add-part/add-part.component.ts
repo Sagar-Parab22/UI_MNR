@@ -11,6 +11,7 @@ import { catchError, finalize } from 'rxjs/operators';
 import { SearchableDropdownComponent } from "../../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ReactiveFormsModule } from "@angular/forms";
+import { Part } from "../damage-reporting.component";
 
 @LogClass()
 @Component({
@@ -44,6 +45,9 @@ export class AddPartComponent
   isLoading: boolean = false;
   errorMessage: string = '';
   partForm: FormGroup;
+  partDtlNo: string = '';
+  parts: Part[] = [];
+
 
   constructor(
     public inject: Injector,
@@ -219,7 +223,7 @@ export class AddPartComponent
     this.isLoading = true;
     this.errorMessage = '';
     const partDtlId: number = selectedItem?.partId;
-    const partDtlNo: string = selectedItem?.partNo;
+    this.partDtlNo = selectedItem?.partNo;
 
 
     if (!partDtlId) {
@@ -265,8 +269,11 @@ export class AddPartComponent
   }
 
   allDataGet() {
+
+    this.addPartComponent();
+    
    this.partForm.patchValue({
-    partNo: this.partForm.get('partNo')?.value,
+    partNo: this.partDtlNo,
     partId: this.partForm.get('partId')?.value,
     Qty: this.partForm.get('Qty')?.value,
     PartUOMID: this.partForm.get('PartUOMID')?.value,
@@ -274,6 +281,21 @@ export class AddPartComponent
    });
 
    this.partData.emit(this.partForm.value);
+  }
+
+  addPartComponent() {
+    const newIndex = this.parts.length;
+    this.parts.push({
+      PartUOMID: '',
+      Qty: 0,
+      partNo: 0,
+      partNo1: 0,
+      partNo2: 0,
+      partNo3: 0,
+      partNo4: 0,
+      partNo5: 0,
+      MaxQty: 0
+    });
   }
 
   ngOnDestroy(): void {

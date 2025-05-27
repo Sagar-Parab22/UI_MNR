@@ -1,16 +1,30 @@
-import { Component, Injector, Input, OnDestroy, OnInit } from "@angular/core";
+import { Component, Injector, Input, OnDestroy, OnInit, inject } from "@angular/core";
 import { Subject, takeUntil } from "rxjs";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
-import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+} from "@angular/forms";
 import { ClouserService } from "../../../../services/clouser.service";
-import { EstimateDetails, JobOrder } from "../../models/model.interface";
+import {
+  EstimateDetails,
+  JobOrder,
+  JobOrderTimeEntry,
+  TimeSheetDTO,
+} from "../../models/model.interface";
 import { CommonModule } from "@angular/common";
 import { ClosureSharedService } from "../../services/sharedService.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-closure-item",
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, FormsModule],
   templateUrl: "./closure-item.component.html",
   styleUrl: "./closure-item.component.css",
 })
@@ -24,12 +38,21 @@ export class ClosureItemComponent
 {
   @Input() index!: number;
   private destroy$ = new Subject<void>();
+  private activatedRoute = inject(ActivatedRoute);
   jobOrderData: EstimateDetails;
   pendingJobOrderCompletionList: JobOrder;
   reassignJobOrderList: any;
-  timeSheet: any;
+  timeSheet: JobOrderTimeEntry[] = [];
   ClosureForm!: FormGroup;
   check: boolean;
+  dateValue: string = ""; // Must be in 'YYYY-MM-DDTHH:mm' format
+  endValue: any;
+  minDateTime!: string;
+  maxDateTime!: string;
+  Flag: string = "Auto";
+  EstimateDetailID: number;
+  EstimateID: number;
+  // Time: JobOrderTimeEntry;
 
   constructor(
     public inject: Injector,
@@ -41,26 +64,61 @@ export class ClosureItemComponent
   }
 
   ngOnInit(): void {
-    this.ClosureForm = this.fb.group({});
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      const containerId = params["id"];
+      this.EstimateID = containerId;
+    });
+    
+    this.ClosureForm = this.fb.group(
+      {
+        startTime: [""],
+        endTime: [""],
+        timeSpent: ["", [this.timeFormatValidator()]],
+        JoNumber: [""],
+        AssignedTo: [""],
+      },
+      {
+        validators: [this.dateTimeRangeValidator("startTime", "endTime")],
+      }
+    );
+
+    this.ClosureForm.get("startTime")?.valueChanges.subscribe(() =>
+      this.calculateDuration()
+    );
+    this.ClosureForm.get("endTime")?.valueChanges.subscribe(() =>
+      this.calculateDuration()
+    );
     this.fillAllJobOrders();
   }
 
   fillAllJobOrders(): void {
-    const estimateID = 59;
-    const siteID = 4;
     debugger;
+    const estimateID = this.EstimateID;
+    const siteID = 4;
     this.clouserService
       .getPendingWorkOrderDetails(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
           if (Array.isArray(data) && data.length > 0) {
             this.jobOrderData = data[this.index];
             this.getPendingJobOrderCompletionList(
               this.jobOrderData.EstimateID,
               4 // TODO
             );
+            this.EstimateID = this.jobOrderData.EstimateID;
+            this.EstimateDetailID = this.jobOrderData.EstimateDetailID;
+            this.ClosureForm.patchValue({
+              startTime: this.convertToDateTimeLocal(
+                this.jobOrderData.EstimateCreatedDate
+              ),
+              endTime: this.getCurrentDateTimeLocal(),
+            });
+
+            this.minDateTime = this.convertToDateTimeLocal(
+              this.jobOrderData.EstimateCreatedDate
+            );
+            this.maxDateTime = this.getCurrentDateTimeLocal();
           }
         },
         error: (error) => {
@@ -83,6 +141,14 @@ export class ClosureItemComponent
           debugger;
           if (Array.isArray(data) && data.length > 0) {
             this.pendingJobOrderCompletionList = data[this.index];
+
+            this.ClosureForm.get("JoNumber")?.setValue(
+              this.pendingJobOrderCompletionList.JONumber
+            );
+            this.ClosureForm.get("AssignedTo")?.setValue(
+              this.pendingJobOrderCompletionList.AssignedTo
+            );
+
             this.getReassignJobOrderList(
               4,
               this.pendingJobOrderCompletionList.StaffId,
@@ -165,5 +231,192 @@ export class ClosureItemComponent
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  convertToDateTimeLocal(input: string): string {
+    const date = new Date(input);
+    const pad = (n: number) => n.toString().padStart(2, "0");
+
+    const yyyy = date.getFullYear();
+    const MM = pad(date.getMonth() + 1);
+    const dd = pad(date.getDate());
+    const hh = pad(date.getHours());
+    const mm = pad(date.getMinutes());
+
+    return `${yyyy}-${MM}-${dd}T${hh}:${mm}`;
+  }
+
+  getCurrentDateTimeLocal(): string {
+    const now = new Date();
+    const pad = (n: number) => n.toString().padStart(2, "0");
+
+    const year = now.getFullYear();
+    const month = pad(now.getMonth() + 1);
+    const day = pad(now.getDate());
+    const hours = pad(now.getHours());
+    const minutes = pad(now.getMinutes());
+
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+  }
+
+  onTimeInput(event: Event): void {
+    const input = (event.target as HTMLInputElement).value;
+
+    let cleaned = input.replace(/[^0-9:]/g, "");
+    if (/^\d{3,4}$/.test(cleaned) && cleaned.indexOf(":") === -1) {
+      cleaned = cleaned.slice(0, 2) + ":" + cleaned.slice(2);
+    }
+
+    if (cleaned.length > 5) {
+      cleaned = cleaned.slice(0, 5);
+    }
+    this.Flag = "Manual";
+    this.ClosureForm.patchValue({ timeSpent: cleaned });
+  }
+
+  timeFormatValidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const valid = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(control.value);
+      return valid || control.value === "" ? null : { timeFormat: true };
+    };
+  }
+
+  calculateDuration(): void {
+    const start = this.ClosureForm.get("startTime")?.value;
+    const end = this.ClosureForm.get("endTime")?.value;
+
+    if (start && end) {
+      const startDate = new Date(start);
+      const endDate = new Date(end);
+
+      const diffMs = endDate.getTime() - startDate.getTime();
+
+      if (diffMs < 0) {
+        this.ClosureForm.get("timeSpent")?.setValue("00:00");
+        return;
+      }
+
+      const diffMins = Math.floor(diffMs / 60000);
+      const hours = Math.floor(diffMins / 60);
+      const minutes = diffMins % 60;
+
+      const pad = (n: number) => n.toString().padStart(2, "0");
+      const formatted = `${pad(hours)}:${pad(minutes)}`;
+
+      this.ClosureForm.get("timeSpent")?.setValue(formatted);
+    }
+  }
+
+  InsertTimeSheet(): void {
+    const timeSheetDto: TimeSheetDTO = {
+      EstimateDtlId: this.EstimateDetailID,
+      ArtisanStartDate: this.ClosureForm.get("startTime")?.value,
+      ArtisanEndDate: this.ClosureForm.get("endTime")?.value,
+      TimeSpent: this.ClosureForm.get("timeSpent")?.value,
+      StaffId: this.pendingJobOrderCompletionList.StaffId,
+      CrtBy: "4",
+      GeoId: 4,
+      Flag: this.Flag,
+      JONo: this.pendingJobOrderCompletionList.JONumber,
+    };
+    debugger;
+
+    this.clouserService
+      .InsertTimeSheet(timeSheetDto)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+          this.getTimeSheet(
+            this.pendingJobOrderCompletionList.StaffId,
+            this.pendingJobOrderCompletionList.JONumber
+          );
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "InsertTimeSheet"
+          );
+        },
+      });
+  }
+
+  dateTimeRangeValidator(startKey: string, endKey: string): ValidatorFn {
+    return (group: AbstractControl): ValidationErrors | null => {
+      const start = group.get(startKey)?.value;
+      const end = group.get(endKey)?.value;
+
+      if (!start || !end) return null;
+
+      const startDate = new Date(start);
+      const endDate = new Date(end);
+
+      if (endDate < startDate) {
+        group.get(endKey)?.setErrors({ invalidRange: true });
+        return { invalidRange: true };
+      } else {
+        group.get(endKey)?.setErrors(null);
+        return null;
+      }
+    };
+  }
+
+  completeJobOrder() {
+    var data: any = {
+      EstimateId: this.EstimateID,
+      JobOrderNo: this.pendingJobOrderCompletionList.JONumber,
+      EstimateDtlID: this.EstimateDetailID,
+    };
+
+    this.clouserService
+      .completeJobOrder(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "InsertTimeSheet"
+          );
+        },
+      });
+    // throw new Error("Method not implemented.");
+  }
+  onDelete() {
+    const data: any = {
+      JONo: this.pendingJobOrderCompletionList.JONumber,
+      StaffId: this.pendingJobOrderCompletionList.StaffId,
+      EstimateDtlID: this.EstimateDetailID,
+      EstimateId: this.EstimateID,
+    };
+
+    this.clouserService
+      .deleteJobOrder(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "deleteJobOrder"
+          );
+        },
+      });
+
+    throw new Error("Method not implemented.");
+  }
+
+  onChange(): void {
+    this.Flag = "Auto";
   }
 }
