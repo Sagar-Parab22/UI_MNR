@@ -58,7 +58,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
         mergeMap((jobOrders) => {
           const records = jobOrders.map(({ index, ...rest }: any) => rest);
 
-          debugger;
           return from(records).pipe(
             mergeMap((job) => {
               const data = {
@@ -100,9 +99,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     const EstiamteID = 59;
     const SiteID = 4;
     this.service.deleteWorkOrder(EstiamteID, SiteID).subscribe({
-      next: (res) => {
-        debugger;
-      },
+      next: (res) => {},
       error: (error) => {
         this.logger?.error(
           "Error Occured",
@@ -134,7 +131,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
               return this.service.deleteJobOrder(data).pipe(
                 tap((res) => console.log("Updated:", res)),
                 catchError((err) => {
-                  debugger;
                   this.logger?.error(
                     "Error updating job order:",
                     err,
@@ -158,7 +154,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   updateWorkOrderData() {
-    debugger;
     const data = {
       GeoId: 4,
       EstimateID: 59,
@@ -166,9 +161,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       CrtBy: 4,
     };
     this.service.updatejoborder(data).subscribe({
-      next: (res) => {
-        debugger;
-      },
+      next: (res) => {},
       error: (error) => {
         this.logger?.error(
           "Error Occured",

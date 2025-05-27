@@ -214,14 +214,13 @@ export class JobOrderComponent extends LoggerHolderMixin(
 
   getSpDetails() {
     const EstiamteID: number = 58;
-    debugger;
+
     this.orderService
       .getSpDetails(EstiamteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
-            debugger;
             this.repairItem = data[this.index];
             this.repairItem.IsEditable = false;
           }
@@ -253,8 +252,8 @@ export class JobOrderComponent extends LoggerHolderMixin(
     }
   }
 
-  toggleEdit(item: any) {
-    item.IsEditable = !item.IsEditable;
+  toggleEdit(item: boolean) {
+    this.repairItem.IsEditable = !item;
   }
 
   ngOnDestroy(): void {
