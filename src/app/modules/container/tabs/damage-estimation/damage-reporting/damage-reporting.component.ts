@@ -1,4 +1,4 @@
-import { Component, Injector, Input, OnDestroy, OnInit } from "@angular/core";
+import { Component, EventEmitter, Injector, Input, OnDestroy, OnInit, Output } from "@angular/core";
 import { UploadImageComponent } from "./upload-image/upload-image.component";
 import { AddPartComponent } from "./add-part/add-part.component";
 import { CommonModule } from "@angular/common";
@@ -90,6 +90,7 @@ export class DamageReportingComponent
   };
 
   ContainerNo: string;
+  @Output() submitted = new EventEmitter<void>();
 
   constructor(
     public inject: Injector,
@@ -489,12 +490,12 @@ export class DamageReportingComponent
     });
   }
 
-  ChargeCalculation(){
+  ChargeCalculation() {
     debugger;
     const materialCharges = this.estimateForm.get('MaterialRate')?.value * this.estimateForm.get('LabourHrs')?.value;
     const totalCharges = this.estimateForm.get('LabourValue')?.value + materialCharges;
     this.estimateForm.get('TotalValue')?.setValue(totalCharges);
-   }
+  }
 
 
   ////  Material Rate	and labour rate api ////
@@ -559,7 +560,7 @@ export class DamageReportingComponent
       uomName: this.parts[0]?.PartUOMID || '',
 
       labourRate: this.formSelectionData.LabourCharges || 0,
-      materialRate: this.formSelectionData.materialRate || 0, 
+      materialRate: this.formSelectionData.materialRate || 0,
       labourHrs: this.formSelectionData.labourHrs || 0,
       materialValue: this.formSelectionData.materialValue || 0,
       labourValue: this.formSelectionData.labourValue || 0,
@@ -612,7 +613,8 @@ export class DamageReportingComponent
   }
 
 
-  Submit() {
+  submit() {
+    this.submitted.emit(); // Emit the event
     if (this.damageForm.value) {
       let formData = this.formSelectionData
       const mainFormData = this.damageForm.value;

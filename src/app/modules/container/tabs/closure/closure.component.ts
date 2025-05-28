@@ -1,4 +1,4 @@
-import { Component, Injector, OnDestroy, OnInit, inject } from "@angular/core";
+import { Component, EventEmitter, Injector, OnDestroy, OnInit, Output, inject } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -37,6 +37,7 @@ export class ClosureComponent
   jobOrderData: EstimateDetails;
   pendingJobOrderCompletionList: JobOrder[] = [];
   EstimateID: number;
+  @Output() submitted = new EventEmitter<void>();
 
   constructor(
     public inject: Injector,
