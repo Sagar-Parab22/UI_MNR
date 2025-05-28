@@ -82,7 +82,7 @@
         />
       </div> -->
 
-      <div class="w-[50%]">
+      <div class="w-[25%]">
         <label class="text-400 block">Map Component Code</label>
         <!-- <select class="textbox-420 text-400" formControlName="components">
           <option>Select</option>
@@ -100,11 +100,11 @@
         >
         </app-multi-select-dropdown>
       </div>
-      <div class="w-[50%]">
+      <div class="w-[25%]">
         <label class="text-400 block">Map this code with Repair item</label>
         <app-multi-select-dropdown
           formControlName="repairIds"
-          [placeholder]="'Select Repair Types'"
+          [placeholder]="'Select Repair Items'"
           optionKey="Id"
           optionValue="Description"
           [options]="masterService.repairItemList"

@@ -11,6 +11,7 @@ import { MastersService } from "../../../../services/masters.service";
 import { LIST_LOCATION_COLUMNS } from "../../../../table-configs/list-location.columns";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { map } from "rxjs/operators";
+import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
 
 @Component({
   selector: "app-list-location",
@@ -36,11 +37,15 @@ export class ListLocationComponent {
   deleteMessage: string | null = null;
   pendingDeleteCode: string | null = null;
   pendingDeleteId: string | number | null = null;
+  filteredRows: any[] = [];
   columns: TableColumnSort[] = LIST_LOCATION_COLUMNS;
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
   sharedService = inject(SharedDataService);
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private excelExportService: ExcelExportService
+  ) {}
 
   ngOnInit(): void {
     // Initialize the filter form
@@ -65,6 +70,10 @@ export class ListLocationComponent {
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
+    });
+
+    this.locationData$.subscribe((data) => {
+      this.filteredRows = data;
     });
   }
 
@@ -138,5 +147,26 @@ export class ListLocationComponent {
         },
       });
     }
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRows || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(filteredData, "LocationList");
   }
 }

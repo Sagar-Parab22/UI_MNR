@@ -214,7 +214,7 @@ export class AddLocationComponent {
   }
 
   onReset(): void {
-    this.navigateBack();
+    this.locationForm.reset();
   }
 
   toggleForm(): void {

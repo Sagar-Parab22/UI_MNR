@@ -1,3 +1,9 @@
+<div>
+  <app-records-per-page
+    [totalRecords]="rawDataLength"
+    (pageSizeChange)="onPageSizeChange($event)"
+  ></app-records-per-page>
+</div>
 <ng-container *ngIf="tableData$ | async as data; else loading">
   <table
     *ngIf="data.length > 0; else noData"
@@ -28,7 +34,11 @@
     </thead>
 
     <tbody>
-      <tr *ngFor="let row of data; let i = index" class="border text-center">
+      <tr
+        *ngFor="let row of data; let i = index"
+        class="border text-center"
+        [ngClass]="{ 'bg-table-row': i % 2 !== 0 }"
+      >
         <ng-container *ngFor="let col of columns">
           <td
             class="px-2 py-2"
@@ -114,12 +124,6 @@
       [currentPage]="currentPage"
       (pageChange)="onPageChange($event)"
     ></app-pagination>
-  </div>
-  <div>
-    <app-records-per-page
-      [totalRecords]="rawDataLength"
-      (pageSizeChange)="onPageSizeChange($event)"
-    ></app-records-per-page>
   </div>
 </div>
 

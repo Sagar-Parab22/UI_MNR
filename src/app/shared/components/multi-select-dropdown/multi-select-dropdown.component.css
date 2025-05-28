@@ -1,22 +1,22 @@
-/* multi-select-dropdown.component.css */
 .multiselect-dropdown-container {
   position: relative;
-  width: 50%;
+  width: 180px; /* Match given width */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
 }
 
 .selected-items {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between; /* Match justify-content */
   align-items: center;
-  min-height: 38px;
-  padding: 5px 30px 5px 10px;
+  height: 24px; /* Match given height */
+  padding: 5px 10px; /* Match padding */
   cursor: pointer;
   border: 1px solid #ced4da;
-  border-radius: 4px;
+  border-radius: 3px; /* Match border-radius */
   background-color: #fff;
   gap: 5px;
+  overflow: hidden;
 }
 
 .angle-icon {
@@ -29,6 +29,10 @@
 
 .placeholder {
   color: #6c757d;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .selected-tag {
@@ -36,14 +40,14 @@
   align-items: center;
   background-color: #e7f3ff;
   border-radius: 3px;
-  padding: 2px 8px;
-  margin-right: 5px;
-  font-size: 14px;
+  padding: 0 6px;
+  font-size: 12px;
   color: #0d6efd;
+  white-space: nowrap;
 }
 
 .selected-tag i {
-  margin-left: 5px;
+  margin-left: 4px;
   cursor: pointer;
   color: #0d6efd;
 }
@@ -54,7 +58,7 @@
 
 .more-count {
   color: #6c757d;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .dropdown-panel {
@@ -75,21 +79,16 @@
 }
 
 .search-container {
-  padding: 10px;
+  padding: 5px;
   border-bottom: 1px solid #e9ecef;
 }
 
 .search-input {
   width: 100%;
-  padding: 8px;
+  padding: 4px;
+  font-size: 12px;
   border: 1px solid #ced4da;
-  border-radius: 4px;
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: #86b7fe;
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  border-radius: 3px;
 }
 
 .options-list {
@@ -101,7 +100,8 @@
 }
 
 .option-item, .select-all-option {
-  padding: 8px 15px;
+  padding: 6px 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -115,14 +115,15 @@
 }
 
 .checkbox-container input[type="checkbox"] {
-  margin-right: 10px;
+  margin-right: 8px;
 }
 
 .no-result, .no-results-message {
-  padding: 15px;
+  padding: 10px;
   text-align: center;
   color: #6c757d;
   font-style: italic;
+  font-size: 12px;
 }
 
 /* Small screens adjustment */
