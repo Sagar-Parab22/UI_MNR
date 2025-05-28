@@ -103,7 +103,6 @@ export class WorkOrderComponent
   ngOnInit(): void {
     this.getWorkOrderData();
     this.getForeManData();
-    debugger;
     this.getSpDetails();
   }
 
@@ -114,10 +113,10 @@ export class WorkOrderComponent
       this.EstimationID = containerId;
     }); 
 
-    const estimateID: number = 0;
+    const estimateID: number = this.EstimationID;
     const siteID: number = 4;
     this.orderService
-      .getPendingWorkOrderDetails(this.EstimationID, siteID)
+      .getPendingWorkOrderDetails(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {

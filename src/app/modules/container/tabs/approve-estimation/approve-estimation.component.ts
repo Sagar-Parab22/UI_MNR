@@ -103,8 +103,8 @@ export class ApproveEstimationComponent
 
   onDelete() {
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "N",
       flag: "N",
       siteID: 5,
@@ -123,8 +123,8 @@ export class ApproveEstimationComponent
 
   doNotRepair() {
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "N",
       flag: "N",
       siteID: 5,
@@ -145,13 +145,13 @@ export class ApproveEstimationComponent
   }
 
   emailApprove() {
-    this.route.navigate(["/container/email-approve"]);
+    this.route.navigate(["/container/email-approve"],{queryParams: {estimateId: this.EstimationID}});
   }
 
   reEstimate() {
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "R",
       flag: "R",
       siteID: 4,
@@ -167,11 +167,12 @@ export class ApproveEstimationComponent
   }
 
   approve() {
+    this.submitted.emit();
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "D",
-      flag: "D",
+      flag: "A",
       siteID: 4,
       isActive: true,
     };

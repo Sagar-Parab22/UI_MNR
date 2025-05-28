@@ -240,6 +240,9 @@ export const API_URLS = {
     GET_ESTIMATE_BY_ID: "PendingApproval/GetById",
     UPDATE_ESTIMATE: "ApprovePendingEstimateWO/UpdateStatus",
     DELETE_ESTIMATE: "ApprovePendingEstimateWO/DeleteEstimate",
+    EmailApproval_DATA: "ApprovePendingEstimateWO/RepairSetDetails",
+    EmailApproval : "ApprovePendingEstimateWO/EmailApproval",
+
   },
 
   WORKJOBORDER: {

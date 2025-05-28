@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SparesService } from '../../../../services/spares.service';
 
 @Component({
@@ -18,7 +18,9 @@ fileData: any;
 fileId: any;
 fileList: any[] = [];
 partList: any[] = [];
-constructor(private spare: SparesService, private route: ActivatedRoute) { }
+constructor(private spare: SparesService, 
+  private route: ActivatedRoute, 
+  private router: Router) { }
 
 ngOnInit(): void {
   this.route.queryParams.subscribe(params => {
@@ -34,6 +36,10 @@ ngOnInit(): void {
         }
       });
     });
+  }
+
+  getBack(){
+    this.router.navigate(['/spares/inventory/po-view'],{queryParams: {id: this.fileId}});
   }
 }
 
