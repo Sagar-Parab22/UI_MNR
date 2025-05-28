@@ -11,7 +11,7 @@ import {
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { EdiResponse } from "../../../models/edi/edi.interface";
 import { MastersService } from "../../../services/masters.service";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { finalize, takeUntil } from "rxjs/operators";
 import { pipe, Subject } from "rxjs";
@@ -19,7 +19,7 @@ import { pipe, Subject } from "rxjs";
 @Component({
   selector: "app-edit-edi",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NzIconModule],
+  imports: [CommonModule, ReactiveFormsModule, NzIconModule, RouterLink],
   templateUrl: "./edit-edi.component.html",
   styleUrl: "./edit-edi.component.css",
 })
@@ -306,11 +306,11 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     }
   }
 
-  cancel(): void {
+  onCancel(): void {
     this.router.navigate(["masters/edi-configuration"]);
   }
 
-  reset(): void {
+  onReset(): void {
     this.operatorForm.reset();
     while (this.emailRecipientsFormArray.length) {
       this.emailRecipientsFormArray.removeAt(0);
@@ -417,7 +417,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (response) => {
           this.sharedService.triggerRefresh();
-          this.reset();
+          this.onReset();
           this.sharedService.setSuccessMessage("Edi updated successfully.");
           this.router.navigate(["masters/edi-configuration"]);
         },

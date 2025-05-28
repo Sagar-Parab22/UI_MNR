@@ -8,24 +8,37 @@
     </div>
     <!-- Filter Section -->
     <!-- Filter Section -->
-    <div class="flex flex-wrap items-center gap-4 mb-4">
-      <input
-        formControlName="search"
-        type="search"
-        placeholder="Search"
-        class="textbox-180 w-[200px] text-400 mb-0"
-      />
-
-      <div class="flex items-center gap-2">
-        <label class="text-400 mb-0">Status</label>
-        <select
+    <div class="flex justify-between flex-wrap items-center gap-4 mb-4">
+      <div class="flex flex-wrap items-center gap-4">
+        <input
+          formControlName="search"
+          type="search"
+          placeholder="Search"
           class="textbox-180 w-[200px] text-400 mb-0"
-          (change)="onStatusChange($event)"
-        >
-          <option value="All">All</option>
-          <option value="Active">Active</option>
-          <option value="InActive">InActive</option>
-        </select>
+        />
+
+        <div class="flex items-center gap-2">
+          <label class="text-400 mb-0">Status</label>
+          <select
+            class="textbox-180 w-[200px] text-400 mb-0"
+            (change)="onStatusChange($event)"
+          >
+            <option value="All">All</option>
+            <option value="Active">Active</option>
+            <option value="InActive">InActive</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button (click)="exportToExcel()" class="text-text-blue">
+          <nz-icon
+            nzType="file-excel"
+            class="text-text-green w-[22px] h-[22px]"
+            nzTheme="fill"
+          />
+          <span class="text-400">Export List to Excel</span>
+        </button>
       </div>
     </div>
 

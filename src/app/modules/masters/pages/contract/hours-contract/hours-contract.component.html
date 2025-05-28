@@ -112,14 +112,16 @@
   <!-- Third Row: File Upload -->
   <div class="flex flex-row py-2">
     <div class="w-[50%]">
-      <label class="text-400 block">Select File</label>
+      <label class="text-400 block"
+        >Select File <span class="text-text-red">*</span></label
+      >
       <div class="flex items-center gap-2">
         <input
           type="text"
-          class="textbox-420"
-          formControlName="files"
+          class="textbox-420 bg-bg-grey"
           [value]="selectedFileName"
           readonly
+          [class.border-red-500]="!isFileSelected && hourForm.touched"
         />
         <button type="button" class="btn-add" (click)="triggerFileInput()">
           Browse
@@ -129,9 +131,19 @@
           type="file"
           class="hidden"
           (change)="handleFileInput($event)"
-          [attr.key]="selectedFileName"
         />
       </div>
+      <div
+        *ngIf="!isFileSelected && hourForm.touched"
+        class="text-text-red text-400 mt-1"
+      >
+        File selection is required
+      </div>
+    </div>
+
+    <div class="ml-4 mt-6">
+      <!-- Adjust `mt-6` as needed for vertical alignment -->
+      <a class="text-blue-600 cursor-pointer">Download Template</a>
     </div>
   </div>
 
@@ -140,7 +152,14 @@
     <button type="button" class="btn-cancel" (click)="onReset()">Reset</button>
     <div class="flex gap-2">
       <!-- <button class="btn-cancel" type="button" (click)="cancel()">Clear</button> -->
-      <button type="button" class="btn-add" (click)="onSubmit()">Upload</button>
+      <button
+        type="button"
+        class="btn-add"
+        (click)="onSubmit()"
+        [disabled]="hourForm.invalid || !isFileSelected || isSubmitting"
+      >
+        Upload
+      </button>
     </div>
   </div>
 </form>

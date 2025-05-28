@@ -1,13 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{html,ts}","./src/index.html",],
+  content: ["./src/**/*.{html,ts}", "./src/index.html"],
   important: true,
   theme: {
     extend: {
       backgroundImage: {
-        'hero-bg': "url('/assets/images/bg.png')"
+        "hero-bg": "url('/assets/images/bg.png')",
       },
       colors: {
+        "table-row": "#DEFAFF",
         "border-grey": "#D9D9D9",
         "border-yellow": "#F3D935",
         "btn-cancel-bg": "#D9D9D9",
@@ -28,8 +29,8 @@ module.exports = {
         "text-orange": "#E07007",
         "textbox-bg": "#FFFFFF",
         "textbox-border": "#D9D9D9",
-        "add": "#DAF1B6",
-        "delete":"#FFF2F2",
+        add: "#DAF1B6",
+        delete: "#FFF2F2",
         "add-border": "#52692E",
         "delete-border": "#C30000",
         "delete-border": "#C30000",
@@ -43,6 +44,7 @@ module.exports = {
         "xs-custom": ["12px", "1"],
         "s-custom": ["14px", "1"],
         "btn-setting": ["16px", "1"],
+        "btn-excel": ["22px", "1"],
         "btn-up-down-circle": ["21px", "1"],
       },
       letterSpacing: {

@@ -1,4 +1,6 @@
-<div class="flex items-center justify-between border-t border-b py-2 mb-2 gap-5">
+<div
+  class="flex items-center justify-between border-t border-b py-2 mb-2 gap-5"
+>
   <div class="flex items-center gap-2">
     <label class="text-400 mb-0">Show</label>
     <select
@@ -8,9 +10,10 @@
     >
       <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
     </select>
+    <span class="text-400 mb-0">Total Records: {{ totalRecords }}</span>
     <!-- <span class="text-400 mb-0">Records per page</span> -->
   </div>
-  <div class="flex items-center gap-2">
+  <!-- <div class="flex items-center gap-2">
     <span class="text-400 mb-0">Total Records: {{totalRecords}}</span>
-  </div>
+  </div> -->
 </div>
