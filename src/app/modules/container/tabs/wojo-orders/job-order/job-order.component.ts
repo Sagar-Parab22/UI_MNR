@@ -1,11 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector, Input, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  inject,
+  Injector,
+  Input,
+  OnInit,
+  OnDestroy,
+} from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
-  Validators
+  Validators,
 } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { Subject, takeUntil } from "rxjs";
@@ -26,11 +33,14 @@ import { JobOrderService } from "../services/shared_data.service";
   templateUrl: "./job-order.component.html",
   styleUrl: "./job-order.component.css",
 })
-export class JobOrderComponent extends LoggerHolderMixin(
-  class {
-    constructor(public injector: Injector) {}
-  }
-) implements OnInit, OnDestroy {
+export class JobOrderComponent
+  extends LoggerHolderMixin(
+    class {
+      constructor(public injector: Injector) {}
+    }
+  )
+  implements OnInit, OnDestroy
+{
   @Input() jobOrder: any;
   @Input() index!: number;
   @Input() data: any;
@@ -38,16 +48,16 @@ export class JobOrderComponent extends LoggerHolderMixin(
   showForm: boolean = true;
   jobOrderData: EstimateJob = {
     AssignedTo: null,
-    CurrencyName: '',
-    Description: '',
+    CurrencyName: "",
+    Description: "",
     EstimateDetailId: 0,
-    JobOrder: '',
+    JobOrder: "",
     LabourHours: 0,
     LabourValue: 0,
     MaterialValue: 0,
-    ModeCode: '',
+    ModeCode: "",
     Qty: 0,
-    TotalValue: 0
+    TotalValue: 0,
   };
   estimateID: number = 59;
   siteID: number = 4;
@@ -73,15 +83,15 @@ export class JobOrderComponent extends LoggerHolderMixin(
 
   private initializeForm(): void {
     this.JobOrderForm = this.fb.group({
-      AssignedTo: ['', Validators.required],
-      CurrencyName: [''],
-      Description: [''],
-      EstimateDetailId: [''],
-      JobOrder: [''],
+      AssignedTo: ["", Validators.required],
+      CurrencyName: [""],
+      Description: [""],
+      EstimateDetailId: [""],
+      JobOrder: [""],
       LabourHours: [0, [Validators.required, Validators.min(0)]],
       LabourValue: [0, [Validators.required, Validators.min(0)]],
       MaterialValue: [0, [Validators.required, Validators.min(0)]],
-      ModeCode: [''],
+      ModeCode: [""],
       Qty: [0, [Validators.required, Validators.min(0)]],
       TotalValue: [0, [Validators.required, Validators.min(0)]],
     });
@@ -122,7 +132,11 @@ export class JobOrderComponent extends LoggerHolderMixin(
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          if (Array.isArray(data) && data.length > 0 && this.index <= data.length) {
+          if (
+            Array.isArray(data) &&
+            data.length > 0 &&
+            this.index <= data.length
+          ) {
             this.jobOrderData = data[this.index];
             if (this.jobOrderData) {
               this.JobOrderForm.patchValue(this.jobOrderData);

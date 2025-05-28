@@ -14,7 +14,7 @@
             Location Code is required
           </div>
         </div>
-
+ 
         <!-- Repair Mode -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Repair Mode</label>
@@ -27,7 +27,7 @@
             Repair Mode is required
           </div>
         </div>
-
+ 
         <!-- Component Code -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Component Code</label>
@@ -40,7 +40,7 @@
             Component Code is required
           </div>
         </div>
-
+ 
         <!-- Damage Type -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Damage Type</label>
@@ -52,7 +52,7 @@
             Damage Type is required
           </div>
         </div>
-
+ 
         <!-- Material Qty and Max Qty -->
         <div class="flex gap-2">
           <!-- Material Qty -->
@@ -64,7 +64,7 @@
               <span *ngIf="damageForm.get('Qty')?.errors?.['min']">Quantity must be 0 or greater</span>
             </div>
           </div>
-
+ 
           <!-- Max Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Max Qty</label>
@@ -75,7 +75,7 @@
             </div>
           </div>
         </div>
-
+ 
         <!-- Repair Type -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Repair Type</label>
@@ -87,7 +87,7 @@
             Repair Type is required
           </div>
         </div>
-
+ 
         <!-- UOM -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">UOM</label>
@@ -100,7 +100,7 @@
             UOM is required
           </div>
         </div>
-
+ 
         <!-- Responsible -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Responsible</label>
@@ -109,7 +109,7 @@
             (selectionChange)="fillResponsibleDependent($event)" class="w-full">
           </app-searchable-dropdown>
         </div>
-
+ 
         <div class="flex gap-2">
           <!-- Material Qty -->
           <div class="w-[25%]">
@@ -121,7 +121,7 @@
               <span *ngIf="damageForm.get('Length')?.errors?.['min']">Length must be 0 or greater</span>
             </div>
           </div>
-
+ 
           <!-- Max Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Width</label>
@@ -132,7 +132,7 @@
               <span *ngIf="damageForm.get('Width')?.errors?.['min']">Width must be 0 or greater</span>
             </div>
           </div>
-
+ 
           <div class="w-[25%]">
             <label class="block text-400">Height</label>
             <input type="number" class="textbox-150 w-full" formControlName="Height" min="0" />
@@ -146,7 +146,7 @@
       </div>
     </div>
   </form>
-
+ 
   <!-- Parts Section -->
   <div class="space-y-4">
     <div class="flex justify-between items-center">
@@ -156,7 +156,7 @@
         Add Part
       </button>
     </div>
-
+ 
     <!-- Dynamic Parts -->
     <div *ngFor="let part of parts; let i = index" class="border border-gray-200 rounded-lg bg-gray-50 p-4 relative">
       <app-add-part [partIndex]="i" (partData)="onPartDataReceived($event, i)"></app-add-part>
@@ -165,28 +165,28 @@
       </button>
     </div>
   </div>
-
+ 
   <div class="flex justify-end">
     <button (click)="addGridData()"
       class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed">
       Add
     </button>
   </div>
-
+ 
   <div class="py-2">
     <label class="block text-sm font-medium text-gray-700">Estimate Done By</label>
     <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
       [placeholder]="'Select Estimate Done By'" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
     </app-searchable-dropdown>
-
+ 
     <!-- <select class="textbox-150" (change)="fillEstimateDoneBy($event)">
       <option *ngFor="let item of estimateDoneBy" [value]="item.Id">{{item.StaffCodename}}</option>
     </select> -->
   </div>
-
+ 
   <!-- Estimation List -->
   <app-estimation-list></app-estimation-list>
-
+ 
   <!-- Action Buttons -->
   <div class="flex justify-between pt-4 border-t border-gray-200">
     <div class="space-x-3">
