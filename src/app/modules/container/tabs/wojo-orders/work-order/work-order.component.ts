@@ -24,6 +24,7 @@ import {
   RepairItem,
 } from "../models/model.interface";
 import { NzIconModule } from "ng-zorro-antd/icon";
+import { Router, ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-work-order",
@@ -43,9 +44,11 @@ export class WorkOrderComponent
   WorkOrderForm!: FormGroup;
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
+  private activatedRoute = inject(ActivatedRoute);
   workOrder: Estimate;
   foremanData: any[] = [];
   siteID: number = 4;
+  EstimationID: number = 0;
   yourValue = 0;
   maxValue = 10;
   repairItem: JobOrderDetail[] = [];
@@ -105,10 +108,16 @@ export class WorkOrderComponent
   }
 
   private getWorkOrderData() {
-    const estimateID: number = 59;
+
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      const containerId = params["id"];
+      this.EstimationID = containerId;
+    }); 
+
+    const estimateID: number = 0;
     const siteID: number = 4;
     this.orderService
-      .getPendingWorkOrderDetails(estimateID, siteID)
+      .getPendingWorkOrderDetails(this.EstimationID, siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
@@ -130,7 +139,7 @@ export class WorkOrderComponent
   }
 
   getSpDetails() {
-    const EstiamteID: number = 58;
+    const EstiamteID: number = this.EstimationID;
 
     this.orderService
       .getSpDetails(EstiamteID)

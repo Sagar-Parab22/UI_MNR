@@ -62,3 +62,39 @@ export interface EstimateDetailDto {
   jobOrderNo: string;
   estimateDtlID: number;
 }
+
+export interface TimeSheetDTO {
+  EstimateDtlId?: number | null;
+  ArtisanStartDate?: string | null;
+  ArtisanEndDate?: string | null;
+  TimeSpent?: string | null;
+  StaffId?: number | null;
+  CrtBy?: string | null;
+  GeoId?: number | null;
+  Flag?: string | null;
+  ErrorMessage?: string | null;
+  JONo?: string | null;
+}
+
+export interface JobOrderTimeEntry {
+  CrtBy: string;
+  CrtDate: string;
+  JobOrder: string;
+  StartTime: string;
+  SttafCodeName: string;
+  ToTime: string;
+  TotalTime: string;
+}
+
+export interface EstimateDetailDto {
+  EstimateId: number;
+  JobOrderNo: string;
+  EstimateDtlID: number;
+}
+
+export interface JobOrderDto {
+  JONo: string;
+  StaffId: number;
+  EstimateDtlID: number;
+  EstimateId: number;
+}
