@@ -34,9 +34,14 @@
         <button type="button" class="btn-cancel" (click)="browseFiles()">
           Browse
         </button>
-
-        <button type="button" class="btn-cancel">View Images of Damage</button>
+        <!-- <img 
+        *ngIf="imageOfDamageContainer" 
+        [src]="imageOfDamageContainer" 
+        style="width: 100px; height: 100px; margin-top: 10px;" 
+        alt="Damage Container Image" /> -->
+        <button type="button" class="btn-cancel" (click)="getImageOfDamageContainer()">View Images of Damage</button>
       </div>
+      <app-image-viewer [images]="imageOfDamageContainer" [show]="showViewer" (closeViewer)="showViewer = false"></app-image-viewer>
 
       <!-- File tags -->
       <div
@@ -55,7 +60,7 @@
 
       <!-- Upload -->
       <div class="mt-4">
-        <button type="button" class="btn-add">Upload</button>
+        <button type="button" class="btn-add" (click)="onUpload()">Upload</button>
       </div>
     </div>
   </div>
