@@ -21,7 +21,7 @@ export class TabsComponent {
     { label: 'Closure', status: 'active' },//disabled
   ];
 
-  currentStep = 1;
+  currentStep = 0;
   constructor(private router: Router) {}
 
   goToStep(index: number) {

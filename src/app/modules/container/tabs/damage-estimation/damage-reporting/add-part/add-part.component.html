@@ -25,7 +25,7 @@
       >
         Part Number is required
       </div>
- 
+
       <!-- Material Qty and Max Qty -->
       <div class="flex gap-2">
         <!-- Material Qty -->
@@ -38,7 +38,7 @@
             value="0"
           />
         </div>
- 
+
         <!-- Max Qty -->
         <div class="w-[25%]">
           <label class="block text-400">Max Qty</label>
@@ -65,7 +65,7 @@
           </div>
         </div>
       </div>
- 
+
       <!--Part Number UOM -->
       <div class="space-y-2">
         <label class="block text-sm font-medium text-gray-700">
@@ -81,6 +81,24 @@
         >
         </app-searchable-dropdown>
       </div>
+      <button
+        (click)="allDataGet()"
+        class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 4v16m8-8H4"
+          ></path>
+        </svg>
+      </button>
       <div
         *ngIf="
           partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched
@@ -90,9 +108,11 @@
         Part Number is required
       </div>
     </div>
+    <<<<<<< HEAD
     <button (click)="allDataGet()">Get Data</button>
+    ======= >>>>>>> 239b1fed63bc9f94e96e2ec5c686399ee4d7988b
   </form>
- 
+
   <!-- Close Button -->
   <button
     class="absolute top-2 right-2 w-5 h-5 bg-gray-800 text-white rounded-sm text-xs leading-none"

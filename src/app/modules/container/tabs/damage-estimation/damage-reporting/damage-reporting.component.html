@@ -4,51 +4,103 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Location Code -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Location Code</label>
-          <app-searchable-dropdown [items]="LocationCodeList" [labelField]="'Name'" [valueField]="'ID'"
-            [placeholder]="'Select Location Code'" (selectionChange)="fillLocationCodeDependent($event)"
-            formControlName="LocationCode" class="w-full">
+          <label class="block text-sm font-medium text-gray-700"
+            >Location Code</label
+          >
+          <app-searchable-dropdown
+            [items]="LocationCodeList"
+            [labelField]="'Name'"
+            [valueField]="'Code'"
+            [placeholder]="'Select Location Code'"
+            (selectionChange)="fillLocationCodeDependent($event)"
+            formControlName="LocationCode"
+            class="w-full"
+          >
           </app-searchable-dropdown>
-          <div *ngIf="damageForm.get('LocationCode')?.invalid && damageForm.get('LocationCode')?.touched"
-            class="text-red-500 text-sm">
+          <div
+            *ngIf="
+              damageForm.get('LocationCode')?.invalid &&
+              damageForm.get('LocationCode')?.touched
+            "
+            class="text-red-500 text-sm"
+          >
             Location Code is required
           </div>
         </div>
 
         <!-- Repair Mode -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Repair Mode</label>
-          <app-searchable-dropdown [items]="RepairModeCodeDataList" [labelField]="'ModeCodeDescription'"
-            [valueField]="'Id'" [placeholder]="'Select Repair Mode'"
-            (selectionChange)="SetOnReapirModeCodeChange($event)" formControlName="RepairModeCodedesc" class="w-full">
+          <label class="block text-sm font-medium text-gray-700"
+            >Repair Mode</label
+          >
+          <app-searchable-dropdown
+            [items]="RepairModeCodeDataList"
+            [labelField]="'ModeCodeDescription'"
+            [valueField]="'Id'"
+            [placeholder]="'Select Repair Mode'"
+            (selectionChange)="SetOnReapirModeCodeChange($event)"
+            formControlName="RepairModeCodedesc"
+            class="w-full"
+          >
           </app-searchable-dropdown>
-          <div *ngIf="damageForm.get('RepairModeCodedesc')?.invalid && damageForm.get('RepairModeCodedesc')?.touched"
-            class="text-red-500 text-sm">
+          <div
+            *ngIf="
+              damageForm.get('RepairModeCodedesc')?.invalid &&
+              damageForm.get('RepairModeCodedesc')?.touched
+            "
+            class="text-red-500 text-sm"
+          >
             Repair Mode is required
           </div>
         </div>
 
         <!-- Component Code -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Component Code</label>
-          <app-searchable-dropdown [items]="ComponentCodeList" [labelField]="'Name'" [valueField]="'ID'"
-            [placeholder]="'Select Component Code'" (selectionChange)="fillComponentCodeDependent($event)"
-            formControlName="CompCode" class="w-full">
+          <label class="block text-sm font-medium text-gray-700"
+            >Component Code</label
+          >
+          <app-searchable-dropdown
+            [items]="ComponentCodeList"
+            [labelField]="'Name'"
+            [valueField]="'Code'"
+            [placeholder]="'Select Component Code'"
+            (selectionChange)="fillComponentCodeDependent($event)"
+            formControlName="CompCode"
+            class="w-full"
+          >
           </app-searchable-dropdown>
-          <div *ngIf="damageForm.get('CompCode')?.invalid && damageForm.get('CompCode')?.touched"
-            class="text-red-500 text-sm">
+          <div
+            *ngIf="
+              damageForm.get('CompCode')?.invalid &&
+              damageForm.get('CompCode')?.touched
+            "
+            class="text-red-500 text-sm"
+          >
             Component Code is required
           </div>
         </div>
 
         <!-- Damage Type -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Damage Type</label>
-          <app-searchable-dropdown [items]="DamageTypeList" [labelField]="'LongName'" [valueField]="'ID'"
-            [placeholder]="'Select Damage Type'" (selectionChange)="fillDamageTypeDependent($event)"
-            formControlName="RP1" class="w-full">
+          <label class="block text-sm font-medium text-gray-700"
+            >Damage Type</label
+          >
+          <app-searchable-dropdown
+            [items]="DamageTypeList"
+            [labelField]="'LongName'"
+            [valueField]="'ID'"
+            [placeholder]="'Select Damage Type'"
+            (selectionChange)="fillDamageTypeDependent($event)"
+            formControlName="RP1"
+            class="w-full"
+          >
           </app-searchable-dropdown>
-          <div *ngIf="damageForm.get('RP1')?.invalid && damageForm.get('RP1')?.touched" class="text-red-500 text-sm">
+          <div
+            *ngIf="
+              damageForm.get('RP1')?.invalid && damageForm.get('RP1')?.touched
+            "
+            class="text-red-500 text-sm"
+          >
             Damage Type is required
           </div>
         </div>
@@ -58,32 +110,73 @@
           <!-- Material Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Material Qty</label>
-            <input type="number" class="textbox-150 w-full" formControlName="Qty" min="0" />
-            <div *ngIf="damageForm.get('Qty')?.invalid && damageForm.get('Qty')?.touched" class="text-red-500 text-sm">
-              <span *ngIf="damageForm.get('Qty')?.errors?.['required']">Material Quantity is required</span>
-              <span *ngIf="damageForm.get('Qty')?.errors?.['min']">Quantity must be 0 or greater</span>
+            <input
+              type="number"
+              class="textbox-150 w-full"
+              formControlName="Qty"
+              min="0"
+            />
+            <div
+              *ngIf="
+                damageForm.get('Qty')?.invalid && damageForm.get('Qty')?.touched
+              "
+              class="text-red-500 text-sm"
+            >
+              <span *ngIf="damageForm.get('Qty')?.errors?.['required']"
+                >Material Quantity is required</span
+              >
+              <span *ngIf="damageForm.get('Qty')?.errors?.['min']"
+                >Quantity must be 0 or greater</span
+              >
             </div>
           </div>
 
           <!-- Max Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Max Qty</label>
-            <input type="number" class="textbox-150 w-full" formControlName="Max" min="0" />
-            <div *ngIf="damageForm.get('Max')?.invalid && damageForm.get('Max')?.touched" class="text-red-500 text-sm">
-              <span *ngIf="damageForm.get('Max')?.errors?.['required']">Max Quantity is required</span>
-              <span *ngIf="damageForm.get('Max')?.errors?.['min']">Quantity must be 0 or greater</span>
+            <input
+              type="number"
+              class="textbox-150 w-full"
+              formControlName="Max"
+              min="0"
+            />
+            <div
+              *ngIf="
+                damageForm.get('Max')?.invalid && damageForm.get('Max')?.touched
+              "
+              class="text-red-500 text-sm"
+            >
+              <span *ngIf="damageForm.get('Max')?.errors?.['required']"
+                >Max Quantity is required</span
+              >
+              <span *ngIf="damageForm.get('Max')?.errors?.['min']"
+                >Quantity must be 0 or greater</span
+              >
             </div>
           </div>
         </div>
 
         <!-- Repair Type -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Repair Type</label>
-          <app-searchable-dropdown [items]="RepairTypeList" [labelField]="'LongName'" [valueField]="'ID'"
-            [placeholder]="'Select Repair Type'" formControlName="RP2"
-            (selectionChange)="fillRepairTypeDependent($event)" class="w-full">
+          <label class="block text-sm font-medium text-gray-700"
+            >Repair Type</label
+          >
+          <app-searchable-dropdown
+            [items]="RepairTypeList"
+            [labelField]="'LongName'"
+            [valueField]="'ID'"
+            [placeholder]="'Select Repair Type'"
+            formControlName="RP2"
+            (selectionChange)="fillRepairTypeDependent($event)"
+            class="w-full"
+          >
           </app-searchable-dropdown>
-          <div *ngIf="damageForm.get('RP2')?.invalid && damageForm.get('RP2')?.touched" class="text-red-500 text-sm">
+          <div
+            *ngIf="
+              damageForm.get('RP2')?.invalid && damageForm.get('RP2')?.touched
+            "
+            class="text-red-500 text-sm"
+          >
             Repair Type is required
           </div>
         </div>
@@ -91,22 +184,41 @@
         <!-- UOM -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">UOM</label>
-          <app-searchable-dropdown [items]="UOMList" [labelField]="'Code'" [valueField]="'ID'"
-            [placeholder]="'Select UOM'" formControlName="UOMID" (selectionChange)="fillUOMDependent($event)"
-            class="w-full">
+          <app-searchable-dropdown
+            [items]="UOMList"
+            [labelField]="'Code'"
+            [valueField]="'ID'"
+            [placeholder]="'Select UOM'"
+            formControlName="UOMID"
+            (selectionChange)="fillUOMDependent($event)"
+            class="w-full"
+          >
           </app-searchable-dropdown>
-          <div *ngIf="damageForm.get('UOMID')?.invalid && damageForm.get('UOMID')?.touched"
-            class="text-red-500 text-sm">
+          <div
+            *ngIf="
+              damageForm.get('UOMID')?.invalid &&
+              damageForm.get('UOMID')?.touched
+            "
+            class="text-red-500 text-sm"
+          >
             UOM is required
           </div>
         </div>
 
         <!-- Responsible -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Responsible</label>
-          <app-searchable-dropdown [items]="ReponsibleList" [labelField]="'Desc'" [valueField]="'Code'"
-            [placeholder]="'Select Responsible'" formControlName="Responsible"
-            (selectionChange)="fillResponsibleDependent($event)" class="w-full">
+          <label class="block text-sm font-medium text-gray-700"
+            >Responsible</label
+          >
+          <app-searchable-dropdown
+            [items]="ReponsibleList"
+            [labelField]="'Desc'"
+            [valueField]="'Code'"
+            [placeholder]="'Select Responsible'"
+            formControlName="Responsible"
+            (selectionChange)="fillResponsibleDependent($event)"
+            class="w-full"
+          >
           </app-searchable-dropdown>
         </div>
 
@@ -114,32 +226,74 @@
           <!-- Material Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Length</label>
-            <input type="number" class="textbox-150 w-full" formControlName="Length" min="0" />
-            <div *ngIf="damageForm.get('Length')?.invalid && damageForm.get('Length')?.touched"
-              class="text-red-500 text-sm">
-              <span *ngIf="damageForm.get('Length')?.errors?.['required']">Length is required</span>
-              <span *ngIf="damageForm.get('Length')?.errors?.['min']">Length must be 0 or greater</span>
+            <input
+              type="number"
+              class="textbox-150 w-full"
+              formControlName="Length"
+              min="0"
+            />
+            <div
+              *ngIf="
+                damageForm.get('Length')?.invalid &&
+                damageForm.get('Length')?.touched
+              "
+              class="text-red-500 text-sm"
+            >
+              <span *ngIf="damageForm.get('Length')?.errors?.['required']"
+                >Length is required</span
+              >
+              <span *ngIf="damageForm.get('Length')?.errors?.['min']"
+                >Length must be 0 or greater</span
+              >
             </div>
           </div>
 
           <!-- Max Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Width</label>
-            <input type="number" class="textbox-150 w-full" formControlName="Width" min="0" />
-            <div *ngIf="damageForm.get('Width')?.invalid && damageForm.get('Width')?.touched"
-              class="text-red-500 text-sm">
-              <span *ngIf="damageForm.get('Width')?.errors?.['required']">Width is required</span>
-              <span *ngIf="damageForm.get('Width')?.errors?.['min']">Width must be 0 or greater</span>
+            <input
+              type="number"
+              class="textbox-150 w-full"
+              formControlName="Width"
+              min="0"
+            />
+            <div
+              *ngIf="
+                damageForm.get('Width')?.invalid &&
+                damageForm.get('Width')?.touched
+              "
+              class="text-red-500 text-sm"
+            >
+              <span *ngIf="damageForm.get('Width')?.errors?.['required']"
+                >Width is required</span
+              >
+              <span *ngIf="damageForm.get('Width')?.errors?.['min']"
+                >Width must be 0 or greater</span
+              >
             </div>
           </div>
 
           <div class="w-[25%]">
             <label class="block text-400">Height</label>
-            <input type="number" class="textbox-150 w-full" formControlName="Height" min="0" />
-            <div *ngIf="damageForm.get('Height')?.invalid && damageForm.get('Height')?.touched"
-              class="text-red-500 text-sm">
-              <span *ngIf="damageForm.get('Height')?.errors?.['required']">Height is required</span>
-              <span *ngIf="damageForm.get('Height')?.errors?.['min']">Height must be 0 or greater</span>
+            <input
+              type="number"
+              class="textbox-150 w-full"
+              formControlName="Height"
+              min="0"
+            />
+            <div
+              *ngIf="
+                damageForm.get('Height')?.invalid &&
+                damageForm.get('Height')?.touched
+              "
+              class="text-red-500 text-sm"
+            >
+              <span *ngIf="damageForm.get('Height')?.errors?.['required']"
+                >Height is required</span
+              >
+              <span *ngIf="damageForm.get('Height')?.errors?.['min']"
+                >Height must be 0 or greater</span
+              >
             </div>
           </div>
         </div>
@@ -151,32 +305,54 @@
   <div class="space-y-4">
     <div class="flex justify-between items-center">
       <h3 class="text-lg font-medium text-gray-900">Parts</h3>
-      <button *ngIf="parts.length < 5" (click)="addPartComponent()"
-        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+      <button
+        *ngIf="parts.length < 5"
+        (click)="addPartComponent()"
+        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
         Add Part
       </button>
     </div>
 
     <!-- Dynamic Parts -->
-    <div *ngFor="let part of parts; let i = index" class="border border-gray-200 rounded-lg bg-gray-50 p-4 relative">
-      <app-add-part [partIndex]="i" (partData)="onPartDataReceived($event, i)"></app-add-part>
-      <button (click)="removePartComponent(i)" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
+    <div
+      *ngFor="let part of parts; let i = index"
+      class="border border-gray-200 rounded-lg bg-gray-50 p-4 relative"
+    >
+      <app-add-part
+        [partIndex]="i"
+        (partData)="onPartDataReceived($event, i)"
+      ></app-add-part>
+      <button
+        (click)="removePartComponent(i)"
+        class="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+      >
         <nz-icon nzType="close" nzTheme="outline" />
       </button>
     </div>
   </div>
 
   <div class="flex justify-end">
-    <button (click)="addGridData()"
-      class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed">
+    <button
+      (click)="addGridData()"
+      class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed"
+    >
       Add
     </button>
   </div>
 
   <div class="py-2">
-    <label class="block text-sm font-medium text-gray-700">Estimate Done By</label>
-    <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
-      [placeholder]="'Select Estimate Done By'" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
+    <label class="block text-sm font-medium text-gray-700"
+      >Estimate Done By</label
+    >
+    <app-searchable-dropdown
+      [items]="estimateDoneBy"
+      [labelField]="'StaffCodename'"
+      [valueField]="'Id'"
+      [placeholder]="'Select Estimate Done By'"
+      (selectionChange)="fillEstimateDoneBy($event)"
+      style="width: 150px"
+    >
     </app-searchable-dropdown>
 
     <!-- <select class="textbox-150" (change)="fillEstimateDoneBy($event)">
@@ -191,25 +367,34 @@
   <div class="flex justify-between pt-4 border-t border-gray-200">
     <div class="space-x-3">
       <button
-        class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
         Reset
       </button>
       <button
-        class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
         Print
       </button>
     </div>
     <div class="space-x-3">
       <button
-        class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
         Cancel
       </button>
-      <button type="submit" [disabled]="damageForm.invalid" (click)="Submit()"
-        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">
+      <button
+        type="submit"
+        [disabled]="damageForm.invalid"
+        (click)="Submit()"
+        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
         Save
       </button>
-      <button (click)="Submit()"
-        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+      <button
+        (click)="Submit()"
+        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+      >
         Submit
       </button>
     </div>

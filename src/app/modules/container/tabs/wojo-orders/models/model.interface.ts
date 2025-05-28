@@ -105,25 +105,15 @@ export interface Estimate {
 }
 
 export interface RepairItem {
-  Description: string;
-  GeoId: number;
-  ISoSizeTypeId: string;
-  Id: number;
-  IsRefrigerant: string;
-  LabourRate: number;
-  LovId: string;
-  ManHours: number;
-  MaterialRate: number;
-  MaxQty: number;
   ModeCode: string;
-  OperatorId: string;
-  PartCode: string | null;
-  PartId: number | null;
-  PartNo: string;
-  PartPrice: number;
-  PartQty: number | null;
-  RepairSetId: number;
   RepairSetItem: string;
+  PartCode: string;
+  Description: string;
+  IsRefrigerant: boolean;
+  ReservedQty: number;
+  IssuanceQty: number;
+  ConsumedQty: number;
+  Remark: string;
   IsEditable: boolean;
 }
 
