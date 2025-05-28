@@ -30,19 +30,19 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="border px-2 py-1">CCCU5555551</td>
-            <td class="border px-2 py-1">02 / Replacement/Reinstallation of entire baffleplate.</td>
-            <td class="border px-2 py-1">LTSN</td>
-            <td class="border px-2 py-1">RBO</td>
-            <td class="border px-2 py-1">WB</td>
-            <td class="border px-2 py-1">0194</td>
-            <td class="border px-2 py-1">10</td>
-            <td class="border px-2 py-1">96</td>
-            <td class="border px-2 py-1">0.5</td>
-            <td class="border px-2 py-1">960</td>
-            <td class="border px-2 py-1">110</td>
-            <td class="border px-2 py-1">1166</td>
+          <tr *ngFor="let item of repairSetItemDetailsData">
+            <td class="border px-2 py-1">{{item.ContainerNo}}</td>
+            <td class="border px-2 py-1">{{item.ModeCode}}</td>
+            <td class="border px-2 py-1">{{item.Location}}</td>
+            <td class="border px-2 py-1">{{item.Comp}}</td>
+            <td class="border px-2 py-1">{{item.RP1}}</td>
+            <td class="border px-2 py-1">{{item.RP2}}</td>
+            <td class="border px-2 py-1">{{item.Qty}}</td>
+            <td class="border px-2 py-1">{{item.MaterialRate}}</td>
+            <td class="border px-2 py-1">{{item.LabourHours}}</td>
+            <td class="border px-2 py-1">{{item.MaterialCharges}}</td>
+            <td class="border px-2 py-1">{{item.LabourCharges}}</td>
+            <td class="border px-2 py-1">{{item.TotalCharges}}</td>
           </tr>
         </tbody>
       </table>
@@ -50,7 +50,7 @@
   
     <div class="flex justify-end mt-2 font-semibold">
       <div class="px-4 py-2 bg-blue-100 border rounded">
-        Total: <span class="ml-2">1166</span>
+        <!-- Total: <span class="ml-2">{{item.TotalCharges}}</span> -->
       </div>
     </div>
   

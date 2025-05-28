@@ -42,6 +42,7 @@ export class DamageReportingComponent
   LocationCodeList: any[] = [];
   estimateForm: FormGroup;
   estimateDoneById: any;
+  RepairSetItemDetailsData: any[] = [];
 
   RepairModeCodeList: string[];
   DamageTypeList: any[] = [];
@@ -500,7 +501,6 @@ export class DamageReportingComponent
 
   ////  Material Rate	and labour rate api ////
   repairSetItemDetails() {
-    debugger;
     const headersObj: { [key: string]: string } = {};
     headersObj["OperatorId"] = this.receivedData?.OperatorID.toString() || '';
     headersObj["SizeTypeID"] = String(this.containerData?.SizeTypeID || 0);
@@ -513,6 +513,8 @@ export class DamageReportingComponent
       .subscribe({
         next: (data: any[]) => {
           console.log('RepairSetItemDetails:', data);
+          this.RepairSetItemDetailsData = data;
+          this.sharedService.setRepairSetItemDetailsData(this.RepairSetItemDetailsData);
           if (data && data.length > 0) {
             const firstItem = data[0];
 
@@ -549,12 +551,12 @@ export class DamageReportingComponent
     // Update formSelectionData from damageForm before using it
     this.formSelectionData = {
       ...this.formSelectionData,
-      ...this.parts[0] || {},
+      ...this.parts || {},
       partNumberName1: this.parts[0]?.partNo?.toString() || '',
-      partNumberName2: this.parts[0]?.partNo1?.toString() || '',
-      partNumberName3: this.parts[0]?.partNo2?.toString() || '',
-      partNumberName4: this.parts[0]?.partNo3?.toString() || '',
-      partNumberName5: this.parts[0]?.partNo4?.toString() || '',
+      partNumberName2: this.parts[1]?.partNo1?.toString() || '',
+      partNumberName3: this.parts[2]?.partNo2?.toString() || '',
+      partNumberName4: this.parts[3]?.partNo3?.toString() || '',
+      partNumberName5: this.parts[4]?.partNo4?.toString() || '',
       qty: this.parts[0]?.Qty || 0,
       maxQty: this.parts[0]?.MaxQty || 0,
       uomName: this.parts[0]?.PartUOMID || '',

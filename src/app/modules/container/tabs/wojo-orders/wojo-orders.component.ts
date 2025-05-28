@@ -46,12 +46,13 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   constructor(
     private sharedData: JobOrderService,
     public inject: Injector,
-    private service: WorkJobOrderService
+    private workjoborderService: WorkJobOrderService
   ) {
     super(inject);
   }
 
   updateJobOrder(): void {
+    debugger;
     this.sharedData.data$
       .pipe(
         take(1),
@@ -70,7 +71,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                 CrtBy: 4,
               };
 
-              return this.service.updatejoborder(data).pipe(
+              return this.workjoborderService.updatejoborder(data).pipe(
                 tap((res) => {
                   this.logger?.info(
                     "Successfully updating job order",
@@ -100,7 +101,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   deleteWorkOrder() {
     const EstiamteID = 59;
     const SiteID = 4;
-    this.service.deleteWorkOrder(EstiamteID, SiteID).subscribe({
+    this.workjoborderService.deleteWorkOrder(EstiamteID, SiteID).subscribe({
       next: (res) => {
         debugger;
       },
@@ -132,7 +133,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                 EstimateDtlID: jobOrder?.EstimateDtlId,
                 StaffId: jobOrder?.AssignedTo,
               };
-              return this.service.deleteJobOrder(data).pipe(
+              return this.workjoborderService.deleteJobOrder(data).pipe(
                 tap((res) => console.log("Updated:", res)),
                 catchError((err) => {
                   debugger;
@@ -166,7 +167,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       StaffId: this.childData,
       CrtBy: 4,
     };
-    this.service.updatejoborder(data).subscribe({
+    this.workjoborderService.updatejoborder(data).subscribe({
       next: (res) => {
         debugger;
       },
