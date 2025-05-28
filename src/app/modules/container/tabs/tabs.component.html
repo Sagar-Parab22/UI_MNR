@@ -20,27 +20,10 @@
   <!-- Tabs Content Area -->
   <div class="p-4 border border-border-grey bg-white shadow-sm -mt-[1px] rounded-b-md">
     <ng-container [ngSwitch]="currentStep">
-      <app-damage-estimation *ngSwitchCase="0"></app-damage-estimation>
-      <app-approve-estimation *ngSwitchCase="1"></app-approve-estimation>
-      <app-wojo-orders *ngSwitchCase="2"></app-wojo-orders>
-      <app-closure *ngSwitchCase="3"></app-closure>
+      <app-damage-reporting *ngSwitchCase="0" (submitted)="completeStep()"></app-damage-reporting>
+      <app-approve-estimation *ngSwitchCase="1" (submitted)="completeStep()"></app-approve-estimation>
+      <app-wojo-orders *ngSwitchCase="2" (submitted)="completeStep()"></app-wojo-orders>
+      <app-closure *ngSwitchCase="3" (submitted)="completeStep()"></app-closure>
     </ng-container>
-
-    <!-- Footer Actions
-    <div class="mt-4 flex justify-end gap-2">
-      <button
-        class="btn-cancel"
-        (click)="prevStep()"
-      >
-        Previous
-      </button>
-      <button
-        class="btn-add"
-        (click)="completeStep()"
-        [disabled]="steps[currentStep].status === 'completed'"
-      >
-        Complete Step
-      </button>
-    </div> -->
   </div>
 </div>

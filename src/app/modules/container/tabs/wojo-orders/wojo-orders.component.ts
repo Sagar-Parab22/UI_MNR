@@ -1,4 +1,4 @@
-import { Component, Injector } from "@angular/core";
+import { Component, EventEmitter, Injector, Output } from "@angular/core";
 import { WorkOrderComponent } from "./work-order/work-order.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
@@ -37,6 +37,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   reAssignFlag: boolean = false;
   jobOrderData: any;
   childData: string = "";
+  @Output() submitted = new EventEmitter<void>();
 
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;

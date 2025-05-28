@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector, OnInit } from "@angular/core";
+import { Component, EventEmitter, inject, Injector, OnInit, Output } from "@angular/core";
 import { OldEstimationComponent } from "./old-estimation/old-estimation.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ApprovalService } from "../../services/approval.service";
@@ -36,6 +36,7 @@ export class ApproveEstimationComponent
   private fb = inject(FormBuilder);
   private route = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
+  @Output() submitted = new EventEmitter<void>();
 
   constructor(
     public inject: Injector,
