@@ -1,0 +1,14 @@
+<div class="auth-container">
+    <div class="auth-box" *ngIf="isSuccess">
+      <div class="spinner"></div>
+      <h2>Authorization in Progress...</h2>
+      <p>Please wait while we validate your credentials.</p>
+    </div>
+   
+      <div class="auth-box" *ngIf="!isSuccess">
+        <div class="error-icon">!</div>
+        <h2>User Not Configured</h2>
+        <p>User not configured in <strong>Enabill</strong> module.<br>Please contact the administrator.</p>
+      </div>
+  </div>
+  

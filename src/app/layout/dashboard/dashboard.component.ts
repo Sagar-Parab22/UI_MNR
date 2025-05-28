@@ -46,7 +46,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       console.log(this.UniqueKey);
     });
 
-    // this.getUserDetails();
+    this.getUserDetails();
     this.fetchDoNotRepair();
     this.fetchPendingForApproval();
     this.fetchPendingForJobOrder();

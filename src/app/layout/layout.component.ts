@@ -9,6 +9,7 @@ import {
   RouterModule,
 } from "@angular/router";
 import { NavItem, TabLink } from "./models/layout.interface";
+import { environment } from "../../environment/environment";
 
 @Component({
   selector: "app-layout",
@@ -229,7 +230,9 @@ export class LayoutComponent {
   }
 
   logout() {
-    this.router.navigate(["/login"]);
+    localStorage.clear();
+    // this.router.navigate(['/login']);
+    window.location.href = environment.logoutUrl;
     //   this.http.post('http://127.0.0.1:8000/logout/', {}).subscribe({
     //     next: (response) => {
     //       console.log('Logout successful', response);

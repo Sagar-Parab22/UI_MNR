@@ -5,13 +5,13 @@ import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin"
 import { Subject, takeUntil } from "rxjs";
 import { AddPartService } from "../service/Add-Part.service";
 import { PartCodeService } from "../service/Estimation-DataShare.service";
-import { MaxQtyData, PartNumberUOMData, PartTypeData } from "../damage-reporting.interface";
+import { MaxQtyData, PartNumberUOMData, PartTypeData } from "../../models/damage-reporting.interface";
 import { CommonModule, NgFor } from "@angular/common";
 import { catchError, finalize } from 'rxjs/operators';
 import { SearchableDropdownComponent } from "../../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ReactiveFormsModule } from "@angular/forms";
-import { Part } from "../damage-reporting.component";
+import { Part } from "../../models/damage-reporting.interface";
 
 @LogClass()
 @Component({

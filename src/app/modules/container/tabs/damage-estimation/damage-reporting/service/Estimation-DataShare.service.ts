@@ -1,10 +1,7 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
-import {
-  PartCodeSharedType,
-  SharedDataType,
-} from "../damage-reporting.interface";
-import { FormSelectionData } from "../damage-reporting.component";
+
+import { FormSelectionData, PartCodeSharedType, SharedDataType } from "../../models/damage-reporting.interface";
 
 export interface GridData {
   formData: FormSelectionData;
