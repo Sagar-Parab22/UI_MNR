@@ -8,7 +8,7 @@ import { SharedService, EstimationData, GridData } from '../service/Estimation-D
 import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, AbstractControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ContainerService } from '../../../../services/container.service';
-import { ContainerTypeData } from '../damage-reporting.interface';
+import { ContainerTypeData } from '../../models/damage-reporting.interface';
 
 interface ContainerData {
   ID: number;
@@ -16,6 +16,11 @@ interface ContainerData {
   Code: string;
   ISOSzType: string;
   EstimateNo: string;
+  EstimateId?: number;
+  EstimateDtlID?: number;
+  RepairSetItemId?: number;
+  RepairModeCode?: string;
+  RepairModeCodedesc?: string;
   ModeCode?: string;
   ModeDescription?: string;
   LocationCode?: string;
@@ -40,6 +45,7 @@ interface ContainerData {
   LabourValue?: number;
   MaterialValue?: number;
   TotalValue?: number;
+  Comments?: string;
 }
 
 @Component({
@@ -58,6 +64,7 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
   estimateForm: FormGroup;
   containerData: ContainerTypeData;
   estimationCompletionData: any;
+  PendingEstimationCompletion: any[] = [];
 
   constructor(
     public inject: Injector,
@@ -68,32 +75,6 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
     super(inject);
   }
 
-  // ngOnInit(): void {
-  //   this.subscribeToEstimationData();
-  // }
-
-  // private subscribeToEstimationData(): void {
-  //   debugger;
-  //   this.sharedService.estimationData$
-  //     .pipe(takeUntil(this.destroy$))
-  //     .subscribe({
-  //       next: (data) => {
-  //         if (data) {
-  //           this.estimationList = [data];
-  //           console.log('Received estimation data:', this.estimationList);
-  //         }
-  //       },
-  //       error: (error) => {
-  //         this.logger?.error(
-  //           "Error receiving estimation data",
-  //           error,
-  //           this.constructor.name,
-  //           "subscribeToEstimationData"
-  //         );
-  //         this.errorMessage = 'Failed to load estimation data';
-  //       }
-  //     });
-  // }
 
 
 
@@ -118,23 +99,19 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
       MfgId: [0],
       PendingEstimationCompletion: this.fb.array([]),
     });
-
-    // this.sharedService.estimationData$
-    //   .pipe(takeUntil(this.destroy$))
-    //   .subscribe(data => {
-    //     if (data) {
-    //       this.setFormData(data);
-    //     }
-    //   });
+    
     this.sharedService.gridData$.pipe(takeUntil(this.destroy$)).subscribe(data => {
       if (data) {
         this.setFormData(data);
       }
     });
+
+    this.getByContainer();
   }
 
 
   getByContainer(): void {
+    debugger;
     this.route.queryParams.subscribe((params) => {
       const containerId = params["id"];
       if (Number(containerId) > 0) {
@@ -144,129 +121,148 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
             next: (data: any) => {
               this.containerData = data[0];
               this.estimationCompletionData = this.containerData?.['PendingEstimationCompletion'] || [];
+              this.PendingEstimationCompletion = this.containerData?.['PendingEstimationCompletion'] || [];
+              // Clear existing form array
+              const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+              pendingItems.clear();
+
+              // Add each estimation as a new form group
               if (this.estimationCompletionData && this.estimationCompletionData.length > 0) {
-                const estimateForm = this.estimationCompletionData[0];
-                 
-                this.estimateForm.patchValue({  
-                  LocationCode: estimateForm.LocationCode,
-                  RepairModeCodedesc: estimateForm.RepairModeCodedesc,
-                  CompCode: estimateForm.CompCode,
-                  RP1: estimateForm.RP1,
-                  RP2: estimateForm.RP2,
-                  Responsible: estimateForm.Responsible,
-                  length: estimateForm.Length,
-                  width: estimateForm.Width,
-                  height: estimateForm.Height,
-                  qty: estimateForm.Qty,
-                  maxQty: estimateForm.Max,
-                  materialRate: estimateForm.MaterialRate,
-                  labourHrs: estimateForm.LabourHrs,
-                  labourRate: estimateForm.LabourCharges,
-                  materialValue: estimateForm.MaterialValue,
-                  labourValue: estimateForm.LabourValue,
-                  totalValue: estimateForm.TotalValue
+                this.estimationCompletionData.forEach((estimate: ContainerData) => {
+                  const newItem = this.createEstimationItem(estimate);
+                  this.setupValueChangeSubscriptions(newItem);
+                  pendingItems.push(newItem);
                 });
-                
               }
             },
-
+            error: (error) => {
+              console.error('Error fetching container data:', error);
+            }
           });
       }
     });
   }
 
+  private setupValueChangeSubscriptions(formGroup: FormGroup): void {
+    formGroup.get('MaterialRate')?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
+    formGroup.get('LabourHrs')?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
+    formGroup.get('LabourRate')?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
+  }
+
   setFormData(data: GridData) {
-    debugger
-    this.ChargeCalculation();
     if (!data?.formData) return;
     
     const formData = data.formData;
     const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
     
-    // Add new item with form data
-    const newItem = this.fb.group({
-      EstimateId: [0],
-      EstimateDtlID: [0],
-      RepairSetItemId: [0],
-      RepairModeCode: [formData.repairModeCodes],
-      RepairModeCodedesc: [formData.repairModeCodeName],
-      LocationCode: [formData.locationCodeName],
-      CompCode: [formData.componentCodeName],
-      RP1: [formData.damageTypeName],
-      RP2: [formData.repairTypeName],
-      Comments: [''],
-      Height: [formData.height || 0],
-      Width: [formData.width || 0],
-      Length: [formData.length || 0],
-      Qty: [formData.qty || 0],
-      Max: [formData.maxQty || 0],
-      PartNo1: [formData.partNumberName1 || ''],
-      PartNo2: [formData.partNumberName2 || ''],
-      PartNo3: [formData.partNumberName3 || ''],
-      PartNo4: [formData.partNumberName4 || ''],
-      PartNo5: [formData.partNumberName5 || ''],
-      Responsible: [formData.responsibleName || ''],
-      MaterialRate: [formData.materialRate || 0],
-      LabourHrs: [formData.labourHrs || 0],
-      LabourRate: [formData.labourRate || 0],
-      LabourCharges: [formData.LabourCharges || 0],
-      LabourValue: [formData.labourValue || 0],
-      MaterialValue: [formData.materialValue || 0],
-      TotalValue: [formData.totalValue || 0],
-      Parts: this.fb.array([])
+    // Create new item using the helper method
+    const newItem = this.createEstimationItem({
+      RepairModeCode: formData.repairModeCodes,
+      RepairModeCodedesc: formData.repairModeCodeName,
+      LocationCode: formData.locationCodeName,
+      CompCode: formData.componentCodeName,
+      RP1: formData.damageTypeName,
+      RP2: formData.repairTypeName,
+      Height: formData.height,
+      Width: formData.width,
+      Length: formData.length,
+      Qty: formData.qty,
+      Max: formData.maxQty,
+      PartNo1: formData.partNumberName1,
+      PartNo2: formData.partNumberName2,
+      PartNo3: formData.partNumberName3,
+      PartNo4: formData.partNumberName4,
+      PartNo5: formData.partNumberName5,
+      Responsible: formData.responsibleName,
+      MaterialRate: formData.materialRate,
+      LabourHrs: formData.labourHrs,
+      LabourRate: formData.labourRate,
+      LabourCharges: formData.LabourCharges,
+      LabourValue: formData.labourValue,
+      MaterialValue: formData.materialValue,
+      TotalValue: formData.totalValue
     });
 
+    this.setupValueChangeSubscriptions(newItem);
     pendingItems.push(newItem);
-  }
-
-  get pendingItems(): FormArray {
-    return this.estimateForm.get('PendingEstimationCompletion') as FormArray;
-  }
-   ChargeCalculation(){
-    debugger;
-    const materialCharges = this.estimateForm.get('MaterialRate')?.value * this.estimateForm.get('LabourHrs')?.value;
-    const totalCharges = this.estimateForm.get('LabourValue')?.value + materialCharges;
-    this.estimateForm.get('TotalValue')?.setValue(totalCharges);
-   }
-
-  getPartsArray(item: AbstractControl): FormArray {
-    return item.get('Parts') as FormArray;
+    this.ChargeCalculation();
   }
 
   addNewRow() {
     const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
-    const newItem = this.fb.group({
-      EstimateId: [0],
-      EstimateDtlID: [0],
-      RepairSetItemId: [0],
-      RepairModeCode: [''],
-      RepairModeCodedesc: [''],
-      LocationCode: [''],
-      CompCode: [''],
-      RP1: [''],
-      RP2: [''],
-      Comments: [''],
-      Height: [0],
-      Width: [0],
-      Length: [0],
-      Qty: [0],
-      Max: [0],
-      PartNo1: [''],
-      PartNo2: [''],
-      PartNo3: [''],
-      PartNo4: [''],
-      PartNo5: [''],
-      Responsible: [''],
-      LabourHrs: [0],
-      LabourRate: [0],
-      LabourCharges: [0],
-      LabourValue: [0],
-      MaterialRate: [0],
-      MaterialValue: [0],
-      TotalValue: [0],
+    const newItem = this.createEstimationItem();
+    this.setupValueChangeSubscriptions(newItem);
+    pendingItems.push(newItem);
+  }
+
+  // Add method to calculate charges
+  private calculateCharges(formGroup: FormGroup): void {
+    const materialRate = formGroup.get('MaterialRate')?.value || 0;
+    const labourHrs = formGroup.get('LabourHrs')?.value || 0;
+    const labourRate = formGroup.get('LabourRate')?.value || 0;
+
+    const materialValue = materialRate * labourHrs;
+    const labourValue = labourRate * labourHrs;
+    const totalValue = materialValue + labourValue;
+
+    formGroup.patchValue({
+      MaterialValue: materialValue,
+      LabourValue: labourValue,
+      TotalValue: totalValue
+    }, { emitEvent: false });
+  }
+
+  // Update ChargeCalculation method
+  ChargeCalculation(): void {
+    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+    pendingItems.controls.forEach(item => {
+      if (item instanceof FormGroup) {
+        this.calculateCharges(item);
+      }
+    });
+  }
+
+  private createEstimationItem(data: Partial<ContainerData> = {}): FormGroup {
+    return this.fb.group({
+      EstimateId: [data.EstimateId || 0],
+      EstimateDtlID: [data.EstimateDtlID || 0],
+      RepairSetItemId: [data.RepairSetItemId || 0],
+      RepairModeCode: [data.RepairModeCode || ''],
+      RepairModeCodedesc: [data.RepairModeCodedesc || ''],
+      LocationCode: [data.LocationCode || ''],
+      CompCode: [data.CompCode || ''],
+      RP1: [data.RP1 || ''],
+      RP2: [data.RP2 || ''],
+      Comments: [data.Comments || ''],
+      Height: [data.Height || 0],
+      Width: [data.Width || 0],
+      Length: [data.Length || 0],
+      Qty: [data.Qty || 0],
+      Max: [data.Max || 0],
+      PartNo1: [data.PartNo1 || ''],
+      PartNo2: [data.PartNo2 || ''],
+      PartNo3: [data.PartNo3 || ''],
+      PartNo4: [data.PartNo4 || ''],
+      PartNo5: [data.PartNo5 || ''],
+      Responsible: [data.Responsible || ''],
+      MaterialRate: [data.MaterialRate || 0],
+      LabourHrs: [data.LabourHrs || 0],
+      LabourRate: [data.LabourRate || 0],
+      LabourCharges: [data.LabourCharges || 0],
+      LabourValue: [data.LabourValue || 0],
+      MaterialValue: [data.MaterialValue || 0],
+      TotalValue: [data.TotalValue || 0],
       Parts: this.fb.array([])
     });
-    pendingItems.push(newItem);
+  }
+  
+
+  get pendingItems(): FormArray {
+    return this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+  }
+
+  getPartsArray(item: AbstractControl): FormArray {
+    return item.get('Parts') as FormArray;
   }
 
   removeRow(index: number) {

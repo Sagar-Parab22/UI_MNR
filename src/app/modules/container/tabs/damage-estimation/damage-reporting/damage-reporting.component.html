@@ -68,7 +68,7 @@
           <!-- Max Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Max Qty</label>
-            <input type="number" class="textbox-150 w-full" formControlName="Max" min="0" />
+            <input type="number" class="textbox-150 w-full" formControlName="Max" min="0" readonly/>
             <div *ngIf="damageForm.get('Max')?.invalid && damageForm.get('Max')?.touched" class="text-red-500 text-sm">
               <span *ngIf="damageForm.get('Max')?.errors?.['required']">Max Quantity is required</span>
               <span *ngIf="damageForm.get('Max')?.errors?.['min']">Quantity must be 0 or greater</span>
