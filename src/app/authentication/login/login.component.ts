@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { environment } from '../../../environment/environment';
 
 @Component({
   selector: 'app-login',
@@ -10,7 +11,7 @@ import { Router } from '@angular/router';
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit{
   status: object = [];
   username: string = '';
   password: string = '';
@@ -18,6 +19,11 @@ export class LoginComponent {
  
   http = inject(HttpClient)
   router = inject(Router)
+  constructor() { }
+
+  ngOnInit(): void {
+    // window.location.href = environment.EntraUserUrl;
+  }
 
   login() {
     const body = { username: this.username, password: this.password };

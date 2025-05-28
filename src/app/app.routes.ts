@@ -6,12 +6,14 @@ import { LayoutComponent } from './layout/layout.component';
 import { ForgotPasswordComponent } from './authentication/forgotpassword/forgot-password.component';
 import { DashboardComponent } from './layout/dashboard/dashboard.component';
 import { NotFoundComponent } from './shared/components/not-found/not-found.component';
+import { AuthtokenComponent } from './authentication/authtoken/authtoken.component';
 
 
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent },
+    { path: 'auth', component: AuthtokenComponent },
     { path: 'forgotpassword', component: ForgotPasswordComponent },
     {
         path: '', component: LayoutComponent,
