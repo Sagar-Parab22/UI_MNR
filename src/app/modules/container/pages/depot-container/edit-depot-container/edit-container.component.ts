@@ -24,6 +24,9 @@ export class EditContainerComponent implements OnInit {
   qualityCodeList: any[] = [];
   yearOfManufactureList: any[] = [];
   private filterNames: string[] = ["Estimated", "Damage"];
+  selectedView: string = "";
+  form: FormGroup;
+  selectedOption: any;
 
   constructor(
     private fb: FormBuilder,
@@ -46,6 +49,17 @@ export class EditContainerComponent implements OnInit {
           (data: any) => {
             this.containerId = data[0];
             this.editForm.patchValue(data[0]);
+
+            this.selectedOption = this.qualityCodeList.find(
+              (option) => option.Name === this.containerId.QualityCode
+            );
+
+            // debugger;
+            // if (selectedOption) {
+            //   this.form.get("QualityId")?.setValue(selectedOption.ID);
+            // }
+
+            this.selectedView = this.containerId.QualityCode;
             console.log(this.containerId);
           },
           (error) => {
@@ -65,6 +79,8 @@ export class EditContainerComponent implements OnInit {
       PhysicalInFlw: [""],
       CSCPlateNo: [""],
       DamageId: [""],
+      DamageCode: [""],
+      QualityCode: [""],
       QualityId: [null],
       ManfMonthYr: [null],
       ContPayLoad: [""],
@@ -158,7 +174,10 @@ export class EditContainerComponent implements OnInit {
         const filteredNames = data.filter((item) =>
           this.filterNames.includes(item.Name)
         );
+        debugger;
+        // Set the selected option based on the initial value
         this.qualityCodeList = filteredNames;
+        this.form.get("QualityId")?.setValue(this.selectedOption.Name);
       },
       error: (error) => {
         console.error("Error fetching quality codes:", error);

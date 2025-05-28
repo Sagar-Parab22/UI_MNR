@@ -25,5 +25,10 @@
     font-size: 12px;
   }
 
+  body {
+    overflow: hidden;
+  }
+  
+
 
   

@@ -1,65 +1,100 @@
 <div>
   <form [formGroup]="partForm" class="space-y-4">
-  <div class="grid grid-cols-4 gap-4">
-    <!-- Part Number -->
-    <div>
-      <label class="block text-400">Part Number {{ partIndex + 1}}</label>
-      <app-searchable-dropdown
-        [items]="PartCodeList"
-        [labelField]="'partNo'"
-        [valueField]="'partId'"
-        [placeholder]="'Select Part Number'"
-        formControlName="partNo"
-        (selectionChange)="GetMaxQty($event)"
-        class="textbox-180 text-400">
-      </app-searchable-dropdown>
-    </div>
- 
-    <!-- Material Qty and Max Qty -->
-    <div class="flex gap-2">
-      <!-- Material Qty -->
-      <div class="w-[40%]">
-        <label class="block text-400">Material Qty</label>
-        <input type="number" class="textbox-150 w-full" formControlName="Qty" value="0" />
+    <div class="grid grid-cols-4 gap-4">
+      <!-- Part Number -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">
+          Part Number {{ partIndex + 1 }}
+        </label>
+        <app-searchable-dropdown
+          [items]="PartCodeList"
+          [labelField]="'partNo'"
+          [valueField]="'partId'"
+          [placeholder]="'Select Part Number'"
+          formControlName="partNo"
+          (selectionChange)="GetMaxQty($event)"
+          class="w-full"
+        >
+        </app-searchable-dropdown>
+      </div>
+      <div
+        *ngIf="
+          partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched
+        "
+        class="text-red-500 text-sm"
+      >
+        Part Number is required
       </div>
  
-      <!-- Max Qty -->
-      <div class="w-[25%]">
-        <label class="block text-400">Max Qty</label>
-        <div class="relative">
+      <!-- Material Qty and Max Qty -->
+      <div class="flex gap-2">
+        <!-- Material Qty -->
+        <div class="w-[40%]">
+          <label class="block text-400">Material Qty</label>
           <input
             type="number"
-            [value]="maxQty"
-           
-            [disabled]="isMaxQtyDisabled || isLoading"
             class="textbox-150 w-full"
-            [class.opacity-50]="isLoading"
+            formControlName="Qty"
+            value="0"
           />
-          <div *ngIf="isLoading" class="absolute right-2 top-1/2 transform -translate-y-1/2">
-            <div class="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
-          </div>
-          <div *ngIf="errorMessage" class="text-red-500 text-sm mt-1">
-            {{ errorMessage }}
+        </div>
+ 
+        <!-- Max Qty -->
+        <div class="w-[25%]">
+          <label class="block text-400">Max Qty</label>
+          <div class="relative">
+            <input
+              type="number"
+              [value]="maxQty"
+              [disabled]="isMaxQtyDisabled || isLoading"
+              class="textbox-150 w-full"
+              [class.opacity-50]="isLoading"
+              readonly
+            />
+            <div
+              *ngIf="isLoading"
+              class="absolute right-2 top-1/2 transform -translate-y-1/2"
+            >
+              <div
+                class="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"
+              ></div>
+            </div>
+            <div *ngIf="errorMessage" class="text-red-500 text-sm mt-1">
+              {{ errorMessage }}
+            </div>
           </div>
         </div>
       </div>
-    </div>
  
-    <!--Part Number UOM -->
-    <div>
-      <label class="block text-400">Part Number {{ partIndex + 1}} UOM </label>
-      <app-searchable-dropdown
-        [items]="PartNumberUOMList"
-        [labelField]="'Code'"
-        [valueField]="'Id'"
-        [placeholder]="'Select UOM'"
-        formControlName="PartUOMID"
-        class="textbox-180 text-400"
+      <!--Part Number UOM -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">
+          Part Number {{ partIndex + 1 }} UOM
+        </label>
+        <app-searchable-dropdown
+          [items]="PartNumberUOMList"
+          [labelField]="'Code'"
+          [valueField]="'Id'"
+          [placeholder]="'Select UOM'"
+          formControlName="PartUOMID"
+          class="w-full"
         >
-      </app-searchable-dropdown>
+        </app-searchable-dropdown>
+      </div>
+      <button  (click)="allDataGet()" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+      </button>
+      <div
+        *ngIf="
+          partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched
+        "
+        class="text-red-500 text-sm"
+      >
+        Part Number is required
+      </div>
     </div>
-  </div>
-  <button (click)="allDataGet()">Get Data</button>
   </form>
  
   <!-- Close Button -->
@@ -69,4 +104,3 @@
     ✖
   </button>
 </div>
- 
