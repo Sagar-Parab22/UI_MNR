@@ -1,73 +1,74 @@
-import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component, ElementRef, HostListener, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import { HttpClient } from "@angular/common/http";
+import { Component, ElementRef, HostListener, inject } from "@angular/core";
+import { FormsModule } from "@angular/forms";
 import {
   ActivatedRoute,
   NavigationEnd,
   Router,
   RouterModule,
-} from '@angular/router';
-import { NavItem, TabLink } from './models/layout.interface';
+} from "@angular/router";
+import { NavItem, TabLink } from "./models/layout.interface";
+import { environment } from "../../environment/environment";
 
 @Component({
-  selector: 'app-layout',
+  selector: "app-layout",
   standalone: true,
   imports: [RouterModule, CommonModule, FormsModule],
-  templateUrl: './layout.component.html',
-  styleUrl: './layout.component.css',
+  templateUrl: "./layout.component.html",
+  styleUrl: "./layout.component.css",
 })
 export class LayoutComponent {
-  currentRoute: string = '';
+  currentRoute: string = "";
 
   profileDropdownVisible = false;
   siteDropdownVisible = false;
   mobileDropdownVisible = false;
   activeDropdown: string | null = null;
   siteList: any[] = [];
-  selectedSite: string = '';
-  username: string | null = '';
+  selectedSite: string = "";
+  username: string | null = "";
   showSidebar = false;
   activeMenu: string | null = null;
 
   navItems: NavItem[] = [
-    { label: 'Dashboard', route: '/dashboard', key: 'dashboard' },
-    { label: 'Container', route: '/container', key: 'container' },
-    { label: 'Masters', route: '/masters', key: 'masters' },
-    { label: 'Spare Parts', route: '/spares', key: 'spares' },
+    { label: "Dashboard", route: "/dashboard", key: "dashboard" },
+    { label: "Container", route: "/container", key: "container" },
+    { label: "Masters", route: "/masters", key: "masters" },
+    { label: "Spare Parts", route: "/spares", key: "spares" },
     // { label: 'Reports', route: '/reports', key: 'reports' },
   ];
 
   dashboardTabs: TabLink[] = [
-    { name: 'Overview', link: 'dashboard' },
-    { name: 'Analytics', link: 'dashboard/analytics' },
+    { name: "Overview", link: "dashboard" },
+    { name: "Analytics", link: "dashboard/analytics" },
   ];
 
   containerTabs: TabLink[] = [
-    { name: 'External Containers', link: 'container' },
-    { name: 'Depot Containers', link: 'container/depot' },
-    { name: 'Pending Estimations', link: 'container/pending-est' },
+    { name: "External Containers", link: "container" },
+    { name: "Depot Containers", link: "container/depot" },
+    { name: "Pending Estimations", link: "container/pending-est" },
   ];
 
   spareTab: TabLink[] = [
     {
-      name: 'Spare Parts Inventory',
-      link: 'spares/inventory',
+      name: "Spare Parts Inventory",
+      link: "spares/inventory",
     },
     {
-      name: 'Inventory Debit & Credit',
-      link: 'spares/dac',
+      name: "Inventory Debit & Credit",
+      link: "spares/dac",
     },
-    { name: 'Inventory Mapping', link: 'spares/mapping' },
-    { name: 'CERFA Certificate', link: 'spares/cerfa' },
+    { name: "Inventory Mapping", link: "spares/mapping" },
+    { name: "CERFA Certificate", link: "spares/cerfa" },
   ];
 
   masterTab: TabLink[] = [
-    { name: 'Menu Code', link: 'masters/menu-code' },
-    { name: 'Repair Material & Staff', link: 'masters/repair-material' },
-    { name: 'Contract', link: 'masters/contract' },
-    { name: 'EDI Configuration', link: 'masters/edi-configuration' },
-    { name: 'GAS Tools', link: 'masters/gas-tools' },
+    { name: "Menu Code", link: "masters/menu-code" },
+    { name: "Repair Material & Staff", link: "masters/repair-material" },
+    { name: "Contract", link: "masters/contract" },
+    { name: "EDI Configuration", link: "masters/edi-configuration" },
+    { name: "GAS Tools", link: "masters/gas-tools" },
   ];
 
   activeSubTab = this.containerTabs[0];
@@ -100,7 +101,7 @@ export class LayoutComponent {
   }
 
   // toggleSidebar(menu?: string) {
-  //   // 
+  //   //
   //   if (menu) {
   //     this.activeMenu = menu;
   //     this.showSidebar = true;
@@ -111,16 +112,16 @@ export class LayoutComponent {
   // }
   setDefaultSubTab(menu: string) {
     switch (menu) {
-      case 'dashboard':
+      case "dashboard":
         this.activeSubTab = this.dashboardTabs?.[0];
-        break;  
-      case 'container':
+        break;
+      case "container":
         this.activeSubTab = this.containerTabs?.[0];
         break;
-      case 'masters':
+      case "masters":
         this.activeSubTab = this.masterTab?.[0];
         break;
-      case 'spares':
+      case "spares":
         this.activeSubTab = this.spareTab?.[0];
         break;
       // add others as needed
@@ -128,7 +129,7 @@ export class LayoutComponent {
   }
 
   navigateWithSidebar(route: string, menu: string) {
-    //  
+    //
     if (this.currentRoute !== route) {
       this.router.navigate([route], { relativeTo: this.route }).then(() => {
         this.activeMenu = menu; // set the sidebar section
@@ -145,17 +146,22 @@ export class LayoutComponent {
 
   get activeTabList() {
     switch (this.activeMenu) {
-      case 'dashboard': return this.dashboardTabs;
-      case 'container': return this.containerTabs;
-      case 'masters': return this.masterTab;
-      case 'spares': return this.spareTab;
-      default: return [];
+      case "dashboard":
+        return this.dashboardTabs;
+      case "container":
+        return this.containerTabs;
+      case "masters":
+        return this.masterTab;
+      case "spares":
+        return this.spareTab;
+      default:
+        return [];
     }
   }
 
   get topLevelRoute(): string {
-    const segments = this.router.url.split('/');
-    return segments[1] || '';
+    const segments = this.router.url.split("/");
+    return segments[1] || "";
   }
 
   showSidebarMenu() {
@@ -176,7 +182,7 @@ export class LayoutComponent {
     this.activeMenu = this.topLevelRoute;
 
     this.getSite();
-    this.username = sessionStorage.getItem('username');
+    this.username = sessionStorage.getItem("username");
   }
 
   toggleDropdown(dropdown: string, event: MouseEvent) {
@@ -189,20 +195,20 @@ export class LayoutComponent {
       this.activeDropdown = dropdown;
 
       switch (dropdown) {
-        case 'profile':
+        case "profile":
           this.profileDropdownVisible = true;
           break;
-        case 'site':
+        case "site":
           this.siteDropdownVisible = true;
           break;
-        case 'mobile':
+        case "mobile":
           this.mobileDropdownVisible = true;
           break;
       }
     }
   }
 
-  @HostListener('document:click', ['$event'])
+  @HostListener("document:click", ["$event"])
   handleOutsideClick(event: MouseEvent) {
     // Close dropdowns only if clicking outside
     if (!this.elRef.nativeElement.contains(event.target as Node)) {
@@ -224,7 +230,9 @@ export class LayoutComponent {
   }
 
   logout() {
-    this.router.navigate(['/login']);
+    localStorage.clear();
+    // this.router.navigate(['/login']);
+    window.location.href = environment.logoutUrl;
     //   this.http.post('http://127.0.0.1:8000/logout/', {}).subscribe({
     //     next: (response) => {
     //       console.log('Logout successful', response);

@@ -1,18 +1,19 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { Observable } from 'rxjs';
-import { TableColumnSort } from '../../../../models/table-col-sort';
-import { MastersService } from '../../../../services/masters.service';
-import { LIST_CURRENCY_COLUMNS } from '../../../../table-configs/list-currency.columns';
-import { PaginationComponent } from '../../../../../../shared/components/pagination/pagination.component';
-import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { Observable } from "rxjs";
+import { TableColumnSort } from "../../../../models/table-col-sort";
+import { MastersService } from "../../../../services/masters.service";
+import { LIST_CURRENCY_COLUMNS } from "../../../../table-configs/list-currency.columns";
+import { PaginationComponent } from "../../../../../../shared/components/pagination/pagination.component";
+import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
 
 @Component({
-  selector: 'app-list-currency',
+  selector: "app-list-currency",
   standalone: true,
   imports: [
     CommonModule,
@@ -20,10 +21,10 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
     SortIconComponent,
     SortableTableComponent,
     PaginationComponent,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
-  templateUrl: './list-currency.component.html',
-  styleUrl: './list-currency.component.css',
+  templateUrl: "./list-currency.component.html",
+  styleUrl: "./list-currency.component.css",
 })
 export class ListCurrencyComponent {
   currencyData$ = new Observable<any>();
@@ -40,26 +41,30 @@ export class ListCurrencyComponent {
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
   fb: FormBuilder = inject(FormBuilder);
+  filteredRows: any[] = [];
 
-  constructor() {}
+  constructor(private excelExportService: ExcelExportService) {}
 
   ngOnInit(): void {
-    
     this.sharedService.refresh$.subscribe(() => {
       this.getCurrency();
     });
 
     this.searchForm = this.fb.group({
-      search: [''],
+      search: [""],
     });
 
-    this.sharedService.successMessage$.subscribe(message => {
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
+    });
+
+    this.currencyData$.subscribe((data) => {
+      this.filteredRows = data;
     });
   }
 
@@ -77,9 +82,9 @@ export class ListCurrencyComponent {
           this.clearDeletePrompt();
         },
         error: (err) => {
-          console.error('Delete failed:', err);
+          console.error("Delete failed:", err);
           this.clearDeletePrompt();
-        }
+        },
       });
     }
   }
@@ -112,5 +117,26 @@ export class ListCurrencyComponent {
 
   getCurrency() {
     this.currencyData$ = this.masterService.viewCurrency();
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRows || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(filteredData, "CurrencyList");
   }
 }

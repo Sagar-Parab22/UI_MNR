@@ -16,17 +16,18 @@ import { ReactiveFormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
 import { Subject, takeUntil } from "rxjs";
-import { SharedDataType } from "../../../tabs/damage-estimation/damage-reporting/damage-reporting.interface";
 import { LogClass } from "../../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
 import { IndexDbServiceService } from "../../../tabs/damage-estimation/damage-reporting/service/index-db-service.service";
+import { UploadImageComponent } from "../../../tabs/damage-estimation/damage-reporting/upload-image/upload-image.component";
+import { SharedDataType } from "../../../tabs/damage-estimation/models/damage-reporting.interface";
 
 @LogClass()
 @Component({
   selector: "app-view-container",
   standalone: true,
-  imports: [CommonModule, TabsComponent, NzIconModule, ReactiveFormsModule],
+  imports: [CommonModule, TabsComponent,UploadImageComponent, NzIconModule, ReactiveFormsModule, UploadImageComponent],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
 })

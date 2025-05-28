@@ -1,10 +1,7 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
-import {
-  PartCodeSharedType,
-  SharedDataType,
-} from "../damage-reporting.interface";
-import { FormSelectionData } from "../damage-reporting.component";
+
+import { FormSelectionData, PartCodeSharedType, SharedDataType } from "../../models/damage-reporting.interface";
 
 export interface GridData {
   formData: FormSelectionData;
@@ -63,6 +60,9 @@ export class SharedService {
   private gridDataSubject = new BehaviorSubject<GridData | null>(null);
   gridData$ = this.gridDataSubject.asObservable();
 
+  private repairSetItemDetailsDataSubject = new BehaviorSubject<any[]>([]);
+  repairSetItemDetailsData$ = this.repairSetItemDetailsDataSubject.asObservable();
+
   public setData(data: SharedDataType) {
     this.dataSource.next(data);
   }
@@ -77,6 +77,10 @@ export class SharedService {
 
   getEstimationData() {
     return this.estimationDataSubject.value;
+  }
+
+  setRepairSetItemDetailsData(data: any[]) {
+    this.repairSetItemDetailsDataSubject.next(data);
   }
 }
 

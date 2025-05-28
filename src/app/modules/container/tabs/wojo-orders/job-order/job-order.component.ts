@@ -1,14 +1,21 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector, Input } from "@angular/core";
+import {
+  Component,
+  inject,
+  Injector,
+  Input,
+  OnInit,
+  OnDestroy,
+} from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
+  Validators,
 } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { takeUntil } from "rxjs/internal/operators/takeUntil";
-import { Subject } from "rxjs/internal/Subject";
+import { Subject, takeUntil } from "rxjs";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import {
@@ -27,38 +34,44 @@ import { JobOrderService } from "../services/shared_data.service";
   templateUrl: "./job-order.component.html",
   styleUrl: "./job-order.component.css",
 })
-export class JobOrderComponent extends LoggerHolderMixin(
-  class {
-    constructor(public injector: Injector) {}
-  }
-) {
+export class JobOrderComponent
+  extends LoggerHolderMixin(
+    class {
+      constructor(public injector: Injector) {}
+    }
+  )
+  implements OnInit, OnDestroy
+{
+  @Input() jobOrder: any;
+  @Input() index!: number;
+  @Input() data: any;
+
   showForm: boolean = true;
-  jobOrderData: EstimateJob;
+  jobOrderData: EstimateJob = {
+    AssignedTo: null,
+    CurrencyName: "",
+    Description: "",
+    EstimateDetailId: 0,
+    JobOrder: "",
+    LabourHours: 0,
+    LabourValue: 0,
+    MaterialValue: 0,
+    ModeCode: "",
+    Qty: 0,
+    TotalValue: 0,
+  };
   estimateID: number = 59;
   siteID: number = 4;
   foremanData: ForemanData[] = [];
   repairItem: JobOrderDetail;
   workOrder: Estimate;
-
-  @Input() jobOrder: any;
-  @Input() index!: number;
-
   selectedForemanId: string = "";
   remark: string = "";
+  private check: boolean = false;
 
-  toggleForm(): void {
-    this.showForm = !this.showForm;
-  }
-
-  get isPanelOpen(): boolean {
-    return this.showForm;
-  }
-
-  JobOrderForm!: FormGroup;
+  JobOrderForm: FormGroup;
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
-  private check: boolean = false;
-  @Input() data: any;
 
   constructor(
     public inject: Injector,
@@ -66,18 +79,22 @@ export class JobOrderComponent extends LoggerHolderMixin(
     private sharedData: JobOrderService
   ) {
     super(inject);
+    this.initializeForm();
+  }
+
+  private initializeForm(): void {
     this.JobOrderForm = this.fb.group({
-      AssignedTo: [""],
+      AssignedTo: ["", Validators.required],
       CurrencyName: [""],
       Description: [""],
       EstimateDetailId: [""],
       JobOrder: [""],
-      LabourHours: [0],
-      LabourValue: [0],
-      MaterialValue: [0],
+      LabourHours: [0, [Validators.required, Validators.min(0)]],
+      LabourValue: [0, [Validators.required, Validators.min(0)]],
+      MaterialValue: [0, [Validators.required, Validators.min(0)]],
       ModeCode: [""],
-      Qty: [0],
-      TotalValue: [0],
+      Qty: [0, [Validators.required, Validators.min(0)]],
+      TotalValue: [0, [Validators.required, Validators.min(0)]],
     });
   }
 
@@ -88,11 +105,9 @@ export class JobOrderComponent extends LoggerHolderMixin(
     this.getSpDetails();
   }
 
-  private getWorkOrderData() {
-    const estimateID: number = 59;
-    const siteID: number = 4;
+  private getWorkOrderData(): void {
     this.orderService
-      .getPendingWorkOrderDetails(estimateID, siteID)
+      .getPendingWorkOrderDetails(this.estimateID, this.siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
@@ -103,7 +118,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
         },
         error: (error) => {
           this.logger?.error(
-            "Error occured ",
+            "Error fetching work order data",
             error,
             this.constructor.name,
             "getWorkOrderData"
@@ -112,7 +127,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
       });
   }
 
-  private getJobOrderData() {
+  private getJobOrderData(): void {
     this.orderService
       .getJobOrder(this.estimateID, this.siteID)
       .pipe(takeUntil(this.destroy$))
@@ -124,13 +139,14 @@ export class JobOrderComponent extends LoggerHolderMixin(
             this.index <= data.length
           ) {
             this.jobOrderData = data[this.index];
-            this.jobOrderData &&
+            if (this.jobOrderData) {
               this.JobOrderForm.patchValue(this.jobOrderData);
+            }
           }
         },
         error: (error) => {
           this.logger?.error(
-            "Error occured ",
+            "Error fetching job order data",
             error,
             this.constructor.name,
             "getJobOrderData"
@@ -139,18 +155,22 @@ export class JobOrderComponent extends LoggerHolderMixin(
       });
   }
 
-  onForemanChange(event: Event) {
+  onForemanChange(event: Event): void {
     const selectElement = event.target as HTMLSelectElement;
     this.selectedForemanId = selectElement.value;
-    if (this.check) this.setData();
+    if (this.check) {
+      this.setData();
+    }
   }
 
-  onTextareaInput(event: Event) {
+  onTextareaInput(event: Event): void {
     this.remark = (event.target as HTMLTextAreaElement).value;
-    if (this.check) this.setData();
+    if (this.check) {
+      this.setData();
+    }
   }
 
-  getForeManData(): void {
+  private getForeManData(): void {
     this.orderService
       .getStaffDetails(this.siteID)
       .pipe(takeUntil(this.destroy$))
@@ -160,7 +180,7 @@ export class JobOrderComponent extends LoggerHolderMixin(
         },
         error: (error) => {
           this.logger?.error(
-            "Error occured ",
+            "Error fetching foreman data",
             error,
             this.constructor.name,
             "getForeManData"
@@ -169,13 +189,15 @@ export class JobOrderComponent extends LoggerHolderMixin(
       });
   }
 
-  getRepairSetItemDetail() {
+  private getRepairSetItemDetail(): void {
+    if (!this.workOrder) return;
+
     const data = {
       siteID: this.siteID,
-      RepairModeCode: this.workOrder?.ModeCodeDescription,
-      ISOSizeTypeId: this.workOrder?.ISOSizeTypeId,
-      OperatorId: this.workOrder?.OperatorId,
-      EstimateId: this.workOrder?.EstimateID,
+      RepairModeCode: this.workOrder.ModeCodeDescription,
+      ISOSizeTypeId: this.workOrder.ISOSizeTypeId,
+      OperatorId: this.workOrder.OperatorId,
+      EstimateId: this.workOrder.EstimateID,
     };
 
     this.orderService
@@ -183,16 +205,14 @@ export class JobOrderComponent extends LoggerHolderMixin(
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          // this.repairItem = data
-          //   //.filter((item: any) => item.PartCode !== null)
-          //   .map((item: any) => ({
-          //     ...item,
-          //     IsEditable: false,
-          //   }));
+          this.repairItem = data.map((item: any) => ({
+            ...item,
+            IsEditable: false,
+          }));
         },
         error: (error) => {
           this.logger?.error(
-            "Error occured ",
+            "Error fetching repair set item details",
             error,
             this.constructor.name,
             "getRepairSetItemDetail"
@@ -201,7 +221,8 @@ export class JobOrderComponent extends LoggerHolderMixin(
       });
   }
 
-  setData() {
+  private setData(): void {
+    debugger;
     const data = {
       index: this.index,
       EstimateDtlId: this.jobOrderData?.EstimateDetailId,
@@ -212,11 +233,9 @@ export class JobOrderComponent extends LoggerHolderMixin(
     this.sharedData.setData(data);
   }
 
-  getSpDetails() {
-    const EstiamteID: number = 58;
-
+  private getSpDetails(): void {
     this.orderService
-      .getSpDetails(EstiamteID)
+      .getSpDetails(this.estimateID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
@@ -227,33 +246,36 @@ export class JobOrderComponent extends LoggerHolderMixin(
         },
         error: (error) => {
           this.logger?.error(
-            "Error occured ",
+            "Error fetching SP details",
             error,
             this.constructor.name,
-            "ngOnInit"
+            "getSpDetails"
           );
         },
       });
   }
 
-  onCheckboxChange(event: any) {
+  onCheckboxChange(event: Event): void {
     const isChecked = (event.target as HTMLInputElement).checked;
     this.check = isChecked;
-    if (isChecked) this.setData();
-    else this.sharedData.removeDataByIndex(this.index);
-  }
-
-  validateValue(item: any) {
-    if (item.issuanceQty > item.reservedQty) {
-      item.issuanceQty = item.reservedQty;
-    }
-    if (item.issuanceQty < 0) {
-      item.issuanceQty = 0;
+    if (isChecked) {
+      this.setData();
+    } else {
+      this.sharedData.removeDataByIndex(this.index);
     }
   }
 
-  toggleEdit(item: boolean) {
-    this.repairItem.IsEditable = !item;
+  validateValue(item: RepairItem): void {
+    if (item.IssuanceQty > item.ReservedQty) {
+      item.IssuanceQty = item.ReservedQty;
+    }
+    if (item.IssuanceQty < 0) {
+      item.IssuanceQty = 0;
+    }
+  }
+
+  toggleEdit(item: RepairItem): void {
+    item.IsEditable = !item.IsEditable;
   }
 
   ngOnDestroy(): void {

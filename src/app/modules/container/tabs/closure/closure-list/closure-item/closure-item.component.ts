@@ -1,4 +1,11 @@
-import { Component, Injector, Input, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  Injector,
+  Input,
+  OnDestroy,
+  OnInit,
+  inject,
+} from "@angular/core";
 import { Subject, takeUntil } from "rxjs";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
 import {
@@ -19,6 +26,7 @@ import {
 } from "../../models/model.interface";
 import { CommonModule } from "@angular/common";
 import { ClosureSharedService } from "../../services/sharedService.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-closure-item",
@@ -37,6 +45,7 @@ export class ClosureItemComponent
 {
   @Input() index!: number;
   private destroy$ = new Subject<void>();
+  private activatedRoute = inject(ActivatedRoute);
   jobOrderData: EstimateDetails;
   pendingJobOrderCompletionList: JobOrder;
   reassignJobOrderList: any;
@@ -62,6 +71,11 @@ export class ClosureItemComponent
   }
 
   ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      const containerId = params["id"];
+      this.EstimateID = containerId;
+    });
+
     this.ClosureForm = this.fb.group(
       {
         startTime: [""],
@@ -85,7 +99,8 @@ export class ClosureItemComponent
   }
 
   fillAllJobOrders(): void {
-    const estimateID = 59;
+    debugger;
+    const estimateID = this.EstimateID;
     const siteID = 4;
     this.clouserService
       .getPendingWorkOrderDetails(estimateID, siteID)

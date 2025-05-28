@@ -1,12 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector, OnInit } from "@angular/core";
+import { Component, EventEmitter, inject, Injector, OnInit, Output } from "@angular/core";
 import { OldEstimationComponent } from "./old-estimation/old-estimation.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ApprovalService } from "../../services/approval.service";
 import { Estimate, EstimateHeaderDto } from "./models/models.interface";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { Router } from "@angular/router";
+import { Router, ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-approve-estimation",
@@ -29,12 +29,14 @@ export class ApproveEstimationComponent
   implements OnInit
 {
   showOldEstimations = false;
-  EstimationID: number = 59;
+  EstimationID: number = 0;
   SiteID: number = 4;
   estimationData: Estimate | null = null;
   estimationForm!: FormGroup;
   private fb = inject(FormBuilder);
   private route = inject(Router);
+  private activatedRoute = inject(ActivatedRoute);
+  @Output() submitted = new EventEmitter<void>();
 
   constructor(
     public inject: Injector,
@@ -73,6 +75,11 @@ export class ApproveEstimationComponent
   }
 
   ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      const containerId = params["id"];
+      this.EstimationID = containerId;
+    });
+
     this.approvalService
       .getApprovalData(this.EstimationID, this.SiteID)
       .subscribe({
@@ -96,8 +103,8 @@ export class ApproveEstimationComponent
 
   onDelete() {
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "N",
       flag: "N",
       siteID: 5,
@@ -116,8 +123,8 @@ export class ApproveEstimationComponent
 
   doNotRepair() {
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "N",
       flag: "N",
       siteID: 5,
@@ -138,13 +145,13 @@ export class ApproveEstimationComponent
   }
 
   emailApprove() {
-    this.route.navigate(["/container/email-approve"]);
+    this.route.navigate(["/container/email-approve"],{queryParams: {estimateId: this.EstimationID}});
   }
 
   reEstimate() {
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "R",
       flag: "R",
       siteID: 4,
@@ -160,11 +167,12 @@ export class ApproveEstimationComponent
   }
 
   approve() {
+    this.submitted.emit();
     const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.estimationForm.get("EstimationID")?.value,
-      containerNo: this.estimationForm.get("ContainerNo")?.value,
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "D",
-      flag: "D",
+      flag: "A",
       siteID: 4,
       isActive: true,
     };

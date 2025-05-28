@@ -1,4 +1,4 @@
-import { Component, Injector, OnDestroy, OnInit } from "@angular/core";
+import { Component, EventEmitter, Injector, OnDestroy, OnInit, Output, inject } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -8,6 +8,7 @@ import { Subject } from "rxjs/internal/Subject";
 import { EstimateDetails, JobOrder } from "./models/model.interface";
 import { ClosureItemComponent } from "./closure-list/closure-item/closure-item.component";
 import { CommonModule, NgFor } from "@angular/common";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-closure",
@@ -32,8 +33,11 @@ export class ClosureComponent
 {
   ClosureForm: FormGroup;
   private destroy$ = new Subject<void>();
+  private activatedRoute = inject(ActivatedRoute);
   jobOrderData: EstimateDetails;
   pendingJobOrderCompletionList: JobOrder[] = [];
+  EstimateID: number;
+  @Output() submitted = new EventEmitter<void>();
 
   constructor(
     public inject: Injector,
@@ -48,7 +52,11 @@ export class ClosureComponent
   }
 
   getPendingJobOrderCompletionList(): void {
-    const estimateID = 59;
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      const containerId = params["id"];
+      this.EstimateID = containerId;
+    });
+    const estimateID = this.EstimateID;
     const siteID = 4;
     debugger;
     this.clouserService

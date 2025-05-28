@@ -1,5 +1,5 @@
-import { CommonModule, Location } from '@angular/common';
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { CommonModule, Location } from "@angular/common";
+import { Component, ElementRef, inject, ViewChild } from "@angular/core";
 import {
   AbstractControl,
   FormBuilder,
@@ -7,26 +7,27 @@ import {
   ReactiveFormsModule,
   ValidationErrors,
   Validators,
-} from '@angular/forms';
-import { MastersService } from '../../../services/masters.service';
-import { NgxSpinnerService } from 'ngx-spinner';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
-import { Router } from '@angular/router';
+} from "@angular/forms";
+import { MastersService } from "../../../services/masters.service";
+import { NgxSpinnerService } from "ngx-spinner";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { Router } from "@angular/router";
 
 @Component({
-  selector: 'app-hours-contract',
+  selector: "app-hours-contract",
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './hours-contract.component.html',
-  styleUrl: './hours-contract.component.css',
+  templateUrl: "./hours-contract.component.html",
+  styleUrl: "./hours-contract.component.css",
 })
 export class HoursContractComponent {
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
 
-  selectedFileName: string = '';
+  selectedFileName: string = "";
   hourForm: FormGroup;
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
+  isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
   PartsContractData: any[] = [];
@@ -35,10 +36,10 @@ export class HoursContractComponent {
   error: string | null = null;
 
   constructor(
-    private location: Location, 
+    private location: Location,
     private fb: FormBuilder,
     private _spinner: NgxSpinnerService,
-    private router: Router,
+    private router: Router
   ) {}
 
   contractCodeList: any[] = [];
@@ -49,25 +50,28 @@ export class HoursContractComponent {
   }
 
   initForm(): void {
-    this.hourForm = this.fb.group({
-      ContractCodeId: ['', this.ContractCodeId],
-      ContractCode: ['', Validators.required],
-      ContractName: [{value: '', disabled: true}],
-      OperatorName: [{value: '', disabled: true}],
-      ValidFrom: ['', Validators.required],
-      ValidUntil: ['', Validators.required],
-      SiteID: ['4'],
-      OperatorId: [''],
-      CrtByTokenID: [Number('1234')],
-      files: ['']
-    }, {
-      validators: this.dateTimeRangeValidator,
-    });
+    this.hourForm = this.fb.group(
+      {
+        ContractCodeId: ["", this.ContractCodeId],
+        ContractCode: ["", Validators.required],
+        ContractName: [{ value: "", disabled: true }],
+        OperatorName: [{ value: "", disabled: true }],
+        ValidFrom: ["", Validators.required],
+        ValidUntil: ["", Validators.required],
+        SiteID: ["4"],
+        OperatorId: [""],
+        CrtByTokenID: [Number("1234")],
+        files: [""],
+      },
+      {
+        validators: this.dateTimeRangeValidator,
+      }
+    );
   }
 
   dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = new Date(control.get('ValidFrom')?.value);
-    const endDate = new Date(control.get('ValidUntil')?.value);
+    const startDate = new Date(control.get("ValidFrom")?.value);
+    const endDate = new Date(control.get("ValidUntil")?.value);
 
     if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
       if (endDate <= startDate) {
@@ -102,19 +106,21 @@ export class HoursContractComponent {
     this.hourForm.patchValue({
       ContractCodeId: selectedValue,
     });
-    this.masterService.getContractCodeList(selectedValue).subscribe((response) => {
-      console.log(response);
-      this.PartsContractData = response;
-      this.hourForm.patchValue(
-        { ContractName: this.PartsContractData[0].ContractName,
+    this.masterService
+      .getContractCodeList(selectedValue)
+      .subscribe((response) => {
+        console.log(response);
+        this.PartsContractData = response;
+        this.hourForm.patchValue({
+          ContractName: this.PartsContractData[0].ContractName,
           OperatorName: this.PartsContractData[0].OperatorName,
+        });
       });
-    }); 
   }
 
   cancel(): void {
     this.hourForm.reset();
-    this.selectedFileName = '';
+    this.selectedFileName = "";
     this.isFileSelected = false;
   }
 
@@ -122,16 +128,17 @@ export class HoursContractComponent {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       this.selectedFileName = input.files[0].name;
-      this.fileUploaded=input.files[0]
+      this.fileUploaded = input.files[0];
       this.isFileSelected = true;
     } else {
-      this.selectedFileName = '';
+      this.selectedFileName = "";
       this.isFileSelected = false;
     }
   }
 
   onSubmit(): void {
     if (this.hourForm.valid) {
+      this.isSubmitting = true;
       const formValue = this.hourForm.getRawValue();
 
       const updatedValue = {
@@ -144,46 +151,50 @@ export class HoursContractComponent {
       };
 
       if (!this.fileUploaded) {
-        console.error('No file uploaded');
+        console.error("No file uploaded");
         return;
-      }      
-      this.masterService.addHourContract(updatedValue,this.fileUploaded).subscribe({
-        next: (res:any) => {
-          console.log(res);
-          this.location.back();    
+      }
+      this.masterService
+        .addHourContract(updatedValue, this.fileUploaded)
+        .subscribe({
+          next: (res: any) => {
+            console.log(res);
+            this.location.back();
 
-          if (res?.messages && res.messages.length > 0) {
-            const message = res.messages[0];
-            if (message.description) {
-              this.sharedService.setSuccessMessage(message.description);
+            if (res?.messages && res.messages.length > 0) {
+              const message = res.messages[0];
+              if (message.description) {
+                this.sharedService.setSuccessMessage(message.description);
+              }
+            } else {
+              // Fallback message if no messages array returned
+              this.sharedService.setSuccessMessage(
+                "Hour Contract Uploaded successfully."
+              );
             }
-          } else {
-            // Fallback message if no messages array returned
-            this.sharedService.setSuccessMessage('Hour Contract Uploaded successfully.');
-          }
-    
-          this.sharedService.triggerRefresh();
-          this.router.navigate(['masters/contract']);
-        },
-        error: (err:any) => {
-          console.log(err);
-        },
-      });
-      console.log('Form Submitted:', this.hourForm.value);
+
+            this.sharedService.triggerRefresh();
+            this.router.navigate(["masters/contract"]);
+          },
+          error: (err: any) => {
+            console.log(err);
+          },
+        });
+      console.log("Form Submitted:", this.hourForm.value);
     } else {
-      console.log('Form is invalid');
+      console.log("Form is invalid");
     }
   }
 
   // Reset form fields
   onReset(): void {
     this.hourForm.reset();
-    this.selectedFileName = '';
+    this.selectedFileName = "";
     this.isFileSelected = false;
 
     // ✅ Clear file input value from DOM
     if (this.fileInput && this.fileInput.nativeElement) {
-      this.fileInput.nativeElement.value = '';
+      this.fileInput.nativeElement.value = "";
     }
   }
 }

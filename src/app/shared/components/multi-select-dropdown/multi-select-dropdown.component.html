@@ -1,6 +1,6 @@
 <!-- multi-select-dropdown.component.html -->
-<div #dropdownElement class="multiselect-dropdown-container text-400">
-  <div class="selected-items form-control" (click)="toggleDropdown()">
+<div #dropdownElement class="multiselect-dropdown-container">
+  <div class="selected-items form-control text-400" (click)="toggleDropdown()">
     <i
       [ngClass]="isDropdownOpen ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"
       class="angle-icon"

@@ -1,17 +1,17 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { TableColumnSort } from '../../../models/table-col-sort';
-import { MastersService } from '../../../services/masters.service';
-import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
-import { LIST_EDI_COLUMNS } from '../../../table-configs/list-edi.columns';
-import { EdiResponse } from '../../../models/edi/edi.interface';
+import { CommonModule } from "@angular/common";
+import { Component, inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { Router, RouterModule } from "@angular/router";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { TableColumnSort } from "../../../models/table-col-sort";
+import { MastersService } from "../../../services/masters.service";
+import { SortIconComponent } from "../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { LIST_EDI_COLUMNS } from "../../../table-configs/list-edi.columns";
+import { EdiResponse } from "../../../models/edi/edi.interface";
 
 @Component({
-  selector: 'app-list-edi',
+  selector: "app-list-edi",
   standalone: true,
   imports: [
     NzIconModule,
@@ -19,10 +19,10 @@ import { EdiResponse } from '../../../models/edi/edi.interface';
     SortIconComponent,
     SortableTableComponent,
     ReactiveFormsModule,
-    RouterModule
+    RouterModule,
   ],
-  templateUrl: './list-edi.component.html',
-  styleUrl: './list-edi.component.css',
+  templateUrl: "./list-edi.component.html",
+  styleUrl: "./list-edi.component.css",
 })
 export class ListEdiComponent implements OnInit {
   operatorForm: FormGroup;
@@ -38,15 +38,14 @@ export class ListEdiComponent implements OnInit {
 
   ngOnInit(): void {
     this.initializeForm();
-    this.masterService.getOperatorList('4'); // load operators
-    
+    this.masterService.getOperatorList("4"); // load operators
   }
 
   private initializeForm(): void {
     this.operatorForm = this.fb.group({
-      ID: [''],
-      OperatorType: [''],
-      EmptyPool: [''],
+      ID: [""],
+      OperatorType: [""],
+      EmptyPool: [""],
     });
   }
 
@@ -59,9 +58,9 @@ export class ListEdiComponent implements OnInit {
   }
 
   editRow(row: EdiResponse): void {
-    this.router.navigate(['masters/edi-configuration/edit'], { 
-      queryParams: { id: row.ID }
-     });
+    this.router.navigate(["masters/edi-configuration/edit"], {
+      queryParams: { id: row.ID },
+    });
   }
 
   deleteRow(row: EdiResponse): void {
@@ -78,7 +77,9 @@ export class ListEdiComponent implements OnInit {
   }
 
   openViewDataTab(row: EdiResponse): void {
-    this.router.navigate(['masters/edi-configuration/edit'], { state: { row } });
+    this.router.navigate(["masters/edi-configuration/view"], {
+      queryParams: { id: row.ID },
+    });
   }
 
   getEdi(): void {
@@ -95,13 +96,13 @@ export class ListEdiComponent implements OnInit {
         const firstRow = this.rows[0];
         if (firstRow) {
           this.operatorForm.patchValue({
-            OperatorType: firstRow.OperatorType || '',
+            OperatorType: firstRow.OperatorType || "",
           });
         }
       },
       error: (error) => {
-        console.error('Error fetching EDI data:', error);
-      }
+        console.error("Error fetching EDI data:", error);
+      },
     });
   }
 }

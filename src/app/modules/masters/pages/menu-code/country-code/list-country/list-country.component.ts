@@ -1,18 +1,19 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { Observable } from 'rxjs';
-import { TableColumnSort } from '../../../../models/table-col-sort';
-import { MastersService } from '../../../../services/masters.service';
-import { LIST_COUNTRY_COLUMNS } from '../../../../table-configs/list-country.columns';
-import { SortIconComponent } from '../../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../../shared/components/sortable-table/sortable-table.component';
-import { PaginationComponent } from '../../../../../../shared/components/pagination/pagination.component';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { Observable } from "rxjs";
+import { TableColumnSort } from "../../../../models/table-col-sort";
+import { MastersService } from "../../../../services/masters.service";
+import { LIST_COUNTRY_COLUMNS } from "../../../../table-configs/list-country.columns";
+import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
+import { PaginationComponent } from "../../../../../../shared/components/pagination/pagination.component";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
 
 @Component({
-  selector: 'app-list-country',
+  selector: "app-list-country",
   standalone: true,
   imports: [
     NzIconModule,
@@ -20,10 +21,10 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
     SortIconComponent,
     SortableTableComponent,
     PaginationComponent,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
-  templateUrl: './list-country.component.html',
-  styleUrl: './list-country.component.css',
+  templateUrl: "./list-country.component.html",
+  styleUrl: "./list-country.component.css",
 })
 export class ListCountryComponent {
   countryData$ = new Observable<any>();
@@ -40,8 +41,9 @@ export class ListCountryComponent {
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
   fb: FormBuilder = inject(FormBuilder);
+  filteredRows: any[] = [];
 
-  constructor() {}
+  constructor(private excelExportService: ExcelExportService) {}
 
   ngOnInit(): void {
     this.sharedService.refresh$.subscribe(() => {
@@ -49,20 +51,22 @@ export class ListCountryComponent {
     });
 
     this.searchForm = this.fb.group({
-      search: [''],
+      search: [""],
     });
 
-
-    this.sharedService.successMessage$.subscribe(message => {
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
     });
-  }
 
+    this.countryData$.subscribe((data) => {
+      this.filteredRows = data;
+    });
+  }
 
   // deleteRow(row: any): void {
   //   console.log('Deleting row:', row);
@@ -82,7 +86,7 @@ export class ListCountryComponent {
     this.pendingDeleteCode = row.Code; // adjust if key is different
     this.pendingDeleteId = row.ID;
   }
-  
+
   confirmDelete(): void {
     if (this.pendingDeleteRow?.ID) {
       this.masterService.deleteCountry(this.pendingDeleteRow.ID).subscribe({
@@ -92,26 +96,47 @@ export class ListCountryComponent {
           this.clearDeletePrompt();
         },
         error: (err) => {
-          console.error('Delete failed:', err);
+          console.error("Delete failed:", err);
           this.clearDeletePrompt();
-        }
+        },
       });
     }
   }
-  
+
   cancelDelete(): void {
     this.clearDeletePrompt();
   }
-  
+
   private clearDeletePrompt(): void {
     this.pendingDeleteRow = null;
   }
-  
+
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
   }
 
   getCountry() {
     this.countryData$ = this.masterService.viewCountry();
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRows || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(filteredData, "CountryList");
   }
 }

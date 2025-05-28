@@ -5,23 +5,25 @@ import { ApproveEstimationComponent } from "./approve-estimation/approve-estimat
 import { WojoOrdersComponent } from "./wojo-orders/wojo-orders.component";
 import { DamageEstimationComponent } from "./damage-estimation/damage-estimation.component";
 import { Router } from '@angular/router';
+import { DamageReportingComponent } from './damage-estimation/damage-reporting/damage-reporting.component';
 
 @Component({
   selector: 'app-tabs',
   standalone: true,
-  imports: [CommonModule, ClosureComponent, ApproveEstimationComponent, WojoOrdersComponent, DamageEstimationComponent],
+  imports: [CommonModule, ClosureComponent, ApproveEstimationComponent, WojoOrdersComponent, DamageReportingComponent],
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.css'
 })
 export class TabsComponent {
   steps = [
-    { label: 'Damage Reporting & Create Estimation', status: 'completed' },
-    { label: 'Approve Estimation', status: 'active' },
-    { label: 'Work / Job Orders', status: 'active' },
-    { label: 'Closure', status: 'active' },//disabled
+    { label: 'Damage Reporting & Create Estimation', status: 'active' },
+    { label: 'Approve Estimation', status: 'disabled' },
+    { label: 'Work / Job Orders', status: 'disabled' },
+    { label: 'Closure', status: 'disabled' },//disabled
   ];
 
-  currentStep = 1;
+  currentStep = 0;
+
   constructor(private router: Router) {}
 
   goToStep(index: number) {
@@ -34,6 +36,7 @@ export class TabsComponent {
     if (this.currentStep < this.steps.length - 1) {
       this.steps[this.currentStep].status = 'completed';
       this.steps[this.currentStep + 1].status = 'active';
+      this.steps[this.currentStep].status = 'disabled';
       this.currentStep += 1;
     } else {
       this.steps[this.currentStep].status = 'completed';

@@ -1,3 +1,12 @@
+<div class="text-400-breadcrumb mb-2">
+  <a
+    routerLink="/masters/edi-configuration"
+    class="text-text-blue hover:underline"
+    >Operator & EDI Set-Up</a
+  >
+  &gt;&gt;
+  <span>MAERSK </span>
+</div>
 <form
   [formGroup]="operatorForm"
   class="w-full border border-border-grey p-4 bg-white"
@@ -154,11 +163,13 @@
   <!-- Footer Buttons -->
   <div class="flex justify-between mt-4">
     <!-- Left Side: Reset -->
-    <button class="btn-cancel" type="button" (click)="cancel()">Back</button>
+    <button class="btn-cancel" type="button" (click)="onReset()">Reset</button>
 
     <!-- Right Side: Cancel + Save -->
     <div class="flex gap-2">
-      <button class="btn-cancel" type="button" (click)="reset()">Clear</button>
+      <button class="btn-cancel" type="button" (click)="onCancel()">
+        Cancel
+      </button>
       <button class="btn-add" type="submit" (click)="onSubmit()">Save</button>
     </div>
   </div>

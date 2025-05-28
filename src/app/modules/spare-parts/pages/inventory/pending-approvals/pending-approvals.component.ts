@@ -108,5 +108,9 @@ export class PendingApprovalsComponent {
   deleteFile(file: any): void {
     this.files = this.files.filter((f) => f !== file);
   }
+
+  goBack(){
+    this.router.navigate(['/spares/inventory']);
+  }
 }
 

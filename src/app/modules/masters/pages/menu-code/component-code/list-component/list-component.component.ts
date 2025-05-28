@@ -12,6 +12,7 @@ import { SortIconComponent } from "../../../../../../shared/components/sort-icon
 import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { ComponentResponse } from "../../../../models/component-code/list-component.interface";
+import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
 
 @Component({
   selector: "app-list-component",
@@ -42,8 +43,12 @@ export class ListComponentComponent {
   pendingDeleteId: string | number | null = null;
   pendingDeleteRow: any = null;
   deleteMessage: string | null = null;
+  filteredRows: any[] = [];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private excelExportService: ExcelExportService
+  ) {}
 
   ngOnInit(): void {
     // Initialize the filter form
@@ -68,6 +73,10 @@ export class ListComponentComponent {
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
+    });
+
+    this.componentData$.subscribe((data) => {
+      this.filteredRows = data;
     });
   }
 
@@ -164,5 +173,26 @@ export class ListComponentComponent {
     this.searchForm.valueChanges.subscribe((values) => {
       console.log("Form changes:", values);
     });
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRows || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(filteredData, "ComponentList");
   }
 }
