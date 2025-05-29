@@ -40,6 +40,8 @@ export class InventoryDebitComponent implements OnInit {
   filterForm: FormGroup;
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
+  sortColumn: string = "";
+  sortDirection: string = "";
 
   SparesService = inject(SparesService);
   // MastersService = inject(MastersService)
@@ -73,6 +75,29 @@ export class InventoryDebitComponent implements OnInit {
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
     });
+  }
+
+  onSort({ column, direction }: { column: string; direction: string }) {
+    this.sortColumn = column;
+    this.sortDirection = direction;
+
+    this.rows.sort((a, b) => {
+      const aVal = a[column];
+      const bVal = b[column];
+
+      if (aVal == null) return direction === "asc" ? 1 : -1;
+      if (bVal == null) return direction === "asc" ? -1 : 1;
+
+      if (typeof aVal === "number" && typeof bVal === "number") {
+        return direction === "asc" ? aVal - bVal : bVal - aVal;
+      } else {
+        return direction === "asc"
+          ? String(aVal).localeCompare(String(bVal))
+          : String(bVal).localeCompare(String(aVal));
+      }
+    });
+
+    this.updatePagedRows(); // If you paginate manually
   }
 
   applyFilter(searchTerm: string): void {
