@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
-import { SparesService } from '../../../services/spares.service';
-import { Subject, takeUntil } from 'rxjs';
+import { CommonModule } from "@angular/common";
+import { Component, inject, OnInit, OnDestroy } from "@angular/core";
+import { SparesService } from "../../../services/spares.service";
+import { Subject, takeUntil } from "rxjs";
 
 interface SparePart {
   PartNo: string;
@@ -16,16 +16,16 @@ interface SparePart {
 }
 
 @Component({
-  selector: 'app-inventory-card',
+  selector: "app-inventory-card",
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './inventory-card.component.html',
-  styleUrl: './inventory-card.component.css',
+  templateUrl: "./inventory-card.component.html",
+  styleUrl: "./inventory-card.component.css",
 })
 export class InventoryCardComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   private readonly sparesService = inject(SparesService);
-  
+
   spareParts: SparePart[] = [];
   isLoading = false;
   error: string | null = null;
@@ -43,7 +43,8 @@ export class InventoryCardComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     this.error = null;
 
-    this.sparesService.getSpareParts()
+    this.sparesService
+      .getSpareParts()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
@@ -51,10 +52,10 @@ export class InventoryCardComponent implements OnInit, OnDestroy {
           this.isLoading = false;
         },
         error: (error) => {
-          this.error = 'Failed to load spare parts. Please try again later.';
+          this.error = "Failed to load spare parts. Please try again later.";
           this.isLoading = false;
-          console.error('Error loading spare parts:', error);
-        }
+          console.error("Error loading spare parts:", error);
+        },
       });
   }
 

@@ -22,6 +22,7 @@ import {
   Estimate,
   EstimateJob,
   ForemanData,
+  JobOrderDetail,
   RepairItem,
 } from "../models/model.interface";
 import { JobOrderService } from "../services/shared_data.service";
@@ -62,7 +63,7 @@ export class JobOrderComponent
   estimateID: number = 59;
   siteID: number = 4;
   foremanData: ForemanData[] = [];
-  repairItem: RepairItem[] = [];
+  repairItem: JobOrderDetail;
   workOrder: Estimate;
   selectedForemanId: string = "";
   remark: string = "";
@@ -240,6 +241,7 @@ export class JobOrderComponent
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.repairItem = data[this.index];
+            this.repairItem.IsEditable = false;
           }
         },
         error: (error) => {
@@ -272,8 +274,8 @@ export class JobOrderComponent
     }
   }
 
-  toggleEdit(item: RepairItem): void {
-    item.IsEditable = !item.IsEditable;
+  toggleEdit(item: boolean): void {
+    item = !item;
   }
 
   ngOnDestroy(): void {

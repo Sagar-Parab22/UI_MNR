@@ -15,21 +15,21 @@
 
   <!-- Reactive Form Body -->
   <form [formGroup]="inventoryForm">
-
-    <div class="flex flex-row gap-2 mt-2">
+    <div class="flex flex-row gap-2 mt-2 items-start">
+      <!-- Left Section: File Input and Browse Button -->
       <div class="flex-1">
-        <label class="block text-400 w-[25%] mb-0">Select File</label>
+        <label class="block text-400">Select File</label>
         <div class="flex items-center gap-2">
           <input
             type="text"
-            class="textbox-420 flex-1 text-400"
+            class="textbox-420 text-400"
             formControlName="files"
             [value]="selectedFileName"
             readonly
           />
           <button
-            type="submit"
-            class="btn-add whitespace-nowrap"
+            type="button"
+            class="btn-add whitespace-nowrap mt-[-14px]"
             (click)="FileInput()"
           >
             Browse
@@ -41,52 +41,33 @@
             (change)="handleFileInput($event)"
             [attr.key]="selectedFileName"
           />
-          <div class="flex-1">
-            <label class="block text-400">Remark</label>
-            <textarea
-              rows="5"
-              class="textbox-420 h-[75%] resize-none text-400"
-              formControlName="remark"
-              placeholder="Enter your remarks here..."
-            ></textarea>
-          </div>
         </div>
+      </div>
+
+      <!-- Right Section: Download Template -->
+      <div class="w-[50%] flex items-start mt-[30px]">
+        <a
+          class="text-blue-600 cursor-pointer mt-[-6px]"
+          (click)="downloadTemplate()"
+        >
+          Download Template
+        </a>
       </div>
     </div>
 
-    <div class="flex flex-row">
-      <!-- <div class="w-[25%]">
-        <label class="text-400 block">PO Number</label>
-        <input
-          type="text"
-          class="textbox-180 text-400"
-          formControlName="poNumber"
-        />
-      </div>
-      <div class="w-[25%]">
-        <label class="text-400 block">GR Number</label>
-        <input
-          type="text"
-          class="textbox-180 text-400"
-          formControlName="grNumber"
-        />
-      </div> -->
-      <div class="w-[25%]">
-        <label class="flex items-center gap-1 text-400 block">
-          Download a Template
-        </label>
-        <button
-          type="button"
-          class="bg-bg-grey text-400 px-4 py-1 textbox-150 hover:bg-gray-400"
-          (click)="downloadTemplate()"
-        >
-          Download
-        </button>
+    <div class="flex flex-row mt-4">
+      <div class="flex-1">
+        <label class="block text-400">Remark</label>
+        <textarea
+          rows="5"
+          class="textbox-420 h-[75%] resize-none text-400"
+          formControlName="remark"
+          placeholder="Enter your remarks here..."
+        ></textarea>
       </div>
     </div>
 
     <!-- File and Remark -->
-    
 
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4 mt-4"

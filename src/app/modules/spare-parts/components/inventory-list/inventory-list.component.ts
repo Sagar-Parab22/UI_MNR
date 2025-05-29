@@ -1,15 +1,20 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { InventoryThumbComponent } from '../inventory-thumb/inventory-thumb.component';
-import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
-import { Router } from '@angular/router';
-import { SparesService } from '../../services/spares.service';
-import { Observable, map } from 'rxjs';
-import { TableColumnSort } from '../../models/table-col-sort';
-import { LIST_INVENTORY_COLUMNS } from '../../../masters/table-configs/list-inventory.column';
-import { SortableTableComponent } from '../../../../shared/components/sortable-table/sortable-table.component';
+import { CommonModule } from "@angular/common";
+import { Component, inject, Input, OnInit } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { InventoryThumbComponent } from "../inventory-thumb/inventory-thumb.component";
+import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
+import { Router } from "@angular/router";
+import { SparesService } from "../../services/spares.service";
+import { Observable, map } from "rxjs";
+import { TableColumnSort } from "../../models/table-col-sort";
+import { LIST_INVENTORY_COLUMNS } from "../../../masters/table-configs/list-inventory.column";
+import { SortableTableComponent } from "../../../../shared/components/sortable-table/sortable-table.component";
 
 interface SparePart {
   ID: number;
@@ -27,7 +32,7 @@ interface SparePart {
 }
 
 @Component({
-  selector: 'app-inventory-list',
+  selector: "app-inventory-list",
   standalone: true,
   imports: [
     CommonModule,
@@ -36,16 +41,16 @@ interface SparePart {
     InventoryThumbComponent,
     PaginationComponent,
     SortableTableComponent,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
-  templateUrl: './inventory-list.component.html',
-  styleUrl: './inventory-list.component.css',
+  templateUrl: "./inventory-list.component.html",
+  styleUrl: "./inventory-list.component.css",
 })
 export class InventoryListComponent implements OnInit {
   tableViewEnabled: boolean = false;
   isTableView = true;
   filterForm: FormGroup;
-  
+
   @Input() partNo: string;
   spareParts: SparePart[] = [];
   loading: boolean = false;
@@ -60,8 +65,7 @@ export class InventoryListComponent implements OnInit {
   deleteMessage: string | null = null;
   pendingDeleteCode: string | null = null;
   pendingDeleteId: number | null = null;
-    fb: FormBuilder = inject(FormBuilder);
-
+  fb: FormBuilder = inject(FormBuilder);
 
   private readonly sparesService = inject(SparesService);
   private readonly router = inject(Router);
@@ -69,26 +73,27 @@ export class InventoryListComponent implements OnInit {
   ngOnInit(): void {
     this.loadSpareParts();
     this.filterForm = this.fb.group({
-      search: [''],
+      search: [""],
     });
-
   }
 
   private loadSpareParts(): void {
     this.sparePartsList$ = this.sparesService.getSpareParts().pipe(
-      map(spares => spares.map(spare => ({
-        ...spare,
-        canDelete: spare.IsActive
-      })))
+      map((spares) =>
+        spares.map((spare) => ({
+          ...spare,
+          canDelete: spare.IsActive,
+        }))
+      )
     );
   }
 
   newInventory(): void {
-    this.router.navigate(['spares/inventory/add']);
+    this.router.navigate(["spares/inventory/add"]);
   }
 
   catalogue(): void {
-    this.router.navigate(['spares/inventory/catalogue']);
+    this.router.navigate(["spares/inventory/catalogue"]);
   }
 
   cancelDelete(): void {
@@ -110,7 +115,7 @@ export class InventoryListComponent implements OnInit {
 
   deleteRow(row: SparePart): void {
     if (!row.IsActive) {
-      alert('Cannot delete inactive inventory items.');
+      alert("Cannot delete inactive inventory items.");
       return;
     }
     this.pendingDeleteRow = row;
@@ -121,21 +126,21 @@ export class InventoryListComponent implements OnInit {
     if (this.pendingDeleteId) {
       this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
         next: () => {
-          this.deleteMessage = 'Inventory deleted successfully.';
+          this.deleteMessage = "Inventory deleted successfully.";
           this.loadSpareParts();
           this.clearDeletePrompt();
         },
         error: (err) => {
-          console.error('Delete failed:', err);
-          this.error = 'Failed to delete inventory.';
+          console.error("Delete failed:", err);
+          this.error = "Failed to delete inventory.";
           this.clearDeletePrompt();
-        }
+        },
       });
     }
   }
 
   goToPartView(partNo: string): void {
-    this.router.navigate(['spares/inventory/edit', partNo]);
+    this.router.navigate(["spares/inventory/edit", partNo]);
   }
 
   // editPart(part: SparePart): void {
@@ -156,30 +161,29 @@ export class InventoryListComponent implements OnInit {
       this.pendingDeleteId = part.ID;
       return;
     }
-    this.router.navigate(['spares/inventory/add'], {
-      queryParams: { id: part.ID }
+    this.router.navigate(["spares/inventory/add"], {
+      queryParams: { id: part.ID },
     });
   }
-  
+
   confirmActivate(): void {
     if (this.pendingDeleteId) {
       this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
         next: () => {
-          this.deleteMessage = 'Inventory activated successfully.';
+          this.deleteMessage = "Inventory activated successfully.";
           this.loadSpareParts();
           this.clearDeletePrompt(); // ✅ Use this instead of cancelActivate
         },
         error: (err) => {
-          console.error('Activation failed:', err);
-          this.error = 'Failed to activate inventory.';
+          console.error("Activation failed:", err);
+          this.error = "Failed to activate inventory.";
           this.clearDeletePrompt(); // ✅ Consistent cleanup
-        }
+        },
       });
     }
   }
-  
 
-   // confirmActivate(): void {
+  // confirmActivate(): void {
   //   if (this.pendingDeleteId) {
   //     this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
   //       next: () => {
@@ -197,17 +201,17 @@ export class InventoryListComponent implements OnInit {
   // }
 
   deletePart(partNo: string): void {
-    console.log('Delete part:', partNo);
+    console.log("Delete part:", partNo);
   }
 
   addStock(partNo: string): void {
-    console.log('Add stock for part:', partNo);
+    console.log("Add stock for part:", partNo);
   }
 
   handleLinkClick(row: any): void {
-    debugger
-    this.router.navigate(['spares/inventory/view'], {
-      queryParams: { id: row.ID }
+    debugger;
+    this.router.navigate(["spares/inventory/view"], {
+      queryParams: { id: row.ID },
     });
   }
 }

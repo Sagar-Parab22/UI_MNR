@@ -8,12 +8,19 @@ import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { SharedDataService } from "../../../../shared/service/shared-data.service";
 import { RecordsPerPageComponent } from "../../../../shared/components/records-per-page/records-per-page.component";
 import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
+import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 @LogClass()
 @Component({
   selector: "app-inventory-mapping",
   standalone: true,
-  imports: [CommonModule, NzIconModule, RecordsPerPageComponent, PaginationComponent],
+  imports: [
+    CommonModule,
+    NzIconModule,
+    RecordsPerPageComponent,
+    PaginationComponent,
+    ReactiveFormsModule,
+  ],
   templateUrl: "./inventory-mapping.component.html",
   styleUrl: "./inventory-mapping.component.css",
 })
@@ -22,18 +29,18 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
     constructor(public injector: Injector) {}
   }
 ) {
-  
   tableData: any[];
   expandedRows: { [key: number]: boolean } = {};
   sparesService = inject(SparesService);
   childMappings: { [StockPartCode: string]: any[] } = {};
   successMessage: string | null = null;
   sharedService = inject(SharedDataService);
-  pageSize = 10;         
-  currentPage = 1; 
+  pageSize = 10;
+  currentPage = 1;
   pagedRows: any[] = [];
-
-
+  searchForm: FormGroup;
+  fb: FormBuilder = inject(FormBuilder);
+  originalRows: any[] = [];
 
   constructor(public inject: Injector, private router: Router) {
     super(inject);
@@ -45,21 +52,44 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
       this.loadInventoryMappings();
     });
 
-    this.sharedService.successMessage$.subscribe(message => {
+    this.searchForm = this.fb.group({
+      search: [""],
+    });
+
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
     });
+
+    this.searchForm.get("search")!.valueChanges.subscribe((value) => {
+      this.applyFilter(value);
+    });
+  }
+
+  applyFilter(searchTerm: string): void {
+    searchTerm = searchTerm.toLowerCase();
+
+    const filteredRows = this.originalRows.filter((row) =>
+      Object.values(row).some(
+        (val) =>
+          val != null && val.toString().toLowerCase().includes(searchTerm)
+      )
+    );
+
+    this.tableData = filteredRows;
+    this.currentPage = 1;
+    this.updatePagedRows();
   }
 
   onPageChanged(page: number): void {
     this.currentPage = page;
     this.updatePagedRows();
   }
-  
+
   onPageSizeChanged(size: number): void {
     this.pageSize = size;
     this.currentPage = 1;
@@ -70,7 +100,8 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
     this.sparesService.getInventoryMappingList().subscribe({
       next: (data) => {
         this.tableData = data;
-        this.updatePagedRows();  // ➕ slice based on current page
+        this.originalRows = [...data];
+        this.updatePagedRows();
       },
     });
   }
@@ -151,9 +182,8 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   // }
 
   editRow(row: any): void {
-    debugger
-    this.router.navigate(['spares/mapping/add'], { queryParams: { id: row } });
-
+    debugger;
+    this.router.navigate(["spares/mapping/add"], { queryParams: { id: row } });
   }
 
   deleteRow(index: Number) {}
