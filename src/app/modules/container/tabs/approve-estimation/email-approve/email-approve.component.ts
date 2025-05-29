@@ -2,10 +2,10 @@ import { Component, inject, Inject, OnDestroy, OnInit } from "@angular/core";
 import { Router, ActivatedRoute } from "@angular/router";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
-import { EmailApproveService } from "../services/email-approve.service";
 import { DamageReportingService } from "../../damage-estimation/damage-reporting/service/damage-reporting.service";
 import { SharedService } from "../../damage-estimation/damage-reporting/service/Estimation-DataShare.service";
 import { CommonModule } from "@angular/common";
+import { EmailApproveService } from "../service/email-approve.service";
 
 @Component({
   selector: "app-email-approve",
