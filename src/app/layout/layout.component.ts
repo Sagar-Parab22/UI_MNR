@@ -115,7 +115,6 @@ export class LayoutComponent implements OnInit {
   setActiveSubTab(tab: TabLink): void {
     this.activeSubTab = tab.name;
     this.activeSubTabs = tab;
-
     this.router.navigate([tab.link], { relativeTo: this.route });
     //this.router.navigateByUrl()
     // Optionally load data or navigate here
