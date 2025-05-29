@@ -40,7 +40,7 @@ export class InventoryDebitComponent implements OnInit {
   filterForm: FormGroup;
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
-  // Sorting state
+
   sortColumn: string = "";
   sortDirection: "asc" | "desc" = "asc";
 
@@ -102,8 +102,8 @@ export class InventoryDebitComponent implements OnInit {
 
   // Get sort indicator
   getSortIndicator(column: string): string {
-    if (this.sortColumn !== column) return "▼";
-    return this.sortDirection === "asc" ? "▼" : "▲";
+    if (this.sortColumn !== column) return "↕";
+    return this.sortDirection === "asc" ? "↑" : "↓";
   }
 
   applyFilter(searchTerm: string): void {

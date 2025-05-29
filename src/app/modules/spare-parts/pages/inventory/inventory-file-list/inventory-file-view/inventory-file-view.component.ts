@@ -22,19 +22,40 @@ constructor(private spare: SparesService,
   private route: ActivatedRoute, 
   private router: Router) { }
 
-ngOnInit(): void {
-  this.route.queryParams.subscribe(params => {
-    this.fileId = params['id'];
-
-      // 2. Get stock/parts associated with the file
-      this.spare.getStock(this.fileId).subscribe({
-        next: (data: any[]) => {
-          this.partList = Array.isArray(data) ? data : [];
-        },
-        error: (err) => {
-          console.error('Error fetching stock/parts:', err);
-        }
-      });
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.fileId = params['id'];
+ 
+      if (this.fileId) {
+        // Get file metadata
+        this.spare.getInventoryLists().subscribe({
+          next: (data: any) => {
+            const matched = data.find((item: any) => item.id === Number(this.fileId));
+            if (matched) {
+              this.fileData = matched;
+            }
+          },
+          error: (error: any) => {
+            console.error('Error fetching inventory file list:', error);
+          }
+        });
+ 
+        // Get the uploaded spare part data
+        this.spare.uploadSparePart(this.fileId).subscribe({
+          next: (response: any) => {
+            console.log('Upload response:', response);
+            if (Array.isArray(response)) {
+              this.partList = response;
+            } else if (response && typeof response === 'object') {
+              this.partList = [response];
+            }
+            console.log('Part list updated:', this.partList);
+          },
+          error: (err) => {
+            console.error('Error fetching spare part data:', err);
+          }
+        });
+      }
     });
   }
 
