@@ -1,6 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
-import { Component, ElementRef, HostListener, inject, OnInit } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  inject,
+  OnInit,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import {
   ActivatedRoute,
@@ -18,7 +24,7 @@ import { environment } from "../../environment/environment";
   templateUrl: "./layout.component.html",
   styleUrl: "./layout.component.css",
 })
-export class LayoutComponent implements OnInit{
+export class LayoutComponent implements OnInit {
   currentRoute: string = "";
 
   profileDropdownVisible = false;
@@ -47,7 +53,7 @@ export class LayoutComponent implements OnInit{
   containerTabs: TabLink[] = [
     { name: "External Containers", link: "container" },
     { name: "Depot Containers", link: "container/depot" },
-    { name: "Pending Estimations", link: "container/pending-est" },
+    // { name: "Pending Estimations", link: "container/pending-est" },
   ];
 
   spareTab: TabLink[] = [
@@ -60,7 +66,7 @@ export class LayoutComponent implements OnInit{
       link: "spares/dac",
     },
     { name: "Inventory Mapping", link: "spares/mapping" },
-    { name: "CERFA Certificate", link: "spares/cerfa" },
+    // { name: "CERFA Certificate", link: "spares/cerfa" },
   ];
 
   masterTab: TabLink[] = [
@@ -71,8 +77,8 @@ export class LayoutComponent implements OnInit{
     { name: "GAS Tools", link: "masters/gas-tools" },
   ];
 
-  activeSubTab: any = '';
-  activeSubTabs : any =''
+  activeSubTab: any = "";
+  activeSubTabs: any = "";
 
   http = inject(HttpClient);
   elRef = inject(ElementRef);
@@ -96,7 +102,7 @@ export class LayoutComponent implements OnInit{
   }
 
   ngOnInit(): void {
-    debugger
+    debugger;
     this.showSidebar = true;
     this.activeMenu = this.topLevelRoute;
 
@@ -104,12 +110,11 @@ export class LayoutComponent implements OnInit{
     this.username = sessionStorage.getItem("username");
     this.setDefaultSubTab(this.activeMenu);
     // this.setActiveSubTab(this.activeSubTab.tab)
-
   }
 
   setActiveSubTab(tab: TabLink): void {
     this.activeSubTab = tab.name;
-    this.activeSubTabs = tab
+    this.activeSubTabs = tab;
     this.router.navigate([tab.link], { relativeTo: this.route });
     //this.router.navigateByUrl()
     // Optionally load data or navigate here
@@ -191,7 +196,6 @@ export class LayoutComponent implements OnInit{
     //   this.showSidebar =!this.showSidebar
     // }
   }
-
 
   toggleDropdown(dropdown: string, event: MouseEvent) {
     event.stopPropagation(); // Stop event from bubbling to document click
