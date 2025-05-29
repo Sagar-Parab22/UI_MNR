@@ -40,8 +40,9 @@ export class InventoryDebitComponent implements OnInit {
   filterForm: FormGroup;
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
-  sortColumn: string = "";
-  sortDirection: string = "";
+
+  sortColumn: string = '';
+  sortDirection: 'asc' | 'desc' = 'asc';
 
   SparesService = inject(SparesService);
   // MastersService = inject(MastersService)
@@ -77,28 +78,41 @@ export class InventoryDebitComponent implements OnInit {
     });
   }
 
-  onSort({ column, direction }: { column: string; direction: string }) {
-    this.sortColumn = column;
-    this.sortDirection = direction;
-
-    this.rows.sort((a, b) => {
-      const aVal = a[column];
-      const bVal = b[column];
-
-      if (aVal == null) return direction === "asc" ? 1 : -1;
-      if (bVal == null) return direction === "asc" ? -1 : 1;
-
-      if (typeof aVal === "number" && typeof bVal === "number") {
-        return direction === "asc" ? aVal - bVal : bVal - aVal;
+    // Sort function
+    sort(column: string): void {
+      if (this.sortColumn === column) {
+        this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
       } else {
-        return direction === "asc"
-          ? String(aVal).localeCompare(String(bVal))
-          : String(bVal).localeCompare(String(aVal));
+        this.sortColumn = column;
+        this.sortDirection = 'asc';
       }
-    });
-
-    this.updatePagedRows(); // If you paginate manually
-  }
+  
+      this.rows.sort((a, b) => {
+        const valueA = a[column];
+        const valueB = b[column];
+  
+        if (valueA === null || valueA === undefined) return 1;
+        if (valueB === null || valueB === undefined) return -1;
+  
+        if (typeof valueA === 'string' && typeof valueB === 'string') {
+          return this.sortDirection === 'asc' 
+            ? valueA.localeCompare(valueB)
+            : valueB.localeCompare(valueA);
+        }
+  
+        return this.sortDirection === 'asc'
+          ? valueA - valueB
+          : valueB - valueA;
+      });
+  
+      this.updatePagedRows();
+    }
+  
+    // Get sort indicator
+    getSortIndicator(column: string): string {
+      if (this.sortColumn !== column) return '↕';
+      return this.sortDirection === 'asc' ? '↑' : '↓';
+    }
 
   applyFilter(searchTerm: string): void {
     searchTerm = searchTerm.toLowerCase();
