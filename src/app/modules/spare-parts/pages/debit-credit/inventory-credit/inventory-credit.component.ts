@@ -51,6 +51,9 @@ export class InventoryCreditComponent implements OnInit {
   pagedRows: any[] = [];
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
+  // Sorting state
+  sortColumn: string = "";
+  sortDirection: "asc" | "desc" = "asc";
 
   columns: TableColumnSort[] = LIST_CREDIT_COLUMNS;
   // MastersService = inject(MastersService)
@@ -84,6 +87,39 @@ export class InventoryCreditComponent implements OnInit {
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
     });
+  }
+
+  sort(column: string): void {
+    if (this.sortColumn === column) {
+      this.sortDirection = this.sortDirection === "asc" ? "desc" : "asc";
+    } else {
+      this.sortColumn = column;
+      this.sortDirection = "asc";
+    }
+
+    this.rows.sort((a, b) => {
+      const valueA = a[column];
+      const valueB = b[column];
+
+      if (valueA === null || valueA === undefined) return 1;
+      if (valueB === null || valueB === undefined) return -1;
+
+      if (typeof valueA === "string" && typeof valueB === "string") {
+        return this.sortDirection === "asc"
+          ? valueA.localeCompare(valueB)
+          : valueB.localeCompare(valueA);
+      }
+
+      return this.sortDirection === "asc" ? valueA - valueB : valueB - valueA;
+    });
+
+    this.updatePagedRows();
+  }
+
+  // Get sort indicator
+  getSortIndicator(column: string): string {
+    if (this.sortColumn !== column) return "▼";
+    return this.sortDirection === "asc" ? "▼" : "▲";
   }
 
   applyFilter(searchTerm: string): void {
