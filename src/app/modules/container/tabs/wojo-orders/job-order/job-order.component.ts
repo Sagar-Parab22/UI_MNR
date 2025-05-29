@@ -274,8 +274,8 @@ export class JobOrderComponent
     }
   }
 
-  toggleEdit(item: RepairItem): void {
-    item.IsEditable = !item.IsEditable;
+  toggleEdit(item: boolean): void {
+    item = !item;
   }
 
   ngOnDestroy(): void {
