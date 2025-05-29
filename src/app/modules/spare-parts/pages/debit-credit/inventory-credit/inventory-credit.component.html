@@ -69,20 +69,117 @@
   <table class="text-400 border border-border-grey">
     <thead class="bg-bg-grey">
       <tr>
-        <th class="border-r border-white px-2 py-2">Part Code</th>
-        <!-- <th class="border-r border-white px-2 py-2">Part Name</th> -->
-        <th class="border-r border-white px-2 py-2">Part Description</th>
-        <th class="border-r border-white px-2 py-2">Cedex Code</th>
-        <th class="border-r border-white px-2 py-2">Opening Quantity</th>
-        <th class="border-r border-white px-2 py-2">Stock in Quantity</th>
-        <th class="border-r border-white px-2 py-2">Reserved Quantity</th>
-        <th class="border-r border-white px-2 py-2">Issuance Quantity</th>
-        <th class="border-r border-white px-2 py-2">Consumed Quantity</th>
-        <th class="border-r border-white px-2 py-2">Available Quantity</th>
-        <th class="border-r border-white px-2 py-2">Closing Quantity</th>
-        <th class="border-r border-white px-2 py-2">Total Credit Quantity</th>
-        <th class="border-r border-white px-2 py-2">Enter Credit Quantity</th>
-        <th class="border-r border-white px-2 py-2">Remark</th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('PartNo')"
+        >
+          Part Code
+          <span class="text-text-grey"> {{ getSortIndicator("PartNo") }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('PartDescription')"
+        >
+          Part Description
+          <span class="text-text-grey">{{
+            getSortIndicator("PartDescription")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('CedexCode')"
+        >
+          Cedex Code
+          <span class="text-text-grey">
+            {{ getSortIndicator("CedexCode") }}</span
+          >
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('OpeningQuantity')"
+        >
+          Opening Quantity
+          <span class="text-text-grey">{{
+            getSortIndicator("OpeningQuantity")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('StockInQuantity')"
+        >
+          Stock in Quantity
+          <span class="text-text-grey">
+            {{ getSortIndicator("StockInQuantity") }}</span
+          >
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('ReservedQuantity')"
+        >
+          Reserved Quantity
+          <span class="text-text-grey">{{
+            getSortIndicator("ReservedQuantity")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('IssuanceQuantity')"
+        >
+          Issuance Quantity
+          <span class="text-text-grey">{{
+            getSortIndicator("IssuanceQuantity")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('ConsumedQuantity')"
+        >
+          Consumed Quantity
+          <span class="text-text-grey">{{
+            getSortIndicator("ConsumedQuantity")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('AvailableQuantity')"
+        >
+          Available Quantity
+          <span class="text-text-grey">{{
+            getSortIndicator("AvailableQuantity")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('ClosingQuantity')"
+        >
+          Closing Quantity
+          <span class="text-text-grey">{{
+            getSortIndicator("ClosingQuantity")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('Quantity')"
+        >
+          Total Debit Quantity
+          <span class="text-text-grey">{{ getSortIndicator("Quantity") }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('enterDebitQty')"
+        >
+          Enter Debit Quantity
+          <span class="text-text-grey">{{
+            getSortIndicator("enterDebitQty")
+          }}</span>
+        </th>
+        <th
+          class="border-r border-white px-2 py-2 cursor-pointer"
+          (click)="sort('remark')"
+        >
+          Remark
+          <span class="text-text-grey"> {{ getSortIndicator("remark") }}</span>
+        </th>
         <th class="px-2 py-2 text-center">Edit</th>
       </tr>
     </thead>

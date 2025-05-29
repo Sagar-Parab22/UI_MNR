@@ -40,19 +40,15 @@ export class InventoryDebitComponent implements OnInit {
   filterForm: FormGroup;
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
+  // Sorting state
   sortColumn: string = "";
-  sortDirection: string = "";
+  sortDirection: "asc" | "desc" = "asc";
 
   SparesService = inject(SparesService);
-  // MastersService = inject(MastersService)
   constructor(
     private sparesService: SparesService,
     private sharedService: SharedDataService
   ) {}
-  // ngOnInit(): void {
-  //   this.SparesService.getCredit1();
-  //   this.MastersService.viewComponent()
-  // }
 
   ngOnInit(): void {
     this.sharedService.refresh$.subscribe(() => {
@@ -66,7 +62,6 @@ export class InventoryDebitComponent implements OnInit {
     this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
 
-      // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
@@ -77,27 +72,38 @@ export class InventoryDebitComponent implements OnInit {
     });
   }
 
-  onSort({ column, direction }: { column: string; direction: string }) {
-    this.sortColumn = column;
-    this.sortDirection = direction;
+  // Sort function
+  sort(column: string): void {
+    if (this.sortColumn === column) {
+      this.sortDirection = this.sortDirection === "asc" ? "desc" : "asc";
+    } else {
+      this.sortColumn = column;
+      this.sortDirection = "asc";
+    }
 
     this.rows.sort((a, b) => {
-      const aVal = a[column];
-      const bVal = b[column];
+      const valueA = a[column];
+      const valueB = b[column];
 
-      if (aVal == null) return direction === "asc" ? 1 : -1;
-      if (bVal == null) return direction === "asc" ? -1 : 1;
+      if (valueA === null || valueA === undefined) return 1;
+      if (valueB === null || valueB === undefined) return -1;
 
-      if (typeof aVal === "number" && typeof bVal === "number") {
-        return direction === "asc" ? aVal - bVal : bVal - aVal;
-      } else {
-        return direction === "asc"
-          ? String(aVal).localeCompare(String(bVal))
-          : String(bVal).localeCompare(String(aVal));
+      if (typeof valueA === "string" && typeof valueB === "string") {
+        return this.sortDirection === "asc"
+          ? valueA.localeCompare(valueB)
+          : valueB.localeCompare(valueA);
       }
+
+      return this.sortDirection === "asc" ? valueA - valueB : valueB - valueA;
     });
 
-    this.updatePagedRows(); // If you paginate manually
+    this.updatePagedRows();
+  }
+
+  // Get sort indicator
+  getSortIndicator(column: string): string {
+    if (this.sortColumn !== column) return "▼";
+    return this.sortDirection === "asc" ? "▼" : "▲";
   }
 
   applyFilter(searchTerm: string): void {
