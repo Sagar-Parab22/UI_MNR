@@ -1,6 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
-import { Component, ElementRef, HostListener, inject } from "@angular/core";
+import { Component, ElementRef, HostListener, inject, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import {
   ActivatedRoute,
@@ -18,7 +18,7 @@ import { environment } from "../../environment/environment";
   templateUrl: "./layout.component.html",
   styleUrl: "./layout.component.css",
 })
-export class LayoutComponent {
+export class LayoutComponent implements OnInit{
   currentRoute: string = "";
 
   profileDropdownVisible = false;
@@ -71,7 +71,8 @@ export class LayoutComponent {
     { name: "GAS Tools", link: "masters/gas-tools" },
   ];
 
-  activeSubTab = this.containerTabs[0];
+  activeSubTab: any = '';
+  activeSubTabs : any =''
 
   http = inject(HttpClient);
   elRef = inject(ElementRef);
@@ -93,9 +94,22 @@ export class LayoutComponent {
       }
     });
   }
+
+  ngOnInit(): void {
+    debugger
+    this.showSidebar = true;
+    this.activeMenu = this.topLevelRoute;
+
+    this.getSite();
+    this.username = sessionStorage.getItem("username");
+    this.setDefaultSubTab(this.activeMenu);
+    // this.setActiveSubTab(this.activeSubTab.tab)
+
+  }
+
   setActiveSubTab(tab: TabLink): void {
-    debugger;
-    this.activeSubTab = tab;
+    this.activeSubTab = tab.name;
+    this.activeSubTabs = tab
     this.router.navigate([tab.link], { relativeTo: this.route });
     //this.router.navigateByUrl()
     // Optionally load data or navigate here
@@ -114,16 +128,16 @@ export class LayoutComponent {
   setDefaultSubTab(menu: string) {
     switch (menu) {
       case "dashboard":
-        this.activeSubTab = this.dashboardTabs?.[0];
+        this.activeSubTab = this.dashboardTabs?.[0].name;
         break;
       case "container":
-        this.activeSubTab = this.containerTabs?.[0];
+        this.activeSubTab = this.containerTabs?.[0].name;
         break;
       case "masters":
-        this.activeSubTab = this.masterTab?.[0];
+        this.activeSubTab = this.masterTab?.[0].name;
         break;
       case "spares":
-        this.activeSubTab = this.spareTab?.[0];
+        this.activeSubTab = this.spareTab?.[0].name;
         break;
       // add others as needed
     }
@@ -178,13 +192,6 @@ export class LayoutComponent {
     // }
   }
 
-  ngOnInit(): void {
-    this.showSidebar = true;
-    this.activeMenu = this.topLevelRoute;
-
-    this.getSite();
-    this.username = sessionStorage.getItem("username");
-  }
 
   toggleDropdown(dropdown: string, event: MouseEvent) {
     event.stopPropagation(); // Stop event from bubbling to document click
