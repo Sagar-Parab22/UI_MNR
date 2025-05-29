@@ -1,14 +1,24 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { SparesService } from '../../../services/spares.service';
-import { switchMap, takeUntil, tap } from 'rxjs/operators';
-import { Subject } from 'rxjs';
-import { ActivatedRoute, Router, RouterLink, RouterModule } from '@angular/router';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
-import { getAuditFields } from '../../../../../shared/utils/form.utils';
-
+import { CommonModule } from "@angular/common";
+import { Component, inject, OnInit } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { SparesService } from "../../../services/spares.service";
+import { switchMap, takeUntil, tap } from "rxjs/operators";
+import { Subject } from "rxjs";
+import {
+  ActivatedRoute,
+  Router,
+  RouterLink,
+  RouterModule,
+} from "@angular/router";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { getAuditFields } from "../../../../../shared/utils/form.utils";
 
 interface PartData {
   partCode: string;
@@ -48,18 +58,25 @@ interface Inventory {
 }
 
 @Component({
-  selector: 'app-new-mapping',
+  selector: "app-new-mapping",
   standalone: true,
-  imports: [NzIconModule, CommonModule, FormsModule, ReactiveFormsModule, RouterLink, RouterModule],
-  templateUrl: './new-mapping.component.html',
-  styleUrl: './new-mapping.component.css',
+  imports: [
+    NzIconModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterLink,
+    RouterModule,
+  ],
+  templateUrl: "./new-mapping.component.html",
+  styleUrl: "./new-mapping.component.css",
 })
 export class NewMappingComponent implements OnInit {
   showForm: boolean = true;
   mappingForm!: FormGroup;
   SparesService = inject(SparesService);
   sharedService = inject(SharedDataService);
-
+  isSubmitting: boolean = false;
   siteList: Site[] = [];
   operatorList: Operator[] = [];
   partCodeList: PartCode[] = [];
@@ -69,14 +86,14 @@ export class NewMappingComponent implements OnInit {
   selectedInventoryId: number | null = null;
   ID: number;
   originalMappingData: any;
-  tableData: any[] ; 
+  tableData: any[];
   private destroy$ = new Subject<void>();
   route = inject(ActivatedRoute);
 
-  constructor(private fb: FormBuilder, private router:Router) { }
+  constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit(): void {
-    debugger
+    debugger;
     this.initForm();
     // this.setupFormListeners();
     this.getSiteList();
@@ -87,11 +104,11 @@ export class NewMappingComponent implements OnInit {
     this.getPartNoDetails();
 
     this.route.queryParams.subscribe((params: { id?: string }) => {
-      debugger
-      const id = params['id'];
+      debugger;
+      const id = params["id"];
       if (id) {
         this.ID = +id;
-        this.operationType = 'Edit';
+        this.operationType = "Edit";
         this.SparesService.getNewInventoryMappingList(this.ID).subscribe({
           next: (data: any[]) => {
             if (data && data.length > 0) {
@@ -104,41 +121,40 @@ export class NewMappingComponent implements OnInit {
             }
           },
           error: (err) => {
-            console.error('Error fetching mapping for edit:', err);
-          }
+            console.error("Error fetching mapping for edit:", err);
+          },
         });
       } else {
-        this.operationType = 'Add';
+        this.operationType = "Add";
       }
-      
     });
   }
 
   private initForm(): void {
-    const isEditMode = this.route.snapshot.params['id'] ? true : false;
+    const isEditMode = this.route.snapshot.params["id"] ? true : false;
     this.mappingForm = this.fb.group({
       ID: 0,
-      SiteID: ['', Validators.required],
-      OperatorID: ['', Validators.required],
-      PartNo: ['', Validators.required],
-      SiteName: [''],
-      Name: [''],
-      SellingPrice: [''],
-      Currency: [''],
-      StockID: ['', Validators.required],
-      ...getAuditFields(this.fb, isEditMode ? 'edit' : 'create').controls,
+      SiteID: ["", Validators.required],
+      OperatorID: ["", Validators.required],
+      PartNo: ["", Validators.required],
+      SiteName: [""],
+      Name: [""],
+      SellingPrice: [""],
+      Currency: [""],
+      StockID: ["", Validators.required],
+      ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
   }
 
   getStockTable(StockID: any): void {
-    debugger
+    debugger;
     this.SparesService.getStock(StockID).subscribe({
       next: (StockID) => {
         this.tableData = StockID;
       },
       error: (err) => {
-        console.error('Error loading stock table for edit:', err);
-      }
+        console.error("Error loading stock table for edit:", err);
+      },
     });
   }
 
@@ -152,8 +168,8 @@ export class NewMappingComponent implements OnInit {
         this.siteList = data;
       },
       error: (error) => {
-        console.error('Error fetching site list:', error);
-      }
+        console.error("Error fetching site list:", error);
+      },
     });
   }
 
@@ -163,8 +179,8 @@ export class NewMappingComponent implements OnInit {
         this.operatorList = data;
       },
       error: (error) => {
-        console.error('Error fetching operator list:', error);
-      }
+        console.error("Error fetching operator list:", error);
+      },
     });
   }
 
@@ -174,17 +190,17 @@ export class NewMappingComponent implements OnInit {
         this.partCodeList = data;
       },
       error: (error) => {
-        console.error('Error fetching operator list:', error);
-      }
+        console.error("Error fetching operator list:", error);
+      },
     });
-    
   }
 
   getPartNoDetails(): void {
-    this.mappingForm.get('PartNo')!.valueChanges
-      .pipe(takeUntil(this.destroy$))
+    this.mappingForm
+      .get("PartNo")!
+      .valueChanges.pipe(takeUntil(this.destroy$))
       .subscribe((PartNo: any) => {
-        if (PartNo && PartNo.trim() !== '') {
+        if (PartNo && PartNo.trim() !== "") {
           this.SparesService.getPartNoDetails(PartNo).subscribe({
             next: (data: PartCode[]) => {
               // this.partCodeList = data;
@@ -196,59 +212,56 @@ export class NewMappingComponent implements OnInit {
               });
             },
             error: (err) => {
-              console.error('Error fetching inventory list:', err);
-            }
+              console.error("Error fetching inventory list:", err);
+            },
           });
         } else {
           // this.partCodeList = [];
         }
       });
-      
   }
-  
+
   getInventory(): void {
     this.SparesService.getInventory().subscribe({
       next: (data: Inventory[]) => {
         this.inventoryList = data;
       },
       error: (err) => {
-        console.error('Error fetching inventory list:', err);
-      }
+        console.error("Error fetching inventory list:", err);
+      },
     });
-  }  
+  }
 
- getStockDetails(): void {
-    this.mappingForm.get('StockID')!.valueChanges
-      .pipe(takeUntil(this.destroy$))
+  getStockDetails(): void {
+    this.mappingForm
+      .get("StockID")!
+      .valueChanges.pipe(takeUntil(this.destroy$))
       .subscribe((selectedInventoryId: any) => {
         const StockId = parseInt(selectedInventoryId, 10);
-  
+
         if (StockId) {
           this.selectedInventoryId = StockId;
-  
+
           this.SparesService.getStock(StockId)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
               next: (stock) => {
-
                 this.tableData = stock;
                 this.getInventory();
               },
               error: (err) => {
-                console.error('Error fetching stock data:', err);
-              }
+                console.error("Error fetching stock data:", err);
+              },
             });
         } else {
           this.tableData = [];
         }
       });
   }
-  
+
   get isPanelOpen(): boolean {
     return this.showForm;
   }
-
-
 
   // private setupFormListeners(): void {
   //   this.mappingForm.get('partCode')?.valueChanges.subscribe(code => {
@@ -268,7 +281,7 @@ export class NewMappingComponent implements OnInit {
   //     next: (data: any) => {
   //       this.tableData = data[0];
   //       this.mappingForm.patchValue(data[0]);
-  
+
   //       // ✅ Success message handling
   //       if (data?.messages && data.messages.length > 0) {
   //         const message = data.messages[0];
@@ -279,7 +292,7 @@ export class NewMappingComponent implements OnInit {
   //         // Fallback message if no messages array returned
   //         this.sharedService.setSuccessMessage('Inventory mapping updated successfully.');
   //       }
-  
+
   //       this.sharedService.triggerRefresh();
   //       console.log('Mapping updated:', this.tableData);
   //       this.router.navigate(['spares/mapping']);
@@ -292,12 +305,15 @@ export class NewMappingComponent implements OnInit {
 
   onSubmit(): void {
     const currentData = this.mappingForm.value;
-  
-    if (this.operationType === 'Edit') {
+    this.isSubmitting = true;
+
+    if (this.operationType === "Edit") {
       // If unchanged, don't call API
       const isUnchanged = this.deepEqual(this.originalMappingData, currentData);
       if (isUnchanged) {
-        this.sharedService.setSuccessMessage('No changes detected. Nothing to update.');
+        this.sharedService.setSuccessMessage(
+          "No changes detected. Nothing to update."
+        );
         return;
       }
     }
@@ -306,29 +322,34 @@ export class NewMappingComponent implements OnInit {
       next: (data: any) => {
         this.tableData = data[0];
         this.mappingForm.patchValue(data[0]);
-  
+
         if (data?.messages?.length) {
-          this.sharedService.setSuccessMessage(data.messages[0]?.description || 'Saved.');
+          this.sharedService.setSuccessMessage(
+            data.messages[0]?.description || "Saved."
+          );
         } else {
-          this.sharedService.setSuccessMessage('Inventory mapping saved successfully.');
+          this.sharedService.setSuccessMessage(
+            "Inventory mapping saved successfully."
+          );
         }
-  
+        this.isSubmitting = false;
         this.sharedService.triggerRefresh();
-        console.log('Mapping saved:', this.tableData);
-        this.router.navigate(['spares/mapping']);
+        console.log("Mapping saved:", this.tableData);
+        this.router.navigate(["spares/mapping"]);
       },
       error: (error) => {
-        console.error('Error saving mapping:', error);
+        this.isSubmitting = false;
+        console.error("Error saving mapping:", error);
       },
     });
   }
-  
+
   deepEqual(obj1: any, obj2: any): boolean {
     return JSON.stringify(obj1) === JSON.stringify(obj2);
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {
-    Object.values(formGroup.controls).forEach(control => {
+    Object.values(formGroup.controls).forEach((control) => {
       control.markAsTouched();
       if (control instanceof FormGroup) {
         this.markFormGroupTouched(control);
@@ -336,19 +357,19 @@ export class NewMappingComponent implements OnInit {
     });
   }
 
-  back(): void {
-    this.router.navigate(['spares/mapping']);
+  onCancel(): void {
+    this.router.navigate(["spares/mapping"]);
   }
 
-  resetForm(): void {
+  onReset(): void {
     this.mappingForm.reset({
-      SiteId: '',
-      OperatorId: '',
-      partCode: '',
-      partDescription: '',
+      SiteId: "",
+      OperatorId: "",
+      partCode: "",
+      partDescription: "",
       partPrice: 0,
-      partCurrency: '',
-      inventaire: ''
+      partCurrency: "",
+      inventaire: "",
     });
   }
 }

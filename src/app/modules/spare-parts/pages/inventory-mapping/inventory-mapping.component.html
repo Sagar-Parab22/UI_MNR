@@ -22,23 +22,27 @@
   </div>
 
   <!-- Top Control -->
-  <div class="flex flex-wrap items-center gap-4 mb-4">
-    <input
-      type="search"
-      placeholder="Search"
-      formControlName="searchTerm"
-      class="textbox-150 text-400 mb-0"
-    />
 
-    <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center gap-4 mb-4">
+    <form [formGroup]="searchForm">
+      <input
+        type="search"
+        placeholder="Search"
+        formControlName="search"
+        class="textbox-150 text-400 mb-0"
+      />
+    </form>
+
+    <!-- <div class="flex items-center gap-2">
       <label class="text-400 mb-0">Status</label>
       <select class="textbox-150 text-400 mb-0" formControlName="status">
         <option value="All">All</option>
         <option value="Active">Active</option>
         <option value="InActive">InActive</option>
       </select>
-    </div>
+    </div> -->
   </div>
+
   <div
     *ngIf="successMessage"
     class="add relative flex items-center justify-between"
@@ -103,7 +107,7 @@
       </thead>
       <tbody>
         <ng-container *ngFor="let row of pagedRows; let i = index">
-          <tr class="border border-border-grey text-center">
+          <tr class="border border-border-grey text-center even:bg-table-row">
             <td class="px-2 py-2 cursor-pointer" (click)="toggleRow(i)">
               <div class="flex items-center justify-center">
                 <span class="text-text-blue">

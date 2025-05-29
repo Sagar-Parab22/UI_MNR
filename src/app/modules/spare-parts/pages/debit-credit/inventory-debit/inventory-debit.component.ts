@@ -1,34 +1,52 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormsModule } from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { SortIconComponent } from '../../../../../shared/components/sort-icon/sort-icon.component';
-import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
-import { SparesService } from '../../../services/spares.service';
-import { Debit } from '../../../models/debit/debit.interface';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+import { CommonModule } from "@angular/common";
+import { Component, inject, OnInit } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { SortIconComponent } from "../../../../../shared/components/sort-icon/sort-icon.component";
+import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { SparesService } from "../../../services/spares.service";
+import { Debit } from "../../../models/debit/debit.interface";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
-import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
+import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
 
 @Component({
-  selector: 'app-inventory-debit',
+  selector: "app-inventory-debit",
   standalone: true,
-  imports: [CommonModule, NzIconModule, FormsModule, RecordsPerPageComponent,PaginationComponent],
-  templateUrl: './inventory-debit.component.html',
-  styleUrl: './inventory-debit.component.css',
+  imports: [
+    CommonModule,
+    NzIconModule,
+    FormsModule,
+    RecordsPerPageComponent,
+    PaginationComponent,
+    ReactiveFormsModule,
+  ],
+  templateUrl: "./inventory-debit.component.html",
+  styleUrl: "./inventory-debit.component.css",
 })
-export class InventoryDebitComponent implements OnInit{
+export class InventoryDebitComponent implements OnInit {
   rows: any[] = [];
   editingIndex: number | null = null;
-  operationType: 'DEBIT';
-  successMessage: string | null = null;   
-  pageSize = 10;         
-  currentPage = 1; 
+  operationType: "DEBIT";
+  successMessage: string | null = null;
+  pageSize = 10;
+  currentPage = 1;
   pagedRows: any[] = [];
+  filterForm: FormGroup;
+  fb: FormBuilder = inject(FormBuilder);
+  originalRows: any[] = [];
 
-  SparesService = inject(SparesService)  
-  // MastersService = inject(MastersService)  
-  constructor(private sparesService: SparesService, private sharedService:SharedDataService) {}
+  SparesService = inject(SparesService);
+  // MastersService = inject(MastersService)
+  constructor(
+    private sparesService: SparesService,
+    private sharedService: SharedDataService
+  ) {}
   // ngOnInit(): void {
   //   this.SparesService.getCredit1();
   //   this.MastersService.viewComponent()
@@ -38,22 +56,45 @@ export class InventoryDebitComponent implements OnInit{
     this.sharedService.refresh$.subscribe(() => {
       this.loadDebitData();
     });
-    
-    this.sharedService.successMessage$.subscribe(message => {
+
+    this.filterForm = this.fb.group({
+      search: [""],
+    });
+
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
     });
+
+    this.filterForm.get("search")!.valueChanges.subscribe((value) => {
+      this.applyFilter(value);
+    });
+  }
+
+  applyFilter(searchTerm: string): void {
+    searchTerm = searchTerm.toLowerCase();
+
+    const filteredRows = this.originalRows.filter((row) =>
+      Object.values(row).some(
+        (val) =>
+          val != null && val.toString().toLowerCase().includes(searchTerm)
+      )
+    );
+
+    this.rows = filteredRows;
+    this.currentPage = 1;
+    this.updatePagedRows();
   }
 
   onPageChanged(page: number): void {
     this.currentPage = page;
     this.updatePagedRows();
   }
-  
+
   onPageSizeChanged(size: number): void {
     this.pageSize = size;
     this.currentPage = 1;
@@ -63,7 +104,8 @@ export class InventoryDebitComponent implements OnInit{
   loadDebitData(): void {
     this.sparesService.getDebitList().subscribe((data: any[]) => {
       this.rows = data;
-      this.updatePagedRows();  // ➕ slice based on current page
+      this.originalRows = [...data];
+      this.updatePagedRows();
     });
   }
 
@@ -72,39 +114,36 @@ export class InventoryDebitComponent implements OnInit{
     const endIndex = startIndex + this.pageSize;
     this.pagedRows = this.rows.slice(startIndex, endIndex);
   }
-  
+
   editRow(index: number): void {
     this.editingIndex = index;
   }
 
   saveRow(index: number): void {
     const updatedRow = this.rows[index];
-  
+
     const debitBody: Debit = {
       Id: updatedRow.ID,
       Quantity: updatedRow.enterDebitQty,
-      CrDrFlag: 'DEBIT', 
+      CrDrFlag: "DEBIT",
       Remark: updatedRow.remark,
     };
-  
+
     this.sparesService.updateDedit(debitBody).subscribe({
       next: () => {
         updatedRow.ClosingQuantity += debitBody.Quantity;
         updatedRow.AvailableQuantity += debitBody.Quantity;
-  
-        this.editingIndex = null;
-        this.sharedService.setSuccessMessage('Inventory Debited successfully.');
 
+        this.editingIndex = null;
+        this.sharedService.setSuccessMessage("Inventory Debited successfully.");
       },
-      error: (err) => console.error('Update failed:', err)
+      error: (err) => console.error("Update failed:", err),
     });
 
     this.sparesService.getDebitList();
   }
-  
 
   cancelEdit(): void {
     this.editingIndex = null;
   }
 }
- 

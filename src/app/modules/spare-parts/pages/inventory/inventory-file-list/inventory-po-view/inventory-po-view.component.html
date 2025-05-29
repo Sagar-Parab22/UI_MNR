@@ -16,7 +16,7 @@
     </p>
   </div>
 
-  <div class="grid grid-cols-2 gap-4 mb-6">
+  <div class="grid grid-cols-4 gap-4 mb-6">
     <div>
       <label class="block font-medium mb-1">GR Number</label>
       <p>{{ fileData?.grNumber }}</p>
@@ -27,7 +27,7 @@
     </div>
     <div>
       <label class="block font-medium mb-1">File Name</label>
-      <p class="text-blue-600 underline" (click)="handleClick()">
+      <p class="text-blue-600 underline cursor-pointer" (click)="handleClick()">
         {{ fileData?.fileName }}
       </p>
     </div>
@@ -74,11 +74,11 @@
     No parts available.
   </div>
 
-  <div class="flex justify-between mt-4 space-x-2">
+  <div class="flex justify-end mt-4 space-x-2">
     <!-- <button class="btn-cancel" (click)="back()">Back</button> -->
-    <div class="flex gap-4">
-      <button class="btn-cancel" (click)="onReject()">Reject</button>
-      <button class="btn-add" (click)="onApprove()">Approve</button>
-    </div>
+    <!-- <div class="flex gap-4"> -->
+    <button class="btn-cancel" (click)="onReject()">Reject</button>
+    <button class="btn-add" (click)="onApprove()">Accept</button>
+    <!-- </div> -->
   </div>
 </div>

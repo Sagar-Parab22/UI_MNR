@@ -94,6 +94,7 @@ export class LayoutComponent {
     });
   }
   setActiveSubTab(tab: TabLink): void {
+    debugger;
     this.activeSubTab = tab;
     this.router.navigate([tab.link], { relativeTo: this.route });
     //this.router.navigateByUrl()
