@@ -53,7 +53,7 @@ export class LayoutComponent implements OnInit {
   containerTabs: TabLink[] = [
     { name: "External Containers", link: "container" },
     { name: "Depot Containers", link: "container/depot" },
-    { name: "Pending Estimations", link: "container/pending-est" },
+    // { name: "Pending Estimations", link: "container/pending-est" },
   ];
 
   spareTab: TabLink[] = [
@@ -66,7 +66,7 @@ export class LayoutComponent implements OnInit {
       link: "spares/dac",
     },
     { name: "Inventory Mapping", link: "spares/mapping" },
-    { name: "CERFA Certificate", link: "spares/cerfa" },
+    // { name: "CERFA Certificate", link: "spares/cerfa" },
   ];
 
   masterTab: TabLink[] = [

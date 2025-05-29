@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import * as XLSX from "xlsx";
+import * as ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 
 @Injectable({
@@ -8,7 +8,7 @@ import { saveAs } from "file-saver";
 export class ExcelExportService {
   constructor() {}
 
-  exportAsExcelFile(json: any[], excelFileName: string): void {
+  async exportAsExcelFile(json: any[], excelFileName: string): Promise<void> {
     json.map((obj) => {
       if (obj?.Status === true) {
         obj.Status = "Active";
@@ -16,31 +16,48 @@ export class ExcelExportService {
         obj.Status = "InActive";
       }
     });
-    console.log("Exporting data to Excel:", json);
+
     if (!json || !json.length) {
       console.warn("No data available to export.");
       return;
     }
 
-    // Convert JSON data to worksheet
-    const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet("Sheet1");
 
-    // Create a workbook and add the worksheet
-    const workbook: XLSX.WorkBook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+    // Set header columns from keys
+    const headerKeys = Object.keys(json[0]);
+    worksheet.columns = headerKeys.map((key) => ({
+      header: key,
+      key: key,
+      width: 20,
+    }));
 
-    // Generate Excel file buffer
-    const excelBuffer: any = XLSX.write(workbook, {
-      bookType: "xlsx",
-      type: "array",
+    // Add rows
+    json.forEach((item) => {
+      worksheet.addRow(item);
+    });
+
+    // Style header row
+    const headerRow = worksheet.getRow(1);
+    headerRow.eachCell((cell) => {
+      cell.fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FFD9D9D9" }, // Light grey background
+      };
+      cell.font = {
+        bold: true,
+        color: { argb: "FF000000" }, // Black text
+      };
+      cell.alignment = { vertical: "middle", horizontal: "center" };
     });
 
     // Save the file
-    this.saveAsExcelFile(excelBuffer, excelFileName);
-  }
-
-  private saveAsExcelFile(buffer: any, fileName: string): void {
-    const data: Blob = new Blob([buffer], { type: "application/octet-stream" });
-    saveAs(data, `${fileName}_export_${new Date().getTime()}.xlsx`);
+    const buffer = await workbook.xlsx.writeBuffer();
+    const blob = new Blob([buffer], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    });
+    saveAs(blob, `${excelFileName}_export_${new Date().getTime()}.xlsx`);
   }
 }

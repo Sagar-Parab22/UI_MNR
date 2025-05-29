@@ -132,18 +132,26 @@
 
       <!-- Footer Buttons -->
       <div class="flex justify-between mt-4">
-        <!-- <button type="button" class="btn-cancel" (click)="back()">Back</button> -->
-        <div class="flex">
-          <button type="button" class="btn-cancel mr-2" (click)="cancel()">
+        <button type="button" class="btn-cancel" (click)="onReset()">
+          Reset
+        </button>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="onCancel()"
+            *ngIf="operationType == 'Edit'"
+          >
             Cancel
           </button>
           <button
-            (click)="submit()"
-            type="submit"
+            type="button"
             class="btn-add"
+            (click)="onSubmit()"
             [disabled]="inventoryForm.invalid"
           >
-            {{ isEditMode ? "Update" : "Add" }}
+            <span *ngIf="operationType == 'Add'">Add</span>
+            <span *ngIf="operationType == 'Edit'">Save</span>
           </button>
         </div>
       </div>
