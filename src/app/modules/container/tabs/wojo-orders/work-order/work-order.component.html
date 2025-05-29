@@ -46,7 +46,7 @@
   </div>
   <div>
     <p class="text-400">Approval Updated By</p>
-    <p class="text-700">{{WorkOrderForm.get("ApprovedBy")?.value}}</p>
+    <p class="text-700">John Doe</p>
   </div>
 </div>
 
@@ -81,7 +81,7 @@
           <td class="px-3 py-2">{{ item.MaxQty }}</td>
           <td class="px-3 py-2">
             <input type="number" 
-              [readonly]="!item.IsEditable" (ngModelChange)="validateValue(item)" class="w-16 border rounded px-1 py-0.5" /> {{ item.IssuanceQuantity }}
+              [readonly]="!item.IsEditable" (ngModelChange)="validateValue(item)" class="w-16 border rounded px-1 py-0.5" /> 
           </td> 
           <td class="px-3 py-2">{{ item.ConsumedQuantity }}</td>
           <td class="px-3 py-2 whitespace-nowrap">

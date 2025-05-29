@@ -60,7 +60,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
         mergeMap((jobOrders) => {
           const records = jobOrders.map(({ index, ...rest }: any) => rest);
 
-          debugger;
           return from(records).pipe(
             mergeMap((job) => {
               const data = {
@@ -89,7 +88,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                   return of(null);
                 })
               );
-            }, 2) // Process 2 updates in parallel
+            }, 1) // Process 2 updates in parallel
           );
         })
       )
@@ -136,7 +135,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
               return this.workjoborderService.deleteJobOrder(data).pipe(
                 tap((res) => console.log("Updated:", res)),
                 catchError((err) => {
-                  debugger;
                   this.logger?.error(
                     "Error updating job order:",
                     err,
@@ -160,7 +158,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   updateWorkOrderData() {
-    debugger;
     const data = {
       GeoId: 4,
       EstimateID: 59,

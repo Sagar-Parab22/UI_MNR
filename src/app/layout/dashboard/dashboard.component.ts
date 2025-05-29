@@ -37,7 +37,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private http: HttpClient,
     private logger: LoggerService
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
@@ -55,41 +55,45 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   getUserDetails(): void {
     if (!this.UniqueKey) {
-      console.error('No UniqueKey provided');
+      console.error("No UniqueKey provided");
       return;
     }
-    const params = new HttpParams().set('Key', this.UniqueKey);
-    this.http.get<UserDetailsResponse>(`${environment.userDetailApi}/GetUserDetails`, { params })
-      .pipe(
-        takeUntil(this.destroy$),
-      )
+    const params = new HttpParams().set("Key", this.UniqueKey);
+    this.http
+      .get<UserDetailsResponse>(`${environment.userDetailApi}/GetUserDetails`, {
+        params,
+      })
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
           if (!response) {
-            this.logger.error('Empty response received');
+            this.logger.error("Empty response received");
             return;
           }
 
           if (response.SessionInfo?.Token) {
-            sessionStorage.setItem('token', response.SessionInfo.Token);
-            console.log('Token stored in sessionStorage:', response.SessionInfo.Token);
+            sessionStorage.setItem("token", response.SessionInfo.Token);
+            console.log(
+              "Token stored in sessionStorage:",
+              response.SessionInfo.Token
+            );
           }
 
           const sites = response.Sites;
           if (sites && sites.length > 0) {
             const siteId = sites[0].SiteID.toString();
-            sessionStorage.setItem('siteId', siteId);
-            this.logger.info('Site ID stored successfully');
+            sessionStorage.setItem("siteId", siteId);
+            this.logger.info("Site ID stored successfully");
             this.loadSiteId();
           } else {
-            this.logger.error('No sites found in response');
+            this.logger.error("No sites found in response");
           }
-        }
+        },
       });
   }
 
   private loadSiteId(): void {
-    const siteId = sessionStorage.getItem('siteId');
+    const siteId = sessionStorage.getItem("siteId");
     if (siteId) {
       // Handle site ID loading logic
     }
