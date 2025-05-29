@@ -55,9 +55,9 @@ export class LoggerService {
   }
 
   info(message: string, className?: string, methodName?: string): void {
-    this.enrichLog("info", message, className, methodName).then((fullMsg) =>
-      console.info(fullMsg)
-    );
+    // this.enrichLog("info", message, className, methodName).then((fullMsg) =>
+    //   // console.info(fullMsg)
+    // );
   }
 
   error(
@@ -66,14 +66,14 @@ export class LoggerService {
     className?: string,
     methodName?: string
   ): void {
-    this.enrichLog("error", message, className, methodName, error).then(
-      (fullMsg) => {
-        if (error) {
-          console.error(fullMsg, error);
-        } else {
-          console.error(fullMsg);
-        }
-      }
-    );
+    // this.enrichLog("error", message, className, methodName, error).then(
+    //   (fullMsg) => {
+    //     if (error) {
+    //       console.error(fullMsg, error);
+    //     } else {
+    //       console.error(fullMsg);
+    //     }
+    //   }
+    // );
   }
 }

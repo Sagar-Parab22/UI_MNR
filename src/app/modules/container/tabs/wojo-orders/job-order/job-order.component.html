@@ -2,16 +2,17 @@
   <div class="flex justify-between items-start gap-4">
     <!-- Left info area -->
     <div class="flex items-start gap-2 flex-wrap flex-grow mt-2">
-      <input 
-        type="checkbox" 
-        [(ngModel)]="jobOrder.selected" 
-        (change)="onCheckboxChange($event)" 
-        class="mt-1" 
-        [ngModelOptions]="{standalone: true}"
+      <input
+        type="checkbox"
+        [(ngModel)]="jobOrder.selected"
+        (change)="onCheckboxChange($event)"
+        class="mt-1"
+        [ngModelOptions]="{ standalone: true }"
       />
       <div>
         <p class="text-700-title">
-          Job Order ID - <span>{{ jobOrderData.JobOrder || 'Loading...' }}</span>
+          Job Order ID -
+          <span>{{ jobOrderData.JobOrder || "Loading..." }}</span>
         </p>
         <p class="text-400">
           Updated on & by - {{ jobOrder?.updatedOn }}, {{ jobOrder?.createdBy }}
@@ -27,7 +28,10 @@
     <div class="flex flex-col items-end">
       <div class="flex items-center gap-2">
         <button class="p-1 mb-2" (click)="jobOrder.show = !jobOrder.show">
-          <nz-icon [nzType]="jobOrder.show ? 'up-circle' : 'down-circle'" nzTheme="fill"></nz-icon>
+          <nz-icon
+            [nzType]="jobOrder.show ? 'up-circle' : 'down-circle'"
+            nzTheme="fill"
+          ></nz-icon>
         </button>
       </div>
     </div>
@@ -38,51 +42,55 @@
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-6 gap-x-8">
       <div>
         <p class="text-400">Assigned On</p>
-        <p class="text-700">{{ JobOrderForm.get('AssignedTo')?.value || 'Not Assigned' }}</p>
+        <p class="text-700">
+          {{ JobOrderForm.get("AssignedTo")?.value || "Not Assigned" }}
+        </p>
       </div>
       <div>
         <p class="text-400">Mode + Code</p>
-        <p class="text-700">{{ JobOrderForm.get('ModeCode')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("ModeCode")?.value }}</p>
       </div>
       <div>
         <p class="text-400">Material Quantity</p>
-        <p class="text-700">{{ JobOrderForm.get('Qty')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("Qty")?.value }}</p>
       </div>
       <div>
         <p class="text-400">Responsible</p>
-        <p class="text-700">{{ JobOrderForm.get('Description')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("Description")?.value }}</p>
       </div>
       <div>
         <p class="text-400">Labour Hours</p>
-        <p class="text-700">{{ JobOrderForm.get('LabourHours')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("LabourHours")?.value }}</p>
       </div>
       <div>
         <p class="text-400">Currency</p>
-        <p class="text-700">{{ JobOrderForm.get('CurrencyName')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("CurrencyName")?.value }}</p>
       </div>
       <div>
         <p class="text-400">Material Charges</p>
-        <p class="text-700">{{ JobOrderForm.get('MaterialValue')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("MaterialValue")?.value }}</p>
       </div>
       <div>
         <p class="text-400">Labour Charges</p>
-        <p class="text-700">{{ JobOrderForm.get('LabourValue')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("LabourValue")?.value }}</p>
       </div>
       <div>
         <p class="text-400">Total Charges</p>
-        <p class="text-700">{{ JobOrderForm.get('TotalValue')?.value }}</p>
+        <p class="text-700">{{ JobOrderForm.get("TotalValue")?.value }}</p>
       </div>
     </div>
 
     <!-- Repair Materials Table -->
     <div class="border border-border-grey overflow-x-auto mt-4">
       <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
-      
+
       <table class="w-full text-left">
         <thead class="bg-purple-800 text-700 text-white">
           <tr>
             <th class="px-3 py-2 border-r border-white">Mode</th>
-            <th class="px-3 py-2 border-r border-white">Mode + Code Description</th>
+            <th class="px-3 py-2 border-r border-white">
+              Mode + Code Description
+            </th>
             <th class="px-3 py-2 border-r border-white">Part Code</th>
             <th class="px-3 py-2 border-r border-white">Part Description</th>
             <th class="px-3 py-2 border-r border-white">Refrigerant?</th>
@@ -94,41 +102,40 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let item of repairItem; let i = index" class="border-b border-border-grey text-400">
-            <td class="px-3 py-2 whitespace-nowrap">{{ item.ModeCode }}</td>
-            <td class="px-3 py-2">{{ item.RepairSetItem }}</td>
-            <td class="px-3 py-2">{{ item.PartCode }}</td>
-            <td class="px-3 py-2">{{ item.Description }}</td>
-            <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
-            <td class="px-3 py-2">{{ item.ReservedQty }}</td>
+          <tr class="border-b border-border-grey text-400">
+            <td class="px-3 py-2 whitespace-nowrap">{{ repairItem.Mode }}</td>
+            <td class="px-3 py-2">{{ repairItem.Mode + repairItem.Code }}</td>
+            <td class="px-3 py-2">{{ repairItem.PartCode }}</td>
+            <td class="px-3 py-2">{{ repairItem.Description }}</td>
+            <td class="px-3 py-2">{{ repairItem.IsRefrigerant }}</td>
+            <td class="px-3 py-2">{{ repairItem.MaxQty }}</td>
             <td class="px-3 py-2">
-              <input 
-                type="number" 
-                [(ngModel)]="item.IssuanceQty" 
-                [readonly]="!item.IsEditable"
-                (ngModelChange)="validateValue(item)" 
+              <input
+                type="number"
+                [(ngModel)]="repairItem.IssuanceQuantity"
+                [readonly]="!repairItem.IsEditable"
                 class="w-16 border rounded px-1 py-0.5"
-                [ngModelOptions]="{standalone: true}"
+                [ngModelOptions]="{ standalone: true }"
               />
             </td>
-            <td class="px-3 py-2">{{ item.ConsumedQty }}</td>
+            <td class="px-3 py-2">{{ repairItem.ConsumedQuantity }}</td>
             <td class="px-3 py-2 whitespace-nowrap">
-              <textarea 
-                class="w-full border rounded px-2 py-1 text-sm" 
-                rows="1" 
-                [readonly]="!item.IsEditable"
-                [(ngModel)]="item.Remark"
-                [ngModelOptions]="{standalone: true}"
+              <textarea
+                class="w-full border rounded px-2 py-1 text-sm"
+                rows="1"
+                [readonly]="!repairItem.IsEditable"
+                [(ngModel)]="repairItem.Remark"
+                [ngModelOptions]="{ standalone: true }"
               ></textarea>
             </td>
             <td class="px-3 py-2 text-center">
-              <button 
-                (click)="toggleEdit(item)" 
+              <button
+                (click)="toggleEdit(repairItem.IsEditable)"
                 class="p-1 bg-transparent border-none cursor-pointer"
               >
-                <nz-icon 
-                  [nzType]="item.IsEditable ? 'check' : 'edit'" 
-                  nzTheme="outline" 
+                <nz-icon
+                  [nzType]="repairItem.IsEditable ? 'check' : 'edit'"
+                  nzTheme="outline"
                   class="text-text-blue"
                 ></nz-icon>
               </button>
@@ -142,8 +149,8 @@
     <div class="grid md:grid-cols-4 gap-2 mt-8">
       <div>
         <p class="text-400">Assign the Work Order to Foreman -</p>
-        <select 
-          class="textbox-180 text-400" 
+        <select
+          class="textbox-180 text-400"
           (change)="onForemanChange($event)"
           [value]="selectedForemanId"
         >
@@ -155,8 +162,8 @@
       </div>
       <div>
         <p class="text-400">Remarks (if any)</p>
-        <textarea 
-          rows="3" 
+        <textarea
+          rows="3"
           class="w-full border border-border-grey rounded px-3 py-1 text-400"
           (input)="onTextareaInput($event)"
           [value]="remark"
