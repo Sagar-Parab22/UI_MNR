@@ -1,43 +1,63 @@
-import { CommonModule } from '@angular/common';
-import { Component, Inject, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormsModule } from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { SparesService } from '../../../services/spares.service';
-import { MastersService } from '../../../../masters/services/masters.service';
-import { Credit } from '../../../models/credit/credit.interface';
-import { SortableTableComponent, TableColumnSort } from '../../../../../shared/components/sortable-table/sortable-table.component';
-import { Observable } from 'rxjs';
-import { LIST_CREDIT_COLUMNS } from '../../../table-configs/credit.coulmns';
-import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
-import { SharedService } from '../../../../container/tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
-import { RecordsPerPageComponent } from '../../../../../shared/components/records-per-page/records-per-page.component';
+import { CommonModule } from "@angular/common";
+import { Component, Inject, inject, OnInit } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { SparesService } from "../../../services/spares.service";
+import { MastersService } from "../../../../masters/services/masters.service";
+import { Credit } from "../../../models/credit/credit.interface";
+import {
+  SortableTableComponent,
+  TableColumnSort,
+} from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { Observable } from "rxjs";
+import { LIST_CREDIT_COLUMNS } from "../../../table-configs/credit.coulmns";
+import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
+import { SharedService } from "../../../../container/tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
 
 @Component({
-  selector: 'app-inventory-credit',
+  selector: "app-inventory-credit",
   standalone: true,
-  imports: [CommonModule, FormsModule, NzIconModule, RecordsPerPageComponent,
-    PaginationComponent, SortableTableComponent],
-  templateUrl: './inventory-credit.component.html',
-  styleUrl: './inventory-credit.component.css',
+  imports: [
+    CommonModule,
+    FormsModule,
+    NzIconModule,
+    RecordsPerPageComponent,
+    PaginationComponent,
+    SortableTableComponent,
+    ReactiveFormsModule,
+  ],
+  templateUrl: "./inventory-credit.component.html",
+  styleUrl: "./inventory-credit.component.css",
 })
-export class InventoryCreditComponent implements OnInit{
+export class InventoryCreditComponent implements OnInit {
   rows: any[] = [];
   editingIndex: number | null = null;
   operationType: string;
-  SparesService = inject(SparesService)  
+  SparesService = inject(SparesService);
   inventoryCredit$ = new Observable<any>();
-
+  filterForm: FormGroup;
   canEditRow = true;
   canDeleteRow = true;
   successMessage: string | null = null;
-  pageSize = 10;         
-  currentPage = 1; 
+  pageSize = 10;
+  currentPage = 1;
   pagedRows: any[] = [];
+  fb: FormBuilder = inject(FormBuilder);
+  originalRows: any[] = [];
 
   columns: TableColumnSort[] = LIST_CREDIT_COLUMNS;
-  // MastersService = inject(MastersService)  
-  constructor(private sparesService: SparesService, private sharedService: SharedDataService) {}
+  // MastersService = inject(MastersService)
+  constructor(
+    private sparesService: SparesService,
+    private sharedService: SharedDataService
+  ) {}
   // ngOnInit(): void {
   //   this.SparesService.getCredit1();
   //   this.MastersService.viewComponent()
@@ -47,22 +67,45 @@ export class InventoryCreditComponent implements OnInit{
     this.sharedService.refresh$.subscribe(() => {
       this.loadCreditData();
     });
-    
-    this.sharedService.successMessage$.subscribe(message => {
+
+    this.filterForm = this.fb.group({
+      search: [""],
+    });
+
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
     });
+
+    this.filterForm.get("search")!.valueChanges.subscribe((value) => {
+      this.applyFilter(value);
+    });
+  }
+
+  applyFilter(searchTerm: string): void {
+    searchTerm = searchTerm.toLowerCase();
+
+    const filteredRows = this.originalRows.filter((row) =>
+      Object.values(row).some(
+        (val) =>
+          val != null && val.toString().toLowerCase().includes(searchTerm)
+      )
+    );
+
+    this.rows = filteredRows;
+    this.currentPage = 1;
+    this.updatePagedRows();
   }
 
   onPageChanged(page: number): void {
     this.currentPage = page;
     this.updatePagedRows();
   }
-  
+
   onPageSizeChanged(size: number): void {
     this.pageSize = size;
     this.currentPage = 1;
@@ -70,15 +113,13 @@ export class InventoryCreditComponent implements OnInit{
   }
 
   loadCreditData(): void {
-
     this.inventoryCredit$ = this.sparesService.getCreditList();
 
-    this.sparesService.getCreditList().subscribe(
-      (data: any[]) => {
-        this.rows = data;
-        this.updatePagedRows();  
-      },
-    );
+    this.sparesService.getCreditList().subscribe((data: any[]) => {
+      this.rows = [...data];
+      this.originalRows = [...data];
+      this.updatePagedRows();
+    });
   }
 
   updatePagedRows(): void {
@@ -86,34 +127,36 @@ export class InventoryCreditComponent implements OnInit{
     const endIndex = startIndex + this.pageSize;
     this.pagedRows = this.rows.slice(startIndex, endIndex);
   }
-  
+
   editRow(index: number): void {
     this.editingIndex = index;
   }
 
   saveRow(index: number): void {
     const updatedRow = this.rows[index];
-  
+
     const creditBody: Credit = {
       Id: updatedRow.ID,
       Quantity: updatedRow.enterCreditQty,
-      CrDrFlag: 'CREDIT',
+      CrDrFlag: "CREDIT",
       Remark: updatedRow.remark,
     };
-  
+
     this.sparesService.updateCredit(creditBody).subscribe({
       next: () => {
         // Apply CREDIT addition without clearing the input fields
         updatedRow.ClosingQuantity += creditBody.Quantity;
         updatedRow.AvailableQuantity += creditBody.Quantity;
-  
+
         this.editingIndex = null;
-        this.sharedService.setSuccessMessage('Inventory Credited successfully.');
+        this.sharedService.setSuccessMessage(
+          "Inventory Credited successfully."
+        );
       },
-      error: (err) => console.error('Update failed:', err),
+      error: (err) => console.error("Update failed:", err),
     });
   }
-  
+
   cancelEdit(): void {
     this.editingIndex = null;
   }
@@ -125,8 +168,4 @@ export class InventoryCreditComponent implements OnInit{
   deleteRow(event: any): void {
     console.log(event);
   }
-
-
-
 }
- 

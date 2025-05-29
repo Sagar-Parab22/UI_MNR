@@ -4,14 +4,16 @@
 
 <!-- Filters -->
 <div class="flex items-center justify-between border-t border-border-grey py-2">
-  <div class="flex flex-wrap items-center gap-4">
-    <input
-      type="search"
-      placeholder="Search"
-      class="textbox-150 text-400 mb-0"
-    />
+  <form [formGroup]="filterForm">
+    <div class="flex flex-wrap items-center gap-4">
+      <input
+        type="search"
+        placeholder="Search"
+        class="textbox-150 text-400 mb-0"
+        formControlName="search"
+      />
 
-    <!-- <div class="flex items-center gap-2">
+      <!-- <div class="flex items-center gap-2">
         <select class="textbox-150 text-400 mb-0 text-[#ABA6A6]">
           <option value="All">Status</option>
           <option value="Active">Active</option>
@@ -26,7 +28,8 @@
           <option value="InActive">InActive</option>
         </select>
       </div> -->
-  </div>
+    </div>
+  </form>
 </div>
 
 <div
@@ -86,7 +89,7 @@
     <tbody>
       <tr
         *ngFor="let row of pagedRows; let i = index"
-        class="border border-border-grey text-center"
+        class="border border-border-grey text-center even:bg-table-row"
       >
         <td class="px-2 py-2">
           {{ row.PartNo }}

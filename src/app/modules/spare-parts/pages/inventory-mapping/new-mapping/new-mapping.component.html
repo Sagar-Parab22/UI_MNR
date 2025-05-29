@@ -1,23 +1,29 @@
 <!-- Breadcrumb -->
 <nav class="text-400-breadcrumb mb-2" aria-label="Breadcrumb">
-  <a routerLink="/spares/mapping" class="text-text-blue hover:underline">Inventory Mapping List</a>
+  <a routerLink="/spares/mapping" class="text-text-blue hover:underline"
+    >Inventory Mapping List</a
+  >
   <span class="text-text-grey"> &gt;&gt; </span>
   <span>Add New</span>
 </nav>
 
 <div class="w-full border border-border-grey p-4 bg-white rounded-lg">
   <!-- Header -->
-  <header class="flex items-center justify-between border-b border-border-grey mb-4">
-    <h2 class="text-700-title">{{operationType}}  New Inventory Mapping</h2>
-    <button 
-      (click)="toggleForm()" 
+  <header
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <h2 class="text-700-title">{{ operationType }} New Inventory Mapping</h2>
+    <button
+      (click)="toggleForm()"
       class="p-2 rounded hover:bg-gray-200"
       [attr.aria-expanded]="showForm"
-      aria-label="Toggle form visibility">
-      <nz-icon 
-        [nzType]="showForm ? 'up-circle' : 'down-circle'" 
-        nzTheme="outline" 
-        class="up-down-circle" />
+      aria-label="Toggle form visibility"
+    >
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+        class="up-down-circle"
+      />
     </button>
   </header>
 
@@ -28,12 +34,15 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <!-- Site -->
         <div class="form-group">
-          <label for="site" class="text-400 block mb-1">Site <span class="text-text-red">*</span></label>
-          <select 
+          <label for="site" class="text-400 block mb-1"
+            >Site <span class="text-text-red">*</span></label
+          >
+          <select
             id="site"
-            class="textbox-180 text-400" 
+            class="textbox-180 text-400"
             formControlName="SiteID"
-            aria-label="Select site">
+            aria-label="Select site"
+          >
             <option value="">Select Site</option>
             <option *ngFor="let site of siteList" [value]="site.value">
               {{ site.text }}
@@ -43,14 +52,20 @@
 
         <!-- Operator -->
         <div class="form-group">
-          <label for="operator" class="text-400 block mb-1">Operator <span class="text-text-red">*</span></label>
-          <select 
+          <label for="operator" class="text-400 block mb-1"
+            >Operator <span class="text-text-red">*</span></label
+          >
+          <select
             id="operator"
-            class="textbox-180 text-400 " 
+            class="textbox-180 text-400"
             formControlName="OperatorID"
-            aria-label="Select operator">
+            aria-label="Select operator"
+          >
             <option value="">Select Operator</option>
-            <option *ngFor="let operator of operatorList" [value]="operator.value">
+            <option
+              *ngFor="let operator of operatorList"
+              [value]="operator.value"
+            >
               {{ operator.text }}
             </option>
           </select>
@@ -61,13 +76,16 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <!-- Part Code -->
         <div class="form-group">
-          <label for="partCode" class="text-400 block mb-1">Part Code <span class="text-text-red">*</span></label>
-          <select 
+          <label for="partCode" class="text-400 block mb-1"
+            >Part Code <span class="text-text-red">*</span></label
+          >
+          <select
             id="partCode"
-            class="textbox-180 text-400 w-full" 
+            class="textbox-180 text-400 w-full"
             formControlName="PartNo"
             (change)="getPartNoDetails()"
-            aria-label="Select part code">
+            aria-label="Select part code"
+          >
             <option value="">Select Part Code</option>
             <option *ngFor="let part of partCodeList" [value]="part.code">
               {{ part.code }}
@@ -77,38 +95,45 @@
 
         <!-- Part Description -->
         <div class="form-group">
-          <label for="partDescription" class="text-400 block mb-1">Part Description</label>
-          <input 
-            type="text" 
+          <label for="partDescription" class="text-400 block mb-1"
+            >Part Description</label
+          >
+          <input
+            type="text"
             id="partDescription"
             formControlName="Name"
             class="textbox-180 text-400 bg-bg-grey"
-            readonly 
-            aria-label="Part description" />
+            readonly
+            aria-label="Part description"
+          />
         </div>
 
         <!-- Part Price -->
         <div class="form-group">
           <label for="partPrice" class="text-400 block mb-1">Part Price</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             id="partPrice"
             formControlName="SellingPrice"
-            class="textbox-180 text-400 bg-bg-grey" 
-            readonly 
-            aria-label="Part price" />
+            class="textbox-180 text-400 bg-bg-grey"
+            readonly
+            aria-label="Part price"
+          />
         </div>
 
         <!-- Part Currency -->
         <div class="form-group">
-          <label for="partCurrency" class="text-400 block mb-1">Part Currency</label>
-          <input 
-            type="text" 
+          <label for="partCurrency" class="text-400 block mb-1"
+            >Part Currency</label
+          >
+          <input
+            type="text"
             id="partCurrency"
             formControlName="Currency"
-            class="textbox-180 text-400 bg-bg-grey" 
-            readonly 
-            aria-label="Part currency" />
+            class="textbox-180 text-400 bg-bg-grey"
+            readonly
+            aria-label="Part currency"
+          />
         </div>
       </div>
 
@@ -116,15 +141,21 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <!-- Inventaire -->
         <div class="form-group">
-          <label for="inventaire" class="text-400 block mb-1">Inventaire <span class="text-text-red">*</span></label>
-          <select 
+          <label for="inventaire" class="text-400 block mb-1"
+            >Inventaire <span class="text-text-red">*</span></label
+          >
+          <select
             id="inventaire"
-            class="textbox-180 text-400 w-full" 
+            class="textbox-180 text-400 w-full"
             formControlName="StockID"
             (change)="getStockDetails()"
-            aria-label="Select inventory">
+            aria-label="Select inventory"
+          >
             <option value="">Select Inventory</option>
-            <option *ngFor="let inventory of inventoryList" [value]="inventory.id">
+            <option
+              *ngFor="let inventory of inventoryList"
+              [value]="inventory.id"
+            >
               {{ inventory.stockName }}
             </option>
           </select>
@@ -133,14 +164,25 @@
 
       <!-- Table Section -->
       <div class="overflow-x-auto mt-4">
-        <table class="min-w-full text-400 border border-border-grey" role="grid">
+        <table
+          class="min-w-full text-400 border border-border-grey"
+          role="grid"
+        >
           <thead class="bg-bg-grey">
             <tr>
-              <th class="border-r border-white px-2 py-2 text-left">Part Code</th>
-              <th class="border-r border-white px-2 py-2 text-left">Cedex Code</th>
+              <th class="border-r border-white px-2 py-2 text-left">
+                Part Code
+              </th>
+              <th class="border-r border-white px-2 py-2 text-left">
+                Cedex Code
+              </th>
               <th class="border-r border-white px-2 py-2 text-left">Vendor</th>
-              <th class="border-r border-white px-2 py-2 text-left">Buying Price</th>
-              <th class="border-r border-white px-2 py-2 text-left">Closing Quality</th>
+              <th class="border-r border-white px-2 py-2 text-left">
+                Buying Price
+              </th>
+              <th class="border-r border-white px-2 py-2 text-left">
+                Closing Quality
+              </th>
               <th class="px-2 py-2 text-left">Currency</th>
             </tr>
           </thead>
@@ -158,31 +200,31 @@
       </div>
 
       <!-- Action Buttons -->
-      <footer class="flex justify-between mt-4">
-        <!-- <button 
-        type="button" 
-        class="btn-cancel" 
-        (click)="back()"
-        aria-label="Reset form">
-        Back
-      </button> -->
-      <div class="flex gap-2">
-        <button 
-          type="button" 
-          class="btn-cancel" 
-          (click)="resetForm()"
-          aria-label="Reset form">
+      <div class="flex justify-between mt-4">
+        <button type="button" class="btn-cancel" (click)="onReset()">
           Reset
         </button>
-        <button 
-          type="submit" 
-          class="btn-add"
-          [disabled]="mappingForm.invalid"
-          aria-label="Submit form">
-          Add
-        </button>
+
+        <div class="flex gap-2">
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="onCancel()"
+            *ngIf="operationType == 'Edit'"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn-add"
+            (click)="onSubmit()"
+            [disabled]="mappingForm.invalid || isSubmitting"
+          >
+            <span *ngIf="operationType == 'Add'">Add</span>
+            <span *ngIf="operationType == 'Edit'">Save</span>
+          </button>
+        </div>
       </div>
-      </footer>
     </form>
   </section>
 </div>
