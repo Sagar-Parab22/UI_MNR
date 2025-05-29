@@ -190,8 +190,8 @@
             *ngFor="let item of items"
             (click)="setActiveSubTab(item)"
             [ngClass]="{
-              'sidebar-tab-active': activeSubTab === item,
-              'sidebar-tab-inactive': activeSubTab !== item
+              'sidebar-tab-active': activeSubTabs === item,
+              'sidebar-tab-inactive': activeSubTabs !== item
             }"
             class="sidebar-tab"
           >
@@ -228,7 +228,7 @@
 
         <!-- Div2 - Dynamic Title -->
         <div class="text-lg font-semibold text-gray-800">
-          {{ activeSubTab.name || "External Containers" }}
+          {{ activeSubTab }}
         </div>
       </div>
 
