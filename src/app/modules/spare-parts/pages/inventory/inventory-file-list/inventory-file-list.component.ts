@@ -41,6 +41,7 @@ import { SortableTableComponent } from "../../../../../shared/components/sortabl
 import { BehaviorSubject } from "rxjs";
 import { TableColumnSort } from "../../../models/table-col-sort";
 import { LIST_INVENTORY_LISTS_COLUMNS } from "../../../../masters/table-configs/list-inventoryFile.column";
+import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
 
 @Component({
   selector: "app-inventory-file-list",
@@ -66,18 +67,24 @@ export class InventoryFileListComponent implements OnInit {
   pageSize = 10;
   currentPage = 1;
   totalPages = 1;
+  filteredRow: any[] = [];
   fb: FormBuilder = inject(FormBuilder);
 
   constructor(
     private sparesService: SparesService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private excelExportService: ExcelExportService
   ) {}
 
   ngOnInit(): void {
     this.loadInventoryListData();
     this.filterForm = this.fb.group({
       searchTerm: [""],
+    });
+
+    this.sparePartsList$.subscribe((data) => {
+      this.filteredRow = data;
     });
     const id = this.route.snapshot.queryParamMap.get("id");
   }
@@ -117,5 +124,29 @@ export class InventoryFileListComponent implements OnInit {
         console.error("Upload failed:", error);
       },
     });
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRow || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(
+      filteredData,
+      "SparePartInventoryFileList"
+    );
   }
 }

@@ -57,9 +57,8 @@
   }
 
   .excel-icon {
-    @apply w-4 h-4 text-btn-excel; 
-  
-  }
+  @apply text-btn-excel;
+}
 
   .up-down-circle {
     @apply w-[21px] h-[21px] text-btn-up-down-circle;

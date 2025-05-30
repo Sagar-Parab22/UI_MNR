@@ -41,23 +41,39 @@
 <form [formGroup]="filterForm">
   <div
     *ngIf="!loading && !error"
-    class="flex flex-wrap items-center gap-2 p-2 border border-x-0 border-border-grey"
+    class="flex justify-between flex-wrap items-center gap-4 py-2 border-t border-border-grey"
   >
-    <input
-      formControlName="search"
-      type="search"
-      placeholder="Search"
-      class="textbox-150 text-400 mb-0"
-    />
-    <!-- <select class="textbox-150 text-400 mb-0" disabled>
+    <div class="flex flex-wrap items-center gap-4">
+      <input
+        formControlName="search"
+        type="search"
+        placeholder="Search"
+        class="textbox-150 text-400 mb-0"
+      />
+
+      <!-- <select class="textbox-150 text-400 mb-0" disabled>
       <option>Vendors</option>
     </select> -->
-    <!-- <select class="textbox-150 text-400 mb-0" disabled>
+      <!-- <select class="textbox-150 text-400 mb-0" disabled>
       <option>Refrigerant</option>
     </select> -->
-    <!-- <select class="textbox-150 text-400 mb-0" disabled>
+      <!-- <select class="textbox-150 text-400 mb-0" disabled>
       <option>Warranty</option>
     </select> -->
+    </div>
+
+    <div>
+      <button (click)="exportToExcel()" class="flex items-center gap-2">
+        <nz-icon
+          nzType="file-excel"
+          class="text-btn-excel text-text-green"
+          nzTheme="fill"
+        ></nz-icon>
+        <span class="text-400 mb-0 text-text-blue text-center">
+          Export List to Excel
+        </span>
+      </button>
+    </div>
   </div>
 
   <!-- Pagination Top -->

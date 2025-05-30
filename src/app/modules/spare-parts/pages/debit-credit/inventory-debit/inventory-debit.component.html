@@ -3,7 +3,9 @@
 <h2 class="text-700-title py-2">Inventory Debit</h2>
 
 <!-- Filters -->
-<div class="flex items-center justify-between border-t border-border-grey py-2">
+<div
+  class="flex items-center justify-between border-t border-border-grey gap-4 py-2"
+>
   <form [formGroup]="filterForm">
     <div class="flex flex-wrap items-center gap-4">
       <input
@@ -30,6 +32,19 @@
       </div> -->
     </div>
   </form>
+
+  <div>
+    <button (click)="exportToExcel()" class="flex items-center gap-2">
+      <nz-icon
+        nzType="file-excel"
+        class="text-btn-excel text-text-green"
+        nzTheme="fill"
+      ></nz-icon>
+      <span class="text-400 mb-0 text-text-blue text-center">
+        Export List to Excel
+      </span>
+    </button>
+  </div>
 </div>
 
 <div
@@ -189,7 +204,7 @@
     <tbody>
       <tr
         *ngFor="let row of pagedRows; let i = index"
-        class="border border-border-grey text-center even:bg-table-row"
+        class="border border-border-grey text-left even:bg-table-row"
       >
         <td class="px-2 py-2">
           {{ row.PartNo }}

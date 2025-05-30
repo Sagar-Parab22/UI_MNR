@@ -15,6 +15,7 @@ import { Observable, map } from "rxjs";
 import { TableColumnSort } from "../../models/table-col-sort";
 import { LIST_INVENTORY_COLUMNS } from "../../../masters/table-configs/list-inventory.column";
 import { SortableTableComponent } from "../../../../shared/components/sortable-table/sortable-table.component";
+import { ExcelExportService } from "../../../../shared/components/export-excel/export-excel.service";
 
 interface SparePart {
   ID: number;
@@ -66,14 +67,19 @@ export class InventoryListComponent implements OnInit {
   pendingDeleteCode: string | null = null;
   pendingDeleteId: number | null = null;
   fb: FormBuilder = inject(FormBuilder);
+  filteredRows: any[] = [];
 
   private readonly sparesService = inject(SparesService);
   private readonly router = inject(Router);
-
+  constructor(private excelExportService: ExcelExportService) {}
   ngOnInit(): void {
     this.loadSpareParts();
     this.filterForm = this.fb.group({
       search: [""],
+    });
+
+    this.sparePartsList$.subscribe((data) => {
+      this.filteredRows = data;
     });
   }
 
@@ -213,5 +219,29 @@ export class InventoryListComponent implements OnInit {
     this.router.navigate(["spares/inventory/view"], {
       queryParams: { id: row.ID },
     });
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRows || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(
+      filteredData,
+      "SparePartsInventoryList"
+    );
   }
 }

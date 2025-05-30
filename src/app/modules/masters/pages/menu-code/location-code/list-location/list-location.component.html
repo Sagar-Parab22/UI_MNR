@@ -35,13 +35,15 @@
 
       <!-- Right Side: Export Button -->
       <div>
-        <button (click)="exportToExcel()" class="text-text-blue">
+        <button (click)="exportToExcel()" class="flex items-center gap-2">
           <nz-icon
             nzType="file-excel"
-            class="text-text-green w-[22px] h-[22px]"
+            class="text-btn-excel text-text-green"
             nzTheme="fill"
-          />
-          <span class="text-400">Export List to Excel</span>
+          ></nz-icon>
+          <span class="text-400 mb-0 text-text-blue text-center">
+            Export List to Excel
+          </span>
         </button>
       </div>
     </div>

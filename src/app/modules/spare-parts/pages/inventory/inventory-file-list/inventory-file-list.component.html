@@ -1,9 +1,7 @@
 <!-- Header -->
 <form [formGroup]="filterForm">
   <div class="w-full border border-border-grey p-4 bg-white">
-    <div
-      class="flex items-center justify-between border-b border-border-grey mb-4"
-    >
+    <div class="flex items-center justify-between border-b border-border-grey">
       <h2 class="text-700-title py-2">Spare Parts Inventory Files List</h2>
       <!-- <a
       routerLink="pending-approvals"
@@ -14,15 +12,16 @@
     </div>
 
     <!-- Filters -->
-    <div class="flex flex-wrap items-center gap-4 mb-4">
-      <input
-        type="search"
-        placeholder="Search"
-        formControlName="searchTerm"
-        class="textbox-150 text-400 mb-0"
-      />
+    <div class="flex justify-between flex-wrap items-center gap-4 py-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <input
+          type="search"
+          placeholder="Search"
+          formControlName="searchTerm"
+          class="textbox-180 text-400 mb-0"
+        />
 
-      <!-- <div class="flex items-center gap-2">
+        <!-- <div class="flex items-center gap-2">
       <select
         class="textbox-150 text-400 mb-0 text-text-grey"
         formControlName="status"
@@ -33,7 +32,7 @@
       </select>
     </div> -->
 
-      <!-- <div class="flex items-center gap-2">
+        <!-- <div class="flex items-center gap-2">
       <select
         class="textbox-150 text-400 mb-0 text-text-grey white-space-nowrap p-0"
         formControlName="approved"
@@ -43,6 +42,20 @@
         <option value="Active">Rejected</option>
       </select>
     </div> -->
+      </div>
+
+      <div>
+        <button (click)="exportToExcel()" class="flex items-center gap-2">
+          <nz-icon
+            nzType="file-excel"
+            class="text-btn-excel text-text-green"
+            nzTheme="fill"
+          ></nz-icon>
+          <span class="text-400 mb-0 text-text-blue text-center">
+            Export List to Excel
+          </span>
+        </button>
+      </div>
     </div>
 
     <!-- Top Controls -->

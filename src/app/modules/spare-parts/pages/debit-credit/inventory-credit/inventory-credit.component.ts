@@ -20,6 +20,7 @@ import { PaginationComponent } from "../../../../../shared/components/pagination
 import { SharedService } from "../../../../container/tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
+import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
 
 @Component({
   selector: "app-inventory-credit",
@@ -54,12 +55,14 @@ export class InventoryCreditComponent implements OnInit {
   // Sorting state
   sortColumn: string = "";
   sortDirection: "asc" | "desc" = "asc";
+  filteredRows: any[] = [];
 
   columns: TableColumnSort[] = LIST_CREDIT_COLUMNS;
   // MastersService = inject(MastersService)
   constructor(
     private sparesService: SparesService,
-    private sharedService: SharedDataService
+    private sharedService: SharedDataService,
+    private excelExportService: ExcelExportService
   ) {}
   // ngOnInit(): void {
   //   this.SparesService.getCredit1();
@@ -86,6 +89,13 @@ export class InventoryCreditComponent implements OnInit {
 
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
+    });
+
+    this.sparesService.getCreditList().subscribe((data: any[]) => {
+      this.rows = data;
+      this.originalRows = [...data];
+      this.filteredRows = [...data];
+      this.updatePagedRows();
     });
   }
 
@@ -203,5 +213,29 @@ export class InventoryCreditComponent implements OnInit {
 
   deleteRow(event: any): void {
     console.log(event);
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRows || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(
+      filteredData,
+      "InventoryCreditList"
+    );
   }
 }
