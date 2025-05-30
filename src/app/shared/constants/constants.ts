@@ -8,8 +8,6 @@ export const API_URLS = {
     FORGOT_PASSWORD: "/api/auth/forgot-password",
   },
 
-  
-
   APRV_PND_EST_WO: {
     CONDITION_CODE: "ConditionCode",
     QUALITY_CODE: "quality-codes",
@@ -76,6 +74,7 @@ export const API_URLS = {
     UPLOAD_IMAGE: "EstimateCreation/UploadImage",
     IMAGE_OF_DAMAGE_CONTAINER: "EstimateCreation/ImageOfDamageContainer",
     ESTIMATION_DONE_BY: "EstimateCreation/RepairStaff",
+    DEPOT_CONTAINER: "EstimateCreation/ViewPendingEstimationDetail",
   },
   EXCH_RATE: {
     EXCH_RATE: "ExchangeRate/exchange-rate",
@@ -241,8 +240,7 @@ export const API_URLS = {
     UPDATE_ESTIMATE: "ApprovePendingEstimateWO/UpdateStatus",
     DELETE_ESTIMATE: "ApprovePendingEstimateWO/DeleteEstimate",
     EmailApproval_DATA: "ApprovePendingEstimateWO/RepairSetDetails",
-    EmailApproval : "ApprovePendingEstimateWO/EmailApproval",
-
+    EmailApproval: "ApprovePendingEstimateWO/EmailApproval",
   },
 
   WORKJOBORDER: {
