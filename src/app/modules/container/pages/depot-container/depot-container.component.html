@@ -5,15 +5,14 @@
       class="flex items-center justify-between border-b border-border-grey mb-4"
     >
       <span class="text-700-title py-2">Depot Containers</span>
-    </div>
 
-    <!-- Right side: Button -->
-    <!-- <button
-      class="ml-auto btn-add whitespace-nowrap"
-      (click)="addNewContainer()"
-    >
-      + New Container
-    </button> -->
+      <button
+        class="ml-auto btn-add whitespace-nowrap"
+        (click)="addNewContainer()"
+      >
+        + New Container
+      </button>
+    </div>
 
     <!-- Search + Filter + Button -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
@@ -126,10 +125,9 @@
       <app-sortable-table
         [data$]="DepotContainerListData$"
         [columns]="columns"
+        [showActions]="false"
         (linkClick)="handleLinkClick($event)"
         [searchTerm]="searchForm.get('search')?.value"
-        [canEdit]="canEditRow"
-        (editRow)="editRow($event)"
       ></app-sortable-table>
     </div>
 

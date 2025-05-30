@@ -1,0 +1,76 @@
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="exchangeForm"
+>
+  <!-- Header -->
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <!-- Header with title and dropdown toggle -->
+    <h2 class="text-700-title">Exchange Code</h2>
+    <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
+      <nz-icon
+        [nzType]="showForm ? 'up-circle' : 'down-circle'"
+        nzTheme="outline"
+        class="up-down-circle"
+      />
+    </button>
+  </div>
+
+  <!-- Form content -->
+  <div *ngIf="showForm">
+    <!-- First Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="space-y-2">
+        <label class="block text-400">
+          ROX Valid From <span class="text-text-red">*</span>
+        </label>
+        <div class="relative">
+          <input type="datetime-local" class="textbox-180 text-400" />
+        </div>
+        <div
+          *ngIf="
+            exchangeForm.get('ROXValidFrom')?.invalid &&
+            exchangeForm.get('ROXValidFrom')?.touched
+          "
+          class="text-text-red text-400 mt-1"
+        >
+          Valid ROX start date and time are required
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-400">
+          ROX Valid Till <span class="text-text-red">*</span>
+        </label>
+        <div class="relative">
+          <input type="datetime-local" class="textbox-180 text-400" />
+        </div>
+        <div
+          *ngIf="
+            exchangeForm.get('ValidUntil')?.invalid &&
+            exchangeForm.get('ValidUntil')?.touched
+          "
+          class="text-text-red text-400 mt-1"
+        >
+          Valid ROX end date and time are required
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-400">
+          ROX Value <span class="text-text-red">*</span>
+        </label>
+        <div class="relative">
+          <input type="number" class="textbox-180 text-400" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-between gap-2">
+      <button type="button" class="btn-cancel">Reset</button>
+      <button type="button" class="btn-add">Add</button>
+    </div>
+  </div>
+</div>

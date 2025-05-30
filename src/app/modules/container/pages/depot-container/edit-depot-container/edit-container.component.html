@@ -9,9 +9,7 @@
 
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Heading -->
-  <h2 class="text-700-title py-2 border-b border-border-grey">
-    Edit Container
-  </h2>
+  <h2 class="text-700-title py-2 border-b border-border-grey">Add Container</h2>
 
   <!-- Loading indicator -->
   <!-- <div *ngIf="isLoading" class="text-center text-gray-500 py-4">
@@ -41,12 +39,16 @@
 
     <div>
       <label class="block text-400">Container Number</label>
-      <input
-        type="text"
-        maxlength="11"
+      <app-searchable-dropdown
+        [items]="depotContainerList"
+        [labelField]="'ContainerNo'"
+        [valueField]="'ContainerNo'"
+        [placeholder]="'Select Container No'"
+        (selectionChange)="fillContainerNo($event)"
         formControlName="ContainerNo"
-        class="textbox-180 text-400"
-      />
+        class="w-full"
+      >
+      </app-searchable-dropdown>
     </div>
 
     <div>
@@ -190,15 +192,15 @@
 
   <!-- Buttons -->
   <div class="flex justify-between gap-2 mt-4">
-    <!-- <button class="btn-cancel" (click)="goBack($event)">Back</button> -->
+    <button class="btn-cancel" (click)="reset()">Reset</button>
     <div class="flex gap-2">
-      <button class="btn-cancel" (click)="reset()">Reset</button>
+      <!-- <button class="btn-cancel" (click)="reset()">Reset</button> -->
       <button
         class="btn-add"
         (click)="onSubmit()"
         [disabled]="editForm.invalid || isSubmitting"
       >
-        Update
+        Add
       </button>
     </div>
   </div>
