@@ -1,24 +1,49 @@
-  <form [formGroup]="filterForm">
+<form [formGroup]="filterForm">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-2"
+    >
+      <div class="text-700-title py-2">GAS Tool List</div>
+    </div>
 
-<div class="w-full border border-border-grey p-4 bg-white">
-  <!-- Header -->
-  <div class="flex items-center justify-between border-b border-border-grey mb-2">
-    <div class="text-700-title py-2">GAS Tool List</div>
-  </div>
-
-  <!-- Filter Section (Reactive Form) -->
-    <div class="flex flex-wrap items-center gap-4 mb-2">
+    <!-- Filter Section (Reactive Form) -->
+    <div class="flex justify-between flex-wrap items-center gap-4 mb-2">
       <!-- Search Input -->
-      <input formControlName="search" type="search" placeholder="Search" class="textbox-180 w-[200px] text-400 mb-0" />
+      <div class="flex flex-wrap items-center gap-4">
+        <input
+          formControlName="search"
+          type="search"
+          placeholder="Search"
+          class="textbox-180 text-400 mb-0"
+        />
 
-      <!-- Status Dropdown -->
-      <div class="flex items-center gap-2">
-        <label class="text-400 mb-0">Status</label>
-        <select class="textbox-150 text-400 mb-0" formControlName="status" (change)="onStatusChange($event)">
-          <option>All</option>
-          <option>Active</option>
-          <option>InActive</option>
-        </select>
+        <!-- Status Dropdown -->
+        <div class="flex items-center gap-2">
+          <label class="text-400 mb-0">Status</label>
+          <select
+            class="textbox-150 text-400 mb-0"
+            formControlName="status"
+            (change)="onStatusChange($event)"
+          >
+            <option>All</option>
+            <option>Active</option>
+            <option>InActive</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button (click)="exportToExcel()" class="flex items-center gap-2">
+          <nz-icon
+            nzType="file-excel"
+            class="text-btn-excel text-text-green"
+            nzTheme="fill"
+          ></nz-icon>
+          <span class="text-400 mb-0 text-text-blue text-center">
+            Export List to Excel
+          </span>
+        </button>
       </div>
 
       <!-- Currency Dropdown -->
@@ -39,11 +64,11 @@
         </select>
       </div> -->
     </div>
-  <!-- Table Controls -->
+    <!-- Table Controls -->
 
-  <!-- Table -->
-  <div class="overflow-x-auto">
-    <!-- <table class="min-w-full text-400 border border-border-grey">
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <!-- <table class="min-w-full text-400 border border-border-grey">
       <thead class="bg-bg-grey">
         <tr>
           <th class="border-r border-white px-2 py-2" (click)="sortBy('description')">Description
@@ -95,21 +120,54 @@
         </tr>
       </tbody>
     </table> -->
-    <div *ngIf="successMessage" class="add relative flex items-center justify-between">
-      <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
-      <button (click)="successMessage = null" class="ml-4 font-bold text-lg leading-none">✖</button>
-    </div>
-    <div *ngIf="pendingDeleteRow" class="delete relative flex items-center justify-between">
-      <span>Do you want to delete <strong>{{ pendingDeleteRow?.currencyCode }}</strong> Currency Code?</span>
-      <div class="flex gap-2">
-        <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">Yes, Delete</button>
-        <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">No, Cancel</button>
+      <div
+        *ngIf="successMessage"
+        class="add relative flex items-center justify-between"
+      >
+        <span
+          >{{ successMessage }} <a class="underline cursor-pointer"></a
+        ></span>
+        <button
+          (click)="successMessage = null"
+          class="ml-4 font-bold text-lg leading-none"
+        >
+          ✖
+        </button>
       </div>
+      <div
+        *ngIf="pendingDeleteRow"
+        class="delete relative flex items-center justify-between"
+      >
+        <span
+          >Do you want to delete
+          <strong>{{ pendingDeleteRow?.currencyCode }}</strong> Currency
+          Code?</span
+        >
+        <div class="flex gap-2">
+          <button
+            class="ml-4 bg-bg-grey px-3 py-1 rounded"
+            (click)="confirmDelete()"
+          >
+            Yes, Delete
+          </button>
+          <button
+            class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+            (click)="cancelDelete()"
+          >
+            No, Cancel
+          </button>
+        </div>
+      </div>
+      <app-sortable-table
+        [data$]="gasToolsData$"
+        [columns]="columns"
+        [canEdit]="rowActions.showEdit"
+        [canDelete]="rowActions.showDelete"
+        (editRow)="editRow($event)"
+        (deleteRow)="deleteRow($event)"
+        (linkClick)="handleLinkClick($event)"
+        [searchTerm]="filterForm.get('search')?.value"
+      ></app-sortable-table>
     </div>
-    <app-sortable-table [data$]="gasToolsData$" [columns]="columns" [canEdit]="rowActions.showEdit"
-      [canDelete]="rowActions.showDelete" (editRow)="editRow($event)" (deleteRow)="deleteRow($event)"
-      (linkClick)="handleLinkClick($event)" [searchTerm]="filterForm.get('search')?.value"></app-sortable-table>
-
   </div>
-</div>
-  </form>
+</form>

@@ -1,5 +1,5 @@
-import { CommonModule, Location } from '@angular/common';
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { CommonModule, Location } from "@angular/common";
+import { Component, ElementRef, inject, ViewChild } from "@angular/core";
 import {
   AbstractControl,
   FormBuilder,
@@ -7,11 +7,11 @@ import {
   ReactiveFormsModule,
   ValidationErrors,
   Validators,
-} from '@angular/forms';
-import { MastersService } from '../../../services/masters.service';
-import { finalize } from 'rxjs/operators';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
-import { Router } from '@angular/router';
+} from "@angular/forms";
+import { MastersService } from "../../../services/masters.service";
+import { finalize } from "rxjs/operators";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { Router } from "@angular/router";
 
 interface ContractCode {
   contractCode: string;
@@ -31,17 +31,17 @@ interface PartsContract {
 }
 
 @Component({
-  selector: 'app-parts-contract',
+  selector: "app-parts-contract",
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './parts-contract.component.html',
-  styleUrl: './parts-contract.component.css',
+  templateUrl: "./parts-contract.component.html",
+  styleUrl: "./parts-contract.component.css",
 })
 export class PartsContractComponent {
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
 
   partForm: FormGroup;
-  selectedFileName: string = '';
+  selectedFileName: string = "";
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
   isSubmitting: boolean = false;
@@ -51,7 +51,6 @@ export class PartsContractComponent {
   PartsContractData: any[] = [];
   sharedService = inject(SharedDataService);
   ContractCodeId: number = 0;
-
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
@@ -67,27 +66,28 @@ export class PartsContractComponent {
   private initForm(): void {
     this.partForm = this.fb.group(
       {
-        ContractCodeId: ['', this.ContractCodeId],
-        ContractCode: ['', Validators.required],
-        ContractName: [{value: '', disabled: true}],
-        OperatorName: [{value: '', disabled: true}],
-        ValidFrom: ['', Validators.required],
-        ValidUntil: ['', Validators.required],
-        SiteID: ['4'],
-        OperatorId: [''],
-        CrtByTokenID: [Number('1234')],
-        files: ['']
+        ContractCodeId: ["", this.ContractCodeId],
+        ContractCode: ["", Validators.required],
+        ContractName: [{ value: "", disabled: true }],
+        OperatorName: [{ value: "", disabled: true }],
+        ValidFrom: ["", Validators.required],
+        ValidUntil: ["", Validators.required],
+        SiteID: ["4"],
+        OperatorId: [""],
+        CrtByTokenID: [Number("1234")],
+        files: [""],
       },
       {
         validators: this.dateTimeRangeValidator,
       }
     );
-
   }
 
-  private dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = control.get('ValidFrom')?.value;
-    const endDate = control.get('ValidUntil')?.value;
+  private dateTimeRangeValidator(
+    control: AbstractControl
+  ): ValidationErrors | null {
+    const startDate = control.get("ValidFrom")?.value;
+    const endDate = control.get("ValidUntil")?.value;
 
     if (!startDate || !endDate) return null;
 
@@ -127,17 +127,15 @@ export class PartsContractComponent {
   }
 
   private resetFileInput(): void {
-    this.selectedFileName = '';
+    this.selectedFileName = "";
     this.isFileSelected = false;
     this.fileUploaded = null;
-    this.partForm.patchValue({ files: '' });
+    this.partForm.patchValue({ files: "" });
     if (this.fileInput?.nativeElement) {
-      this.fileInput.nativeElement.value = '';
+      this.fileInput.nativeElement.value = "";
     }
   }
 
-
-  
   getContractCodeList(): void {
     this.masterService.getContractCodeListById().subscribe((response) => {
       console.log(response);
@@ -146,81 +144,86 @@ export class PartsContractComponent {
   }
 
   getContractData(event: Event): void {
-    const selectedValue = +(event.target as HTMLSelectElement).value; 
-    this.partForm.patchValue({ 
-      ContractCodeId: selectedValue 
+    const selectedValue = +(event.target as HTMLSelectElement).value;
+    this.partForm.patchValue({
+      ContractCodeId: selectedValue,
     });
-    this.masterService.getContractCodeList(selectedValue).subscribe((response) => {
-      console.log(response);
-      this.PartsContractData = response;
-      this.partForm.patchValue(
-        { ContractName: this.PartsContractData[0].ContractName,
+    this.masterService
+      .getContractCodeList(selectedValue)
+      .subscribe((response) => {
+        console.log(response);
+        this.PartsContractData = response;
+        this.partForm.patchValue({
+          ContractName: this.PartsContractData[0].ContractName,
           OperatorName: this.PartsContractData[0].OperatorName,
         });
-    });
+      });
   }
 
   onSubmit(): void {
     if (this.partForm.valid) {
-      // Get the raw value including disabled controls
+      this.isSubmitting = true;
       const formValue = this.partForm.getRawValue();
-      
-      // Update with the latest data
+      debugger;
       const updatedValue = {
         ...formValue,
         OperatorId: this.PartsContractData[0].OperatorId,
         ContractCode: this.PartsContractData[0].ContractCode,
         ContractName: this.PartsContractData[0].ContractName,
         OperatorName: this.PartsContractData[0].OperatorName,
+        files: this.selectedFileName,
       };
 
       if (!this.fileUploaded) {
-        console.error('No file uploaded');
+        console.error("No file uploaded");
         return;
       }
 
-      this.masterService.addPartsContract(updatedValue, this.fileUploaded).subscribe({
-        next: (res :any) => {
-          console.log(res);
-          this.location.back();
+      this.masterService
+        .addPartsContract(updatedValue, this.fileUploaded)
+        .subscribe({
+          next: (res: any) => {
+            console.log(res);
+            this.location.back();
 
-          if (res?.messages && res.messages.length > 0) {
-            const message = res.messages[0];
-            if (message.description) {
-              this.sharedService.setSuccessMessage(message.description);
+            if (res?.messages && res.messages.length > 0) {
+              const message = res.messages[0];
+              if (message.description) {
+                this.sharedService.setSuccessMessage(message.description);
+              }
+            } else {
+              // Fallback message if no messages array returned
+              this.sharedService.setSuccessMessage(
+                "Part Contract Uploaded successfully."
+              );
             }
-          } else {
-            // Fallback message if no messages array returned
-            this.sharedService.setSuccessMessage('Part Contract Uploaded successfully.');
-          }
-    
-          this.sharedService.triggerRefresh();
-          this.router.navigate(['masters/contract']);
-        },
-        error: (err:any) => {
-          console.log(err);
-        },
-      });
-      console.log('Form Submitted:', this.partForm.value);
+
+            this.sharedService.triggerRefresh();
+            this.router.navigate(["masters/contract"]);
+          },
+          error: (err: any) => {
+            console.log(err);
+          },
+        });
+      console.log("Form Submitted:", this.partForm.value);
     } else {
-      console.log('Form is invalid');
+      console.log("Form is invalid");
     }
-  } 
-  
+  }
 
   onReset(): void {
     this.partForm.reset({
-      OperatorId: '1',
-      ContractCodeId: '1',
-      SiteID: '4',
-      CrtByTokenID: 1234
+      OperatorId: "1",
+      ContractCodeId: "1",
+      SiteID: "4",
+      CrtByTokenID: 1234,
     });
     this.resetFileInput();
     this.errorMessage = null;
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {
-    Object.values(formGroup.controls).forEach(control => {
+    Object.values(formGroup.controls).forEach((control) => {
       control.markAsTouched();
       if (control instanceof FormGroup) {
         this.markFormGroupTouched(control);

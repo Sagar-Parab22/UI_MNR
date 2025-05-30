@@ -41,7 +41,7 @@
       >
         <ng-container *ngFor="let col of columns">
           <td
-            class="px-2 py-2"
+            class="px-2 py-2 text-left"
             [ngClass]="
               col?.field === 'IsActive'
                 ? row[col.field] === true
@@ -50,7 +50,7 @@
                   ? 'text-text-red'
                   : ''
                 : col?.isLink
-                ? 'text-text-blue text-left cursor-pointer'
+                ? 'text-text-blue cursor-pointer'
                 : ''
             "
           >

@@ -9,6 +9,7 @@ import { SharedDataService } from "../../../../shared/service/shared-data.servic
 import { RecordsPerPageComponent } from "../../../../shared/components/records-per-page/records-per-page.component";
 import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { ExcelExportService } from "../../../../shared/components/export-excel/export-excel.service";
 
 @LogClass()
 @Component({
@@ -41,10 +42,25 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   searchForm: FormGroup;
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
+  filteredRows: any[] = [];
 
-  constructor(public inject: Injector, private router: Router) {
+  constructor(
+    public inject: Injector,
+    private router: Router,
+    private excelExportService: ExcelExportService
+  ) {
     super(inject);
   }
+
+  columns = [
+    { field: "Code", label: "Operator" },
+    { field: "MFgCode", label: "MFG Code" },
+    { field: "PartNo", label: "Part code" },
+    { field: "PartDescription", label: "Part Description" },
+    { field: "StockPartCode", label: "Stock Part Code" },
+    { field: "ClosingQuantity", label: "Closing Stock" },
+  ];
+
   ngOnInit(): void {
     this.loadInventoryMappings();
 
@@ -67,6 +83,15 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
 
     this.searchForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
+    });
+
+    this.sparesService.getInventoryMappingList().subscribe({
+      next: (data) => {
+        this.tableData = data;
+        this.originalRows = [...data];
+        this.filteredRows = [...data];
+        this.updatePagedRows();
+      },
     });
   }
 
@@ -187,4 +212,46 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   }
 
   deleteRow(index: Number) {}
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const exportData: any[] = [];
+
+    (this.filteredRows || []).forEach((parent) => {
+      // Parent row
+      const parentRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        parentRow[columnLabels[key]] = parent[key];
+      });
+      exportData.push(parentRow);
+
+      // Child rows (if any)
+      const children = this.childMappings[parent.StockPartCode];
+      if (children && children.length) {
+        children.forEach((child) => {
+          exportData.push({
+            [columnLabels["Code"]]: "→ " + child.MfgCode,
+            [columnLabels["MFgCode"]]: child.RepairMode,
+            [columnLabels["PartNo"]]: child.RepairCode,
+            [columnLabels["PartDescription"]]: child.Description,
+            [columnLabels["StockPartCode"]]: "",
+            [columnLabels["ClosingQuantity"]]: "",
+          });
+        });
+      }
+    });
+
+    this.excelExportService.exportAsExcelFile(
+      exportData,
+      "InventoryMappingList"
+    );
+  }
 }

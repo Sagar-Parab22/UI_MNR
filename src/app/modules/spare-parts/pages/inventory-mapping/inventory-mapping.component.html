@@ -1,8 +1,6 @@
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div
-    class="flex justify-between items-center border-b border-border-grey mb-4"
-  >
+  <div class="flex justify-between items-center border-b border-border-grey">
     <h2 class="text-700-title py-2">Inventory Mapping List</h2>
     <div class="flex gap-2">
       <button class="h-6 btn-add px-3 py-1" (click)="newMapping()">+New</button>
@@ -23,15 +21,29 @@
 
   <!-- Top Control -->
 
-  <div class="flex flex-wrap items-center gap-4 mb-4">
+  <div class="flex items-center justify-between py-2">
     <form [formGroup]="searchForm">
-      <input
-        type="search"
-        placeholder="Search"
-        formControlName="search"
-        class="textbox-150 text-400 mb-0"
-      />
+      <div class="flex flex-wrap items-center gap-4">
+        <input
+          type="search"
+          placeholder="Search"
+          formControlName="search"
+          class="textbox-150 text-400 mb-0"
+        />
+      </div>
     </form>
+    <div>
+      <button (click)="exportToExcel()" class="flex items-center gap-2">
+        <nz-icon
+          nzType="file-excel"
+          class="text-btn-excel text-text-green"
+          nzTheme="fill"
+        ></nz-icon>
+        <span class="text-400 mb-0 text-text-blue text-center">
+          Export List to Excel
+        </span>
+      </button>
+    </div>
 
     <!-- <div class="flex items-center gap-2">
       <label class="text-400 mb-0">Status</label>
@@ -107,7 +119,7 @@
       </thead>
       <tbody>
         <ng-container *ngFor="let row of pagedRows; let i = index">
-          <tr class="border border-border-grey text-center even:bg-table-row">
+          <tr class="border border-border-grey text-left even:bg-table-row">
             <td class="px-2 py-2 cursor-pointer" (click)="toggleRow(i)">
               <div class="flex items-center justify-center">
                 <span class="text-text-blue">

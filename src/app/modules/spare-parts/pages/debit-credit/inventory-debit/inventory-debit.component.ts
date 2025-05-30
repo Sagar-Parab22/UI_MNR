@@ -14,6 +14,9 @@ import { Debit } from "../../../models/debit/debit.interface";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
 import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
+import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
+import { LIST_DEBIT_COLUMNS } from "../../../table-configs/debit.columns";
+import { TableColumnSort } from "../../../models/table-col-sort";
 
 @Component({
   selector: "app-inventory-debit",
@@ -40,14 +43,17 @@ export class InventoryDebitComponent implements OnInit {
   filterForm: FormGroup;
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
+  filteredRows: any[] = [];
 
   sortColumn: string = "";
   sortDirection: "asc" | "desc" = "asc";
+  columns: TableColumnSort[] = LIST_DEBIT_COLUMNS;
 
   SparesService = inject(SparesService);
   constructor(
     private sparesService: SparesService,
-    private sharedService: SharedDataService
+    private sharedService: SharedDataService,
+    private excelExportService: ExcelExportService
   ) {}
 
   ngOnInit(): void {
@@ -69,6 +75,13 @@ export class InventoryDebitComponent implements OnInit {
 
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
+    });
+
+    this.sparesService.getDebitList().subscribe((data: any[]) => {
+      this.rows = data;
+      this.originalRows = [...data];
+      this.filteredRows = [...data];
+      this.updatePagedRows();
     });
   }
 
@@ -102,8 +115,8 @@ export class InventoryDebitComponent implements OnInit {
 
   // Get sort indicator
   getSortIndicator(column: string): string {
-    if (this.sortColumn !== column) return "↕";
-    return this.sortDirection === "asc" ? "↑" : "↓";
+    if (this.sortColumn !== column) return "▼";
+    return this.sortDirection === "asc" ? "▼" : "▲";
   }
 
   applyFilter(searchTerm: string): void {
@@ -176,5 +189,29 @@ export class InventoryDebitComponent implements OnInit {
 
   cancelEdit(): void {
     this.editingIndex = null;
+  }
+
+  exportToExcel(): void {
+    const visibleColumnKeys = this.columns.map((col) => col.field);
+    const columnLabels = this.columns.reduce(
+      (acc: Record<string, string>, col) => {
+        acc[col.field] = col.label;
+        return acc;
+      },
+      {}
+    );
+
+    const filteredData = (this.filteredRows || []).map((row: any) => {
+      const filteredRow: any = {};
+      visibleColumnKeys.forEach((key) => {
+        filteredRow[columnLabels[key]] = row[key];
+      });
+      return filteredRow;
+    });
+
+    this.excelExportService.exportAsExcelFile(
+      filteredData,
+      "InventoryDebitList"
+    );
   }
 }
