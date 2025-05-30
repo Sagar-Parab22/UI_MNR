@@ -28,15 +28,15 @@ export class ViewDepotContainerComponent {
       this.depotContainerId = params["id"];
     });
 
-    // this.containerService.getContainerById(this.depotContainerId).subscribe(
-    //   (data: any) => {
-    //     this.depotContainer = data[0];
-    //     console.log(this.depotContainer);
-    //   },
-    //   (error: any) => {
-    //     console.error("Error fetching component data:", error);
-    //   }
-    // );
+    this.containerService.getContainerById(this.depotContainerId).subscribe(
+      (data: any) => {
+        this.depotContainer = data[0];
+        console.log(this.depotContainer);
+      },
+      (error: any) => {
+        console.error("Error fetching component data:", error);
+      }
+    );
   }
 
   editDepotContainer() {

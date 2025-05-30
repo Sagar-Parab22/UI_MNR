@@ -42,6 +42,14 @@ export class ContainerService {
     return this.http.get<any[]>(`${this.apiUrl}`, { params });
   }
 
+  getContainerDetailsByNumber(containerNo: string): Observable<any> {
+    const params = new HttpParams()
+      .set("ContainerNo", containerNo)
+      .set("GeoId", "50")
+      .set("Row", "0");
+    return this.http.get(`${this.apiUrl}`, { params });
+  }
+
   // getContainerById(ContainerNo: any): Observable<any> {
   //   debugger;
   //   return this.http.get<any>(`${this.apiUrl}`, {
@@ -51,16 +59,16 @@ export class ContainerService {
   //   });
   // }
 
-  // getDepotContainers(): Observable<any[]> {
-  //   const headers = new HttpHeaders({
-  //     SiteID: "4",
-  //     EstimateID: "0",
-  //     IsStandAlone: "true",
-  //   });
-  //   return this.baseApiService.getHeaders(API_URLS.EST_CREATE.DEPOT_CONTAINER, {
-  //     headers,
-  //   });
-  // }
+  getDepotContainers(): Observable<any[]> {
+    const headers = new HttpHeaders({
+      SiteID: "4",
+      EstimateID: "0",
+      IsStandAlone: "true",
+    });
+    return this.baseApiService.getHeaders(API_URLS.EST_CREATE.DEPOT_CONTAINER, {
+      headers,
+    });
+  }
 
   // getDepotContainer(): Observable<any[]> {
   //   const headers = new HttpHeaders({
@@ -73,16 +81,16 @@ export class ContainerService {
   //   });
   // }
 
-  // getContainerById(EstimateID: any): Observable<any> {
-  //   const headers = new HttpHeaders({
-  //     SiteID: "4",
-  //     EstimateID: EstimateID,
-  //     IsStandAlone: "true",
-  //   });
-  //   return this.baseApiService.getHeaders(API_URLS.EST_CREATE.DEPOT_CONTAINER, {
-  //     headers,
-  //   });
-  // }
+  getContainerById(EstimateID: any): Observable<any> {
+    const headers = new HttpHeaders({
+      SiteID: "4",
+      EstimateID: EstimateID,
+      IsStandAlone: "true",
+    });
+    return this.baseApiService.getHeaders(API_URLS.EST_CREATE.DEPOT_CONTAINER, {
+      headers,
+    });
+  }
 
   getIsoSizeType(): Observable<any[]> {
     const headers = new HttpHeaders({

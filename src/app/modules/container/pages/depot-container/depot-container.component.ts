@@ -63,25 +63,24 @@ export class DepotContainerComponent {
       }
     });
 
-    // Subscribe to refresh trigger
-    // this.sharedService.refresh$.subscribe(() => {
-    //   this.DepotContainerListData$ = this.containerService.getDepotContainers();
-    // });
+    this.sharedService.refresh$.subscribe(() => {
+      this.DepotContainerListData$ = this.containerService.getDepotContainers();
+    });
   }
 
   fetchEstimationList(): void {
     this.loading = true;
 
-    // this.containerService.getDepotContainers().subscribe({
-    //   next: (data) => {
-    //     this.DepotContainerListData$ = of(data);
-    //     this.loading = false;
-    //   },
-    //   error: (err) => {
-    //     console.error("Error fetching containers:", err);
-    //     this.loading = false;
-    //   },
-    // });
+    this.containerService.getDepotContainers().subscribe({
+      next: (data) => {
+        this.DepotContainerListData$ = of(data);
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error("Error fetching containers:", err);
+        this.loading = false;
+      },
+    });
   }
   addNewContainer() {
     this.router.navigate(["container/depot/add"]);
