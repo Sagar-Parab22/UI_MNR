@@ -43,8 +43,8 @@
               type="number"
               [(ngModel)]="vendorForm.StockInQuantity"
               name="stockInQuantity"
-              class="bg-bg-grey textbox-180"
-              readonly
+              class="textbox-180"
+              
             />
           </div>
           <div>
@@ -78,7 +78,7 @@
           <!-- Add Vendor Button -->
           <div>
             <div class="flex gap-4 flex-wrap">
-              <button type="button" class="btn-cancel textbox-150" (click)="saveVendors()">
+              <button type="button" class="btn-cancel textbox-150" (click)="newInventory()">
                 {{ isEditMode ? 'Update' : 'Add' }} Vendor
               </button>
               <button type="button" class="btn-cancel textbox-150 mb-4" (click)="resetForm()">

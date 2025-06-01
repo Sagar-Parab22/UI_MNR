@@ -92,9 +92,9 @@
             >Minimum Quantity <span class="text-text-red">*</span></label
           >
           <input
-            type="text"
+            type="number"
             formControlName="MaxQuantity"
-            class="textbox-180"
+            class="textbox-180" (change)="InventoryDataGet()"
           />
         </div>
         <div class="w-1/4 px-2">
@@ -127,6 +127,7 @@
         <app-add-vendor
           (vendorAdded)="onVendorAdded($event)"
           (vendorsUpdated)="onVendorsUpdated($event)"
+          [InventoryData]="InventoryDatas"
         ></app-add-vendor>
       </div>
 

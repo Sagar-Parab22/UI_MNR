@@ -1,4 +1,3 @@
- 
 import { inject, Injectable } from '@angular/core';
 import { BaseApiService } from '../../../shared/service/base-api.service';
 import { Debit, DebitResponse } from '../models/debit/debit.interface';
@@ -272,22 +271,46 @@ export class SparesService {
   }
  
   /////////////// vendor ///////////////
+
+  getVendorsList(id:any){
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      headersObj['stockInventoryId'] = id;
+    }
+    return this.baseApiService.getWithHeaders<any[]>(API_URLS.SPAREPARTS_INVENTORY.GETVENDORLIST, headersObj)
+  }
+
+  addVendor(vendor: CombinedData): Observable<CombinedData> {
+    return this.baseApiService.post<CombinedData, CombinedData>(
+      API_URLS.SPAREPARTS_INVENTORY.ADDEDITVENDORS,
+      vendor
+    );
+  }
+
+  addParts(parts: InventoryData): Observable<InventoryData> {
+    return this.baseApiService.post<InventoryData, InventoryData>(
+      API_URLS.SPAREPARTS_INVENTORY.ADDEDITPARTS,
+      parts
+    );
+  }
+
  
   getVendors(): Observable<VendorFormItem[]> {
     return of(JSON.parse(localStorage.getItem(this.storageKey) || '[]'));
   }
  
-  addVendor(vendor: VendorFormItem): Observable<VendorFormItem> {
-    const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
-    vendor.id = vendors.length > 0 ? vendors[vendors.length - 1].id + 1 : 1;
-    vendors.push(vendor);
-    localStorage.setItem(this.storageKey, JSON.stringify(vendors));
-    return of(vendor);
-  }
+  // addVendor(vendor: VendorFormItem): Observable<VendorFormItem> {
+  //   const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+  //   vendor.ID = vendors.length > 0 ? vendors[vendors.length - 1].id + 1 : 1;
+  //   vendors.push(vendor);
+  //   localStorage.setItem(this.storageKey, JSON.stringify(vendors));
+  //   return of(vendor);
+
+  // }
  
   updateVendor(updatedVendor: VendorFormItem): Observable<VendorFormItem> {
     const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
-    const index = vendors.findIndex((vendor: VendorFormItem) => vendor.id === updatedVendor.id);
+    const index = vendors.findIndex((vendor: VendorFormItem) => vendor.ID === updatedVendor.ID);
     if (index !== -1) {
       vendors[index] = updatedVendor;
       localStorage.setItem(this.storageKey, JSON.stringify(vendors));
@@ -297,7 +320,7 @@ export class SparesService {
  
   deleteVendor(id: number): Observable<void> {
     const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]')
-      .filter((vendor: VendorFormItem) => vendor.id !== id);
+      .filter((vendor: VendorFormItem) => vendor.ID !== id);
     localStorage.setItem(this.storageKey, JSON.stringify(vendors));
     return of(void 0);
   }

@@ -3,9 +3,9 @@ import { Component, EventEmitter, inject, OnInit, Output, Input, OnChanges, Simp
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { VendorFormItem } from '../../models/vendor/vendor.interface';
 import { SparesService } from '../../services/spares.service';
-import { VendorData } from '../../models/inventoryData/inventory.interface';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { MastersService } from '../../../masters/services/masters.service';
 
 @Component({
   selector: 'app-vendor-list',
@@ -24,47 +24,31 @@ export class VendorListComponent implements OnInit, OnChanges {
 
   readonly sparesService = inject(SparesService);
   partNo: string | null = null;
-  partDetails: any;
   inventoryID: number = 0;
-  showVendors: boolean = false;
-  constructor(private route: ActivatedRoute) {}
+  currencyList: any[] = [];
+  vendorList: any;
+
+  constructor(private route: ActivatedRoute, 
+    private masterService: MastersService,
+
+  ) {
+    this.loadCurrencies();
+  }
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       const id = params['id'];
       this.inventoryID = id ? +id : 0;
-      
-      // Check if inventoryID is valid number
-      if (!isNaN(this.inventoryID)) {
-        if (this.inventoryID === 0) {
-          this.showVendors = true;
-        } else {
-          this.showVendors = false;
-          this.fetchPartDetails();
-        }
-      } else {
-        this.inventoryID = 0;
-        this.showVendors = true;
-      }
     });
 
     this.vendorForms = this.vendorForms.map((vendor, index) => ({
       ...vendor,
-      id: vendor.id || index + 1
+      id: vendor.ID || index + 1
     }));
+
+    this.getVendorList();
   }
 
-  fetchPartDetails(): void {
-    this.sparesService.getPartById(this.inventoryID).subscribe({
-      next: (data: any[]) => {
-        this.partDetails = data;
-        console.log('Fetched part details:', this.partDetails);
-      },
-      error: (err) => {
-        console.error('Error fetching part details:', err);
-      }
-    });
-  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['vendorForms']) {
@@ -72,10 +56,22 @@ export class VendorListComponent implements OnInit, OnChanges {
       if (this.vendorForms) {
         this.vendorForms = this.vendorForms.map((vendor, index) => ({
           ...vendor,
-          id: vendor.id || index + 1
+          id: vendor.ID || index + 1
         }));
       }
     }
+  }
+
+  getVendorList(){
+    this.sparesService.getVendorsList(this.inventoryID).subscribe({
+      next: (data: any[]) => {
+        this.vendorList = data;
+        console.log('Fetched part details:');
+      },
+      error: (err) => {
+        console.error('Error fetching part details:', err);
+      }
+    });
   }
 
   // Method to handle edit request and emit to parent
@@ -89,7 +85,7 @@ export class VendorListComponent implements OnInit, OnChanges {
       this.sparesService.deleteVendor(id).subscribe({
         next: () => {
           // Update local array and emit to parent
-          const updatedVendors = this.vendorForms.filter(v => v.id !== id);
+          const updatedVendors = this.vendorForms.filter(v => v.ID !== id);
           this.vendorForms = [...updatedVendors];
           this.vendorsUpdated.emit(this.vendorForms);
         },
@@ -100,6 +96,19 @@ export class VendorListComponent implements OnInit, OnChanges {
     }
   }
 
+  loadCurrencies(): void {
+    this.masterService.viewCurrency().subscribe({
+      next: (response: any) => {
+        this.currencyList = response;
+      },
+      error: (error: any) => {
+        console.error('Error loading currencies:', error);
+      }
+    });
+  }
 
-
+  getCurrencyName(currencyId: number): string {
+    const currency = this.currencyList.find(c => c.ID === currencyId);
+    return currency ? currency.Name : '';
+  }
 }
