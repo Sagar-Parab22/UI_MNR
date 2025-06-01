@@ -2,11 +2,13 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SparesService } from '../../../services/spares.service';
 import { CommonModule } from '@angular/common';
+import { VendorListComponent } from '../../vendor-list/vendor-list.component';
+import { VendorFormItem } from '../../../models/vendor/vendor.interface';
 
 @Component({
   selector: 'app-inventory-view',
   standalone: true,
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, VendorListComponent],
   templateUrl: './inventory-view.component.html',
   styleUrl: './inventory-view.component.css',
 })
@@ -16,6 +18,7 @@ export class InventoryViewComponent {
   SparesService = inject(SparesService);
   partDetails: any;
   inventoryID: number;
+  vendorForms: VendorFormItem[] = [];
 
 
   constructor(private route: ActivatedRoute, private router:Router) {}
@@ -54,5 +57,14 @@ export class InventoryViewComponent {
 
   onReset(){
     this.router.navigate(['/spares/inventory']);
+  }
+
+  onVendorsUpdated(vendors: VendorFormItem[]): void {
+    this.vendorForms = vendors;
+  }
+
+  editVendor(vendor: VendorFormItem): void {
+    // Handle vendor edit
+    console.log('Edit vendor:', vendor);
   }
 }

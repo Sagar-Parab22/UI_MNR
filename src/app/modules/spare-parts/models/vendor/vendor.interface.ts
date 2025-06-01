@@ -1,15 +1,33 @@
 export interface VendorFormItem {
-  id: number;
+  ID: number;
+  CurrencyID: number;
+  OpeningQuantity: number;
+  StockInQuantity: number;
+  Price: number;
   Vendor: string;
   ManufacturerName: string;
   ManufacturerPartNo: string;
-  OpeningQuantity: string;
-  StockInQuantity: string;
-  Price: string;
-  CurrencyID: number;
-  CurrencyCode: string;
-  MaxQuantity: string;
+  MaxQuantity: number;
   CedexCode: string;
-  Currency: string;
+  PartDescription: string;
+  PartNo: string;
+  AvailableQuantity: number;
+  ClosingQuantity: number;
+}
 
+export interface SparePartPayload {
+  ID: number;
+  PartNo: string;
+  PartDescription: string;
+  CedexCode: string;
+  GasType?: string;
+  IsConsumable: boolean;
+  IsRefrigerant: boolean;
+  SiteID: number;
+  OpeningQuantity: number;
+  MaxQuantity: number;
+  Currency: number;
+  BuyingPrice: number;
+  mnrtSparePartStockInventories: VendorFormItem[];
+  DeleteID: number[];
 }
