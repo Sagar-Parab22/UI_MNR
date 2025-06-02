@@ -214,7 +214,9 @@ export class MastersService {
       SiteID: this.SiteID,
       UserID: this.UserID,
     });
-    return this.baseApiService.post(API_URLS.LOC_CODE.LOCATION, locationBody);
+    return this.baseApiService.posts(API_URLS.LOC_CODE.LOCATION, locationBody, {
+      headers,
+    });
   }
 
   getMapList() {

@@ -83,7 +83,11 @@
     </div> -->
     <div
       *ngIf="successMessage"
-      class="add relative flex items-center justify-between"
+      [ngClass]="{
+        add: messageType === 'success',
+        delete: messageType === 'error'
+      }"
+      class="relative flex items-center justify-between"
     >
       <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
       <button

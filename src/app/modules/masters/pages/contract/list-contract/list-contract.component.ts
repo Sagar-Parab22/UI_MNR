@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
 import {
   AbstractControl,
   FormBuilder,
@@ -7,36 +7,37 @@ import {
   ReactiveFormsModule,
   ValidationErrors,
   Validators,
-} from '@angular/forms';
-import { Router } from '@angular/router';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { Observable } from 'rxjs';
-import { SortableTableComponent } from '../../../../../shared/components/sortable-table/sortable-table.component';
-import { TableColumnSort } from '../../../models/table-col-sort';
-import { MastersService } from '../../../services/masters.service';
-import { LIST_CONTRACT_COLUMNS } from '../../../table-configs/list-contract.columns';
-import { SharedDataService } from '../../../../../shared/service/shared-data.service';
+} from "@angular/forms";
+import { Router } from "@angular/router";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { Observable, of } from "rxjs";
+import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { TableColumnSort } from "../../../models/table-col-sort";
+import { MastersService } from "../../../services/masters.service";
+import { LIST_CONTRACT_COLUMNS } from "../../../table-configs/list-contract.columns";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 
 @Component({
-  selector: 'app-list-contract',
+  selector: "app-list-contract",
   standalone: true,
   imports: [
     NzIconModule,
     CommonModule,
     ReactiveFormsModule,
-    SortableTableComponent
-],
-  templateUrl: './list-contract.component.html',
-  styleUrl: './list-contract.component.css',
+    SortableTableComponent,
+  ],
+  templateUrl: "./list-contract.component.html",
+  styleUrl: "./list-contract.component.css",
 })
 export class ListContractComponent {
   editingIndex: number | null = null;
   maerskForm!: FormGroup;
-  contractData$ = new Observable<any>(); 
+  contractData$ = new Observable<any>();
 
   canEditRow = true;
   canDeleteRow = true; //(row: any) => row.canDelete === true;
   successMessage: string | null = null;
+  messageType: "success" | "error" | null = null;
   columns: TableColumnSort[] = LIST_CONTRACT_COLUMNS;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
@@ -49,19 +50,19 @@ export class ListContractComponent {
     // Initialize the form with default values and validations
     this.maerskForm = this.fb.group(
       {
-        search: [''],
-        contractType: ['repair'],
-        contractValidFrom: ['', Validators.required],
-        contractValidTill: ['', Validators.required],
+        search: [""],
+        contractType: ["repair"],
+        contractValidFrom: ["", Validators.required],
+        contractValidTill: ["", Validators.required],
         recordsPerPage: [10],
       },
       { validators: this.dateTimeRangeValidator }
     );
     this.contractData$ = this.masterService.getRepairList();
 
-    this.sharedService.successMessage$.subscribe(message => {
+    this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-  
+
       // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
@@ -71,8 +72,8 @@ export class ListContractComponent {
 
   // Custom validator to ensure end date is after start date
   dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = new Date(control.get('contractValidFrom')?.value);
-    const endDate = new Date(control.get('contractValidTill')?.value);
+    const startDate = new Date(control.get("contractValidFrom")?.value);
+    const endDate = new Date(control.get("contractValidTill")?.value);
 
     if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
       if (endDate <= startDate) {
@@ -88,7 +89,7 @@ export class ListContractComponent {
       return;
     }
 
-    console.log('Form Submitted ✅');
+    console.log("Form Submitted ✅");
     console.log(this.maerskForm.value);
   }
 
@@ -104,16 +105,32 @@ export class ListContractComponent {
       //this.rows = this.rows.filter((r) => r !== row);
     }
   }
-  
+
   getContractList(event: any) {
     const selectedValue = (event.target as HTMLSelectElement).value;
+    let serviceCall$;
 
-    if (selectedValue === 'repair') {
-      this.contractData$ = this.masterService.getRepairList();
-    } else if (selectedValue === 'part') {
-      this.contractData$ = this.masterService.getPartList();
-    } else if (selectedValue === 'hour') {
-      this.contractData$ = this.masterService.getHourList();
+    if (selectedValue === "repair") {
+      serviceCall$ = this.masterService.getRepairList();
+    } else if (selectedValue === "part") {
+      serviceCall$ = this.masterService.getPartList();
+    } else if (selectedValue === "hour") {
+      serviceCall$ = this.masterService.getHourList();
+    }
+
+    if (serviceCall$) {
+      serviceCall$.subscribe({
+        next: (data) => {
+          this.contractData$ = of(data); // wrap in observable if needed
+          this.successMessage = "Contract loaded successfully!";
+          this.messageType = "success";
+        },
+        error: (err) => {
+          this.successMessage = "Failed to load contracts.";
+          this.messageType = "error";
+          console.error(err);
+        },
+      });
     }
   }
 
@@ -122,6 +139,6 @@ export class ListContractComponent {
   }
 
   contractType(contract: string) {
-    this.route.navigate(['/masters/contract/' + contract]);
+    this.route.navigate(["/masters/contract/" + contract]);
   }
 }
