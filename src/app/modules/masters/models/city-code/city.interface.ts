@@ -10,7 +10,7 @@ export interface CityResponse {
   code: string;
   name: string;
   longName: string;
-  isActive: boolean;
+  IsActive: boolean;
   crtByTokenID: number;
   crtDate: string;
   mdByTokenID: number;

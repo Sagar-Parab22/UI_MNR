@@ -101,13 +101,13 @@ export class StaffListComponent {
   }
 
   promptDelete(row: any): void {
-    this.pendingDeleteCode = row.Code; // adjust if key is different
-    this.pendingDeleteId = row.id;
+    this.pendingDeleteCode = row.Code;
+    this.pendingDeleteId = row.Id;
   }
 
   confirmDelete(): void {
-    if (this.pendingDeleteRow?.id) {
-      this.masterService.deleteStaff(this.pendingDeleteRow.id).subscribe({
+    if (this.pendingDeleteRow?.Id) {
+      this.masterService.deleteStaff(this.pendingDeleteRow.Id).subscribe({
         next: () => {
           this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
           this.getStaffList();

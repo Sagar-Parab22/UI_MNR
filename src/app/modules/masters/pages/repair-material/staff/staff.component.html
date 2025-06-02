@@ -35,7 +35,7 @@
                 type="text"
                 maxlength="5"
                 class="textbox-180 text-400"
-                (click)="checkCode($event)"
+                (keyup)="checkCode($event)"
                 formControlName="Code"
                 [readonly]="operationType === 'Edit'"
                 [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"

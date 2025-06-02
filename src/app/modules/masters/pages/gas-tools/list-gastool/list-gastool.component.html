@@ -15,7 +15,7 @@
           formControlName="search"
           type="search"
           placeholder="Search"
-          class="textbox-180 text-400 mb-0"
+          class="textbox-150 text-400 mb-0"
         />
 
         <!-- Status Dropdown -->
@@ -139,7 +139,7 @@
         class="delete relative flex items-center justify-between"
       >
         <span
-          >Do you want to delete
+          >Do you want to InActive
           <strong>{{ pendingDeleteRow?.currencyCode }}</strong> Currency
           Code?</span
         >
@@ -148,13 +148,13 @@
             class="ml-4 bg-bg-grey px-3 py-1 rounded"
             (click)="confirmDelete()"
           >
-            Yes, Delete
+            Yes
           </button>
           <button
             class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
             (click)="cancelDelete()"
           >
-            No, Cancel
+            No
           </button>
         </div>
       </div>

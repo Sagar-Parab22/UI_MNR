@@ -137,39 +137,59 @@ export class AddLocationComponent {
   }
 
   checkCode(event: any): void {
-    let code = event.target.value;
-    if (!code) return;
+    const code = this.locationForm.get("Code")?.value?.trim();
+    const name = this.locationForm.get("Name")?.value?.trim();
+
+    if (!code && !name) return;
 
     this.masterService.getLocation().subscribe({
       next: (response: any) => {
-        const location = response.find(
-          (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
-        );
-        if (location) {
+        // Find if code exists
+        const duplicateCode = code
+          ? response.find(
+              (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
+            )
+          : null;
+
+        // Find if name exists
+        const duplicateName = name
+          ? response.find(
+              (loc: any) => loc.Name.toLowerCase() === name.toLowerCase()
+            )
+          : null;
+
+        // Handle errors on Code control
+        if (duplicateCode) {
           this.locationForm.get("Code")?.setErrors({ duplicate: true });
           this.error = "This code already exists";
         } else {
           this.locationForm.get("Code")?.setErrors(null);
-          this.error = null;
+          if (!duplicateName) this.error = null;
+        }
+
+        // Handle errors on Name control
+        if (duplicateName) {
+          this.locationForm.get("Name")?.setErrors({ duplicate: true });
+          this.error = "This name already exists";
+        } else {
+          this.locationForm.get("Name")?.setErrors(null);
+          if (!duplicateCode) this.error = null;
         }
       },
       error: (err) => {
-        console.error("Error checking code:", err);
-        this.error = "Error checking code availability";
+        console.error("Error checking code or name:", err);
+        this.error = "Error checking availability";
       },
     });
   }
 
   onSubmit(): void {
     if (this.locationForm.invalid) {
-      this.markFormGroupTouched(this.locationForm);
       return;
     }
-
     this.isSubmitting = true;
-    this.error = null;
-
     if (this.operationType == "Add") {
+      debugger;
       this.masterService.addLocation(this.locationForm.value).subscribe({
         next: (response: any) => {
           if (response.messages && response.messages.length5 > 0) {
@@ -178,16 +198,14 @@ export class AddLocationComponent {
               this.sharedService.setSuccessMessage(message.description);
               this.locationForm.reset();
             }
-            setTimeout(() => {
-              window.location.reload();
-            }, 2000); // 5 seconds delay
-
             if (message.code) {
               let locationId = message.code;
               console.log("Location ID:", locationId);
             }
+            setTimeout(() => {
+              window.location.reload();
+            }, 2000);
           }
-          console.log("Component added successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.locationForm.reset();
@@ -200,14 +218,14 @@ export class AddLocationComponent {
       });
     } else {
       this.masterService.updateLocation(this.locationForm.value).subscribe({
-        next: (response) => {
-          console.log("Component updated successfully:", response);
+        next: () => {
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.locationForm.reset();
           this.sharedService.setSuccessMessage(
-            "Component Code updated successfully."
+            "Location Code Updated successfully."
           );
+          this.location.back();
         },
       });
     }

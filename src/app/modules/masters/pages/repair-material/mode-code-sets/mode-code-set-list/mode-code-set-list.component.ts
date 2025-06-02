@@ -97,17 +97,19 @@ export class ModeCodeSetListComponent {
 
   confirmDelete(): void {
     if (this.pendingDeleteRow?.ID) {
-      this.masterService.deleteComponent(this.pendingDeleteRow.ID).subscribe({
-        next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
-          this.getModeCodeSet();
-          this.clearDeletePrompt();
-        },
-        error: (err) => {
-          console.error("Delete failed:", err);
-          this.clearDeletePrompt();
-        },
-      });
+      this.masterService
+        .deleteModeCodeList(this.pendingDeleteRow.ID)
+        .subscribe({
+          next: () => {
+            this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+            this.getModeCodeSet();
+            this.clearDeletePrompt();
+          },
+          error: (err) => {
+            console.error("Delete failed:", err);
+            this.clearDeletePrompt();
+          },
+        });
     }
   }
 

@@ -35,6 +35,7 @@ export class CodeCostComponent {
   operationType: string;
   codeCostId: any;
   codeCost: any;
+  error: string | null = null;
 
   constructor(private fb: FormBuilder, private router: Router) {}
 
@@ -43,14 +44,7 @@ export class CodeCostComponent {
 
     this.repairForm = this.fb.group({
       Id: [0],
-      Code: [
-        "",
-        {
-          validators: [Validators.required, Validators.maxLength(3)],
-          asyncValidators: [],
-          updateOn: "blur",
-        },
-      ],
+      Code: ["", [Validators.required, Validators.maxLength(3)]],
       Name: ["", Validators.required],
       CurrencyID: [null, Validators.required],
       LongName: [""],
@@ -96,11 +90,9 @@ export class CodeCostComponent {
     const code = event.target.value?.trim();
     if (!code) return;
     this.masterService.viewCodeCost().subscribe({
-      next: (response: any[]) => {
+      next: (response: any) => {
         const existingCode = response.find(
-          (item) =>
-            item.Code.toLowerCase() === code.toLowerCase() &&
-            item.ID !== this.repairForm.get("ID")?.value
+          (item: any) => item.Code.toLowerCase() === code.toLowerCase()
         );
         if (existingCode) {
           this.repairForm.get("Code")?.setErrors({ duplicate: true });
@@ -165,8 +157,19 @@ export class CodeCostComponent {
   }
 
   onReset(): void {
-    this.repairForm.reset({
-      Active: true,
-    });
+    if (this.operationType === "Edit" && this.codeCost) {
+      const currentCode = this.codeCost.Code;
+      const currentName = this.codeCost.Name;
+
+      this.repairForm.reset({
+        Code: currentCode,
+        Name: currentName,
+        IsActive: true,
+      });
+    } else {
+      this.repairForm.reset({
+        IsActive: true,
+      });
+    }
   }
 }

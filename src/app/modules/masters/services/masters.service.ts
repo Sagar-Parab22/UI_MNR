@@ -210,7 +210,11 @@ export class MastersService {
   }
 
   updateLocation(locationBody: Location): Observable<LocationResponse> {
-    return this.baseApiService.put(API_URLS.LOC_CODE.LOCATION, locationBody);
+    const headers = new HttpHeaders({
+      SiteID: this.SiteID,
+      UserID: this.UserID,
+    });
+    return this.baseApiService.post(API_URLS.LOC_CODE.LOCATION, locationBody);
   }
 
   getMapList() {
@@ -647,6 +651,18 @@ export class MastersService {
     return this.baseApiService.getWithHeaders(
       API_URLS.INV_MAP.REPAIR_SET_ITEM,
       headers
+    );
+  }
+
+  deleteModeCodeList(id?: string | number): Observable<CodeCostResponse[]> {
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      const encodedId = btoa(id.toString());
+      headersObj["RepairMaterialID"] = encodedId;
+    }
+    return this.baseApiService.deleteWithHeaders<CodeCostResponse[]>(
+      API_URLS.INV_MAP.UPDATE_REPAIR_MODE,
+      headersObj
     );
   }
 

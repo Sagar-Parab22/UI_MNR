@@ -201,6 +201,13 @@ export class ContainerService {
     );
   }
 
+  addDepotContainer(payload: any): Observable<any[]> {
+    return this.baseApiService.post<typeof payload, any[]>(
+      API_URLS.EST_CREATE.ADD_DEPOT_CONTAINER,
+      payload
+    );
+  }
+
   uploadImage(base64: string, id: any): Observable<any> {
     const headers = new HttpHeaders({
       "Content-Type": "application/json",

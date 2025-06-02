@@ -11,7 +11,7 @@ export interface CurrencyResponse {
   longName: string;
   isInvoice: boolean;
   isTariff: boolean;
-  isActive: boolean;
+  IsActive: boolean;
   crtByTokenID: number;
   crtDate: string;
   mdByTokenID: number;
