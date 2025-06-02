@@ -79,7 +79,7 @@
           <label for="partCode" class="text-400 block mb-1"
             >Part Code <span class="text-text-red">*</span></label
           >
-          <select
+          <!-- <select
             id="partCode"
             class="textbox-180 text-400 w-full"
             formControlName="PartNo"
@@ -90,7 +90,13 @@
             <option *ngFor="let part of partCodeList" [value]="part.code">
               {{ part.code }}
             </option>
-          </select>
+          </select> -->
+          <app-searchable-dropdown [items]="partCodeList" 
+          [labelField]="'code'" [valueField]="'code'"
+          formControlName="PartNo"
+          [placeholder]="'Select Estimate Done By'" 
+          (selectionChange)="getPartNoDetails()" style="width: 150px;">
+        </app-searchable-dropdown>
         </div>
 
         <!-- Part Description -->
@@ -144,7 +150,7 @@
           <label for="inventaire" class="text-400 block mb-1"
             >Inventaire <span class="text-text-red">*</span></label
           >
-          <select
+          <!-- <select
             id="inventaire"
             class="textbox-180 text-400 w-full"
             formControlName="StockID"
@@ -158,7 +164,14 @@
             >
               {{ inventory.stockName }}
             </option>
-          </select>
+          </select> -->
+
+          <app-searchable-dropdown [items]="inventoryList" 
+          [labelField]="'stockName'" [valueField]="'id'"
+          formControlName="StockID"
+          [placeholder]="'Select Estimate Done By'" 
+          (selectionChange)="getStockDetails()" style="width: 150px;">
+        </app-searchable-dropdown>
         </div>
       </div>
 

@@ -476,7 +476,7 @@ export class DamageReportingComponent
 
   /// Estimate Done By /////
   fillEstimateDoneBy(selectedItem: any) {
-    this.formSelectionData.estimateDoneById = selectedItem;
+    this.formSelectionData.estimateDoneById = selectedItem.Id.toString();
     this.damageReportingService.getEstimateDoneBy().subscribe((response: any) => {
       console.log('Response:', response);
       this.estimateDoneBy = response;
@@ -553,10 +553,10 @@ export class DamageReportingComponent
       ...this.formSelectionData,
       ...this.parts || {},
       partNumberName1: this.parts[0]?.partNo?.toString() || '',
-      partNumberName2: this.parts[1]?.partNo1?.toString() || '',
-      partNumberName3: this.parts[2]?.partNo2?.toString() || '',
-      partNumberName4: this.parts[3]?.partNo3?.toString() || '',
-      partNumberName5: this.parts[4]?.partNo4?.toString() || '',
+      partNumberName2: this.parts[1]?.partNo?.toString() || '',
+      partNumberName3: this.parts[2]?.partNo?.toString() || '',
+      partNumberName4: this.parts[3]?.partNo?.toString() || '',
+      partNumberName5: this.parts[4]?.partNo?.toString() || '',
       qty: this.parts[0]?.Qty || 0,
       maxQty: this.parts[0]?.MaxQty || 0,
       uomName: this.parts[0]?.PartUOMID || '',
@@ -576,13 +576,19 @@ export class DamageReportingComponent
       // qty: this.damageForm.value.Qty || 0,
 
     };
-    const partsData = this.parts
+    let partsDatas = this.parts
       .filter(part => part && part.partNo)
       .map(part => ({
         partNo: String(part.partNo || ''),
         Qty: part.Qty || 0,
         PartUOMID: Number(part.PartUOMID) || 0
       }));
+
+      let partsData = this.parts.map(part => ({
+        partNo: String(part.partNo || ''),
+        Qty: Number(part.Qty) || 0,
+        PartUOMID: Number(part.PartUOMID) || 0
+      }))
 
     // Ensure we have exactly 5 parts entries
     while (partsData.length < 5) {

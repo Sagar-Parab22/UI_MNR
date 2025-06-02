@@ -9,6 +9,7 @@ import { HttpClient } from "@angular/common/http";
 })
 export class DamageReportingService {
   private destroy$ = new Subject<void>();
+  private partData = new Subject<any>();
 
   constructor(
     private baseApiService: BaseApiService,
@@ -117,4 +118,14 @@ export class DamageReportingService {
       { SiteID: "4" }
     );
   }
+
+
+  ///////////// code for damage estimation ///
+  setPartData(partData: any) {
+    debugger
+    this.partData.next(partData);
+    console.log(partData);
+    
+  }
+  
 }

@@ -175,13 +175,12 @@
  
   <div class="py-2">
     <label class="block text-sm font-medium text-gray-700">Estimate Done By</label>
-    <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
-      [placeholder]="'Select Estimate Done By'" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
+    <app-searchable-dropdown [items]="estimateDoneBy" 
+    [labelField]="'StaffCodename'" [valueField]="'Id'"
+      [placeholder]="'Select Estimate Done By'" 
+      (selectionChange)="fillEstimateDoneBy($event)" 
+      style="width: 150px;">
     </app-searchable-dropdown>
- 
-    <!-- <select class="textbox-150" (change)="fillEstimateDoneBy($event)">
-      <option *ngFor="let item of estimateDoneBy" [value]="item.Id">{{item.StaffCodename}}</option>
-    </select> -->
   </div>
  
   <!-- Estimation List -->
