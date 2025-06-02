@@ -6,6 +6,7 @@ import {
   FormsModule,
   ReactiveFormsModule,
   Validators,
+  
 } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { SparesService } from "../../../services/spares.service";
@@ -19,6 +20,7 @@ import {
 } from "@angular/router";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { getAuditFields } from "../../../../../shared/utils/form.utils";
+import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 
 interface PartData {
   partCode: string;
@@ -67,6 +69,7 @@ interface Inventory {
     ReactiveFormsModule,
     RouterLink,
     RouterModule,
+    SearchableDropdownComponent
   ],
   templateUrl: "./new-mapping.component.html",
   styleUrl: "./new-mapping.component.css",

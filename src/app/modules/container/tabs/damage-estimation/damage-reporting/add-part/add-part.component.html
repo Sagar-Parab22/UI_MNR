@@ -16,16 +16,14 @@
           class="w-full"
         >
         </app-searchable-dropdown>
+        <div
+          *ngIf="partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched"
+          class="text-red-500 text-sm"
+        >
+          Part Number is required
+        </div>
       </div>
-      <div
-        *ngIf="
-          partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched
-        "
-        class="text-red-500 text-sm"
-      >
-        Part Number is required
-      </div>
- 
+
       <!-- Material Qty and Max Qty -->
       <div class="flex gap-2">
         <!-- Material Qty -->
@@ -35,10 +33,16 @@
             type="number"
             class="textbox-150 w-full"
             formControlName="Qty"
-            value="0"
+            min="0"
           />
+          <div
+            *ngIf="partForm.get('Qty')?.invalid && partForm.get('Qty')?.touched"
+            class="text-red-500 text-sm mt-1"
+          >
+            Quantity is required and must be greater than 0
+          </div>
         </div>
- 
+
         <!-- Max Qty -->
         <div class="w-[25%]">
           <label class="block text-400">Max Qty</label>
@@ -59,14 +63,14 @@
                 class="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"
               ></div>
             </div>
-            <div *ngIf="errorMessage" class="text-red-500 text-sm mt-1">
-              {{ errorMessage }}
-            </div>
+          </div>
+          <div *ngIf="errorMessage" class="text-red-500 text-sm mt-1">
+            {{ errorMessage }}
           </div>
         </div>
       </div>
- 
-      <!--Part Number UOM -->
+
+      <!-- Part Number UOM -->
       <div class="space-y-2">
         <label class="block text-sm font-medium text-gray-700">
           Part Number {{ partIndex + 1 }} UOM
@@ -80,27 +84,37 @@
           class="w-full"
         >
         </app-searchable-dropdown>
+        <div
+          *ngIf="partForm.get('PartUOMID')?.invalid && partForm.get('PartUOMID')?.touched"
+          class="text-red-500 text-sm"
+        >
+          UOM is required
+        </div>
       </div>
-      <button  (click)="allDataGet()" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-600 text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-        </svg>
-      </button>
-      <div
-        *ngIf="
-          partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched
-        "
-        class="text-red-500 text-sm"
-      >
-        Part Number is required
+
+      <!-- Action Button -->
+      <div class="flex items-end">
+        <button
+          type="button"
+          (click)="allDataGet()"
+          [disabled]="!isFormValid()"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+          title="Save Part Data"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+        </button>
       </div>
     </div>
+
   </form>
  
   <!-- Close Button -->
   <button
-    class="absolute top-2 right-2 w-5 h-5 bg-gray-800 text-white rounded-sm text-xs leading-none"
+    type="button"
+    (click)="removePart()"
+    title="Remove Part"
   >
-    ✖
   </button>
 </div>
