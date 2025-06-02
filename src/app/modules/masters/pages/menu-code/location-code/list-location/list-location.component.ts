@@ -3,14 +3,14 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
-import { Observable } from "rxjs";
+import { Observable, Subject } from "rxjs";
 import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
 import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
 import { TableColumnSort } from "../../../../models/table-col-sort";
 import { MastersService } from "../../../../services/masters.service";
 import { LIST_LOCATION_COLUMNS } from "../../../../table-configs/list-location.columns";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
-import { map } from "rxjs/operators";
+import { map, takeUntil } from "rxjs/operators";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
 
 @Component({
@@ -42,6 +42,7 @@ export class ListLocationComponent {
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
   sharedService = inject(SharedDataService);
+  private readonly destroy$ = new Subject<void>();
   constructor(
     private router: Router,
     private excelExportService: ExcelExportService
@@ -63,14 +64,14 @@ export class ListLocationComponent {
       this.getLocation();
     });
 
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
-
-      // Auto-clear after 5 seconds
-      if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
-      }
-    });
+    this.sharedService.successMessage$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((message) => {
+        if (message) {
+          this.successMessage = message;
+          setTimeout(() => this.sharedService.clearSuccessMessage(), 3000);
+        }
+      });
 
     this.locationData$.subscribe((data) => {
       this.filteredRows = data;

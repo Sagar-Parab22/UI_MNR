@@ -1,7 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { NzButtonModule } from "ng-zorro-antd/button";
-import { NgxSpinnerService } from "ngx-spinner";
 import {
   FormBuilder,
   FormGroup,
@@ -39,11 +38,7 @@ export class AddComponentComponent {
   operationType: string;
   componentData: any;
 
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private _spinner: NgxSpinnerService
-  ) {}
+  constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
@@ -90,16 +85,16 @@ export class AddComponentComponent {
     }
 
     this.isSubmitting = true;
-    this._spinner.show();
 
-    console.log("Form Data:", this.componentForm.value);
     if (this.operationType == "Add") {
       this.masterService.addComponent(this.componentForm.value).subscribe({
         next: (response: any) => {
           if (response.messages && response.messages.length > 0) {
             const message = response.messages[0];
             if (message.description) {
-              this.sharedService.setSuccessMessage(message.description);
+              this.sharedService.setSuccessMessage(
+                "Component Code Added successfully."
+              );
               this.componentForm.reset();
             }
             if (message.code) {
@@ -110,16 +105,13 @@ export class AddComponentComponent {
           setTimeout(() => {
             window.location.reload();
           }, 2000);
-          console.log("Component added successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.componentForm.reset();
-          this._spinner.hide();
         },
         error: (error) => {
           console.error("Error adding component:", error);
           this.isSubmitting = false;
-          this._spinner.hide();
         },
       });
     } else {
@@ -133,12 +125,10 @@ export class AddComponentComponent {
             "Component Code updated successfully."
           );
           this.router.navigate(["masters/menu-code"]);
-          this._spinner.hide();
         },
         error: (error) => {
           console.error("Error updating component:", error);
           this.isSubmitting = false;
-          this._spinner.hide();
         },
       });
     }

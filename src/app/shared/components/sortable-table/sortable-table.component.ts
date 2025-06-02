@@ -37,6 +37,7 @@ export class SortableTableComponent<T> implements OnChanges {
   currentPage = 1;
   pageSize = 10;
   totalPages = 1;
+  rawDataLength = 0;
 
   @Input() data$: Observable<T[]> = new Observable();
   @Input() columns: TableColumnSort[] = [];
@@ -67,9 +68,9 @@ export class SortableTableComponent<T> implements OnChanges {
     console.log(this.columns);
   }
 
-  get rawDataLength(): number {
-    return this.rawData.length;
-  }
+  // get rawDataLength(): number {
+  //   return this.rawData.length;
+  // }
 
   private _searchTerm: string = "";
 
@@ -139,7 +140,7 @@ export class SortableTableComponent<T> implements OnChanges {
         });
       });
     }
-
+    this.rawDataLength = filtered.length;
     this.totalPages = Math.ceil(filtered.length / this.pageSize);
     const pagedData = this.paginate(filtered);
     this.tableDataSubject.next(pagedData);

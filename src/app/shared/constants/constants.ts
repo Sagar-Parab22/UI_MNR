@@ -75,6 +75,7 @@ export const API_URLS = {
     IMAGE_OF_DAMAGE_CONTAINER: "EstimateCreation/ImageOfDamageContainer",
     ESTIMATION_DONE_BY: "EstimateCreation/RepairStaff",
     DEPOT_CONTAINER: "EstimateCreation/ViewPendingEstimationDetail",
+    ADD_DEPOT_CONTAINER: "EstimateCreation/NewEstimate",
   },
   EXCH_RATE: {
     EXCH_RATE: "ExchangeRate/exchange-rate",
@@ -101,7 +102,6 @@ export const API_URLS = {
     LIST_REPAIR_MODE: "RepairModeCode/GetRepairSetList",
     VIEW_REPAIR_MODE: "RepairModeCode/GetRepairModeCodeSetById",
     REPAIR_SET_ITEM: "RepairModeCode/GetRepairSetItemList",
-
     STOCK_UPLOAD: "stock-upload",
     STOCK_UPLOAD_LIST: "stock-upload",
     ADD_MODE_CODE: "RepairModeCode",

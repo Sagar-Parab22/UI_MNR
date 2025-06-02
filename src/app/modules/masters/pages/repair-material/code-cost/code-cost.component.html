@@ -41,7 +41,6 @@
               <span class="text-text-red" aria-hidden="true">*</span>
             </label>
             <input
-              id="code"
               type="text"
               maxlength="3"
               class="textbox-180 text-400"
@@ -49,11 +48,8 @@
               formControlName="Code"
               [readonly]="operationType === 'Edit'"
               [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
-              [attr.aria-invalid]="repairForm.get('Code')?.invalid"
-              [attr.aria-describedby]="'code-error'"
             />
             <div
-              id="code-error"
               *ngIf="
                 repairForm.get('Code')?.errors &&
                 repairForm.get('Code')?.touched
@@ -65,6 +61,9 @@
               >
               <span *ngIf="repairForm.get('Code')?.errors?.['maxlength']"
                 >Code cannot exceed 3 characters</span
+              >
+              <span *ngIf="repairForm.get('Code')?.errors?.['duplicate']"
+                >This code already exists</span
               >
             </div>
           </div>

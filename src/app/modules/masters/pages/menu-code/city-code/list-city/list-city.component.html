@@ -13,20 +13,20 @@
           formControlName="search"
           type="search"
           placeholder="Search"
-          class="textbox-180 w-[200px] text-400 mb-0"
+          class="textbox-150 text-400 mb-0"
         />
 
-        <!-- <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2">
           <label class="text-400 mb-0">Status</label>
           <select
-            class="textbox-180 w-[200px] text-400 mb-0"
+            class="textbox-150 text-400 mb-0"
             (change)="onStatusChange($event)"
           >
             <option value="All">All</option>
             <option value="Active">Active</option>
             <option value="InActive">InActive</option>
           </select>
-        </div> -->
+        </div>
       </div>
 
       <div>
@@ -131,7 +131,7 @@
         class="delete relative flex items-center justify-between"
       >
         <span
-          >Do you want to delete
+          >Do you want to InActive
           <strong>{{ pendingDeleteRow?.CountryId }}</strong> Country Code?</span
         >
         <div class="flex gap-2">
@@ -139,13 +139,13 @@
             class="ml-4 bg-bg-grey px-3 py-1 rounded"
             (click)="confirmDelete()"
           >
-            Yes, Delete
+            Yes
           </button>
           <button
             class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
             (click)="cancelDelete()"
           >
-            No, Cancel
+            No
           </button>
         </div>
       </div>

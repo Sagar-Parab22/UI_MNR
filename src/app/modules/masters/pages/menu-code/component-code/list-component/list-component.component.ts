@@ -92,29 +92,6 @@ export class ListComponentComponent {
     });
   }
 
-  // deleteRow(row: any): void {
-  //   const confirmDelete = confirm(
-  //     `Are you sure you want to delete ${row.componentCode}?`
-  //   );
-  //   if (confirmDelete) {
-  //     console.log('Deleting row:', row);
-  //   }
-  // }
-
-  // deleteRow(row: any): void {
-  //   console.log('Deleting row:', row);
-  //   this.masterService.deleteComponent(row.ID)
-  //     .subscribe({
-  //       next: (res) => {
-  //         console.log('Delete successful:', res);
-  //         this.getComponent();
-  //       },
-  //       error: (err) => {
-  //         console.error('Delete failed:', err);
-  //       }
-  //     });
-  // }
-
   onStatusChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
     this.searchForm.get("status")?.setValue(selectedValue);
@@ -166,7 +143,6 @@ export class ListComponentComponent {
         return components;
       })
     );
-    console.log(this.componentData$);
   }
 
   private listenToFormChanges(): void {

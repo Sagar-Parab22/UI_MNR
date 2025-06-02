@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { Observable } from "rxjs";
+import { map, Observable } from "rxjs";
 import {
   SortableTableComponent,
   TableColumnSort,
@@ -13,6 +13,7 @@ import { SortIconComponent } from "../../../../../../shared/components/sort-icon
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
+import { CityResponse } from "../../../../models/city-code/city.interface";
 
 @Component({
   selector: "app-list-city",
@@ -49,6 +50,11 @@ export class ListCityComponent {
   constructor(private excelExportService: ExcelExportService) {}
 
   ngOnInit(): void {
+    this.searchForm = this.fb.group({
+      search: [""],
+      status: ["All"],
+    });
+
     this.sharedService.refresh$.subscribe(() => {
       this.getCity();
     });
@@ -60,9 +66,6 @@ export class ListCityComponent {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
     });
-    this.searchForm = this.fb.group({
-      search: [""],
-    });
 
     this.cityData$.subscribe((data) => {
       this.filteredRows = data;
@@ -72,6 +75,12 @@ export class ListCityComponent {
   promptDelete(row: any): void {
     this.pendingDeleteCode = row.CountryId;
     this.pendingDeleteId = row.ID;
+  }
+
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get("status")?.setValue(selectedValue);
+    this.getCity();
   }
 
   confirmDelete(): void {
@@ -103,7 +112,17 @@ export class ListCityComponent {
   }
 
   getCity() {
-    this.cityData$ = this.masterService.viewCity();
+    const status = this.searchForm.get("status")?.value;
+    this.cityData$ = this.masterService.viewCity().pipe(
+      map((components: CityResponse[]) => {
+        if (status === "Active") {
+          return components.filter((comp) => comp.IsActive);
+        } else if (status === "InActive") {
+          return components.filter((comp) => !comp.IsActive);
+        }
+        return components;
+      })
+    );
   }
 
   exportToExcel(): void {

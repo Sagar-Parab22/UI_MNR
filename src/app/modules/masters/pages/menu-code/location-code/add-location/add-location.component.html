@@ -59,7 +59,22 @@
           type="text"
           class="textbox-180 text-400"
           formControlName="Name"
+          (keyup)="checkCode($event)"
         />
+        <div
+          *ngIf="
+            locationForm.get('Name')?.errors &&
+            locationForm.get('Name')?.touched
+          "
+          class="text-red-500 text-sm mt-1"
+        >
+          <span *ngIf="locationForm.get('Name')?.errors?.['required']"
+            >Code is required</span
+          >
+          <span *ngIf="locationForm.get('Name')?.errors?.['duplicate']"
+            >This code already exists</span
+          >
+        </div>
       </div>
       <div class="w-[50%]">
         <label class="text-400 block">Long Name</label>

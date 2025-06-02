@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { Observable } from "rxjs";
+import { map, Observable } from "rxjs";
 import { TableColumnSort } from "../../../../models/table-col-sort";
 import { MastersService } from "../../../../services/masters.service";
 import { LIST_CURRENCY_COLUMNS } from "../../../../table-configs/list-currency.columns";
@@ -11,6 +11,7 @@ import { SortableTableComponent } from "../../../../../../shared/components/sort
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
+import { CurrencyResponse } from "../../../../models/currency/currency.interface";
 
 @Component({
   selector: "app-list-currency",
@@ -46,12 +47,13 @@ export class ListCurrencyComponent {
   constructor(private excelExportService: ExcelExportService) {}
 
   ngOnInit(): void {
-    this.sharedService.refresh$.subscribe(() => {
-      this.getCurrency();
-    });
-
     this.searchForm = this.fb.group({
       search: [""],
+      status: ["All"],
+    });
+
+    this.sharedService.refresh$.subscribe(() => {
+      this.getCurrency();
     });
 
     this.sharedService.successMessage$.subscribe((message) => {
@@ -66,6 +68,12 @@ export class ListCurrencyComponent {
     this.currencyData$.subscribe((data) => {
       this.filteredRows = data;
     });
+  }
+
+  onStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get("status")?.setValue(selectedValue);
+    this.getCurrency();
   }
 
   promptDelete(row: any): void {
@@ -116,7 +124,17 @@ export class ListCurrencyComponent {
   // }
 
   getCurrency() {
-    this.currencyData$ = this.masterService.viewCurrency();
+    const status = this.searchForm.get("status")?.value;
+    this.currencyData$ = this.masterService.viewCurrency().pipe(
+      map((components: CurrencyResponse[]) => {
+        if (status === "Active") {
+          return components.filter((comp) => comp.IsActive);
+        } else if (status === "InActive") {
+          return components.filter((comp) => !comp.IsActive);
+        }
+        return components;
+      })
+    );
   }
 
   exportToExcel(): void {

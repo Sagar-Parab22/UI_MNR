@@ -39,7 +39,7 @@
               maxlength="3"
               class="textbox-180 text-400"
               formControlName="Code"
-              (click)="checkCode($event)"
+              (keyup)="checkCode($event)"
               [readonly]="operationType === 'Edit'"
               [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"
             />
@@ -81,7 +81,9 @@
             </div>
           </div>
           <div>
-            <label class="block text-400">Is Mode Required?</label>
+            <label class="block text-400"
+              >Is Mode Required? <span class="text-text-red">*</span></label
+            >
             <div class="flex items-center pt-[5px]">
               <label class="text-400 flex items-center gap-1 mr-4">
                 <input type="radio" formControlName="IsMode" [value]="true" />
@@ -92,9 +94,23 @@
                 No
               </label>
             </div>
+            <div
+              *ngIf="
+                repairForm.get('IsMode')?.errors &&
+                repairForm.get('IsMode')?.touched
+              "
+              class="text-red-500 text-sm mt-1"
+            >
+              <span *ngIf="repairForm.get('IsMode')?.errors?.['required']">
+                Mode selection is required
+              </span>
+            </div>
           </div>
           <div>
-            <label class="block text-400">Is Box or Unit Required?</label>
+            <label class="block text-400"
+              >Is Box or Unit Required?
+              <span class="text-text-red">*</span></label
+            >
             <div class="flex items-center pt-[5px]">
               <label class="text-400 flex items-center gap-1 mr-4">
                 <input
@@ -112,6 +128,19 @@
                 />
                 No
               </label>
+            </div>
+            <div
+              *ngIf="
+                repairForm.get('IsBoxUnitReq')?.errors &&
+                repairForm.get('IsBoxUnitReq')?.touched
+              "
+              class="text-red-500 text-sm mt-1"
+            >
+              <span
+                *ngIf="repairForm.get('IsBoxUnitReq')?.errors?.['required']"
+              >
+                Box/Unit selection is required
+              </span>
             </div>
           </div>
         </div>
@@ -119,7 +148,9 @@
         <!-- Radio & Select -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label class="block text-400">Is Part Required?</label>
+            <label class="block text-400"
+              >Is Part Required? <span class="text-text-red">*</span></label
+            >
             <div class="flex items-center pt-[5px]">
               <label class="text-400 flex items-center gap-1 mr-4">
                 <input
@@ -139,6 +170,18 @@
               </label>
             </div>
           </div>
+          <div
+            *ngIf="
+              repairForm.get('IsPartReq')?.errors &&
+              repairForm.get('IsPartReq')?.touched
+            "
+            class="text-red-500 text-sm mt-1"
+          >
+            <span *ngIf="repairForm.get('IsPartReq')?.errors?.['required']">
+              Part selection is required
+            </span>
+          </div>
+
           <div class="w-[25%] pr-2" *ngIf="operationType !== 'Add'">
             <label class="text-400 block">Active</label>
             <div class="flex items-center pt-[5px]">

@@ -64,14 +64,14 @@ export class CodeCostListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getCodeCost();
-
     this.sharedService.refresh$.subscribe(() => {
       this.getCodeCost();
     });
 
     this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
+
+      // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
@@ -116,6 +116,11 @@ export class CodeCostListComponent implements OnInit {
 
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
+  }
+
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.Code; // adjust if key is different
+    this.pendingDeleteId = row.Id;
   }
 
   confirmDelete(): void {
