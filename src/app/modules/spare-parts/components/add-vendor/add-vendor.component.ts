@@ -47,7 +47,11 @@ export class AddVendorComponent implements OnInit {
   currencyList: any[] = [];
   vendorForms: VendorFormItem[] = [];
   isEditMode = false;
-  inventoryId: number = 0;
+  isEditVendor = false;
+  inventoryId: any;
+  vendorList: any;
+  vendorsId: any;
+
 
   constructor(
     private readonly router: Router,
@@ -59,9 +63,9 @@ export class AddVendorComponent implements OnInit {
     this.route.queryParams.subscribe((params) => {
       this.inventoryId = Number(params['id']) || 0;
       this.isEditMode = this.inventoryId > 0;
-      if (this.isEditMode) {
+      // if (this.isEditMode) {
         this.loadVendors();
-      }
+      // }
     });
   }
 
@@ -74,20 +78,6 @@ export class AddVendorComponent implements OnInit {
         console.error('Error loading currencies:', error);
       }
     });
-  }
-
-  loadVendors(): void {
-    if (this.inventoryId > 0) {
-      this.sparesService.getVendorsList(this.inventoryId).subscribe({
-        next: (vendors) => {
-          this.vendorForms = vendors;
-          this.vendorsUpdated.emit(this.vendorForms);
-        },
-        error: (error) => {
-          console.error('Error loading vendors:', error);
-        }
-      });
-    }
   }
 
   refreshPage(): void {
@@ -206,9 +196,7 @@ export class AddVendorComponent implements OnInit {
     this.sparesService.addVendor(combinedData).subscribe({
       next: (response) => {
         this.isSubmitting = false;
-        this.resetForm();
         this.loadVendors(); 
-        window.location.reload();
       },
       error: (error) => {
         this.isSubmitting = false;
@@ -237,8 +225,29 @@ export class AddVendorComponent implements OnInit {
   // }
 
   editVendor(vendor: VendorFormItem): void {
+    debugger
     this.vendorForm = { ...vendor };
-    this.isEditMode = true;
+
+    this.vendorsId =  this.vendorForm.ID
+    if(this.vendorsId !== 0){
+      this.isEditVendor =  this.vendorsId > 0
+    }
+  }
+
+  loadVendors(): void {
+    debugger
+    this.inventoryId =  this.InventoryData.ID;
+    // if (this.inventoryId > 0) {
+      this.sparesService.getVendorsList(this.inventoryId).subscribe({
+        next: (vendors) => {
+          this.vendorList = vendors;
+          this.vendorsUpdated.emit(this.vendorForms);
+        },
+        error: (error) => {
+          console.error('Error loading vendors:', error);
+        }
+      });
+    // }
   }
 
   resetForm(): void {

@@ -43,6 +43,7 @@ export class DamageReportingComponent
   estimateForm: FormGroup;
   estimateDoneById: any;
   RepairSetItemDetailsData: any[] = [];
+  partsData: Part[] = [];
 
   RepairModeCodeList: string[];
   DamageTypeList: any[] = [];
@@ -145,6 +146,11 @@ export class DamageReportingComponent
     this.getSharedData();
     this.getEstimateDoneBy();
     this.getByContainer();
+
+    this.damageReportingService.getPartData().subscribe(data => {
+      console.log('Received in Component B:', data);
+      this.partsData = data;
+    });
   }
 
   private loadInitialData() {
@@ -167,7 +173,8 @@ export class DamageReportingComponent
       partNo3: 0,
       partNo4: 0,
       partNo5: 0,
-      MaxQty: 0
+      MaxQty: 0,
+      partDtlNo: ''
     });
   }
 
@@ -350,7 +357,6 @@ export class DamageReportingComponent
 
   onPartDataReceived(data: any, index: number): void {
     if (data) {
-      // Ensure the parts array has enough elements
       while (this.parts.length <= index) {
         this.parts.push({
           PartUOMID: data.PartUOMID,
@@ -361,7 +367,8 @@ export class DamageReportingComponent
           partNo3: data.partNo3,
           partNo4: data.partNo4,
           partNo5: data.partNo5,
-          MaxQty: data.MaxQty
+          MaxQty: data.MaxQty,
+          partDtlNo: data.partDtlNo || ''
         });
       }
 
@@ -584,11 +591,11 @@ export class DamageReportingComponent
         PartUOMID: Number(part.PartUOMID) || 0
       }));
 
-      let partsData = this.parts.map(part => ({
-        partNo: String(part.partNo || ''),
-        Qty: Number(part.Qty) || 0,
-        PartUOMID: Number(part.PartUOMID) || 0
-      }))
+    let partsData = this.parts.map(part => ({
+      partNo: String(part.partNo || ''),
+      Qty: Number(part.Qty) || 0,
+      PartUOMID: Number(part.PartUOMID) || 0
+    }))
 
     // Ensure we have exactly 5 parts entries
     while (partsData.length < 5) {
@@ -629,12 +636,13 @@ export class DamageReportingComponent
 
       // Filter out empty parts and ensure we have valid data
       const partsData = this.parts
-        .filter(part => part && part.partNo)
+        .filter(part => part && part.partDtlNo)
         .map(part => ({
-          PartNo: part.partNo || '',
-          Qty: part.Qty || 0,
+          PartNo: part.partDtlNo || '',
+          Qty: Math.min(part.Qty || 0, part.MaxQty || 0),
           PartUOMID: Number(part.PartUOMID) || 0
         }));
+
 
       // Ensure we have exactly 5 parts entries
       while (partsData.length < 5) {
@@ -673,7 +681,7 @@ export class DamageReportingComponent
         Height: Number(mainFormData.Height) || 0,
         UOMID: Number(mainFormData.UOMID) || 0,
         Parts: this.parts.map(part => ({
-          partNo: String(part.partNo || ''),
+          partNo: String(part.partDtlNo || ''),
           Qty: Number(part.Qty) || 0,
           PartUOMID: Number(part.PartUOMID) || 0
         }))
@@ -684,7 +692,7 @@ export class DamageReportingComponent
         GeoId: 4,
         EstimateId: Number(this.containerData?.ID) || 0,
         EstimateNo: String(this.receivedData?.EstimateNo || ''),
-        EstimateDoneBy: String(this.containerData?.EstimateDoneBy || '4'),
+        EstimateDoneBy: String(this.formSelectionData?.estimateDoneById || '4'),
         CSCPlateNo: String(this.containerData?.CSCPlateNo || ''),
         ManfMonthYr: String(this.containerData?.ContMfgYr || ''),
         ContPayLoad: Number(this.containerData?.ContPayload) || 0,

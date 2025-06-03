@@ -53,9 +53,7 @@
           </div>
         </div>
  
-        <!-- Material Qty and Max Qty -->
         <div class="flex gap-2">
-          <!-- Material Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Material Qty</label>
             <input type="number" class="textbox-150 w-full" formControlName="Qty" min="0" />
@@ -64,8 +62,7 @@
               <span *ngIf="damageForm.get('Qty')?.errors?.['min']">Quantity must be 0 or greater</span>
             </div>
           </div>
- 
-          <!-- Max Qty -->
+
           <div class="w-[25%]">
             <label class="block text-400">Max Qty</label>
             <input type="number" class="textbox-150 w-full" formControlName="Max" min="0" readonly/>
@@ -122,7 +119,6 @@
             </div>
           </div>
  
-          <!-- Max Qty -->
           <div class="w-[25%]">
             <label class="block text-400">Width</label>
             <input type="number" class="textbox-150 w-full" formControlName="Width" min="0" />

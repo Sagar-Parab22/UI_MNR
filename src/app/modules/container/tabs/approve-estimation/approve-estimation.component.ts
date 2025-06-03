@@ -155,11 +155,13 @@ export class ApproveEstimationComponent
       estimateStatus: "R",
       flag: "R",
       siteID: 4,
-      isActive: true,
+      isActive: true
     };
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
-      next: (data) => {},
+      next: (data) => {
+        this.route.navigate(['/container']);
+      },
       error: (error) => {
         this.logger?.error("error", error, this.constructor.name, "reEstimate");
       },

@@ -23,9 +23,9 @@ import {
   EstimateJob,
   ForemanData,
   JobOrderDetail,
-  RepairItem,
 } from "../models/model.interface";
 import { JobOrderService } from "../services/shared_data.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-job-order",
@@ -60,10 +60,10 @@ export class JobOrderComponent
     Qty: 0,
     TotalValue: 0,
   };
-  estimateID: number = 59;
+  estimateID: number = 0;
   siteID: number = 4;
   foremanData: ForemanData[] = [];
-  repairItem: JobOrderDetail;
+  repairItem: JobOrderDetail[] = [];
   workOrder: Estimate;
   selectedForemanId: string = "";
   remark: string = "";
@@ -76,7 +76,8 @@ export class JobOrderComponent
   constructor(
     public inject: Injector,
     private orderService: WorkJobOrderService,
-    private sharedData: JobOrderService
+    private sharedData: JobOrderService,
+    private route: ActivatedRoute
   ) {
     super(inject);
     this.initializeForm();
@@ -103,6 +104,12 @@ export class JobOrderComponent
     this.getForeManData();
     this.getWorkOrderData();
     this.getSpDetails();
+
+    this.route.queryParams
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((params: any) => {
+        this.estimateID = params['estimateId'];
+      });
   }
 
   private getWorkOrderData(): void {
@@ -208,6 +215,15 @@ export class JobOrderComponent
           this.repairItem = data.map((item: any) => ({
             ...item,
             IsEditable: false,
+            IssuanceQty: 0,
+            Remark: '',
+            Mode: item.Mode || '',
+            Code: item.Code || '',
+            PartCode: item.PartCode || '',
+            Description: item.Description || '',
+            IsRefrigerant: item.IsRefrigerant || false,
+            MaxQty: item.MaxQty || 0,
+            ConsumedQuantity: item.ConsumedQuantity || 0
           }));
         },
         error: (error) => {
@@ -240,8 +256,10 @@ export class JobOrderComponent
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
-            this.repairItem = data[this.index];
-            this.repairItem.IsEditable = false;
+            this.repairItem = data.map(item => ({
+              ...item,
+              IsEditable: false
+            }));
           }
         },
         error: (error) => {
@@ -265,17 +283,37 @@ export class JobOrderComponent
     }
   }
 
-  validateValue(item: RepairItem): void {
-    if (item.IssuanceQty > item.ReservedQty) {
-      item.IssuanceQty = item.ReservedQty;
+  validateValue(item: JobOrderDetail): void {
+    if (!item) return;
+    // Ensure IssuanceQuantity is a number
+    const issuanceQty = Number(item.IssuanceQuantity) || 0;
+    const reservedQty = Number(item.MaxQty) || 0;
+
+    if (issuanceQty > reservedQty) {
+      item.IssuanceQuantity = reservedQty;
     }
-    if (item.IssuanceQty < 0) {
-      item.IssuanceQty = 0;
+    if (issuanceQty < 0) {
+      item.IssuanceQuantity = 0;
     }
   }
 
-  toggleEdit(item: boolean): void {
-    item = !item;
+  toggleEdit(item: JobOrderDetail): void {
+    if (!item) return;
+    item.IsEditable = !item.IsEditable;
+    if (!item.IsEditable) {
+      this.validateValue(item);
+    }
+  }
+
+  onQuantityChange(item: JobOrderDetail): void {
+    if (!item) return;
+    this.validateValue(item);
+  }
+
+  onRemarkChange(item: JobOrderDetail, event: Event): void {
+    if (!item) return;
+    const textarea = event;
+    item.Remark = textarea;
   }
 
   ngOnDestroy(): void {

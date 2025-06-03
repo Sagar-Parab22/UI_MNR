@@ -125,7 +125,10 @@ export class DamageReportingService {
     debugger
     this.partData.next(partData);
     console.log(partData);
-    
+  }
+  
+   getPartData(): Observable<any> {
+    return this.partData.asObservable();
   }
   
 }
