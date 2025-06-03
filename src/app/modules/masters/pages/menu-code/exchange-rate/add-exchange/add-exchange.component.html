@@ -7,7 +7,7 @@
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
     <!-- Header with title and dropdown toggle -->
-    <h2 class="text-700-title">Exchange Code</h2>
+    <h2 class="text-700-title">Add Exchange Code</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
@@ -21,30 +21,98 @@
   <div *ngIf="showForm">
     <!-- First Row -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-      <div class="space-y-2">
+      <div>
+        <label class="text-400 block">Default Currency Code </label>
+        <input type="text" class="textbox-180 text-400 bg-bg-grey" readonly />
+      </div>
+      <div>
+        <label class="text-400 block"
+          >Currency Code <span class="text-text-red">*</span></label
+        >
+        <select
+          formControlName="CurrencyId"
+          class="textbox-180 text-400"
+          (change)="onCurrencyChange($event)"
+        >
+          <option value="">-- Select Currency --</option>
+          <option
+            *ngFor="let currency of masterService.currencyLists"
+            [value]="currency.ID"
+          >
+            {{ currency.Name }}
+          </option>
+        </select>
+        <div
+          *ngIf="
+            exchangeForm.get('CurrencyId')?.invalid &&
+            exchangeForm.get('CurrencyId')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          Currency Code is required.
+        </div>
+      </div>
+      <div>
+        <label class="text-400 block">Code Description</label>
+        <input
+          type="text"
+          class="textbox-180 text-400 bg-bg-grey"
+          [value]="codeDescription"
+          readonly
+        />
+      </div>
+      <div>
+        <label class="text-400 block">Rate Of Exchange(ROX)</label>
+        <input
+          type="number"
+          class="textbox-180 text-400"
+          formControlName="ROX"
+        />
+        <div
+          *ngIf="
+            exchangeForm.get('ROX')?.invalid && exchangeForm.get('ROX')?.touched
+          "
+          class="text-red-500 text-sm"
+        >
+          ROX is required.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div>
         <label class="block text-400">
-          ROX Valid From <span class="text-text-red">*</span>
+          Valid From <span class="text-text-red">*</span>
         </label>
         <div class="relative">
-          <input type="datetime-local" class="textbox-180 text-400" />
+          <input
+            type="datetime-local"
+            class="textbox-180 text-400"
+            formControlName="ValidFrom"
+            [min]="validFrom"
+          />
         </div>
         <div
           *ngIf="
-            exchangeForm.get('ROXValidFrom')?.invalid &&
-            exchangeForm.get('ROXValidFrom')?.touched
+            exchangeForm.get('ValidFrom')?.invalid &&
+            exchangeForm.get('ValidFrom')?.touched
           "
           class="text-text-red text-400 mt-1"
         >
           Valid ROX start date and time are required
         </div>
       </div>
-
-      <div class="space-y-2">
+      <div>
         <label class="block text-400">
-          ROX Valid Till <span class="text-text-red">*</span>
+          Valid Till <span class="text-text-red">*</span>
         </label>
         <div class="relative">
-          <input type="datetime-local" class="textbox-180 text-400" />
+          <input
+            type="datetime-local"
+            class="textbox-180 text-400"
+            formControlName="ValidUntil"
+            [min]="validFrom"
+          />
         </div>
         <div
           *ngIf="
@@ -56,21 +124,49 @@
           Valid ROX end date and time are required
         </div>
       </div>
-
-      <div class="space-y-2">
-        <label class="block text-400">
-          ROX Value <span class="text-text-red">*</span>
-        </label>
-        <div class="relative">
-          <input type="number" class="textbox-180 text-400" />
+      <div>
+        <label class="text-400 block">Is Tariff</label>
+        <div class="flex items-center pt-[5px]">
+          <label class="text-400 flex items-center gap-1 mr-4">
+            <input type="radio" [value]="true" formControlName="IsTariff" /> Yes
+          </label>
+          <label class="text-400 flex items-center gap-1">
+            <input type="radio" [value]="false" formControlName="IsTariff" /> No
+          </label>
+        </div>
+      </div>
+      <div>
+        <label class="text-400 block">Is Invoice</label>
+        <div class="flex items-center pt-[5px]">
+          <label class="text-400 flex items-center gap-1 mr-4">
+            <input type="radio" [value]="true" formControlName="IsInvoice" />
+            Yes
+          </label>
+          <label class="text-400 flex items-center gap-1">
+            <input type="radio" [value]="false" formControlName="IsInvoice" />
+            No
+          </label>
         </div>
       </div>
     </div>
 
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4 mt-4"
+    ></div>
+
     <!-- Footer Buttons -->
     <div class="flex justify-between gap-2">
-      <button type="button" class="btn-cancel">Reset</button>
-      <button type="button" class="btn-add">Add</button>
+      <button type="button" class="btn-cancel" (click)="onReset()">
+        Reset
+      </button>
+      <button
+        type="button"
+        class="btn-add"
+        (click)="onSubmit()"
+        [disabled]="exchangeForm.invalid || isSubmitting"
+      >
+        Add
+      </button>
     </div>
   </div>
 </div>

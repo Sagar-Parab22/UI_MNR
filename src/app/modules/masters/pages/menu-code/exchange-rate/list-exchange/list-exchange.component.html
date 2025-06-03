@@ -104,11 +104,152 @@
       </tbody>
     </table> -->
 
-    <app-sortable-table
+    <!-- <app-sortable-table
       [data$]="exchangeData$"
       [columns]="columns"
       [canDelete]="canDeleteRow"
       (deleteRow)="deleteRow($event)"
-    ></app-sortable-table>
+    ></app-sortable-table> -->
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-400 border border-border-grey">
+        <thead class="bg-bg-grey text-center">
+          <tr>
+            <th class="border-r border-white px-2 py-2 w-10">#</th>
+            <th class="border-r border-white px-2 py-2">Currency</th>
+            <th class="border-r border-white px-2 py-2">Is Invoice</th>
+            <th class="px-2 py-2">Is Tariff</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let row of currencyData; let i = index">
+            <tr class="border border-border-grey text-left even:bg-table-row">
+              <td class="px-2 py-2 cursor-pointer" (click)="toggleRow(i)">
+                <div class="flex items-center justify-center">
+                  <span class="text-text-blue">
+                    <ng-container *ngIf="expandedRows[i]; else plusIcon">
+                      <nz-icon nzType="minus" nzTheme="outline"></nz-icon>
+                    </ng-container>
+                    <ng-template #plusIcon>
+                      <nz-icon nzType="plus" nzTheme="outline"></nz-icon>
+                    </ng-template>
+                  </span>
+                </div>
+              </td>
+              <td class="px-2 py-2">{{ row.Currency }}</td>
+              <td class="px-2 py-2">Yes</td>
+              <td class="px-2 py-2">Yes</td>
+            </tr>
+
+            <!-- Expanded Row -->
+            <tr *ngIf="expandedRows[i]">
+              <td colspan="4" class="px-2 py-2 bg-[#FFF4F4]">
+                <!-- Top Section -->
+                <div class="flex justify-between items-center mb-2">
+                  <div>
+                    <div class="text-400 font-semibold">
+                      Invoicing Currency Code Description
+                    </div>
+                    <div class="text-400">{{ row.Currency }}</div>
+                  </div>
+                  <div>
+                    <div class="text-400 font-semibold">
+                      Tariff Currency Code Description
+                    </div>
+                    <div class="text-400">{{ row.Currency }}</div>
+                  </div>
+
+                  <div>
+                    <button
+                      *ngIf="!row.showForm"
+                      class="btn-add"
+                      (click)="row.showForm = true"
+                    >
+                      Update ROX
+                    </button>
+                    <button *ngIf="row.showForm" (click)="row.showForm = false">
+                      <nz-icon
+                        nzType="close"
+                        nzTheme="outline"
+                        class="text-black text-lg"
+                      ></nz-icon>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Update Form -->
+                <div
+                  *ngIf="row.showForm"
+                  class="grid grid-cols-4 gap-4 items-end mb-4"
+                >
+                  <div>
+                    <label class="block text-400">Rate of Exchange (ROX)</label>
+                    <input
+                      type="number"
+                      class="textbox-180 text-400"
+                      [(ngModel)]="row.newRate"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-400">Valid From</label>
+                    <input
+                      type="datetime-local"
+                      class="textbox-180 text-400"
+                      [(ngModel)]="row.validFrom"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-400">Valid Until</label>
+                    <input
+                      type="datetime-local"
+                      class="textbox-180 text-400"
+                      [(ngModel)]="row.validUntil"
+                    />
+                  </div>
+
+                  <div class="self-end">
+                    <button class="btn-add mb-4" (click)="saveRox(row)">
+                      Update
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ROX History Table -->
+                <table
+                  class="w-full border border-border-grey text-center text-400"
+                >
+                  <thead class="bg-border-grey text-400">
+                    <tr>
+                      <th class="border-r border-white px-2 py-2">Rate</th>
+                      <th class="border-r border-white px-2 py-2">
+                        Valid From
+                      </th>
+                      <th class="border-r border-white px-2 py-2">
+                        Valid Until
+                      </th>
+                      <th class="border-r border-white px-2 py-2">
+                        Updated On
+                      </th>
+                      <th class="px-2 py-2">Updated By</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let detail of row.Details" class="bg-white">
+                      <td class="px-2 py-2">{{ detail.Rate }}</td>
+                      <td class="px-2 py-2">{{ detail.ValidFrom }}</td>
+                      <td class="px-2 py-2">{{ detail.ValidUntil }}</td>
+                      <td class="px-2 py-2">{{ detail.UpdatedOn }}</td>
+                      <td class="px-2 py-2">{{ detail.UpdatedBy }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>

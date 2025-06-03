@@ -70,25 +70,22 @@
     </div>
 
     <!-- Row 2 -->
-    <div [formGroup]="form">
+    <div>
       <label class="block text-400">Quality Code</label>
-      <select formControlName="QualityId" class="textbox-180 text-400">
+      <select formControlName="QualityCode" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of qualityCodeList" [value]="option.ID">
-          {{ option.Name }}
+        <option *ngFor="let option of qualityCode" [value]="option">
+          {{ option }}
         </option>
       </select>
     </div>
 
     <div>
       <label class="block text-400">Condition Code</label>
-      <select formControlName="DamageId" class="textbox-180 text-400">
+      <select formControlName="DamageCode" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option
-          *ngFor="let option of conditionCodeList"
-          [value]="option.DMDamageId"
-        >
-          {{ option.DamageCode }}
+        <option *ngFor="let option of damageCode" [value]="option">
+          {{ option }}
         </option>
       </select>
     </div>

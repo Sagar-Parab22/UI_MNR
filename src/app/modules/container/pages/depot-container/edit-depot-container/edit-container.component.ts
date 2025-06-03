@@ -21,12 +21,14 @@ export class EditContainerComponent implements OnInit {
   editForm!: FormGroup;
   containerId!: any;
   isSubmitting: boolean = false;
-  conditionCodeList: any[] = [];
-  qualityCodeList: any[] = [];
+  // conditionCodeList: any[] = [];
+  // qualityCodeList: any[] = [];
+  selectedQualityCode: string = "";
   depotContainerList: any[] = [];
   yearOfManufactureList: any[] = [];
   container: any;
-  private filterNames: string[] = ["Estimated", "Damage"];
+  qualityCode: string[] = ["Damage", "Estimated"];
+  damageCode: string[] = ["TOK", "DMG"];
   selectedView: string = "";
   form: FormGroup;
   selectedOption: any;
@@ -40,40 +42,36 @@ export class EditContainerComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    this.getConditionCode();
-    this.getQualityCode();
+    // this.getConditionCode();
+    // this.getQualityCode();
     this.getYearOfManufacture();
     this.getContainerList();
 
     this.route.queryParams.subscribe((params) => {
       this.containerId = params["id"];
 
-      // Step 1: Get quality codes first
-      this.getQualityCode().then(() => {
-        // Step 2: Then load container details and patch matched QualityId
-        if (this.containerId) {
-          this.containerService.getContainerById(this.containerId).subscribe(
-            (data: any) => {
-              this.container = data[0];
-              this.editForm.patchValue(this.container);
+      // this.getQualityCode().then(() => {
+      //   if (this.containerId) {
+      //     this.containerService.getContainerById(this.containerId).subscribe(
+      //       (data: any) => {
+      //         this.container = data[0];
+      //         this.editForm.patchValue(this.container);
 
-              // Match QualityCode (string) to get QualityId (number)
-              const matched = this.qualityCodeList.find(
-                (q) => q.Name === this.container.QualityCode
-              );
+      //         const matched = this.qualityCodeList.find(
+      //           (q) => q.Name === this.container.QualityCode
+      //         );
+      //         if (matched) {
+      //           this.editForm.get("QualityId")?.setValue(matched.ID);
+      //         }
 
-              if (matched) {
-                this.editForm.get("QualityId")?.setValue(matched.ID);
-              }
-
-              this.getContainerList(); // optional
-            },
-            (error) => {
-              console.error("Error fetching container:", error);
-            }
-          );
-        }
-      });
+      //         this.getContainerList();
+      //       },
+      //       (error) => {
+      //         console.error("Error fetching container:", error);
+      //       }
+      //     );
+      //   }
+      // });
     });
   }
 
@@ -86,8 +84,8 @@ export class EditContainerComponent implements OnInit {
       CSCPlateNo: [""],
       DamageId: [""],
       DamageCode: [""],
-      QualityCode: [""],
       QualityId: [""],
+      QualityCode: [""],
       ManfMonthYr: [null],
       ContPayLoad: [""],
       ContTareWt: [""],
@@ -100,6 +98,24 @@ export class EditContainerComponent implements OnInit {
       EstimateType: [""],
     });
   }
+
+  // onContainerSelect(containerNo: string): void {
+  //   this.containerService
+  //     .getContainerDetailsByNumber(containerNo)
+  //     .subscribe((containerData) => {
+  //       const selectedQualityId = containerData.QualityId;
+
+  //       this.form.patchValue({
+  //         QualityCode: selectedQualityId,
+  //       });
+  //     });
+  // }
+
+  // loadQualityCodeList(): void {
+  //   this.containerService.getQualityCode().subscribe((data) => {
+  //     this.qualityCodeList = data;
+  //   });
+  // }
 
   loadContainerData(): void {
     this.containerService
@@ -129,6 +145,40 @@ export class EditContainerComponent implements OnInit {
       });
   }
 
+  private formatToDateTimeLocal(dateString: string): string | null {
+    if (!dateString) return null;
+
+    const parsedDate = new Date(dateString);
+
+    if (isNaN(parsedDate.getTime())) {
+      // fallback for non-standard formats like "29 Sep 2023 10:10"
+      const [day, mon, yearAndTime] = dateString.split(" ");
+      const monthMap: { [key: string]: string } = {
+        Jan: "01",
+        Feb: "02",
+        Mar: "03",
+        Apr: "04",
+        May: "05",
+        Jun: "06",
+        Jul: "07",
+        Aug: "08",
+        Sep: "09",
+        Oct: "10",
+        Nov: "11",
+        Dec: "12",
+      };
+      const [year, time] = yearAndTime.split(" ");
+      const isoString = `${year}-${monthMap[mon]}-${day.padStart(
+        2,
+        "0"
+      )}T${time}`;
+      return isoString;
+    }
+
+    // Standard ISO formatting
+    return parsedDate.toISOString().slice(0, 16); // yyyy-MM-ddTHH:mm
+  }
+
   fillContainerNo(selectedItem: any): void {
     if (!selectedItem || !selectedItem.ContainerNo) {
       return;
@@ -140,15 +190,19 @@ export class EditContainerComponent implements OnInit {
         next: (data: any[]) => {
           if (data && data.length > 0) {
             const containerData = data[0];
-
+            debugger;
             this.editForm.patchValue({
               ContainerNo: containerData.ContainerNo,
               ISOSizeType: containerData.ISOSizeType,
               DepotSzTy: containerData.DepotSzTy,
-              PhysicalInFlw: containerData.PhysicalInFlw,
+              PhysicalInFlw: this.formatToDateTimeLocal(
+                containerData.PhysicalInFlw
+              ),
               CSCPlateNo: containerData.CSCPlateNo,
               QualityId: containerData.QualityId.toString(),
+              QualityCode: containerData.QualityCode,
               DamageId: containerData.DamageId,
+              DamageCode: containerData.DamageCode,
               ManfMonthYr: containerData.ManfMonthYr,
               ContPayLoad: containerData.ContPayLoad,
               ContTareWt: containerData.ContTareWt,
@@ -162,9 +216,9 @@ export class EditContainerComponent implements OnInit {
             });
 
             // Optional: Set dropdown display label manually if needed
-            this.selectedOption = this.qualityCodeList.find(
-              (option) => option.ID === containerData.QualityId
-            );
+            this.editForm;
+            // .get("QualityCode")
+            // ?.setValue(containerData.QualityCode.toString());
           }
         },
         error: (err) => {
@@ -181,7 +235,7 @@ export class EditContainerComponent implements OnInit {
         ContainerNo: formValue.ContainerNo,
         ISOSizeType: formValue.ISOSizeType,
         DepotSzTy: formValue.DepotSzTy,
-        PhysicalInFlw: formValue.PhysicalInFlw,
+        PhysicalInFlw: this.formatToDateTimeLocal(formValue.PhysicalInFlw),
         OperatorCodeName: formValue.OperatorCodeName,
         CSCPlateNo: formValue.CSCPlateNo,
         QualityId: formValue.QualityId,
@@ -206,33 +260,33 @@ export class EditContainerComponent implements OnInit {
     }
   }
 
-  getConditionCode(): void {
-    this.containerService.getConditionCode().subscribe({
-      next: (data) => {
-        this.conditionCodeList = data;
-      },
-      error: (error) => {
-        console.error("Error fetching condition codes:", error);
-      },
-    });
-  }
+  // getConditionCode(): void {
+  //   this.containerService.getConditionCode().subscribe({
+  //     next: (data) => {
+  //       this.conditionCodeList = data;
+  //     },
+  //     error: (error) => {
+  //       console.error("Error fetching condition codes:", error);
+  //     },
+  //   });
+  // }
 
-  getQualityCode(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      this.containerService.getQualityCode().subscribe({
-        next: (data: any[]) => {
-          this.qualityCodeList = data.filter((item) =>
-            this.filterNames.includes(item.Name)
-          );
-          resolve();
-        },
-        error: (error) => {
-          console.error("Error fetching quality codes:", error);
-          reject(error);
-        },
-      });
-    });
-  }
+  // getQualityCode(): Promise<void> {
+  //   return new Promise((resolve, reject) => {
+  //     this.containerService.getQualityCode().subscribe({
+  //       next: (data: any[]) => {
+  //         this.qualityCodeList = data.filter((item) =>
+  //           this.filterNames.includes(item.Name)
+  //         );
+  //         resolve();
+  //       },
+  //       error: (error) => {
+  //         console.error("Error fetching quality codes:", error);
+  //         reject(error);
+  //       },
+  //     });
+  //   });
+  // }
 
   getContainerList(): void {
     this.containerService.getDepotContainer().subscribe({
