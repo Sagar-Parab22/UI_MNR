@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Injector, Output } from "@angular/core";
+import { Component, EventEmitter, Injector, Output, OnInit, OnDestroy } from "@angular/core";
 import { WorkOrderComponent } from "./work-order/work-order.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
@@ -7,12 +7,13 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { JobOrderService } from "./services/shared_data.service";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { WorkJobOrderService } from "../../services/wojo.service";
-import { from } from "rxjs/internal/observable/from";
+import { from, filter, of, takeUntil, Subject } from "rxjs";
+import { ActivatedRoute } from "@angular/router";
 import { mergeMap } from "rxjs/internal/operators/mergeMap";
 import { tap } from "rxjs/internal/operators/tap";
 import { catchError } from "rxjs/internal/operators/catchError";
 import { take } from "rxjs/internal/operators/take";
-import { filter, of } from "rxjs";
+import { Route } from "@angular/router";
 
 @Component({
   selector: "app-wojo-orders",
@@ -38,6 +39,10 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   jobOrderData: any;
   childData: string = "";
   @Output() submitted = new EventEmitter<void>();
+  EstimateID : number;
+
+  private destroy$ = new Subject<void>();
+  estimateId: number;
 
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
@@ -46,9 +51,18 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   constructor(
     private sharedData: JobOrderService,
     public inject: Injector,
-    private workjoborderService: WorkJobOrderService
+    private workjoborderService: WorkJobOrderService,
+    private route: ActivatedRoute,
   ) {
     super(inject);
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(params => {
+        this.estimateId = params['id'];
+      });
   }
 
   updateJobOrder(): void {
@@ -64,7 +78,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
             mergeMap((job) => {
               const data = {
                 GeoId: 4,
-                EstimateID: 59,
+                EstimateID: this.estimateId,
                 StaffId: job.AssignedTo,
                 Json_Values: [job],
                 CrtBy: 4,
@@ -98,7 +112,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   deleteWorkOrder() {
-    const EstiamteID = 59;
+    const EstiamteID = this.estimateId;
     const SiteID = 4;
     this.workjoborderService.deleteWorkOrder(EstiamteID, SiteID).subscribe({
       next: (res) => {
@@ -127,7 +141,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
           .pipe(
             mergeMap(({ index, ...jobOrder }) => {
               const data = {
-                EstimateId: 59,
+                EstimateId: this.estimateId,
                 JONo: jobOrder?.JobNo,
                 EstimateDtlID: jobOrder?.EstimateDtlId,
                 StaffId: jobOrder?.AssignedTo,
@@ -160,7 +174,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   updateWorkOrderData() {
     const data = {
       GeoId: 4,
-      EstimateID: 59,
+      EstimateID: this.estimateId,
       StaffId: this.childData,
       CrtBy: 4,
     };

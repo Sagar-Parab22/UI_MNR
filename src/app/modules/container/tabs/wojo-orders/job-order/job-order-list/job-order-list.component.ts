@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, Injector, Input, ViewChild } from "@angular/core";
+import { Component, Injector, Input, ViewChild, OnInit, OnDestroy } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { JobOrderComponent } from "../job-order.component";
@@ -7,6 +7,7 @@ import { takeUntil } from "rxjs/internal/operators/takeUntil";
 import { Subject } from "rxjs";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
 import { WorkJobOrderService } from "../../../../services/wojo.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-job-order-list",
@@ -31,22 +32,31 @@ export class JobOrderListComponent extends LoggerHolderMixin(
   jo = { show: false };
   @ViewChild("childRef") childComponent!: JobOrderComponent;
 
+  estimateId: number;
+
   toggleWorkOrder(): void {
     this.showWorkOrder = !this.showWorkOrder;
   }
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService
+    private orderService: WorkJobOrderService,
+    private route: ActivatedRoute
   ) {
     super(inject);
   }
 
   ngOnInit(): void {
-    const estimateID: number = 59;
-    const siteID: number = 4;
+    this.route.queryParams
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((params: any) => {
+        this.estimateId = params['estimateId'];
+      });
+  }
+
+  getJobOrderData() {
     this.orderService
-      .getJobOrder(estimateID, siteID)
+      .getJobOrder(this.estimateId, 4)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {

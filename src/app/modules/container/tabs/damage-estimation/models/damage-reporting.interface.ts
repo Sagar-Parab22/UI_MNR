@@ -193,4 +193,5 @@ export interface LocationCode {
     partNo4: number;
     partNo5: number;
     MaxQty: number;
+    partDtlNo:any;
   }

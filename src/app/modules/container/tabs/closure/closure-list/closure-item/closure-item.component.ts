@@ -26,7 +26,7 @@ import {
 } from "../../models/model.interface";
 import { CommonModule } from "@angular/common";
 import { ClosureSharedService } from "../../services/sharedService.service";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 
 @Component({
   selector: "app-closure-item",
@@ -46,6 +46,7 @@ export class ClosureItemComponent
   @Input() index!: number;
   private destroy$ = new Subject<void>();
   private activatedRoute = inject(ActivatedRoute);
+  private route = inject(Router);
   jobOrderData: EstimateDetails;
   pendingJobOrderCompletionList: JobOrder;
   reassignJobOrderList: any;
@@ -376,7 +377,7 @@ export class ClosureItemComponent
   }
 
   completeJobOrder() {
-    var data: any = {
+    const data: any = {
       EstimateId: this.EstimateID,
       JobOrderNo: this.pendingJobOrderCompletionList.JONumber,
       EstimateDtlID: this.EstimateDetailID,
@@ -386,20 +387,34 @@ export class ClosureItemComponent
       .completeJobOrder(data)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (data) => {
-          debugger;
+        next: (response) => {
+          // Navigate to container list with success state
+          this.route.navigate(['/container'], {
+            queryParams: {
+              status: 'success',
+              message: 'Job order completed successfully',
+              refresh: true
+            }
+          });
         },
         error: (error) => {
           this.logger?.error(
-            "Error occured ",
+            "Error occurred",
             error,
             this.constructor.name,
-            "InsertTimeSheet"
+            "completeJobOrder"
           );
-        },
+          // Navigate with error state
+          this.route.navigate(['/container'], {
+            queryParams: {
+              status: 'error',
+              message: 'Failed to complete job order'
+            }
+          });
+        }
       });
-    // throw new Error("Method not implemented.");
   }
+
   onDelete() {
     const data: any = {
       JONo: this.pendingJobOrderCompletionList.JONumber,

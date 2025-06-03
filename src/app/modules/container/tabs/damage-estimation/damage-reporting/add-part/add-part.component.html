@@ -42,16 +42,15 @@
             Quantity is required and must be greater than 0
           </div>
         </div>
-
         <!-- Max Qty -->
         <div class="w-[25%]">
           <label class="block text-400">Max Qty</label>
-          <div class="relative">
+          <div>
             <input
               type="number"
               [value]="maxQty"
               [disabled]="isMaxQtyDisabled || isLoading"
-              class="textbox-150 w-full"
+              class="textbox-150 w-full bg-gray-100"
               [class.opacity-50]="isLoading"
               readonly
             />
