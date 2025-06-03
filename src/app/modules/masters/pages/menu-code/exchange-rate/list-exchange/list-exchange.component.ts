@@ -9,12 +9,15 @@ import { PaginationComponent } from "../../../../../../shared/components/paginat
 import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
 import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 @Component({
   selector: "app-list-exchange",
   standalone: true,
   imports: [
     CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
     NzIconModule,
     SortIconComponent,
     SortableTableComponent,
@@ -34,6 +37,59 @@ export class ListExchangeComponent {
   masterService = inject(MastersService);
 
   constructor(private excelExportService: ExcelExportService) {}
+
+  currencyData = [
+    {
+      Currency: "XOF/CFA Franc",
+      showForm: false,
+      newRate: null,
+      validFrom: "",
+      validUntil: "",
+      Details: [
+        {
+          Rate: 1,
+          ValidFrom: "01 Jan 01 05:30",
+          ValidUntil: "17 May 21 05:30",
+          UpdatedOn: "15 Mar 14 11:39",
+          UpdatedBy: "adm001",
+        },
+      ],
+    },
+  ];
+
+  expandedRows: boolean[] = [];
+
+  toggleRow(index: number) {
+    this.expandedRows[index] = !this.expandedRows[index];
+  }
+
+  saveRox(row: any) {
+    if (row.newRate && row.validFrom && row.validUntil) {
+      row.Details.unshift({
+        Rate: row.newRate,
+        ValidFrom: this.formatDate(row.validFrom),
+        ValidUntil: this.formatDate(row.validUntil),
+        UpdatedOn: new Date().toLocaleString(),
+        UpdatedBy: "admin", // Or fetch from auth
+      });
+
+      row.newRate = null;
+      row.validFrom = "";
+      row.validUntil = "";
+      row.showForm = false;
+    }
+  }
+
+  formatDate(dateStr: string): string {
+    const date = new Date(dateStr);
+    return date.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
 
   ngOnInit(): void {
     this.getExchange();

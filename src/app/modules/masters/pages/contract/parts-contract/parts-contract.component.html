@@ -130,6 +130,7 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidFrom"
+          [min]="validFrom"
           [class.border-red-500]="
             partForm.get('ValidFrom')?.invalid &&
             partForm.get('ValidFrom')?.touched
@@ -156,6 +157,7 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidUntil"
+          [min]="validFrom"
           [class.border-red-500]="
             partForm.get('ValidUntil')?.invalid &&
             partForm.get('ValidUntil')?.touched
