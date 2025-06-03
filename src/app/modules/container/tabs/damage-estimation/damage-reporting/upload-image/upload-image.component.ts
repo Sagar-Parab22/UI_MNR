@@ -1,13 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, ElementRef, Input, OnInit, ViewChild } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ContainerService } from "../../../../services/container.service";
 import { ImageViewerComponent } from "../../../../../../shared/components/image-viewer/image-viewer.component";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-upload-image",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ImageViewerComponent],
+  imports: [CommonModule, NzIconModule, ImageViewerComponent, StatusMessageComponent],
   templateUrl: "./upload-image.component.html",
   styleUrl: "./upload-image.component.css",
 })
@@ -20,8 +21,13 @@ export class UploadImageComponent implements OnInit {
   containerId: string = ""; // This should be passed from parent component
   @Input() containerData!: any;
   showViewer = false;
+  statusMessage: string | null = null;
+  statusType: 'success' | 'error' = 'success';
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
-  constructor(private containerService: ContainerService) {}
+
+
+  constructor(private containerService: ContainerService) { }
 
   ngOnInit() {
     // Initialize component
@@ -50,25 +56,42 @@ export class UploadImageComponent implements OnInit {
     for (const file of this.selectedFiles) {
       const reader = new FileReader();
       reader.onload = () => {
-        const base64 = reader.result as string;
-        const base64String = (reader.result as string).split(",")[1];
-        const body = {
-          image: base64String, // key: 'image', value: base64 string
-        };
+        const fileName = file.name;
+        // const base64 = reader.result as string;
+        // const base64String = (reader.result as string).split(",")[1];
+        // const body = {
+        //   image: base64String, // key: 'image', value: base64 string
+        // };
         this.containerService
-          .uploadImage(base64String, this.containerData.ID)
+          .uploadImage(fileName, this.containerData.ID)
           .subscribe({
             next: (response: any) => {
-              console.log("Response:", response);
+              //console.log("Response:", response);
+              this.handleSuccess();
+              this.clearFileInput();
             },
             error: (err: any) => {
-              console.error("Upload error:", err);
+              //console.error("Upload error:", err);
+              this.handleError()
             },
           });
       };
       reader.readAsDataURL(file);
     }
     this.selectedFiles = [];
+    this.uploadedFiles = [];
+  }
+  handleSuccess() {
+    this.statusMessage = 'Upload successful';
+    this.statusType = 'success';
+  }
+  handleError() {
+    this.statusMessage = 'Something went wrong';
+    this.statusType = 'error';
+  }
+
+  clearFileInput(): void {
+    this.fileInput.nativeElement.value = '';
   }
 
   getImageOfDamageContainer(): void {

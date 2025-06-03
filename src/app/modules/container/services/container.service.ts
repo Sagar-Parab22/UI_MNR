@@ -208,14 +208,17 @@ export class ContainerService {
     );
   }
 
-  uploadImage(base64: string, id: any): Observable<any> {
+  uploadImage(fileName: string, id: any): Observable<any> {
     const headers = new HttpHeaders({
       "Content-Type": "application/json",
       EstimateID: id,
     });
     return this.http.post(
       API_URLS.EST_CREATE.UPLOAD_IMAGE,
-      JSON.stringify(base64),
+      {
+        "fileName": fileName,
+      },
+     // JSON.stringify(base64),
       { headers }
     );
   }
