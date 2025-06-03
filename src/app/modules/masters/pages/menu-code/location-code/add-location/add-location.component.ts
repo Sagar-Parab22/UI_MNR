@@ -80,6 +80,7 @@ export class AddLocationComponent {
       next: (data: any) => {
         this.locationData = data;
         this.locationForm.patchValue({
+          ID: data.id,
           Code: data.code,
           Name: data.name,
           LongName: data.longName,
@@ -108,6 +109,7 @@ export class AddLocationComponent {
 
   private initForm(): void {
     this.locationForm = this.fb.group({
+      ID: [0],
       Code: ["", [Validators.required]],
       Name: ["", Validators.required],
       LongName: [""],
@@ -147,14 +149,17 @@ export class AddLocationComponent {
         // Find if code exists
         const duplicateCode = code
           ? response.find(
-              (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
+              (loc: any) =>
+                loc.Code.toLowerCase() === code.toLowerCase() &&
+                String(loc.ID) !== String(this.locationId) // Exclude current record
             )
           : null;
 
-        // Find if name exists
         const duplicateName = name
           ? response.find(
-              (loc: any) => loc.Name.toLowerCase() === name.toLowerCase()
+              (loc: any) =>
+                loc.Name.toLowerCase() === name.toLowerCase() &&
+                String(loc.ID) !== String(this.locationId) // Exclude current record
             )
           : null;
 
@@ -191,24 +196,14 @@ export class AddLocationComponent {
     if (this.operationType == "Add") {
       debugger;
       this.masterService.addLocation(this.locationForm.value).subscribe({
-        next: (response: any) => {
-          if (response.messages && response.messages.length5 > 0) {
-            const message = response.messages[0];
-            if (message.description) {
-              this.sharedService.setSuccessMessage(message.description);
-              this.locationForm.reset();
-            }
-            if (message.code) {
-              let locationId = message.code;
-              console.log("Location ID:", locationId);
-            }
-            setTimeout(() => {
-              window.location.reload();
-            }, 2000);
-          }
+        next: () => {
+          this.sharedService.setSuccessMessage(
+            "Location Code Added successfully."
+          );
+          this.locationForm.reset();
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
-          this.locationForm.reset();
+          this.router.navigate(["/masters/location/add-component"]);
         },
         error: (error) => {
           console.error("Error adding component:", error);
@@ -225,7 +220,7 @@ export class AddLocationComponent {
           this.sharedService.setSuccessMessage(
             "Location Code Updated successfully."
           );
-          this.location.back();
+          this.router.navigate(["/masters/location/add-component"]);
         },
       });
     }
