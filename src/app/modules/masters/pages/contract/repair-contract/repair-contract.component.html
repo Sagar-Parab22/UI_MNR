@@ -82,7 +82,7 @@
         >Operator Code <span class="text-text-red">*</span></label
       >
       <select
-        class="textbox-420 text-400 w-[100%]"
+        class="textbox-180 text-400"
         formControlName="OperatorId"
         [class.border-red-500]="
           form.get('OperatorId')?.invalid && form.get('OperatorId')?.touched
@@ -115,6 +115,7 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidFrom"
+          [min]="validFrom"
           [class.border-red-500]="
             form.get('ValidFrom')?.invalid && form.get('ValidFrom')?.touched
           "
@@ -137,6 +138,7 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidUntil"
+          [min]="validFrom"
           [class.border-red-500]="
             form.get('ValidUntil')?.invalid && form.get('ValidUntil')?.touched
           "

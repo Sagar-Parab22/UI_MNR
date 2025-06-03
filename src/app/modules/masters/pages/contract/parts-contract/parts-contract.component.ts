@@ -12,6 +12,7 @@ import { MastersService } from "../../../services/masters.service";
 import { finalize } from "rxjs/operators";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { Router } from "@angular/router";
+import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
 
 interface ContractCode {
   contractCode: string;
@@ -50,7 +51,9 @@ export class PartsContractComponent {
   operatorCodeList: any[] = [];
   PartsContractData: any[] = [];
   sharedService = inject(SharedDataService);
+  dateTimeUtils = inject(dateTimeUtils);
   ContractCodeId: number = 0;
+  validFrom: string = "";
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
@@ -76,11 +79,12 @@ export class PartsContractComponent {
         OperatorId: [""],
         CrtByTokenID: [Number("1234")],
         files: [""],
-      },
-      {
-        validators: this.dateTimeRangeValidator,
       }
+      // {
+      //   validators: this.dateTimeRangeValidator,
+      // }
     );
+    this.validFrom = this.dateTimeUtils.getCurrentDateTimeLocal();
   }
 
   private dateTimeRangeValidator(

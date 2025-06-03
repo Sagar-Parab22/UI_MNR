@@ -12,6 +12,7 @@ import { MastersService } from "../../../services/masters.service";
 import { NgxSpinnerService } from "ngx-spinner";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { Router } from "@angular/router";
+import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
 
 @Component({
   selector: "app-hours-contract",
@@ -30,15 +31,16 @@ export class HoursContractComponent {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  dateTimeUtils = inject(dateTimeUtils);
   PartsContractData: any[] = [];
   ContractCodeId: number = 0;
   isLoading: boolean = false;
   error: string | null = null;
+  validFrom: string = "";
 
   constructor(
     private location: Location,
     private fb: FormBuilder,
-    private _spinner: NgxSpinnerService,
     private router: Router
   ) {}
 
@@ -47,6 +49,7 @@ export class HoursContractComponent {
   ngOnInit(): void {
     this.initForm();
     this.getContractCodeList();
+    this.validFrom = this.dateTimeUtils.getCurrentDateTimeLocal();
   }
 
   initForm(): void {
@@ -62,24 +65,24 @@ export class HoursContractComponent {
         OperatorId: [""],
         CrtByTokenID: [Number("1234")],
         files: [""],
-      },
-      {
-        validators: this.dateTimeRangeValidator,
       }
+      // {
+      //   // validators: this.dateTimeRangeValidator,
+      // }
     );
   }
 
-  dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-    const startDate = new Date(control.get("ValidFrom")?.value);
-    const endDate = new Date(control.get("ValidUntil")?.value);
+  // dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
+  //   const startDate = new Date(control.get("ValidFrom")?.value);
+  //   const endDate = new Date(control.get("ValidUntil")?.value);
 
-    if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
-      if (endDate <= startDate) {
-        return { dateTimeRange: true };
-      }
-    }
-    return null;
-  }
+  //   if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
+  //     if (endDate <= startDate) {
+  //       return { dateTimeRange: true };
+  //     }
+  //   }
+  //   return null;
+  // }
 
   goBack(event: Event): void {
     event.preventDefault();

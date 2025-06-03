@@ -64,6 +64,7 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidFrom"
+          [min]="validFrom"
         />
       </div>
       <div
@@ -86,6 +87,7 @@
           type="datetime-local"
           class="textbox-180 text-400"
           formControlName="ValidUntil"
+          [min]="validFrom"
         />
       </div>
       <div
