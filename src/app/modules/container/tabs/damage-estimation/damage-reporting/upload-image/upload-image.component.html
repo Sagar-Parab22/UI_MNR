@@ -3,11 +3,7 @@
   <div class="flex justify-between items-center mb-4">
     <h2 class="text-700-title">Damage Reporting</h2>
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-      <nz-icon
-        [nzType]="showForm ? 'up-circle' : 'down-circle'"
-        nzTheme="outline"
-        class="up-down-circle"
-      />
+      <nz-icon [nzType]="showForm ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle" />
     </button>
   </div>
 
@@ -15,21 +11,11 @@
   <div *ngIf="showForm">
     <div *ngIf="isExpanded">
       <label class="block text-400">Upload CIR/images of Damage</label>
+      <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
       <div class="flex items-center gap-4 mb-4">
-        <input
-          type="text"
-          [value]="uploadedFiles.join(', ')"
-          readonly
-          class="textbox-420 cursor-not-allowed"
-        />
+        <input type="text" [value]="uploadedFiles.join(', ')" readonly class="textbox-420 cursor-not-allowed" />
 
-        <input
-          type="file"
-          id="fileInput"
-          class="hidden"
-          (change)="onFileSelected($event)"
-          multiple
-        />
+        <input type="file" id="fileInput" class="hidden" #fileInput (change)="onFileSelected($event)" multiple />
 
         <button type="button" class="btn-cancel" (click)="browseFiles()">
           Browse
@@ -39,38 +25,25 @@
         [src]="imageOfDamageContainer" 
         style="width: 100px; height: 100px; margin-top: 10px;" 
         alt="Damage Container Image" /> -->
-        <button
-          type="button"
-          class="btn-cancel"
-          (click)="getImageOfDamageContainer()"
-        >
+        <button type="button" class="btn-cancel" (click)="getImageOfDamageContainer()">
           View Images of Damage
         </button>
       </div>
-      <app-image-viewer
-        [images]="imageOfDamageContainer"
-        [show]="showViewer"
-        (closeViewer)="showViewer = false"
-      ></app-image-viewer>
+      <app-image-viewer [images]="imageOfDamageContainer" [show]="showViewer"
+        (closeViewer)="showViewer = false"></app-image-viewer>
 
       <!-- File tags -->
-      <div
-        *ngFor="let file of uploadedFiles; let i = index"
-        class="flex items-center gap-4 w-1/2 text-sm text-blue-600 underline mb-1"
-      >
-        <span class="cursor-pointer">File Name</span>
-        <button
-          type="button"
-          (click)="removeFile(i)"
-          class="text-red-600 text-lg leading-none font-bold"
-        >
+      <div *ngFor="let file of uploadedFiles; let i = index"
+        class="flex items-center gap-4 w-1/2 text-sm text-blue-600 underline mb-1">
+        <span class="cursor-pointer">{{file}}</span>
+        <button type="button" (click)="removeFile(i)" class="text-red-600 text-lg leading-none font-bold">
           ×
         </button>
       </div>
 
       <!-- Upload -->
       <div class="mt-4">
-        <button type="button" class="btn-add" (click)="onUpload()">
+        <button type="button" class="btn-add" (click)="onUpload()" *ngIf="selectedFiles.length > 0">
           Upload
         </button>
       </div>

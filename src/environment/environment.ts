@@ -10,6 +10,7 @@ export const environment = {
     "http://172.16.23.54:9293/login?Appkey=01341779-797C-4455-A291-E23FC10CBD34&SiteKey=2222&EntityKey=333&ReturnUrl=",
   EntraUserAPIUrl: "http://172.16.23.54:9091/",
   logoutUrl: "https://umnapiqa.logstarerp.com/api/Auth/logout",
-  azureStorageConnectionString: "YOUR_AZURE_STORAGE_CONNECTION_STRING_HERE",
-  azureStorageContainerName: "your-blob-container-name",
+  azureStorageConnectionString: "https://mnrblbstg01.blob.core.windows.net/images?sp=rcwl&st=2025-06-02T09:04:07Z&se=2025-07-01T17:04:07Z&sv=2024-11-04&sr=c&sig=yufzvRmeVYIueNaF3LPgG4Stq44hOtJ4gM88msUOtGc%3D",
+  azureStorageContainerName: "mnrblbstg01",
+  sasToken:"sp=rcwl&st=2025-06-02T09:04:07Z&se=2025-07-01T17:04:07Z&sv=2024-11-04&sr=c&sig=yufzvRmeVYIueNaF3LPgG4Stq44hOtJ4gM88msUOtGc%3D",
 };
