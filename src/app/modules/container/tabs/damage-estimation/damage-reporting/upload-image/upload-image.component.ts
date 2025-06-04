@@ -1,9 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { Component, ElementRef, Input, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, inject, Input, OnInit, ViewChild } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ContainerService } from "../../../../services/container.service";
 import { ImageViewerComponent } from "../../../../../../shared/components/image-viewer/image-viewer.component";
 import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
+//import { BlobStorageService } from "../../../../../../shared/service/blob.service";
+import { AzureStorageService } from "../../../../../../shared/service/azure-storage.service";
 
 @Component({
   selector: "app-upload-image",
@@ -25,7 +27,7 @@ export class UploadImageComponent implements OnInit {
   statusType: 'success' | 'error' = 'success';
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
-
+  private blobService = inject(AzureStorageService)
 
   constructor(private containerService: ContainerService) { }
 
@@ -50,33 +52,32 @@ export class UploadImageComponent implements OnInit {
     this.selectedFiles.splice(index, 1);
   }
 
-  onUpload(): void {
-    if (this.selectedFiles.length === 0) return;
+ async onUpload() {
+
+    //if (this.selectedFiles.length === 0) return;
+    // const file = event.target.files[0];
+    // if (!file) return;
+
+    console.log('Selected Files:', this.selectedFiles);
+
 
     for (const file of this.selectedFiles) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const fileName = file.name;
-        // const base64 = reader.result as string;
-        // const base64String = (reader.result as string).split(",")[1];
-        // const body = {
-        //   image: base64String, // key: 'image', value: base64 string
-        // };
-        this.containerService
-          .uploadImage(fileName, this.containerData.ID)
-          .subscribe({
-            next: (response: any) => {
-              //console.log("Response:", response);
-              this.handleSuccess();
-              this.clearFileInput();
-            },
-            error: (err: any) => {
-              //console.error("Upload error:", err);
-              this.handleError()
-            },
-          });
-      };
-      reader.readAsDataURL(file);
+      const fileName = file.name;
+      const url = await this.blobService.uploadFile(file)
+      console.log('Uploaded File URL:', url);
+       // this.containerService
+        //   .uploadImage(fileName, this.containerData.ID)
+        //   .subscribe({
+        //     next: (response: any) => {
+        //       //console.log("Response:", response);
+        //       this.handleSuccess();
+        //       this.clearFileInput();
+        //     },
+        //     error: (err: any) => {
+        //       //console.error("Upload error:", err);
+        //       this.handleError()
+        //     },
+        //   });
     }
     this.selectedFiles = [];
     this.uploadedFiles = [];
