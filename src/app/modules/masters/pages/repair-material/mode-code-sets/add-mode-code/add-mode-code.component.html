@@ -1,37 +1,64 @@
 <form [formGroup]="form">
   <div class="w-full border border-border-grey p-4 bg-white">
     <!-- Header -->
-    <div class="flex items-center justify-between border-b border-border-grey mb-4">
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
       <h2 class="text-700-title">Add New Mode + Code</h2>
-      <button type="button" (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
-        <nz-icon [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle" />
+      <button
+        type="button"
+        (click)="toggleForm()"
+        class="p-2 rounded hover:bg-gray-200"
+      >
+        <nz-icon
+          [nzType]="isPanelOpen ? 'up-circle' : 'down-circle'"
+          nzTheme="outline"
+          class="up-down-circle"
+        />
       </button>
     </div>
 
     <!-- Content Toggle -->
-    <div [ngClass]="{
-      'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
-      'max-h-[1000px] opacity-100 overflow-visible': isPanelOpen
-    }" class="transition-all duration-500 ease-in-out px-4 py-3">
-
+    <div
+      [ngClass]="{
+        'max-h-0 opacity-0 overflow-hidden': !isPanelOpen,
+        'max-h-[1000px] opacity-100 overflow-visible': isPanelOpen
+      }"
+      class="transition-all duration-500 ease-in-out px-4 py-3"
+    >
       <div *ngIf="showForm">
-        <div class="flex w-full items-start gap-4">
+        <div class="flex items-start gap-4">
           <!-- Column 1 -->
           <div class="flex flex-col gap-2 w-[25%]">
             <div>
-              <label class="text-400 block">Repair Mode+Code Set Code <span class="text-text-red">*</span></label>
-              <input type="text" class="textbox-180 text-400" formControlName="RepairCode" />
+              <label class="text-400 block"
+                >Repair Mode+Code <span class="text-text-red">*</span></label
+              >
+              <input
+                type="text"
+                class="textbox-180 text-400"
+                formControlName="RepairCode"
+              />
             </div>
-            
 
             <div>
               <label class="text-400 block">Active</label>
               <div class="flex items-center pt-[5px]">
                 <label class="text-400 flex items-center gap-1 mr-4">
-                  <input type="radio" value="yes" formControlName="IsActive" /> Yes
+                  <input
+                    type="radio"
+                    formControlName="IsActive"
+                    [value]="true"
+                  />
+                  Yes
                 </label>
                 <label class="text-400 flex items-center gap-1">
-                  <input type="radio" value="no" formControlName="IsActive" /> No
+                  <input
+                    type="radio"
+                    formControlName="IsActive"
+                    [value]="false"
+                  />
+                  No
                 </label>
               </div>
             </div>
@@ -39,51 +66,109 @@
 
           <!-- Column 2 -->
           <div class="w-[25%]">
-            <label class="text-400 block">Repair Mode+Code Set Name <span class="text-text-red">*</span></label>
-            <input type="text" class="textbox-180 text-400" formControlName="RepairName" />
+            <label class="text-400 block"
+              >Repair Mode+Code Description
+              <span class="text-text-red">*</span></label
+            >
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="RepairDescription"
+            />
+          </div>
+          <!-- <div>
+            <label class="text-400 block"
+              >Repair Mode <span class="text-text-red">*</span></label
+            >
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="RepairSetMode"
+            />
           </div>
           <div>
-            <label class="text-400 block">Repair Mode <span class="text-text-red">*</span></label>
-            <input type="text" class="textbox-180 text-400" formControlName="RepairSetMode" />
+            <label class="text-400 block"
+              >Repair Code <span class="text-text-red">*</span></label
+            >
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="RepairSetCode"
+            />
           </div>
           <div>
-            <label class="text-400 block">Repair Code <span class="text-text-red">*</span></label>
-            <input type="text" class="textbox-180 text-400" formControlName="RepairSetCode" />
-          </div>
-          <div>
-            <label class="text-400 block">Repair Mode+Code Description <span class="text-text-red">*</span></label>
-            <input type="text" class="textbox-180 text-400" formControlName="RepairDescrption" />
-          </div>
-          <!-- Column 3 -->
-          <!-- <div class="w-[50%] flex flex-col gap-2" formGroupName="multipliers">
-            <div class="flex items-center">
-              <label class="text-400 block w-[60%]">00 / Trial Cost multiplier:</label>
-              <input type="number" class="textbox-180 w-28 text-400" formControlName="trial" />
-            </div>
-            <div class="flex items-center">
-              <label class="text-400 block w-[60%]">IRM / Iron Raw Material Cost multiplier:</label>
-              <input type="number" class="textbox-180 w-28 text-400" formControlName="iron" />
-            </div>
-            <div class="flex items-center">
-              <label class="text-400 block w-[60%]">GP / Gross Profit Margin Cost multiplier:</label>
-              <input type="number" class="textbox-180 w-28 text-400" formControlName="grossProfit" />
-            </div>
-            <div class="flex items-center">
-              <label class="text-400 block w-[60%]">N01 / Door Handle Cost multiplier:</label>
-              <input type="number" class="textbox-180 w-28 text-400" formControlName="doorHandle" />
-            </div>
-            <div class="flex items-center">
-              <label class="text-400 block w-[60%]">CL0 / Maersk Cost multiplier:</label>
-              <input type="number" class="textbox-180 w-28 text-400" formControlName="maersk" />
-            </div>
+            <label class="text-400 block"
+              >Repair Mode+Code Description
+              <span class="text-text-red">*</span></label
+            >
+            <input
+              type="text"
+              class="textbox-180 text-400"
+              formControlName="RepairDescrption"
+            />
           </div> -->
+          <!-- Column 3 -->
+          <div class="w-[50%] flex flex-col gap-2">
+            <div class="flex items-center">
+              <label class="text-400 block w-[60%]"
+                >00 / Trial Cost multiplier:</label
+              >
+              <input
+                type="number"
+                class="textbox-180 w-28 text-400"
+                formControlName="trial"
+              />
+            </div>
+            <div class="flex items-center">
+              <label class="text-400 block w-[60%]"
+                >IRM / Iron Raw Material Cost multiplier:</label
+              >
+              <input
+                type="number"
+                class="textbox-180 w-28 text-400"
+                formControlName="iron"
+              />
+            </div>
+            <div class="flex items-center">
+              <label class="text-400 block w-[60%]"
+                >GP / Gross Profit Margin Cost multiplier:</label
+              >
+              <input
+                type="number"
+                class="textbox-180 w-28 text-400"
+                formControlName="grossProfit"
+              />
+            </div>
+            <div class="flex items-center">
+              <label class="text-400 block w-[60%]"
+                >N01 / Door Handle Cost multiplier:</label
+              >
+              <input
+                type="number"
+                class="textbox-180 w-28 text-400"
+                formControlName="doorHandle"
+              />
+            </div>
+            <div class="flex items-center">
+              <label class="text-400 block w-[60%]"
+                >CL0 / Maersk Cost multiplier:</label
+              >
+              <input
+                type="number"
+                class="textbox-180 w-28 text-400"
+                formControlName="maersk"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Footer Buttons -->
       <div class="flex justify-between mt-4">
-        <button type="button" class="btn-cancel" (click)="onReset()">Reset</button>
-        <button type="submit" class="btn-add"   (click)="onSubmit()">Add</button>
+        <button type="button" class="btn-cancel" (click)="onReset()">
+          Reset
+        </button>
+        <button type="submit" class="btn-add" (click)="onSubmit()">Add</button>
       </div>
     </div>
   </div>

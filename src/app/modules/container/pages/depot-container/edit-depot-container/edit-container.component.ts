@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, inject, OnInit } from "@angular/core";
 import {
   FormGroup,
   FormBuilder,
@@ -9,6 +9,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
 import { CommonModule } from "@angular/common";
 import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 
 @Component({
   selector: "app-edit-container",
@@ -31,6 +32,7 @@ export class EditContainerComponent implements OnInit {
   damageCode: string[] = ["TOK", "DMG"];
   selectedView: string = "";
   form: FormGroup;
+  sharedService = inject(SharedDataService);
   selectedOption: any;
 
   constructor(
@@ -201,7 +203,7 @@ export class EditContainerComponent implements OnInit {
               CSCPlateNo: containerData.CSCPlateNo,
               QualityId: containerData.QualityId.toString(),
               QualityCode: containerData.QualityCode,
-              DamageId: containerData.DamageId,
+              DamageId: containerData.DamageId.toString(),
               DamageCode: containerData.DamageCode,
               ManfMonthYr: containerData.ManfMonthYr,
               ContPayLoad: containerData.ContPayLoad,
@@ -254,8 +256,8 @@ export class EditContainerComponent implements OnInit {
       };
 
       this.containerService.addDepotContainer(payload).subscribe(() => {
-        alert("Container updated successfully!");
-        this.router.navigate(["/containers"]);
+        this.sharedService.setSuccessMessage("Container updated successfully!");
+        this.router.navigate(["/container/depot"]);
       });
     }
   }

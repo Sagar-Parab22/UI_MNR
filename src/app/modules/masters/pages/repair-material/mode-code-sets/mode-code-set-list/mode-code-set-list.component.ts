@@ -82,12 +82,9 @@ export class ModeCodeSetListComponent {
 
   editRow(row: any): void {
     console.log("Editing row:", row);
-    this.router.navigate(
-      ["masters/repair-material/mode-code-sets/add-component"],
-      {
-        queryParams: { id: row.ID },
-      }
-    );
+    this.router.navigate(["masters/repair-material/mode-code-sets/view"], {
+      queryParams: { id: row.ID },
+    });
   }
 
   promptDelete(row: any): void {

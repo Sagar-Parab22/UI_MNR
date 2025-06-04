@@ -4,7 +4,7 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
 import { Router } from "@angular/router";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { Observable, of } from "rxjs";
+import { map, Observable, of } from "rxjs";
 import { SharedDataService } from "../../../../shared/service/shared-data.service";
 import { TableColumnSort } from "../../../masters/models/table-col-sort";
 import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from "../../table-configs/external-containers.columns";
@@ -49,6 +49,7 @@ export class DepotContainerComponent {
 
     this.searchForm = this.fb.group({
       search: [""],
+      EstimateStatus: ["All"],
     });
 
     // Subscribe to success message stream
@@ -82,6 +83,27 @@ export class DepotContainerComponent {
       },
     });
   }
+
+  fetchEstimationStatus() {
+    const status = this.searchForm.get("EstimateStatus")?.value;
+    this.DepotContainerListData$ = this.containerService
+      .getDepotContainers()
+      .pipe(
+        map((locations: any[]) => {
+          if (status === "New") {
+            return locations.filter((loc) => loc.EstimateStatus === "New");
+          }
+          return locations;
+        })
+      );
+  }
+
+  onEstimateStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get("EstimateStatus")?.setValue(selectedValue);
+    this.fetchEstimationStatus();
+  }
+
   addNewContainer() {
     this.router.navigate(["container/depot/add"]);
   }

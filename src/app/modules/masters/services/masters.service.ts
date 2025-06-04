@@ -38,6 +38,7 @@ import { Staff, StaffResponse } from "../models/satff-list/staffList.interface";
 import {
   ModeCodeSet,
   ModeCodeSetResponse,
+  RepairSet,
 } from "../models/mode-code-set/modeCodeSet.interface";
 import { encodeBase64 } from "../../../shared/utils/base64.util";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
@@ -613,7 +614,7 @@ export class MastersService {
   }
 
   updateModeCodeSet(
-    modeCodeSetBody: ModeCodeSet
+    modeCodeSetBody: RepairSet
   ): Observable<ModeCodeSetResponse> {
     return this.baseApiService.put(
       API_URLS.INV_MAP.UPDATE_REPAIR_MODE,
