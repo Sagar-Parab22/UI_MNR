@@ -99,10 +99,7 @@
   </ng-container>
 
   <div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
-    <div
-      *ngIf="pendingActivateRow"
-      class="add relative flex items-center justify-between"
-    >
+    <div *ngIf="pendingActivateRow" class="add">
       <span>Do you want to Activate <strong></strong></span>
       <div class="flex gap-2">
         <button
@@ -123,10 +120,7 @@
 
   <!-- Table View -->
   <div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
-    <div
-      *ngIf="pendingDeleteRow"
-      class="delete relative flex items-center justify-between"
-    >
+    <div *ngIf="pendingDeleteRow" class="delete">
       <span>Do you want to InActive <strong></strong></span>
       <div class="flex gap-2">
         <button

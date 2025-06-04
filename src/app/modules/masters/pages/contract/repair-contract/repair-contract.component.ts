@@ -186,7 +186,7 @@ export class RepairContractComponent {
                 "Repair Contract Uploaded successfully."
               );
             }
-            this.sharedService.triggerRefresh();
+            // this.sharedService.triggerRefresh();
             this.router.navigate(["masters/contract"]);
           },
           error: (err: any) => {

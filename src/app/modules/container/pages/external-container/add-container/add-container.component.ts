@@ -302,6 +302,9 @@ export class AddContainerComponent
     });
   }
 
+  onReset(): void {
+    this.containerForm.reset();
+  }
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();

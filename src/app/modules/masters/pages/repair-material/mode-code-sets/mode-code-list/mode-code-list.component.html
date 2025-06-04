@@ -51,7 +51,11 @@
           <!-- Data Row -->
           <tr class="border-b text-400">
             <td class="text-center">
-              <button disabled class="cursor-not-allowed opacity-50">
+              <button
+                *ngIf="isEditable"
+                (click)="toggleEdit(row.ID)"
+                class="text-blue-600"
+              >
                 <nz-icon
                   [nzType]="
                     editingRowId === row.ID ? 'up-circle' : 'down-circle'
@@ -61,7 +65,7 @@
                 ></nz-icon>
               </button>
             </td>
-            <td class="px-2 py-2 text-text-blue underline cursor-pointer">
+            <td class="px-2 py-2">
               {{ row.Mode }}
             </td>
             <td class="px-2 py-2">{{ row.Code }}</td>
