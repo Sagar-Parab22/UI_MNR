@@ -41,6 +41,7 @@ export class ListContractComponent {
   columns: TableColumnSort[] = LIST_CONTRACT_COLUMNS;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  contractName: string;
 
   fb: FormBuilder = inject(FormBuilder);
 
@@ -112,17 +113,20 @@ export class ListContractComponent {
 
     if (selectedValue === "repair") {
       serviceCall$ = this.masterService.getRepairList();
+      this.contractName = "Repair";
     } else if (selectedValue === "part") {
       serviceCall$ = this.masterService.getPartList();
+      this.contractName = "Parts";
     } else if (selectedValue === "hour") {
       serviceCall$ = this.masterService.getHourList();
+      this.contractName = "Hours";
     }
 
     if (serviceCall$) {
       serviceCall$.subscribe({
         next: (data) => {
-          this.contractData$ = of(data); // wrap in observable if needed
-          this.successMessage = "Contract loaded successfully!";
+          this.contractData$ = of(data);
+          this.successMessage = `${this.contractName} Contract loaded successfully!`;
           this.messageType = "success";
         },
         error: (err) => {
