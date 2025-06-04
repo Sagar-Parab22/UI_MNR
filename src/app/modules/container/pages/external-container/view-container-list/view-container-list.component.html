@@ -24,9 +24,17 @@
           placeholder="Search"
           class="textbox-150"
         />
-        <select class="textbox-150 text-gray-500">
-          <option>Estimation Status</option>
-        </select>
+        <div class="flex items-center gap-2">
+          <label class="text-400 mb-0">Estimation Status</label>
+          <select
+            class="textbox-150 text-400 mb-0"
+            formControlName="EstimateStatus"
+            (change)="onEstimateStatusChange($event)"
+          >
+            <option value="All">All</option>
+            <option value="New">New</option>
+          </select>
+        </div>
         <!-- <select class="textbox-150 text-gray-500">
           <option>Estimation Type</option>
         </select>
@@ -36,10 +44,7 @@
       </div>
     </div>
 
-    <div
-      *ngIf="successMessage"
-      class="add relative flex items-center justify-between"
-    >
+    <div *ngIf="successMessage" class="add">
       <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
       <button
         (click)="successMessage = null"

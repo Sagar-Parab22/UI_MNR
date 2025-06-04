@@ -1,4 +1,4 @@
-<div>
+<div form="form">
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
     <a
@@ -33,7 +33,7 @@
 
   <!-- Grid layout -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <div>
+    <!-- <div>
       <p class="text-400">Repair Mode + Code Set Name</p>
       <p class="text-700">{{ modeCodeSetData?.Name }}</p>
     </div>
@@ -47,6 +47,45 @@
       >
         {{ modeCodeSetData?.IsActive ? "Active" : "InActive" }}
       </p>
+    </div> -->
+    <div>
+      <p class="text-400">Repair Mode + Code Set Name</p>
+      <ng-container *ngIf="!isEditMode; else editName">
+        <p class="text-700">{{ modeCodeSetData?.Name }}</p>
+      </ng-container>
+      <ng-template #editName>
+        <input
+          type="text"
+          (change)="onNameChange($event)"
+          [(ngModel)]="editedModeName"
+          class="textbox-180 text-400"
+        />
+      </ng-template>
+    </div>
+
+    <!-- Status -->
+    <div>
+      <p class="text-400">Status</p>
+      <ng-container *ngIf="!isEditMode; else editStatus">
+        <p
+          class="text-700"
+          [ngClass]="
+            modeCodeSetData?.IsActive ? 'text-text-green' : 'text-text-red'
+          "
+        >
+          {{ modeCodeSetData?.IsActive ? "Active" : "InActive" }}
+        </p>
+      </ng-container>
+      <ng-template #editStatus>
+        <select
+          [(ngModel)]="editedStatus"
+          class="textbox-180 text-400"
+          (change)="onStatusChange($event)"
+        >
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">InActive</option>
+        </select>
+      </ng-template>
     </div>
     <div>
       <p class="text-400">Added By</p>
@@ -57,6 +96,13 @@
       <p class="text-700">{{ modeCodeSetData?.MdByTokenID }}</p>
     </div>
   </div>
+  <div *ngIf="isEditMode" class="flex justify-between mt-4">
+    <button (click)="onReset()" class="btn-cancel">Reset</button>
+    <div class="flex justify-between gap-2">
+      <button (click)="cancelEdit()" class="btn-cancel">Cancel</button>
+      <button (click)="saveModeCodeSet()" class="btn-add">Save</button>
+    </div>
+  </div>
 </div>
 
 <div class="py-2"></div>
@@ -65,4 +111,5 @@
 <app-mode-code-list
   *ngIf="modeCodeSetId"
   [modeCodeSetId]="modeCodeSetId"
+  [isEditable]="isEditMode"
 ></app-mode-code-list>

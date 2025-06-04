@@ -4,7 +4,7 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
 import { Router } from "@angular/router";
 import { BaseApiService } from "../../../../../shared/service/base-api.service";
-import { Observable, Subject, takeUntil } from "rxjs";
+import { map, Observable, Subject, takeUntil } from "rxjs";
 import { EstimateCreationListService } from "../../../services/estimation_creation_list.service";
 import { ContainerService } from "../../../services/container.service";
 import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from "../../../table-configs/external-containers.columns";
@@ -51,6 +51,7 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
 
     this.searchForm = this.fb.group({
       search: [""],
+      EstimateStatus: ["All"],
     });
 
     // Subscribe to success message stream
@@ -73,22 +74,40 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
     });
   }
 
-  fetchEstimationList(): void {
-    // this.containerService.getEstimationList().pipe(takeUntil(this.destroy$)).subscribe((data: any) => {
-    //   console.log(data);
-    //   this.containerList = data;
-    this.ContainerListData$ = this.containerService
-      .getEstimationList()
-      .pipe
-      // map(locations => {
-      //   if (status === 'Active') {
-      //     return locations.filter(loc => loc.IsActive === true);
-      //   } else if (status === 'InActive') {
-      //     return locations.filter(loc => loc.IsActive === false);
-      //   }
-      //   return locations;
-      // })
-      ();
+  // fetchEstimationList(): void {
+  //   // this.containerService.getEstimationList().pipe(takeUntil(this.destroy$)).subscribe((data: any) => {
+  //   //   console.log(data);
+  //   //   this.containerList = data;
+  //   this.ContainerListData$ = this.containerService
+  //     .getEstimationList()
+  //     .pipe
+  //     // map(locations => {
+  //     //   if (status === 'Active') {
+  //     //     return locations.filter(loc => loc.IsActive === true);
+  //     //   } else if (status === 'InActive') {
+  //     //     return locations.filter(loc => loc.IsActive === false);
+  //     //   }
+  //     //   return locations;
+  //     // })
+  //     ();
+  // }
+
+  fetchEstimationList() {
+    const status = this.searchForm.get("EstimateStatus")?.value;
+    this.ContainerListData$ = this.containerService.getEstimationList().pipe(
+      map((locations: any[]) => {
+        if (status === "New") {
+          return locations.filter((loc) => loc.EstimateStatus === "New");
+        }
+        return locations;
+      })
+    );
+  }
+
+  onEstimateStatusChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.searchForm.get("EstimateStatus")?.setValue(selectedValue);
+    this.fetchEstimationList();
   }
 
   addNewContainer() {

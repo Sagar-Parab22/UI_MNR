@@ -68,10 +68,7 @@
   <!-- <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" /> -->
 </div>
 
-<div
-  *ngIf="successMessage"
-  class="add relative flex items-center justify-between"
->
+<div *ngIf="successMessage" class="add">
   <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
   <button
     (click)="successMessage = null"

@@ -65,11 +65,11 @@
   }
 
   .add {
-    @apply p-[10px] border border-add-border bg-add text-400 ;
+    @apply px-4 py-2 relative inline-flex items-center justify-between border border-add-border bg-add text-400 ;
   }
 
   .delete {
-    @apply p-[10px] border border-delete-border bg-delete text-400 ;
+    @apply px-4 py-2 relative inline-flex items-center justify-between border border-delete-border bg-delete text-400 ;
 
   }
   

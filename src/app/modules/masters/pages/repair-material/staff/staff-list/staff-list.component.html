@@ -125,10 +125,7 @@
         </tr>
       </tbody>
     </table> -->
-      <div
-        *ngIf="successMessage"
-        class="add relative flex items-center justify-between"
-      >
+      <div *ngIf="successMessage" class="add">
         <span
           >{{ successMessage }} <a class="underline cursor-pointer"></a
         ></span>
@@ -139,10 +136,7 @@
           ✖
         </button>
       </div>
-      <div
-        *ngIf="pendingDeleteRow"
-        class="delete relative flex items-center justify-between"
-      >
+      <div *ngIf="pendingDeleteRow" class="delete">
         <span
           >Do you want to InActive
           <strong>{{ pendingDeleteRow?.Code }}</strong> Staff List Code?</span

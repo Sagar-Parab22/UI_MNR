@@ -46,10 +46,7 @@
     </div>
 
     <!-- Messages -->
-    <div
-      *ngIf="successMessage"
-      class="add relative flex items-center justify-between mb-4"
-    >
+    <div *ngIf="successMessage" class="add">
       <span>{{ successMessage }}</span>
       <button
         (click)="successMessage = null"
@@ -59,10 +56,7 @@
       </button>
     </div>
 
-    <div
-      *ngIf="deleteMessage"
-      class="delete relative flex items-center justify-between mb-4"
-    >
+    <div *ngIf="deleteMessage" class="delete">
       <span>{{ deleteMessage }}</span>
       <button
         (click)="deleteMessage = null"
@@ -72,10 +66,7 @@
       </button>
     </div>
 
-    <div
-      *ngIf="pendingDeleteRow"
-      class="delete relative flex items-center justify-between mb-4"
-    >
+    <div *ngIf="pendingDeleteRow" class="delete">
       <span
         >Do you want to InActive
         <strong>{{ pendingDeleteRow?.Code }}</strong> Repair Material

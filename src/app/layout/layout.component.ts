@@ -113,6 +113,7 @@ export class LayoutComponent implements OnInit {
   }
 
   setActiveSubTab(tab: TabLink): void {
+    debugger;
     this.activeSubTab = tab.name;
     this.activeSubTabs = tab;
     this.router.navigate([tab.link], { relativeTo: this.route });
@@ -130,24 +131,53 @@ export class LayoutComponent implements OnInit {
   //     this.showSidebar = !this.showSidebar;
   //   }
   // }
+  // setDefaultSubTab(menu: string) {
+  //   debugger;
+  //   const segments = this.router.url.split("/");
+  //   // return segments[1] || "";1
+  //   switch (menu) {
+  //     case "dashboard":
+  //       this.activeSubTab = this.dashboardTabs?.[0].name;
+  //       break;
+  //     case "container":
+  //       this.activeSubTab = this.containerTabs?.[0].name;
+  //       break;
+  //     case "masters":
+  //       this.activeSubTab = this.masterTab?.[0].name;
+  //       break;
+  //     case "spares":
+  //       this.activeSubTab = this.spareTab?.[0].name;
+  //       break;
+  //     // add others as needed
+  //   }
+  // }
   setDefaultSubTab(menu: string) {
+    const cleanedUrl = this.router.url.replace(/^\/+/, "");
+
+    const getMatchingTabName = (
+      tabs: { name: string; link: string }[] | undefined
+    ) => {
+      if (!tabs) return "";
+      const match = tabs.find((tab) => tab.link === cleanedUrl);
+      return match?.name || tabs[0]?.name || "";
+    };
+
     switch (menu) {
       case "dashboard":
-        this.activeSubTab = this.dashboardTabs?.[0].name;
+        this.activeSubTab = getMatchingTabName(this.dashboardTabs);
         break;
       case "container":
-        this.activeSubTab = this.containerTabs?.[0].name;
+        this.activeSubTab = getMatchingTabName(this.containerTabs);
         break;
       case "masters":
-        this.activeSubTab = this.masterTab?.[0].name;
+        this.activeSubTab = getMatchingTabName(this.masterTab);
         break;
       case "spares":
-        this.activeSubTab = this.spareTab?.[0].name;
+        this.activeSubTab = getMatchingTabName(this.spareTab);
         break;
-      // add others as needed
+      // add other cases as needed
     }
   }
-
   navigateWithSidebar(route: string, menu: string) {
     //
     if (this.currentRoute !== route) {
@@ -180,6 +210,7 @@ export class LayoutComponent implements OnInit {
   }
 
   get topLevelRoute(): string {
+    debugger;
     const segments = this.router.url.split("/");
     return segments[1] || "";
   }
