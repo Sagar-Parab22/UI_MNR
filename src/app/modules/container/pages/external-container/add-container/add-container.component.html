@@ -149,7 +149,7 @@
     <div>
       <label class="block text-400">Physical Inflow Date & Time</label>
       <input
-        type="date"
+        type="datetime-local"
         formControlName="PhysicalInFlw"
         class="textbox-180 text-400 text-text-grey"
       />
@@ -303,7 +303,6 @@
     <button
       class="btn-add"
       (click)="Submit()"
-     [disabled]="containerForm.invalid || isSubmitting"
     >
       Add
     </button>
