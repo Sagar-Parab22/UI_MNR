@@ -79,7 +79,6 @@ export class BaseApiService {
       const encodedId = encodeBase64(id.toString());
       url = `${url}/${encodedId}`;
     }
-
     return this.http.get<TResponse>(url, { headers });
   }
 

@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, Input } from "@angular/core";
 import { AddModeCodeComponent } from "../add-mode-code/add-mode-code.component";
 import { ModeCodeListComponent } from "../mode-code-list/mode-code-list.component";
 import { ActivatedRoute, Router, RouterModule } from "@angular/router";
@@ -82,7 +82,6 @@ export class ModeCodeSetsViewComponent {
   }
 
   saveModeCodeSet() {
-    debugger;
     const repairset: RepairSet = {
       ID: this.modeCodeSetData?.ID,
       Code: this.modeCodeSetData?.Code,

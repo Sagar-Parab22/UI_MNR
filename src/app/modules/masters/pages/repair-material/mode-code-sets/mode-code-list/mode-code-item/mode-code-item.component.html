@@ -1,90 +1,109 @@
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-400">
-  <!-- Left Column -->
-  <div class="flex flex-col gap-4 items-start text-left">
-    <!-- Repair Description -->
-    <div>
-      <label for="description" class="block mb-1"
-        >Repair Mode+Code Description</label
-      >
-      <input
-        id="description"
-        name="description"
-        type="text"
-        value="Door Panel - Replace - 1954x943x2.0 mm (For 8'6&quot; containers)"
-        class="textbox-420 text-400"
-      />
+<form [formGroup]="form">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-400">
+    <!-- Left Column -->
+    <div class="flex flex-col gap-4 items-start text-left">
+      <!-- Repair Description -->
+      <div>
+        <label for="description" class="block mb-1"
+          >Repair Mode+Code Description</label
+        >
+        <input
+          id="description"
+          name="description"
+          type="text"
+          class="textbox-420 text-400"
+        />
+      </div>
+
+      <div>
+        <label class="text-400 block">Repair Code</label>
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="RepairMode"
+        />
+      </div>
+
+      <div>
+        <label class="text-400 block">Repair Mode </label>
+        <input
+          type="text"
+          class="textbox-180 text-400"
+          formControlName="RepairMode"
+        />
+      </div>
+
+      <!-- Status Dropdown -->
+      <div>
+        <label for="status" class="block text-400 mb-0">Status</label>
+        <select id="status" name="status" class="textbox-180 text-400 mb-0">
+          <option>Active</option>
+          <option>InActive</option>
+        </select>
+      </div>
     </div>
 
-    <!-- Status Dropdown -->
-    <div>
-      <label for="status" class="block text-400 mb-0">Status</label>
-      <select id="status" name="status" class="textbox-180 text-400 mb-0">
-        <option>Active</option>
-        <option>InActive</option>
-      </select>
+    <!-- Right Column: Multipliers + Buttons -->
+    <div class="grid grid-cols-5 gap-2 items-start text-left">
+      <!-- Cost Multipliers -->
+      <div class="col-span-4 flex flex-col gap-2">
+        <div class="flex items-center">
+          <label class="text-400 block w-[60%]"
+            >00 / Trial Cost multiplier:</label
+          >
+          <input
+            type="number"
+            class="textbox-180 w-28 text-400"
+            formControlName="00"
+          />
+        </div>
+        <div class="flex items-center">
+          <label class="text-400 block w-[60%]"
+            >IRM / Iron Raw Material Cost multiplier:</label
+          >
+          <input
+            type="number"
+            class="textbox-180 w-28 text-400"
+            formControlName="IRM"
+          />
+        </div>
+        <div class="flex items-center">
+          <label class="text-400 block w-[60%]"
+            >GP / Gross Profit Margin Cost multiplier:</label
+          >
+          <input
+            type="number"
+            class="textbox-180 w-28 text-400"
+            formControlName="GP"
+          />
+        </div>
+        <div class="flex items-center">
+          <label class="text-400 block w-[60%]"
+            >N01 / Door Handle Cost multiplier:</label
+          >
+          <input
+            type="number"
+            class="textbox-180 w-28 text-400"
+            formControlName="N01"
+          />
+        </div>
+        <div class="flex items-center">
+          <label class="text-400 block w-[60%]"
+            >CL0 / Maersk Cost multiplier:</label
+          >
+          <input
+            type="number"
+            class="textbox-180 w-28 text-400"
+            formControlName="CL0"
+          />
+        </div>
+      </div>
+
+      <!-- Save / Cancel Buttons -->
+      <div class="flex flex-col items-end gap-2 mt-4">
+        <button class="btn-add">Save</button>
+        <button class="btn-cancel">Cancel</button>
+      </div>
     </div>
   </div>
-
-  <!-- Right Column: Multipliers + Buttons -->
-  <div class="grid grid-cols-5 gap-2 items-start text-left">
-    <!-- Cost Multipliers -->
-    <div class="col-span-4 flex flex-col gap-2">
-      <div class="flex items-center justify-between">
-        <label class="text-400 flex-[0_0_65%]"
-          >00 / Trial Cost multiplier:</label
-        >
-        <input
-          type="number"
-          value="100.0000"
-          class="textbox-150 w-[50%] text-400"
-        />
-      </div>
-      <div class="flex items-center justify-between">
-        <label class="text-400 flex-[0_0_65%]"
-          >IRM / Iron Raw Material Cost multiplier:</label
-        >
-        <input
-          type="number"
-          value="20.0000"
-          class="textbox-150 w-[50%] text-400"
-        />
-      </div>
-      <div class="flex items-center justify-between">
-        <label class="text-400 flex-[0_0_65%]"
-          >GP / Gross Profit Margin Cost multiplier:</label
-        >
-        <input
-          type="number"
-          value="1.0000"
-          class="textbox-150 w-[50%] text-400"
-        />
-      </div>
-      <div class="flex items-center justify-between">
-        <label class="text-400 flex-[0_0_65%]"
-          >N01 / Door Handle Cost multiplier:</label
-        >
-        <input
-          type="number"
-          value="500.0000"
-          class="textbox-150 w-[50%] text-400"
-        />
-      </div>
-      <div class="flex items-center justify-between">
-        <label class="text-400 flex-[0_0_65%]"
-          >CL0 / Maersk Cost multiplier:</label
-        >
-        <input
-          type="number"
-          value="25.0000"
-          class="textbox-150 w-[50%] text-400"
-        />
-      </div>
-    </div>
-
-    <!-- Save / Cancel Buttons -->
-    <div class="flex flex-col items-end gap-2 mt-4">
-      <button class="btn-add">Save</button>
-      <button class="btn-cancel">Cancel</button>
-    </div>
-  </div>
-</div>
+</form>
