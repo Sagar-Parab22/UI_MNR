@@ -12,6 +12,7 @@ import {
 } from "@angular/forms";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { RepairSet } from "../../../../models/mode-code-set/modeCodeSet.interface";
+import { DataSharingService } from "../services/modecode.service";
 
 @Component({
   selector: "app-mode-code-sets-view",
@@ -42,7 +43,10 @@ export class ModeCodeSetsViewComponent {
 
   editedModeName: string = "";
   editedStatus: boolean = false;
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private dataService: DataSharingService
+  ) {}
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -58,15 +62,22 @@ export class ModeCodeSetsViewComponent {
     this.masterService.viewModeCodeSetById(this.modeCodeSetId).subscribe(
       (data: any) => {
         this.modeCodeSetData = data[0];
+        this.Code = this.modeCodeSetData?.Code;
         // Bind values after data is loaded
         this.editedModeName = this.modeCodeSetData?.Name || "";
         this.Name = this.modeCodeSetData?.Name;
         this.editedStatus = this.modeCodeSetData?.IsActive ?? true;
+        this.sendData();
       },
       (error: any) => {
         console.error("Error fetching component data:", error);
       }
     );
+  }
+
+  sendData() {
+    debugger;
+    this.dataService.updateData({ Code: this.Code });
   }
 
   // editModeCodeSet() {

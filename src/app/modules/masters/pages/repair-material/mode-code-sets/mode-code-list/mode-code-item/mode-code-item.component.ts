@@ -8,6 +8,12 @@ import {
 } from "@angular/forms";
 import { MastersService } from "../../../../../services/masters.service";
 import { ActivatedRoute } from "@angular/router";
+import {
+  RepairMaterialDto,
+  RepairSetDto,
+} from "../../../../../models/mode-code-set/modeCodeRepairMaterial.interface";
+import { SharedDataService } from "../../../../../../../shared/service/shared-data.service";
+import { DataSharingService } from "../../services/modecode.service";
 
 @Component({
   selector: "app-mode-code-item",
@@ -23,8 +29,16 @@ export class ModeCodeItemComponent implements OnInit {
   @Input() parentId!: string | number;
   masterService = inject(MastersService);
   route = inject(ActivatedRoute);
+  repairMaterialData: any;
+  @Input() codeFromParent: string = "";
+  @Input() idFromParent: string = "";
+  sharedService = inject(SharedDataService);
+  receivedCode: string = "";
 
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private dataService: DataSharingService
+  ) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
@@ -33,13 +47,27 @@ export class ModeCodeItemComponent implements OnInit {
     this.getRepairMaterialDetail();
 
     this.form = this.fb.group({
-      RepairDescrption: ["", Validators.required],
-      IsActive: true,
+      RepairModeCodeSetName: [""],
+      RepairCode: ["", Validators.required],
+      RepairDescription: ["", Validators.required],
+      RepairMode: ["", Validators.required],
+      IsActive: [true],
       "00": [""],
       IRM: [""],
       GP: [""],
       N01: [""],
       CL0: [""],
+    });
+
+    this.dataService.currentData$.subscribe((data) => {
+      if (data) {
+        debugger;
+        this.receivedCode = data.Code;
+        this.form.patchValue({
+          RepairMode: data.RepairSetMode,
+          RepairCode: data.RepairSetCode,
+        });
+      }
     });
   }
 
@@ -47,6 +75,7 @@ export class ModeCodeItemComponent implements OnInit {
     this.masterService.getRepairMaterialDetail().subscribe({
       next: (res) => {
         console.log("Data:", res);
+        this.repairMaterialData = res;
         res.forEach((item: any) => {
           if (this.form.contains(item.Code)) {
             this.form.patchValue({ [item.Code]: item.Amount });
@@ -58,11 +87,53 @@ export class ModeCodeItemComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (this.form.valid) {
-      console.log("Form submitted", this.form.value);
-    }
-  }
+    debugger;
+    // if (this.form.invalid) {
+    //   return;
+    // }
+    // this.isSubmitting = true;
 
+    const RepairMaterialData: RepairMaterialDto[] = [];
+
+    this.repairMaterialData.forEach((item: any) => {
+      const amount = item.Amount;
+      const repairMaterialId = item.ID;
+      if (this.form.contains(item.Code)) {
+        RepairMaterialData.push({
+          RepairMaterialId: repairMaterialId,
+          Amount: amount,
+          GeoId: 4,
+        });
+      }
+    });
+
+    const repairSetDto: RepairSetDto = {
+      RepairSetID: this.repairSetId,
+      RepairSetItemID: Number(this.idFromParent),
+      RepairCode: this.receivedCode,
+      RepairName: this.form.value.RepairModeCodeSetName,
+      RepairSetMode: this.form.value.RepairMode,
+      RepairSetCode: this.form.value.RepairCode,
+      RepairDescrption: this.form.value.RepairDescription,
+      IsActive: this.form.value.IsActive,
+      RepairMaterials: RepairMaterialData,
+      GeoId: 4,
+    };
+    debugger;
+
+    this.masterService.addRepairMaterial(repairSetDto).subscribe({
+      next: (res: any) => {
+        debugger;
+        this.sharedService.setSuccessMessage("Mode Code Added Successfully");
+        // this.onReset();
+        // this.isSubmitting = false;
+      },
+      error: (err: any) => {
+        // this.sharedService.setErrorMessage('Something went wrong');
+        // this.isSubmitting = false;
+      },
+    });
+  }
   onCancel(): void {
     this.form.reset();
   }

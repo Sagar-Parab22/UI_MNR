@@ -111,6 +111,8 @@
           <tr *ngIf="editingRowId === row.ID">
             <td colspan="8" class="bg-gray-50 border-t px-4 py-3">
               <app-mode-code-item
+                [codeFromParent]="row?.Code"
+                [idFromParent]="row.ID"
                 [parentId]="row.ID"
                 (cancelEdit)="onCancelEdit()"
               ></app-mode-code-item>

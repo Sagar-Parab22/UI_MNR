@@ -12,6 +12,7 @@
           name="description"
           type="text"
           class="textbox-420 text-400"
+          formControlName="RepairDescription"
         />
       </div>
 
@@ -20,7 +21,7 @@
         <input
           type="text"
           class="textbox-180 text-400"
-          formControlName="RepairMode"
+          formControlName="RepairCode"
         />
       </div>
 
@@ -101,7 +102,7 @@
 
       <!-- Save / Cancel Buttons -->
       <div class="flex flex-col items-end gap-2 mt-4">
-        <button class="btn-add">Save</button>
+        <button class="btn-add" (click)="onSubmit()">Save</button>
         <button class="btn-cancel">Cancel</button>
       </div>
     </div>
