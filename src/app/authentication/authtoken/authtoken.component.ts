@@ -42,7 +42,6 @@ export class AuthtokenComponent {
       var reqHeader = new HttpHeaders({ 'Content-Type': 'application/json', 'No-Auth': 'True' });
       this.httpClient.get(environment.EntraUserAPIUrl + 'GetUserDetails?Key=' + this.UniqueKey, { headers: reqHeader }).subscribe({
         next: (response: any) => {
-debugger
           var SessionInfo = response.SessionInfo;
           localStorage.removeItem('jwt');
           localStorage.setItem('jwt', SessionInfo.Token);
@@ -60,8 +59,6 @@ debugger
               EntityCode: DefSiteObj.EntityCode,
               EntityName: DefSiteObj.EntityName
             };
-            console.log(response.Sites);
-            console.log(DefSiteObj);
             localStorage.setItem('DefaultSite', JSON.stringify(modifiedSiteObj));
           }
           if (response.Languages.length > 0) {
@@ -86,7 +83,6 @@ debugger
     })
     // const hash = window.location.hash;
     // const token = hash?.split('=')[1];
-    // debugger
     // if (token) {
     //   const decoded: TokenPayload = jwtDecode(token);
     //   const uniqueName = decoded.unique_name || 'Unknown User';

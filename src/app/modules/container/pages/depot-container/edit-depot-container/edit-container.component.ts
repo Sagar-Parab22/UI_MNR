@@ -192,7 +192,7 @@ export class EditContainerComponent implements OnInit {
         next: (data: any[]) => {
           if (data && data.length > 0) {
             const containerData = data[0];
-            debugger;
+             ;
             this.editForm.patchValue({
               ContainerNo: containerData.ContainerNo,
               ISOSizeType: containerData.ISOSizeType,
@@ -231,7 +231,7 @@ export class EditContainerComponent implements OnInit {
 
   onSubmit(): void {
     if (this.editForm.valid) {
-      debugger;
+       ;
       const formValue = this.editForm.value;
       const payload = {
         ContainerNo: formValue.ContainerNo,

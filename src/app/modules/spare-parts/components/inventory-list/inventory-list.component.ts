@@ -150,7 +150,7 @@ export class InventoryListComponent implements OnInit {
   }
 
   // editPart(part: SparePart): void {
-  //   debugger
+  //    
   //   if(part.IsActive == false){
   //   this.pendingActivateRow = true;
   //     this.confirmActivate();
@@ -215,7 +215,7 @@ export class InventoryListComponent implements OnInit {
   }
 
   handleLinkClick(row: any): void {
-    debugger;
+     ;
     this.router.navigate(["spares/inventory/view"], {
       queryParams: { id: row.ID },
     });

@@ -114,7 +114,7 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
   }
  
   getByContainer(): void {
-    debugger;
+     ;
     this.route.queryParams.subscribe((params) => {
       const containerId = params["id"];
       if (Number(containerId) > 0) {

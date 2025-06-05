@@ -119,10 +119,17 @@ export class DamageReportingService {
     );
   }
 
+  getManufactureName(): Observable<any> {
+    return this.baseApiService.getWithHeaders(
+      API_URLS.ESTIMATION_CREATION.MANUFACTURE_NAME,
+      { SiteID: "4" }
+    );
+  }
+
 
   ///////////// code for damage estimation ///
   setPartData(partData: any) {
-    debugger
+     
     this.partData.next(partData);
     console.log(partData);
   }

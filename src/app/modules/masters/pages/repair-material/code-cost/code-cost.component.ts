@@ -133,10 +133,10 @@ export class CodeCostComponent {
         },
       });
     } else {
-      debugger;
+       ;
       this.masterService.updateCodeCost(this.repairForm.value).subscribe({
         next: (response) => {
-          debugger;
+           ;
 
           console.log("Location updated successfully:", response);
           this.sharedService.triggerRefresh();

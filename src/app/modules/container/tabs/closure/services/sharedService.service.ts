@@ -9,7 +9,7 @@ export class ClosureSharedService {
   data$ = this.data.asObservable();
 
   setData(data: any) {
-    debugger;
+     ;
     const currentData = this.data.getValue();
     const existingIndex = currentData.findIndex(
       (item) => item.index === data.index

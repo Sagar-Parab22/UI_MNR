@@ -102,7 +102,6 @@ export class LayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    debugger;
     this.showSidebar = true;
     this.activeMenu = this.topLevelRoute;
 
@@ -113,7 +112,6 @@ export class LayoutComponent implements OnInit {
   }
 
   setActiveSubTab(tab: TabLink): void {
-    debugger;
     this.activeSubTab = tab.name;
     this.activeSubTabs = tab;
     this.router.navigate([tab.link], { relativeTo: this.route });
@@ -132,7 +130,6 @@ export class LayoutComponent implements OnInit {
   //   }
   // }
   // setDefaultSubTab(menu: string) {
-  //   debugger;
   //   const segments = this.router.url.split("/");
   //   // return segments[1] || "";1
   //   switch (menu) {
@@ -210,7 +207,6 @@ export class LayoutComponent implements OnInit {
   }
 
   get topLevelRoute(): string {
-    debugger;
     const segments = this.router.url.split("/");
     return segments[1] || "";
   }

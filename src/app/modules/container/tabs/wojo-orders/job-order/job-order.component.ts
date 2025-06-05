@@ -240,7 +240,7 @@ export class JobOrderComponent
   }
 
   private setData(): void {
-    debugger;
+     ;
     const data = {
       index: this.index,
       EstimateDtlId: this.jobOrderData?.EstimateDetailId,
