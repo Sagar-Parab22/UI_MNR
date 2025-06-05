@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, OnInit, ViewChild,ChangeDetectorRef } from "@angular/core";
 import { Router, ActivatedRoute } from "@angular/router";
 import { Subject } from "rxjs";
 import { takeUntil, finalize } from "rxjs/operators";
@@ -13,21 +13,65 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angula
   templateUrl: "./email-approve.component.html",
   styleUrl: "./email-approve.component.css",
 })
-export class EmailApproveComponent implements OnInit, OnDestroy {
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
-  private fb = inject(FormBuilder);
-  private destroy$ = new Subject<void>();
-
+export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
+  
+  @ViewChild('emailContent') emailContentRef!: ElementRef;
   emailForm: FormGroup;
   repairSetItemDetailsData: any[] = [];
   estimateId: string | null = null;
   isLoading = false;
   errorMessage = '';
   totalCharges = 0;
+  htmlCaptured = false;
+  htmlString: string = '';
+  emailBodyBytes!: Uint8Array;
+  renderedHtml: string = '';
+
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private fb = inject(FormBuilder);
+  private cdRef = inject(ChangeDetectorRef);
+  private destroy$ = new Subject<void>();
 
   constructor(private emailApproveService: EmailApproveService) {
     this.initForm();
+  }
+
+  ngAfterViewInit(): void {
+    if (
+      this.emailContentRef &&
+      !this.htmlCaptured
+    ) {
+      this.htmlCaptured = true; // set guard
+      this.cdRef.detectChanges(); // ensure DOM is stable
+
+      // const rawHtml = this.emailContentRef.nativeElement.innerHTML;
+      // const cleanedHtml = rawHtml.replace(/_ngcontent-\w+="[^"]*"/g, '');
+
+      // const html = `<div>${cleanedHtml}</div>`;
+      // this.emailBodyBytes = new TextEncoder().encode(html);
+    //this.sendEmail(byteArray);
+    this.captureAndSendHtml();
+    }
+  }
+
+  captureAndSendHtml(): void {
+    const rawHtml = this.emailContentRef.nativeElement.innerHTML;
+
+    // Optional: clean Angular _ngcontent artifacts
+    const cleanedHtml = rawHtml.replace(/_ngcontent-\w+="[^"]*"/g, '');
+
+    const finalHtml = `<div>${cleanedHtml}</div>`;
+    this.renderedHtml = finalHtml .replace(/\s*_ngcontent-[a-zA-Z0-9-]+=""/g, '') // ✅ handles _ngcontent-ng-cxxxx=""
+    .replace(/\s*ng-reflect-[a-zA-Z0-9-]+="[^"]*"/g, '')
+    .replace(/<!--bindings={[\s\S]*?}-->/g, '')
+    .replace(/\s*class="[^"]*"/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+    //console.log('Captured HTML:', this.renderedHtml);
+
+    //this.sendHtmlEmail(finalHtml); // optional: trigger send now
   }
 
   private initForm(): void {
@@ -49,7 +93,7 @@ export class EmailApproveComponent implements OnInit, OnDestroy {
   }
 
   getRepairSetItemDetails(): void {
-    if (!this.estimateId) return;
+     if (!this.estimateId) return;
 
     this.isLoading = true;
     this.errorMessage = '';
@@ -58,6 +102,8 @@ export class EmailApproveComponent implements OnInit, OnDestroy {
       EstimateId: this.estimateId,
       SiteId: '4'
     };
+
+   // this.captureAndSendHtml();
 
     this.emailApproveService.getRepairSetItemDetails(headersObj)
       .pipe(
@@ -78,28 +124,29 @@ export class EmailApproveComponent implements OnInit, OnDestroy {
 
   private calculateTotalCharges(): void {
     this.totalCharges = this.repairSetItemDetailsData.reduce(
-      (sum, item) => sum + (item.TotalCharges || 0), 
+      (sum, item) => sum + (item.TotalCharges || 0),
       0
     );
   }
 
   onSubmit(): void {
     if (!this.emailForm.valid || !this.estimateId) return;
-  
+
     this.isLoading = true;
     this.errorMessage = '';
-  
-    const jsonData = JSON.stringify(this.repairSetItemDetailsData);
 
-  
+    this.captureAndSendHtml(); // ensure HTML is captured before sending
+
+   // const jsonData = JSON.stringify(this.repairSetItemDetailsData);
+
     const headersObj = {
       EstimationId: this.estimateId.toString(),
       SiteID: '4',
       emailto: this.emailForm.get('to')?.value,
       emailsubject: this.emailForm.get('subject')?.value
     };
-  
-    this.emailApproveService.sendEmailApproval(jsonData, headersObj)
+
+    this.emailApproveService.sendEmailApproval(this.renderedHtml, headersObj)
       .pipe(
         takeUntil(this.destroy$),
         finalize(() => this.isLoading = false)
@@ -116,7 +163,7 @@ export class EmailApproveComponent implements OnInit, OnDestroy {
         }
       });
   }
-  
+
 
   onCancel(): void {
     this.router.navigate(['/container/view'], {
@@ -130,4 +177,4 @@ export class EmailApproveComponent implements OnInit, OnDestroy {
   }
 }
 
- 
+
