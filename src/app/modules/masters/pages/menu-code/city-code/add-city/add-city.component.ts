@@ -9,11 +9,12 @@ import {
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
 import { MastersService } from '../../../../services/masters.service';
+import { UppercaseDirective } from '../../../../../../shared/directives/uppercase.directive';
 
 @Component({
   selector: 'app-add-city',
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule],
+  imports: [CommonModule, NzIconModule, ReactiveFormsModule, UppercaseDirective],
   templateUrl: './add-city.component.html',
   styleUrl: './add-city.component.css',
 })

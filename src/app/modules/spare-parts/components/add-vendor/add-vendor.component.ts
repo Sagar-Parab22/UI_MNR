@@ -150,6 +150,11 @@ export class AddVendorComponent implements OnInit {
   }
 
   addVendor() {
+
+    if(!this.vendorsId){
+      
+    }
+
     const stockInventory: StockInventory = {
       ID: this.vendorForm.ID || 0,
       CurrencyID: this.vendorForm.CurrencyID || 0,
@@ -197,6 +202,13 @@ export class AddVendorComponent implements OnInit {
       next: (response) => {
         this.isSubmitting = false;
         this.loadVendors(); 
+        this.vendorForm.Vendor = '';
+        this.vendorForm.ManufacturerName = '';
+        this.vendorForm.ManufacturerPartNo = '';
+        this.vendorForm.OpeningQuantity = 0;
+        this.vendorForm.StockInQuantity = 0;
+        this.vendorForm.Price = 0;
+        this.vendorForm.CurrencyID = 0;
       },
       error: (error) => {
         this.isSubmitting = false;
@@ -213,16 +225,7 @@ export class AddVendorComponent implements OnInit {
     }
   }
 
-  // deleteVendor(id: number): void {
-  //   if (confirm('Are you sure you want to delete this vendor?')) {
-  //     if (this.InventoryData) {
-  //       this.InventoryData.DeleteID = [...(this.InventoryData.DeleteID || []), id];
-  //       this.InventoryData.mnrtSparePartStockInventories = 
-  //         this.InventoryData.mnrtSparePartStockInventories.filter(vendor => vendor.ID !== id);
-  //     }
-  //     this.vendorForms = this.vendorForms.filter(vendor => vendor.ID !== id);
-  //   }
-  // }
+
 
   editVendor(vendor: VendorFormItem): void {
     debugger

@@ -43,6 +43,10 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
   private destroy$ = new Subject<void>();
   estimateId: number;
+  foremanData: any[] = [];
+  siteID: number = 4;
+  StaffIdValue: any;
+
 
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
@@ -63,6 +67,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       .subscribe(params => {
         this.estimateId = params['id'];
       });
+
+      this.getForeManData();
   }
 
   updateJobOrder(): void {
@@ -171,11 +177,39 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.childData = $event;
   }
 
+  onForemanChange(event: Event) {
+    // const selectElement = event.target as HTMLSelectElement;
+    const selectedValue = +(event.target as HTMLSelectElement).value;
+    this.StaffIdValue = selectedValue
+
+    // this.dataSent.emit(selectElement.value);
+  }
+
+  getForeManData(): void {
+    this.workjoborderService
+      .getStaffDetails(this.siteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          debugger;
+          this.foremanData = data;
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error occured ",
+            error,
+            this.constructor.name,
+            "getForeManData"
+          );
+        },
+      });
+  }
+
   updateWorkOrderData() {
     const data = {
       GeoId: 4,
       EstimateID: this.estimateId,
-      StaffId: this.childData,
+      StaffId: this.StaffIdValue,
       CrtBy: 4,
     };
     this.workjoborderService.updatejoborder(data).subscribe({

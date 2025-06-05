@@ -44,7 +44,6 @@
               [(ngModel)]="vendorForm.StockInQuantity"
               name="stockInQuantity"
               class="textbox-180"
-              
             />
           </div>
           <div>
@@ -93,8 +92,10 @@
 </form>
 
 <!-- Vendor List Component with proper input/output bindings -->
-<app-vendor-list
-  [vendorForms]="vendorForms"
-  (vendorsUpdated)="onVendorsUpdated($event)"
-  (editVendorEvent)="editVendor($event)"
-></app-vendor-list>
+<div class="mt-4">
+  <app-vendor-list
+    [vendorForms]="vendorForms"
+    (vendorsUpdated)="onVendorsUpdated($event)"
+    (editVendorEvent)="editVendor($event)"
+  ></app-vendor-list>
+</div>

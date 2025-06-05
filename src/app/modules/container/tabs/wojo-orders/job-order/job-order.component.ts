@@ -100,16 +100,18 @@ export class JobOrderComponent
   }
 
   ngOnInit(): void {
+    
+    this.route.queryParams
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((params: any) => {
+        this.estimateID = params['id'];
+      });
+      
     this.getJobOrderData();
     this.getForeManData();
     this.getWorkOrderData();
     this.getSpDetails();
 
-    this.route.queryParams
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((params: any) => {
-        this.estimateID = params['estimateId'];
-      });
   }
 
   private getWorkOrderData(): void {

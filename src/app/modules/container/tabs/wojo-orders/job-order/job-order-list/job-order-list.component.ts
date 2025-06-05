@@ -50,8 +50,10 @@ export class JobOrderListComponent extends LoggerHolderMixin(
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
       .subscribe((params: any) => {
-        this.estimateId = params['estimateId'];
+        this.estimateId = params['id'];
       });
+
+      this.getJobOrderData();
   }
 
   getJobOrderData() {

@@ -54,6 +54,7 @@
           (keyup)="checkCode($event)"
           class="textbox-180"
           formControlName="Code"
+          appUppercase
         />
         <div
           *ngIf="cityForm.get('Code')?.invalid && cityForm.get('Code')?.touched"
