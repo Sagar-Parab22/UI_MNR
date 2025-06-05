@@ -5,7 +5,7 @@
       <div class="flex items-center">
         <button (click)="prev()" class="text-2xl px-4">←</button>
   
-        <img *ngIf="imageList.length" [src]="'data:image/jpeg;base64,' + imageList[currentIndex]"
+        <img *ngIf="imageList.length" [src]="imageList[currentIndex]"
              class="max-h-[80vh] max-w-[80vw] object-contain mx-4" />
   
         <button (click)="next()" class="text-2xl px-4">→</button>
