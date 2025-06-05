@@ -10,6 +10,7 @@ import { ContainerService } from "../../../services/container.service";
 import { CommonModule } from "@angular/common";
 import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-edit-container",
@@ -33,6 +34,7 @@ export class EditContainerComponent implements OnInit {
   selectedView: string = "";
   form: FormGroup;
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
   selectedOption: any;
 
   constructor(
@@ -255,9 +257,18 @@ export class EditContainerComponent implements OnInit {
         // Add any other required fields from form
       };
 
-      this.containerService.addDepotContainer(payload).subscribe(() => {
-        this.sharedService.setSuccessMessage("Container updated successfully!");
-        this.router.navigate(["/container/depot"]);
+      this.containerService.addDepotContainer(payload).subscribe({
+        next: (response: any) => {
+          const message = response.description || "Update completed.";
+          const type = response.type === "ERROR" ? "error" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.router.navigate(["/container/depot"]);
+        },
+        error: (error) => {
+          const message = error?.error?.description || "Something went wrong.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.router.navigate(["/container/depot"]);
+        },
       });
     }
   }

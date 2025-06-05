@@ -104,7 +104,9 @@ export const API_URLS = {
     REPAIR_SET_ITEM: "RepairModeCode/GetRepairSetItemList",
     STOCK_UPLOAD: "stock-upload",
     STOCK_UPLOAD_LIST: "stock-upload",
-    ADD_MODE_CODE: "RepairModeCode",
+    ADD_MODE_CODE: "RepairModeCode/SaveNewModeCode",
+    GET_MODE_CODE_SET_DETAIL: "RepairModeCode/GetModeCodeSetDetail",
+    GET_REPAIR_MATERIAL_DETAIL: "RepairModeCode/GetRepairMaterialDetail",
   },
 
   PART_CODE: {
@@ -187,8 +189,7 @@ export const API_URLS = {
     ADDEDITVENDORS: "StockInventory/AddEditVendorsDetails",
     GETVENDORLIST: "StockInventory/GetVendorsList",
     ADDEDITPARTS: "StockInventory/AddEditParts",
-    DELETEVENDORS: "StockInventory/DeleteVendors"
-
+    DELETEVENDORS: "StockInventory/DeleteVendors",
   },
 
   SPAREPARTS_INVENTORY_FILES: {
