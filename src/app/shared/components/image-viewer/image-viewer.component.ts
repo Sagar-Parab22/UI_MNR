@@ -10,22 +10,22 @@ import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/
 })
 export class ImageViewerComponent {
   //@Input() images: string[] = [];
-  @Input() images: string|null = '';
+  @Input() images: string[] = [];           // ✅ now directly typed as array
   @Input() show: boolean = false;
   @Output() closeViewer = new EventEmitter<void>();
 
-  
   imageList: string[] = [];
   currentIndex = 0;
+
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['images']) {
-      this.imageList = this.images ? this.images.split(',') : [];
+    if (changes['images'] && this.images) {
+      this.imageList = this.images;
       this.currentIndex = 0;
     }
   }
 
   close() {
-    this.closeViewer.emit(); 
+    this.closeViewer.emit();
     this.show = false;
   }
 

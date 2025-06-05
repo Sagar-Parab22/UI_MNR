@@ -90,7 +90,7 @@ export class SharedService {
     this.GridDataList.next(data)
   }
 
-  getEstimationData(): Observable<PendingEstimation | null>  {
+  getEstimationData(): Observable<any | null>  {
    // return this.estimationDataSubject.value;
     return this.GridDataList.asObservable();
   }
