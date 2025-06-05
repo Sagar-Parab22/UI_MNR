@@ -4,7 +4,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Location Code -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Location Code</label>
+          <label class="block text-sm font-medium text-gray-700">Location Code <span class="text-red-500">*</span></label>
           <app-searchable-dropdown [items]="LocationCodeList" [labelField]="'Code'" [valueField]="'Code'"
             [placeholder]="'Select Location Code'" (selectionChange)="fillLocationCodeDependent($event)"
             formControlName="LocationCode" class="w-full">
@@ -14,10 +14,10 @@
             Location Code is required
           </div>
         </div>
-
+ 
         <!-- Repair Mode -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Repair Mode</label>
+          <label class="block text-sm font-medium text-gray-700">Repair Mode <span class="text-red-500">*</span></label>
           <app-searchable-dropdown [items]="RepairModeCodeDataList" [labelField]="'ModeCodeDescription'"
             [valueField]="'Id'" [placeholder]="'Select Repair Mode'"
             (selectionChange)="SetOnReapirModeCodeChange($event)" formControlName="RepairModeCodedesc" class="w-full">
@@ -27,10 +27,10 @@
             Repair Mode is required
           </div>
         </div>
-
+ 
         <!-- Component Code -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Component Code</label>
+          <label class="block text-sm font-medium text-gray-700">Component Code <span class="text-red-500">*</span></label>
           <app-searchable-dropdown [items]="ComponentCodeList" [labelField]="'Name'" [valueField]="'Code'"
             [placeholder]="'Select Component Code'" (selectionChange)="fillComponentCodeDependent($event)"
             formControlName="CompCode" class="w-full">
@@ -40,10 +40,10 @@
             Component Code is required
           </div>
         </div>
-
+ 
         <!-- Damage Type -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Damage Type</label>
+          <label class="block text-sm font-medium text-gray-700">Damage Type <span class="text-red-500">*</span></label>
           <app-searchable-dropdown [items]="DamageTypeList" [labelField]="'LongName'" [valueField]="'ID'"
             [placeholder]="'Select Damage Type'" (selectionChange)="fillDamageTypeDependent($event)"
             formControlName="RP1" class="w-full">
@@ -52,17 +52,17 @@
             Damage Type is required
           </div>
         </div>
-
+ 
         <div class="flex gap-2">
           <div class="w-[25%]">
-            <label class="block text-400">Material Qty</label>
+            <label class="block text-400">Material Qty <span class="text-red-500">*</span></label>
             <input type="number" class="textbox-150 w-full" formControlName="Qty" min="0" />
             <div *ngIf="damageForm.get('Qty')?.invalid && damageForm.get('Qty')?.touched" class="text-red-500 text-sm">
               <span *ngIf="damageForm.get('Qty')?.errors?.['required']">Material Quantity is required</span>
               <span *ngIf="damageForm.get('Qty')?.errors?.['min']">Quantity must be 0 or greater</span>
             </div>
           </div>
-
+ 
           <div class="w-[25%]">
             <label class="block text-400">Max Qty</label>
             <input type="number" class="textbox-150 w-full" formControlName="Max" min="0" readonly />
@@ -72,10 +72,10 @@
             </div>
           </div>
         </div>
-
+ 
         <!-- Repair Type -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Repair Type</label>
+          <label class="block text-sm font-medium text-gray-700">Repair Type <span class="text-red-500">*</span></label>
           <app-searchable-dropdown [items]="RepairTypeList" [labelField]="'LongName'" [valueField]="'ID'"
             [placeholder]="'Select Repair Type'" formControlName="RP2"
             (selectionChange)="fillRepairTypeDependent($event)" class="w-full">
@@ -84,7 +84,7 @@
             Repair Type is required
           </div>
         </div>
-
+ 
         <!-- UOM -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">UOM</label>
@@ -97,7 +97,7 @@
             UOM is required
           </div>
         </div>
-
+ 
         <!-- Responsible -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-gray-700">Responsible</label>
@@ -106,7 +106,7 @@
             (selectionChange)="fillResponsibleDependent($event)" class="w-full">
           </app-searchable-dropdown>
         </div>
-
+ 
         <div class="flex gap-2">
           <!-- Material Qty -->
           <div class="w-[25%]">
@@ -118,7 +118,7 @@
               <span *ngIf="damageForm.get('Length')?.errors?.['min']">Length must be 0 or greater</span>
             </div>
           </div>
-
+ 
           <div class="w-[25%]">
             <label class="block text-400">Width</label>
             <input type="number" class="textbox-150 w-full" formControlName="Width" min="0" />
@@ -128,7 +128,7 @@
               <span *ngIf="damageForm.get('Width')?.errors?.['min']">Width must be 0 or greater</span>
             </div>
           </div>
-
+ 
           <div class="w-[25%]">
             <label class="block text-400">Height</label>
             <input type="number" class="textbox-150 w-full" formControlName="Height" min="0" />
@@ -142,7 +142,7 @@
       </div>
     </div>
   </form>
-
+ 
   <!-- Parts Section -->
   <div class="space-y-4">
     <div class="flex justify-between items-center">
@@ -152,7 +152,7 @@
         Add Part
       </button>
     </div>
-
+ 
     <!-- Dynamic Parts -->
     <div *ngFor="let part of parts; let i = index" class="border border-gray-200 rounded-lg bg-gray-50 p-4 relative">
       <app-add-part [partIndex]="i" (partData)="onPartDataReceived($event, i)"></app-add-part>
@@ -161,25 +161,25 @@
       </button>
     </div>
   </div>
-
+ 
   <div class="flex justify-end">
     <button (click)="addGridData()"
       class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed"
-      [disabled]="!damageForm.valid">
+      >
       Add
     </button>
   </div>
-
+ 
   <div class="py-2">
     <label class="block text-sm font-medium text-gray-700">Estimate Done By</label>
     <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
       [placeholder]="'Select Estimate Done By'" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
     </app-searchable-dropdown>
   </div>
-
+ 
   <!-- Estimation List -->
   <app-estimation-list></app-estimation-list>
-
+ 
   <!-- Action Buttons -->
   <div class="flex justify-between pt-4 border-t border-gray-200">
     <div class="space-x-3">
