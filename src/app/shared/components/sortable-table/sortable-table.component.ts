@@ -60,12 +60,10 @@ export class SortableTableComponent<T> implements OnChanges {
   ngOnChanges(): void {
     this.data$.subscribe((data) => {
       this.rawData = [...data];
-      console.log(this.rawData);
 
       //this.tableDataSubject.next(this.rawData);
       this.updateView();
     });
-    console.log(this.columns);
   }
 
   // get rawDataLength(): number {

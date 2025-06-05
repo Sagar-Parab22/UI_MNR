@@ -14,7 +14,7 @@ export class WorkJobOrderService {
     estimateID: number,
     siteID: number
   ): Observable<any> {
-    debugger;
+     ;
     const headers = new HttpHeaders({
       SiteID: siteID.toString(),
       EstimateID: estimateID.toString(),
@@ -29,7 +29,7 @@ export class WorkJobOrderService {
   }
 
   getJobOrder(estimateID: number, siteID: number): Observable<any> {
-    debugger;
+     ;
     const headers = new HttpHeaders({
       SiteID: siteID.toString(),
       EstimateID: estimateID.toString(),
@@ -61,7 +61,7 @@ export class WorkJobOrderService {
       "Content-Type": "application/json",
       SiteID: "4",
     });
-    debugger;
+     ;
     return this.baseApiService.posts(
       API_URLS.WORKJOBORDER.UPDATE_JOBORDER,
       joborderBody,
@@ -93,7 +93,7 @@ export class WorkJobOrderService {
     headersObj["MFgId"] = "0";
     headersObj["ISOSizeTypeId"] = data.ISOSizeTypeId.toString();
     headersObj["OperatorId"] = data.OperatorId.toString();
-    debugger;
+     ;
 
     return this.baseApiService.getWithHeaders(
       API_URLS.ESTIMATION_CREATION.REPAIR_SETITEM_DETAILS,

@@ -188,12 +188,11 @@
     </div>
     <div class="space-x-3">
       <button class="btn-cancel" (click)="onCancel()">Cancel</button>
-      <button    type="submit"Add commentMore actions
-      [disabled]="damageForm.invalid"Add commentMore actions
-      (click)="submit()" class="btn-add">Save
+      <button    type="submit"
+      (click)="submit('U')" class="btn-add">Save
       </button>
       <button
-      (click)="submit()"
+      (click)="submit('C')"
       class="btn-add bg-text-green">
       Submit
     </button>

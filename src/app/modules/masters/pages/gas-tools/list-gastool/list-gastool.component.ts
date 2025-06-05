@@ -159,7 +159,7 @@ export class ListGastoolComponent {
   }
 
   getGasTools() {
-    debugger;
+     ;
     const status = this.filterForm.get("status")?.value;
     this.gasToolsData$ = this.masterService.viewGasTools().pipe(
       map((locations) => {

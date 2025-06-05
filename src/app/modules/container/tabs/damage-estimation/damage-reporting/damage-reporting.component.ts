@@ -134,6 +134,25 @@ export class DamageReportingComponent
       Part2UOMID: [0],
       EstimateDoneBy: ["", Validators.required],
     });
+
+    // Add validator for Qty to check against Max
+    this.damageForm.get('Qty')?.setValidators([
+      Validators.required,
+      Validators.min(0),
+      (control) => {
+        const max = this.damageForm.get('Max')?.value || 0;
+        const qty = control.value || 0;
+        return qty > max ? { maxExceeded: true } : null;
+      }
+    ]);
+
+    // Subscribe to Qty changes to validate against Max
+    this.damageForm.get('Qty')?.valueChanges.subscribe(qty => {
+      const max = this.damageForm.get('Max')?.value || 0;
+      if (qty > max) {
+        this.damageForm.get('Qty')?.setValue(max);
+      }
+    });
   }
  
   ngOnInit(): void {
@@ -206,25 +225,25 @@ export class DamageReportingComponent
               if (this.estimationCompletionData && this.estimationCompletionData.length > 0) {
                 const estimationData = this.estimationCompletionData[0];
                 this.damageForm.patchValue({
-                  LocationCode: estimationData.LocationCode,
-                  RepairModeCodedesc: estimationData.RepairModeCodedesc,
-                  CompCode: estimationData.CompCode,
-                  RP1: estimationData.RP1,
-                  RP2: estimationData.RP2,
-                  Qty: estimationData.Qty,
-                  Max: this.damageReportingMax,
-                  Responsible: estimationData.Responsible,
-                  UOMID: estimationData.UOMID,
-                  Length: estimationData.Length,
-                  Width: estimationData.Width,
-                  Height: estimationData.Height,
-                  PQt1: estimationData.PQt1,
-                  PQt2: estimationData.PQt2,
-                  PQt3: estimationData.PQt3,
-                  PQt4: estimationData.PQt4,
-                  PQt5: estimationData.PQt5,
-                  Part1UOMID: estimationData.Part1UOMID,
-                  Part2UOMID: estimationData.Part2UOMID
+                  LocationCode: '',
+                  RepairModeCodedesc: '',
+                  CompCode: '',
+                  RP1: '',
+                  RP2: '',
+                  Qty: '',
+                  Max: '',
+                  Responsible: '',
+                  UOMID: '',
+                  Length:   '',
+                  Width: '',
+                  Height: '',
+                  PQt1: '',
+                  PQt2: '',
+                  PQt3: '',
+                  PQt4: '',
+                  PQt5: '',
+                  Part1UOMID: '',
+                  Part2UOMID: ''
                 });
  
                 // Update formSelectionData
@@ -443,7 +462,7 @@ export class DamageReportingComponent
  
   /// Repair Mode Code /////
   SetOnReapirModeCodeChange(selectedItem: any) {
-    debugger
+     
     this.formSelectionData.RepairSetItemId = selectedItem.Id;
     this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
     this.formSelectionData.repairModeCodeName = selectedItem.Description;
@@ -509,7 +528,7 @@ export class DamageReportingComponent
   }
  
   ChargeCalculation() {
-    debugger;
+     ;
     const materialCharges = this.estimateForm.get('MaterialRate')?.value * this.estimateForm.get('LabourHrs')?.value;
     const totalCharges = this.estimateForm.get('LabourValue')?.value + materialCharges;
     this.estimateForm.get('TotalValue')?.setValue(totalCharges);
@@ -635,12 +654,12 @@ export class DamageReportingComponent
     };
  
     this.sharedService.setGridData(gridDataSave);
+    this.damageForm.reset();
   }
  
  
-  submit() {
+  submit(event: string) {
  
-    this.submitted.emit(); // Emit the event
     this.sharedService.getEstimationData().subscribe(data => {
       if (data) {
         this.pendingEstimationNewData = Array.isArray(data) ? data : [data];
@@ -655,8 +674,7 @@ export class DamageReportingComponent
         Qty: Math.min(part.Qty || 0, part.MaxQty || 0),
         PartUOMID: Number(part.PartUOMID) || 0
       }));
- 
- 
+
     // Ensure we have exactly 5 parts entries
     while (partsData.length < 5) {
       partsData.push({
@@ -665,7 +683,7 @@ export class DamageReportingComponent
         PartUOMID: 0
       });
     }
- 
+
     if (this.damageForm.value) {
       let formData = this.formSelectionData;
       const mainFormData = this.damageForm.value;
@@ -704,8 +722,12 @@ export class DamageReportingComponent
           Responsible: String(mainFormData.Responsible || ''),
           Comments: String(mainFormData?.Comments || ''),
           MaterialRate: Number(this.formSelectionData?.materialRate) || 0,
+          LabourHrs: Number(this.formSelectionData?.labourHrs) || 0,
+          LabourValue: Number(this.formSelectionData?.labourValue) || 0,
+          LabourRate: Number(this.formSelectionData?.labourRate) || 0,
           MaterialValue: Number(this.formSelectionData?.materialValue) || 0,
           TotalValue: Number(this.formSelectionData?.totalValue) || 0,
+          LabourCharges: Number(this.formSelectionData?.LabourCharges) || 0,
           EstimateDoneBy: String(this.formSelectionData?.estimateDoneById || ''),
           Length: Number(mainFormData.Length) || 0,
           Width: Number(mainFormData.Width) || 0,
@@ -733,7 +755,11 @@ export class DamageReportingComponent
         .subscribe({
           next: (response) => {
             console.log('Estimate submitted successfully:', response);
-            this.router.navigate(['/container']);
+            if(event === 'C'){
+              this.submitted.emit(); 
+            }else if(event === 'U'){
+              
+            }
           },
           error: (error) => {
             console.error('Error submitting estimate:', error);

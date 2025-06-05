@@ -257,7 +257,7 @@ export class MastersService {
 
   viewLocationById(id?: string | number): Observable<LocationResponse[]> {
     let headersObj: { [key: string]: string } = {};
-    debugger;
+     ;
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj["LocationIdEncode"] = encodedId;

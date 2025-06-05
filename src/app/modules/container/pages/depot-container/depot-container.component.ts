@@ -112,14 +112,12 @@ export class DepotContainerComponent {
   }
 
   editRow(row: any): void {
-    debugger;
     this.router.navigate(["container/depot/edit"], {
       queryParams: { id: row.ContainerNo },
     });
   }
 
   handleLinkClick(row: any): void {
-    debugger;
     this.router.navigate(["container/depot/view"], {
       queryParams: { id: row.ID },
     });

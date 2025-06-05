@@ -265,7 +265,7 @@ export class AddPartComponent
 
   // Manual save when clicking the + button
   allDataGet() {
-    debugger
+     
     if (this.partForm.valid) {
       const formValues = this.partForm.getRawValue();
       const partData = {

@@ -22,7 +22,7 @@ export class StaffViewComponent {
 
 
   ngOnInit(): void {
-    debugger
+     
     this.route.queryParams.subscribe(params => {
       this.staffId = params['id'];
     });

@@ -47,7 +47,7 @@ interface GasType {
 @Component({
   selector: "app-add-inventory",
   standalone: true,
-  imports: [AddVendorComponent, ReactiveFormsModule, CommonModule, RouterLink, UppercaseDirective],
+  imports: [AddVendorComponent, ReactiveFormsModule, CommonModule, RouterLink, UppercaseDirective, UppercaseDirective],
   templateUrl: "./add-inventory.component.html",
   styleUrl: "./add-inventory.component.css",
 })

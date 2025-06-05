@@ -58,7 +58,7 @@ export class ClosureComponent
     });
     const estimateID = this.EstimateID;
     const siteID = 4;
-    debugger;
+     ;
     this.clouserService
       .getCompleteJobOrderList(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
