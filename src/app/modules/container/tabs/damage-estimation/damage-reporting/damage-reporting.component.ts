@@ -655,8 +655,7 @@ export class DamageReportingComponent
         Qty: Math.min(part.Qty || 0, part.MaxQty || 0),
         PartUOMID: Number(part.PartUOMID) || 0
       }));
- 
- 
+
     // Ensure we have exactly 5 parts entries
     while (partsData.length < 5) {
       partsData.push({
@@ -665,7 +664,7 @@ export class DamageReportingComponent
         PartUOMID: 0
       });
     }
- 
+
     if (this.damageForm.value) {
       let formData = this.formSelectionData;
       const mainFormData = this.damageForm.value;
