@@ -94,7 +94,7 @@
           <app-searchable-dropdown [items]="partCodeList" 
           [labelField]="'code'" [valueField]="'code'"
           formControlName="PartNo"
-          [placeholder]="'Select Estimate Done By'" 
+          [placeholder]="'Select Part Code '" 
           (selectionChange)="getPartNoDetails()" style="width: 150px;">
         </app-searchable-dropdown>
         </div>
@@ -169,7 +169,7 @@
           <app-searchable-dropdown [items]="inventoryList" 
           [labelField]="'stockName'" [valueField]="'id'"
           formControlName="StockID"
-          [placeholder]="'Select Estimate Done By'" 
+          [placeholder]="'Select Inventaire'" 
           (selectionChange)="getStockDetails()" style="width: 150px;">
         </app-searchable-dropdown>
         </div>

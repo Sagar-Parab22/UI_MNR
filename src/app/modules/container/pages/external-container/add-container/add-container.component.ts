@@ -76,12 +76,12 @@ export class AddContainerComponent
   private initForm(): void {
     this.containerForm = this.fb.group({
       ContainerNo: ["", Validators.required], // Container Number/ID
-      EstimateType: [""], // Estimate Type
-      OperatorId: [""], ///  Operator Code/Name
-      OPSSizeType: [""], // Depot Size/Type
-      SzTypeId: [""], // Container ISO Size/Type
-      QualityId: [""], //  Quality Code
-      DamageId: [""], // Condition Code
+      EstimateType: ["", Validators.required], // Estimate Type
+      OperatorId: ["", Validators.required], ///  Operator Code/Name
+      OPSSizeType: ["", Validators.required], // Depot Size/Type
+      SzTypeId: ["", Validators.required], // Container ISO Size/Type
+      QualityId: ["", Validators.required], //  Quality Code
+      DamageId: ["", Validators.required], // Condition Code
       CSCPlateNo: [""], // CSC Plate Number
       ManfMonthYr: [""], // Year of Manufacture
       ContPayLoad: [""], // Container Payload (kgs)
