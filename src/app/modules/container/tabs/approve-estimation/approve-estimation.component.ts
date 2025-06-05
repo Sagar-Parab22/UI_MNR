@@ -85,7 +85,7 @@ export class ApproveEstimationComponent
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
-            debugger;
+             ;
             this.estimationData = data[0];
             this.estimationData &&
               this.estimationForm.patchValue(this.estimationData);
@@ -113,7 +113,7 @@ export class ApproveEstimationComponent
 
     this.approvalService.deleteEstimate(estiamteDto).subscribe({
       next: (data) => {
-        debugger;
+         ;
       },
       error: (error) => {
         this.logger?.error("error", error, this.constructor.name, "onDelete");

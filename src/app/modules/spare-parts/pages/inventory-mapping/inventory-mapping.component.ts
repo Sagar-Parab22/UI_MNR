@@ -166,7 +166,7 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   }
 
   downloadStock(): void {
-    debugger;
+     ;
     this.sparesService.downloadInventory().subscribe({
       next: (blob: Blob) => {
         const url = window.URL.createObjectURL(blob);
@@ -183,13 +183,13 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   }
 
   // editRow(index: number) {
-  //   debugger;
+  //    ;
   //   this.sparesService
   //     .editSpareParts(index)
   //     .pipe()
   //     .subscribe({
   //       next: (data) => {
-  //         debugger;
+  //          ;
   //       },
   //       error: (error) => {
   //         this.logger?.error?.(
@@ -207,7 +207,7 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   // }
 
   editRow(row: any): void {
-    debugger;
+     ;
     this.router.navigate(["spares/mapping/add"], { queryParams: { id: row } });
   }
 

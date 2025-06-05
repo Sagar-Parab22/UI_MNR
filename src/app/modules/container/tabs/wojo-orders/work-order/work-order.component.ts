@@ -200,7 +200,7 @@ export class WorkOrderComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
+           ;
           this.foremanData = data;
         },
         error: (error) => {

@@ -24,7 +24,7 @@ export class InventoryViewComponent {
   constructor(private route: ActivatedRoute, private router:Router) {}
 
    ngOnInit(): void {
-    debugger
+     
     this.route.queryParams.subscribe(params => {
       this.inventoryID = params['id'];
     });
@@ -32,7 +32,7 @@ export class InventoryViewComponent {
   }
 
   fetchPartDetails(): void {
-    debugger
+     
     this.SparesService.getPartById(this.inventoryID).subscribe({
       next: (data: any[]) => {
         this.partDetails = data;

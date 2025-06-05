@@ -43,7 +43,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.route.queryParams.subscribe((params) => {
       this.UniqueKey = params["Key"];
       history.replaceState(null, "", window.location.pathname);
-      console.log(this.UniqueKey);
     });
 
     this.getUserDetails();
@@ -73,10 +72,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
           if (response.SessionInfo?.Token) {
             sessionStorage.setItem("token", response.SessionInfo.Token);
-            console.log(
-              "Token stored in sessionStorage:",
-              response.SessionInfo.Token
-            );
           }
 
           const sites = response.Sites;

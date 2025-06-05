@@ -96,7 +96,7 @@ export class NewMappingComponent implements OnInit {
   constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit(): void {
-    debugger;
+     ;
     this.initForm();
     // this.setupFormListeners();
     this.getSiteList();
@@ -107,7 +107,7 @@ export class NewMappingComponent implements OnInit {
     this.getPartNoDetails();
 
     this.route.queryParams.subscribe((params: { id?: string }) => {
-      debugger;
+       ;
       const id = params["id"];
       if (id) {
         this.ID = +id;
@@ -150,7 +150,7 @@ export class NewMappingComponent implements OnInit {
   }
 
   getStockTable(StockID: any): void {
-    debugger;
+     ;
     this.SparesService.getStock(StockID).subscribe({
       next: (StockID) => {
         this.tableData = StockID;
@@ -297,7 +297,6 @@ export class NewMappingComponent implements OnInit {
   //       }
 
   //       this.sharedService.triggerRefresh();
-  //       console.log('Mapping updated:', this.tableData);
   //       this.router.navigate(['spares/mapping']);
   //     },
   //     error: (error) => {
@@ -337,7 +336,6 @@ export class NewMappingComponent implements OnInit {
         }
         this.isSubmitting = false;
         this.sharedService.triggerRefresh();
-        console.log("Mapping saved:", this.tableData);
         this.router.navigate(["spares/mapping"]);
       },
       error: (error) => {
