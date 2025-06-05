@@ -107,7 +107,7 @@ export interface LocationCode {
     [key: string]: any;
   }
   
-  interface PendingEstimation {
+  export interface PendingEstimation {
     EstimateId: number;
     EstimateDtlID: number;
     RepairSetItemId: number;

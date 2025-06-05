@@ -187,6 +187,8 @@ export const API_URLS = {
     ADDEDITVENDORS: "StockInventory/AddEditVendorsDetails",
     GETVENDORLIST: "StockInventory/GetVendorsList",
     ADDEDITPARTS: "StockInventory/AddEditParts",
+    DELETEVENDORS: "StockInventory/DeleteVendors"
+
   },
 
   SPAREPARTS_INVENTORY_FILES: {

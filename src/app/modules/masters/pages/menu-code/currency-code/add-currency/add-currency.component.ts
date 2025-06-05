@@ -9,11 +9,12 @@ import {
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { MastersService } from '../../../../services/masters.service';
 import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
+import { UppercaseDirective } from '../../../../../../shared/directives/uppercase.directive';
 
 @Component({
   selector: 'app-add-currency',
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule],
+  imports: [CommonModule, NzIconModule, ReactiveFormsModule, UppercaseDirective],
   templateUrl: './add-currency.component.html',
   styleUrl: './add-currency.component.css',
 })

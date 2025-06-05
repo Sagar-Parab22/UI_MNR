@@ -19,6 +19,7 @@ import {
 } from "../../models/inventoryData/inventory.interface";
 import { getAuditFields } from "../../../../shared/utils/form.utils";
 import { VendorFormItem } from "../../models/vendor/vendor.interface";
+import { UppercaseDirective } from "../../../../shared/directives/uppercase.directive";
 
 // Update CombinedData interface to match API
 interface ApiCombinedData {
@@ -46,7 +47,7 @@ interface GasType {
 @Component({
   selector: "app-add-inventory",
   standalone: true,
-  imports: [AddVendorComponent, ReactiveFormsModule, CommonModule, RouterLink],
+  imports: [AddVendorComponent, ReactiveFormsModule, CommonModule, RouterLink, UppercaseDirective],
   templateUrl: "./add-inventory.component.html",
   styleUrl: "./add-inventory.component.css",
 })

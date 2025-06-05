@@ -1,11 +1,15 @@
 import { Injectable } from "@angular/core";
-import { BehaviorSubject } from "rxjs";
+import { BehaviorSubject, Observable } from "rxjs";
 
-import { FormSelectionData, PartCodeSharedType, SharedDataType } from "../../models/damage-reporting.interface";
+import { FormSelectionData, PartCodeSharedType, PendingEstimation, SharedDataType } from "../../models/damage-reporting.interface";
 
 export interface GridData {
   formData: FormSelectionData;
   // mainFormData: any;
+}
+
+export interface allGridData {
+  GridDataForm: PendingEstimation;
 }
 
 export interface EstimationData {
@@ -60,6 +64,9 @@ export class SharedService {
   private gridDataSubject = new BehaviorSubject<GridData | null>(null);
   gridData$ = this.gridDataSubject.asObservable();
 
+  private GridDataList = new BehaviorSubject<PendingEstimation | null>(null);
+  gridDataList$ = this.GridDataList.asObservable();
+
   private repairSetItemDetailsDataSubject = new BehaviorSubject<any[]>([]);
   repairSetItemDetailsData$ = this.repairSetItemDetailsDataSubject.asObservable();
 
@@ -75,8 +82,17 @@ export class SharedService {
     this.gridDataSubject.next(data);
   }
 
-  getEstimationData() {
-    return this.estimationDataSubject.value;
+  getGridData(): Observable<GridData | null> {
+    return this.gridDataSubject.asObservable();
+  }
+
+  setGridDataList(data:PendingEstimation){
+    this.GridDataList.next(data)
+  }
+
+  getEstimationData(): Observable<PendingEstimation | null>  {
+   // return this.estimationDataSubject.value;
+    return this.GridDataList.asObservable();
   }
 
   setRepairSetItemDetailsData(data: any[]) {
