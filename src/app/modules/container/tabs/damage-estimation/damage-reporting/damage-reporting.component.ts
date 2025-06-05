@@ -654,6 +654,7 @@ export class DamageReportingComponent
     };
  
     this.sharedService.setGridData(gridDataSave);
+    this.damageForm.reset();
   }
  
  
