@@ -109,6 +109,9 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
     this.getByContainer();
   }
  
+  ngDocheck(){
+    this.estimationGridList();
+  }
  
   getByContainer(): void {
     debugger;
@@ -186,6 +189,8 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
     this.setupValueChangeSubscriptions(newItem);
     pendingItems.push(newItem);
     this.ChargeCalculation();
+    this.sharedService.setGridDataList(pendingItems.value);
+
   }
  
   addNewRow() {
@@ -273,6 +278,10 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  estimationGridList(){
+    this.sharedService.setGridDataList(this.estimationCompletionData);
   }
 }
  

@@ -13,6 +13,7 @@ import { ListCountryComponent } from "../list-country/list-country.component";
 import { MastersService } from "../../../../services/masters.service";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { Router } from "@angular/router";
+import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 
 @Component({
   selector: "app-add-country",
@@ -23,6 +24,7 @@ import { Router } from "@angular/router";
     NzIconModule,
     ListCountryComponent,
     ReactiveFormsModule,
+    UppercaseDirective
   ],
   templateUrl: "./add-country.component.html",
   styleUrl: "./add-country.component.css",

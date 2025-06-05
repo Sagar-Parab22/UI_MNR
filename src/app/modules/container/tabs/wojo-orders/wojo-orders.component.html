@@ -36,6 +36,24 @@
 
   <!-- Right-aligned Actions -->
   <ng-container *ngIf="selectedOrderType === 'work'">
+
+    <div class="p-4 grid md:grid-cols-4 gap-2">
+      <div>
+        <!-- Your label -->
+        <p class="text-400">Assign the Work Order to Foreman -</p>
+        <select class="textbox-180 text-400" (change)="onForemanChange($event)" >
+          <option *ngFor="let foreman of foremanData"  [value]="foreman.Id">
+            {{ foreman.FullName }}
+          </option>
+        </select>
+      </div>
+      <!-- <div>
+        <p class="text-400">Remarks (if any)</p>
+        <textarea rows="3" class="w-full border border-border-grey rounded px-3 py-1 text-400"></textarea>
+      </div> -->
+      </div>
+
+
     <div class="flex items-center space-x-2">
       <button class="btn-cancel bg-red-600 hover:bg-red-700 text-white " (click)="deleteWorkOrder()">Delete Work Order</button>
       <button class="btn-add text-white" (click)="updateWorkOrderData()">Update WO</button>

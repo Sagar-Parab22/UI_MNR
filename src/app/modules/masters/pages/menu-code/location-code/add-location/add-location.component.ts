@@ -16,6 +16,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { MultiSelectDropdownComponent } from "../../../../../../shared/components/multi-select-dropdown/multi-select-dropdown.component";
 import { Location } from "@angular/common";
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from "rxjs";
+import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 
 @Component({
   selector: "app-add-location",
@@ -27,6 +28,7 @@ import { Subject, debounceTime, distinctUntilChanged, takeUntil } from "rxjs";
     ReactiveFormsModule,
     NzIconModule,
     MultiSelectDropdownComponent,
+    UppercaseDirective
   ],
   templateUrl: "./add-location.component.html",
   styleUrl: "./add-location.component.css",

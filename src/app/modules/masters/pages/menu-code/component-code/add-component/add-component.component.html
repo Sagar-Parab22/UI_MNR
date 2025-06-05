@@ -25,6 +25,7 @@
           maxlength="10"
           class="textbox-180 text-400"
           formControlName="Code"
+          appUppercase 
           (keyup)="checkCode($event)"
           [readonly]="operationType === 'Edit'"
           [ngClass]="{ 'bg-btn-cancel-bg': operationType === 'Edit' }"

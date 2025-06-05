@@ -13,6 +13,7 @@ import { MastersService } from "../../../../services/masters.service";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { getAuditFields } from "../../../../../../shared/utils/form.utils";
 import { ActivatedRoute, Router } from "@angular/router";
+import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 
 @Component({
   selector: "app-add-component",
@@ -23,6 +24,7 @@ import { ActivatedRoute, Router } from "@angular/router";
     FormsModule,
     NzIconModule,
     ReactiveFormsModule,
+    UppercaseDirective
   ],
   templateUrl: "./add-component.component.html",
   styleUrl: "./add-component.component.css",

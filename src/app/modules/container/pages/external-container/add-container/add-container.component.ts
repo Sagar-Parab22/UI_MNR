@@ -20,11 +20,11 @@ import {
 } from "./add-container.types";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
-
+import { UppercaseDirective } from "../../../../../shared/directives/uppercase.directive";
 @Component({
   selector: "app-add-container",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, UppercaseDirective],
   templateUrl: "./add-container.component.html",
   styleUrl: "./add-container.component.css",
 })

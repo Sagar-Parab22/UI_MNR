@@ -319,11 +319,15 @@ export class SparesService {
   }
  
   deleteVendor(id: number): Observable<void> {
-    const vendors = JSON.parse(localStorage.getItem(this.storageKey) || '[]')
-      .filter((vendor: VendorFormItem) => vendor.ID !== id);
-    localStorage.setItem(this.storageKey, JSON.stringify(vendors));
-    return of(void 0);
+    let headersObj: { [key: string]: string } = {};
+    if (id !== undefined && id !== null) {
+      // const encodedId = btoa(id.toString());
+      headersObj['ID'] = id.toString();
+    }
+    return this.baseApiService.deleteWithHeaders<void>(API_URLS.SPAREPARTS_INVENTORY.DELETEVENDORS, headersObj);
   }
+
+  
  
   /////////////// vendor ///////////////
  
