@@ -225,25 +225,25 @@ export class DamageReportingComponent
               if (this.estimationCompletionData && this.estimationCompletionData.length > 0) {
                 const estimationData = this.estimationCompletionData[0];
                 this.damageForm.patchValue({
-                  LocationCode: estimationData.LocationCode,
-                  RepairModeCodedesc: estimationData.RepairModeCodedesc,
-                  CompCode: estimationData.CompCode,
-                  RP1: estimationData.RP1,
-                  RP2: estimationData.RP2,
-                  Qty: estimationData.Qty,
-                  Max: this.damageReportingMax,
-                  Responsible: estimationData.Responsible,
-                  UOMID: estimationData.UOMID,
-                  Length: estimationData.Length,
-                  Width: estimationData.Width,
-                  Height: estimationData.Height,
-                  PQt1: estimationData.PQt1,
-                  PQt2: estimationData.PQt2,
-                  PQt3: estimationData.PQt3,
-                  PQt4: estimationData.PQt4,
-                  PQt5: estimationData.PQt5,
-                  Part1UOMID: estimationData.Part1UOMID,
-                  Part2UOMID: estimationData.Part2UOMID
+                  LocationCode: '',
+                  RepairModeCodedesc: '',
+                  CompCode: '',
+                  RP1: '',
+                  RP2: '',
+                  Qty: '',
+                  Max: '',
+                  Responsible: '',
+                  UOMID: '',
+                  Length:   '',
+                  Width: '',
+                  Height: '',
+                  PQt1: '',
+                  PQt2: '',
+                  PQt3: '',
+                  PQt4: '',
+                  PQt5: '',
+                  Part1UOMID: '',
+                  Part2UOMID: ''
                 });
 
                 // Update formSelectionData
@@ -662,9 +662,11 @@ export class DamageReportingComponent
 
 
 
-  submit() {
-
-    this.submitted.emit(); // Emit the event
+ 
+ 
+ 
+  submit(event: string) {
+ 
     this.sharedService.getEstimationData().subscribe(data => {
       if (data) {
         this.pendingEstimationNewData = Array.isArray(data) ? data : [data];
@@ -760,7 +762,11 @@ export class DamageReportingComponent
         .subscribe({
           next: (response) => {
             console.log('Estimate submitted successfully:', response);
-            this.router.navigate(['/container']);
+            if(event === 'C'){
+              this.submitted.emit(); 
+            }else if(event === 'U'){
+              
+            }
           },
           error: (error) => {
             console.error('Error submitting estimate:', error);
