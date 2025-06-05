@@ -27,12 +27,12 @@
           {{ option.OperatorCodeName }}
         </option>
       </select>
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('OperatorId')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">Estimate Type <span class="text-red-500">*</span></label>
@@ -46,12 +46,12 @@
           {{ option.Desc }}
         </option>
       </select>
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('EstimateType')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">Container Number/ID <span class="text-red-500">*</span></label>
@@ -75,12 +75,12 @@
           {{ option.OperatorSizeType }}
         </option>
       </select>
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('OPSSizeType')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
 
     <div>
@@ -91,9 +91,9 @@
           {{ option.ISOSzType }}
         </option>
       </select>
-      <div *ngIf="isFieldInvalid('SzTypeId')" class="text-red-500 text-sm mt-1">
+      <!-- <div *ngIf="isFieldInvalid('SzTypeId')" class="text-red-500 text-sm mt-1">
         Required field
-      </div>
+      </div> -->
     </div>
 
     <!-- Row 2 -->
@@ -105,12 +105,12 @@
           {{ option.Name }}
         </option>
       </select>
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('QualityId')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">Condition Code <span class="text-red-500">*</span></label>
@@ -123,9 +123,9 @@
           {{ option.DamageCode }}
         </option>
       </select>
-      <div *ngIf="isFieldInvalid('DamageId')" class="text-red-500 text-sm mt-1">
+      <!-- <div *ngIf="isFieldInvalid('DamageId')" class="text-red-500 text-sm mt-1">
         Required field
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">Physical Inflow Date & Time</label>
@@ -134,12 +134,12 @@
         formControlName="PhysicalInFlw"
         class="textbox-180 text-400 text-text-grey"
       />
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('PhysicalInFlw')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">CSC Plate Number</label>
@@ -165,12 +165,12 @@
           {{ option }}
         </option>
       </select>
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('ManfMonthYr')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">Container Payload (kgs)</label>
@@ -180,12 +180,12 @@
         formControlName="ContPayLoad"
         class="textbox-180 text-400"
       />
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('ContPayLoad')"
         class="text-red-500 text-sm mt-1"
       >
         Valid number required
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">Container Tare Weight (kgs)</label>
@@ -195,12 +195,12 @@
         formControlName="ContTareWt"
         class="textbox-180 text-400"
       />
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('ContTareWt')"
         class="text-red-500 text-sm mt-1"
       >
         Valid number required
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">ACEP Number</label>
@@ -222,12 +222,12 @@
         formControlName="TranspName"
         class="textbox-180 text-400"
       />
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('TranspName')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
     <div>
       <label class="block text-400">Truck Number</label>
@@ -252,12 +252,12 @@
         formControlName="DriverLSCNo"
         class="textbox-180 text-400"
       />
-      <div
+      <!-- <div
         *ngIf="isFieldInvalid('DriverLSCNo')"
         class="text-red-500 text-sm mt-1"
       >
         Required field
-      </div>
+      </div> -->
     </div>
 
     <!-- Row 5 -->
@@ -284,7 +284,7 @@
     <button
       class="btn-add"
       (click)="Submit()"
-      [disabled]="containerForm.invalid || isSubmitting"
+     [disabled]="containerForm.invalid || isSubmitting"
     >
       Add
     </button>
