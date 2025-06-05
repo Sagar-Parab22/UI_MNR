@@ -17,9 +17,9 @@ import { DamageReportingComponent } from './damage-estimation/damage-reporting/d
 export class TabsComponent {
   steps = [
     { label: 'Damage Reporting & Create Estimation', status: 'active' },
-    { label: 'Approve Estimation', status: 'disabled' },
-    { label: 'Work / Job Orders', status: 'disabled' },
-    { label: 'Closure', status: 'disabled' },//disabled
+    { label: 'Approve Estimation', status: 'active' },
+    { label: 'Work / Job Orders', status: 'active' },
+    { label: 'Closure', status: 'active' },//disabled
   ];
 
   currentStep = 0;

@@ -25,12 +25,12 @@ export class EmailApproveService {
       }
 
       sendEmailApproval(
-        jsonData: any,
+        emailBody: string,
         headersObj: any
       ): Observable<any> {
         const httpOptions = {
           headers: new HttpHeaders({
-            'Content-Type': 'application/json',
+            // 'Content-Type': 'application/octet-stream',
             'EstimationId': headersObj.EstimationId.toString(),
             'SiteID': headersObj.SiteID.toString(),
             'emailto': headersObj.emailto,
@@ -40,8 +40,9 @@ export class EmailApproveService {
         };
 
         const requestBody = {
-          emailBody: jsonData
+           emailBody
         };
-        return this.http.post(API_URLS.ESTIMATION_APPROVAL.EmailApproval, requestBody, httpOptions );
+        // return this.http.post(API_URLS.ESTIMATION_APPROVAL.EmailApproval,JSON.stringify( JSON.stringify({emailBody})), httpOptions );
+        return this.http.post(API_URLS.ESTIMATION_APPROVAL.EmailApproval,  { EmailBody: emailBody }, httpOptions );
       }
 }
