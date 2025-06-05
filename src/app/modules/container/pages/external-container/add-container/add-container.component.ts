@@ -21,6 +21,7 @@ import {
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { UppercaseDirective } from "../../../../../shared/directives/uppercase.directive";
+import { DamageReportingService } from "../../../tabs/damage-estimation/damage-reporting/service/damage-reporting.service";
 @Component({
   selector: "app-add-container",
   standalone: true,
@@ -31,13 +32,12 @@ import { UppercaseDirective } from "../../../../../shared/directives/uppercase.d
 export class AddContainerComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) {}
+      constructor(public injector: Injector) { }
     }
   )
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
-
+  EstimateType: any
   isoSizeTypeOptions: IsoSizeType[] = [];
   estimateTypeOptions: EstimateType[] = [];
   isoSizeList: IsoSizeTypeList[] = [];
@@ -55,6 +55,8 @@ export class AddContainerComponent
   containerData: any;
   isSubmitting: boolean = false;
   sharedService = inject(SharedDataService);
+  damageService = inject(DamageReportingService);
+  ManufactureName: any;
 
   constructor(
     public inject: Injector,
@@ -71,6 +73,7 @@ export class AddContainerComponent
     this.getQualityCode();
     this.getConditionCode();
     this.getYearOfManufacture();
+    this.getManufactureName();
   }
 
   private initForm(): void {
@@ -94,6 +97,7 @@ export class AddContainerComponent
       GeoId: [4], //
       CrtBy: [""], // Added for completeness
       PhysicalInFlw: [""],
+      MfgName: [""],
     });
   }
 
@@ -218,13 +222,49 @@ export class AddContainerComponent
       });
   }
 
+  getManufactureName(): void {
+    this.damageService
+      .getManufactureName()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          this.ManufactureName = data;
+        },
+        error: (error) => {
+          this.logger?.error(error);
+        },
+      });
+  }
   onEstimateTypeChange(event: Event): void {
+
     const selectedEstimateType = (event.target as HTMLSelectElement).value;
 
     const estimateCode = this.estimateTypeOptions.find(
       (option) => option.Id === Number(selectedEstimateType)
     )?.Code;
     this.estimateType = estimateCode;
+    const MfgName = this.containerForm.get('MfgName');
+debugger
+    if (this.estimateType == 'B' || this.estimateType == 'U') {
+      if (MfgName) {
+        MfgName.setValidators(Validators.required);
+        MfgName.updateValueAndValidity();
+      }
+    }
+    else {
+      if (MfgName) {
+        const mfgNameControl = this.containerForm.get('MfgName');
+        if (mfgNameControl) {
+          mfgNameControl.setValue('');
+        }
+        MfgName.clearValidators();
+        MfgName.updateValueAndValidity();
+      }
+    }
+    // this.sharedService.setErrorMessage("Invalid Estimate Type selected.");
+    //  this.EstimateType = this.estimateTypeOptions.filter(a=>a.Id== Number(selectedEstimateType))[0].Code;
+
+
   }
 
   Submit(): void {

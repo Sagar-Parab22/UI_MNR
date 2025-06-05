@@ -75,3 +75,18 @@
   
   
 }
+
+/* ONLY target invalid child controls inside a form */
+form input.ng-invalid.ng-touched,
+form select.ng-invalid.ng-touched,
+form textarea.ng-invalid.ng-touched {
+  background-color: #fff5f5; /* Example styling */
+   border: 1px solid red !important;
+}
+
+/* Optional: for reactive control classes only */
+form .ng-invalid.ng-touched:not(form) {
+  /* Applies only to elements other than the form */
+  background-color: #fff5f5;
+}
+
