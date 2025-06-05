@@ -91,7 +91,7 @@ export class UploadStockComponent implements OnInit {
   }
 
   onSubmit(): void {
-    debugger;
+     ;
     if (!this.form.valid || !this.fileUploaded) return;
     const formData = new FormData();
     formData.append("files", this.fileUploaded);

@@ -134,6 +134,25 @@ export class DamageReportingComponent
       Part2UOMID: [0],
       EstimateDoneBy: ["", Validators.required],
     });
+
+    // Add validator for Qty to check against Max
+    this.damageForm.get('Qty')?.setValidators([
+      Validators.required,
+      Validators.min(0),
+      (control) => {
+        const max = this.damageForm.get('Max')?.value || 0;
+        const qty = control.value || 0;
+        return qty > max ? { maxExceeded: true } : null;
+      }
+    ]);
+
+    // Subscribe to Qty changes to validate against Max
+    this.damageForm.get('Qty')?.valueChanges.subscribe(qty => {
+      const max = this.damageForm.get('Max')?.value || 0;
+      if (qty > max) {
+        this.damageForm.get('Qty')?.setValue(max);
+      }
+    });
   }
  
   ngOnInit(): void {
@@ -443,7 +462,7 @@ export class DamageReportingComponent
  
   /// Repair Mode Code /////
   SetOnReapirModeCodeChange(selectedItem: any) {
-    debugger
+     
     this.formSelectionData.RepairSetItemId = selectedItem.Id;
     this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
     this.formSelectionData.repairModeCodeName = selectedItem.Description;
@@ -509,7 +528,7 @@ export class DamageReportingComponent
   }
  
   ChargeCalculation() {
-    debugger;
+     ;
     const materialCharges = this.estimateForm.get('MaterialRate')?.value * this.estimateForm.get('LabourHrs')?.value;
     const totalCharges = this.estimateForm.get('LabourValue')?.value + materialCharges;
     this.estimateForm.get('TotalValue')?.setValue(totalCharges);
@@ -703,8 +722,12 @@ export class DamageReportingComponent
           Responsible: String(mainFormData.Responsible || ''),
           Comments: String(mainFormData?.Comments || ''),
           MaterialRate: Number(this.formSelectionData?.materialRate) || 0,
+          LabourHrs: Number(this.formSelectionData?.labourHrs) || 0,
+          LabourValue: Number(this.formSelectionData?.labourValue) || 0,
+          LabourRate: Number(this.formSelectionData?.labourRate) || 0,
           MaterialValue: Number(this.formSelectionData?.materialValue) || 0,
           TotalValue: Number(this.formSelectionData?.totalValue) || 0,
+          LabourCharges: Number(this.formSelectionData?.LabourCharges) || 0,
           EstimateDoneBy: String(this.formSelectionData?.estimateDoneById || ''),
           Length: Number(mainFormData.Length) || 0,
           Width: Number(mainFormData.Width) || 0,

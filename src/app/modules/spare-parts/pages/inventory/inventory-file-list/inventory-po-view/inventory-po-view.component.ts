@@ -40,13 +40,11 @@ export class InventoryPoViewComponent {
         // Get the uploaded spare part data
         this.spare.uploadSparePart(this.fileId).subscribe({
           next: (response: any) => {
-            console.log('Upload response:', response);
             if (Array.isArray(response)) {
               this.partList = response;
             } else if (response && typeof response === 'object') {
               this.partList = [response];
             }
-            console.log('Part list updated:', this.partList);
           },
           error: (err) => {
             console.error('Error fetching spare part data:', err);

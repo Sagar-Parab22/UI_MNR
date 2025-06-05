@@ -23,7 +23,7 @@ export class ViewDepotContainerComponent {
   router = inject(Router);
 
   ngOnInit(): void {
-    debugger;
+     ;
     this.route.queryParams.subscribe((params) => {
       this.depotContainerId = params["id"];
     });
@@ -31,7 +31,6 @@ export class ViewDepotContainerComponent {
     this.containerService.getContainerById(this.depotContainerId).subscribe(
       (data: any) => {
         this.depotContainer = data[0];
-        console.log(this.depotContainer);
       },
       (error: any) => {
         console.error("Error fetching component data:", error);

@@ -100,7 +100,7 @@ export class ClosureItemComponent
   }
 
   fillAllJobOrders(): void {
-    debugger;
+     ;
     const estimateID = this.EstimateID;
     const siteID = 4;
     this.clouserService
@@ -146,7 +146,7 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
+           ;
           if (Array.isArray(data) && data.length > 0) {
             this.pendingJobOrderCompletionList = data[this.index];
 
@@ -191,7 +191,7 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
+           ;
           this.reassignJobOrderList = data;
         },
         error: (error) => {
@@ -332,14 +332,14 @@ export class ClosureItemComponent
       Flag: this.Flag,
       JONo: this.pendingJobOrderCompletionList.JONumber,
     };
-    debugger;
+     ;
 
     this.clouserService
       .InsertTimeSheet(timeSheetDto)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
+           ;
           this.getTimeSheet(
             this.pendingJobOrderCompletionList.StaffId,
             this.pendingJobOrderCompletionList.JONumber
@@ -428,7 +428,7 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
+           ;
         },
         error: (error) => {
           this.logger?.error(

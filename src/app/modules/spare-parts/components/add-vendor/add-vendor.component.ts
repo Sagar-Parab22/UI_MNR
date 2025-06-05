@@ -228,7 +228,7 @@ export class AddVendorComponent implements OnInit {
 
 
   editVendor(vendor: VendorFormItem): void {
-    debugger
+     
     this.vendorForm = { ...vendor };
 
     this.vendorsId =  this.vendorForm.ID
@@ -238,7 +238,7 @@ export class AddVendorComponent implements OnInit {
   }
 
   loadVendors(): void {
-    debugger
+     
     this.inventoryId =  this.InventoryData.ID;
     // if (this.inventoryId > 0) {
       this.sparesService.getVendorsList(this.inventoryId).subscribe({

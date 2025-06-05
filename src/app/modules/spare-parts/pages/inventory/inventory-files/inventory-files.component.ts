@@ -91,7 +91,7 @@ export class InventoryFilesComponent {
   }
 
   downloadTemplate(): void {
-    debugger
+     
     this.sparesService.downloadTemplate().subscribe({
       next: (blob: Blob) => {
         const url = window.URL.createObjectURL(blob);

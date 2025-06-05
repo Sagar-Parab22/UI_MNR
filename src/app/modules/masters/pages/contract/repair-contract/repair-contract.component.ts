@@ -100,7 +100,7 @@ export class RepairContractComponent {
   }
 
   checkCode(event: any): void {
-    debugger;
+     ;
     const code = event.target.value?.trim();
     if (!code) return;
 

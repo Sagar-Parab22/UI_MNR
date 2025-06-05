@@ -196,7 +196,7 @@ export class AddLocationComponent {
     }
     this.isSubmitting = true;
     if (this.operationType == "Add") {
-      debugger;
+       ;
       this.masterService.addLocation(this.locationForm.value).subscribe({
         next: () => {
           this.sharedService.setSuccessMessage(

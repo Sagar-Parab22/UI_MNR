@@ -72,7 +72,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   updateJobOrder(): void {
-    debugger;
+     ;
     this.sharedData.data$
       .pipe(
         take(1),
@@ -122,7 +122,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     const SiteID = 4;
     this.workjoborderService.deleteWorkOrder(EstiamteID, SiteID).subscribe({
       next: (res) => {
-        debugger;
+         ;
       },
       error: (error) => {
         this.logger?.error(
@@ -191,7 +191,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          debugger;
+           ;
           this.foremanData = data;
         },
         error: (error) => {
@@ -214,7 +214,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     };
     this.workjoborderService.updatejoborder(data).subscribe({
       next: (res) => {
-        debugger;
+         ;
       },
       error: (error) => {
         this.logger?.error(

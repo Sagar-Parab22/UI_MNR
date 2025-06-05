@@ -168,7 +168,7 @@ export class PartsContractComponent {
     if (this.partForm.valid) {
       this.isSubmitting = true;
       const formValue = this.partForm.getRawValue();
-      debugger;
+       ;
       const updatedValue = {
         ...formValue,
         OperatorId: this.PartsContractData[0].OperatorId,

@@ -14,7 +14,7 @@ export class EstimateCreationListService {
   constructor(private baseApiService: BaseApiService) { }
 
   getEstimationList() : Observable<any> {
-    debugger;
+     ;
     return this.baseApiService.getWithHeaders(API_URLS.EST_CREATE.ESTIMATION_LIST,{SiteID: this.SiteID});
   }
 

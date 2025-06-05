@@ -82,7 +82,6 @@ export class PendingApprovalsComponent {
         } else {
           this.files = [];
         }
-        console.log("Loaded Inventory Files:", this.files);
       },
       (error) => {
         console.error("Error loading inventory lists:", error);
@@ -92,12 +91,10 @@ export class PendingApprovalsComponent {
   }
 
   onFileClick() {
-    console.log('File Name clicked:');
     this.router.navigate(['spares/inventory/file-view']);
   }
 
   onPO() {
-    console.log('PO Number clicked:');
     this.router.navigate(['spares/inventory/po-view']);
   }
 

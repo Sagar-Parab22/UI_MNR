@@ -56,7 +56,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    debugger;
+     ;
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
 
     this.route.queryParams.subscribe((params) => {

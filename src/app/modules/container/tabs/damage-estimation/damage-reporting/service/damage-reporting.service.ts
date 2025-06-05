@@ -122,7 +122,7 @@ export class DamageReportingService {
 
   ///////////// code for damage estimation ///
   setPartData(partData: any) {
-    debugger
+     
     this.partData.next(partData);
     console.log(partData);
   }
