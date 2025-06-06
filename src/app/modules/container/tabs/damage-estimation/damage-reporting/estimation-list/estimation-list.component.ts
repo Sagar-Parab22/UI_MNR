@@ -273,6 +273,7 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
   removeRow(index: number) {
     const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
     pendingItems.removeAt(index);
+    this.sharedService.setGridDataList(pendingItems.value);
   }
  
   ngOnDestroy(): void {

@@ -100,7 +100,7 @@
  
         <!-- Responsible -->
         <div class="space-y-2">
-          <label class="block text-sm font-medium text-gray-700">Responsible</label>
+          <label class="block text-sm font-medium text-gray-700">Responsible<span class="text-red-500">*</span></label>
           <app-searchable-dropdown [items]="ReponsibleList" [labelField]="'Desc'" [valueField]="'Code'"
             [placeholder]="'Select Responsible'" formControlName="Responsible"
             (selectionChange)="fillResponsibleDependent($event)" class="w-full">
@@ -171,7 +171,7 @@
   </div>
  
   <div class="py-2">
-    <label class="block text-sm font-medium text-gray-700">Estimate Done By</label>
+    <label class="block text-sm font-medium text-gray-700">Estimate Done By <span class="text-red-500">*</span></label>
     <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
       [placeholder]="'Select Estimate Done By'" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
     </app-searchable-dropdown>
