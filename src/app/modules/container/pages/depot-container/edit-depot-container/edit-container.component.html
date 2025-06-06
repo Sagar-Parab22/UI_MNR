@@ -192,6 +192,16 @@
         class="textbox-180 text-400"
       />
     </div>
+
+    <div>
+      <label class="block text-400">Grade</label>
+      <select formControlName="Grade" class="textbox-180 text-400">
+        <option value="">Select</option>
+        <option *ngFor="let option of grade" [value]="option.Id">
+          {{ option.Name }}
+        </option>
+      </select>
+    </div>
   </form>
 
   <!-- Buttons -->

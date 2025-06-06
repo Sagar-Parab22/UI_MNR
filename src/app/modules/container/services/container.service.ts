@@ -133,6 +133,15 @@ export class ContainerService {
     return this.baseApiService.get(API_URLS.EST_CREATE.MANUFACTURER_YEARS);
   }
 
+  getGrade(): Observable<any[]> {
+    const headers = new HttpHeaders({
+      SiteID: "4",
+    });
+    return this.baseApiService.getHeaders(API_URLS.EST_CREATE.GRADE, {
+      headers,
+    });
+  }
+
   getPendingEstimates(): Observable<any[]> {
     const headers = new HttpHeaders({
       SiteID: "4",

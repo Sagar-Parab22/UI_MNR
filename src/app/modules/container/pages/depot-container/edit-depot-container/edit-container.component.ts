@@ -30,6 +30,7 @@ export class EditContainerComponent implements OnInit {
   selectedQualityCode: string = "";
   depotContainerList: any[] = [];
   yearOfManufactureList: any[] = [];
+  grade: any[] = [];
   container: any;
   qualityCode: string[] = ["Damage", "Estimated"];
   damageCode: string[] = ["TOK", "DMG"];
@@ -55,6 +56,7 @@ export class EditContainerComponent implements OnInit {
     this.getEstimateType();
     this.getYearOfManufacture();
     this.getContainerList();
+    this.getGrade();
 
     this.route.queryParams.subscribe((params) => {
       this.containerId = params["id"];
@@ -107,6 +109,7 @@ export class EditContainerComponent implements OnInit {
       EstimateType: [""],
       CrtBy: [""],
       IsStandAlone: [""],
+      Grade: [""],
     });
   }
 
@@ -233,6 +236,7 @@ export class EditContainerComponent implements OnInit {
   }
 
   fillContainerNo(selectedItem: any): void {
+    debugger;
     if (!selectedItem || !selectedItem.ContainerNo) {
       return;
     }
@@ -375,6 +379,17 @@ export class EditContainerComponent implements OnInit {
     this.containerService.getManufacturerYears().subscribe({
       next: (data) => {
         this.yearOfManufactureList = data;
+      },
+      error: (error) => {
+        console.error("Error fetching year of manufacture:", error);
+      },
+    });
+  }
+
+  getGrade(): void {
+    this.containerService.getGrade().subscribe({
+      next: (data) => {
+        this.grade = data;
       },
       error: (error) => {
         console.error("Error fetching year of manufacture:", error);
