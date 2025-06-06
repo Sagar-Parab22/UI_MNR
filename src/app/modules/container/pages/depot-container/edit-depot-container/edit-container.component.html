@@ -20,7 +20,9 @@
   <form [formGroup]="editForm" class="grid grid-cols-4 gap-4 p-2">
     <!-- Row 1 -->
     <div>
-      <label class="block text-400">Operator Code/Name</label>
+      <label class="block text-400"
+        >Operator Code/Name<span class="text-red-500">*</span></label
+      >
       <input
         formControlName="OperatorCodeName"
         class="textbox-180 text-400 bg-bg-grey"
@@ -29,7 +31,7 @@
     </div>
 
     <div>
-      <label class="block text-400">Container Number</label>
+      <label class="block text-400">Container Number </label>
       <app-searchable-dropdown
         [items]="depotContainerList"
         [labelField]="'ContainerNo'"
@@ -56,10 +58,23 @@
           {{ option.Desc }}
         </option>
       </select>
+      <div
+        *ngIf="
+          editForm.get('EstimateType')?.errors &&
+          editForm.get('EstimateType')?.touched
+        "
+        class="text-red-500 text-sm mt-1"
+      >
+        <span *ngIf="editForm.get('EstimateType')?.errors?.['required']"
+          >Estimate Type is required</span
+        >
+      </div>
     </div>
 
     <div>
-      <label class="block text-400">Depot Size/Type</label>
+      <label class="block text-400"
+        >Depot Size/Type<span class="text-red-500">*</span></label
+      >
       <input
         formControlName="DepotSzTy"
         class="textbox-180 text-400 bg-bg-grey"
@@ -68,7 +83,9 @@
     </div>
 
     <div>
-      <label class="block text-400">Container ISO Size/Type</label>
+      <label class="block text-400"
+        >Container ISO Size/Type<span class="text-red-500">*</span></label
+      >
       <input
         formControlName="ISOSizeType"
         class="textbox-180 text-400 bg-bg-grey"
@@ -78,27 +95,55 @@
 
     <!-- Row 2 -->
     <div>
-      <label class="block text-400">Quality Code</label>
+      <label class="block text-400"
+        >Quality Code<span class="text-red-500">*</span></label
+      >
       <select formControlName="QualityCode" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of qualityCode" [value]="option">
           {{ option }}
         </option>
       </select>
+      <div
+        *ngIf="
+          editForm.get('QualityCode')?.errors &&
+          editForm.get('QualityCode')?.touched
+        "
+        class="text-red-500 text-sm mt-1"
+      >
+        <span *ngIf="editForm.get('QualityCode')?.errors?.['required']"
+          >Quality Code is required</span
+        >
+      </div>
     </div>
 
     <div>
-      <label class="block text-400">Condition Code</label>
+      <label class="block text-400"
+        >Condition Code<span class="text-red-500">*</span></label
+      >
       <select formControlName="DamageCode" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of damageCode" [value]="option">
           {{ option }}
         </option>
       </select>
+      <div
+        *ngIf="
+          editForm.get('DamageCode')?.errors &&
+          editForm.get('DamageCode')?.touched
+        "
+        class="text-red-500 text-sm mt-1"
+      >
+        <span *ngIf="editForm.get('DamageCode')?.errors?.['required']"
+          >Damage Code is required</span
+        >
+      </div>
     </div>
 
     <div>
-      <label class="block text-400">Physical Inflow Date & Time</label>
+      <label class="block text-400"
+        >Physical Inflow Date & Time<span class="text-red-500">*</span></label
+      >
       <input
         type="datetime-local"
         formControlName="PhysicalInFlw"
