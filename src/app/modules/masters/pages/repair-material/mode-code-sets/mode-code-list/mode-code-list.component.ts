@@ -6,6 +6,8 @@ import { MastersService } from "../../../../services/masters.service";
 import { PaginationComponent } from "../../../../../../shared/components/pagination/pagination.component";
 import { RecordsPerPageComponent } from "../../../../../../shared/components/records-per-page/records-per-page.component";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { DataSharingService } from "../services/modecode.service";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 
 @Component({
   selector: "app-mode-code-list",
@@ -33,10 +35,15 @@ export class ModeCodeListComponent {
   currentPage = 1;
   filteredRows: any[] = [];
   originalRows: any[] = [];
+  SharingService = inject(DataSharingService);
+  successMessage: string | null = null;
 
   editingRowId: number | null = null;
 
-  constructor(private masterService: MastersService) {}
+  constructor(
+    private masterService: MastersService,
+    private sharedService: SharedDataService
+  ) {}
 
   ngOnInit(): void {
     this.getModeCode(this.modeCodeSetId);
@@ -46,10 +53,28 @@ export class ModeCodeListComponent {
       status: ["All"],
     });
 
+    this.sharedService.successMessage$.subscribe((message) => {
+      this.successMessage = message;
+
+      // Auto-clear after 5 seconds
+      if (message) {
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+      }
+    });
+
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
     });
+    debugger;
 
+    this.SharingService.dataListSource.subscribe((data: any) => {
+      if (data) {
+        this.rows = data;
+        this.originalRows = [...data];
+        this.filteredRows = [...data];
+        this.updatePagedRows();
+      }
+    });
     this.masterService
       .getModeCodeList(this.modeCodeSetId)
       .subscribe((data: any[]) => {

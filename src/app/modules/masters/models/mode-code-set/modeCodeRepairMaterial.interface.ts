@@ -12,7 +12,7 @@ export interface RepairSetDto {
   RepairSetMode: string;
   RepairSetCode: string;
   RepairDescrption: string;
-  IsActive: string;
+  IsActive: boolean;
   GeoId: number;
   RepairMaterials: RepairMaterialDto[];
 }

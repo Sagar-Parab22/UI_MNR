@@ -39,6 +39,16 @@
     (pageSizeChange)="onPageSizeChange($event)"
   ></app-records-per-page>
 
+  <div *ngIf="successMessage" class="add">
+    <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
+    <button
+      (click)="successMessage = null"
+      class="ml-4 font-bold text-lg leading-none"
+    >
+      ✖
+    </button>
+  </div>
+
   <!-- Table -->
   <div class="overflow-x-auto">
     <table class="min-w-full text-400 border border-table-grey text-center">
@@ -48,8 +58,12 @@
           <th class="border-r border-white px-2 py-2">Repair Mode</th>
           <th class="border-r border-white px-2 py-2">Repair Code</th>
           <th class="border-r border-white px-2 py-2">
+            Repair Mode+Code Set Name
+          </th>
+          <th class="border-r border-white px-2 py-2">
             Repair Mode + Code Description
           </th>
+
           <!-- <th class="border-r border-white px-2 py-2">Added On & By</th>
           <th class="border-r border-white px-2 py-2">Last Edited On & By</th> -->
           <th class="border-r border-white px-2 py-2">Status</th>
@@ -77,11 +91,14 @@
                 ></nz-icon>
               </button>
             </td>
+
             <td class="px-2 py-2">
               {{ row.Mode }}
             </td>
             <td class="px-2 py-2">{{ row.Code }}</td>
-            <td class="px-2 py-2 text-left">{{ row.Description }}</td>
+            <td class="px-2 py-2">{{ row.Name }}</td>
+            <td class="px-2 py-2">{{ row.Description }}</td>
+
             <!-- <td class="px-2 py-2 text-left">
               {{ row.AddedOn | date : "dd MMM yyyy HH:mm" }} <br />
               By {{ row.AddedBy }}
@@ -111,10 +128,12 @@
           <tr *ngIf="editingRowId === row.ID">
             <td colspan="8" class="bg-gray-50 border-t px-4 py-3">
               <app-mode-code-item
+                [modeCodeSetId]="modeCodeSetId"
                 [modeCodeData]="row"
                 [repairSetItemId]="row.ID"
                 [parentId]="row.ID"
                 (cancelEdit)="onCancelEdit()"
+                (cancelClicked)="editingRowId = null"
               ></app-mode-code-item>
             </td>
           </tr>
