@@ -17,9 +17,6 @@ export const routes: Routes = [
     { path: 'AuthToken', component: AuthtokenComponent },
     { path: 'forgotpassword', component: ForgotPasswordComponent },
     {
-        path: 'menu', component: MenuComponent
-    },
-    {
         path: '', component: LayoutComponent,
         children:
             [

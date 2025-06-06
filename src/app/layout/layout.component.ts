@@ -16,6 +16,7 @@ import {
 } from "@angular/router";
 import { NavItem, TabLink } from "./models/layout.interface";
 import { environment } from "../../environment/environment";
+import { MenuItem } from "../core/models/menu.model";
 
 @Component({
   selector: "app-layout",
@@ -77,8 +78,12 @@ export class LayoutComponent implements OnInit {
     { name: "GAS Tools", link: "masters/gas-tools" },
   ];
 
-  activeSubTab: any = "";
+  activeSubTab: MenuItem | null = null;
+  //activeSubTab: any = "";
   activeSubTabs: any = "";
+  menuData: { Menus: MenuItem[] } = {} as any;
+  topMenus: MenuItem[] = [];
+  activeTopMenu: MenuItem | null = null;
 
   http = inject(HttpClient);
   elRef = inject(ElementRef);
@@ -109,46 +114,51 @@ export class LayoutComponent implements OnInit {
     this.getSite();
     this.username = sessionStorage.getItem("username");
     this.setDefaultSubTab(this.activeMenu);
-    // this.setActiveSubTab(this.activeSubTab.tab)
+    
+    this.fetchMenu();
   }
 
-  setActiveSubTab(tab: TabLink): void {
-    this.activeSubTab = tab.name;
-    this.activeSubTabs = tab;
-    this.router.navigate([tab.link], { relativeTo: this.route });
-    //this.router.navigateByUrl()
-    // Optionally load data or navigate here
+  //dynamic menu
+  fetchMenu() {
+    this.menuData = JSON.parse(localStorage.getItem('Menus') || '{"Menus": []}');;
+    this.topMenus = Array.isArray( this.menuData) ?  this.menuData : [];
+    this.activeTopMenu = this.topMenus.find(m => m.Items?.length) || this.topMenus[0];
+
+    console.log('menudata',this.menuData);
+  }
+  // dynamic menu
+  selectTopMenu(menu: MenuItem) {
+    this.activeTopMenu = menu;
+    this.showSidebar = true;
+  
+    // Select first sub-tab if present
+    if (menu.Items?.length) {
+      this.activeSubTab = menu.Items[0];
+      this.router.navigate([menu.Items[0].ComponentRoutes]);
+    } else if (menu.ComponentRoutes) {
+      // If no sub-tabs, navigate to main route
+      this.activeSubTab = null;
+      this.router.navigate([menu.ComponentRoutes]);
+    }
   }
 
-  // toggleSidebar(menu?: string) {
-  //   //
-  //   if (menu) {
-  //     this.activeMenu = menu;
-  //     this.showSidebar = true;
-  //     this.setDefaultSubTab(menu);
-  //   } else {
-  //     this.showSidebar = !this.showSidebar;
-  //   }
+  // dynamic menu
+  setActiveSubTab(tab: MenuItem) {
+    this.activeSubTab = tab;
+    if (tab.ComponentRoutes) {
+      this.router.navigate([tab.ComponentRoutes]);
+    }
+  }
+
+  // setActiveSubTab(tab: TabLink): void {
+  //  // this.activeSubTab = tab.name;
+  //   this.activeSubTabs = tab;
+  //   this.router.navigate([tab.link], { relativeTo: this.route });
+  //   //this.router.navigateByUrl()
+  //   // Optionally load data or navigate here
   // }
-  // setDefaultSubTab(menu: string) {
-  //   const segments = this.router.url.split("/");
-  //   // return segments[1] || "";1
-  //   switch (menu) {
-  //     case "dashboard":
-  //       this.activeSubTab = this.dashboardTabs?.[0].name;
-  //       break;
-  //     case "container":
-  //       this.activeSubTab = this.containerTabs?.[0].name;
-  //       break;
-  //     case "masters":
-  //       this.activeSubTab = this.masterTab?.[0].name;
-  //       break;
-  //     case "spares":
-  //       this.activeSubTab = this.spareTab?.[0].name;
-  //       break;
-  //     // add others as needed
-  //   }
-  // }
+
+ 
   setDefaultSubTab(menu: string) {
     const cleanedUrl = this.router.url.replace(/^\/+/, "");
 
@@ -160,21 +170,20 @@ export class LayoutComponent implements OnInit {
       return match?.name || tabs[0]?.name || "";
     };
 
-    switch (menu) {
-      case "dashboard":
-        this.activeSubTab = getMatchingTabName(this.dashboardTabs);
-        break;
-      case "container":
-        this.activeSubTab = getMatchingTabName(this.containerTabs);
-        break;
-      case "masters":
-        this.activeSubTab = getMatchingTabName(this.masterTab);
-        break;
-      case "spares":
-        this.activeSubTab = getMatchingTabName(this.spareTab);
-        break;
-      // add other cases as needed
-    }
+    // switch (menu) {
+    //   case "dashboard":
+    //     this.activeSubTab = getMatchingTabName(this.dashboardTabs);
+    //     break;
+    //   case "container":
+    //     this.activeSubTab = getMatchingTabName(this.containerTabs);
+    //     break;
+    //   case "masters":
+    //     this.activeSubTab = getMatchingTabName(this.masterTab);
+    //     break;
+    //   case "spares":
+    //     this.activeSubTab = getMatchingTabName(this.spareTab);
+    //     break;
+    // }
   }
   navigateWithSidebar(route: string, menu: string) {
     //
@@ -192,20 +201,20 @@ export class LayoutComponent implements OnInit {
     this.setDefaultSubTab(menu);
   }
 
-  get activeTabList() {
-    switch (this.activeMenu) {
-      case "dashboard":
-        return this.dashboardTabs;
-      case "container":
-        return this.containerTabs;
-      case "masters":
-        return this.masterTab;
-      case "spares":
-        return this.spareTab;
-      default:
-        return [];
-    }
-  }
+  // get activeTabList() {
+  //   switch (this.activeMenu) {
+  //     case "dashboard":
+  //       return this.dashboardTabs;
+  //     case "container":
+  //       return this.containerTabs;
+  //     case "masters":
+  //       return this.masterTab;
+  //     case "spares":
+  //       return this.spareTab;
+  //     default:
+  //       return [];
+  //   }
+  // }
 
   get topLevelRoute(): string {
     const segments = this.router.url.split("/");
@@ -215,14 +224,6 @@ export class LayoutComponent implements OnInit {
   showSidebarMenu() {
     this.activeMenu = this.topLevelRoute;
     this.showSidebar = !this.showSidebar;
-    //this.showSidebar = true;
-    // if(this.showSidebar){
-    //   this.showSidebar = !this.showSidebar
-    // }
-
-    // if(!this.showSidebar){
-    //   this.showSidebar =!this.showSidebar
-    // }
   }
 
   toggleDropdown(dropdown: string, event: MouseEvent) {
@@ -273,14 +274,6 @@ export class LayoutComponent implements OnInit {
     localStorage.clear();
     // this.router.navigate(['/login']);
     window.location.href = environment.logoutUrl;
-    //   this.http.post('http://127.0.0.1:8000/logout/', {}).subscribe({
-    //     next: (response) => {
-    //       console.log('Logout successful', response);
-    //       this.router.navigate(['/login']);
-    //     },
-    //     error: (error) => {
-    //       console.error('Logout failed', error);
-    //     }
-    //   });
+  
   }
 }
