@@ -114,7 +114,7 @@ export class ApproveEstimationComponent
 
     this.approvalService.deleteEstimate(estiamteDto).subscribe({
       next: (data) => {
-         ;
+       this.route.navigate(['/container']);
       },
       error: (error) => {
         this.logger?.error("error", error, this.constructor.name, "onDelete");

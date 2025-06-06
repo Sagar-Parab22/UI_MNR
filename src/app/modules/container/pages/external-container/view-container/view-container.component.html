@@ -18,9 +18,9 @@
     <div class="flex items-center gap-3">
       <p class="text-400">
         Added On -
-        <span>{{ containerData?.CrtDate | date: 'dd MMM yyyy' }}</span>,
-        Last Edited -
-        <span>{{ containerData?.LastEditedOn | date: 'dd MMM yyyy' }}</span>
+        <span>{{ containerData?.CrtDate | date: 'dd MMM yyyy' }}</span>
+        <!-- Last Edited -
+        <span>{{ containerData?.LastEditedOn | date: 'dd MMM yyyy' }}</span> -->
       </p>
       
       <!-- Toggle Button -->
@@ -79,7 +79,7 @@
       </div>
       <div>
         <div class="block text-400">Physical Inflow Date & Time</div>
-        <div class="text-700">{{ containerData?.InPhysicalTime }}</div>
+        <div class="text-700">{{ containerData?.InPhysicalTime | date:'MMM d, y, h:mm'}}</div>
       </div>
       <div>
         <div class="block text-400">CSC Plate Number</div>

@@ -150,9 +150,9 @@
     <!-- Foreman Assignment and Remarks -->
     <div class="grid md:grid-cols-4 gap-2 mt-8">
       <div>
-        <p class="text-400">Assign the Work Order to Foreman -</p>
+        <p class="text-400">Assign the Job Order to Foreman <span class="text-red-500">*</span></p>
         <select
-          class="textbox-180 text-400"
+          class="textbox-250 text-400"
           (change)="onForemanChange($event)"
           [value]="selectedForemanId"
         >

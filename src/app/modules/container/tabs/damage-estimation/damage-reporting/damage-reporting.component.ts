@@ -15,6 +15,7 @@ import { IndexDbServiceService } from "./service/index-db-service.service";
 import { Router, ActivatedRoute } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
 import { ContainerTypeData, FormSelectionData, Part, PartCodeSharedType, SharedDataType, PendingEstimation } from "../models/damage-reporting.interface";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 
 
 @Component({
@@ -58,6 +59,7 @@ export class DamageReportingComponent
   damageReportingMax: number = 0;
   pendingEstimationNewData: any
   isDuplicateRepairModeCode: boolean = false;
+  estimateType: string = '';
   formSelectionData: FormSelectionData = {
     locationCodeName: '',
     repairModeCodeName: '',
@@ -104,7 +106,8 @@ export class DamageReportingComponent
     private indexDbService: IndexDbServiceService,
     private containerService: ContainerService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    public sharedDataService: SharedDataService
   ) {
     this.initForm();
   }
@@ -118,7 +121,7 @@ export class DamageReportingComponent
       RP2: [0, [Validators.required, Validators.min(0)]],
       Qty: [0, [Validators.required, Validators.min(0)]],
       Max: [0],
-      Responsible: [''],
+      Responsible: ['' , Validators.required],
       PartNo: [''],
       Comments: [''],
       UOMID: [0],
@@ -132,7 +135,7 @@ export class DamageReportingComponent
       PQt5: [0],
       Part1UOMID: [0],
       Part2UOMID: [0],
-      EstimateDoneBy: ["", Validators.required],
+      EstimateDoneBy: [''],
     });
 
     // Add validator for Qty to check against Max
@@ -479,6 +482,7 @@ export class DamageReportingComponent
     };
     this.partCodeService?.setData(data);
     this.repairSetItemDetails();
+    this.getComponentCodeList();
   }
 
   /// Component Code /////
@@ -512,12 +516,19 @@ export class DamageReportingComponent
 
   /// Estimate Done By /////
   fillEstimateDoneBy(selectedItem: any) {
-    this.formSelectionData.estimateDoneById = selectedItem.Id.toString();
+    // 1. Update local tracking object
+    this.formSelectionData.estimateDoneById = selectedItem?.Id?.toString() || '';
+  
+    // ✅ 2. Update the reactive form control
+    this.damageForm.get('EstimateDoneBy')?.setValue(selectedItem?.Id || null);
+    this.damageForm.get('EstimateDoneBy')?.markAsTouched();
+    this.damageForm.get('EstimateDoneBy')?.updateValueAndValidity();
+  
+    // Optional: re-fetch estimate done by list
     this.damageReportingService.getEstimateDoneBy().subscribe((response: any) => {
       console.log('Response:', response);
       this.estimateDoneBy = response;
     });
-
   }
 
   getEstimateDoneBy() {
@@ -577,30 +588,20 @@ export class DamageReportingComponent
       });
   }
 
+  getComponentCodeList() {
+    debugger
+    let SiteID: number = 4;
+    let LocationCode: string = this.formSelectionData.locationCodeName;
+    let ComponentCode: string = this.formSelectionData.compCode;
+    this.damageReportingService.GetComponentCode(SiteID, LocationCode, ComponentCode)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((response: any) => {
+        console.log('Response:', response);
+        this.ComponentCodeList = response;
+      });
+  }
   //// Grid Data ////
   addGridData() {
-  this.sharedService.getEstimationData().subscribe(data => {
-    let isDuplicate = false;
-
-    if (data) {
-      const EstimationData = Array.isArray(data) ? data : [];
-      const selectedRepairModeId = this.damageForm.value.RepairModeCodedesc;
-      const selectedRepairMode = this.RepairModeCodeDataList.find(a => a.Id == selectedRepairModeId);
-      const menucode = selectedRepairMode?.ModeCode;
-
-      if (menucode) {
-        const count = EstimationData.filter((a: any) => a.RepairModeCode == menucode);
-        if (count.length > 0) {
-          alert("Repair Mode Code already exists");
-          this.isDuplicateRepairModeCode = true;
-        }
-      }
-    }
-
-    // Proceed only if not duplicate
-    if (this.isDuplicateRepairModeCode) return;
-
-    // Continue with the rest of the logic
     this.repairSetItemDetails();
 
     const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
@@ -627,11 +628,19 @@ export class DamageReportingComponent
       width: this.damageForm.value.Width || 0,
     };
 
-    const partsData = this.parts.map(part => ({
-      partNo: String(part?.partNo || ''),
-      Qty: Number(part?.Qty) || 0,
-      PartUOMID: Number(part?.PartUOMID) || 0
-    }));
+    let partsDatas = this.parts
+      .filter(part => part && part.partNo)
+      .map(part => ({
+        partNo: String(part.partNo || ''),
+        Qty: part.Qty || 0,
+        PartUOMID: Number(part.PartUOMID) || 0
+      }));
+
+    let partsData = this.parts.map(part => ({
+      partNo: String(part.partNo || ''),
+      Qty: Number(part.Qty) || 0,
+      PartUOMID: Number(part.PartUOMID) || 0
+    }))
 
     while (partsData.length < 5) {
       partsData.push({
@@ -656,17 +665,35 @@ export class DamageReportingComponent
     };
 
     this.sharedService.setGridData(gridDataSave);
-  });
-}
+    this.damageForm.reset();
+    this.damageForm.get('Max')?.setValue(0);
+  }
 
+  private markFormGroupTouched(formGroup: FormGroup) {
+    Object.values(formGroup.controls).forEach(control => {
+      control.markAsTouched();
+      if (control instanceof FormGroup) {
+        this.markFormGroupTouched(control);
+      }
+    });
+  }
 
-
-
- 
- 
- 
   submit(event: string) {
- 
+    debugger
+    const estimateDoneControl = this.damageForm.get('EstimateDoneBy');
+
+  // Step 1: Add required validator (if not already added)
+  if (estimateDoneControl) {
+    estimateDoneControl.setValidators([Validators.required]);
+    estimateDoneControl.updateValueAndValidity();
+  }
+
+  // Step 2: Check if field is invalid
+  if (estimateDoneControl?.invalid) {
+    estimateDoneControl.markAsTouched(); // This will trigger validation error messages in the UI
+    return;
+  }
+    this.estimateType = event;
     this.sharedService.getEstimationData().subscribe(data => {
       if (data) {
         this.pendingEstimationNewData = Array.isArray(data) ? data : [data];
@@ -706,7 +733,7 @@ export class DamageReportingComponent
         ContPayLoad: Number(this.containerData?.ContPayload) || 0,
         ContTareWt: Number(this.containerData?.ContTareWeight) || 0,
         ACEPNo: String(this.containerData?.ACEPNo || ''),
-        CompleteUpdate: 'C',
+        CompleteUpdate: this.estimateType,
         ESTSTATUSTYPE: 'A',
         CrtBy: 'admin',
         MfgId: String(this.containerData?.MfgId || ''),
@@ -726,7 +753,7 @@ export class DamageReportingComponent
           RP2: String(this.formSelectionData?.repairTypeCode || ''),
           Qty: Number(mainFormData?.Qty) || 0,
           Max: String(this.damageReportingMax || '0'),
-          Responsible: String(mainFormData.Responsible || ''),
+          Responsible: String(this.formSelectionData.responsibleCode || ''),
           Comments: String(mainFormData?.Comments || ''),
           MaterialRate: Number(this.formSelectionData?.materialRate) || 0,
           LabourHrs: Number(this.formSelectionData?.labourHrs) || 0,
@@ -736,10 +763,10 @@ export class DamageReportingComponent
           TotalValue: Number(this.formSelectionData?.totalValue) || 0,
           LabourCharges: Number(this.formSelectionData?.LabourCharges) || 0,
           EstimateDoneBy: String(this.formSelectionData?.estimateDoneById || ''),
-          Length: Number(mainFormData.Length) || 0,
-          Width: Number(mainFormData.Width) || 0,
-          Height: Number(mainFormData.Height) || 0,
-          UOMID: Number(mainFormData.UOMID) || 0,
+          Length: Number(item?.Length) || 0,
+          Width: Number(item?.Width) || 0,
+          Height: Number(item?.Height) || 0,
+          UOMID: Number(item?.UOMID) || 0,
           Part1UOMID: Number(item?.Part1UOMID) || 0,
           Part2UOMID: Number(item?.Part2UOMID) || 0,
           Part3UOMID: Number(item?.Part3UOMID) || 0,
@@ -765,6 +792,9 @@ export class DamageReportingComponent
             if(event === 'C'){
               this.submitted.emit(); 
             }else if(event === 'U'){
+              this.sharedDataService.setSuccessMessage(
+                "Damage Estimation updated successfully."
+              );
               
             }
           },
