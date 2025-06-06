@@ -1,0 +1,83 @@
+<!-- app.component.html -->
+<nav
+  id="navbar2"
+  class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold"
+>
+  <ng-container *ngFor="let item of topMenus; let i = index">
+    <button
+      class="h-full px-4 flex items-center justify-center transition-all"
+      [ngClass]="{
+        'bg-white text-black': router.url.includes(item.ComponentRoutes),
+        'border-r border-white': !router.url.includes(item.ComponentRoutes) && i !== topMenus.length - 1,
+        'text-white hover:bg-[#026b83]': !router.url.includes(item.ComponentRoutes)
+      }"
+      (click)="selectTopMenu(item)"
+    >
+      {{ item.Title }}
+    </button>
+  </ng-container>
+</nav>
+  
+  <!-- Submenu Sidebar -->
+  <!-- Main Layout with Submenu and Content -->
+<div class="flex flex-1">
+  <!-- Sidebar for submenu if exists -->
+  <div
+  *ngIf="activeTopMenu?.Items?.length && showSidebar"
+  class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden"
+>
+  <ng-container *ngFor="let sub of activeTopMenu?.Items; let i = index">
+    <button
+      (click)="setActiveSubTab(sub)"
+      [ngClass]="{
+        'bg-white text-[#00AFC6] font-semibold': activeSubTab === sub,
+        'bg-[#00AFC6] text-white hover:bg-[#04BFD8]': activeSubTab !== sub,
+        'rounded-t-md': i === 0,
+        'rounded-b-md': i === ((activeTopMenu?.Items?.length ?? 0) - 1)
+      }"
+      class="sidebar-tab"
+    >
+      {{ sub.Title }}
+    </button>
+  </ng-container>
+</div>
+
+  <!-- Toggle Button + Content Area -->
+  <div class="flex-1">
+    <!-- Header bar with toggle and active title -->
+    <div class="flex items-center space-x-2 px-4 py-2">
+      <!-- Sidebar toggle button -->
+      <button
+        class="w-[28px] h-[28px] bg-[#048AA8] text-white rounded-r flex items-center justify-center hover:bg-[#026b83] shadow"
+        (click)="showSidebar = !showSidebar"
+        aria-label="Toggle Sidebar"
+      >
+        <svg
+          [ngClass]="{ 'rotate-180': !showSidebar }"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4 transition-transform duration-300"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
+
+      <!-- Active submenu title -->
+      <div class="text-lg font-semibold text-gray-800">
+        {{ activeSubTab?.Title || activeTopMenu?.Title }}
+      </div>
+    </div>
+
+    <!-- Routed Content -->
+    <div class="p-4">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

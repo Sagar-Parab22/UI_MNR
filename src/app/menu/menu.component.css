@@ -1,0 +1,37 @@
+
+@tailwind components;
+
+.sidebar-tab {
+    @apply text-left w-full px-4 py-2 text-white text-sm hover:bg-[#026b83] transition-all;
+  }
+  
+  .sidebar-tab-active {
+    @apply bg-white text-[#00AFC6] font-semibold;
+  }
+  
+  .sidebar-tab-inactive {
+    @apply bg-[#00AFC6];
+  }
+  .w-48 {
+    width: 9rem;
+    font-size: 12px;
+  }
+
+  @layer components{
+    .active-tab {
+        @apply bg-white text-black;
+      }
+      .anchor-tab {
+        @apply px-4 py-1 pb-[15px] border-t-8 border-transparent transition-all;
+      }
+      .sidebar-tab {
+        @apply w-full text-left px-4 py-2 transition-colors duration-200 border rounded-[5px];
+      }
+      .sidebar-tab-active{
+        @apply bg-white text-black  border-b border-[#009CB1];
+      }
+      .sidebar-tab-inactive{
+        @apply bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90];
+      }
+
+}
