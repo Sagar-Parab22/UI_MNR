@@ -29,6 +29,20 @@
     </div>
 
     <div>
+      <label class="block text-400">Container Number</label>
+      <app-searchable-dropdown
+        [items]="depotContainerList"
+        [labelField]="'ContainerNo'"
+        [valueField]="'ContainerNo'"
+        [placeholder]="'Select Container No'"
+        (selectionChange)="fillContainerNo($event)"
+        formControlName="ContainerNo"
+        class="w-full"
+      >
+      </app-searchable-dropdown>
+    </div>
+
+    <div>
       <label class="block text-400"
         >Estimate Type <span class="text-red-500">*</span></label
       >
@@ -42,20 +56,6 @@
           {{ option.Desc }}
         </option>
       </select>
-    </div>
-
-    <div>
-      <label class="block text-400">Container Number</label>
-      <app-searchable-dropdown
-        [items]="depotContainerList"
-        [labelField]="'ContainerNo'"
-        [valueField]="'ContainerNo'"
-        [placeholder]="'Select Container No'"
-        (selectionChange)="fillContainerNo($event)"
-        formControlName="ContainerNo"
-        class="w-full"
-      >
-      </app-searchable-dropdown>
     </div>
 
     <div>

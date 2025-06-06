@@ -44,6 +44,7 @@ import { encodeBase64 } from "../../../shared/utils/base64.util";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import {
   ModeCodeDto,
+  RepairMaterialDto,
   RepairSetDto,
 } from "../models/mode-code-set/modeCodeRepairMaterial.interface";
 
@@ -824,13 +825,16 @@ export class MastersService {
     );
   }
 
-  getRepairMaterialDetailID(Id: number, RPId: number): Observable<ModeCodeDto> {
+  getRepairMaterialDetailID(
+    Id: number,
+    RPId: number
+  ): Observable<RepairMaterialDto[] | RepairMaterialDto | ModeCodeDto> {
     let headersObj: { [key: string]: string } = {};
     headersObj["SiteID"] = "4";
     headersObj["RepairSetItemID"] = Id.toString();
     headersObj["RepairSetID"] = RPId.toString();
     return this.baseApiService.getWithHeaders<ModeCodeDto>(
-      API_URLS.INV_MAP.GET_REPAIR_MATERIAL_DETAIL_ID,
+      API_URLS.INV_MAP.GET_REPAIR_MATERIAL_DETAIL,
       headersObj
     );
   }

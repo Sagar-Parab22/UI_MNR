@@ -85,7 +85,7 @@ export class ContainerService {
     const headers = new HttpHeaders({
       SiteID: "4",
       EstimateID: EstimateID,
-      IsStandAlone: "true",
+      IsStandAlone: "false",
     });
     return this.baseApiService.getHeaders(API_URLS.EST_CREATE.DEPOT_CONTAINER, {
       headers,

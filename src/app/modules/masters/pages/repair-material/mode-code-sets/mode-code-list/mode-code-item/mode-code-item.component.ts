@@ -1,5 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Input, OnInit } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+} from "@angular/core";
 import {
   FormGroup,
   FormBuilder,
@@ -7,7 +14,7 @@ import {
   ReactiveFormsModule,
 } from "@angular/forms";
 import { MastersService } from "../../../../../services/masters.service";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import {
   ModeCodeDto,
   RepairMaterialDto,
@@ -35,13 +42,16 @@ export class ModeCodeItemComponent implements OnInit {
   @Input() idFromParent: string = "";
   @Input() repairSetItemId: number;
   @Input() modeCodeData!: ModeCodeDto;
-
+  @Input() modeCodeSetId: any;
+  SharingService = inject(DataSharingService);
+  @Output() cancelClicked = new EventEmitter<void>();
   sharedService = inject(SharedDataService);
   receivedCode: string = "";
 
   constructor(
     private fb: FormBuilder,
-    private dataService: DataSharingService
+    private dataService: DataSharingService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -65,6 +75,7 @@ export class ModeCodeItemComponent implements OnInit {
 
     if (this.modeCodeData) {
       this.form.patchValue({
+        RepairModeCodeSetName: this.modeCodeData.Name,
         RepairMode: this.modeCodeData.Mode,
         RepairCode: this.modeCodeData.Code,
         RepairDescription: this.modeCodeData.Description,
@@ -87,18 +98,18 @@ export class ModeCodeItemComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this.repairMaterialData = res;
-          // res.forEach((item: any) => {
-          //   if (this.form.contains(item.Code)) {
-          //     this.form.patchValue({ [item.Code]: item.Amount });
-          //   }
-          // });
+          this.repairMaterialData.forEach((item: any) => {
+            // Add control if not present
+            if (this.form.contains(item.Code)) {
+              this.form.patchValue({ [item.Code]: item.Amount });
+            }
+          });
         },
         error: (err) => console.error("Error:", err),
       });
   }
 
   onSubmit(): void {
-    debugger;
     // if (this.form.invalid) {
     //   return;
     // }
@@ -107,12 +118,12 @@ export class ModeCodeItemComponent implements OnInit {
     const RepairMaterialData: RepairMaterialDto[] = [];
 
     this.repairMaterialData.forEach((item: any) => {
-      const amount = item.Amount;
-      const repairMaterialId = item.ID;
       if (this.form.contains(item.Code)) {
+        const updatedAmount = this.form.get(item.Code)?.value;
+
         RepairMaterialData.push({
-          RepairMaterialId: repairMaterialId,
-          Amount: amount,
+          RepairMaterialId: item.ID, // use ID for linking
+          Amount: updatedAmount, // take latest value from form
           GeoId: 4,
         });
       }
@@ -126,7 +137,9 @@ export class ModeCodeItemComponent implements OnInit {
       RepairSetMode: this.form.value.RepairMode,
       RepairSetCode: this.form.value.RepairCode,
       RepairDescrption: this.form.value.RepairDescription,
-      IsActive: this.form.value.IsActive,
+      IsActive:
+        this.form.value.IsActive === true ||
+        this.form.value.IsActive === "true",
       RepairMaterials: RepairMaterialData,
       GeoId: 4,
     };
@@ -135,8 +148,9 @@ export class ModeCodeItemComponent implements OnInit {
     this.masterService.addRepairMaterial(repairSetDto).subscribe({
       next: (res: any) => {
         debugger;
+        this.getModeCodeList();
         this.sharedService.setSuccessMessage("Mode Code Added Successfully");
-        // this.onReset();
+        this.onReset();
         // this.isSubmitting = false;
       },
       error: (err: any) => {
@@ -145,7 +159,29 @@ export class ModeCodeItemComponent implements OnInit {
       },
     });
   }
-  onCancel(): void {
-    this.form.reset();
+
+  onCancel(row: any): void {
+    this.cancelClicked.emit();
+    this.route.queryParams.subscribe((params) => {
+      this.repairSetId = params["id"];
+    });
+    debugger;
+    this.router.navigate(["masters/repair-material/mode-code-sets/view"], {
+      queryParams: { id: this.repairSetId },
+    });
+  }
+
+  onReset(): void {
+    this.form.reset({
+      IsActive: true,
+    });
+  }
+
+  getModeCodeList() {
+    this.masterService
+      .getModeCodeList(this.modeCodeSetId)
+      .subscribe((data: any[]) => {
+        this.SharingService.updateGridData(data);
+      });
   }
 }

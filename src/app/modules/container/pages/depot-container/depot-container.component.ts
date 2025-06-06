@@ -74,7 +74,6 @@ export class DepotContainerComponent {
 
   fetchEstimationList(): void {
     this.loading = true;
-
     this.containerService.getDepotContainers().subscribe({
       next: (data) => {
         this.DepotContainerListData$ = of(data);
@@ -118,6 +117,7 @@ export class DepotContainerComponent {
   }
 
   handleLinkClick(row: any): void {
+    debugger;
     this.router.navigate(["container/depot/view"], {
       queryParams: { id: row.ID },
     });

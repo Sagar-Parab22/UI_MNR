@@ -14,6 +14,7 @@ import {
   RepairMaterialDto,
   RepairSetDto,
 } from "../../../../models/mode-code-set/modeCodeRepairMaterial.interface";
+import { DataSharingService } from "../services/modecode.service";
 
 @Component({
   selector: "app-add-mode-code",
@@ -27,12 +28,14 @@ export class AddModeCodeComponent implements OnInit {
   form: FormGroup;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  SharingService = inject(DataSharingService);
   fb = inject(FormBuilder);
   repairSetId: any;
   route = inject(ActivatedRoute);
   isSubmitting: boolean = false;
   repairMaterialData: any;
   @Input() codeFromParent: string = "";
+  @Input() modeCodeSetId: any;
   constructor() {}
 
   toggleForm(): void {
@@ -113,13 +116,16 @@ export class AddModeCodeComponent implements OnInit {
 
     this.masterService.addRepairMaterial(repairSetDto).subscribe({
       next: (res: any) => {
-        debugger;
-        this.sharedService.setSuccessMessage("Mode Code Added Successfully");
+        this.getModeCodeList();
+        this.sharedService.setSuccessMessage("Mode Code Added Successfully"); // ✅ show success
         this.onReset();
         this.isSubmitting = false;
       },
       error: (err: any) => {
-        // this.sharedService.setErrorMessage('Something went wrong');
+        console.error("Error saving repair material:", err);
+        this.sharedService.setSuccessMessage(
+          "Something went wrong. Please try again."
+        ); // ✅ show error
         this.isSubmitting = false;
       },
     });
@@ -129,5 +135,12 @@ export class AddModeCodeComponent implements OnInit {
     this.form.reset({
       IsActive: true,
     });
+  }
+  getModeCodeList() {
+    this.masterService
+      .getModeCodeList(this.modeCodeSetId)
+      .subscribe((data: any[]) => {
+        this.SharingService.updateGridData(data);
+      });
   }
 }

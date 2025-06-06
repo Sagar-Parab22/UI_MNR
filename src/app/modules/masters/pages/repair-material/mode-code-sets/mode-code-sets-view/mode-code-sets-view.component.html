@@ -106,7 +106,10 @@
 </div>
 
 <div class="py-2"></div>
-<app-add-mode-code [codeFromParent]="modeCodeSetData?.Code"></app-add-mode-code>
+<app-add-mode-code
+  [codeFromParent]="modeCodeSetData?.Code"
+  [modeCodeSetId]="modeCodeSetId"
+></app-add-mode-code>
 <div class="py-2"></div>
 <app-mode-code-list
   *ngIf="modeCodeSetId"
