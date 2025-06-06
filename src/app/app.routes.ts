@@ -7,6 +7,7 @@ import { ForgotPasswordComponent } from './authentication/forgotpassword/forgot-
 import { DashboardComponent } from './layout/dashboard/dashboard.component';
 import { NotFoundComponent } from './shared/components/not-found/not-found.component';
 import { AuthtokenComponent } from './authentication/authtoken/authtoken.component';
+import { MenuComponent } from './menu/menu.component';
 
 
 
