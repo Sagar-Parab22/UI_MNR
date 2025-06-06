@@ -51,6 +51,7 @@ export const API_URLS = {
     QUALITY_CODE: "EstimateCreation/QualityCode",
     OPERATOR_CODE: "EstimateCreation/OperatorCode",
     MANUFACTURER_YEARS: "EstimateCreation/ManufactureYear",
+    GRADE: "EstimateCreation/GradeDetail",
     ISO_SIZE_TYPE: "EstimateCreation/ISOSizeType",
     PENDING_ESTIMATES: "EstimateCreation/PendingEstimates",
     GET_BY_CONTAINER: "EstimateCreation/ViewPendingEstimationDetail",
