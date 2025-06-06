@@ -31,7 +31,9 @@
     </div>
 
     <div>
-      <label class="block text-400">Container Number </label>
+      <label class="block text-400"
+        >Container Number <span class="text-red-500">*</span>
+      </label>
       <app-searchable-dropdown
         [items]="depotContainerList"
         [labelField]="'ContainerNo'"
@@ -42,6 +44,17 @@
         class="w-full"
       >
       </app-searchable-dropdown>
+      <div
+        *ngIf="
+          editForm.get('ContainerNo')?.errors &&
+          editForm.get('ContainerNo')?.touched
+        "
+        class="text-red-500 text-sm mt-1"
+      >
+        <span *ngIf="editForm.get('ContainerNo')?.errors?.['required']"
+          >Container Number is required</span
+        >
+      </div>
     </div>
 
     <div>

@@ -6,10 +6,6 @@ export class SharedDataService2 {
   private refreshTrigger = new BehaviorSubject<boolean>(false);
   refresh$ = this.refreshTrigger.asObservable();
 
-  triggerRefresh() {
-    this.refreshTrigger.next(true);
-  }
-
   private statusMessageSubject = new BehaviorSubject<string | null>(null);
   private statusTypeSubject = new BehaviorSubject<"success" | "error">(
     "success"
@@ -18,8 +14,19 @@ export class SharedDataService2 {
   statusMessage$ = this.statusMessageSubject.asObservable();
   statusType$ = this.statusTypeSubject.asObservable();
 
-  setStatusMessage(message: string, type: "success" | "error" = "success") {
+  triggerRefresh() {
+    this.refreshTrigger.next(true);
+  }
+
+  setStatusMessage(
+    message: string | null,
+    type: "success" | "error" = "success"
+  ) {
     this.statusMessageSubject.next(message);
+    this.statusTypeSubject.next(type);
+  }
+
+  setStatusType(type: "success" | "error") {
     this.statusTypeSubject.next(type);
   }
 

@@ -12,6 +12,8 @@ import { TableColumnSort } from "../../../../masters/models/table-col-sort";
 import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-view-container-list",
@@ -22,6 +24,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
     PaginationComponent,
     SortableTableComponent,
     ReactiveFormsModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./view-container-list.component.html",
   styleUrl: "./view-container-list.component.css",
@@ -36,6 +39,9 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
   successMessage: string | null = null;
   sharedService = inject(SharedDataService);
   fb: FormBuilder = inject(FormBuilder);
+  sharedService2 = inject(SharedDataService2);
+  statusType: "success" | "error" = "success";
+  statusMessage: string | null = null;
 
   constructor(private baseApiService: BaseApiService, private router: Router) {}
 
@@ -55,23 +61,33 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
     });
 
     // Subscribe to success message stream
-    this.sharedService.successMessage$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((message) => {
-        this.successMessage = message;
+    // this.sharedService.successMessage$
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe((message) => {
+    //     this.successMessage = message;
 
-        if (message) {
-          setTimeout(() => {
-            this.successMessage = null;
-            this.sharedService.clearSuccessMessage();
-          }, 5000); // auto-clear after 5 sec
-        }
-      });
+    //     if (message) {
+    //       setTimeout(() => {
+    //         this.successMessage = null;
+    //         this.sharedService.clearSuccessMessage();
+    //       }, 5000); // auto-clear after 5 sec
+    //     }
+    //   });
+
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
 
     // Subscribe to refresh trigger
-    this.sharedService.refresh$.pipe(takeUntil(this.destroy$)).subscribe(() => {
-      this.ContainerListData$ = this.containerService.getEstimationList();
-    });
+    this.sharedService2.refresh$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.ContainerListData$ = this.containerService.getEstimationList();
+      });
   }
 
   // fetchEstimationList(): void {
@@ -115,7 +131,6 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
   }
 
   handleLinkClick(row: any): void {
-     ;
     this.router.navigate(["container/view"], {
       queryParams: { id: row.ID },
     });

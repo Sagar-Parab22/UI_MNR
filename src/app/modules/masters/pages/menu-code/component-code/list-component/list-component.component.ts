@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component, ElementRef, inject, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { Router } from "@angular/router";
 import { NzIconModule } from "ng-zorro-antd/icon";
@@ -44,6 +44,7 @@ export class ListComponentComponent {
   pendingDeleteRow: any = null;
   deleteMessage: string | null = null;
   filteredRows: any[] = [];
+  @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
 
   constructor(
     private router: Router,
@@ -129,6 +130,21 @@ export class ListComponentComponent {
 
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
+
+    setTimeout(() => {
+      if (this.deleteMessageRef && this.deleteMessageRef.nativeElement) {
+        const element = this.deleteMessageRef.nativeElement;
+        const extraOffset = 300;
+
+        const topPosition =
+          element.getBoundingClientRect().top + window.scrollY - extraOffset;
+
+        window.scrollTo({
+          top: topPosition,
+          behavior: "smooth",
+        });
+      }
+    }, 100); // wait for DOM to update
   }
 
   getComponent() {

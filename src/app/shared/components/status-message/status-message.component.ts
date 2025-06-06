@@ -1,16 +1,28 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { Component, Input, SimpleChanges } from "@angular/core";
 
 @Component({
-  selector: 'app-status-message',
+  selector: "app-status-message",
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './status-message.component.html',
-  styleUrl: './status-message.component.css'
+  templateUrl: "./status-message.component.html",
+  styleUrl: "./status-message.component.css",
 })
 export class StatusMessageComponent {
   @Input() message: string | null = null;
-  @Input() type: 'success' | 'error' = 'success';
+  @Input() type: "success" | "error" = "success";
+
+  private timeoutId: any;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes["message"] && this.message) {
+      clearTimeout(this.timeoutId); // Clear previous timeout if any
+
+      this.timeoutId = setTimeout(() => {
+        this.clearMessage();
+      }, 3000); // 3 seconds
+    }
+  }
 
   clearMessage() {
     this.message = null;

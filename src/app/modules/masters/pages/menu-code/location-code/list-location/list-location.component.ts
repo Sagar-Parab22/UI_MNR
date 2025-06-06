@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, ElementRef, inject, ViewChild } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
@@ -42,6 +42,8 @@ export class ListLocationComponent {
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
   sharedService = inject(SharedDataService);
+  @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
+
   private readonly destroy$ = new Subject<void>();
   constructor(
     private router: Router,
@@ -107,6 +109,21 @@ export class ListLocationComponent {
 
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
+
+    setTimeout(() => {
+      if (this.deleteMessageRef && this.deleteMessageRef.nativeElement) {
+        const element = this.deleteMessageRef.nativeElement;
+        const extraOffset = 300;
+
+        const topPosition =
+          element.getBoundingClientRect().top + window.scrollY - extraOffset;
+
+        window.scrollTo({
+          top: topPosition,
+          behavior: "smooth",
+        });
+      }
+    }, 100); // wait for DOM to update
   }
 
   getLocation() {

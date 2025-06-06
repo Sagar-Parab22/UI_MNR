@@ -42,6 +42,8 @@ import { BehaviorSubject } from "rxjs";
 import { TableColumnSort } from "../../../models/table-col-sort";
 import { LIST_INVENTORY_LISTS_COLUMNS } from "../../../../masters/table-configs/list-inventoryFile.column";
 import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-inventory-file-list",
@@ -52,6 +54,7 @@ import { ExcelExportService } from "../../../../../shared/components/export-exce
     NzIconModule,
     SortableTableComponent,
     ReactiveFormsModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./inventory-file-list.component.html",
   styleUrls: ["./inventory-file-list.component.css"], // Fixed typo (styleUrl -> styleUrls)
@@ -69,6 +72,9 @@ export class InventoryFileListComponent implements OnInit {
   totalPages = 1;
   filteredRow: any[] = [];
   fb: FormBuilder = inject(FormBuilder);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
+  sharedService2 = inject(SharedDataService2);
 
   constructor(
     private sparesService: SparesService,
@@ -83,10 +89,28 @@ export class InventoryFileListComponent implements OnInit {
       searchTerm: [""],
     });
 
-    this.sparePartsList$.subscribe((data) => {
-      this.filteredRow = data;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
+      }
     });
-    const id = this.route.snapshot.queryParamMap.get("id");
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
+
+    this.sharedService2.refresh$.subscribe(() => {
+      this.sparePartsList$.subscribe((data) => {
+        this.filteredRow = data;
+      });
+      const id = this.route.snapshot.queryParamMap.get("id");
+    });
   }
 
   loadInventoryListData(): void {

@@ -61,6 +61,14 @@ export class DepotContainerComponent {
     // Subscribe to success message stream
     this.sharedService2.statusMessage$.subscribe((message) => {
       this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
+      }
     });
 
     this.sharedService2.statusType$.subscribe((type) => {

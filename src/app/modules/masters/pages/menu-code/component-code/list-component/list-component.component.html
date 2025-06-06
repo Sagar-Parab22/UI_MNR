@@ -139,7 +139,7 @@
           ✖
         </button>
       </div>
-      <div *ngIf="pendingDeleteRow" class="delete">
+      <div *ngIf="pendingDeleteRow" class="delete" #deleteMessage>
         <span
           >Do you want to InActive
           <strong>{{ pendingDeleteRow?.Code }}</strong> Component Code?</span
