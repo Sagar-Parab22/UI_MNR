@@ -22,6 +22,7 @@ import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { UppercaseDirective } from "../../../../../shared/directives/uppercase.directive";
 import { DamageReportingService } from "../../../tabs/damage-estimation/damage-reporting/service/damage-reporting.service";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 @Component({
   selector: "app-add-container",
   standalone: true,
@@ -57,6 +58,7 @@ export class AddContainerComponent
   isSubmitting: boolean = false;
   sharedService = inject(SharedDataService);
   damageService = inject(DamageReportingService);
+  sharedService2 = inject(SharedDataService2);
   ManufactureName: any;
 
   constructor(
@@ -217,13 +219,13 @@ export class AddContainerComponent
     // Set current date and time in the proper format
     const now = new Date();
     const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
     const currentDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
     this.containerForm.patchValue({
-      PhysicalInFlw: currentDateTime
+      PhysicalInFlw: currentDateTime,
     });
   }
 
@@ -303,33 +305,16 @@ export class AddContainerComponent
 
       this.containerService.saveContainer(dto).subscribe({
         next: (response: any) => {
-          if (response.messages && response.messages.length > 0) {
-            const message = response.messages[0];
-
-            if (message.description) {
-              this.sharedService.setSuccessMessage(message.description);
-              this.containerForm.reset();
-            }
-
-            if (message.code) {
-              const containerId = message.code;
-              console.log("Container ID:", containerId);
-            }
-
-            setTimeout(() => {
-              window.location.reload(); // optional: only if needed
-            }, 2000);
-          }
-
-          console.log("Container saved successfully:", response);
-          this.sharedService.triggerRefresh();
-          this.isSubmitting = false;
-          this.containerForm.reset();
+          const message =
+            response.description || "External Container Added Successfully.";
+          const type = response.type === "ERROR" ? "error" : "success";
+          this.sharedService2.setStatusMessage(message, type);
           this.router.navigate(["/container"]);
         },
         error: (error) => {
-          this.logger?.error(error);
-          this.isSubmitting = false;
+          const message = error?.error?.description || "Something went wrong.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.router.navigate(["/container"]);
         },
       });
     } else {
