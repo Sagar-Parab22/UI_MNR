@@ -42,7 +42,10 @@ import {
 } from "../models/mode-code-set/modeCodeSet.interface";
 import { encodeBase64 } from "../../../shared/utils/base64.util";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { RepairSetDto } from "../models/mode-code-set/modeCodeRepairMaterial.interface";
+import {
+  ModeCodeDto,
+  RepairSetDto,
+} from "../models/mode-code-set/modeCodeRepairMaterial.interface";
 
 @Injectable({
   providedIn: "root",
@@ -257,7 +260,6 @@ export class MastersService {
 
   viewLocationById(id?: string | number): Observable<LocationResponse[]> {
     let headersObj: { [key: string]: string } = {};
-     ;
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj["LocationIdEncode"] = encodedId;
@@ -818,6 +820,17 @@ export class MastersService {
     headersObj["RepairSetItemID"] = "0";
     return this.baseApiService.getWithHeaders<any[]>(
       API_URLS.INV_MAP.GET_REPAIR_MATERIAL_DETAIL,
+      headersObj
+    );
+  }
+
+  getRepairMaterialDetailID(Id: number, RPId: number): Observable<ModeCodeDto> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["RepairSetItemID"] = Id.toString();
+    headersObj["RepairSetID"] = RPId.toString();
+    return this.baseApiService.getWithHeaders<ModeCodeDto>(
+      API_URLS.INV_MAP.GET_REPAIR_MATERIAL_DETAIL_ID,
       headersObj
     );
   }

@@ -32,12 +32,13 @@ import { DamageReportingService } from "../../../tabs/damage-estimation/damage-r
 export class AddContainerComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) { }
+      constructor(public injector: Injector) {}
     }
   )
-  implements OnInit, OnDestroy {
+  implements OnInit, OnDestroy
+{
   private destroy$ = new Subject<void>();
-  EstimateType: any
+  EstimateType: any;
   isoSizeTypeOptions: IsoSizeType[] = [];
   estimateTypeOptions: EstimateType[] = [];
   isoSizeList: IsoSizeTypeList[] = [];
@@ -236,26 +237,25 @@ export class AddContainerComponent
       });
   }
   onEstimateTypeChange(event: Event): void {
-
+    debugger;
     const selectedEstimateType = (event.target as HTMLSelectElement).value;
 
     const estimateCode = this.estimateTypeOptions.find(
       (option) => option.Id === Number(selectedEstimateType)
     )?.Code;
     this.estimateType = estimateCode;
-    const MfgName = this.containerForm.get('MfgName');
-debugger
-    if (this.estimateType == 'B' || this.estimateType == 'U') {
+    const MfgName = this.containerForm.get("MfgName");
+    debugger;
+    if (this.estimateType == "B" || this.estimateType == "U") {
       if (MfgName) {
         MfgName.setValidators(Validators.required);
         MfgName.updateValueAndValidity();
       }
-    }
-    else {
+    } else {
       if (MfgName) {
-        const mfgNameControl = this.containerForm.get('MfgName');
+        const mfgNameControl = this.containerForm.get("MfgName");
         if (mfgNameControl) {
-          mfgNameControl.setValue('');
+          mfgNameControl.setValue("");
         }
         MfgName.clearValidators();
         MfgName.updateValueAndValidity();
@@ -263,8 +263,6 @@ debugger
     }
     // this.sharedService.setErrorMessage("Invalid Estimate Type selected.");
     //  this.EstimateType = this.estimateTypeOptions.filter(a=>a.Id== Number(selectedEstimateType))[0].Code;
-
-
   }
 
   Submit(): void {
