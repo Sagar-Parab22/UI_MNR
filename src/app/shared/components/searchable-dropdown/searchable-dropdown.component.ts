@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, forwardRef, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, forwardRef, OnInit, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 
@@ -17,6 +17,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
   styleUrls: ['./searchable-dropdown.component.css']
 })
 export class SearchableDropdownComponent implements ControlValueAccessor, OnInit, OnChanges {
+  @ViewChild('searchInput') searchInput!: ElementRef;
+
   @Input() items: any[] = [];
   @Input() labelField: string = '';
   @Input() valueField: string = '';
@@ -30,8 +32,8 @@ export class SearchableDropdownComponent implements ControlValueAccessor, OnInit
   filteredItems: any[] = [];
   focusedIndex = -1;
 
-  private onChange: any = () => {};
-  private onTouched: any = () => {};
+  private onChange: any = () => { };
+  private onTouched: any = () => { };
 
   ngOnInit() {
     this.filteredItems = [...this.items];
@@ -69,6 +71,9 @@ export class SearchableDropdownComponent implements ControlValueAccessor, OnInit
       if (this.isOpen) {
         this.searchText = '';
         this.filteredItems = [...this.items];
+        setTimeout(() => {
+          this.searchInput?.nativeElement?.focus();
+        }, 0);
       }
     }
   }
@@ -76,7 +81,7 @@ export class SearchableDropdownComponent implements ControlValueAccessor, OnInit
   onSearch(event: Event) {
     const input = event.target as HTMLInputElement;
     this.searchText = input.value.toLowerCase();
-    this.filteredItems = this.items.filter(item => 
+    this.filteredItems = this.items.filter(item =>
       item[this.labelField].toLowerCase().includes(this.searchText)
     );
     this.focusedIndex = -1;

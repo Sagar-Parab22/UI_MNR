@@ -2,6 +2,7 @@
   <div class="dropdown-header" (click)="toggleDropdown()" (keydown)="onKeyDown($event)" tabindex="0">
     <div class="dropdown-input">
       <input 
+       #searchInput
         *ngIf="isOpen"
         type="text" 
         [(ngModel)]="searchText"
