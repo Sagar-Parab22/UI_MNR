@@ -114,6 +114,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     labourValue: 0,
     totalValue: 0,
   };
+  EstimationID: number;
 
   ContainerNo: string;
   @Output() submitted = new EventEmitter<void>();
@@ -843,6 +844,34 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           },
         });
     }
+  }
+
+  deleteEstimate() {
+    this.route.queryParams.subscribe((params) => {
+      this.EstimationID = params["id"];
+    });
+    const SiteID = 4; // TODO
+    const CrtBy = 4; // TODO
+    const EstimateID = Number(this.EstimationID);
+    const EstimateStatus = "D";
+    debugger;
+
+    this.damageReportingService
+      .deleteEstimate(EstimateID, SiteID, CrtBy, EstimateStatus)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          debugger;
+          const message = response?.messages?.[0]?.description;
+
+          if (message && message.includes("Estimate deleted successfully")) {
+            this.router.navigate(["list"]);
+          }
+        },
+        error: (error) => {
+          console.error("Error deleting estimate:", error);
+        },
+      });
   }
 
   ngOnDestroy(): void {
