@@ -1,4 +1,3 @@
-
 export interface EstimateTransactionDto {
   GeoId?: number;
   EstimateId?: number;
@@ -11,7 +10,7 @@ export interface EstimateTransactionDto {
   DamageId?: string;
   QualityId?: string;
   EIRNo?: string;
-  PhysicalInFlw?: boolean;
+  PhysicalInFlw?: any;
   CSCPlateNo?: string;
   ManfMonthYr?: string;
   ContPayLoad?: number;
@@ -32,19 +31,23 @@ export interface EstimateTransactionDto {
   MaxQty?: number;
   UOMID?: number;
   PartUOMID?: number;
+  ISOSizeType?: string;
+  DepotSzTy?: string;
+  OperatorCodeName?: string;
+  IsStandAlone?: number;
 }
 
-export interface EstimateTransactionResponse {  
+export interface EstimateTransactionResponse {
   Id: number;
   EstimateType: string;
-  ACEPNo?: string;               // Optional, if not always present
-  CSCPlateNo?: string;           // Optional, if not always present
+  ACEPNo?: string; // Optional, if not always present
+  CSCPlateNo?: string; // Optional, if not always present
   ContPayLoad: number;
-  ContTareWt?: number;           // Optional if sometimes empty
+  ContTareWt?: number; // Optional if sometimes empty
   ContainerNo: string;
   CrtBy: string;
-  DamageId?: string;             // Optional if not always present
-  DriverLSCNo?: string;          // Optional if sometimes missing
+  DamageId?: string; // Optional if not always present
+  DriverLSCNo?: string; // Optional if sometimes missing
   DriverName: string;
   GeoId: number;
   ManfMonthYr: string;
@@ -56,4 +59,3 @@ export interface EstimateTransactionResponse {
   TranspName: string;
   TruckNo: string;
 }
-

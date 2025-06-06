@@ -107,6 +107,7 @@ export const API_URLS = {
     ADD_MODE_CODE: "RepairModeCode/SaveNewModeCode",
     GET_MODE_CODE_SET_DETAIL: "RepairModeCode/GetModeCodeSetDetail",
     GET_REPAIR_MATERIAL_DETAIL: "RepairModeCode/GetRepairMaterialDetail",
+    GET_REPAIR_MATERIAL_DETAIL_ID: "RepairModeCode/GetModeCodeSetDetail",
   },
 
   PART_CODE: {
