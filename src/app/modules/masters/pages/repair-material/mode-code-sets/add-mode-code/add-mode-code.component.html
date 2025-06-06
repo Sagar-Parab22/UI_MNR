@@ -31,14 +31,35 @@
           <!-- Column 1 -->
           <div class="flex flex-col gap-2 w-[25%]">
             <div>
+              <label class="text-400 block">Repair Mode+Code Set Name</label>
+              <input
+                type="text"
+                class="textbox-180 text-400"
+                formControlName="RepairModeCodeSetName"
+              />
+            </div>
+
+            <div>
               <label class="text-400 block"
-                >Repair Mode+Code <span class="text-text-red">*</span></label
+                >Repair Mode <span class="text-text-red">*</span></label
               >
               <input
                 type="text"
                 class="textbox-180 text-400"
-                formControlName="RepairCode"
+                formControlName="RepairMode"
+                maxlength="2"
               />
+              <div
+                *ngIf="
+                  form.get('RepairMode')?.errors &&
+                  form.get('RepairMode')?.touched
+                "
+                class="text-red-500 text-sm mt-1"
+              >
+                <span *ngIf="form.get('RepairMode')?.errors?.['required']"
+                  >Repair Mode is required</span
+                >
+              </div>
             </div>
 
             <div>
@@ -65,16 +86,53 @@
           </div>
 
           <!-- Column 2 -->
-          <div class="w-[25%]">
-            <label class="text-400 block"
-              >Repair Mode+Code Description
-              <span class="text-text-red">*</span></label
-            >
-            <input
-              type="text"
-              class="textbox-180 text-400"
-              formControlName="RepairDescription"
-            />
+          <div class="w-[25%] flex flex-col gap-2">
+            <div>
+              <label class="text-400 block"
+                >Repair Mode+Code Description
+                <span class="text-text-red">*</span></label
+              >
+              <input
+                type="text"
+                class="textbox-180 text-400"
+                formControlName="RepairDescription"
+              />
+              <div
+                *ngIf="
+                  form.get('RepairDescription')?.errors &&
+                  form.get('RepairDescription')?.touched
+                "
+                class="text-red-500 text-sm mt-1"
+              >
+                <span
+                  *ngIf="form.get('RepairDescription')?.errors?.['required']"
+                  >Repair Mode+Code Set Name is required</span
+                >
+              </div>
+            </div>
+
+            <div>
+              <label class="text-400 block"
+                >Repair Code <span class="text-text-red">*</span></label
+              >
+              <input
+                type="text"
+                class="textbox-180 text-400"
+                formControlName="RepairCode"
+                maxlength="10"
+              />
+              <div
+                *ngIf="
+                  form.get('RepairCode')?.errors &&
+                  form.get('RepairCode')?.touched
+                "
+                class="text-red-500 text-sm mt-1"
+              >
+                <span *ngIf="form.get('RepairCode')?.errors?.['required']"
+                  >Repair Code is required</span
+                >
+              </div>
+            </div>
           </div>
           <!-- <div>
             <label class="text-400 block"
@@ -116,7 +174,7 @@
               <input
                 type="number"
                 class="textbox-180 w-28 text-400"
-                formControlName="trial"
+                formControlName="00"
               />
             </div>
             <div class="flex items-center">
@@ -126,7 +184,7 @@
               <input
                 type="number"
                 class="textbox-180 w-28 text-400"
-                formControlName="iron"
+                formControlName="IRM"
               />
             </div>
             <div class="flex items-center">
@@ -136,7 +194,7 @@
               <input
                 type="number"
                 class="textbox-180 w-28 text-400"
-                formControlName="grossProfit"
+                formControlName="GP"
               />
             </div>
             <div class="flex items-center">
@@ -146,7 +204,7 @@
               <input
                 type="number"
                 class="textbox-180 w-28 text-400"
-                formControlName="doorHandle"
+                formControlName="N01"
               />
             </div>
             <div class="flex items-center">
@@ -156,7 +214,7 @@
               <input
                 type="number"
                 class="textbox-180 w-28 text-400"
-                formControlName="maersk"
+                formControlName="CL0"
               />
             </div>
           </div>
@@ -168,7 +226,14 @@
         <button type="button" class="btn-cancel" (click)="onReset()">
           Reset
         </button>
-        <button type="submit" class="btn-add" (click)="onSubmit()">Add</button>
+        <button
+          type="submit"
+          class="btn-add"
+          (click)="onSubmit()"
+          [disabled]="form.invalid || isSubmitting"
+        >
+          Add
+        </button>
       </div>
     </div>
   </div>

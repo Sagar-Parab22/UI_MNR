@@ -13,6 +13,8 @@ import { SortableTableComponent } from "../../../../shared/components/sortable-t
 import { ContainerService } from "../../services/container.service";
 import { LIST_DEPOT_CONTAINERS_COLUMNS } from "../../table-configs/depot-containers.columns";
 import { LoaderComponent } from "../../../../shared/components/loader/loader.component";
+import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-depot-container",
@@ -24,6 +26,7 @@ import { LoaderComponent } from "../../../../shared/components/loader/loader.com
     ReactiveFormsModule,
     SortableTableComponent,
     LoaderComponent,
+    StatusMessageComponent,
   ],
   templateUrl: "./depot-container.component.html",
   styleUrl: "./depot-container.component.css",
@@ -35,10 +38,13 @@ export class DepotContainerComponent {
   columns: TableColumnSort[] = LIST_DEPOT_CONTAINERS_COLUMNS;
   successMessage: string | null = null;
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
   fb: FormBuilder = inject(FormBuilder);
   private containerService = inject(ContainerService);
   canEditRow = true;
   loading = true;
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   constructor(private baseApiService: BaseApiService, private router: Router) {}
 
@@ -53,18 +59,15 @@ export class DepotContainerComponent {
     });
 
     // Subscribe to success message stream
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
-
-      if (message) {
-        setTimeout(() => {
-          this.successMessage = null;
-          this.sharedService.clearSuccessMessage();
-        }, 5000); // auto-clear after 5 sec
-      }
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
     });
 
-    this.sharedService.refresh$.subscribe(() => {
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
+
+    this.sharedService2.refresh$.subscribe(() => {
       this.DepotContainerListData$ = this.containerService.getDepotContainers();
     });
   }

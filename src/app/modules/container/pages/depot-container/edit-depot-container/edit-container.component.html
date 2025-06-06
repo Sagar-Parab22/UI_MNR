@@ -29,12 +29,19 @@
     </div>
 
     <div>
-      <label class="block text-400">Estimate Type</label>
-      <input
+      <label class="block text-400"
+        >Estimate Type <span class="text-red-500">*</span></label
+      >
+      <select
         formControlName="EstimateType"
-        class="textbox-180 text-400 bg-bg-grey"
-        readonly
-      />
+        class="textbox-180 text-400"
+        (change)="onEstimateTypeChange($event)"
+      >
+        <option value="">Select</option>
+        <option *ngFor="let option of estimateTypeOptions" [value]="option.Id">
+          {{ option.Desc }}
+        </option>
+      </select>
     </div>
 
     <div>

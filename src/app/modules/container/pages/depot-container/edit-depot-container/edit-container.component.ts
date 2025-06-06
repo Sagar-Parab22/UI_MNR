@@ -10,6 +10,9 @@ import { ContainerService } from "../../../services/container.service";
 import { CommonModule } from "@angular/common";
 import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { EstimateType } from "../../external-container/add-container/add-container.types";
+import { EstimateTransactionDto } from "../../../models/estimation-creation/estimation_creation.interface";
 
 @Component({
   selector: "app-edit-container",
@@ -33,7 +36,10 @@ export class EditContainerComponent implements OnInit {
   selectedView: string = "";
   form: FormGroup;
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
   selectedOption: any;
+  estimateTypeOptions: EstimateType[] = [];
+  estimateType: string | undefined = "";
 
   constructor(
     private fb: FormBuilder,
@@ -46,6 +52,7 @@ export class EditContainerComponent implements OnInit {
     this.initForm();
     // this.getConditionCode();
     // this.getQualityCode();
+    this.getEstimateType();
     this.getYearOfManufacture();
     this.getContainerList();
 
@@ -98,6 +105,8 @@ export class EditContainerComponent implements OnInit {
       DriverLSCNo: [""],
       OperatorCodeName: [""],
       EstimateType: [""],
+      CrtBy: [""],
+      IsStandAlone: [""],
     });
   }
 
@@ -147,6 +156,48 @@ export class EditContainerComponent implements OnInit {
       });
   }
 
+  getEstimateType(): void {
+    this.containerService
+      .getEstimateType()
+      .pipe()
+      .subscribe({
+        next: (data) => {
+          this.estimateTypeOptions = data;
+        },
+        error: (error) => {
+          // this.logger?.error(error);
+        },
+      });
+  }
+
+  onEstimateTypeChange(event: Event): void {
+    debugger;
+    const selectedEstimateType = (event.target as HTMLSelectElement).value;
+
+    const estimateCode = this.estimateTypeOptions.find(
+      (option) => option.Id === Number(selectedEstimateType)
+    )?.Code;
+    this.estimateType = estimateCode;
+    const MfgName = this.editForm.get("MfgName");
+    debugger;
+    if (this.estimateType == "B" || this.estimateType == "U") {
+      if (MfgName) {
+        MfgName.setValidators(Validators.required);
+        MfgName.updateValueAndValidity();
+      }
+    } else {
+      if (MfgName) {
+        const mfgNameControl = this.editForm.get("MfgName");
+        if (mfgNameControl) {
+          mfgNameControl.setValue("");
+        }
+        MfgName.clearValidators();
+        MfgName.updateValueAndValidity();
+      }
+    }
+    // this.sharedService.setErrorMessage("Invalid Estimate Type selected.");
+    //  this.EstimateType = this.estimateTypeOptions.filter(a=>a.Id== Number(selectedEstimateType))[0].Code;
+  }
   private formatToDateTimeLocal(dateString: string): string | null {
     if (!dateString) return null;
 
@@ -192,7 +243,6 @@ export class EditContainerComponent implements OnInit {
         next: (data: any[]) => {
           if (data && data.length > 0) {
             const containerData = data[0];
-             ;
             this.editForm.patchValue({
               ContainerNo: containerData.ContainerNo,
               ISOSizeType: containerData.ISOSizeType,
@@ -231,9 +281,9 @@ export class EditContainerComponent implements OnInit {
 
   onSubmit(): void {
     if (this.editForm.valid) {
-       ;
       const formValue = this.editForm.value;
-      const payload = {
+
+      const dto: EstimateTransactionDto = {
         ContainerNo: formValue.ContainerNo,
         ISOSizeType: formValue.ISOSizeType,
         DepotSzTy: formValue.DepotSzTy,
@@ -246,18 +296,29 @@ export class EditContainerComponent implements OnInit {
         ACEPNo: formValue.ACEPNo,
         ContPayLoad: formValue.ContPayLoad,
         DamageId: formValue.DamageId,
-        EstimateType: formValue.EstimateType,
+        EstimateType: String(this.estimateType),
         TranspName: formValue.TranspName,
         TruckNo: formValue.TruckNo,
         DriverName: formValue.DriverName,
         DriverLSCNo: formValue.DriverLSCNo,
         GeoId: 4,
+        CrtBy: "4",
+        IsStandAlone: 0,
         // Add any other required fields from form
       };
 
-      this.containerService.addDepotContainer(payload).subscribe(() => {
-        this.sharedService.setSuccessMessage("Container updated successfully!");
-        this.router.navigate(["/container/depot"]);
+      this.containerService.addDepotContainer(dto).subscribe({
+        next: (response: any) => {
+          const message = response.description || "Update completed.";
+          const type = response.type === "ERROR" ? "error" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.router.navigate(["/container/depot"]);
+        },
+        error: (error) => {
+          const message = error?.error?.description || "Something went wrong.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.router.navigate(["/container/depot"]);
+        },
       });
     }
   }

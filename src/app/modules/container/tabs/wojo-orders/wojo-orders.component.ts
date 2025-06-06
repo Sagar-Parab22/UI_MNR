@@ -72,7 +72,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   updateJobOrder(): void {
-     ;
     this.sharedData.data$
       .pipe(
         take(1),
@@ -97,6 +96,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                     res,
                     this.constructor.name
                   );
+                  this.submitted.emit();
                 }),
                 catchError((error) => {
                   this.logger?.error(

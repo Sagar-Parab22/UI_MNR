@@ -42,6 +42,10 @@ import {
 } from "../models/mode-code-set/modeCodeSet.interface";
 import { encodeBase64 } from "../../../shared/utils/base64.util";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
+import {
+  ModeCodeDto,
+  RepairSetDto,
+} from "../models/mode-code-set/modeCodeRepairMaterial.interface";
 
 @Injectable({
   providedIn: "root",
@@ -256,7 +260,6 @@ export class MastersService {
 
   viewLocationById(id?: string | number): Observable<LocationResponse[]> {
     let headersObj: { [key: string]: string } = {};
-     ;
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj["LocationIdEncode"] = encodedId;
@@ -794,6 +797,45 @@ export class MastersService {
   }
 
   addModeCode(modeCodeBody: ModeCodeSetResponse): Observable<ModeCodeSet> {
+    return this.baseApiService.post(
+      API_URLS.INV_MAP.ADD_MODE_CODE,
+      modeCodeBody
+    );
+  }
+
+  getModeCodeSetDetail(RepairSetItemID: number): Observable<any[]> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["RepairSetID"] = "0";
+    headersObj["RepairSetItemID"] = RepairSetItemID.toString();
+    return this.baseApiService.getWithHeaders<any[]>(
+      API_URLS.INV_MAP.GET_MODE_CODE_SET_DETAIL,
+      headersObj
+    );
+  }
+
+  getRepairMaterialDetail(): Observable<any[]> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["RepairSetItemID"] = "0";
+    return this.baseApiService.getWithHeaders<any[]>(
+      API_URLS.INV_MAP.GET_REPAIR_MATERIAL_DETAIL,
+      headersObj
+    );
+  }
+
+  getRepairMaterialDetailID(Id: number, RPId: number): Observable<ModeCodeDto> {
+    let headersObj: { [key: string]: string } = {};
+    headersObj["SiteID"] = "4";
+    headersObj["RepairSetItemID"] = Id.toString();
+    headersObj["RepairSetID"] = RPId.toString();
+    return this.baseApiService.getWithHeaders<ModeCodeDto>(
+      API_URLS.INV_MAP.GET_REPAIR_MATERIAL_DETAIL_ID,
+      headersObj
+    );
+  }
+
+  addRepairMaterial(modeCodeBody: RepairSetDto): Observable<any> {
     return this.baseApiService.post(
       API_URLS.INV_MAP.ADD_MODE_CODE,
       modeCodeBody
