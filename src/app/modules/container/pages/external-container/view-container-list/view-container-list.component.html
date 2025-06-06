@@ -53,6 +53,10 @@
         ✖
       </button>
     </div>
+    <app-status-message
+      [message]="statusMessage"
+      [type]="statusType"
+    ></app-status-message>
     <!-- Table -->
     <div class="overflow-auto">
       <app-sortable-table

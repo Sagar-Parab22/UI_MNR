@@ -98,6 +98,11 @@
     <app-inventory-thumb></app-inventory-thumb>
   </ng-container>
 
+  <app-status-message
+    [message]="statusMessage"
+    [type]="statusType"
+  ></app-status-message>
+
   <div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
     <div *ngIf="pendingActivateRow" class="add">
       <span>Do you want to Activate <strong></strong></span>

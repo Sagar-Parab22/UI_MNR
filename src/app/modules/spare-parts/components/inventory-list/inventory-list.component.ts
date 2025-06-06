@@ -16,6 +16,8 @@ import { TableColumnSort } from "../../models/table-col-sort";
 import { LIST_INVENTORY_COLUMNS } from "../../../masters/table-configs/list-inventory.column";
 import { SortableTableComponent } from "../../../../shared/components/sortable-table/sortable-table.component";
 import { ExcelExportService } from "../../../../shared/components/export-excel/export-excel.service";
+import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
 
 interface SparePart {
   ID: number;
@@ -43,6 +45,7 @@ interface SparePart {
     PaginationComponent,
     SortableTableComponent,
     ReactiveFormsModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./inventory-list.component.html",
   styleUrl: "./inventory-list.component.css",
@@ -67,7 +70,10 @@ export class InventoryListComponent implements OnInit {
   pendingDeleteCode: string | null = null;
   pendingDeleteId: number | null = null;
   fb: FormBuilder = inject(FormBuilder);
+  sharedService2 = inject(SharedDataService2);
   filteredRows: any[] = [];
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   private readonly sparesService = inject(SparesService);
   private readonly router = inject(Router);
@@ -78,8 +84,26 @@ export class InventoryListComponent implements OnInit {
       search: [""],
     });
 
-    this.sparePartsList$.subscribe((data) => {
-      this.filteredRows = data;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
+      }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
+
+    this.sharedService2.refresh$.subscribe(() => {
+      this.sparePartsList$.subscribe((data) => {
+        this.filteredRows = data;
+      });
     });
   }
 
@@ -150,7 +174,7 @@ export class InventoryListComponent implements OnInit {
   }
 
   // editPart(part: SparePart): void {
-  //    
+  //
   //   if(part.IsActive == false){
   //   this.pendingActivateRow = true;
   //     this.confirmActivate();
@@ -215,7 +239,6 @@ export class InventoryListComponent implements OnInit {
   }
 
   handleLinkClick(row: any): void {
-     ;
     this.router.navigate(["spares/inventory/view"], {
       queryParams: { id: row.ID },
     });
