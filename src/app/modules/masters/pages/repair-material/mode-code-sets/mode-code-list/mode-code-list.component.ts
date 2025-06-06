@@ -53,6 +53,7 @@ export class ModeCodeListComponent {
     this.masterService
       .getModeCodeList(this.modeCodeSetId)
       .subscribe((data: any[]) => {
+        debugger;
         this.rows = data;
         this.originalRows = [...data];
         this.filteredRows = [...data];

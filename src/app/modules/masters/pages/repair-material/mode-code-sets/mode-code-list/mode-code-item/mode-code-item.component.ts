@@ -9,6 +9,7 @@ import {
 import { MastersService } from "../../../../../services/masters.service";
 import { ActivatedRoute } from "@angular/router";
 import {
+  ModeCodeDto,
   RepairMaterialDto,
   RepairSetDto,
 } from "../../../../../models/mode-code-set/modeCodeRepairMaterial.interface";
@@ -32,6 +33,9 @@ export class ModeCodeItemComponent implements OnInit {
   repairMaterialData: any;
   @Input() codeFromParent: string = "";
   @Input() idFromParent: string = "";
+  @Input() repairSetItemId: number;
+  @Input() modeCodeData!: ModeCodeDto;
+
   sharedService = inject(SharedDataService);
   receivedCode: string = "";
 
@@ -59,31 +63,38 @@ export class ModeCodeItemComponent implements OnInit {
       CL0: [""],
     });
 
+    if (this.modeCodeData) {
+      this.form.patchValue({
+        RepairMode: this.modeCodeData.Mode,
+        RepairCode: this.modeCodeData.Code,
+        RepairDescription: this.modeCodeData.Description,
+        IsActive: this.modeCodeData.IsActive,
+      });
+    }
+
     this.dataService.currentData$.subscribe((data) => {
       if (data) {
         debugger;
         this.receivedCode = data.Code;
-        this.form.patchValue({
-          RepairMode: data.RepairSetMode,
-          RepairCode: data.RepairSetCode,
-        });
       }
     });
   }
 
   getRepairMaterialDetail() {
-    this.masterService.getRepairMaterialDetail().subscribe({
-      next: (res) => {
-        console.log("Data:", res);
-        this.repairMaterialData = res;
-        res.forEach((item: any) => {
-          if (this.form.contains(item.Code)) {
-            this.form.patchValue({ [item.Code]: item.Amount });
-          }
-        });
-      },
-      error: (err) => console.error("Error:", err),
-    });
+    debugger;
+    this.masterService
+      .getRepairMaterialDetailID(this.repairSetItemId, this.repairSetId)
+      .subscribe({
+        next: (res) => {
+          this.repairMaterialData = res;
+          // res.forEach((item: any) => {
+          //   if (this.form.contains(item.Code)) {
+          //     this.form.patchValue({ [item.Code]: item.Amount });
+          //   }
+          // });
+        },
+        error: (err) => console.error("Error:", err),
+      });
   }
 
   onSubmit(): void {
@@ -109,7 +120,7 @@ export class ModeCodeItemComponent implements OnInit {
 
     const repairSetDto: RepairSetDto = {
       RepairSetID: this.repairSetId,
-      RepairSetItemID: Number(this.idFromParent),
+      RepairSetItemID: Number(this.repairSetItemId),
       RepairCode: this.receivedCode,
       RepairName: this.form.value.RepairModeCodeSetName,
       RepairSetMode: this.form.value.RepairMode,

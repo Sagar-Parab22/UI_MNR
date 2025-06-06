@@ -63,7 +63,7 @@ export class ContainerService {
     const headers = new HttpHeaders({
       SiteID: "4",
       EstimateID: "0",
-      IsStandAlone: "true",
+      IsStandAlone: "false",
     });
     return this.baseApiService.getHeaders(API_URLS.EST_CREATE.DEPOT_CONTAINER, {
       headers,
@@ -166,7 +166,6 @@ export class ContainerService {
   }
 
   getEstimationList(): Observable<any> {
-     ;
     return this.baseApiService.getWithHeaders(
       API_URLS.EST_CREATE.ESTIMATION_LIST,
       { SiteID: "4" }
@@ -216,9 +215,9 @@ export class ContainerService {
     return this.http.post(
       API_URLS.EST_CREATE.UPLOAD_IMAGE,
       {
-        "fileName": fileName,
+        fileName: fileName,
       },
-     // JSON.stringify(base64),
+      // JSON.stringify(base64),
       { headers }
     );
   }
