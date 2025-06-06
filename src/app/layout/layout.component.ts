@@ -84,7 +84,7 @@ export class LayoutComponent implements OnInit {
   elRef = inject(ElementRef);
   router = inject(Router);
   route = inject(ActivatedRoute);
-
+  userDetails: any ;
   constructor() {
     // this.router.events.subscribe(event => {
     //   this.currentRoute = this.router.url;
@@ -93,6 +93,7 @@ export class LayoutComponent implements OnInit {
     //     this.activeMenu = null;
     //   }
     // });
+    this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         // this.currentRoute = event.urlAfterRedirects;

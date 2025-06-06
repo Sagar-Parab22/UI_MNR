@@ -43,10 +43,23 @@ export class TabsComponent {
     }
   }
 
+  // prevStep() {
+  //   if (this.currentStep > 0) {
+  //     this.currentStep -= 1;
+  //   }
+  //   this.router.navigate(['/container']);
+  // }
+
   prevStep() {
     if (this.currentStep > 0) {
+      // Enable previous step
+      this.steps[this.currentStep - 1].status = 'active';
+      // Revert current step status
+      this.steps[this.currentStep].status = 'active';
       this.currentStep -= 1;
+    } else {
+      // If already on first step, go back to container view
+      this.router.navigate(['/container']);
     }
-    this.router.navigate(['/container']);
   }
 }

@@ -75,6 +75,9 @@
         class="textbox-180 text-400"
         appUppercase
       />
+      <div *ngIf="containerForm.get('ContainerNo')?.errors?.['pattern']" class="text-red-500 text-sm mt-1">
+        Only letters and numbers are allowed
+      </div>
     </div>
     <div>
       <label class="block text-400">Depot Size/Type <span class="text-red-500">*</span></label>

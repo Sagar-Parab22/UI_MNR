@@ -105,6 +105,9 @@
             [placeholder]="'Select Responsible'" formControlName="Responsible"
             (selectionChange)="fillResponsibleDependent($event)" class="w-full">
           </app-searchable-dropdown>
+          <div *ngIf="damageForm.get('Responsible')?.invalid && damageForm.get('Responsible')?.touched" class="text-red-500 text-sm">
+            Responsible is required
+          </div>
         </div>
  
         <div class="flex gap-2">
@@ -169,16 +172,18 @@
       Add
     </button>
   </div>
- 
+  <!-- Estimation List -->
+  <app-estimation-list></app-estimation-list>
+
   <div class="py-2">
     <label class="block text-sm font-medium text-gray-700">Estimate Done By <span class="text-red-500">*</span></label>
     <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
       [placeholder]="'Select Estimate Done By'" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
     </app-searchable-dropdown>
+    <div *ngIf="damageForm.get('EstimateDoneBy')?.invalid && damageForm.get('EstimateDoneBy')?.touched" class="text-red-500 text-sm mt-1">
+      Estimate Done By is required
+    </div>
   </div>
- 
-  <!-- Estimation List -->
-  <app-estimation-list></app-estimation-list>
  
   <!-- Action Buttons -->
   <div class="flex justify-between pt-4 border-t border-gray-200">

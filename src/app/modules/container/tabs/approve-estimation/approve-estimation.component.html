@@ -23,16 +23,15 @@
   <div class="flex items-center justify-between flex-wrap">
     <div class="mt-2">
       <h2 class="text-700-title">
-        Estimation ID -
-        <span>{{ estimationForm.get('EstimateID')?.value }}</span>
-        <!-- <span formControlName="currency">475324545647</span> -->
+        Estimation No -
+        <span>{{estimationData?.Number}}</span>
         <span class=""> | </span>
-        <!-- <span class="text-orange-600" *ngIf="true">Re-Estimated</span>
-        <span class="text-green-600" *ngIf="true">Approved</span> -->
+        <!-- <span class="text-orange-600" *ngIf="true">Re-Estimated</span> -->
+        <span class="text-green-600" *ngIf="true">Approved</span>
       </h2>
       <p class="text-400 mt-1">
-        Created On - <span>{{ estimationForm.get('CrtDate')?.value }}</span> Created by –
-        <span>John Doe</span>
+        Created On - <span>{{ estimationForm.get('CrtDate')?.value }}</span> 
+        <!-- Created by –<span>John Doe</span> -->
       </p>
     </div>
   </div>

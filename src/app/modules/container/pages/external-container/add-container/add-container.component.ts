@@ -80,7 +80,10 @@ export class AddContainerComponent
 
   private initForm(): void {
     this.containerForm = this.fb.group({
-      ContainerNo: ["", Validators.required], // Container Number/ID
+      ContainerNo: ["", [
+        Validators.required,
+        Validators.pattern('^[A-Za-z0-9]+$')
+      ]], // Container Number/ID
       EstimateType: ["", Validators.required], // Estimate Type
       OperatorId: ["", Validators.required], ///  Operator Code/Name
       OPSSizeType: ["", Validators.required], // Depot Size/Type

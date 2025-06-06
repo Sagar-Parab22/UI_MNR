@@ -9,7 +9,7 @@
     <span class="text-green-600 px-3" *ngIf="true">RSC2/Harsh</span>
     <span class="text-green-600 px-3" *ngIf="true">Re-Assigned</span> -->
   </h2>
-  <p class="text-400">Updated on - {{WorkOrderForm.get("ApprovedTime")?.value}}, User ID - John Doe</p>
+  <p class="text-400">Updated on - {{workOrder.ApprovedTime}}</p>
 </div>
 
 <!-- Work Order Info Grid -->
@@ -18,15 +18,16 @@
 >
   <div>
     <p class="text-400">Estimation ID</p>
-    <p class="text-700">{{WorkOrderForm.get("EstimateID")?.value}}</p>
+    <p class="text-700">{{workOrder.Number}}</p>
   </div>
-  <div>
+  <!-- <div>
     <p class="text-400">Estimate Created Date</p>
-    <p class="text-700">{{WorkOrderForm.get("EstimateCreatedDate")?.value}}</p>
-  </div>
+    <p class="text-700">{{workOrder.EstimateCompletedOn}}</p>
+  </div> -->
   <div>
     <p class="text-400">Estimation Completed On</p>
-    <p class="text-700">{{WorkOrderForm.get("EstimateCompletedOn")?.value}}</p>
+    <p class="text-700">{{workOrder.EstimateCompletedOn}}</p>
+
   </div>
   <div>
     <p class="text-400">Estimation Status</p>
@@ -34,7 +35,7 @@
   </div>
   <div>
     <p class="text-400">Estimation Sent On</p>
-    <p class="text-700">{{WorkOrderForm.get("SentOn")?.value}}</p>
+    <p class="text-700">{{workOrder.ApprovedTime}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Sent By</p>
@@ -46,7 +47,7 @@
   </div>
   <div>
     <p class="text-400">Approval Updated By</p>
-    <p class="text-700">John Doe</p>
+    <!-- <p class="text-700">John Doe</p> -->
   </div>
 </div>
 
@@ -100,7 +101,7 @@
   <div class="p-4 grid md:grid-cols-4 gap-2">
     <div>
       <!-- Your label -->
-      <p class="text-400">Assign the Work Order to Foreman -</p>
+      <p class="text-400">Assign the Work Order to Foreman - <span class="text-red-500">*</span></p>
       <select class="textbox-180 text-400" (change)="onForemanChange($event)" >
         <option>Select</option>
         <option *ngFor="let foreman of foremanData"  [value]="foreman.Id">

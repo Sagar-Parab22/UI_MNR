@@ -13,7 +13,7 @@ import { AuthtokenComponent } from './authentication/authtoken/authtoken.compone
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent },
-    { path: 'auth', component: AuthtokenComponent },
+    { path: 'AuthToken', component: AuthtokenComponent },
     { path: 'forgotpassword', component: ForgotPasswordComponent },
     {
         path: '', component: LayoutComponent,

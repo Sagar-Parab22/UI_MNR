@@ -37,6 +37,7 @@ export class ApproveEstimationComponent
   private route = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
   @Output() submitted = new EventEmitter<void>();
+  @Output() goBack = new EventEmitter<void>();
 
   constructor(
     public inject: Injector,
@@ -148,26 +149,30 @@ export class ApproveEstimationComponent
     this.route.navigate(["/container/email-approve"],{queryParams: {estimateId: this.EstimationID}});
   }
 
-  reEstimate() {
-    const estiamteDto: EstimateHeaderDto = {
-      estimateId: this.EstimationID,
-      containerNo: this.estimationData?.ContainerNo || "",
-      estimateStatus: "R",
-      flag: "R",
-      siteID: 4,
-      isActive: true
-    };
+  // reEstimate() {
+  //   const estiamteDto: EstimateHeaderDto = {
+  //     estimateId: this.EstimationID,
+  //     containerNo: this.estimationData?.ContainerNo || "",
+  //     estimateStatus: "R",
+  //     flag: "R",
+  //     siteID: 4,
+  //     isActive: true
+  //   };
 
-    this.approvalService.updateStatus(estiamteDto).subscribe({
-      next: (data) => {
-        this.route.navigate(['/container']);
-      },
-      error: (error) => {
-        this.logger?.error("error", error, this.constructor.name, "reEstimate");
-      },
-    });
-  }
+  //   this.approvalService.updateStatus(estiamteDto).subscribe({
+  //     next: (data) => {
+  //       this.route.navigate(['/container']);
+  //     },
+  //     error: (error) => {
+  //       this.logger?.error("error", error, this.constructor.name, "reEstimate");
+  //     },
+  //   });
+  // }
 
+  reEstimate(){
+    this.goBack.emit();
+   }
+   
   approve() {
     this.submitted.emit();
     const estiamteDto: EstimateHeaderDto = {
