@@ -1,19 +1,20 @@
-import { Directive, HostListener, ElementRef } from '@angular/core';
+import { Directive, HostListener, ElementRef } from "@angular/core";
 
 @Directive({
-  selector: '[appUppercase]',
-  standalone: true
+  selector: "[appUppercase]",
+  standalone: true,
 })
 export class UppercaseDirective {
-  constructor(private el: ElementRef) {}
+  constructor(private el: ElementRef<HTMLInputElement>) {}
 
-  @HostListener('input', ['$event']) onInputChange(event: Event) {
-    const input = event.target as HTMLInputElement;
+  @HostListener("input", ["$event"]) onInputChange(event: Event) {
+    const input = this.el.nativeElement;
+    const cursorPos = input.selectionStart ?? input.value.length;
     const upper = input.value.toUpperCase();
-    input.value = upper;
-    // Trigger input event again to notify Angular
-    const nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
-    nativeInputValueSetter?.call(input, upper);
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+    debugger;
+    if (input.value !== upper) {
+      input.value = upper;
+      input.setSelectionRange(cursorPos, cursorPos);
+    }
   }
 }

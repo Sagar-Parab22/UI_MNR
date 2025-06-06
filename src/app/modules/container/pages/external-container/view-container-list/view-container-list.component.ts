@@ -109,6 +109,7 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
   // }
 
   fetchEstimationList() {
+    if (!this.searchForm) return;
     const status = this.searchForm.get("EstimateStatus")?.value;
     this.ContainerListData$ = this.containerService.getEstimationList().pipe(
       map((locations: any[]) => {
