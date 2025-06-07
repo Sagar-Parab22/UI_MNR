@@ -14,6 +14,7 @@ import { finalize } from "rxjs/operators";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 interface RepairContract {
   ContractCode: string;
@@ -43,6 +44,7 @@ export class RepairContractComponent {
   isSubmitting: boolean = false;
   errorMessage: string | null = null;
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
   dateTimeUtils = inject(dateTimeUtils);
   validFrom: string = "";
 
@@ -172,27 +174,16 @@ export class RepairContractComponent {
         .addRepairContract(this.form.value, this.fileUploaded)
         .pipe(finalize(() => (this.isSubmitting = false)))
         .subscribe({
-          next: (res: any) => {
-            this.onReset();
-            this.location.back();
-            if (res?.messages && res.messages.length > 0) {
-              const message = res.messages[0];
-              if (message.description) {
-                this.sharedService.setSuccessMessage(message.description);
-              }
-            } else {
-              // Fallback message if no messages array returned
-              this.sharedService.setSuccessMessage(
-                "Repair Contract Uploaded successfully."
-              );
-            }
-            // this.sharedService.triggerRefresh();
+          next: (response: any) => {
+            const message = response.description || "Repair Contract Uploaded Successfully.";
+            const type = response.type === "ERROR" ? "error" : "success";
+            this.sharedService2.setStatusMessage(message, type);
             this.router.navigate(["masters/contract"]);
           },
-          error: (err: any) => {
-            console.error("Error adding contract:", err);
-            this.errorMessage = "Failed to add contract. Please try again.";
-            // TODO: Add error notification
+          error: (error: any) => {
+            const message = error?.error?.description || "Parts Contract Not Uploaded.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.router.navigate(["masters/contract"]);
           },
         });
     } else {

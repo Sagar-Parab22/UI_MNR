@@ -13,6 +13,7 @@ import { finalize } from "rxjs/operators";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 interface ContractCode {
   contractCode: string;
@@ -51,6 +52,7 @@ export class PartsContractComponent {
   operatorCodeList: any[] = [];
   PartsContractData: any[] = [];
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
   dateTimeUtils = inject(dateTimeUtils);
   ContractCodeId: number = 0;
   validFrom: string = "";
@@ -59,7 +61,7 @@ export class PartsContractComponent {
   private readonly fb = inject(FormBuilder);
   private readonly location = inject(Location);
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     this.initForm();
@@ -176,42 +178,31 @@ export class PartsContractComponent {
         OperatorName: this.PartsContractData[0].OperatorName,
         files: this.selectedFileName,
       };
-
       if (!this.fileUploaded) {
         console.error("No file uploaded");
         return;
       }
-
-      this.masterService
-        .addPartsContract(updatedValue, this.fileUploaded)
-        .subscribe({
-          next: (res: any) => {
-            console.log(res);
-
-            if (res?.messages && res.messages.length > 0) {
-              const message = res.messages[0];
-              if (message.description) {
-                this.sharedService.setSuccessMessage(message.description);
-              }
-            } else {
-              // Fallback message if no messages array returned
-              this.sharedService.setSuccessMessage(
-                "Part Contract Uploaded successfully."
-              );
-            }
-
-            this.sharedService.triggerRefresh();
-            this.router.navigate(["masters/contract"]);
-          },
-          error: (err: any) => {
-            console.log(err);
-          },
-        });
+  
+      this.masterService.addHourContract(updatedValue, this.fileUploaded).subscribe({
+        next: (response: any) => {
+          const message = response.description || "Parts Contract Uploaded Successfully.";
+          const type = response.type === "ERROR" ? "error" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.router.navigate(["masters/contract"]);
+        },
+        error: (error: any) => {
+          const message = error?.error?.description || "Parts Contract Not Uploaded.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.router.navigate(["masters/contract"]);
+        }
+      });
+  
       console.log("Form Submitted:", this.partForm.value);
     } else {
       console.log("Form is invalid");
     }
   }
+  
 
   onReset(): void {
     this.partForm.reset({

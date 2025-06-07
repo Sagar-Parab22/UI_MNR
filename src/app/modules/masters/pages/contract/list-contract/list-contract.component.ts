@@ -16,6 +16,8 @@ import { TableColumnSort } from "../../../models/table-col-sort";
 import { MastersService } from "../../../services/masters.service";
 import { LIST_CONTRACT_COLUMNS } from "../../../table-configs/list-contract.columns";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-list-contract",
@@ -25,6 +27,7 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
     CommonModule,
     ReactiveFormsModule,
     SortableTableComponent,
+    StatusMessageComponent,
   ],
   templateUrl: "./list-contract.component.html",
   styleUrl: "./list-contract.component.css",
@@ -42,6 +45,10 @@ export class ListContractComponent {
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
   contractName: string;
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
+  sharedService2 = inject(SharedDataService2);
+
 
   fb: FormBuilder = inject(FormBuilder);
 
@@ -59,15 +66,25 @@ export class ListContractComponent {
       },
       { validators: this.dateTimeRangeValidator }
     );
-    this.contractData$ = this.masterService.getRepairList();
 
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
 
-      // Auto-clear after 5 seconds
       if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
       }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
+
+    this.sharedService2.refresh$.subscribe(() => {
+      this.contractData$ = this.masterService.getRepairList();
     });
   }
 

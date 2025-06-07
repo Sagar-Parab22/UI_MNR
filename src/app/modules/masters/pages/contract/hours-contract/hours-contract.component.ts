@@ -13,6 +13,7 @@ import { NgxSpinnerService } from "ngx-spinner";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-hours-contract",
@@ -31,6 +32,7 @@ export class HoursContractComponent {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
   dateTimeUtils = inject(dateTimeUtils);
   PartsContractData: any[] = [];
   ContractCodeId: number = 0;
@@ -160,27 +162,16 @@ export class HoursContractComponent {
       this.masterService
         .addHourContract(updatedValue, this.fileUploaded)
         .subscribe({
-          next: (res: any) => {
-            console.log(res);
-            this.location.back();
-
-            if (res?.messages && res.messages.length > 0) {
-              const message = res.messages[0];
-              if (message.description) {
-                this.sharedService.setSuccessMessage(message.description);
-              }
-            } else {
-              // Fallback message if no messages array returned
-              this.sharedService.setSuccessMessage(
-                "Hour Contract Uploaded successfully."
-              );
-            }
-
-            this.sharedService.triggerRefresh();
+          next: (response: any) => {
+            const message = response.description || "Hours Contract Uploaded Successfully.";
+            const type = response.type === "ERROR" ? "error" : "success";
+            this.sharedService2.setStatusMessage(message, type);
             this.router.navigate(["masters/contract"]);
           },
-          error: (err: any) => {
-            console.log(err);
+          error: (error: any) => {
+            const message = error?.error?.description || "Hours Contract Not Uploaded.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.router.navigate(["masters/contract"]);
           },
         });
       console.log("Form Submitted:", this.hourForm.value);
