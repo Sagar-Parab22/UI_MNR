@@ -627,7 +627,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
   //// Grid Data ////
   addGridData() {
-    //this.repairSetItemDetails();
+    debugger;
+
+    if (this.damageForm.invalid) {
+      this.damageForm.markAllAsTouched(); // optional: show validation errors
+      return;
+    }
 
     const pendingItems = this.estimateForm.get(
       "PendingEstimationCompletion"

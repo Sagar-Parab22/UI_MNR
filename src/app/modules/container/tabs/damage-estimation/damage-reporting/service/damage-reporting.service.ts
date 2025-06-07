@@ -163,7 +163,7 @@ export class DamageReportingService {
     this.http
       .post(API_URLS.ESTIMATION_CREATION.PRINT_ESTIMATE, null, {
         headers: headers,
-        responseType: "blob", // Important for binary (PDF) response
+        responseType: "blob",
       })
       .subscribe(
         (blob) => {
