@@ -77,6 +77,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   RepairModeCodeDataList: any[] = [];
   receivedData: SharedDataType | null = null;
   damageForm: FormGroup;
+  pendingDelete = false;
   estimateDoneBy: any[] = [];
   damageReportingMax: number = 0;
   pendingEstimationNewData: any;
@@ -906,6 +907,19 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     const siteId = 4;
 
     this.damageReportingService.printEstimate(estimateId, siteId);
+  }
+
+  showDeleteConfirmation(): void {
+    this.pendingDelete = true;
+  }
+  
+  confirmDoNotRepair(): void {
+    this.pendingDelete = false;
+    this.deleteEstimate();
+  }
+  
+  cancelDoNotRepair(): void {
+    this.pendingDelete = false;
   }
 
   ngOnDestroy(): void {

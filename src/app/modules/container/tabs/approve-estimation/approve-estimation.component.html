@@ -17,21 +17,11 @@
     <app-old-estimation></app-old-estimation>
   </div>
 
-  <div *ngIf="pendingDoNotRepair" class="delete">
-    <span>Do you want to Not Repair?</span>
+  <div *ngIf="pendingConfirmation" class="delete">
+    <span>{{ confirmationMessage }}</span>
     <div class="flex gap-2">
-      <button
-        class="bg-bg-grey px-3 py-1 rounded"
-        (click)="confirmDoNotRepair()"
-      >
-        Yes
-      </button>
-      <button
-        class="bg-text-blue text-white px-3 py-1 rounded"
-        (click)="cancelDoNotRepair()"
-      >
-        No
-      </button>
+      <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmAction()">Yes</button>
+      <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelAction()">No</button>
     </div>
   </div>
 
@@ -111,8 +101,8 @@
     <button class="btn-cancel">Print</button>
 
     <div class="flex gap-2 ml-auto">
-      <button class="btn-cancel" (click)="onDelete()">Delete</button>
-      <button class="bg-red-600 btn-cancel text-white" (click)="doNotRepair()">
+      <button class="btn-warning" (click)="showDeleteConfirmation()">Delete</button>
+      <button class="btn-warning" (click)="doNotRepair()">
         Do Not Repair
       </button>
       <button class="btn-cancel" (click)="emailApprove()">Email Approve</button>

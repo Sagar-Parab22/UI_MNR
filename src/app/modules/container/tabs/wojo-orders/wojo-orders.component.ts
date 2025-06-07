@@ -52,7 +52,9 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   @Output() submitted = new EventEmitter<void>();
   EstimateID: number;
   private sharedService2 = inject(SharedDataService2);
-
+  confirmationMessage = '';
+  pendingConfirmation = false;
+  confirmationAction: 'deleteJobOrder' | 'deleteWorkOrder' | null = null;
   private destroy$ = new Subject<void>();
   estimateId: number;
   foremanData: any[] = [];
@@ -150,19 +152,18 @@ statusType:any;
   }
 
   deleteJobOrder(): void {
-    this.sharedData.data$.subscribe({
+    this.sharedData.data$.pipe(take(1)).subscribe({
       next: (value) => {
         this.jobOrderData = value;
-        
-        if(this.jobOrderData.length === 0){
+  
+        if (!Array.isArray(this.jobOrderData) || this.jobOrderData.length === 0) {
           this.statusMessage = 'No job orders to delete';
           this.statusType = 'error';
+          this.sharedService2.setStatusMessage(this.statusMessage, this.statusType);
           return;
         }
-        if (Array.isArray(this.jobOrderData) && this.jobOrderData.length < 0)
-          return;
-
-        from(value)
+  
+        from(this.jobOrderData)
           .pipe(
             mergeMap(({ index, ...jobOrder }) => {
               const data = {
@@ -172,26 +173,30 @@ statusType:any;
                 StaffId: jobOrder?.AssignedTo,
               };
               return this.workjoborderService.deleteJobOrder(data).pipe(
-                tap((res) => console.log("Updated:", res)),
                 catchError((err) => {
-                  this.logger?.error(
-                    "Error updating job order:",
-                    err,
-                    this.constructor.name,
-                    "deleteJobOrder"
-                  );
-                  return [];
+                  this.logger?.error("Error deleting job order:", err, this.constructor.name, "deleteJobOrder");
+                  return of({ description: "Deletion failed", type: "ERROR" });
                 })
               );
-            }, 2)
+            }, 2) // concurrency
           )
           .subscribe({
-            complete: () => this.logger?.info("Job order deleted"),
+            complete: () => {
+              const message = "Job Order Deleted Successfully.";
+              const type = "success";
+              this.sharedService2.setStatusMessage(message, type);
+              this.router.navigate(["/container"]);
+            }
           });
       },
+      error: () => {
+        const message = "Unable to fetch job order data.";
+        this.sharedService2.setStatusMessage(message, "error");
+        this.router.navigate(["/container"]);
+      }
     });
   }
-
+  
   onWorkOrderData($event: string) {
     this.childData = $event;
   }
@@ -242,6 +247,32 @@ statusType:any;
       },
     });
   }
+
+  showDeleteConfirmation(action: 'deleteJobOrder' | 'deleteWorkOrder') {
+    this.pendingConfirmation = true;
+    this.confirmationAction = action;
+    this.confirmationMessage = action === 'deleteJobOrder'
+      ? 'Are you sure you want to delete the Job Order?'
+      : 'Are you sure you want to delete the Work Order?';
+  }
+  
+  confirmAction() {
+    this.pendingConfirmation = false;
+  
+    if (this.confirmationAction === 'deleteJobOrder') {
+      this.deleteJobOrder();
+    } else if (this.confirmationAction === 'deleteWorkOrder') {
+      this.deleteWorkOrder();
+    }
+  
+    this.confirmationAction = null;
+  }
+  
+  cancelAction() {
+    this.pendingConfirmation = false;
+    this.confirmationAction = null;
+  }
+  
 
   showReAssign() {
     this.reAssignFlag = true;

@@ -1,15 +1,5 @@
 <div class="p-6 bg-white rounded-lg shadow-sm space-y-6">
-  
-  <div *ngIf="damageReportingMessage" class="add">
-    <span>{{ damageReportingMessage }} <a class="underline cursor-pointer"></a></span>
-    <button
-      (click)="damageReportingMessage = ''"
-      class="ml-4 font-bold text-lg leading-none"
-    >
-      ✖
-    </button>
-  </div>
-  
+   
   <form [formGroup]="damageForm">
     <div class="space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -183,6 +173,24 @@
       Add
     </button>
   </div>
+
+  <div *ngIf="damageReportingMessage" class="add">
+    <span>{{ damageReportingMessage }} <a class="underline cursor-pointer"></a></span>
+    <button
+      (click)="damageReportingMessage = ''"
+      class="ml-4 font-bold text-lg leading-none"
+    >
+      ✖
+    </button>
+  </div>
+
+  <div *ngIf="pendingDelete" class="delete">
+    <span>Do you want to Delete Estimate?</span>
+    <div class="flex gap-2">
+      <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDoNotRepair()">Yes</button>
+      <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDoNotRepair()">No</button>
+    </div>
+  </div>
   <!-- Estimation List -->
   <app-estimation-list></app-estimation-list>
 
@@ -201,7 +209,7 @@
     <div class="space-x-3">
       <button class="btn-cancel" (click)="onReset()">Reset</button>
       <button class="btn-cancel" (click)="downloadEstimate()">Print</button>
-      <button class="btn-cancel" (click)="deleteEstimate()">Delete</button>
+      <button class="btn-warning" (click)="showDeleteConfirmation()">Delete</button>
     </div>
     <div class="space-x-3">
       <button class="btn-cancel" (click)="onCancel()">Cancel</button>

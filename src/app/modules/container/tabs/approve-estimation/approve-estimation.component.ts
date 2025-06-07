@@ -32,11 +32,10 @@ import { SharedDataService2 } from "../../../../shared/service/shared-data2.serv
 export class ApproveEstimationComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) {}
+      constructor(public injector: Injector) { }
     }
   )
-  implements OnInit
-{
+  implements OnInit {
   showOldEstimations = false;
   EstimationID: number = 0;
   SiteID: number = 4;
@@ -53,6 +52,10 @@ export class ApproveEstimationComponent
     message: string;
     type: string;
   }>();
+  confirmationMessage = '';
+  pendingConfirmation = false;
+  confirmationAction: 'delete' | 'notRepair' | null = null;
+
 
   constructor(
     public inject: Injector,
@@ -165,13 +168,39 @@ export class ApproveEstimationComponent
     });
   }
 
-  cancelDoNotRepair() {
-    this.pendingDoNotRepair = false;
+  // Show confirmation before delete
+  showDeleteConfirmation(): void {
+    this.confirmationMessage = 'Are you sure you want to delete this estimation ? ';
+    this.pendingConfirmation = true;
+    this.confirmationAction = 'delete';
   }
 
-  doNotRepair() {
-    this.pendingDoNotRepair = true;
+  // Show confirmation before marking as not repair
+  doNotRepair(): void {
+    this.confirmationMessage = 'Do you want to mark this as Not Repair ? ';
+    this.pendingConfirmation = true;
+    this.confirmationAction = 'notRepair';
   }
+
+  // Handle confirmation
+  confirmAction(): void {
+    this.pendingConfirmation = false;
+
+    if (this.confirmationAction === 'delete') {
+      this.onDelete();
+    } else if (this.confirmationAction === 'notRepair') {
+      this.confirmDoNotRepair();
+    }
+
+    this.confirmationAction = null;
+  }
+
+  // Cancel confirmation
+  cancelAction(): void {
+    this.pendingConfirmation = false;
+    this.confirmationAction = null;
+  }
+
 
   // doNotRepair() {
   //   const estiamteDto: EstimateHeaderDto = {

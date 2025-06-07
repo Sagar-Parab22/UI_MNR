@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, ElementRef, inject, Input, ViewChild } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { MastersService } from "../../../../masters/services/masters.service";
 import { ContainerService } from "../../../services/container.service";
@@ -6,11 +6,12 @@ import { TabsComponent } from "../../../tabs/tabs.component";
 import { CommonModule } from "@angular/common";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
+import { UploadImageComponent } from "../../../tabs/damage-estimation/damage-reporting/upload-image/upload-image.component";
 
 @Component({
   selector: "app-view-container",
   standalone: true,
-  imports: [CommonModule, TabsComponent, NzIconModule, ReactiveFormsModule],
+  imports: [CommonModule, TabsComponent, NzIconModule, ReactiveFormsModule,UploadImageComponent],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
 })
@@ -21,6 +22,12 @@ export class ViewDepotContainerComponent {
   route = inject(ActivatedRoute);
   constructor(private containerService: ContainerService) {}
   router = inject(Router);
+  @Input() containerData!: any;
+  fileUploaded: File | null = null;
+  base64Image: string = "";
+  previewUrl: string | ArrayBuffer | null = null;
+  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
+
 
   ngOnInit(): void {
      ;
@@ -38,11 +45,7 @@ export class ViewDepotContainerComponent {
     );
   }
 
-  editDepotContainer() {
-    this.router.navigate(["/container/depot/edit"], {
-      queryParams: { id: this.depotContainerId },
-    });
-  }
+  
 
   back() {
     this.router.navigate(["/container/depot"]);
