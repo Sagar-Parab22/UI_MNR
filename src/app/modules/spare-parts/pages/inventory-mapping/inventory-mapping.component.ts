@@ -10,6 +10,7 @@ import { RecordsPerPageComponent } from "../../../../shared/components/records-p
 import { PaginationComponent } from "../../../../shared/components/pagination/pagination.component";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../shared/components/export-excel/export-excel.service";
+import { LoaderComponent } from "../../../../shared/components/loader/loader.component";
 
 @LogClass()
 @Component({
@@ -21,6 +22,7 @@ import { ExcelExportService } from "../../../../shared/components/export-excel/e
     RecordsPerPageComponent,
     PaginationComponent,
     ReactiveFormsModule,
+    LoaderComponent,
   ],
   templateUrl: "./inventory-mapping.component.html",
   styleUrl: "./inventory-mapping.component.css",
@@ -43,6 +45,7 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
   filteredRows: any[] = [];
+  loading = false;
 
   constructor(
     public inject: Injector,
@@ -166,7 +169,7 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   }
 
   downloadStock(): void {
-     ;
+    this.loading = true;
     this.sparesService.downloadInventory().subscribe({
       next: (blob: Blob) => {
         const url = window.URL.createObjectURL(blob);
@@ -175,6 +178,7 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
         a.download = "StockMapping.xlsx";
         a.click();
         window.URL.revokeObjectURL(url);
+        this.loading = false;
       },
       error: (err) => {
         alert("Failed to download inventory file.");
@@ -207,7 +211,6 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   // }
 
   editRow(row: any): void {
-     ;
     this.router.navigate(["spares/mapping/add"], { queryParams: { id: row } });
   }
 

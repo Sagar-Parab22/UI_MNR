@@ -1,20 +1,41 @@
+<div>
+  <!-- Breadcrumb -->
+  <div class="text-400-breadcrumb mb-3">
+    <a (click)="back()" class="text-text-blue cursor-pointer"
+      >Inventory Mapping</a
+    >
+    <span class="mx-1 text-gray-500">&gt;&gt;</span>
+    <span>Upload Stock</span>
+  </div>
+</div>
+
 <form [formGroup]="form" class="w-full" (ngSubmit)="onSubmit()">
   <div class="w-full border border-border-grey p-4 bg-white rounded-lg">
     <!-- Header -->
-    <header class="flex items-center justify-between border-b border-border-grey mb-4">
+    <header
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
       <h2 class="text-700-title py-2">Upload Stock</h2>
     </header>
+
+    <app-status-message
+      [message]="statusMessage"
+      [type]="statusType"
+    ></app-status-message>
+
+    <app-loader [loading]="loading"></app-loader>
 
     <!-- Form Fields -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
       <!-- Site Selection -->
       <div class="form-group">
         <label for="site" class="text-400 block mb-1">Site</label>
-        <select 
+        <select
           id="site"
-          formControlName="site" 
+          formControlName="site"
           class="textbox-180 text-400 w-full"
-          aria-label="Select Site">
+          aria-label="Select Site"
+        >
           <option *ngFor="let site of siteList" [value]="site.value">
             {{ site.text }}
           </option>
@@ -24,13 +45,17 @@
       <!-- Operator Selection -->
       <div class="form-group">
         <label for="operator" class="text-400 block mb-1">Operator</label>
-        <select 
+        <select
           id="operator"
-          formControlName="operator" 
+          formControlName="operator"
           class="textbox-180 text-400 w-full"
-          aria-label="Select operator">
+          aria-label="Select operator"
+        >
           <option value="">Select Operator</option>
-          <option *ngFor="let operator of operatorList" [value]="operator.value">
+          <option
+            *ngFor="let operator of operatorList"
+            [value]="operator.value"
+          >
             {{ operator.text }}
           </option>
         </select>
@@ -42,7 +67,8 @@
         <button
           type="button"
           class="bg-bg-grey textbox-150 text-400 hover:bg-gray-400 text-center w-full"
-          aria-label="Download template">
+          aria-label="Download template"
+        >
           Download
         </button>
       </div>
@@ -60,11 +86,12 @@
           readonly
           aria-label="Selected file name"
         />
-        <button 
-          type="button" 
-          class="btn-add" 
+        <button
+          type="button"
+          class="btn-add"
           (click)="FileInput()"
-          aria-label="Browse files">
+          aria-label="Browse files"
+        >
           Browse
         </button>
         <input
@@ -82,26 +109,21 @@
 
   <!-- Action Buttons -->
   <footer class="flex justify-between mt-4 px-4">
-    <!-- <button 
-      type="button" 
-      class="btn-cancel" 
-      (click)="back()"
-      aria-label="Reset form">
-      Back
-    </button> -->
+    <button
+      type="button"
+      class="btn-cancel"
+      (click)="onReset()"
+      aria-label="Cancel upload"
+    >
+      Reset
+    </button>
     <div class="flex gap-2">
-      <button 
-        type="button" 
-        class="btn-cancel"
-        (click)="onReset()"
-        aria-label="Cancel upload">
-        Reset
-      </button>
-      <button 
-        type="submit" 
-        class="btn-add" 
+      <button
+        type="submit"
+        class="btn-add"
         [disabled]="form.invalid"
-        aria-label="Upload file">
+        aria-label="Upload file"
+      >
         Upload
       </button>
     </div>

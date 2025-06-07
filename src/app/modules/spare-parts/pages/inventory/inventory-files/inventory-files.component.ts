@@ -89,7 +89,7 @@ export class InventoryFilesComponent {
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";
         this.sharedService2.setStatusMessage(message, "error");
-        alert("File upload failed. Please try again.");
+        this.onReset();
       },
     });
   }
