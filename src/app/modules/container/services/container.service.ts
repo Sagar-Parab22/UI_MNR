@@ -70,7 +70,17 @@ export class ContainerService {
     });
   }
 
-  // getDepotContainer(): Observable<any[]> {
+  getEstimationStatus(): Observable<any[]> {
+    const headers = new HttpHeaders({
+      LovType: "EstimationStatus",
+    });
+    return this.baseApiService.getHeaders(
+      API_URLS.EST_CREATE.ESTIMATION_STATUS,
+      {
+        headers,
+      }
+    );
+  } // getDepotContainer(): Observable<any[]> {
   //   const headers = new HttpHeaders({
   //     SiteID: "4",
   //     EstimateID: "0",

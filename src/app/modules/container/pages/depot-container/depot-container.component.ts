@@ -45,6 +45,8 @@ export class DepotContainerComponent {
   loading = true;
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
+  estimationStatusList: any[] = [];
+  DepotContainerListRaw: any[] = [];
 
   constructor(private baseApiService: BaseApiService, private router: Router) {}
 
@@ -55,9 +57,9 @@ export class DepotContainerComponent {
 
     this.searchForm = this.fb.group({
       search: [""],
-      EstimateStatus: ["All"],
+      EstimateStatus: [""],
     });
-
+    this.loadEstimationStatusList();
     // Subscribe to success message stream
     this.sharedService2.statusMessage$.subscribe((message) => {
       this.statusMessage = message;
@@ -95,17 +97,35 @@ export class DepotContainerComponent {
   }
 
   fetchEstimationStatus() {
-    const status = this.searchForm.get("EstimateStatus")?.value;
-    this.DepotContainerListData$ = this.containerService
-      .getDepotContainers()
-      .pipe(
-        map((locations: any[]) => {
-          if (status === "New") {
-            return locations.filter((loc) => loc.EstimateStatus === "New");
-          }
-          return locations;
-        })
-      );
+    debugger;
+    const selectedStatus = this.searchForm.get("EstimateStatus")?.value;
+    this.loading = true;
+
+    let filteredData = this.DepotContainerListRaw;
+
+    if (selectedStatus && selectedStatus !== "" && selectedStatus !== "All") {
+      filteredData = filteredData.filter((item) => {
+        return (
+          (item.EstimateStatus ?? "").toString().toLowerCase().trim() ===
+          selectedStatus.toString().toLowerCase().trim()
+        );
+      });
+    }
+
+    this.DepotContainerListData$ = of(filteredData);
+    this.loading = false;
+  }
+
+  loadEstimationStatusList(): void {
+    this.containerService.getEstimationStatus().subscribe({
+      next: (res) => {
+        this.estimationStatusList = res;
+        console.log("Estimation status list:", this.estimationStatusList);
+      },
+      error: (err) => {
+        console.error("Failed to load Estimation Status list", err);
+      },
+    });
   }
 
   onEstimateStatusChange(event: Event): void {
