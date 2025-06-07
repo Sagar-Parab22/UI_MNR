@@ -243,6 +243,7 @@ export const API_URLS = {
     REPAIR_SETITEM_DETAILS: "EstimateCreation/RepairSetItemDetails",
     MANUFACTURE_NAME: "EstimateCreation/ManufactureName",
     DELETE_ESTIMATE: "PendingApproval/DeleteEstimateDetails",
+    PRINT_ESTIMATE: "PendingApproval/PrintEstimate",
   },
 
   ESTIMATION_APPROVAL: {

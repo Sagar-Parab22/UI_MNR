@@ -1,15 +1,25 @@
-import { CommonModule } from '@angular/common';
-import { Component, Injector, OnDestroy, OnInit, inject } from '@angular/core';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { LoggerHolderMixin } from '../../../../../../shared/mixins/Logger.mixin';
-import { Subject, takeUntil } from 'rxjs';
-import { IndexDbServiceService } from '../service/index-db-service.service';
-import { SharedService, EstimationData, GridData } from '../service/Estimation-DataShare.service';
-import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, AbstractControl } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { ContainerService } from '../../../../services/container.service';
-import { ContainerTypeData } from '../../models/damage-reporting.interface';
- 
+import { CommonModule } from "@angular/common";
+import { Component, Injector, OnDestroy, OnInit, inject } from "@angular/core";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
+import { Subject, takeUntil } from "rxjs";
+import { IndexDbServiceService } from "../service/index-db-service.service";
+import {
+  SharedService,
+  EstimationData,
+  GridData,
+} from "../service/Estimation-DataShare.service";
+import {
+  FormBuilder,
+  FormGroup,
+  FormArray,
+  ReactiveFormsModule,
+  AbstractControl,
+} from "@angular/forms";
+import { ActivatedRoute } from "@angular/router";
+import { ContainerService } from "../../../../services/container.service";
+import { ContainerTypeData } from "../../models/damage-reporting.interface";
+
 interface ContainerData {
   ID: number;
   ContainerNo: string;
@@ -47,25 +57,32 @@ interface ContainerData {
   TotalValue?: number;
   Comments?: string;
 }
- 
+
 @Component({
-  selector: 'app-estimation-list',
+  selector: "app-estimation-list",
   standalone: true,
   imports: [CommonModule, NzIconModule, ReactiveFormsModule],
-  templateUrl: './estimation-list.component.html',
-  styleUrl: './estimation-list.component.css',
+  templateUrl: "./estimation-list.component.html",
+  styleUrl: "./estimation-list.component.css",
 })
-export class EstimationListComponent extends LoggerHolderMixin(class{constructor(public injector : Injector){}}) implements OnInit, OnDestroy {
+export class EstimationListComponent
+  extends LoggerHolderMixin(
+    class {
+      constructor(public injector: Injector) {}
+    }
+  )
+  implements OnInit, OnDestroy
+{
   private destroy$ = new Subject<void>();
   private route = inject(ActivatedRoute);
   estimationList: EstimationData[] = [];
   isLoading: boolean = false;
-  errorMessage: string = '';
+  errorMessage: string = "";
   estimateForm: FormGroup;
   containerData: ContainerTypeData;
   estimationCompletionData: any;
   PendingEstimationCompletion: any[] = [];
- 
+
   constructor(
     public inject: Injector,
     private sharedService: SharedService,
@@ -74,90 +91,109 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
   ) {
     super(inject);
   }
- 
- 
- 
- 
+
   // new code ////
   ngOnInit() {
     this.estimateForm = this.fb.group({
-      ACEPNo: [''],
-      CSCPlateNo: [''],
-      Comments: [''],
-      CompleteUpdate: [''],
+      ACEPNo: [""],
+      CSCPlateNo: [""],
+      Comments: [""],
+      CompleteUpdate: [""],
       ContPayLoad: [0],
       ContTareWt: [0],
-      CrtBy: [''],
+      CrtBy: [""],
       DMCurrencyId: [0],
-      ESTSTATUSTYPE: [''],
-      EstimateDoneBy: [''],
+      ESTSTATUSTYPE: [""],
+      EstimateDoneBy: [""],
       EstimateId: [0],
-      EstimateNo: [''],
+      EstimateNo: [""],
       GeoId: [0],
-      MFgName: [''],
-      ManfMonthYr: [''],
+      MFgName: [""],
+      ManfMonthYr: [""],
       MfgId: [0],
       PendingEstimationCompletion: this.fb.array([]),
     });
-   
-    this.sharedService.gridData$.pipe(takeUntil(this.destroy$)).subscribe(data => {
-      if (data) {
-        this.setFormData(data);
-      }
-    });
- 
+
+    this.sharedService.gridData$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data) => {
+        if (data) {
+          debugger;
+          this.setFormData(data);
+          this.sharedService.clearGridData();
+        }
+      });
+
     this.getByContainer();
   }
- 
-  ngDocheck(){
+
+  ngDocheck() {
     this.estimationGridList();
   }
- 
+
   getByContainer(): void {
-     ;
     this.route.queryParams.subscribe((params) => {
       const containerId = params["id"];
       if (Number(containerId) > 0) {
-        this.containerService.getByContainer(containerId)
+        this.containerService
+          .getByContainer(containerId)
           .pipe(takeUntil(this.destroy$))
           .subscribe({
             next: (data: any) => {
               this.containerData = data[0];
-              this.estimationCompletionData = this.containerData?.['PendingEstimationCompletion'] || [];
-              this.PendingEstimationCompletion = this.containerData?.['PendingEstimationCompletion'] || [];
+              this.estimationCompletionData =
+                this.containerData?.["PendingEstimationCompletion"] || [];
+              this.PendingEstimationCompletion =
+                this.containerData?.["PendingEstimationCompletion"] || [];
               // Clear existing form array
-              const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+              const pendingItems = this.estimateForm.get(
+                "PendingEstimationCompletion"
+              ) as FormArray;
               pendingItems.clear();
- 
+
               // Add each estimation as a new form group
-              if (this.estimationCompletionData && this.estimationCompletionData.length > 0) {
-                this.estimationCompletionData.forEach((estimate: ContainerData) => {
-                  const newItem = this.createEstimationItem(estimate);
-                  this.setupValueChangeSubscriptions(newItem);
-                  pendingItems.push(newItem);
-                });
+              if (
+                this.estimationCompletionData &&
+                this.estimationCompletionData.length > 0
+              ) {
+                this.estimationCompletionData.forEach(
+                  (estimate: ContainerData) => {
+                    const newItem = this.createEstimationItem(estimate);
+                    this.setupValueChangeSubscriptions(newItem);
+                    pendingItems.push(newItem);
+                  }
+                );
               }
             },
             error: (error) => {
-              console.error('Error fetching container data:', error);
-            }
+              console.error("Error fetching container data:", error);
+            },
           });
       }
     });
   }
- 
+
   private setupValueChangeSubscriptions(formGroup: FormGroup): void {
-    formGroup.get('MaterialRate')?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
-    formGroup.get('LabourHrs')?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
-    formGroup.get('LabourRate')?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
+    formGroup
+      .get("MaterialRate")
+      ?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
+    formGroup
+      .get("LabourHrs")
+      ?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
+    formGroup
+      .get("LabourRate")
+      ?.valueChanges.subscribe(() => this.calculateCharges(formGroup));
   }
- 
+
   setFormData(data: GridData) {
+    debugger;
     if (!data?.formData) return;
-   
+
     const formData = data.formData;
-    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
-   
+    const pendingItems = this.estimateForm.get(
+      "PendingEstimationCompletion"
+    ) as FormArray;
+
     // Create new item using the helper method
     const newItem = this.createEstimationItem({
       RepairModeCode: formData.repairModeCodes,
@@ -183,73 +219,81 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
       LabourCharges: formData.LabourCharges,
       LabourValue: formData.labourValue,
       MaterialValue: formData.materialValue,
-      TotalValue: formData.totalValue
+      TotalValue: formData.totalValue,
     });
- 
+
     this.setupValueChangeSubscriptions(newItem);
     pendingItems.push(newItem);
     this.ChargeCalculation();
+    this.sharedService.clearGridData();
     this.sharedService.setGridDataList(pendingItems.value);
-
   }
- 
+
   addNewRow() {
-    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+    debugger;
+    const pendingItems = this.estimateForm.get(
+      "PendingEstimationCompletion"
+    ) as FormArray;
     const newItem = this.createEstimationItem();
     this.setupValueChangeSubscriptions(newItem);
     pendingItems.push(newItem);
   }
- 
+
   // Add method to calculate charges
   private calculateCharges(formGroup: FormGroup): void {
-    const materialRate = formGroup.get('MaterialRate')?.value || 0;
-    const labourHrs = formGroup.get('LabourHrs')?.value || 0;
-    const labourRate = formGroup.get('LabourRate')?.value || 0;
- 
+    const materialRate = formGroup.get("MaterialRate")?.value || 0;
+    const labourHrs = formGroup.get("LabourHrs")?.value || 0;
+    const labourRate = formGroup.get("LabourRate")?.value || 0;
+
     const materialValue = materialRate * labourHrs;
     const labourValue = labourRate * labourHrs;
     const totalValue = materialValue + labourValue;
- 
-    formGroup.patchValue({
-      MaterialValue: materialValue,
-      LabourValue: labourValue,
-      TotalValue: totalValue
-    }, { emitEvent: false });
+
+    formGroup.patchValue(
+      {
+        MaterialValue: materialValue,
+        LabourValue: labourValue,
+        TotalValue: totalValue,
+      },
+      { emitEvent: false }
+    );
   }
- 
+
   // Update ChargeCalculation method
   ChargeCalculation(): void {
-    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
-    pendingItems.controls.forEach(item => {
+    const pendingItems = this.estimateForm.get(
+      "PendingEstimationCompletion"
+    ) as FormArray;
+    pendingItems.controls.forEach((item) => {
       if (item instanceof FormGroup) {
         this.calculateCharges(item);
       }
     });
   }
- 
+
   private createEstimationItem(data: Partial<ContainerData> = {}): FormGroup {
     return this.fb.group({
       EstimateId: [data.EstimateId || 0],
       EstimateDtlID: [data.EstimateDtlID || 0],
       RepairSetItemId: [data.RepairSetItemId || 0],
-      RepairModeCode: [data.RepairModeCode || ''],
-      RepairModeCodedesc: [data.RepairModeCodedesc || ''],
-      LocationCode: [data.LocationCode || ''],
-      CompCode: [data.CompCode || ''],
-      RP1: [data.RP1 || ''],
-      RP2: [data.RP2 || ''],
-      Comments: [data.Comments || ''],
+      RepairModeCode: [data.RepairModeCode || ""],
+      RepairModeCodedesc: [data.RepairModeCodedesc || ""],
+      LocationCode: [data.LocationCode || ""],
+      CompCode: [data.CompCode || ""],
+      RP1: [data.RP1 || ""],
+      RP2: [data.RP2 || ""],
+      Comments: [data.Comments || ""],
       Height: [data.Height || 0],
       Width: [data.Width || 0],
       Length: [data.Length || 0],
       Qty: [data.Qty || 0],
       Max: [data.Max || 0],
-      PartNo1: [data.PartNo1 || ''],
-      PartNo2: [data.PartNo2 || ''],
-      PartNo3: [data.PartNo3 || ''],
-      PartNo4: [data.PartNo4 || ''],
-      PartNo5: [data.PartNo5 || ''],
-      Responsible: [data.Responsible || ''],
+      PartNo1: [data.PartNo1 || ""],
+      PartNo2: [data.PartNo2 || ""],
+      PartNo3: [data.PartNo3 || ""],
+      PartNo4: [data.PartNo4 || ""],
+      PartNo5: [data.PartNo5 || ""],
+      Responsible: [data.Responsible || ""],
       MaterialRate: [data.MaterialRate || 0],
       LabourHrs: [data.LabourHrs || 0],
       LabourRate: [data.LabourRate || 0],
@@ -257,32 +301,32 @@ export class EstimationListComponent extends LoggerHolderMixin(class{constructor
       LabourValue: [data.LabourValue || 0],
       MaterialValue: [data.MaterialValue || 0],
       TotalValue: [data.TotalValue || 0],
-      Parts: this.fb.array([])
+      Parts: this.fb.array([]),
     });
   }
- 
- 
+
   get pendingItems(): FormArray {
-    return this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+    return this.estimateForm.get("PendingEstimationCompletion") as FormArray;
   }
- 
+
   getPartsArray(item: AbstractControl): FormArray {
-    return item.get('Parts') as FormArray;
+    return item.get("Parts") as FormArray;
   }
- 
+
   removeRow(index: number) {
-    const pendingItems = this.estimateForm.get('PendingEstimationCompletion') as FormArray;
+    const pendingItems = this.estimateForm.get(
+      "PendingEstimationCompletion"
+    ) as FormArray;
     pendingItems.removeAt(index);
     this.sharedService.setGridDataList(pendingItems.value);
   }
- 
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  estimationGridList(){
+  estimationGridList() {
     this.sharedService.setGridDataList(this.estimationCompletionData);
   }
 }
- 

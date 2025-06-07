@@ -691,6 +691,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       formData: this.formSelectionData,
     };
 
+    this.sharedService.clearGridData();
     this.sharedService.setGridData(gridDataSave);
     this.damageForm.reset({
       Max: 0,
@@ -710,6 +711,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   submit(event: string) {
+    debugger;
     const estimateDoneControl = this.damageForm.get("EstimateDoneBy");
 
     // Step 1: Add required validator (if not already added)
@@ -872,6 +874,17 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           console.error("Error deleting estimate:", error);
         },
       });
+  }
+
+  downloadEstimate() {
+    debugger;
+    this.route.queryParams.subscribe((params) => {
+      this.EstimationID = params["id"];
+    });
+    const estimateId = Number(this.EstimationID);
+    const siteId = 4;
+
+    this.damageReportingService.printEstimate(estimateId, siteId);
   }
 
   ngOnDestroy(): void {
