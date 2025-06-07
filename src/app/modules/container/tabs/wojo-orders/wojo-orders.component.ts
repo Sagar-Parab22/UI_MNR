@@ -1,4 +1,12 @@
-import { Component, EventEmitter, Injector, Output, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Injector,
+  Output,
+  OnInit,
+  OnDestroy,
+  inject,
+} from "@angular/core";
 import { WorkOrderComponent } from "./work-order/work-order.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
@@ -8,12 +16,13 @@ import { JobOrderService } from "./services/shared_data.service";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { WorkJobOrderService } from "../../services/wojo.service";
 import { from, filter, of, takeUntil, Subject } from "rxjs";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { mergeMap } from "rxjs/internal/operators/mergeMap";
 import { tap } from "rxjs/internal/operators/tap";
 import { catchError } from "rxjs/internal/operators/catchError";
 import { take } from "rxjs/internal/operators/take";
 import { Route } from "@angular/router";
+import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-wojo-orders",
@@ -39,14 +48,14 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   jobOrderData: any;
   childData: string = "";
   @Output() submitted = new EventEmitter<void>();
-  EstimateID : number;
+  EstimateID: number;
+  private sharedService2 = inject(SharedDataService2);
 
   private destroy$ = new Subject<void>();
   estimateId: number;
   foremanData: any[] = [];
   siteID: number = 4;
   StaffIdValue: any;
-
 
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
@@ -57,6 +66,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     public inject: Injector,
     private workjoborderService: WorkJobOrderService,
     private route: ActivatedRoute,
+    private router: Router
   ) {
     super(inject);
   }
@@ -64,11 +74,11 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   ngOnInit(): void {
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
-      .subscribe(params => {
-        this.estimateId = params['id'];
+      .subscribe((params) => {
+        this.estimateId = params["id"];
       });
 
-      this.getForeManData();
+    this.getForeManData();
   }
 
   updateJobOrder(): void {
@@ -121,16 +131,17 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     const EstiamteID = this.estimateId;
     const SiteID = 4;
     this.workjoborderService.deleteWorkOrder(EstiamteID, SiteID).subscribe({
-      next: (res) => {
-         ;
+      next: (response) => {
+        const message =
+          response.description || "Work Order Deleted Successfully.";
+        const type = response.type === "ERROR" ? "error" : "error";
+        this.sharedService2.setStatusMessage(message, type);
+        this.router.navigate(["/container"]);
       },
       error: (error) => {
-        this.logger?.error(
-          "Error Occured",
-          error,
-          this.constructor.name,
-          "deleteWorkOrder"
-        );
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
+        this.router.navigate(["/container"]);
       },
     });
   }
@@ -180,7 +191,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   onForemanChange(event: Event) {
     // const selectElement = event.target as HTMLSelectElement;
     const selectedValue = +(event.target as HTMLSelectElement).value;
-    this.StaffIdValue = selectedValue
+    this.StaffIdValue = selectedValue;
 
     // this.dataSent.emit(selectElement.value);
   }
@@ -191,7 +202,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-           ;
           this.foremanData = data;
         },
         error: (error) => {
@@ -213,9 +223,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       CrtBy: 4,
     };
     this.workjoborderService.updatejoborder(data).subscribe({
-      next: (res) => {
-         ;
-      },
+      next: (res) => {},
       error: (error) => {
         this.logger?.error(
           "Error Occured",

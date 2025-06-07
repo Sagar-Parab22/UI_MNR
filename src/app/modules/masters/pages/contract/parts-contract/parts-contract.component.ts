@@ -168,7 +168,6 @@ export class PartsContractComponent {
     if (this.partForm.valid) {
       this.isSubmitting = true;
       const formValue = this.partForm.getRawValue();
-       ;
       const updatedValue = {
         ...formValue,
         OperatorId: this.PartsContractData[0].OperatorId,
@@ -188,7 +187,6 @@ export class PartsContractComponent {
         .subscribe({
           next: (res: any) => {
             console.log(res);
-            this.location.back();
 
             if (res?.messages && res.messages.length > 0) {
               const message = res.messages[0];

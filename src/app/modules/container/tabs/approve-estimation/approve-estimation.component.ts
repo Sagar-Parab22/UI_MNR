@@ -1,5 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, inject, Injector, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Injector,
+  OnInit,
+  Output,
+} from "@angular/core";
 import { OldEstimationComponent } from "./old-estimation/old-estimation.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ApprovalService } from "../../services/approval.service";
@@ -7,6 +14,8 @@ import { Estimate, EstimateHeaderDto } from "./models/models.interface";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { Router, ActivatedRoute } from "@angular/router";
+import { share } from "rxjs";
+import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-approve-estimation",
@@ -36,6 +45,7 @@ export class ApproveEstimationComponent
   private fb = inject(FormBuilder);
   private route = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
+  private sharedService2 = inject(SharedDataService2);
   @Output() submitted = new EventEmitter<void>();
   @Output() goBack = new EventEmitter<void>();
 
@@ -86,7 +96,6 @@ export class ApproveEstimationComponent
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
-             ;
             this.estimationData = data[0];
             this.estimationData &&
               this.estimationForm.patchValue(this.estimationData);
@@ -113,11 +122,15 @@ export class ApproveEstimationComponent
     };
 
     this.approvalService.deleteEstimate(estiamteDto).subscribe({
-      next: (data) => {
-       this.route.navigate(['/container']);
+      next: (response) => {
+        const message = response.description || "Deleted Successfully.";
+        const type = response.type === "ERROR" ? "error" : "error";
+        this.sharedService2.setStatusMessage(message, type);
+        this.route.navigate(["/container"]);
       },
       error: (error) => {
-        this.logger?.error("error", error, this.constructor.name, "onDelete");
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
       },
     });
   }
@@ -146,7 +159,9 @@ export class ApproveEstimationComponent
   }
 
   emailApprove() {
-    this.route.navigate(["/container/email-approve"],{queryParams: {estimateId: this.EstimationID}});
+    this.route.navigate(["/container/email-approve"], {
+      queryParams: { estimateId: this.EstimationID },
+    });
   }
 
   // reEstimate() {
@@ -169,10 +184,10 @@ export class ApproveEstimationComponent
   //   });
   // }
 
-  reEstimate(){
+  reEstimate() {
     this.goBack.emit();
-   }
-   
+  }
+
   approve() {
     this.submitted.emit();
     const estiamteDto: EstimateHeaderDto = {
