@@ -38,6 +38,8 @@ export class AddContainerComponent
   )
   implements OnInit, OnDestroy
 {
+  containerNoError: string = "";
+
   private destroy$ = new Subject<void>();
   EstimateType: any;
   isoSizeTypeOptions: IsoSizeType[] = [];
@@ -82,10 +84,10 @@ export class AddContainerComponent
 
   private initForm(): void {
     this.containerForm = this.fb.group({
-      ContainerNo: ["", [
-        Validators.required,
-        Validators.pattern('^[A-Za-z0-9]+$')
-      ]], // Container Number/ID
+      ContainerNo: [
+        "",
+        [Validators.required, Validators.pattern(/^[A-Z]{3}U\d{6}\d$/)],
+      ], // Container Number/ID
       EstimateType: ["", Validators.required], // Estimate Type
       OperatorId: ["", Validators.required], ///  Operator Code/Name
       OPSSizeType: ["", Validators.required], // Depot Size/Type
@@ -349,5 +351,24 @@ export class AddContainerComponent
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  onContainerNumberChange() {
+    const control = this.containerForm.get("ContainerNo");
+    const value = control?.value;
+
+    if (!value) {
+      this.containerNoError = "Container number is required.";
+    } else if (!this.isValidContainerNumber(value)) {
+      this.containerNoError =
+        "Invalid container number format (e.g., ABCU1234567).";
+    } else {
+      this.containerNoError = ""; // Clear error
+    }
+  }
+
+  isValidContainerNumber(containerNo: string): boolean {
+    const pattern = /^[A-Z]{3}U\d{6}\d$/;
+    return pattern.test(containerNo);
   }
 }

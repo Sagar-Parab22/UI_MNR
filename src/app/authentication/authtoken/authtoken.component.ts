@@ -1,9 +1,12 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { environment } from '../../../environment/environment';
-import { CommonModule } from '@angular/common';
-
+import {
+  HttpClient,
+  HttpErrorResponse,
+  HttpHeaders,
+} from "@angular/common/http";
+import { Component } from "@angular/core";
+import { ActivatedRoute, Router } from "@angular/router";
+import { environment } from "../../../environment/environment";
+import { CommonModule } from "@angular/common";
 
 interface TokenPayload {
   unique_name: string;
@@ -14,73 +17,86 @@ interface MenuItem {
 }
 
 @Component({
-  selector: 'app-authtoken',
+  selector: "app-authtoken",
   standalone: true,
-  templateUrl: './authtoken.component.html',
-  styleUrls: ['./authtoken.component.scss'],
-  imports: [CommonModule]
+  templateUrl: "./authtoken.component.html",
+  styleUrls: ["./authtoken.component.scss"],
+  imports: [CommonModule],
 })
 export class AuthtokenComponent {
   token: any;
   errormassges: any;
   isSuccess = true;
   UniqueKey: any;
-  constructor(private router: Router, private httpClient: HttpClient, private route: ActivatedRoute,
- 
-  ) { }
+  constructor(
+    private router: Router,
+    private httpClient: HttpClient,
+    private route: ActivatedRoute
+  ) {}
   ngOnInit(): void {
-
-
-
-    this.route.queryParams.subscribe(params => {
-
-      this.UniqueKey = params['Key'];
+    debugger;
+    this.route.queryParams.subscribe((params) => {
+      this.UniqueKey = params["Key"];
       setTimeout(() => {
-        history.replaceState(null, '', window.location.pathname);
+        history.replaceState(null, "", window.location.pathname);
       });
 
-      var reqHeader = new HttpHeaders({ 'Content-Type': 'application/json', 'No-Auth': 'True' });
-      this.httpClient.get(environment.EntraUserAPIUrl + 'GetUserDetails?Key=' + this.UniqueKey, { headers: reqHeader }).subscribe({
-        next: (response: any) => {
-          var SessionInfo = response.SessionInfo;
-          localStorage.removeItem('jwt');
-          localStorage.setItem('jwt', SessionInfo.Token);
-          localStorage.setItem('SessionInfo', JSON.stringify(response.SessionInfo));
-          localStorage.setItem('Sites', JSON.stringify(response.Sites));
-          localStorage.setItem('Languages', JSON.stringify(response.Languages));
-          localStorage.setItem('UserDetails', JSON.stringify(response.User));
-          if (response.Sites.length > 0) {
-            var DefSiteObj = response.Sites[0];
-            var modifiedSiteObj = {
-              ID: DefSiteObj.SiteID,
-              Code: DefSiteObj.SiteCode,
-              Name: DefSiteObj.SiteName,
-              EntityID: DefSiteObj.EntityID,
-              EntityCode: DefSiteObj.EntityCode,
-              EntityName: DefSiteObj.EntityName
-            };
-            localStorage.setItem('DefaultSite', JSON.stringify(modifiedSiteObj));
-          }
-          if (response.Languages.length > 0) {
-            var DefLanguagesObj = response.Languages[0];
-            localStorage.setItem("Setlanguage", JSON.stringify("en"));
+      var reqHeader = new HttpHeaders({
+        "Content-Type": "application/json",
+        "No-Auth": "True",
+      });
+      this.httpClient
+        .get(
+          environment.EntraUserAPIUrl + "GetUserDetails?Key=" + this.UniqueKey,
+          { headers: reqHeader }
+        )
+        .subscribe({
+          next: (response: any) => {
+            var SessionInfo = response.SessionInfo;
+            localStorage.removeItem("jwt");
+            localStorage.setItem("jwt", SessionInfo.Token);
+            localStorage.setItem(
+              "SessionInfo",
+              JSON.stringify(response.SessionInfo)
+            );
+            localStorage.setItem("Sites", JSON.stringify(response.Sites));
+            localStorage.setItem(
+              "Languages",
+              JSON.stringify(response.Languages)
+            );
+            localStorage.setItem("UserDetails", JSON.stringify(response.User));
+            if (response.Sites.length > 0) {
+              var DefSiteObj = response.Sites[0];
+              var modifiedSiteObj = {
+                ID: DefSiteObj.SiteID,
+                Code: DefSiteObj.SiteCode,
+                Name: DefSiteObj.SiteName,
+                EntityID: DefSiteObj.EntityID,
+                EntityCode: DefSiteObj.EntityCode,
+                EntityName: DefSiteObj.EntityName,
+              };
+              localStorage.setItem(
+                "DefaultSite",
+                JSON.stringify(modifiedSiteObj)
+              );
+            }
+            if (response.Languages.length > 0) {
+              var DefLanguagesObj = response.Languages[0];
+              localStorage.setItem("Setlanguage", JSON.stringify("en"));
 
-            localStorage.setItem('DefaultLanguages', JSON.stringify(DefLanguagesObj));
-          }
-          else {
-            localStorage.setItem("Setlanguage", JSON.stringify("en"));
+              localStorage.setItem(
+                "DefaultLanguages",
+                JSON.stringify(DefLanguagesObj)
+              );
+            } else {
+              localStorage.setItem("Setlanguage", JSON.stringify("en"));
+            }
+            localStorage.setItem("Menus", JSON.stringify(response.Menus));
 
-          }
-          localStorage.setItem('Menus', JSON.stringify(response.Menus));
-
-        
-            this.router.navigate(['/dashboard']);
-          
-        }
-        
-      })
-   
-    })
+            this.router.navigate(["/dashboard"]);
+          },
+        });
+    });
     // const hash = window.location.hash;
     // const token = hash?.split('=')[1];
     // if (token) {
@@ -116,7 +132,6 @@ export class AuthtokenComponent {
     //       localStorage.setItem('AppVersion', response.AppVersion);
     //       localStorage.setItem('MFFDetails', JSON.stringify(response.MFFDetails));
     //       localStorage.setItem('MenuJSON', response.MenuJSON);
-
 
     //       if (response.Sites.length > 0) {
     //         var DefSiteObj = response.Sites[0];
@@ -176,6 +191,5 @@ export class AuthtokenComponent {
     //   }
 
     // }
-
   }
 }
