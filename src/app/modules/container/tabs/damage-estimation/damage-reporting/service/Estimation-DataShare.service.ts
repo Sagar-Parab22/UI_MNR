@@ -1,7 +1,12 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, Observable } from "rxjs";
 
-import { FormSelectionData, PartCodeSharedType, PendingEstimation, SharedDataType } from "../../models/damage-reporting.interface";
+import {
+  FormSelectionData,
+  PartCodeSharedType,
+  PendingEstimation,
+  SharedDataType,
+} from "../../models/damage-reporting.interface";
 
 export interface GridData {
   formData: FormSelectionData;
@@ -50,7 +55,6 @@ export interface gridDataSave {
   responsibleName: string;
   PartNo: string;
   Qty: number;
-  
 }
 
 @Injectable({ providedIn: "root" })
@@ -58,7 +62,9 @@ export class SharedService {
   private dataSource = new BehaviorSubject<SharedDataType | null>(null);
   sharedData$ = this.dataSource.asObservable();
 
-  private estimationDataSubject = new BehaviorSubject<EstimationData | null>(null);
+  private estimationDataSubject = new BehaviorSubject<EstimationData | null>(
+    null
+  );
   estimationData$ = this.estimationDataSubject.asObservable();
 
   private gridDataSubject = new BehaviorSubject<GridData | null>(null);
@@ -68,7 +74,8 @@ export class SharedService {
   gridDataList$ = this.GridDataList.asObservable();
 
   private repairSetItemDetailsDataSubject = new BehaviorSubject<any[]>([]);
-  repairSetItemDetailsData$ = this.repairSetItemDetailsDataSubject.asObservable();
+  repairSetItemDetailsData$ =
+    this.repairSetItemDetailsDataSubject.asObservable();
 
   public setData(data: SharedDataType) {
     this.dataSource.next(data);
@@ -86,12 +93,16 @@ export class SharedService {
     return this.gridDataSubject.asObservable();
   }
 
-  setGridDataList(data:PendingEstimation){
-    this.GridDataList.next(data)
+  clearGridData() {
+    this.gridDataSubject.next(null);
   }
 
-  getEstimationData(): Observable<any | null>  {
-   // return this.estimationDataSubject.value;
+  setGridDataList(data: PendingEstimation) {
+    this.GridDataList.next(data);
+  }
+
+  getEstimationData(): Observable<any | null> {
+    // return this.estimationDataSubject.value;
     return this.GridDataList.asObservable();
   }
 
@@ -105,7 +116,7 @@ export class PartCodeService {
   private dataSource = new BehaviorSubject<PartCodeSharedType | null>(null);
   sharedData$ = this.dataSource.asObservable();
 
-   public async setData(data: PartCodeSharedType) : Promise<void> {
+  public async setData(data: PartCodeSharedType): Promise<void> {
     this.dataSource.next(data);
   }
 }

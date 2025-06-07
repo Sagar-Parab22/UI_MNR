@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { BaseApiService } from "../../../../../../shared/service/base-api.service";
 import { Observable, Subject, takeUntil } from "rxjs";
 import { API_URLS } from "../../../../../../shared/constants/constants";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
 
 @Injectable({
   providedIn: "root",
@@ -122,20 +122,61 @@ export class DamageReportingService {
   getManufactureName(): Observable<any> {
     return this.baseApiService.getWithHeaders(
       API_URLS.ESTIMATION_CREATION.MANUFACTURE_NAME,
-      { SiteID: "4", }
+      { SiteID: "4" }
     );
   }
 
-
   ///////////// code for damage estimation ///
   setPartData(partData: any) {
-     
     this.partData.next(partData);
     console.log(partData);
   }
-  
-   getPartData(): Observable<any> {
+
+  getPartData(): Observable<any> {
     return this.partData.asObservable();
   }
-  
+
+  deleteEstimate(
+    EstiamteId: number,
+    SiteID: number,
+    CrtBy: number,
+    EstimateStatus: string
+  ): Observable<any> {
+    const headersObj: { [key: string]: string } = {};
+    headersObj["EstimateID"] = EstiamteId.toString();
+    headersObj["SiteID"] = SiteID.toString();
+    headersObj["CrtBy"] = CrtBy.toString();
+    headersObj["EstimateStatus"] = EstimateStatus;
+
+    return this.baseApiService.deleteWithHeaders(
+      API_URLS.ESTIMATION_CREATION.DELETE_ESTIMATE,
+      headersObj
+    );
+  }
+
+  printEstimate(EstiamteId: number, SiteID: number): void {
+    const headers = new HttpHeaders({
+      EstimateID: EstiamteId.toString(),
+      SiteID: SiteID.toString(),
+    });
+
+    this.http
+      .post(API_URLS.ESTIMATION_CREATION.PRINT_ESTIMATE, null, {
+        headers: headers,
+        responseType: "blob",
+      })
+      .subscribe(
+        (blob) => {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "EstimatePrint.pdf";
+          a.click();
+          window.URL.revokeObjectURL(url);
+        },
+        (error) => {
+          console.error("Download failed", error);
+        }
+      );
+  }
 }
