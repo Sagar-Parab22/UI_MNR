@@ -111,6 +111,12 @@ export class UploadImageComponent implements OnInit {
       .getImageOfDamageContainer(this.containerData.ID)
       .subscribe(
         (response: any) => {
+          debugger
+          if( response.length === 0) {
+            this.statusMessage= 'No image found for this container';
+            this.statusType = 'error';
+            return
+          }
           //console.log('API Response:', response);
           if (this.uploadedImageUrl.length !== 0) {
             this.imageOfDamageContainer = this.uploadedImageUrl

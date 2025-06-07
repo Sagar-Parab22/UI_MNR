@@ -29,7 +29,7 @@
           View Images of Damage
         </button>
       </div>
-      <app-image-viewer [images]="imageOfDamageContainer" [show]="showViewer"
+      <app-image-viewer [images]="imageOfDamageContainer" [show]="showViewer" *ngIf="imageOfDamageContainer.length > 0"
         (closeViewer)="showViewer = false"></app-image-viewer>
 
       <!-- File tags -->

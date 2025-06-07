@@ -13,13 +13,18 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       multi: true
     }
   ],
+  host: {
+    '[class.ng-invalid]': 'ngControl?.control?.invalid && ngControl?.control?.touched',
+    '[class.ng-valid]': 'ngControl?.control?.valid && ngControl?.control?.touched',
+    '[class.ng-touched]': 'ngControl?.control?.touched',
+    '[class.ng-dirty]': 'ngControl?.control?.dirty'
+  },
   templateUrl: './searchable-dropdown.component.html',
   styleUrls: ['./searchable-dropdown.component.css']
 })
 export class SearchableDropdownComponent implements ControlValueAccessor, OnInit, OnChanges {
   @ViewChild('searchInput') searchInput!: ElementRef;
 
-@HostListener('document:click', ['$event'])
   @Input() items: any[] = [];
   @Input() labelField: string = '';
   @Input() valueField: string = '';
@@ -63,7 +68,7 @@ ngOnChanges(changes: SimpleChanges) {
   }
 }
 writeValue(value: any): void {
-
+  debugger;
   console.log('Items at writeValue:', this.items);
   this.selectedValue = value;
 

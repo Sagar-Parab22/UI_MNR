@@ -188,17 +188,17 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.indexDbService.getData("T_Container", "MNRKey").then((data: any) => {
       console.log(data);
       this.containerData = data;
-       
-       this.getEstimateDoneBy(data.EstimateDoneBy);
+
+      this.getEstimateDoneBy(data.EstimateDoneBy);
     });
     this.getSharedData();
-    
+
     this.getByContainer();
 
     this.damageReportingService.getPartData().subscribe((data) => {
       console.log("Received in Component B:", data);
       this.partsData = data;
-     
+
     });
   }
 
@@ -206,7 +206,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.getLocationCode();
     this.getDamageType();
     this.getRepairType();
-   
+    this.getResponsible();
     this.getUOM();
     this.addPartComponent;
   }
@@ -321,7 +321,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.LocationCodeList = data;
         },
-        error: (error) => {},
+        error: (error) => { },
       });
   }
 
@@ -335,7 +335,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.DamageTypeList = data;
         },
-        error: (error) => {},
+        error: (error) => { },
       });
   }
 
@@ -349,7 +349,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.RepairTypeList = data;
         },
-        error: (error) => {},
+        error: (error) => { },
       });
   }
 
@@ -363,7 +363,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.ReponsibleList = data;
         },
-        error: (error) => {},
+        error: (error) => { },
       });
   }
 
@@ -375,7 +375,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.UOMList = data;
         },
-        error: (error) => {},
+        error: (error) => { },
       });
   }
 
@@ -437,7 +437,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       next: (data) => {
         this.receivedData = data;
       },
-      error: (error) => {},
+      error: (error) => { },
     });
   }
 
@@ -536,7 +536,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   /// Estimate Done By /////
   fillEstimateDoneBy(selectedItem: any) {
-    
+
     // 1. Update local tracking object
     this.formSelectionData.estimateDoneById =
       selectedItem?.Id?.toString() || "";
@@ -555,14 +555,14 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       });
   }
 
-  getEstimateDoneBy(id:any) {
+  getEstimateDoneBy(id: any) {
     this.damageReportingService.getEstimateDoneBy().subscribe((response: any) => {
-     
+
       this.estimateDoneBy = response;
       this.damageForm.patchValue({ EstimateDoneBy: Number(id) });
 
       console.log(this.damageForm);
-      
+
     });
   }
 
