@@ -76,7 +76,7 @@ export class ModeCodeSetsViewComponent {
   }
 
   sendData() {
-    debugger;
+     ;
     this.dataService.updateData({ Code: this.Code });
   }
 
@@ -120,12 +120,12 @@ export class ModeCodeSetsViewComponent {
   }
 
   onNameChange(event: any) {
-    debugger;
+     ;
     this.Name = event.target.value.trim();
   }
 
   onStatusChange(event: any) {
-    debugger;
+     ;
     const selectedValue = event.target.value;
     if (selectedValue === "0: true") {
       this.IsActive = true;

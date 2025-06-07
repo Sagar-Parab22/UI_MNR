@@ -19,6 +19,8 @@ import {
 import { ActivatedRoute } from "@angular/router";
 import { ContainerService } from "../../../../services/container.service";
 import { ContainerTypeData } from "../../models/damage-reporting.interface";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
 
 interface ContainerData {
   ID: number;
@@ -61,7 +63,7 @@ interface ContainerData {
 @Component({
   selector: "app-estimation-list",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule],
+  imports: [CommonModule, NzIconModule, ReactiveFormsModule, StatusMessageComponent],
   templateUrl: "./estimation-list.component.html",
   styleUrl: "./estimation-list.component.css",
 })
@@ -82,14 +84,17 @@ export class EstimationListComponent
   containerData: ContainerTypeData;
   estimationCompletionData: any;
   PendingEstimationCompletion: any[] = [];
-
+  damageReportingMessage: string = "";
+  damageReportingType: string = "";
   constructor(
     public inject: Injector,
     private sharedService: SharedService,
     private fb: FormBuilder,
-    private containerService: ContainerService
+    private containerService: ContainerService,
+    public sharedService2: SharedDataService2
   ) {
     super(inject);
+    this.getByContainer();
   }
 
   // new code ////
@@ -148,7 +153,7 @@ export class EstimationListComponent
                 "PendingEstimationCompletion"
               ) as FormArray;
               pendingItems.clear();
-
+              this.sharedService.setGridDataList(this.estimationCompletionData);
               // Add each estimation as a new form group
               if (
                 this.estimationCompletionData &&
@@ -156,16 +161,16 @@ export class EstimationListComponent
               ) {
                 this.estimationCompletionData.forEach(
                   (estimate: ContainerData) => {
-                    const newItem = this.createEstimationItem(estimate);
-                    this.setupValueChangeSubscriptions(newItem);
-                    pendingItems.push(newItem);
-                  }
-                );
+                  const newItem = this.createEstimationItem(estimate);
+                  this.setupValueChangeSubscriptions(newItem);
+                  pendingItems.push(newItem);
+                }
+              );
               }
             },
             error: (error) => {
-              console.error("Error fetching container data:", error);
-            },
+              console.error('Error fetching container data:', error);
+            }
           });
       }
     });
@@ -220,7 +225,10 @@ export class EstimationListComponent
     });
 
     if (this.isDuplicateEntry(pendingItems, newItem)) {
-      alert("Duplicate entry found!");
+      setTimeout(() => {
+        this.damageReportingMessage = "Duplicate entry found for Repair mode.";
+        this.damageReportingType = "error";
+      }, 1000);
       return;
     }
 

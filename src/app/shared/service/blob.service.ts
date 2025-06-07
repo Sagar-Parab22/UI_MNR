@@ -128,7 +128,7 @@
  
   
 //   uploadFile(file: File, blobName?: string): Observable<BlobItem> {
-//     debugger;
+//      ;
 //     const finalBlobName = blobName || file.name;
 //     const blockBlobClient = this.getBlockBlobClient(finalBlobName);
   

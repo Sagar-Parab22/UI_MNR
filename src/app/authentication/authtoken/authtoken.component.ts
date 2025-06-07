@@ -34,7 +34,7 @@ export class AuthtokenComponent {
     private route: ActivatedRoute
   ) {}
   ngOnInit(): void {
-    debugger;
+     ;
     this.route.queryParams.subscribe((params) => {
       this.UniqueKey = params["Key"];
       setTimeout(() => {

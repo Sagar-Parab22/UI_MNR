@@ -416,6 +416,7 @@ export class ClosureItemComponent
   }
 
   onDelete() {
+    debugger
     const data: any = {
       JONo: this.pendingJobOrderCompletionList.JONumber,
       StaffId: this.pendingJobOrderCompletionList.StaffId,
@@ -428,16 +429,13 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-           ;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error occured ",
-            error,
-            this.constructor.name,
-            "deleteJobOrder"
-          );
-        },
+          this.route.navigate(['/container'], {
+            queryParams: {
+              status: 'success',
+              message: data.messages[0].description
+            }
+          });
+        }
       });
 
     throw new Error("Method not implemented.");

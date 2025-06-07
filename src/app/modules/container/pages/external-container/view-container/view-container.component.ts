@@ -190,7 +190,7 @@ export class ViewContainerComponent
   }
 
   sendData() {
-    debugger;
+     ;
     const data: SharedDataType = {
       OperatorID: this.containerData?.OperatorId,
       EstimationID: Number(this.containerID) ?? 0,

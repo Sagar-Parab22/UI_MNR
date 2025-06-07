@@ -259,7 +259,7 @@ export class AddContainerComponent
       });
   }
   onEstimateTypeChange(event: Event): void {
-    debugger;
+     ;
     const selectedEstimateType = (event.target as HTMLSelectElement).value;
 
     const estimateCode = this.estimateTypeOptions.find(
@@ -267,7 +267,7 @@ export class AddContainerComponent
     )?.Code;
     this.estimateType = estimateCode;
     const MfgName = this.containerForm.get("MfgName");
-    debugger;
+     ;
     if (this.estimateType == "B" || this.estimateType == "U") {
       if (MfgName) {
         MfgName.setValidators(Validators.required);

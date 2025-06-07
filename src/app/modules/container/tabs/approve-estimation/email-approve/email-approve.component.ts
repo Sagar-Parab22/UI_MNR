@@ -166,8 +166,8 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
 
 
   onCancel(): void {
-    this.router.navigate(['/container/view'], {
-      queryParams: { estimateId: this.estimateId }
+    this.router.navigate(['/container'], {
+      // queryParams: { estimateId: this.estimateId }
     });
   }
 

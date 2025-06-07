@@ -98,7 +98,7 @@ export class DepotContainerComponent {
   }
 
   fetchEstimationStatus() {
-    debugger;
+     ;
     const selectedStatus = this.searchForm.get("EstimateStatus")?.value;
     this.loading = true;
 
@@ -112,7 +112,7 @@ export class DepotContainerComponent {
         );
       });
     }
-    debugger;
+     ;
     console.log("Filtered Data:", filteredData);
 
     this.DepotContainerListData$ = of(filteredData);
@@ -148,7 +148,7 @@ export class DepotContainerComponent {
   }
 
   handleLinkClick(row: any): void {
-    debugger;
+     ;
     this.router.navigate(["container/depot/view"], {
       queryParams: { id: row.ID },
     });

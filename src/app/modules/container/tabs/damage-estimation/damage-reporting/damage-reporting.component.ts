@@ -40,6 +40,7 @@ import {
   PendingEstimation,
 } from "../models/damage-reporting.interface";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-damage-reporting",
@@ -115,6 +116,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     totalValue: 0,
   };
   EstimationID: number;
+  damageReportingMessage: string = "";
 
   ContainerNo: string;
   @Output() submitted = new EventEmitter<void>();
@@ -129,7 +131,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     private containerService: ContainerService,
     private router: Router,
     private route: ActivatedRoute,
-    public sharedDataService: SharedDataService
+    public sharedDataService: SharedDataService,
+    public sharedService2: SharedDataService2
   ) {
     this.initForm();
   }
@@ -633,7 +636,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
   //// Grid Data ////
   addGridData() {
-    debugger;
+     ;
 
     if (this.damageForm.invalid) {
       this.damageForm.markAllAsTouched(); // optional: show validation errors
@@ -703,6 +706,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     };
 
     this.sharedService.clearGridData();
+    this.damageReportingMessage = "Damage Estimation added successfully.";
+    setTimeout(() => {
+      this.damageReportingMessage = "";
+    }, 1000);
     this.sharedService.setGridData(gridDataSave);
     this.damageForm.reset({
       Max: 0,
@@ -722,7 +729,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   submit(event: string) {
-    debugger;
+     ;
     const estimateDoneControl = this.damageForm.get("EstimateDoneBy");
 
     // Step 1: Add required validator (if not already added)
@@ -788,8 +795,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           (item: PendingEstimation, index: number) => ({
             EstimateId: Number(this.containerData?.ID) || 0,
             EstimateDtlID: index === 0 ? Number(item?.EstimateDtlID) || 0 : 0,
-            RepairSetItemId:
-              Number(this.formSelectionData?.RepairSetItemId) || 0,
+            RepairSetItemId:Number(this.formSelectionData?.RepairSetItemId) || this.estimationCompletionData[0]?.RepairSetItemId || 0,
             RepairModeCode: String(
               this.formSelectionData?.repairModeCodes || ""
             ),
@@ -844,6 +850,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         .subscribe({
           next: (response) => {
             console.log("Estimate submitted successfully:", response);
+            this.damageReportingMessage = response.messages[0].description;
+              setTimeout(() => {
+                this.damageReportingMessage = "";
+              }, 1000);
             if (event === "C") {
               this.submitted.emit();
             } else if (event === "U") {
@@ -867,28 +877,28 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     const CrtBy = 4; // TODO
     const EstimateID = Number(this.EstimationID);
     const EstimateStatus = "D";
-    debugger;
-
     this.damageReportingService
       .deleteEstimate(EstimateID, SiteID, CrtBy, EstimateStatus)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-          debugger;
-          const message = response?.messages?.[0]?.description;
-
-          if (message && message.includes("Estimate deleted successfully")) {
-            this.router.navigate(["list"]);
-          }
+           ;
+          const message = response.description || "Deleted Successfully.";
+          const type = response.type === "ERROR" ? "error" : "error";
+          this.sharedService2.setStatusMessage(message, type);
+          this.router.navigate(["/container"]);
+          
         },
         error: (error) => {
-          console.error("Error deleting estimate:", error);
+          const message = error?.error?.description || "Something went wrong.";
+          this.sharedService2.setStatusMessage(message, "error");
+ 
         },
       });
   }
 
   downloadEstimate() {
-    debugger;
+     ;
     this.route.queryParams.subscribe((params) => {
       this.EstimationID = params["id"];
     });

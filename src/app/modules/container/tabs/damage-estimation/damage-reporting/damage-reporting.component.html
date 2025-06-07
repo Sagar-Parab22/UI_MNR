@@ -1,4 +1,15 @@
 <div class="p-6 bg-white rounded-lg shadow-sm space-y-6">
+  
+  <div *ngIf="damageReportingMessage" class="add">
+    <span>{{ damageReportingMessage }} <a class="underline cursor-pointer"></a></span>
+    <button
+      (click)="damageReportingMessage = ''"
+      class="ml-4 font-bold text-lg leading-none"
+    >
+      ✖
+    </button>
+  </div>
+  
   <form [formGroup]="damageForm">
     <div class="space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

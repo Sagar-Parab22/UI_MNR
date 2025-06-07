@@ -85,14 +85,14 @@ export class ModeCodeItemComponent implements OnInit {
 
     this.dataService.currentData$.subscribe((data) => {
       if (data) {
-        debugger;
+         ;
         this.receivedCode = data.Code;
       }
     });
   }
 
   getRepairMaterialDetail() {
-    debugger;
+     ;
     this.masterService
       .getRepairMaterialDetailID(this.repairSetItemId, this.repairSetId)
       .subscribe({
@@ -143,11 +143,11 @@ export class ModeCodeItemComponent implements OnInit {
       RepairMaterials: RepairMaterialData,
       GeoId: 4,
     };
-    debugger;
+     ;
 
     this.masterService.addRepairMaterial(repairSetDto).subscribe({
       next: (res: any) => {
-        debugger;
+         ;
         this.getModeCodeList();
         this.sharedService.setSuccessMessage("Mode Code Added Successfully");
         this.onReset();
@@ -165,7 +165,7 @@ export class ModeCodeItemComponent implements OnInit {
     this.route.queryParams.subscribe((params) => {
       this.repairSetId = params["id"];
     });
-    debugger;
+     ;
     this.router.navigate(["masters/repair-material/mode-code-sets/view"], {
       queryParams: { id: this.repairSetId },
     });

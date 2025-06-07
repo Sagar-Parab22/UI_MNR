@@ -65,7 +65,7 @@ export class ModeCodeListComponent {
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
     });
-    debugger;
+     ;
 
     this.SharingService.dataListSource.subscribe((data: any) => {
       if (data) {
@@ -78,7 +78,7 @@ export class ModeCodeListComponent {
     this.masterService
       .getModeCodeList(this.modeCodeSetId)
       .subscribe((data: any[]) => {
-        debugger;
+         ;
         this.rows = data;
         this.originalRows = [...data];
         this.filteredRows = [...data];
@@ -87,7 +87,7 @@ export class ModeCodeListComponent {
   }
 
   applyFilter(searchTerm: string): void {
-    debugger;
+     ;
     searchTerm = searchTerm.toLowerCase();
 
     const filteredRows = this.allRows.filter((row) =>

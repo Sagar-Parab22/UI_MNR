@@ -174,7 +174,7 @@ export class EditContainerComponent implements OnInit {
   }
 
   onEstimateTypeChange(event: Event): void {
-    debugger;
+     ;
     const selectedEstimateType = (event.target as HTMLSelectElement).value;
 
     const estimateCode = this.estimateTypeOptions.find(
@@ -182,7 +182,7 @@ export class EditContainerComponent implements OnInit {
     )?.Code;
     this.estimateType = estimateCode;
     const MfgName = this.editForm.get("MfgName");
-    debugger;
+     ;
     if (this.estimateType == "B" || this.estimateType == "U") {
       if (MfgName) {
         MfgName.setValidators(Validators.required);
@@ -236,7 +236,7 @@ export class EditContainerComponent implements OnInit {
   }
 
   fillContainerNo(selectedItem: any): void {
-    debugger;
+     ;
     if (!selectedItem || !selectedItem.ContainerNo) {
       return;
     }
