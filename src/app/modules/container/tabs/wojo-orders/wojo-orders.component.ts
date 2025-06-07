@@ -145,11 +145,11 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
           .pipe(
         mergeMap(({ index, ...jobOrder }) => {
           
-          if (jobOrder.AssignedTo === "") {
-            this.statusMessage = 'Assign the Job Order to Foreman before updating';
-            this.statusType = 'error';
-            return of(null); // Always return an Observable
-          }
+          // if (jobOrder.AssignedTo === "") {
+          //   this.statusMessage = 'Assign the Job Order to Foreman before updating';
+          //   this.statusType = 'error';
+          //   return of(null); // Always return an Observable
+          // }
           const data = {
             GeoId: 4,
             EstimateID: this.estimateId,
