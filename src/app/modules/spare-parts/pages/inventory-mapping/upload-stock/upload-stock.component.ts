@@ -7,7 +7,7 @@ import {
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { SparesService } from "../../../services/spares.service";
-import { Router } from '@angular/router';
+import { Router } from "@angular/router";
 import {
   FormBuilder,
   FormGroup,
@@ -17,11 +17,19 @@ import {
 import { Operator, Site } from "./model";
 import { LoggerService } from "../../../../../shared/service/logger.service";
 import { error } from "@ant-design/icons-angular";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { LoaderComponent } from "../../../../../shared/components/loader/loader.component";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-upload-stock",
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [
+    ReactiveFormsModule,
+    CommonModule,
+    StatusMessageComponent,
+    LoaderComponent,
+  ],
   templateUrl: "./upload-stock.component.html",
   styleUrl: "./upload-stock.component.css",
 })
@@ -34,9 +42,16 @@ export class UploadStockComponent implements OnInit {
   isFileSelected: boolean = false;
   fileUploaded: File | null = null;
   SparesService = inject(SparesService);
+  sharedService2 = inject(SharedDataService2);
+  loading = false;
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
-
-  constructor(private fb: FormBuilder,private logger : LoggerService, private router : Router) {
+  constructor(
+    private fb: FormBuilder,
+    private logger: LoggerService,
+    private router: Router
+  ) {
     this.form = this.fb.group({
       site: ["", Validators.required],
       operator: ["", Validators.required],
@@ -47,6 +62,22 @@ export class UploadStockComponent implements OnInit {
   ngOnInit() {
     this.getSiteList();
     this.getOperatorList();
+
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
+      }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
   }
 
   FileInput(): void {
@@ -69,9 +100,9 @@ export class UploadStockComponent implements OnInit {
       next: (data: Operator[]) => {
         this.operatorList = data;
       },
-      error : (error) =>{
+      error: (error) => {
         this.logger.error(error);
-      }
+      },
     });
   }
 
@@ -91,21 +122,23 @@ export class UploadStockComponent implements OnInit {
   }
 
   onSubmit(): void {
-     ;
+    this.loading = true;
     if (!this.form.valid || !this.fileUploaded) return;
     const formData = new FormData();
     formData.append("files", this.fileUploaded);
     formData.append("SiteID", this.form.get("site")?.value);
     formData.append("OperatorID", this.form.get("operator")?.value);
-
+    this.loading = false;
     this.SparesService.uploadStock(formData).subscribe({
-      next: () => {
-        alert("File uploaded successfully.");
+      next: (response: any) => {
+        const message = response.description || "Update completed.";
+        const type = response.type === "ERROR" ? "error" : "success";
+        this.sharedService2.setStatusMessage(message, type);
         this.onReset();
       },
-      error: (err) => {
-        this.logger.error(err);
-        alert("File upload failed. Please try again.");
+      error: (error) => {
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
       },
     });
   }

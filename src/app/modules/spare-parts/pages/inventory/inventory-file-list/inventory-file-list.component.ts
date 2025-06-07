@@ -114,6 +114,7 @@ export class InventoryFileListComponent implements OnInit {
   }
 
   loadInventoryListData(): void {
+    debugger;
     this.sparesService.getInventoryList().subscribe({
       next: (data) => {
         const formatted = Array.isArray(data)
