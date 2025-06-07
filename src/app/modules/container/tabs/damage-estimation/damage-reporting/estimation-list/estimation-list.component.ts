@@ -118,9 +118,7 @@ export class EstimationListComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe((data) => {
         if (data) {
-          debugger;
           this.setFormData(data);
-          this.sharedService.clearGridData();
         }
       });
 
@@ -186,7 +184,6 @@ export class EstimationListComponent
   }
 
   setFormData(data: GridData) {
-    debugger;
     if (!data?.formData) return;
 
     const formData = data.formData;
@@ -222,15 +219,18 @@ export class EstimationListComponent
       TotalValue: formData.totalValue,
     });
 
+    if (this.isDuplicateEntry(pendingItems, newItem)) {
+      alert("Duplicate entry found!");
+      return;
+    }
+
     this.setupValueChangeSubscriptions(newItem);
     pendingItems.push(newItem);
     this.ChargeCalculation();
-    this.sharedService.clearGridData();
     this.sharedService.setGridDataList(pendingItems.value);
   }
 
   addNewRow() {
-    debugger;
     const pendingItems = this.estimateForm.get(
       "PendingEstimationCompletion"
     ) as FormArray;
@@ -328,5 +328,22 @@ export class EstimationListComponent
 
   estimationGridList() {
     this.sharedService.setGridDataList(this.estimationCompletionData);
+  }
+
+  // Method to check duplicate in the FormArray
+  isDuplicateEntry(pendingItems: FormArray, newData: FormGroup): boolean {
+    const newVal = newData.value;
+
+    return pendingItems.controls.some((control: AbstractControl) => {
+      const existingVal = control.value;
+
+      return (
+        (existingVal.RepairModeCode || "").trim() ===
+          (newVal.RepairModeCode || "").trim() &&
+        (existingVal.LocationCode || "").trim() ===
+          (newVal.LocationCode || "").trim() &&
+        (existingVal.CompCode || "").trim() === (newVal.CompCode || "").trim()
+      );
+    });
   }
 }
