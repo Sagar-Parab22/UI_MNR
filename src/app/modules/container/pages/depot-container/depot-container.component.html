@@ -26,12 +26,17 @@
         <div class="flex items-center gap-2">
           <label class="text-400 mb-0">Estimation Status</label>
           <select
-            class="textbox-150 text-400 mb-0"
+            class="form-control textbox-180"
             formControlName="EstimateStatus"
             (change)="onEstimateStatusChange($event)"
           >
-            <option value="All">All</option>
-            <option value="New">New</option>
+            <option value="">All</option>
+            <option
+              *ngFor="let status of estimationStatusList"
+              [value]="status.Code"
+            >
+              {{ status.Desc }}
+            </option>
           </select>
         </div>
         <!-- <select class="textbox-150 text-gray-500">

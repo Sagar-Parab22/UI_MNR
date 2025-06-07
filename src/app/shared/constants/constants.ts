@@ -77,6 +77,7 @@ export const API_URLS = {
     ESTIMATION_DONE_BY: "EstimateCreation/RepairStaff",
     DEPOT_CONTAINER: "EstimateCreation/ViewPendingEstimationDetail",
     ADD_DEPOT_CONTAINER: "EstimateCreation/NewEstimate",
+    ESTIMATION_STATUS: "EstimateCreation/LOVDetail",
   },
   EXCH_RATE: {
     EXCH_RATE: "ExchangeRate/exchange-rate",

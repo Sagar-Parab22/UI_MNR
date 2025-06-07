@@ -325,7 +325,7 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj["ComponentIdEncode"] = encodedId;
+      headersObj["componentIdEncoded"] = encodedId;
     }
 
     return this.baseApiService.getWithHeaders<ComponentResponse[]>(
