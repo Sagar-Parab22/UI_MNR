@@ -144,7 +144,7 @@
         </div>
       </div>
     </div>
-  </form>
+
  
   <!-- Parts Section -->
   <div class="space-y-4">
@@ -178,7 +178,7 @@
   <div class="py-2">
     <label class="block text-sm font-medium text-gray-700">Estimate Done By <span class="text-red-500">*</span></label>
     <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
-      [placeholder]="'Select Estimate Done By'" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
+      [placeholder]="'Select Estimate Done By'" formControlName="EstimateDoneBy" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
     </app-searchable-dropdown>
     <div *ngIf="damageForm.get('EstimateDoneBy')?.invalid && damageForm.get('EstimateDoneBy')?.touched" class="text-red-500 text-sm mt-1">
       Estimate Done By is required
@@ -203,4 +203,5 @@
     </button>
     </div>
   </div>
+    </form>
 </div>

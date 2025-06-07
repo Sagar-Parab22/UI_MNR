@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, forwardRef, OnInit, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, forwardRef, OnInit, OnChanges, SimpleChanges, ViewChild, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 
@@ -19,39 +19,60 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
 export class SearchableDropdownComponent implements ControlValueAccessor, OnInit, OnChanges {
   @ViewChild('searchInput') searchInput!: ElementRef;
 
+@HostListener('document:click', ['$event'])
   @Input() items: any[] = [];
   @Input() labelField: string = '';
   @Input() valueField: string = '';
   @Input() placeholder: string = 'Select an option';
   @Input() disabled: boolean = false;
   @Output() selectionChange = new EventEmitter<any>();
+pendingValue: any = null;
 
   isOpen = false;
   searchText = '';
   selectedItem: any = null;
   filteredItems: any[] = [];
   focusedIndex = -1;
+private selectedValue: any = null;
 
   private onChange: any = () => { };
   private onTouched: any = () => { };
+constructor(private elementRef: ElementRef) {}
 
   ngOnInit() {
     this.filteredItems = [...this.items];
   }
+@HostListener('document:click', ['$event'])
+onDocumentClick(event: MouseEvent): void {
+  const clickedInside = this.elementRef.nativeElement.contains(event.target);
+  if (!clickedInside) {
+    this.isOpen = false;
+  }
+}
+ngOnChanges(changes: SimpleChanges) {
+  
+  if (changes['items'] && this.items?.length > 0) {
+    this.filteredItems = [...this.items];
 
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['items']) {
-      this.filteredItems = [...this.items];
+    // Resolve selected item after items are set
+    if (this.selectedValue != null) {
+      this.selectedItem = this.items.find(
+        item => item[this.valueField] === this.selectedValue
+      );
     }
   }
+}
+writeValue(value: any): void {
 
-  writeValue(value: any): void {
-    if (value) {
-      this.selectedItem = this.items.find(item => item[this.valueField] === value);
-    } else {
-      this.selectedItem = null;
-    }
+  console.log('Items at writeValue:', this.items);
+  this.selectedValue = value;
+
+  if (this.items && this.items.length > 0) {
+    this.selectedItem = this.items.find(
+      item => item[this.valueField] === value
+    );
   }
+}
 
   registerOnChange(fn: any): void {
     this.onChange = fn;
@@ -87,14 +108,13 @@ export class SearchableDropdownComponent implements ControlValueAccessor, OnInit
     this.focusedIndex = -1;
   }
 
-  selectItem(item: any) {
-    this.selectedItem = item;
-    this.isOpen = false;
-    this.searchText = '';
-    this.onChange(item[this.valueField]);
-    this.onTouched();
-    this.selectionChange.emit(item);
-  }
+ selectItem(item: any) {
+  this.selectedItem = item;
+  this.isOpen = false;
+  this.searchText = '';
+  this.onChange(item[this.valueField]); // <-- You must emit the value here
+  this.selectionChange.emit(item); // Optional: emit the whole item
+}
 
   clearSelection() {
     this.selectedItem = null;

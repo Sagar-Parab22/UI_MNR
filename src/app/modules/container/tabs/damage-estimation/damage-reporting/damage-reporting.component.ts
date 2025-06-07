@@ -166,14 +166,17 @@ export class DamageReportingComponent
     this.indexDbService.getData("T_Container", "MNRKey").then((data: any) => {
       console.log(data);
       this.containerData = data;
+       
+       this.getEstimateDoneBy(data.EstimateDoneBy);
     });
     this.getSharedData();
-    this.getEstimateDoneBy();
+    
     this.getByContainer();
 
     this.damageReportingService.getPartData().subscribe(data => {
       console.log('Received in Component B:', data);
       this.partsData = data;
+     
     });
   }
 
@@ -181,7 +184,7 @@ export class DamageReportingComponent
     this.getLocationCode();
     this.getDamageType();
     this.getRepairType();
-    this.getResponsible();
+   
     this.getUOM();
     this.addPartComponent
   }
@@ -516,6 +519,7 @@ export class DamageReportingComponent
 
   /// Estimate Done By /////
   fillEstimateDoneBy(selectedItem: any) {
+    
     // 1. Update local tracking object
     this.formSelectionData.estimateDoneById = selectedItem?.Id?.toString() || '';
   
@@ -531,10 +535,14 @@ export class DamageReportingComponent
     });
   }
 
-  getEstimateDoneBy() {
+  getEstimateDoneBy(id:any) {
     this.damageReportingService.getEstimateDoneBy().subscribe((response: any) => {
-      console.log('Response:', response);
+     
       this.estimateDoneBy = response;
+      this.damageForm.patchValue({ EstimateDoneBy: Number(id) });
+
+      console.log(this.damageForm);
+      
     });
   }
 
