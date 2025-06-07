@@ -4,7 +4,7 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
 import { Router } from "@angular/router";
 import { BaseApiService } from "../../../../../shared/service/base-api.service";
-import { map, Observable, Subject, takeUntil } from "rxjs";
+import { map, Observable, of, Subject, takeUntil } from "rxjs";
 import { EstimateCreationListService } from "../../../services/estimation_creation_list.service";
 import { ContainerService } from "../../../services/container.service";
 import { LIST_EXTERNAL_CONTAINERS_COLUMNS } from "../../../table-configs/external-containers.columns";
@@ -42,6 +42,8 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
   sharedService2 = inject(SharedDataService2);
   statusType: "success" | "error" = "success";
   statusMessage: string | null = null;
+  estimationStatusList: any[] = [];
+  DepotContainerListRaw: any[] = [];
 
   constructor(private baseApiService: BaseApiService, private router: Router) {}
 
@@ -57,8 +59,9 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
 
     this.searchForm = this.fb.group({
       search: [""],
-      EstimateStatus: ["All"],
+      EstimateStatus: [""],
     });
+    this.loadEstimationStatusList();
 
     // Subscribe to success message stream
     // this.sharedService.successMessage$
@@ -108,23 +111,53 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
   //     ();
   // }
 
-  fetchEstimationList() {
-    if (!this.searchForm) return;
-    const status = this.searchForm.get("EstimateStatus")?.value;
-    this.ContainerListData$ = this.containerService.getEstimationList().pipe(
-      map((locations: any[]) => {
-        if (status === "New") {
-          return locations.filter((loc) => loc.EstimateStatus === "New");
-        }
-        return locations;
-      })
-    );
+  fetchEstimationList(): void {
+    this.containerService.getEstimationList().subscribe({
+      next: (data) => {
+        this.ContainerListData$ = of(data);
+        this.DepotContainerListRaw = data;
+      },
+      error: (err) => {
+        console.error("Error fetching containers:", err);
+      },
+    });
+  }
+
+  fetchEstimationStatus() {
+    debugger;
+    const selectedStatus = this.searchForm.get("EstimateStatus")?.value;
+    let filteredData = this.DepotContainerListRaw;
+
+    if (selectedStatus && selectedStatus !== "" && selectedStatus !== "All") {
+      filteredData = filteredData.filter((item) => {
+        return (
+          (item.EstimateStatus ?? "").toString().toLowerCase().trim() ===
+          selectedStatus.toString().toLowerCase().trim()
+        );
+      });
+    }
+    debugger;
+    console.log("Filtered Data:", filteredData);
+
+    this.ContainerListData$ = of(filteredData);
+  }
+
+  loadEstimationStatusList(): void {
+    this.containerService.getEstimationStatus().subscribe({
+      next: (res) => {
+        this.estimationStatusList = res;
+        console.log("Estimation status list:", this.estimationStatusList);
+      },
+      error: (err) => {
+        console.error("Failed to load Estimation Status list", err);
+      },
+    });
   }
 
   onEstimateStatusChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
     this.searchForm.get("EstimateStatus")?.setValue(selectedValue);
-    this.fetchEstimationList();
+    this.fetchEstimationStatus();
   }
 
   addNewContainer() {

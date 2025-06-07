@@ -87,6 +87,7 @@ export class DepotContainerComponent {
     this.containerService.getDepotContainers().subscribe({
       next: (data) => {
         this.DepotContainerListData$ = of(data);
+        this.DepotContainerListRaw = data;
         this.loading = false;
       },
       error: (err) => {
@@ -111,6 +112,8 @@ export class DepotContainerComponent {
         );
       });
     }
+    debugger;
+    console.log("Filtered Data:", filteredData);
 
     this.DepotContainerListData$ = of(filteredData);
     this.loading = false;
