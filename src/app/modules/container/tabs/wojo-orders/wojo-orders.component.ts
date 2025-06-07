@@ -41,7 +41,7 @@ import { StatusMessageComponent } from "../../../../shared/components/status-mes
 })
 export class WojoOrdersComponent extends LoggerHolderMixin(
   class {
-    constructor(public injector: Injector) { }
+    constructor(public injector: Injector) {}
   }
 ) {
   selectedOrderType: string = "work";
@@ -58,8 +58,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   foremanData: any[] = [];
   siteID: number = 4;
   StaffIdValue: any;
-  statusMessage: any;
-  statusType: any;
+statusMessage:any;
+statusType:any;
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
   }
@@ -85,105 +85,49 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   updateJobOrder(): void {
-    // this.sharedData.data$
-    //   .pipe(
-    //     take(1),
-    //     filter((value) => Array.isArray(value) && value.length > 0),
-    //     mergeMap((jobOrders) => {
-    //       const records = jobOrders.map(({ index, ...rest }: any) => rest);
+    this.sharedData.data$
+      .pipe(
+        take(1),
+        filter((value) => Array.isArray(value) && value.length > 0),
+        mergeMap((jobOrders) => {
+          const records = jobOrders.map(({ index, ...rest }: any) => rest);
 
-    //       return from(records).pipe(
-    //         mergeMap((job) => {
-    //           const data = {
-    //             GeoId: 4,
-    //             EstimateID: this.estimateId,
-    //             StaffId: job.AssignedTo,
-    //             Json_Values: [job],
-    //             CrtBy: 4,
-    //           };
+          return from(records).pipe(
+            mergeMap((job) => {
+              const data = {
+                GeoId: 4,
+                EstimateID: this.estimateId,
+                StaffId: job.AssignedTo,
+                Json_Values: [job],
+                CrtBy: 4,
+              };
 
-    //           return this.workjoborderService.updatejoborder(data).pipe(
-    //             tap((res) => {
-    //               this.logger?.info(
-    //                 "Successfully updating job order",
-    //                 res,
-    //                 this.constructor.name
-    //               );
-    //               this.submitted.emit();
-    //             }),
-    //             catchError((error) => {
-    //               this.logger?.error(
-    //                 "Error updating job order",
-    //                 error,
-    //                 this.constructor.name,
-    //                 "updateJobOrder"
-    //               );
-    //               return of(null);
-    //             })
-    //           );
-    //         }, 1) // Process 2 updates in parallel
-    //       );
-    //     })
-    //   )
-    //   .subscribe({
-    //     complete: () => this.logger?.info("All job orders processed"),
-    //   });
-
-    this.sharedData.data$.subscribe({
-      next: (value) => {
-        this.jobOrderData = value;
-        debugger
-        if (this.jobOrderData.length === 0) {
-          this.statusMessage = 'No job orders to Update';
-          this.statusType = 'error';
-          return;
-        }
-        if (Array.isArray(this.jobOrderData) && this.jobOrderData.length < 0)
-          return;
-
-        from(value)
-          .pipe(
-        mergeMap(({ index, ...jobOrder }) => {
-          
-          // if (jobOrder.AssignedTo === "") {
-          //   this.statusMessage = 'Assign the Job Order to Foreman before updating';
-          //   this.statusType = 'error';
-          //   return of(null); // Always return an Observable
-          // }
-          const data = {
-            GeoId: 4,
-            EstimateID: this.estimateId,
-            StaffId: jobOrder.AssignedTo,
-            Json_Values: [jobOrder],
-            CrtBy: 4,
-          };
-
-          return this.workjoborderService.updatejoborder(data).pipe(
-            tap((res) => {
-              this.logger?.info(
-                "Successfully updating job order",
-                res,
-                this.constructor.name
+              return this.workjoborderService.updatejoborder(data).pipe(
+                tap((res) => {
+                  this.logger?.info(
+                    "Successfully updating job order",
+                    res,
+                    this.constructor.name
+                  );
+                  this.submitted.emit();
+                }),
+                catchError((error) => {
+                  this.logger?.error(
+                    "Error updating job order",
+                    error,
+                    this.constructor.name,
+                    "updateJobOrder"
+                  );
+                  return of(null);
+                })
               );
-              this.submitted.emit();
-            }),
-            catchError((error) => {
-              this.logger?.error(
-                "Error updating job order",
-                error,
-                this.constructor.name,
-                "updateJobOrder"
-              );
-              return of(null);
-            })
+            }, 1) // Process 2 updates in parallel
           );
-        }, 1) // Process 2 updates in parallel
-          )
-          .subscribe({
-            complete: () => this.logger?.info("Job order Updated"),
-          });
-      },
-    });
+        })
+      )
+      .subscribe({
+        complete: () => this.logger?.info("All job orders processed"),
+      });
   }
 
   deleteWorkOrder() {
@@ -209,8 +153,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.sharedData.data$.subscribe({
       next: (value) => {
         this.jobOrderData = value;
-
-        if (this.jobOrderData.length === 0) {
+        
+        if(this.jobOrderData.length === 0){
           this.statusMessage = 'No job orders to delete';
           this.statusType = 'error';
           return;
@@ -287,7 +231,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       CrtBy: 4,
     };
     this.workjoborderService.updatejoborder(data).subscribe({
-      next: (res) => { },
+      next: (res) => {},
       error: (error) => {
         this.logger?.error(
           "Error Occured",
