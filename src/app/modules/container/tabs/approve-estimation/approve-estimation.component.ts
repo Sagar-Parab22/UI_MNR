@@ -48,6 +48,11 @@ export class ApproveEstimationComponent
   private sharedService2 = inject(SharedDataService2);
   @Output() submitted = new EventEmitter<void>();
   @Output() goBack = new EventEmitter<void>();
+  pendingDoNotRepair = false;
+  @Output() statusMessage = new EventEmitter<{
+    message: string;
+    type: string;
+  }>();
 
   constructor(
     public inject: Injector,
@@ -135,28 +140,61 @@ export class ApproveEstimationComponent
     });
   }
 
-  doNotRepair() {
+  confirmDoNotRepair() {
     const estiamteDto: EstimateHeaderDto = {
       estimateId: this.EstimationID,
       containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "N",
       flag: "N",
-      siteID: 5,
+      siteID: this.SiteID,
       isActive: true,
     };
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
-      next: (data) => {},
+      next: (data) => {
+        const message = "Marked as Not Repair.";
+        this.sharedService2.setStatusMessage(message, "success");
+        this.pendingDoNotRepair = false;
+        this.route.navigate(["/container"]);
+      },
       error: (error) => {
-        this.logger?.error(
-          "error",
-          error,
-          this.constructor.name,
-          "doNotRepair"
-        );
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
+        this.pendingDoNotRepair = false;
       },
     });
   }
+
+  cancelDoNotRepair() {
+    this.pendingDoNotRepair = false;
+  }
+
+  doNotRepair() {
+    this.pendingDoNotRepair = true;
+  }
+
+  // doNotRepair() {
+  //   const estiamteDto: EstimateHeaderDto = {
+  //     estimateId: this.EstimationID,
+  //     containerNo: this.estimationData?.ContainerNo || "",
+  //     estimateStatus: "N",
+  //     flag: "N",
+  //     siteID: 5,
+  //     isActive: true,
+  //   };
+
+  //   this.approvalService.updateStatus(estiamteDto).subscribe({
+  //     next: (data) => {},
+  //     error: (error) => {
+  //       this.logger?.error(
+  //         "error",
+  //         error,
+  //         this.constructor.name,
+  //         "doNotRepair"
+  //       );
+  //     },
+  //   });
+  // }
 
   emailApprove() {
     this.route.navigate(["/container/email-approve"], {
@@ -200,9 +238,14 @@ export class ApproveEstimationComponent
     };
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
-      next: (data) => {},
+      next: (response) => {
+        const message = response.description || "Estimation is Approved.";
+        const type = response.type === "ERROR" ? "error" : "success";
+        this.statusMessage.emit({ message, type });
+      },
       error: (error) => {
-        this.logger?.error("error", error, this.constructor.name, "approve");
+        const message = error?.error?.description || "Something went wrong.";
+        this.statusMessage.emit({ message, type: "error" });
       },
     });
   }

@@ -17,6 +17,24 @@
     <app-old-estimation></app-old-estimation>
   </div>
 
+  <div *ngIf="pendingDoNotRepair" class="delete">
+    <span>Do you want to Not Repair?</span>
+    <div class="flex gap-2">
+      <button
+        class="bg-bg-grey px-3 py-1 rounded"
+        (click)="confirmDoNotRepair()"
+      >
+        Yes
+      </button>
+      <button
+        class="bg-text-blue text-white px-3 py-1 rounded"
+        (click)="cancelDoNotRepair()"
+      >
+        No
+      </button>
+    </div>
+  </div>
+
   <!-- Header Row -->
   <div class="border border-border-grey p-1">
     <div class="flex items-center justify-between flex-wrap">
