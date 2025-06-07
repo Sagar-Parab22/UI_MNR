@@ -68,7 +68,6 @@ ngOnChanges(changes: SimpleChanges) {
   }
 }
 writeValue(value: any): void {
-  debugger;
   console.log('Items at writeValue:', this.items);
   this.selectedValue = value;
 
