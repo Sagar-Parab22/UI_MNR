@@ -66,6 +66,32 @@
       ✖
     </button>
   </div>
+
+  <app-status-message
+    [message]="statusMessage"
+    [type]="statusType"
+  ></app-status-message>
+
+  <div *ngIf="pendingDeleteRow" class="delete" #deleteMessage>
+    <span
+      >Do you want to InActive
+      <strong>{{ pendingDeleteRow?.Code }}</strong> Inventory Mapping?</span
+    >
+    <div class="flex gap-2">
+      <button
+        class="ml-4 bg-bg-grey px-3 py-1 rounded"
+        (click)="confirmDelete()"
+      >
+        Yes
+      </button>
+      <button
+        class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+        (click)="cancelDelete()"
+      >
+        No
+      </button>
+    </div>
+  </div>
   <!-- Filter -->
   <div
     class="flex items-center justify-between border-y border-border-grey py-2 mb-2"

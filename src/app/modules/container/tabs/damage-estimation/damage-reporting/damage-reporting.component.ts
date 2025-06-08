@@ -263,7 +263,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
                 const estimationData = this.estimationCompletionData[0];
                 this.damageForm.patchValue({
                   LocationCode: "",
-                  RepairModeCodedesc: "",
+                  RepairModeCodeDesc: "",
                   CompCode: "",
                   RP1: "",
                   RP2: "",

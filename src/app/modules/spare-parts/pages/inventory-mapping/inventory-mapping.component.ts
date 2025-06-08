@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Injector } from "@angular/core";
+import { Component, ElementRef, inject, Injector, ViewChild } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { Router } from "@angular/router";
 import { SparesService } from "../../services/spares.service";
@@ -11,6 +11,8 @@ import { PaginationComponent } from "../../../../shared/components/pagination/pa
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../shared/components/export-excel/export-excel.service";
 import { LoaderComponent } from "../../../../shared/components/loader/loader.component";
+import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from '../../../../shared/components/status-message/status-message.component';
 
 @LogClass()
 @Component({
@@ -23,6 +25,7 @@ import { LoaderComponent } from "../../../../shared/components/loader/loader.com
     PaginationComponent,
     ReactiveFormsModule,
     LoaderComponent,
+    StatusMessageComponent
   ],
   templateUrl: "./inventory-mapping.component.html",
   styleUrl: "./inventory-mapping.component.css",
@@ -32,7 +35,7 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
     constructor(public injector: Injector) {}
   }
 ) {
-  tableData: any[];
+  tableData: any[] = [];
   expandedRows: { [key: number]: boolean } = {};
   sparesService = inject(SparesService);
   childMappings: { [StockPartCode: string]: any[] } = {};
@@ -46,11 +49,16 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   originalRows: any[] = [];
   filteredRows: any[] = [];
   loading = false;
+  statusMessage: string = '';
+  statusType: 'success' | 'error' = 'success';
+  pendingDeleteRow: any = null;
+  @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
 
   constructor(
     public inject: Injector,
     private router: Router,
-    private excelExportService: ExcelExportService
+    private excelExportService: ExcelExportService,
+    private sharedService2: SharedDataService2
   ) {
     super(inject);
   }
@@ -122,6 +130,27 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
     this.pageSize = size;
     this.currentPage = 1;
     this.updatePagedRows();
+  }
+
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.sparesService.deleteInventoryMapping(this.pendingDeleteRow.ID).subscribe({
+        next: (response) => {
+          this.statusMessage = response?.messages[0].description || "Inventory mapping deleted successfully."; 
+          this.statusType = response?.response?.messages[0].type === "ERROR" ? "error" : "success";
+          this.loadInventoryMappings();
+          this.clearDeletePrompt();
+        },
+        error: (err) => {
+          console.error("Delete failed:", err);
+          this.clearDeletePrompt();
+        },
+      });
+    }
+  }
+
+  cancelDelete(): void {
+    this.clearDeletePrompt();
   }
 
   loadInventoryMappings(): void {
@@ -214,7 +243,28 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
     this.router.navigate(["spares/mapping/add"], { queryParams: { id: row } });
   }
 
-  deleteRow(index: Number) {}
+  deleteRow(index: number) {
+    this.pendingDeleteRow = this.tableData.find(row => row.ID === index);
+
+    setTimeout(() => {
+      if (this.deleteMessageRef && this.deleteMessageRef.nativeElement) {
+        const element = this.deleteMessageRef.nativeElement;
+        const extraOffset = 300;
+
+        const topPosition =
+          element.getBoundingClientRect().top + window.scrollY - extraOffset;
+
+        window.scrollTo({
+          top: topPosition,
+          behavior: "smooth",
+        });
+      }
+    }, 100);
+  }
+
+  clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
 
   exportToExcel(): void {
     const visibleColumnKeys = this.columns.map((col) => col.field);
