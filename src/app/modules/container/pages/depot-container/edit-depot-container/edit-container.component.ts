@@ -13,7 +13,9 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { EstimateType } from "../../external-container/add-container/add-container.types";
 import { EstimateTransactionDto } from "../../../models/estimation-creation/estimation_creation.interface";
-import { debounceTime, distinctUntilChanged, switchMap } from "rxjs/operators";
+import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from "rxjs/operators";
+import { DamageReportingService } from "../../../tabs/damage-estimation/damage-reporting/service/damage-reporting.service";
+import { Subject } from "rxjs";
 
 @Component({
   selector: "app-edit-container",
@@ -41,6 +43,10 @@ export class EditContainerComponent implements OnInit {
   selectedOption: any;
   estimateTypeOptions: EstimateType[] = [];
   estimateType: string | undefined = "";
+  ManufactureName: any;
+  damageService = inject(DamageReportingService);
+  private destroy$ = new Subject<void>();
+
 
   constructor(
     private fb: FormBuilder,
@@ -55,6 +61,7 @@ export class EditContainerComponent implements OnInit {
     this.getYearOfManufacture();
     this.getContainerList();
     this.getGrade();
+    this.getManufactureName();
 
     this.route.queryParams.subscribe((params) => {
       this.containerId = params["id"];
@@ -89,6 +96,20 @@ export class EditContainerComponent implements OnInit {
     });
   }
 
+  getManufactureName(): void {
+    this.damageService
+      .getManufactureName()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          this.ManufactureName = data;
+        },
+        error: (error) => {
+          // this.logger?.error(error);
+        },
+      });
+  }
+
   initForm(): void {
     this.editForm = this.fb.group({
       ContainerNo: ["", Validators.required],
@@ -113,6 +134,8 @@ export class EditContainerComponent implements OnInit {
       CrtBy: [""],
       IsStandAlone: [""],
       Grade: [""],
+      MfgName: [""],
+
     });
   }
 
