@@ -9,6 +9,7 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { UploadImageComponent } from "../../../tabs/damage-estimation/damage-reporting/upload-image/upload-image.component";
 import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
 import { SharedDataType } from "../../../tabs/damage-estimation/models/damage-reporting.interface";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-view-container",
@@ -19,6 +20,7 @@ import { SharedDataType } from "../../../tabs/damage-estimation/models/damage-re
     NzIconModule,
     ReactiveFormsModule,
     UploadImageComponent,
+    StatusMessageComponent
   ],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
@@ -38,7 +40,9 @@ export class ViewDepotContainerComponent {
   base64Image: string = "";
   previewUrl: string | ArrayBuffer | null = null;
   @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
-
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
+  
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
       this.depotContainerId = params["id"];
