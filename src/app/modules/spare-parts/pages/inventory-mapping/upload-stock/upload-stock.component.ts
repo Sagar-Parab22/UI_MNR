@@ -1,3 +1,4 @@
+import { CommonModule } from "@angular/common";
 import {
   Component,
   ElementRef,
@@ -5,21 +6,19 @@ import {
   OnInit,
   ViewChild,
 } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { SparesService } from "../../../services/spares.service";
-import { Router } from "@angular/router";
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { Operator, Site } from "./model";
-import { LoggerService } from "../../../../../shared/service/logger.service";
-import { error } from "@ant-design/icons-angular";
-import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { Router } from "@angular/router";
 import { LoaderComponent } from "../../../../../shared/components/loader/loader.component";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { LoggerService } from "../../../../../shared/service/logger.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { SparesService } from "../../../services/spares.service";
+import { Operator, Site } from "./model";
 
 @Component({
   selector: "app-upload-stock",
