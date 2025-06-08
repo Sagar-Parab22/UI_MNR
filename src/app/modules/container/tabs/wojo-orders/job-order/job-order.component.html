@@ -102,41 +102,41 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let repairItem of repairItem" class="border-b border-border-grey text-400">
-            <td class="px-3 py-2 whitespace-nowrap">{{ repairItem.RepairSetItem }}</td>
-            <td class="px-3 py-2">{{ repairItem.Mode + repairItem.Code }}</td>
-            <td class="px-3 py-2">{{ repairItem.PartCode }}</td>
-            <td class="px-3 py-2">{{ repairItem.Description }}</td>
-            <td class="px-3 py-2">{{ repairItem.IsRefrigerant }}</td>
-            <td class="px-3 py-2">{{ repairItem.MaxQty }}</td>
+          <tr *ngFor="let repairItems of repairItem" class="border-b border-border-grey text-400">
+            <td class="px-3 py-2 whitespace-nowrap">{{ repairItems.Mode }}</td>
+            <td class="px-3 py-2">{{ repairItems.Mode + repairItems.Description }}</td>
+            <td class="px-3 py-2">{{ repairItems.PartCode }}</td>
+            <td class="px-3 py-2">{{ repairItems.PartDescription }}</td>
+            <td class="px-3 py-2">{{ repairItems.IsRefrigerant }}</td>
+            <td class="px-3 py-2">{{ repairItems.MaxQty }}</td>
             <td class="px-3 py-2">
               <input
                 type="number"
-                [(ngModel)]="repairItem.IssuanceQuantity"
-                [readonly]="!repairItem.IsEditable"
-                (ngModelChange)="onQuantityChange(repairItem)"
+                [(ngModel)]="repairItems.IssuanceQuantity"
+                [readonly]="!repairItems.IsEditable"
+                (ngModelChange)="onQuantityChange(repairItems)"
                 class="w-16 border rounded px-1 py-0.5"
                 [ngModelOptions]="{ standalone: true }"
               />
             </td>
-            <td class="px-3 py-2">{{ repairItem.ConsumedQuantity }}</td>
+            <td class="px-3 py-2">{{repairItems.ConsumedQuantity}}</td>
             <td class="px-3 py-2 whitespace-nowrap">
               <textarea
                 class="w-full border rounded px-2 py-1 text-sm"
                 rows="1"
-                [readonly]="!repairItem.IsEditable"
-                [(ngModel)]="repairItem.Remark"
-                (ngModelChange)="onRemarkChange(repairItem, $event)"
+                [readonly]="!repairItems.IsEditable"
+                [(ngModel)]="repairItems.Remark"
+                (ngModelChange)="onRemarkChange(repairItems, $event)"
                 [ngModelOptions]="{ standalone: true }"
               ></textarea>
             </td>
             <td class="px-3 py-2 text-center">
               <button
-                (click)="toggleEdit(repairItem)"
+                (click)="toggleEdit(repairItems)"
                 class="p-1 bg-transparent border-none cursor-pointer"
               >
                 <nz-icon
-                  [nzType]="repairItem.IsEditable ? 'check' : 'edit'"
+                  [nzType]="repairItems.IsEditable ? 'check' : 'edit'"
                   nzTheme="outline"
                   class="text-text-blue"
                 ></nz-icon>

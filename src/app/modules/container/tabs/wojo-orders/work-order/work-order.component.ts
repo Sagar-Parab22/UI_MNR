@@ -61,6 +61,17 @@ export class WorkOrderComponent
     private orderService: WorkJobOrderService
   ) {
     super(inject);
+
+  }
+
+  ngOnInit(): void {
+    this.initializeForm();
+    this.getWorkOrderData();
+    this.getForeManData();
+    this.getSpDetails();
+  }
+
+  initializeForm(): void {
     this.WorkOrderForm = this.fb.group({
       EstimateID: [null],
       ContainerNo: [""],
@@ -98,12 +109,6 @@ export class WorkOrderComponent
       ISOSizeTypeId: [null],
       ModeCodeDescription: [""],
     });
-  }
-
-  ngOnInit(): void {
-    this.getWorkOrderData();
-    this.getForeManData();
-    this.getSpDetails();
   }
 
   private getWorkOrderData() {
