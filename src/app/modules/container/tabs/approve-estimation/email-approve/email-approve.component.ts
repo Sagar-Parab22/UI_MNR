@@ -1,10 +1,24 @@
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, OnInit, ViewChild,ChangeDetectorRef } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  inject,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+  ChangeDetectorRef,
+} from "@angular/core";
 import { Router, ActivatedRoute } from "@angular/router";
 import { Subject } from "rxjs";
 import { takeUntil, finalize } from "rxjs/operators";
 import { CommonModule } from "@angular/common";
 import { EmailApproveService } from "../service/email-approve.service";
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 
 @Component({
   selector: "app-email-approve",
@@ -13,19 +27,18 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angula
   templateUrl: "./email-approve.component.html",
   styleUrl: "./email-approve.component.css",
 })
-export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
-  
-  @ViewChild('emailContent') emailContentRef!: ElementRef;
+export class EmailApproveComponent implements OnInit, OnDestroy, AfterViewInit {
+  @ViewChild("emailContent") emailContentRef!: ElementRef;
   emailForm: FormGroup;
   repairSetItemDetailsData: any[] = [];
   estimateId: string | null = null;
   isLoading = false;
-  errorMessage = '';
+  errorMessage = "";
   totalCharges = 0;
   htmlCaptured = false;
-  htmlString: string = '';
+  htmlString: string = "";
   emailBodyBytes!: Uint8Array;
-  renderedHtml: string = '';
+  renderedHtml: string = "";
 
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -38,10 +51,7 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
   }
 
   ngAfterViewInit(): void {
-    if (
-      this.emailContentRef &&
-      !this.htmlCaptured
-    ) {
+    if (this.emailContentRef && !this.htmlCaptured) {
       this.htmlCaptured = true; // set guard
       this.cdRef.detectChanges(); // ensure DOM is stable
 
@@ -50,8 +60,8 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
 
       // const html = `<div>${cleanedHtml}</div>`;
       // this.emailBodyBytes = new TextEncoder().encode(html);
-    //this.sendEmail(byteArray);
-    this.captureAndSendHtml();
+      //this.sendEmail(byteArray);
+      this.captureAndSendHtml();
     }
   }
 
@@ -59,15 +69,16 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
     const rawHtml = this.emailContentRef.nativeElement.innerHTML;
 
     // Optional: clean Angular _ngcontent artifacts
-    const cleanedHtml = rawHtml.replace(/_ngcontent-\w+="[^"]*"/g, '');
+    const cleanedHtml = rawHtml.replace(/_ngcontent-\w+="[^"]*"/g, "");
 
     const finalHtml = `<div>${cleanedHtml}</div>`;
-    this.renderedHtml = finalHtml .replace(/\s*_ngcontent-[a-zA-Z0-9-]+=""/g, '') // ✅ handles _ngcontent-ng-cxxxx=""
-    .replace(/\s*ng-reflect-[a-zA-Z0-9-]+="[^"]*"/g, '')
-    .replace(/<!--bindings={[\s\S]*?}-->/g, '')
-    .replace(/\s*class="[^"]*"/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+    this.renderedHtml = finalHtml
+      .replace(/\s*_ngcontent-[a-zA-Z0-9-]+=""/g, "") // ✅ handles _ngcontent-ng-cxxxx=""
+      .replace(/\s*ng-reflect-[a-zA-Z0-9-]+="[^"]*"/g, "")
+      .replace(/<!--bindings={[\s\S]*?}-->/g, "")
+      .replace(/\s*class="[^"]*"/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
 
     //console.log('Captured HTML:', this.renderedHtml);
 
@@ -76,16 +87,16 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
 
   private initForm(): void {
     this.emailForm = this.fb.group({
-      to: ['', [Validators.required, Validators.email]],
-      subject: ['', Validators.required]
+      to: ["", [Validators.required, Validators.email]],
+      subject: ["", Validators.required],
     });
   }
 
   ngOnInit(): void {
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
-      .subscribe(params => {
-        this.estimateId = params['estimateId'];
+      .subscribe((params) => {
+        this.estimateId = params["estimateId"];
         if (this.estimateId) {
           this.getRepairSetItemDetails();
         }
@@ -93,22 +104,23 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
   }
 
   getRepairSetItemDetails(): void {
-     if (!this.estimateId) return;
+    if (!this.estimateId) return;
 
     this.isLoading = true;
-    this.errorMessage = '';
+    this.errorMessage = "";
 
     const headersObj = {
       EstimateId: this.estimateId,
-      SiteId: '4'
+      SiteId: "4",
     };
 
-   // this.captureAndSendHtml();
+    // this.captureAndSendHtml();
 
-    this.emailApproveService.getRepairSetItemDetails(headersObj)
+    this.emailApproveService
+      .getRepairSetItemDetails(headersObj)
       .pipe(
         takeUntil(this.destroy$),
-        finalize(() => this.isLoading = false)
+        finalize(() => (this.isLoading = false))
       )
       .subscribe({
         next: (data) => {
@@ -116,9 +128,10 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
           this.calculateTotalCharges();
         },
         error: (error) => {
-          this.errorMessage = 'Failed to load repair details. Please try again.';
-          console.error('Error loading repair details:', error);
-        }
+          this.errorMessage =
+            "Failed to load repair details. Please try again.";
+          // console.error("Error loading repair details:", error);
+        },
       });
   }
 
@@ -133,40 +146,40 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
     if (!this.emailForm.valid || !this.estimateId) return;
 
     this.isLoading = true;
-    this.errorMessage = '';
+    this.errorMessage = "";
 
     this.captureAndSendHtml(); // ensure HTML is captured before sending
 
-   // const jsonData = JSON.stringify(this.repairSetItemDetailsData);
+    // const jsonData = JSON.stringify(this.repairSetItemDetailsData);
 
     const headersObj = {
       EstimationId: this.estimateId.toString(),
-      SiteID: '4',
-      emailto: this.emailForm.get('to')?.value,
-      emailsubject: this.emailForm.get('subject')?.value
+      SiteID: "4",
+      emailto: this.emailForm.get("to")?.value,
+      emailsubject: this.emailForm.get("subject")?.value,
     };
 
-    this.emailApproveService.sendEmailApproval(this.renderedHtml, headersObj)
+    this.emailApproveService
+      .sendEmailApproval(this.renderedHtml, headersObj)
       .pipe(
         takeUntil(this.destroy$),
-        finalize(() => this.isLoading = false)
+        finalize(() => (this.isLoading = false))
       )
       .subscribe({
         next: () => {
-          this.router.navigate(['/container/view'], {
-            queryParams: { estimateId: this.estimateId }
+          this.router.navigate(["/container/view"], {
+            queryParams: { estimateId: this.estimateId },
           });
         },
         error: (error) => {
-          this.errorMessage = 'Failed to send email. Please try again.';
-          console.error('Error sending email:', error);
-        }
+          this.errorMessage = "Failed to send email. Please try again.";
+          // console.error("Error sending email:", error);
+        },
       });
   }
 
-
   onCancel(): void {
-    this.router.navigate(['/container'], {
+    this.router.navigate(["/container"], {
       // queryParams: { estimateId: this.estimateId }
     });
   }
@@ -176,5 +189,3 @@ export class EmailApproveComponent implements OnInit, OnDestroy,AfterViewInit  {
     this.destroy$.complete();
   }
 }
-
-
