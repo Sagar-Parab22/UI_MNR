@@ -47,31 +47,31 @@ export class ViewDepotContainerComponent {
     this.containerService.getContainerById(this.depotContainerId).subscribe(
       (data: any) => {
         this.depotContainer = data[0];
+        this.containerData = data[0];
         this.sendData();
       },
       (error: any) => {
-        // console.error("Error fetching component data:", error);
+        console.error("Error fetching component data:", error);
       }
     );
   }
 
   sendData() {
     const data: SharedDataType = {
-      OperatorID: this.depotContainer?.OperatorId,
+      OperatorID: this.containerData?.OperatorId,
       EstimationID: Number(this.depotContainerId) ?? 0,
-      EstimateNo: this.depotContainer?.EstimateNo || "",
-      EstimateDoneBy: this.depotContainer?.EstimateDoneBy || "",
-      CSCPlateNo: this.depotContainer?.CSCPlateNo || "",
-      ManfMonthYr: this.depotContainer?.ManfMonthYr || "",
-      ContPayLoad: this.depotContainer?.ContPayLoad || 0,
-      ContTareWt: this.depotContainer?.ContTareWt || 0,
-      ACEPNo: this.depotContainer?.ACEPNo || "",
-      MfgId: this.depotContainer?.MfgId || "",
-      MFgName: this.depotContainer?.MFgName || "",
-      ContainerNo: this.depotContainer?.ContainerNo || "",
+      EstimateNo: this.containerData?.EstimateNo || "",
+      EstimateDoneBy: this.containerData?.EstimateDoneBy || "",
+      CSCPlateNo: this.containerData?.CSCPlateNo || "",
+      ManfMonthYr: this.containerData?.ManfMonthYr || "",
+      ContPayLoad: this.containerData?.ContPayLoad || 0,
+      ContTareWt: this.containerData?.ContTareWt || 0,
+      ACEPNo: this.containerData?.ACEPNo || "",
+      MfgId: this.containerData?.MfgId || "",
+      MFgName: this.containerData?.MFgName || "",
+      ContainerNo: this.containerData?.ContainerNo || "",
+      IsStandAlone: "false",
     };
-
-    debugger;
     this.sharedService?.setData(data);
   }
 

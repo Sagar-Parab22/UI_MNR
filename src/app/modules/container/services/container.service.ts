@@ -204,7 +204,7 @@ export class ContainerService {
       switchMap((params) => {
         const containerId = params["id"];
         if (Number(containerId) > 0) {
-          return this.getByContainer(containerId).pipe(
+          return this.getByContainer(containerId, "true").pipe(
             tap((data) => {
               this.containerDataSubject.next(data[0]);
             })
@@ -215,12 +215,14 @@ export class ContainerService {
     );
   }
 
-  getByContainer(id: any): Observable<any[]> {
+  getByContainer(id: any, isStandAlone: any): Observable<any[]> {
     const headers = new HttpHeaders({
       SiteID: "4",
       EstimateID: id,
-      IsStandAlone: "true",
+      IsStandAlone: isStandAlone,
     });
+    debugger;
+
     return this.baseApiService.getHeaders(
       API_URLS.EST_CREATE.GET_BY_CONTAINER,
       { headers }

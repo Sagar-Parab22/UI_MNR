@@ -18,7 +18,10 @@ import {
 } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 import { ContainerService } from "../../../../services/container.service";
-import { ContainerTypeData } from "../../models/damage-reporting.interface";
+import {
+  ContainerTypeData,
+  SharedDataType,
+} from "../../models/damage-reporting.interface";
 import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
 
@@ -63,7 +66,12 @@ interface ContainerData {
 @Component({
   selector: "app-estimation-list",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule, StatusMessageComponent],
+  imports: [
+    CommonModule,
+    NzIconModule,
+    ReactiveFormsModule,
+    StatusMessageComponent,
+  ],
   templateUrl: "./estimation-list.component.html",
   styleUrl: "./estimation-list.component.css",
 })
@@ -86,14 +94,18 @@ export class EstimationListComponent
   PendingEstimationCompletion: any[] = [];
   damageReportingMessage: string = "";
   damageReportingType: string = "";
+  receivedData: SharedDataType | null = null;
+
   constructor(
     public inject: Injector,
     private sharedService: SharedService,
     private fb: FormBuilder,
+
     private containerService: ContainerService,
     public sharedService2: SharedDataService2
   ) {
     super(inject);
+    this.getSharedData();
     this.getByContainer();
   }
 
@@ -134,12 +146,22 @@ export class EstimationListComponent
     this.estimationGridList();
   }
 
+  getSharedData() {
+    debugger;
+    this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
+      next: (data) => {
+        this.receivedData = data;
+      },
+      error: (error) => {},
+    });
+  }
+
   getByContainer(): void {
     this.route.queryParams.subscribe((params) => {
       const containerId = params["id"];
       if (Number(containerId) > 0) {
         this.containerService
-          .getByContainer(containerId)
+          .getByContainer(containerId, this.receivedData?.IsStandAlone)
           .pipe(takeUntil(this.destroy$))
           .subscribe({
             next: (data: any) => {
@@ -161,16 +183,16 @@ export class EstimationListComponent
               ) {
                 this.estimationCompletionData.forEach(
                   (estimate: ContainerData) => {
-                  const newItem = this.createEstimationItem(estimate);
-                  this.setupValueChangeSubscriptions(newItem);
-                  pendingItems.push(newItem);
-                }
-              );
+                    const newItem = this.createEstimationItem(estimate);
+                    this.setupValueChangeSubscriptions(newItem);
+                    pendingItems.push(newItem);
+                  }
+                );
               }
             },
             error: (error) => {
-              console.error('Error fetching container data:', error);
-            }
+              console.error("Error fetching container data:", error);
+            },
           });
       }
     });
@@ -199,7 +221,7 @@ export class EstimationListComponent
     // Create new item using the helper method
     const newItem = this.createEstimationItem({
       RepairModeCode: formData.repairModeCodes,
-      RepairModeCodedesc: formData.repairModeCodeName,
+      RepairModeCodedesc: formData.RepairModeCodedesc,
       LocationCode: formData.locationCodeName,
       CompCode: formData.componentCodeName,
       RepairSetItemId: Number(formData.RepairSetItemId),

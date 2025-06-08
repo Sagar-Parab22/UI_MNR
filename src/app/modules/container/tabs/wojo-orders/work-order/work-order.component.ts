@@ -61,7 +61,6 @@ export class WorkOrderComponent
     private orderService: WorkJobOrderService
   ) {
     super(inject);
-
   }
 
   ngOnInit(): void {
@@ -112,11 +111,10 @@ export class WorkOrderComponent
   }
 
   private getWorkOrderData() {
-
     this.activatedRoute.queryParams.subscribe((params: any) => {
       const containerId = params["id"];
       this.EstimationID = containerId;
-    }); 
+    });
 
     const estimateID: number = this.EstimationID;
     const siteID: number = 4;
@@ -205,7 +203,6 @@ export class WorkOrderComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-           ;
           this.foremanData = data;
         },
         error: (error) => {

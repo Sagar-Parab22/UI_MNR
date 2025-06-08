@@ -56,6 +56,7 @@ export interface SharedDataType {
   MFgName: string;
   ISOSzType?: string;
   ContainerNo: string;
+  IsStandAlone: string;
 }
 
 export interface RepairItem {
@@ -184,6 +185,7 @@ export interface FormSelectionData {
   materialValue: number;
   labourValue: number;
   totalValue: number;
+  RepairModeCodedesc: string;
 }
 
 export interface Part {

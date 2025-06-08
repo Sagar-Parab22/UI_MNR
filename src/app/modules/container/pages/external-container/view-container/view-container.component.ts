@@ -152,7 +152,7 @@ export class ViewContainerComponent
       this.ContainerNo = params["id"];
       if (Number(this.ContainerNo) > 0) {
         this.containerService
-          .getByContainer(this.ContainerNo)
+          .getByContainer(this.ContainerNo, "true")
           .pipe(takeUntil(this.destroy$))
           .subscribe({
             next: async (data: any) => {
@@ -203,6 +203,7 @@ export class ViewContainerComponent
       MfgId: this.containerData?.MfgId || "",
       MFgName: this.containerData?.MFgName || "",
       ContainerNo: this.containerData?.ContainerNo || "",
+      IsStandAlone: "true",
     };
     this.sharedService?.setData(data);
   }
