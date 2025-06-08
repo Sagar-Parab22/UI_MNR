@@ -218,6 +218,7 @@
           <input
             *ngIf="editingIndex === i"
             type="number"
+            min="0"
             [(ngModel)]="row.enterDebitQty"
             class="w-full border border-border-grey w-[50px]"
           />

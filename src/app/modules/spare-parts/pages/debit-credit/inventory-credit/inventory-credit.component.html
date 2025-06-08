@@ -214,6 +214,7 @@
           <input
             *ngIf="editingIndex === i"
             type="number"
+            min="0"
             [(ngModel)]="row.enterCreditQty"
             class="border border-border-grey w-[50px]"
           />
