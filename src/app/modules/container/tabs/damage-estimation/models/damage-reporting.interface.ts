@@ -114,6 +114,7 @@ export interface PendingEstimation {
   RepairSetItemId: number;
   RepairModeCode: string;
   RepairModeCodedesc: string;
+  repairModeCodeName: string;
   LocationCode: string;
   CompCode: string;
   RP1: string;
@@ -121,6 +122,7 @@ export interface PendingEstimation {
   Qty: number;
   Max: string;
   Responsible: string;
+  ResponsibleCode: string;
   PartNo: string;
   Comments: string;
   MaterialRate: number;

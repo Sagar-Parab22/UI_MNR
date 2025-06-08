@@ -61,6 +61,8 @@ export interface gridDataSave {
 export class SharedService {
   private dataSource = new BehaviorSubject<SharedDataType | null>(null);
   sharedData$ = this.dataSource.asObservable();
+  private partData = new BehaviorSubject<any>(null);
+  partData$ = this.partData.asObservable();
 
   private estimationDataSubject = new BehaviorSubject<EstimationData | null>(
     null
@@ -83,6 +85,15 @@ export class SharedService {
 
   setEstimationData(data: EstimationData) {
     this.estimationDataSubject.next(data);
+  }
+
+  setPartData(partData: any) {
+    this.partData.next(partData);
+    console.log(partData);
+  }
+
+  getPartData(): Observable<any> {
+    return this.partData.asObservable();
   }
 
   setGridData(data: GridData) {

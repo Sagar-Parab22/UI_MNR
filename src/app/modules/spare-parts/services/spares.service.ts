@@ -343,6 +343,11 @@ export class SparesService {
     return this.http.put(API_URLS.INVENTORY_MAPPING.EDIT_SPAREPART_MAPPING,null,{headers})
   }
  
+  deleteInventoryMapping(id: number): Observable<any> {
+    const headers = { 'ID': id.toString() };
+    return this.http.delete(API_URLS.INVENTORY_MAPPING.DELETE_INVENTORY_MAPPING, { headers });
+  }
+
 }
  
  

@@ -236,7 +236,9 @@ statusType:any;
       CrtBy: 4,
     };
     this.workjoborderService.updatejoborder(data).subscribe({
-      next: (res) => {},
+      next: (res) => {
+        this.submitted.emit();
+      },
       error: (error) => {
         this.logger?.error(
           "Error Occured",

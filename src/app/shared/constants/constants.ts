@@ -228,6 +228,7 @@ export const API_URLS = {
     STOCK_UPLOAD: "SparePart/InventoryStockUpload",
     DELETE_STOCK_INVENTORY: "SparePart/InventoryDetailStatusChange",
     EDIT_SPAREPART_MAPPING: "SparePart/inventory/inventoryId",
+    DELETE_INVENTORY_MAPPING: "SparePart/inventory/mappingId",
   },
 
   ESTIMATION_CREATION: {

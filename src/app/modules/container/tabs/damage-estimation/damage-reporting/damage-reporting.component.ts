@@ -199,7 +199,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
     this.getByContainer();
 
-    this.damageReportingService.getPartData().subscribe((data) => {
+    this.sharedService.getPartData().subscribe((data) => {
       console.log("Received in Component B:", data);
       this.partsData = data;
 
@@ -287,11 +287,11 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
                 this.formSelectionData = {
                   ...this.formSelectionData,
                   locationCodeName: estimationData.LocationCode,
-                  repairModeCodeName: estimationData.RepairModeCodedesc,
+                  repairModeCodeName: estimationData.RepairModeCodeDesc,
                   compCode: estimationData.CompCode,
                   damageTypeCode: estimationData.RP1,
                   repairTypeCode: estimationData.RP2,
-                  responsibleCode: estimationData.Responsible,
+                  responsibleCode: estimationData.responsibleCode,
                   length: estimationData.Length,
                   width: estimationData.Width,
                   height: estimationData.Height,
@@ -303,6 +303,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
                   materialValue: estimationData.MaterialValue,
                   labourValue: estimationData.LabourValue,
                   totalValue: estimationData.TotalValue,
+                  partNumberName1: estimationData.PartNo,
+                  partNumberName2: estimationData.PartNo2,
+                  partNumberName3: estimationData.PartNo3,
+                  partNumberName4: estimationData.PartNo4,
+                  partNumberName5: estimationData.PartNo5,
+
                 };
               }
             },
@@ -752,7 +758,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       }
     });
 
-    this.damageReportingService.getPartData().subscribe((data) => {
+    this.sharedService.getPartData().subscribe((data) => {
       if (data) {
         this.parts = Array.isArray(data) ? data : [data];
         console.log("Received parts data:", this.parts);
@@ -803,30 +809,30 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           (item: PendingEstimation, index: number) => ({
             EstimateId: Number(this.containerData?.ID) || 0,
             EstimateDtlID: index === 0 ? Number(item?.EstimateDtlID) || 0 : 0,
-            RepairSetItemId:Number(this.formSelectionData?.RepairSetItemId) || this.estimationCompletionData[0]?.RepairSetItemId || 0,
+            RepairSetItemId:Number(item?.RepairSetItemId) || this.estimationCompletionData[0]?.RepairSetItemId || 0,
             RepairModeCode: String(
-              this.formSelectionData?.repairModeCodes || ""
+              item?.RepairModeCode || ""
             ),
             RepairModeCodedesc: String(
-              this.formSelectionData?.repairModeCodeName || ""
+              item?.repairModeCodeName || ""
             ),
             LocationCode: String(
-              this.formSelectionData?.locationCodeName || ""
+              item?.LocationCode || ""
             ),
-            CompCode: String(this.formSelectionData?.compCode || ""),
-            RP1: String(this.formSelectionData?.damageTypeCode || ""),
-            RP2: String(this.formSelectionData?.repairTypeCode || ""),
+            CompCode: String(item?.CompCode || ""),
+            RP1: String(item?.RP1 || ""),
+            RP2: String(item?.RP2 || ""),
             Qty: Number(mainFormData?.Qty) || 0,
             Max: String(this.damageReportingMax || "0"),
-            Responsible: String(this.formSelectionData.responsibleCode || ""),
+            Responsible: String(this.formSelectionData?.responsibleCode || ""),
             Comments: String(mainFormData?.Comments || ""),
-            MaterialRate: Number(this.formSelectionData?.materialRate) || 0,
-            LabourHrs: Number(this.formSelectionData?.labourHrs) || 0,
-            LabourValue: Number(this.formSelectionData?.labourValue) || 0,
-            LabourRate: Number(this.formSelectionData?.labourRate) || 0,
-            MaterialValue: Number(this.formSelectionData?.materialValue) || 0,
-            TotalValue: Number(this.formSelectionData?.totalValue) || 0,
-            LabourCharges: Number(this.formSelectionData?.LabourCharges) || 0,
+            MaterialRate: Number(item?.MaterialRate) || 0,
+            LabourHrs: Number(item?.LabourHrs) || 0,
+            LabourValue: Number(item?.LabourValue) || 0,
+            // LabourRate: Number(item?.LabourRate) || 0,
+            MaterialValue: Number(item?.MaterialValue) || 0,
+            TotalValue: Number(item?.TotalValue) || 0,
+            LabourCharges: Number(item?.LabourCharges) || 0,
             EstimateDoneBy: String(
               this.formSelectionData?.estimateDoneById || ""
             ),

@@ -4,7 +4,7 @@ import { LogClass } from "../../../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
 import { Subject, takeUntil } from "rxjs";
 import { AddPartService } from "../service/Add-Part.service";
-import { PartCodeService } from "../service/Estimation-DataShare.service";
+import { PartCodeService, SharedService } from "../service/Estimation-DataShare.service";
 import { MaxQtyData, PartNumberUOMData, PartTypeData } from "../../models/damage-reporting.interface";
 import { CommonModule, NgFor } from "@angular/common";
 import { catchError, finalize } from 'rxjs/operators';
@@ -30,7 +30,9 @@ import { DamageReportingService } from "../service/damage-reporting.service";
 export class AddPartComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) { }
+      constructor(public injector: Injector,
+       
+      ) { }
     }
   )
   implements OnInit, OnDestroy {
@@ -60,7 +62,8 @@ export class AddPartComponent
     private addPartService: AddPartService,
     private partCodeSharedService: PartCodeService,
     private fb: FormBuilder,
-    public damageReportingService: DamageReportingService
+    public damageReportingService: DamageReportingService,
+    public SharedService: SharedService
   ) {
     super(inject);
   }
@@ -259,7 +262,7 @@ export class AddPartComponent
       this.partData.emit(partData);
       
       // Send to service
-      this.damageReportingService.setPartData(partData);
+      this.SharedService.setPartData(partData);
     }
   }
 
@@ -288,7 +291,7 @@ export class AddPartComponent
       this.emitAllPartsData();
       
       // Send to service
-      this.damageReportingService.setPartData(partData);
+      this.SharedService.setPartData(partData);
     } else {
       // Mark all fields as touched to show validation errors
       Object.keys(this.partForm.controls).forEach(key => {

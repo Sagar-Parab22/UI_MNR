@@ -202,6 +202,7 @@ export class EstimationListComponent
       RepairModeCodedesc: formData.repairModeCodeName,
       LocationCode: formData.locationCodeName,
       CompCode: formData.componentCodeName,
+      RepairSetItemId: Number(formData.RepairSetItemId),
       RP1: formData.damageTypeName,
       RP2: formData.repairTypeName,
       Height: formData.height,
