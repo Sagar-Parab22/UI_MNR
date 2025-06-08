@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject, inject, OnInit } from "@angular/core";
+import { Component, inject, OnInit } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -7,20 +7,18 @@ import {
   ReactiveFormsModule,
 } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { SparesService } from "../../../services/spares.service";
-import { MastersService } from "../../../../masters/services/masters.service";
-import { Credit } from "../../../models/credit/credit.interface";
+import { Observable } from "rxjs";
+import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
+import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
+import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
 import {
   SortableTableComponent,
   TableColumnSort,
 } from "../../../../../shared/components/sortable-table/sortable-table.component";
-import { Observable } from "rxjs";
-import { LIST_CREDIT_COLUMNS } from "../../../table-configs/credit.coulmns";
-import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
-import { SharedService } from "../../../../container/tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
-import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
-import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
+import { Credit } from "../../../models/credit/credit.interface";
+import { SparesService } from "../../../services/spares.service";
+import { LIST_CREDIT_COLUMNS } from "../../../table-configs/credit.coulmns";
 
 @Component({
   selector: "app-inventory-credit",
@@ -64,10 +62,6 @@ export class InventoryCreditComponent implements OnInit {
     private sharedService: SharedDataService,
     private excelExportService: ExcelExportService
   ) {}
-  // ngOnInit(): void {
-  //   this.SparesService.getCredit1();
-  //   this.MastersService.viewComponent()
-  // }
 
   ngOnInit(): void {
     this.sharedService.refresh$.subscribe(() => {
