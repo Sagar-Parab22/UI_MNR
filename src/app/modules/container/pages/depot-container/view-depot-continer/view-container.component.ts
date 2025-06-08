@@ -7,11 +7,19 @@ import { CommonModule } from "@angular/common";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { UploadImageComponent } from "../../../tabs/damage-estimation/damage-reporting/upload-image/upload-image.component";
+import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/service/Estimation-DataShare.service";
+import { SharedDataType } from "../../../tabs/damage-estimation/models/damage-reporting.interface";
 
 @Component({
   selector: "app-view-container",
   standalone: true,
-  imports: [CommonModule, TabsComponent, NzIconModule, ReactiveFormsModule,UploadImageComponent],
+  imports: [
+    CommonModule,
+    TabsComponent,
+    NzIconModule,
+    ReactiveFormsModule,
+    UploadImageComponent,
+  ],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
 })
@@ -20,7 +28,10 @@ export class ViewDepotContainerComponent {
 
   depotContainerId: string;
   route = inject(ActivatedRoute);
-  constructor(private containerService: ContainerService) {}
+  constructor(
+    private containerService: ContainerService,
+    private sharedService: SharedService
+  ) {}
   router = inject(Router);
   @Input() containerData!: any;
   fileUploaded: File | null = null;
@@ -28,9 +39,7 @@ export class ViewDepotContainerComponent {
   previewUrl: string | ArrayBuffer | null = null;
   @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
 
-
   ngOnInit(): void {
-     ;
     this.route.queryParams.subscribe((params) => {
       this.depotContainerId = params["id"];
     });
@@ -38,14 +47,33 @@ export class ViewDepotContainerComponent {
     this.containerService.getContainerById(this.depotContainerId).subscribe(
       (data: any) => {
         this.depotContainer = data[0];
+        this.sendData();
       },
       (error: any) => {
-        console.error("Error fetching component data:", error);
+        // console.error("Error fetching component data:", error);
       }
     );
   }
 
-  
+  sendData() {
+    const data: SharedDataType = {
+      OperatorID: this.depotContainer?.OperatorId,
+      EstimationID: Number(this.depotContainerId) ?? 0,
+      EstimateNo: this.depotContainer?.EstimateNo || "",
+      EstimateDoneBy: this.depotContainer?.EstimateDoneBy || "",
+      CSCPlateNo: this.depotContainer?.CSCPlateNo || "",
+      ManfMonthYr: this.depotContainer?.ManfMonthYr || "",
+      ContPayLoad: this.depotContainer?.ContPayLoad || 0,
+      ContTareWt: this.depotContainer?.ContTareWt || 0,
+      ACEPNo: this.depotContainer?.ACEPNo || "",
+      MfgId: this.depotContainer?.MfgId || "",
+      MFgName: this.depotContainer?.MFgName || "",
+      ContainerNo: this.depotContainer?.ContainerNo || "",
+    };
+
+    debugger;
+    this.sharedService?.setData(data);
+  }
 
   back() {
     this.router.navigate(["/container/depot"]);
