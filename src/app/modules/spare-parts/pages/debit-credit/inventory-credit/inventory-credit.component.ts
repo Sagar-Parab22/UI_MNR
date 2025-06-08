@@ -19,6 +19,7 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { Credit } from "../../../models/credit/credit.interface";
 import { SparesService } from "../../../services/spares.service";
 import { LIST_CREDIT_COLUMNS } from "../../../table-configs/credit.coulmns";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-inventory-credit",
@@ -60,7 +61,8 @@ export class InventoryCreditComponent implements OnInit {
   constructor(
     private sparesService: SparesService,
     private sharedService: SharedDataService,
-    private excelExportService: ExcelExportService
+    private excelExportService: ExcelExportService,
+    private sharedService2: SharedDataService2
   ) {}
 
   ngOnInit(): void {
@@ -75,9 +77,8 @@ export class InventoryCreditComponent implements OnInit {
     this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
 
-      // Auto-clear after 5 seconds
       if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+        setTimeout(() => this.sharedService.clearSuccessMessage(), 2000);
       }
     });
 
@@ -156,6 +157,7 @@ export class InventoryCreditComponent implements OnInit {
     this.inventoryCredit$ = this.sparesService.getCreditList();
 
     this.sparesService.getCreditList().subscribe((data: any[]) => {
+      debugger;
       this.rows = [...data];
       this.originalRows = [...data];
       this.updatePagedRows();
@@ -193,7 +195,12 @@ export class InventoryCreditComponent implements OnInit {
           "Inventory Credited successfully."
         );
       },
-      error: (err) => console.error("Update failed:", err),
+      error: (err) => {
+        this.sharedService2.setStatusMessage(
+          "Update failed." + err?.error?.description.toString(),
+          "error"
+        );
+      },
     });
   }
 
@@ -202,7 +209,7 @@ export class InventoryCreditComponent implements OnInit {
   }
 
   handleLinkClick(event: any): void {
-    console.log(event);
+    // console.log(event);
   }
 
   deleteRow(event: any): void {
@@ -210,6 +217,7 @@ export class InventoryCreditComponent implements OnInit {
   }
 
   exportToExcel(): void {
+    debugger;
     const visibleColumnKeys = this.columns.map((col) => col.field);
     const columnLabels = this.columns.reduce(
       (acc: Record<string, string>, col) => {

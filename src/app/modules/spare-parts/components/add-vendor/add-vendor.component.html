@@ -31,6 +31,7 @@
               type="number"
               [(ngModel)]="vendorForm.OpeningQuantity"
               name="openingQuantity"
+              min=0
               class="textbox-180"
               required
             />
@@ -42,6 +43,7 @@
             <input
               type="number"
               [(ngModel)]="vendorForm.StockInQuantity"
+              min=0
               name="stockInQuantity"
               class="textbox-180"
             />
@@ -51,6 +53,7 @@
             <input 
               type="number" 
               [(ngModel)]="vendorForm.Price" 
+              min =0 
               name="price"
               class="textbox-180"
               required

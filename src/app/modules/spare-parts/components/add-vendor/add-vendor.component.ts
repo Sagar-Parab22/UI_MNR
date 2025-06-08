@@ -1,20 +1,39 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { VendorListComponent } from '../vendor-list/vendor-list.component';
-import { MastersService } from '../../../masters/services/masters.service';
-import { InventoryService } from '../../services/inventory.service';
-import { SparesService } from '../../services/spares.service';
-import { VendorFormItem, SparePartPayload } from '../../models/vendor/vendor.interface';
-import { StockInventory, CombinedData, InventoryData } from '../../models/inventoryData/inventory.interface';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnInit,
+  Output,
+} from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ReactiveFormsModule, FormsModule } from "@angular/forms";
+import { ActivatedRoute, Router } from "@angular/router";
+import { VendorListComponent } from "../vendor-list/vendor-list.component";
+import { MastersService } from "../../../masters/services/masters.service";
+import { InventoryService } from "../../services/inventory.service";
+import { SparesService } from "../../services/spares.service";
+import {
+  VendorFormItem,
+  SparePartPayload,
+} from "../../models/vendor/vendor.interface";
+import {
+  StockInventory,
+  CombinedData,
+  InventoryData,
+} from "../../models/inventoryData/inventory.interface";
 
 @Component({
-  selector: 'app-add-vendor',
+  selector: "app-add-vendor",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, VendorListComponent, FormsModule],
-  templateUrl: './add-vendor.component.html',
-  styleUrl: './add-vendor.component.css',
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    VendorListComponent,
+    FormsModule,
+  ],
+  templateUrl: "./add-vendor.component.html",
+  styleUrl: "./add-vendor.component.css",
 })
 export class AddVendorComponent implements OnInit {
   @Output() vendorAdded = new EventEmitter<VendorFormItem>();
@@ -31,15 +50,15 @@ export class AddVendorComponent implements OnInit {
     OpeningQuantity: 0,
     StockInQuantity: 0,
     Price: 0,
-    Vendor: '',
-    ManufacturerName: '',
-    ManufacturerPartNo: '',
+    Vendor: "",
+    ManufacturerName: "",
+    ManufacturerPartNo: "",
     MaxQuantity: 0,
-    CedexCode: '',
-    PartDescription: '',
-    PartNo: '',
+    CedexCode: "",
+    PartDescription: "",
+    PartNo: "",
     AvailableQuantity: 0,
-    ClosingQuantity: 0
+    ClosingQuantity: 0,
   };
 
   currencies: any[] = [];
@@ -52,19 +71,18 @@ export class AddVendorComponent implements OnInit {
   vendorList: any;
   vendorsId: any;
 
-
   constructor(
     private readonly router: Router,
     private readonly route: ActivatedRoute
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.loadCurrencies();
     this.route.queryParams.subscribe((params) => {
-      this.inventoryId = Number(params['id']) || 0;
+      this.inventoryId = Number(params["id"]) || 0;
       this.isEditMode = this.inventoryId > 0;
       // if (this.isEditMode) {
-        this.loadVendors();
+      this.loadVendors();
       // }
     });
   }
@@ -75,8 +93,8 @@ export class AddVendorComponent implements OnInit {
         this.currencyList = response;
       },
       error: (error: any) => {
-        console.error('Error loading currencies:', error);
-      }
+        console.error("Error loading currencies:", error);
+      },
     });
   }
 
@@ -92,9 +110,11 @@ export class AddVendorComponent implements OnInit {
 
   addPart() {
     if (!this.InventoryData) {
-      console.error('InventoryData is not initialized');
+      // console.error('InventoryData is not initialized');
       return;
     }
+
+    debugger;
 
     const inventoryData: InventoryData = {
       ID: this.InventoryData.ID || 0,
@@ -106,7 +126,7 @@ export class AddVendorComponent implements OnInit {
       IsRefrigerant: this.InventoryData.IsRefrigerant || false,
       SiteID: this.InventoryData.SiteID || 4,
       MaxQuantity: this.InventoryData.MaxQuantity || 0,
-      DeleteID: this.InventoryData.DeleteID || []
+      DeleteID: this.InventoryData.DeleteID || [],
     };
 
     this.sparesService.addParts(inventoryData).subscribe({
@@ -117,12 +137,13 @@ export class AddVendorComponent implements OnInit {
         }
       },
       error: (error) => {
-        console.error('Error adding part:', error);
-      }
+        // console.error("Error adding part:", error);
+      },
     });
   }
 
   newInventory() {
+    debugger;
     if (!this.InventoryData || this.isEditMode) {
       this.InventoryData = {
         ID: this.inventoryId,
@@ -138,7 +159,7 @@ export class AddVendorComponent implements OnInit {
         Currency: 0,
         BuyingPrice: 0,
         mnrtSparePartStockInventories: [],
-        DeleteID: []
+        DeleteID: [],
       };
     }
 
@@ -150,9 +171,7 @@ export class AddVendorComponent implements OnInit {
   }
 
   addVendor() {
-
-    if(!this.vendorsId){
-      
+    if (!this.vendorsId) {
     }
 
     const stockInventory: StockInventory = {
@@ -169,9 +188,9 @@ export class AddVendorComponent implements OnInit {
       PartDescription: this.vendorForm.PartDescription || "",
       PartNo: this.vendorForm.PartNo || "",
       AvailableQuantity: this.vendorForm.OpeningQuantity || 0,
-      ClosingQuantity: this.vendorForm.OpeningQuantity || 0
+      ClosingQuantity: this.vendorForm.OpeningQuantity || 0,
     };
-  
+
     const combinedData: CombinedData = {
       ID: this.InventoryData.ID,
       PartNo: this.InventoryData.PartNo || "",
@@ -187,24 +206,24 @@ export class AddVendorComponent implements OnInit {
       BuyingPrice: this.InventoryData.BuyingPrice || 0,
       mnrtSparePartStockInventories: [
         ...(this.InventoryData.mnrtSparePartStockInventories || []),
-        stockInventory
+        stockInventory,
       ],
       DeleteID: this.InventoryData.DeleteID || [],
       Unit: "",
       Category: "",
       SubCategory: "",
       Location: "",
-      Status: ""
+      Status: "",
     };
-  
+
     this.isSubmitting = true;
     this.sparesService.addVendor(combinedData).subscribe({
       next: (response) => {
         this.isSubmitting = false;
-        this.loadVendors(); 
-        this.vendorForm.Vendor = '';
-        this.vendorForm.ManufacturerName = '';
-        this.vendorForm.ManufacturerPartNo = '';
+        this.loadVendors();
+        this.vendorForm.Vendor = "";
+        this.vendorForm.ManufacturerName = "";
+        this.vendorForm.ManufacturerPartNo = "";
         this.vendorForm.OpeningQuantity = 0;
         this.vendorForm.StockInQuantity = 0;
         this.vendorForm.Price = 0;
@@ -212,44 +231,43 @@ export class AddVendorComponent implements OnInit {
       },
       error: (error) => {
         this.isSubmitting = false;
-        console.error('Error adding vendor:', error);
-      }
+      },
     });
   }
-  
 
   onCurrencyChange(event: any): void {
-    const selectedCurrency = this.currencyList.find(currency => currency.ID === Number(event.target.value));
+    const selectedCurrency = this.currencyList.find(
+      (currency) => currency.ID === Number(event.target.value)
+    );
     if (selectedCurrency) {
       this.vendorForm.CurrencyID = selectedCurrency.ID;
     }
   }
 
-
-
   editVendor(vendor: VendorFormItem): void {
-     
     this.vendorForm = { ...vendor };
 
-    this.vendorsId =  this.vendorForm.ID
-    if(this.vendorsId !== 0){
-      this.isEditVendor =  this.vendorsId > 0
+    this.vendorsId = this.vendorForm.ID;
+    if (this.vendorsId !== 0) {
+      this.isEditVendor = this.vendorsId > 0;
     }
   }
 
   loadVendors(): void {
-     
-    this.inventoryId =  this.InventoryData.ID;
+    if (!this.InventoryData || !this.InventoryData.ID) {
+      return;
+    }
+    this.inventoryId = this.InventoryData.ID;
     // if (this.inventoryId > 0) {
-      this.sparesService.getVendorsList(this.inventoryId).subscribe({
-        next: (vendors) => {
-          this.vendorList = vendors;
-          this.vendorsUpdated.emit(this.vendorForms);
-        },
-        error: (error) => {
-          console.error('Error loading vendors:', error);
-        }
-      });
+    this.sparesService.getVendorsList(this.inventoryId).subscribe({
+      next: (vendors) => {
+        this.vendorList = vendors;
+        this.vendorsUpdated.emit(this.vendorForms);
+      },
+      error: (error) => {
+        console.error("Error loading vendors:", error);
+      },
+    });
     // }
   }
 
@@ -260,15 +278,15 @@ export class AddVendorComponent implements OnInit {
       OpeningQuantity: 0,
       StockInQuantity: 0,
       Price: 0,
-      Vendor: '',
-      ManufacturerName: '',
-      ManufacturerPartNo: '',
+      Vendor: "",
+      ManufacturerName: "",
+      ManufacturerPartNo: "",
       MaxQuantity: 0,
-      CedexCode: '',
-      PartDescription: '',
-      PartNo: '',
+      CedexCode: "",
+      PartDescription: "",
+      PartNo: "",
       AvailableQuantity: 0,
-      ClosingQuantity: 0
+      ClosingQuantity: 0,
     };
     this.isEditMode = false;
   }

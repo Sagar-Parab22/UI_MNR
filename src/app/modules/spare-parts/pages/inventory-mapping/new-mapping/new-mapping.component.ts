@@ -6,7 +6,6 @@ import {
   FormsModule,
   ReactiveFormsModule,
   Validators,
-  
 } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { SparesService } from "../../../services/spares.service";
@@ -69,7 +68,7 @@ interface Inventory {
     ReactiveFormsModule,
     RouterLink,
     RouterModule,
-    SearchableDropdownComponent
+    SearchableDropdownComponent,
   ],
   templateUrl: "./new-mapping.component.html",
   styleUrl: "./new-mapping.component.css",
@@ -96,7 +95,6 @@ export class NewMappingComponent implements OnInit {
   constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit(): void {
-     ;
     this.initForm();
     // this.setupFormListeners();
     this.getSiteList();
@@ -107,7 +105,6 @@ export class NewMappingComponent implements OnInit {
     this.getPartNoDetails();
 
     this.route.queryParams.subscribe((params: { id?: string }) => {
-       ;
       const id = params["id"];
       if (id) {
         this.ID = +id;
@@ -150,7 +147,6 @@ export class NewMappingComponent implements OnInit {
   }
 
   getStockTable(StockID: any): void {
-     ;
     this.SparesService.getStock(StockID).subscribe({
       next: (StockID) => {
         this.tableData = StockID;
