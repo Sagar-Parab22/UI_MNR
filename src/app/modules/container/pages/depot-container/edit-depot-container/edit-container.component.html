@@ -30,7 +30,7 @@
       />
     </div>
 
-    <div>
+    <!-- <div>
       <label class="block text-400"
         >Container Number <span class="text-red-500">*</span>
       </label>
@@ -55,7 +55,35 @@
           >Container Number is required</span
         >
       </div>
+    </div> -->
+
+    <div>
+      <label class="block text-400">
+        Container Number <span class="text-red-500">*</span>
+      </label>
+    
+      <!-- Input Field with (input) event -->
+      <input
+        type="text"
+        formControlName="ContainerNo"
+        class="textbox-180 text-400"
+        (input)="onContainerSearch($any($event.target).value)"
+      />
+    
+      <!-- Suggestion List -->
+      <ul *ngIf="containerList.length > 0" class="text-400 ">
+        <li
+          *ngFor="let container of containerList"
+          (click)="fillContainerNo(container)"
+          class="p-1 cursor-pointer hover:bg-gray-100 textbox-180"
+        >
+          {{ container.ContainerNo }}
+        </li>
+      </ul>
     </div>
+    
+
+
 
     <div>
       <label class="block text-400"
