@@ -1,7 +1,7 @@
 <!-- Main Form Container -->
 <form [formGroup]="ClosureForm" class="space-y-6">
   <!-- Card Container -->
-  <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+  <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 mb-4">
     <!-- Header Section -->
     <div class="border-b border-gray-200 pb-4 mb-6">
       <div class="flex items-center gap-3">
@@ -129,7 +129,7 @@
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
-            <tr *ngFor="let t of timeSheet" class="hover:bg-gray-50">
+            <tr *ngFor="let t of timeSheet; let i = index" class="hover:bg-gray-50">
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ t.SttafCodeName }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ t.StartTime }}</td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ t.ToTime }}</td>
@@ -143,13 +143,23 @@
     </div>
 
     <!-- Action Buttons -->
-    <div class="flex justify-between mt-4">
-      <button class="btn-cancel">Print</button>
-      <div class="space-x-4">
-        <button class="btn-cancel" (click)="onDelete()">Delete Job Order</button>
-        <button class="btn-cancel" (click)="completeJobOrder()">Complete Job Order</button>
-        <!-- <button class="btn-add text-white">Complete & Close</button> -->
+    <div class="flex justify-end mt-4">
+      <div class="flex gap-4">
+        <button class="btn-warning" (click)="showDeletePrompt(index)">Delete Job Order</button>
+        <button class="btn-add" (click)="completeJobOrder()">Complete Job Order</button>
       </div>
-      </div>
+    </div>
   </div>
 </form>
+
+<div *ngIf="pendingDeleteRow" class="delete" #deleteMessage>
+  <span>Do you want to delete <strong>{{ pendingDeleteRow?.JobOrder }}</strong> Job Order?</span>
+  <div class="flex gap-2">
+    <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">
+      Yes
+    </button>
+    <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">
+      No
+    </button>
+  </div>
+</div>

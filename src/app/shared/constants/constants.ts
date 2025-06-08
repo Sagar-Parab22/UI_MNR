@@ -246,6 +246,7 @@ export const API_URLS = {
     MANUFACTURE_NAME: "EstimateCreation/ManufactureName",
     DELETE_ESTIMATE: "PendingApproval/DeleteEstimateDetails",
     PRINT_ESTIMATE: "PendingApproval/PrintEstimate",
+    PRINT_WORKORDER: "PendingApproval/PrintEstimatePendingWorkOrderDetails",
   },
 
   ESTIMATION_APPROVAL: {
@@ -264,6 +265,7 @@ export const API_URLS = {
     DELETE_JOBORDER: "PendingJobOrderCompletion/DeleteJobOrder",
     DELETE_WORKORDER: "ApprovePendingEstimateWO/DeleteWorkOrderOrEstimate",
     ApprovePendingEstimateWO: "ApprovePendingEstimateWO/SPDetail",
+    REASSIGNWORKORDER: "PendingJobOrderCompletion/ReAssignJobOrder",
   },
 
   CLOUSER: {

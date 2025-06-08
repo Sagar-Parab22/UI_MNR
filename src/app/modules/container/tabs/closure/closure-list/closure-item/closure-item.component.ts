@@ -5,6 +5,8 @@ import {
   OnDestroy,
   OnInit,
   inject,
+  ViewChild,
+  ElementRef,
 } from "@angular/core";
 import { Subject, takeUntil } from "rxjs";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
@@ -60,7 +62,10 @@ export class ClosureItemComponent
   Flag: string = "Auto";
   EstimateDetailID: number;
   EstimateID: number;
-  // Time: JobOrderTimeEntry;
+  pendingDeleteRow: any = null;
+  @ViewChild('deleteMessage') deleteMessageRef!: ElementRef;
+  statusMessage: string = '';
+  statusType: 'success' | 'error' = 'success';
 
   constructor(
     public inject: Injector,
@@ -443,5 +448,33 @@ export class ClosureItemComponent
 
   onChange(): void {
     this.Flag = "Auto";
+  }
+
+  showDeletePrompt(index: number): void {
+    this.pendingDeleteRow = index;
+  }
+
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.clouserService.deleteJobOrder(this.pendingDeleteRow.ID).subscribe({
+        next: (response: any) => {
+          this.statusMessage = response?.messages[0].description || "Job order deleted successfully.";
+          this.statusType = response?.response?.messages[0].type === "ERROR" ? "error" : "success";
+          this.clearDeletePrompt();
+        },
+        error: (err: Error) => {
+          console.error("Delete failed:", err);
+          this.clearDeletePrompt();
+        },
+      });
+    }
+  }
+
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+
+  clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
   }
 }

@@ -111,4 +111,12 @@ export class WorkJobOrderService {
       headersObj
     );
   }
+ 
+ reAssignJobOrder(data: any): Observable<any> {
+    return this.baseApiService.posts(
+      API_URLS.WORKJOBORDER.REASSIGNWORKORDER,
+      data
+    );
+  }
+ 
 }

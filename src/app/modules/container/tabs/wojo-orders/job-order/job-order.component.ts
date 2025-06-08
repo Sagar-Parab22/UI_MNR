@@ -26,11 +26,12 @@ import {
 } from "../models/model.interface";
 import { JobOrderService } from "../services/shared_data.service";
 import { ActivatedRoute } from "@angular/router";
+import { JobOrderReassignComponent } from "./job-order-reassign/job-order-reassign.component";
 
 @Component({
   selector: "app-job-order",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, NzIconModule, JobOrderReassignComponent, ReactiveFormsModule, FormsModule],
   templateUrl: "./job-order.component.html",
   styleUrl: "./job-order.component.css",
 })
@@ -68,10 +69,13 @@ export class JobOrderComponent
   selectedForemanId: string = "";
   remark: string = "";
   private check: boolean = false;
+  IsRepairItem: boolean = false;
 
   JobOrderForm: FormGroup;
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
+  reassignFlag: boolean = false;
+
 
   constructor(
     public inject: Injector,
@@ -259,6 +263,7 @@ export class JobOrderComponent
           if (Array.isArray(data) && data.length > 0) {
             this.repairItem = data.map(item => ({
               ...item,
+              IsRepairItem: this.repairItem.length > 0 ? true : false,
               IsEditable: false
             }));
           }
@@ -321,4 +326,10 @@ export class JobOrderComponent
     this.destroy$.next();
     this.destroy$.complete();
   }
+
+  onReAssignCheckboxChange(event: Event): void {
+    const isChecked = (event.target as HTMLInputElement).checked;
+    this.reassignFlag = isChecked;
+  }
+  
 }

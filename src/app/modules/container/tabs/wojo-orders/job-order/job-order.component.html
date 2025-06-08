@@ -172,5 +172,10 @@
         ></textarea>
       </div>
     </div>
+    <div>
+      <input type="checkbox"  (change)="onReAssignCheckboxChange($event)" />
+      Reassign
+    </div>
   </div>
+  <app-job-order-reassign [showReassignPanel]="reassignFlag" [JobOrder]="jobOrder"></app-job-order-reassign>
 </form>

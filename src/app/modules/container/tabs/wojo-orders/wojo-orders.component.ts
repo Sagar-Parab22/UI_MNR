@@ -24,6 +24,7 @@ import { take } from "rxjs/internal/operators/take";
 import { Route } from "@angular/router";
 import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
+import { DamageReportingService } from "../damage-estimation/damage-reporting/service/damage-reporting.service";
 
 @Component({
   selector: "app-wojo-orders",
@@ -71,7 +72,8 @@ statusType:any;
     public inject: Injector,
     private workjoborderService: WorkJobOrderService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private damageReportingService: DamageReportingService
   ) {
     super(inject);
   }
@@ -279,4 +281,15 @@ statusType:any;
   showReAssign() {
     this.reAssignFlag = true;
   }
+
+  printEstimate() {
+    this.route.queryParams.subscribe((params) => {
+      this.EstimateID = params["id"];
+    });
+    const estimateId = Number(this.EstimateID);
+    const siteId = 4;
+ 
+    this.damageReportingService.printWorkOrder(estimateId, siteId);
+  }
+ 
 }

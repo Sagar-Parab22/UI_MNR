@@ -179,4 +179,31 @@ export class DamageReportingService {
         }
       );
   }
+
+  printWorkOrder(EstiamteId: number, SiteID: number): void {
+    const headers = new HttpHeaders({
+      EstimateID: EstiamteId.toString(),
+      SiteID: SiteID.toString(),
+    });
+ 
+    this.http
+      .post(API_URLS.ESTIMATION_CREATION.PRINT_WORKORDER, null, {
+        headers: headers,
+        responseType: "blob",
+      })
+      .subscribe(
+        (blob) => {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "workOrder.pdf";
+          a.click();
+          window.URL.revokeObjectURL(url);
+        },
+        (error) => {
+          console.error("Download failed", error);
+        }
+      );
+  }
+ 
 }

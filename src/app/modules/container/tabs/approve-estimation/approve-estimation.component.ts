@@ -16,6 +16,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { Router, ActivatedRoute } from "@angular/router";
 import { share } from "rxjs";
 import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
+import { DamageReportingService } from "../damage-estimation/damage-reporting/service/damage-reporting.service";
 
 @Component({
   selector: "app-approve-estimation",
@@ -59,7 +60,8 @@ export class ApproveEstimationComponent
 
   constructor(
     public inject: Injector,
-    private approvalService: ApprovalService
+    private approvalService: ApprovalService,
+    private damageReportingService: DamageReportingService
   ) {
     super(inject);
 
@@ -277,5 +279,15 @@ export class ApproveEstimationComponent
         this.statusMessage.emit({ message, type: "error" });
       },
     });
+  }
+
+  printEstimate() {
+    this.activatedRoute.queryParams.subscribe((params) => {
+      this.EstimationID = params["id"];
+    });
+    const estimateId = Number(this.EstimationID);
+    const siteId = 4;
+ 
+    this.damageReportingService.printEstimate(estimateId, siteId);
   }
 }
