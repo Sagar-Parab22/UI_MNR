@@ -68,8 +68,9 @@ export class InventoryFilesComponent {
         this.isFileSelected = true;
         this.inventoryForm.get("files")?.setValue(file);
       } else {
-        // Reject file and reset form state
-        //alert("Please upload a valid .xlsx file.");
+        const message = "Please upload a valid .xlsx file.";
+        const type = "error";
+        this.sharedService2.setStatusMessage(message, type);
         input.value = ""; // Clear the input
         this.selectedFileName = "";
         this.fileUploaded = null;
