@@ -42,12 +42,20 @@ export class ContainerService {
     return this.http.get<any[]>(`${this.apiUrl}`, { params });
   }
 
-  getContainerDetailsByNumber(containerNo: string): Observable<any> {
+  getContainerDetailsByNumber(containerno: string): Observable<any> {
     const params = new HttpParams()
-      .set("ContainerNo", containerNo)
+      .set("containerno", containerno)
       .set("GeoId", "50")
       .set("Row", "0");
     return this.http.get(`${this.apiUrl}`, { params });
+  }
+
+  searchContainers(query: string): Observable<any[]> {
+    const params = new HttpParams()
+      .set("GeoId", "50")
+      .set("Row", "0")
+      .set("ContainerNo", query);
+    return this.http.get<any[]>(`${this.apiUrl}`, { params });
   }
 
   // getContainerById(ContainerNo: any): Observable<any> {

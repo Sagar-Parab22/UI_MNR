@@ -13,6 +13,7 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { EstimateType } from "../../external-container/add-container/add-container.types";
 import { EstimateTransactionDto } from "../../../models/estimation-creation/estimation_creation.interface";
+import { debounceTime, distinctUntilChanged, switchMap } from "rxjs/operators";
 
 @Component({
   selector: "app-edit-container",
@@ -25,8 +26,7 @@ export class EditContainerComponent implements OnInit {
   editForm!: FormGroup;
   containerId!: any;
   isSubmitting: boolean = false;
-  // conditionCodeList: any[] = [];
-  // qualityCodeList: any[] = [];
+  containerList: any[] = [];
   selectedQualityCode: string = "";
   depotContainerList: any[] = [];
   yearOfManufactureList: any[] = [];
@@ -51,8 +51,6 @@ export class EditContainerComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    // this.getConditionCode();
-    // this.getQualityCode();
     this.getEstimateType();
     this.getYearOfManufacture();
     this.getContainerList();
@@ -60,29 +58,34 @@ export class EditContainerComponent implements OnInit {
 
     this.route.queryParams.subscribe((params) => {
       this.containerId = params["id"];
+    });
 
-      // this.getQualityCode().then(() => {
-      //   if (this.containerId) {
-      //     this.containerService.getContainerById(this.containerId).subscribe(
-      //       (data: any) => {
-      //         this.container = data[0];
-      //         this.editForm.patchValue(this.container);
+    this.editForm.get('ContainerNo')?.valueChanges
+    .pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap((text: string) => this.containerService.searchContainers(text)) // Adjust to your service
+    )
+    .subscribe({
+      next: (containers: any[]) => {
+        this.containerList = containers || [];
+      },
+      error: (err) => {
+        console.error('Error fetching containers:', err);
+        this.containerList = [];
+      },
+    });
+  }
 
-      //         const matched = this.qualityCodeList.find(
-      //           (q) => q.Name === this.container.QualityCode
-      //         );
-      //         if (matched) {
-      //           this.editForm.get("QualityId")?.setValue(matched.ID);
-      //         }
-
-      //         this.getContainerList();
-      //       },
-      //       (error) => {
-      //         console.error("Error fetching container:", error);
-      //       }
-      //     );
-      //   }
-      // });
+  onContainerSearch(query: string): void {
+    if (query?.trim()?.length < 2) {
+      this.containerList = [];
+      return;
+    }
+  
+    this.containerService.searchContainers(query).subscribe({
+      next: (data) => (this.containerList = data),
+      error: () => (this.containerList = []),
     });
   }
 
@@ -113,49 +116,11 @@ export class EditContainerComponent implements OnInit {
     });
   }
 
-  // onContainerSelect(containerNo: string): void {
-  //   this.containerService
-  //     .getContainerDetailsByNumber(containerNo)
-  //     .subscribe((containerData) => {
-  //       const selectedQualityId = containerData.QualityId;
-
-  //       this.form.patchValue({
-  //         QualityCode: selectedQualityId,
-  //       });
-  //     });
-  // }
-
-  // loadQualityCodeList(): void {
-  //   this.containerService.getQualityCode().subscribe((data) => {
-  //     this.qualityCodeList = data;
-  //   });
-  // }
-
   loadContainerData(): void {
     this.containerService
       .getContainerById(this.containerId)
       .subscribe((data) => {
         this.editForm.patchValue(data);
-        // this.editForm.patchValue({
-        //   ContainerNo: data.ContainerNo,
-        //   ISOSizeType: data.ISOSizeType,
-        //   DepotSzTy: data.DepotSzTy,
-        //   PhysicalInFlw: data.PhysicalInFlw,
-        //   OperatorId: data.OperatorId,
-        //   CSCPlateNo: data.CSCPlateNo,
-        //   QualityId: data.QualityId,
-        //   ManfMonthYr: data.ManfMonthYr,
-        //   ContTareWt: data.ContTareWt,
-        //   ACEPNo: data.ACEPNo,
-        //   OperatorCodeName: data.OperatorCodeName,
-        //   DamageId: data.DamageId,
-        //   DepotDamageId: data.DepotDamageId,
-        //   EstimateType: data.EstimateType,
-        //   TranspName: data.TranspName,
-        //   TruckNo: data.TruckNo,
-        //   DriverName: data.DriverName,
-        //   DriverLSCNo: data.DriverLSCNo,
-        // });
       });
   }
 
@@ -235,53 +200,46 @@ export class EditContainerComponent implements OnInit {
     return parsedDate.toISOString().slice(0, 16); // yyyy-MM-ddTHH:mm
   }
 
-  fillContainerNo(selectedItem: any): void {
-     ;
-    if (!selectedItem || !selectedItem.ContainerNo) {
-      return;
-    }
-
+  fillContainerNo(container: any): void {
+    if (!container?.ContainerNo) return;
+  
+    this.containerList = []; // Hide suggestions
+  
     this.containerService
-      .getContainerDetailsByNumber(selectedItem.ContainerNo)
+      .getContainerDetailsByNumber(container.ContainerNo)
       .subscribe({
         next: (data: any[]) => {
-          if (data && data.length > 0) {
-            const containerData = data[0];
-            this.editForm.patchValue({
-              ContainerNo: containerData.ContainerNo,
-              ISOSizeType: containerData.ISOSizeType,
-              DepotSzTy: containerData.DepotSzTy,
-              PhysicalInFlw: this.formatToDateTimeLocal(
-                containerData.PhysicalInFlw
-              ),
-              CSCPlateNo: containerData.CSCPlateNo,
-              QualityId: containerData.QualityId.toString(),
-              QualityCode: containerData.QualityCode,
-              DamageId: containerData.DamageId.toString(),
-              DamageCode: containerData.DamageCode,
-              ManfMonthYr: containerData.ManfMonthYr,
-              ContPayLoad: containerData.ContPayLoad,
-              ContTareWt: containerData.ContTareWt,
-              ACEPNo: containerData.ACEPNo,
-              TranspName: containerData.TranspName,
-              TruckNo: containerData.TruckNo,
-              DriverName: containerData.DriverName,
-              DriverLSCNo: containerData.DriverLSCNo,
-              OperatorCodeName: containerData.OperatorCodeName,
-              EstimateType: containerData.EstimateType,
-            });
-
-            // Optional: Set dropdown display label manually if needed
-            this.editForm;
-            // .get("QualityCode")
-            // ?.setValue(containerData.QualityCode.toString());
-          }
+          const containerData = data?.[0];
+          if (!containerData) return;
+  
+          this.editForm.patchValue({
+            ContainerNo: containerData.ContainerNo,
+            ISOSizeType: containerData.ISOSizeType,
+            DepotSzTy: containerData.DepotSzTy,
+            PhysicalInFlw: this.formatToDateTimeLocal(containerData.PhysicalInFlw),
+            CSCPlateNo: containerData.CSCPlateNo,
+            QualityId: containerData.QualityId?.toString(),
+            QualityCode: containerData.QualityCode,
+            DamageId: containerData.DamageId?.toString(),
+            DamageCode: containerData.DamageCode,
+            ManfMonthYr: containerData.ManfMonthYr,
+            ContPayLoad: containerData.ContPayLoad,
+            ContTareWt: containerData.ContTareWt,
+            ACEPNo: containerData.ACEPNo,
+            TranspName: containerData.TranspName,
+            TruckNo: containerData.TruckNo,
+            DriverName: containerData.DriverName,
+            DriverLSCNo: containerData.DriverLSCNo,
+            OperatorCodeName: containerData.OperatorCodeName,
+            EstimateType: containerData.EstimateType,
+          });
         },
         error: (err) => {
           console.error("Failed to load container details:", err);
         },
       });
   }
+  
 
   onSubmit(): void {
     if (this.editForm.valid) {
@@ -326,34 +284,6 @@ export class EditContainerComponent implements OnInit {
       });
     }
   }
-
-  // getConditionCode(): void {
-  //   this.containerService.getConditionCode().subscribe({
-  //     next: (data) => {
-  //       this.conditionCodeList = data;
-  //     },
-  //     error: (error) => {
-  //       console.error("Error fetching condition codes:", error);
-  //     },
-  //   });
-  // }
-
-  // getQualityCode(): Promise<void> {
-  //   return new Promise((resolve, reject) => {
-  //     this.containerService.getQualityCode().subscribe({
-  //       next: (data: any[]) => {
-  //         this.qualityCodeList = data.filter((item) =>
-  //           this.filterNames.includes(item.Name)
-  //         );
-  //         resolve();
-  //       },
-  //       error: (error) => {
-  //         console.error("Error fetching quality codes:", error);
-  //         reject(error);
-  //       },
-  //     });
-  //   });
-  // }
 
   getContainerList(): void {
     this.containerService.getDepotContainer().subscribe({
