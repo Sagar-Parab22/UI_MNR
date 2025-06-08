@@ -15,21 +15,6 @@
         formControlName="search"
       />
 
-      <!-- <div class="flex items-center gap-2">
-        <select class="textbox-150 text-400 mb-0 text-[#ABA6A6]">
-          <option value="All">Status</option>
-          <option value="Active">Active</option>
-          <option value="InActive">InActive</option>
-        </select>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <select class="textbox-150 text-400 mb-0 text-[#ABA6A6]">
-          <option value="All">Approved/Rejected by</option>
-          <option value="Active">Active</option>
-          <option value="InActive">InActive</option>
-        </select>
-      </div> -->
     </div>
   </form>
 
@@ -50,22 +35,12 @@
 <div
   class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
 >
-  <!-- <div class="flex items-center gap-2">
-      <label class="text-400 mb-0">Show</label>
-      <select class="border border-border-grey px-2 py-1 text-400 mb-0">
-        <option>10</option>
-        <option>15</option>
-        <option>20</option>
-      </select>
-      <span class="text-400 mb-0">Records per page</span>
-    </div> -->
 
   <app-records-per-page
     [totalRecords]="rows.length"
     (pageSizeChange)="onPageSizeChanged($event)"
   ></app-records-per-page>
 
-  <!-- <nz-icon nzType="setting" nzTheme="outline" class="setting-icon" /> -->
 </div>
 
 <div *ngIf="successMessage" class="add">

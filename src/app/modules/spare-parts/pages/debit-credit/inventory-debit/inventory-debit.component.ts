@@ -7,16 +7,15 @@ import {
   ReactiveFormsModule,
 } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { SortIconComponent } from "../../../../../shared/components/sort-icon/sort-icon.component";
-import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
-import { SparesService } from "../../../services/spares.service";
-import { Debit } from "../../../models/debit/debit.interface";
-import { SharedDataService } from "../../../../../shared/service/shared-data.service";
-import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
-import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
 import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
-import { LIST_DEBIT_COLUMNS } from "../../../table-configs/debit.columns";
+import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
+import { RecordsPerPageComponent } from "../../../../../shared/components/records-per-page/records-per-page.component";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { Debit } from "../../../models/debit/debit.interface";
 import { TableColumnSort } from "../../../models/table-col-sort";
+import { SparesService } from "../../../services/spares.service";
+import { LIST_DEBIT_COLUMNS } from "../../../table-configs/debit.columns";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-inventory-debit",
@@ -48,6 +47,7 @@ export class InventoryDebitComponent implements OnInit {
   sortColumn: string = "";
   sortDirection: "asc" | "desc" = "asc";
   columns: TableColumnSort[] = LIST_DEBIT_COLUMNS;
+  sharedService2 = inject(SharedDataService2);
 
   SparesService = inject(SparesService);
   constructor(
@@ -113,7 +113,6 @@ export class InventoryDebitComponent implements OnInit {
     this.updatePagedRows();
   }
 
-  // Get sort indicator
   getSortIndicator(column: string): string {
     if (this.sortColumn !== column) return "▼";
     return this.sortDirection === "asc" ? "▼" : "▲";
@@ -164,7 +163,16 @@ export class InventoryDebitComponent implements OnInit {
   }
 
   saveRow(index: number): void {
+    debugger;
     const updatedRow = this.rows[index];
+
+    if (updatedRow.enterDebitQty > updatedRow.AvailableQuantity) {
+      this.sharedService2.setStatusMessage(
+        "Debit Quantity should be less than Available Quantity",
+        "error"
+      );
+      return;
+    }
 
     const debitBody: Debit = {
       Id: updatedRow.ID,
@@ -179,9 +187,16 @@ export class InventoryDebitComponent implements OnInit {
         updatedRow.AvailableQuantity += debitBody.Quantity;
 
         this.editingIndex = null;
-        this.sharedService.setSuccessMessage("Inventory Debited successfully.");
+        this.sharedService2.setStatusMessage(
+          "Inventory Debited successfully.",
+          "success"
+        );
       },
-      error: (err) => console.error("Update failed:", err),
+      error: (err) =>
+        this.sharedService2.setStatusMessage(
+          "Update failed." + err?.error?.description.toString(),
+          "error"
+        ),
     });
 
     this.sparesService.getDebitList();
