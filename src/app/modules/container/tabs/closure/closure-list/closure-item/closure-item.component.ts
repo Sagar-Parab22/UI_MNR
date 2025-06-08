@@ -29,6 +29,7 @@ import {
 import { CommonModule } from "@angular/common";
 import { ClosureSharedService } from "../../services/sharedService.service";
 import { ActivatedRoute, Router } from "@angular/router";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-closure-item",
@@ -71,7 +72,11 @@ export class ClosureItemComponent
     public inject: Injector,
     private fb: FormBuilder,
     private clouserService: ClouserService,
-    private closureSharedService: ClosureSharedService
+    private closureSharedService: ClosureSharedService,
+    public sharedService2: SharedDataService2,
+    private router: Router,
+
+
   ) {
     super(inject);
   }
@@ -433,14 +438,19 @@ export class ClosureItemComponent
       .deleteJobOrder(data)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (data) => {
-          this.route.navigate(['/container'], {
-            queryParams: {
-              status: 'success',
-              message: data.messages[0].description
-            }
-          });
-        }
+        next: (response) => {
+          ;
+         const message = response.description || "Deleted Successfully.";
+         const type = response.type === "ERROR" ? "error" : "error";
+         this.sharedService2.setStatusMessage(message, type);
+         this.router.navigate(["/container"]);
+         
+       },
+       error: (error) => {
+         const message = error?.error?.description || "Something went wrong.";
+         this.sharedService2.setStatusMessage(message, "error");
+
+       },
       });
 
     throw new Error("Method not implemented.");
@@ -450,24 +460,27 @@ export class ClosureItemComponent
     this.Flag = "Auto";
   }
 
-  showDeletePrompt(index: number): void {
-    this.pendingDeleteRow = index;
+  showDeletePrompt(): void {
+    this.pendingDeleteRow = true;
   }
 
   confirmDelete(): void {
-    if (this.pendingDeleteRow?.ID) {
-      this.clouserService.deleteJobOrder(this.pendingDeleteRow.ID).subscribe({
-        next: (response: any) => {
-          this.statusMessage = response?.messages[0].description || "Job order deleted successfully.";
-          this.statusType = response?.response?.messages[0].type === "ERROR" ? "error" : "success";
-          this.clearDeletePrompt();
-        },
-        error: (err: Error) => {
-          console.error("Delete failed:", err);
-          this.clearDeletePrompt();
-        },
-      });
-    }
+    // if (this.pendingDeleteRow?.ID) {
+    //   this.clouserService.deleteJobOrder(this.pendingDeleteRow.ID).subscribe({
+    //     next: (response: any) => {
+    //       this.statusMessage = response?.messages[0].description || "Job order deleted successfully.";
+    //       this.statusType = response?.response?.messages[0].type === "ERROR" ? "error" : "success";
+    //       this.clearDeletePrompt();
+    //     },
+    //     error: (err: Error) => {
+    //       console.error("Delete failed:", err);
+    //       this.clearDeletePrompt();
+    //     },
+    //   });
+    // }
+
+    this.pendingDeleteRow = false;
+    this.onDelete();
   }
 
   cancelDelete(): void {

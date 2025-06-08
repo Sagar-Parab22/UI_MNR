@@ -1,4 +1,15 @@
 <!-- Main Form Container -->
+<div *ngIf="pendingDeleteRow" class="delete" #deleteMessage>
+  <span>Do you want to delete <strong>{{ pendingDeleteRow?.JobOrder }}</strong> Job Order?</span>
+  <div class="flex gap-2">
+    <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">
+      Yes
+    </button>
+    <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">
+      No
+    </button>
+  </div>
+</div>
 <form [formGroup]="ClosureForm" class="space-y-6">
   <!-- Card Container -->
   <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 mb-4">
@@ -145,21 +156,11 @@
     <!-- Action Buttons -->
     <div class="flex justify-end mt-4">
       <div class="flex gap-4">
-        <button class="btn-warning" (click)="showDeletePrompt(index)">Delete Job Order</button>
+        <button class="btn-warning" (click)="showDeletePrompt()">Delete Job Order</button>
         <button class="btn-add" (click)="completeJobOrder()">Complete Job Order</button>
       </div>
     </div>
   </div>
 </form>
 
-<div *ngIf="pendingDeleteRow" class="delete" #deleteMessage>
-  <span>Do you want to delete <strong>{{ pendingDeleteRow?.JobOrder }}</strong> Job Order?</span>
-  <div class="flex gap-2">
-    <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">
-      Yes
-    </button>
-    <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">
-      No
-    </button>
-  </div>
-</div>
+
