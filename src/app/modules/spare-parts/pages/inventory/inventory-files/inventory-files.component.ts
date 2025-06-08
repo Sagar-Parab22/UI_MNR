@@ -53,15 +53,33 @@ export class InventoryFilesComponent {
 
   handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
+
     if (input.files && input.files.length > 0) {
-      this.selectedFileName = input.files[0].name;
-      this.fileUploaded = input.files[0];
-      this.isFileSelected = true;
-      this.inventoryForm.get("files")?.setValue(input.files[0]);
+      const file = input.files[0];
+      const fileName = file.name.toLowerCase();
+      const validExtension = fileName.endsWith(".xlsx");
+      const validMimeType =
+        file.type ===
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+      if (validExtension && validMimeType) {
+        this.selectedFileName = file.name;
+        this.fileUploaded = file;
+        this.isFileSelected = true;
+        this.inventoryForm.get("files")?.setValue(file);
+      } else {
+        // Reject file and reset form state
+        alert("Please upload a valid .xlsx file.");
+        input.value = ""; // Clear the input
+        this.selectedFileName = "";
+        this.fileUploaded = null;
+        this.isFileSelected = false;
+        this.inventoryForm.get("files")?.setValue(null);
+      }
     } else {
       this.selectedFileName = "";
-      this.isFileSelected = false;
       this.fileUploaded = null;
+      this.isFileSelected = false;
       this.inventoryForm.get("files")?.setValue(null);
     }
   }
