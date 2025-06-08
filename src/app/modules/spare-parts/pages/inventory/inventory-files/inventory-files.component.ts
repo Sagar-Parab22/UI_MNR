@@ -124,8 +124,8 @@ export class InventoryFilesComponent {
         window.URL.revokeObjectURL(url);
       },
       error: (err) => {
-        console.error("Download failed:", err);
-        alert("Failed to download inventory file.");
+        const message = err?.error?.description || "Unable to download file.";
+        this.sharedService2.setStatusMessage(message, "error");
       },
     });
   }
