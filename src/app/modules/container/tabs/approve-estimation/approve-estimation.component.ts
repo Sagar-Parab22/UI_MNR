@@ -270,13 +270,19 @@ export class ApproveEstimationComponent
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
       next: (response) => {
-        const message = response.description || "Estimation is Approved.";
-        const type = response.type === "ERROR" ? "error" : "success";
-        this.statusMessage.emit({ message, type });
+        const message = response.description || "Update completed.";
+          const type = response.type === "ERROR" ? "error" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+        this.route.navigate(["/container/view"], {
+          queryParams: { id: this.EstimationID },
+        });
       },
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";
-        this.statusMessage.emit({ message, type: "error" });
+        this.sharedService2.setStatusMessage(message, "error");
+        this.route.navigate(["/container/view"], {
+          queryParams: { id: this.EstimationID },
+        });
       },
     });
   }

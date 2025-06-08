@@ -19,6 +19,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-email-approve",
@@ -45,6 +46,8 @@ export class EmailApproveComponent implements OnInit, OnDestroy, AfterViewInit {
   private fb = inject(FormBuilder);
   private cdRef = inject(ChangeDetectorRef);
   private destroy$ = new Subject<void>();
+  private sharedService2 = inject(SharedDataService2);
+
 
   constructor(private emailApproveService: EmailApproveService) {
     this.initForm();
@@ -166,14 +169,21 @@ export class EmailApproveComponent implements OnInit, OnDestroy, AfterViewInit {
         finalize(() => (this.isLoading = false))
       )
       .subscribe({
-        next: () => {
-          this.router.navigate(["/container/view"], {
+        next: (response) => {
+          const message =
+            response.description || "Email Sent Successfully.";
+          const type = response.type === "ERROR" ? "error" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.router.navigate(["/container"], {
             queryParams: { estimateId: this.estimateId },
           });
         },
         error: (error) => {
-          this.errorMessage = "Failed to send email. Please try again.";
-          // console.error("Error sending email:", error);
+          const message = error?.error?.description || "Email Sending Failed.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.router.navigate(["/container"], {
+            queryParams: { estimateId: this.estimateId },
+          });
         },
       });
   }

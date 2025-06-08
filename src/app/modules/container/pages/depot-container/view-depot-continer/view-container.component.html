@@ -54,7 +54,7 @@
 
     <div>
       <div class="block text-400">OPR Condition Code</div>
-      <div class="text-700">{{ depotContainer?.OPRConditionCode }}</div>
+      <div class="text-700">{{ depotContainer?.QualityCode }}</div>
     </div>
     <div>
       <div class="block text-400">Depot Condition Code</div>
@@ -128,6 +128,14 @@
     </div>
   </div>
 <app-upload-image [containerData]="containerData"></app-upload-image>
+
+
+
+<app-status-message
+[message]="statusMessage"
+[type]="statusType"
+></app-status-message>
+
 </div>
 
 
