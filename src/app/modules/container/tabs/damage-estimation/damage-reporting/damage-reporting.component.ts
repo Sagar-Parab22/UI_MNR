@@ -202,7 +202,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.sharedService.getPartData().subscribe((data) => {
       console.log("Received in Component B:", data);
       this.partsData = data;
-
     });
   }
 
@@ -308,7 +307,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
                   partNumberName3: estimationData.PartNo3,
                   partNumberName4: estimationData.PartNo4,
                   partNumberName5: estimationData.PartNo5,
-
                 };
               }
             },
@@ -331,7 +329,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.LocationCodeList = data;
         },
-        error: (error) => { },
+        error: (error) => {},
       });
   }
 
@@ -345,7 +343,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.DamageTypeList = data;
         },
-        error: (error) => { },
+        error: (error) => {},
       });
   }
 
@@ -359,7 +357,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.RepairTypeList = data;
         },
-        error: (error) => { },
+        error: (error) => {},
       });
   }
 
@@ -373,7 +371,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.ReponsibleList = data;
         },
-        error: (error) => { },
+        error: (error) => {},
       });
   }
 
@@ -385,7 +383,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         next: (data: any) => {
           this.UOMList = data;
         },
-        error: (error) => { },
+        error: (error) => {},
       });
   }
 
@@ -443,11 +441,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   getSharedData() {
+    debugger;
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;
       },
-      error: (error) => { },
+      error: (error) => {},
     });
   }
 
@@ -546,7 +545,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   /// Estimate Done By /////
   fillEstimateDoneBy(selectedItem: any) {
-
     // 1. Update local tracking object
     this.formSelectionData.estimateDoneById =
       selectedItem?.Id?.toString() || "";
@@ -566,14 +564,14 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   getEstimateDoneBy(id: any) {
-    this.damageReportingService.getEstimateDoneBy().subscribe((response: any) => {
+    this.damageReportingService
+      .getEstimateDoneBy()
+      .subscribe((response: any) => {
+        this.estimateDoneBy = response;
+        this.damageForm.patchValue({ EstimateDoneBy: Number(id) });
 
-      this.estimateDoneBy = response;
-      this.damageForm.patchValue({ EstimateDoneBy: Number(id) });
-
-      console.log(this.damageForm);
-
-    });
+        console.log(this.damageForm);
+      });
   }
 
   ChargeCalculation() {
@@ -643,8 +641,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
   //// Grid Data ////
   addGridData() {
-     ;
-
     if (this.damageForm.invalid) {
       this.damageForm.markAllAsTouched(); // optional: show validation errors
       return;
@@ -736,7 +732,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   submit(event: string) {
-     ;
     const estimateDoneControl = this.damageForm.get("EstimateDoneBy");
 
     // Step 1: Add required validator (if not already added)
@@ -809,16 +804,13 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           (item: PendingEstimation, index: number) => ({
             EstimateId: Number(this.containerData?.ID) || 0,
             EstimateDtlID: index === 0 ? Number(item?.EstimateDtlID) || 0 : 0,
-            RepairSetItemId:Number(item?.RepairSetItemId) || this.estimationCompletionData[0]?.RepairSetItemId || 0,
-            RepairModeCode: String(
-              item?.RepairModeCode || ""
-            ),
-            RepairModeCodedesc: String(
-              item?.repairModeCodeName || ""
-            ),
-            LocationCode: String(
-              item?.LocationCode || ""
-            ),
+            RepairSetItemId:
+              Number(item?.RepairSetItemId) ||
+              this.estimationCompletionData[0]?.RepairSetItemId ||
+              0,
+            RepairModeCode: String(item?.RepairModeCode || ""),
+            RepairModeCodedesc: String(item?.repairModeCodeName || ""),
+            LocationCode: String(item?.LocationCode || ""),
             CompCode: String(item?.CompCode || ""),
             RP1: String(item?.RP1 || ""),
             RP2: String(item?.RP2 || ""),
@@ -865,9 +857,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           next: (response) => {
             console.log("Estimate submitted successfully:", response);
             this.damageReportingMessage = response.messages[0].description;
-              setTimeout(() => {
-                this.damageReportingMessage = "";
-              }, 1000);
+            setTimeout(() => {
+              this.damageReportingMessage = "";
+            }, 1000);
             if (event === "C") {
               this.submitted.emit();
             } else if (event === "U") {
@@ -896,23 +888,19 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-           ;
           const message = response.description || "Deleted Successfully.";
           const type = response.type === "ERROR" ? "error" : "error";
           this.sharedService2.setStatusMessage(message, type);
           this.router.navigate(["/container"]);
-          
         },
         error: (error) => {
           const message = error?.error?.description || "Something went wrong.";
           this.sharedService2.setStatusMessage(message, "error");
- 
         },
       });
   }
 
   downloadEstimate() {
-     ;
     this.route.queryParams.subscribe((params) => {
       this.EstimationID = params["id"];
     });
@@ -925,12 +913,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   showDeleteConfirmation(): void {
     this.pendingDelete = true;
   }
-  
+
   confirmDoNotRepair(): void {
     this.pendingDelete = false;
     this.deleteEstimate();
   }
-  
+
   cancelDoNotRepair(): void {
     this.pendingDelete = false;
   }
