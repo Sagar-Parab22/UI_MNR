@@ -209,34 +209,33 @@ export class JobOrderComponent
       EstimateId: this.workOrder.EstimateID,
     };
 
-    this.orderService
-      .getRepairSetItemDetails(data)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data) => {
-          this.repairItem = data.map((item: any) => ({
-            ...item,
-            IsEditable: false,
-            IssuanceQty: 0,
-            Remark: '',
-            Mode: item.Mode || '',
-            Code: item.Code || '',
-            PartCode: item.PartCode || '',
-            Description: item.Description || '',
-            IsRefrigerant: item.IsRefrigerant || false,
-            MaxQty: item.MaxQty || 0,
-            ConsumedQuantity: item.ConsumedQuantity || 0
-          }));
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error fetching repair set item details",
-            error,
-            this.constructor.name,
-            "getRepairSetItemDetail"
-          );
-        },
-      });
+    // this.orderService
+    //   .getRepairSetItemDetails(data)
+    //   .subscribe({
+    //     next: (data) => {
+    //       this.repairItem = data.map((item: any) => ({
+    //         ...item,
+    //         IsEditable: false,
+    //         IssuanceQty: 0,
+    //         Remark: '',
+    //         Mode: item.Mode || '',
+    //         Code: item.Code || '',
+    //         PartCode: item.PartCode || '',
+    //         Description: item.Description || '',
+    //         IsRefrigerant: item.IsRefrigerant || false,
+    //         MaxQty: item.MaxQty || 0,
+    //         ConsumedQuantity: item.ConsumedQuantity || 0
+    //       }));
+    //     },
+    //     error: (error) => {
+    //       this.logger?.error(
+    //         "Error fetching repair set item details",
+    //         error,
+    //         this.constructor.name,
+    //         "getRepairSetItemDetail"
+    //       );
+    //     },
+    //   });
   }
 
   private setData(): void {

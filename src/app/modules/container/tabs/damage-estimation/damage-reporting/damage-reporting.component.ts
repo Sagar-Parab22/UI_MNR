@@ -651,11 +651,11 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.formSelectionData = {
       ...this.formSelectionData,
       ...(this.parts || {}),
-      partNumberName1: this.parts[0]?.partNo?.toString() || "",
-      partNumberName2: this.parts[1]?.partNo?.toString() || "",
-      partNumberName3: this.parts[2]?.partNo?.toString() || "",
-      partNumberName4: this.parts[3]?.partNo?.toString() || "",
-      partNumberName5: this.parts[4]?.partNo?.toString() || "",
+      partNumberName1: this.parts[0]?.partDtlNo?.toString() || "",
+      partNumberName2: this.parts[1]?.partDtlNo?.toString() || "",
+      partNumberName3: this.parts[2]?.partDtlNo?.toString() || "",
+      partNumberName4: this.parts[3]?.partDtlNo?.toString() || "",
+      partNumberName5: this.parts[4]?.partDtlNo?.toString() || "",
       qty: this.parts[0]?.Qty || 0,
       maxQty: this.parts[0]?.MaxQty || 0,
       uomName: this.parts[0]?.PartUOMID || "",
@@ -749,6 +749,13 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       if (data) {
         this.pendingEstimationNewData = Array.isArray(data) ? data : [data];
         console.log("Received estimate data:", this.pendingEstimationNewData);
+      }
+    });
+
+    this.damageReportingService.getPartData().subscribe((data) => {
+      if (data) {
+        this.parts = Array.isArray(data) ? data : [data];
+        console.log("Received parts data:", this.parts);
       }
     });
 
