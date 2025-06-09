@@ -382,4 +382,8 @@ export class AddPartComponent
     this.destroy$.next();
     this.destroy$.complete();
   }
+
+  resetForm() {
+    this.partForm.reset();
+  }
 }
