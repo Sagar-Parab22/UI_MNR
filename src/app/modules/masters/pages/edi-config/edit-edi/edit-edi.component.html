@@ -106,14 +106,14 @@
             (keydown)="onEmailKeyDown($event)"
             class="textbox-180"
           />
-          <button
+          <!-- <button
             nz-button
             nzType="primary"
             [disabled]="!operatorForm.get('ToAddress')?.valid"
             (click)="addEmail()"
           >
             Add
-          </button>
+          </button> -->
         </div>
 
         <ng-container *ngIf="operatorForm.get('ToAddress') as ToAddress">
