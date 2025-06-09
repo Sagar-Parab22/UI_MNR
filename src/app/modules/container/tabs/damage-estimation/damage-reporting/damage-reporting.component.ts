@@ -3,6 +3,7 @@ import {
   EventEmitter,
   Injector,
   Input,
+  NgModule,
   OnDestroy,
   OnInit,
   Output,
@@ -86,6 +87,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   formSelectionData: FormSelectionData = {
     locationCodeName: "",
     repairModeCodeName: "",
+    RepairModeCodedesc: "",
     RepairSetItemId: "",
     repairModeCodes: "",
     compCode: "",
@@ -247,7 +249,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       const containerId = params["id"];
       if (Number(containerId) > 0) {
         this.containerService
-          .getByContainer(containerId)
+          .getByContainer(containerId, this.receivedData?.IsStandAlone)
           .pipe(takeUntil(this.destroy$))
           .subscribe({
             next: (data: any) => {
@@ -497,7 +499,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   SetOnReapirModeCodeChange(selectedItem: any) {
     this.formSelectionData.RepairSetItemId = selectedItem.Id;
     this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
-    this.formSelectionData.repairModeCodeName = selectedItem.Description;
+    this.formSelectionData.RepairModeCodedesc = selectedItem.Description;
     if (!selectedItem) {
       return;
     }
@@ -732,6 +734,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   submit(event: string) {
+    debugger;
     const estimateDoneControl = this.damageForm.get("EstimateDoneBy");
 
     // Step 1: Add required validator (if not already added)
@@ -809,7 +812,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
               this.estimationCompletionData[0]?.RepairSetItemId ||
               0,
             RepairModeCode: String(item?.RepairModeCode || ""),
-            RepairModeCodedesc: String(item?.repairModeCodeName || ""),
+            RepairModeCodedesc: String(item?.RepairModeCodedesc || ""),
             LocationCode: String(item?.LocationCode || ""),
             CompCode: String(item?.CompCode || ""),
             RP1: String(item?.RP1 || ""),
