@@ -4,7 +4,7 @@
       <!-- Part Number -->
       <div class="space-y-2">
         <label class="block text-sm font-medium text-gray-700">
-          Part Number {{ partIndex + 1 }}
+          Part Number {{ partIndex + 1 }}<span class="text-red-500">*</span>
         </label>
         <app-searchable-dropdown
           [items]="PartCodeList"
@@ -17,7 +17,9 @@
         >
         </app-searchable-dropdown>
         <div
-          *ngIf="partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched"
+          *ngIf="
+            partForm.get('partNo')?.invalid && partForm.get('partNo')?.touched
+          "
           class="text-red-500 text-sm"
         >
           Part Number is required
@@ -28,7 +30,9 @@
       <div class="flex gap-2">
         <!-- Material Qty -->
         <div class="w-[40%]">
-          <label class="block text-400">Material Qty</label>
+          <label class="block text-400"
+            >Material Qty <span class="text-red-500">*</span></label
+          >
           <input
             type="number"
             class="textbox-150 w-full"
@@ -72,7 +76,7 @@
       <!-- Part Number UOM -->
       <div class="space-y-2">
         <label class="block text-sm font-medium text-gray-700">
-          Part Number {{ partIndex + 1 }} UOM
+          Part Number {{ partIndex + 1 }} UOM<span class="text-red-500">*</span>
         </label>
         <app-searchable-dropdown
           [items]="PartNumberUOMList"
@@ -84,7 +88,10 @@
         >
         </app-searchable-dropdown>
         <div
-          *ngIf="partForm.get('PartUOMID')?.invalid && partForm.get('PartUOMID')?.touched"
+          *ngIf="
+            partForm.get('PartUOMID')?.invalid &&
+            partForm.get('PartUOMID')?.touched
+          "
           class="text-red-500 text-sm"
         >
           UOM is required
@@ -100,20 +107,24 @@
           class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
           title="Save Part Data"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 4v16m8-8H4"
+            ></path>
           </svg>
         </button>
       </div>
     </div>
-
   </form>
- 
+
   <!-- Close Button -->
-  <button
-    type="button"
-    (click)="removePart()"
-    title="Remove Part"
-  >
-  </button>
+  <button type="button" (click)="removePart()" title="Remove Part"></button>
 </div>
