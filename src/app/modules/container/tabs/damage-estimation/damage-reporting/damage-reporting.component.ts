@@ -482,6 +482,11 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   /// All Dropdown Data /////
   /// Location Code /////
   fillLocationCodeDependent(selectedItem: any) {
+    Object.keys(this.damageForm.controls).forEach((key) => {
+      if (key !== "LocationCode") {
+        this.damageForm.get(key)?.reset();
+      }
+    });
     if (!selectedItem) {
       this.ComponentCodeList = [];
       this.RepairModeCodeDataList = [];
@@ -819,7 +824,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
             RP2: String(item?.RP2 || ""),
             Qty: Number(mainFormData?.Qty) || 0,
             Max: String(this.damageReportingMax || "0"),
-            Responsible: String(this.formSelectionData?.responsibleCode || item?.Responsible),
+            Responsible: String(
+              this.formSelectionData?.responsibleCode || item?.Responsible
+            ),
             Comments: String(mainFormData?.Comments || ""),
             MaterialRate: Number(item?.MaterialRate) || 0,
             LabourHrs: Number(item?.LabourHrs) || 0,
@@ -829,7 +836,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
             TotalValue: Number(item?.TotalValue) || 0,
             LabourCharges: Number(item?.LabourCharges) || 0,
             EstimateDoneBy: String(
-              this.formSelectionData?.estimateDoneById || ''
+              this.formSelectionData?.estimateDoneById || ""
             ),
             Length: Number(item?.Length) || 0,
             Width: Number(item?.Width) || 0,

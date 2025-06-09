@@ -4,8 +4,16 @@
       <div class="border-b border-gray-300 mb-4">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
           <div>
-            <label class="text-400 block">Vendor <span class="text-text-red">*</span></label>
-            <input type="text" [(ngModel)]="vendorForm.Vendor" name="vendor" class="textbox-180" required />
+            <label class="text-400 block"
+              >Vendor <span class="text-text-red">*</span></label
+            >
+            <input
+              type="text"
+              [(ngModel)]="vendorForm.Vendor"
+              name="vendor"
+              class="textbox-180"
+              required
+            />
           </div>
           <div>
             <label class="text-400 block">Manufacturer Name</label>
@@ -26,12 +34,14 @@
             />
           </div>
           <div>
-            <label class="text-400 block">Opening Quantity <span class="text-text-red">*</span></label>
+            <label class="text-400 block"
+              >Opening Quantity <span class="text-text-red">*</span></label
+            >
             <input
               type="number"
               [(ngModel)]="vendorForm.OpeningQuantity"
               name="openingQuantity"
-              min=0
+              min="0"
               class="textbox-180"
               required
             />
@@ -43,17 +53,19 @@
             <input
               type="number"
               [(ngModel)]="vendorForm.StockInQuantity"
-              min=0
+              min="0"
               name="stockInQuantity"
               class="textbox-180"
             />
           </div>
           <div>
-            <label class="text-400 block">Buying Price <span class="text-text-red">*</span></label>
-            <input 
-              type="number" 
-              [(ngModel)]="vendorForm.Price" 
-              min =0 
+            <label class="text-400 block"
+              >Buying Price <span class="text-text-red">*</span></label
+            >
+            <input
+              type="number"
+              [(ngModel)]="vendorForm.Price"
+              min="0"
               name="price"
               class="textbox-180"
               required
@@ -62,16 +74,21 @@
 
           <!-- Currency -->
           <div>
-            <label class="text-400 block">Currency <span class="text-text-red">*</span></label>
-            <select 
-              [(ngModel)]="vendorForm.CurrencyID" 
+            <label class="text-400 block"
+              >Currency <span class="text-text-red">*</span></label
+            >
+            <select
+              [(ngModel)]="vendorForm.CurrencyID"
               name="currencyId"
               class="textbox-180 text-400"
               (change)="onCurrencyChange($event)"
               required
             >
               <option [value]="0" disabled>Select Currency</option>
-              <option *ngFor="let currency of currencyList" [value]="currency.ID">
+              <option
+                *ngFor="let currency of currencyList"
+                [value]="currency.ID"
+              >
                 {{ currency.Name }}
               </option>
             </select>
@@ -80,10 +97,18 @@
           <!-- Add Vendor Button -->
           <div>
             <div class="flex gap-4 flex-wrap">
-              <button type="button" class="btn-cancel textbox-150" (click)="newInventory()">
-                {{ isEditVendor ? 'Update' : 'Add' }} Vendor
+              <button
+                type="button"
+                class="btn-cancel textbox-150"
+                (click)="newInventory()"
+              >
+                {{ isEditVendor ? "Update" : "Add" }} Vendor
               </button>
-              <button type="button" class="btn-cancel textbox-150 mb-4" (click)="resetForm()">
+              <button
+                type="button"
+                class="btn-cancel textbox-150 mb-4"
+                (click)="resetForm()"
+              >
                 Reset
               </button>
             </div>

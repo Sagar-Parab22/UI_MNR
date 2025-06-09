@@ -95,7 +95,7 @@ export class AddPartComponent
       partNo: ["", Validators.required],
       Qty: [0, [Validators.required, Validators.min(0)]],
       MaxQty: [0, [Validators.required, Validators.min(0)]],
-      PartUOMID: [0, Validators.required],
+      PartUOMID: ["", Validators.required],
       comments: [""],
     });
   }
@@ -284,11 +284,6 @@ export class AddPartComponent
 
   // Manual save when clicking the + button
   allDataGet() {
-    if (this.partForm.valid) {
-      this.partForm.markAllAsTouched();
-      return;
-    }
-
     if (this.partForm.valid) {
       const formValues = this.partForm.getRawValue();
       const partData = {
