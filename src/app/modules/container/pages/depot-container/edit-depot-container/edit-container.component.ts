@@ -11,7 +11,11 @@ import { CommonModule } from "@angular/common";
 import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
-import { EstimateType } from "../../external-container/add-container/add-container.types";
+import {
+  ConditionCode,
+  EstimateType,
+  QualityCode,
+} from "../../external-container/add-container/add-container.types";
 import { EstimateTransactionDto } from "../../../models/estimation-creation/estimation_creation.interface";
 import {
   debounceTime,
@@ -52,6 +56,8 @@ export class EditContainerComponent implements OnInit {
   ManufactureName: any;
   damageService = inject(DamageReportingService);
   private destroy$ = new Subject<void>();
+  qualityCodeList: QualityCode[] = [];
+  conditionCodeList: ConditionCode[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -67,6 +73,8 @@ export class EditContainerComponent implements OnInit {
     this.getContainerList();
     this.getGrade();
     this.getManufactureName();
+    this.getQualityCode();
+    this.getConditionCode();
 
     this.route.queryParams.subscribe((params) => {
       this.containerId = params["id"];
@@ -91,6 +99,37 @@ export class EditContainerComponent implements OnInit {
         },
         error: () => {
           this.containerList = [];
+        },
+      });
+  }
+
+  getQualityCode(): void {
+    this.containerService
+      .getQualityCode()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any[]) => {
+          const filteredNames = data.filter((item) =>
+            this.qualityCode.includes(item.Name)
+          );
+          this.qualityCodeList = filteredNames;
+        },
+        error: (error) => {
+          // this.logger?.error(error);
+        },
+      });
+  }
+
+  getConditionCode(): void {
+    this.containerService
+      .getConditionCode()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          this.conditionCodeList = data;
+        },
+        error: (error) => {
+          // this.logger?.error(error);
         },
       });
   }

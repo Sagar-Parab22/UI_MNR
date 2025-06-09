@@ -154,10 +154,10 @@
       <label class="block text-400"
         >Quality Code<span class="text-red-500">*</span></label
       >
-      <select formControlName="QualityCode" class="textbox-180 text-400">
+      <select formControlName="QualityId" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of qualityCode" [value]="option">
-          {{ option }}
+        <option *ngFor="let option of qualityCodeList" [value]="option.ID">
+          {{ option.Name }}
         </option>
       </select>
       <div
@@ -177,10 +177,13 @@
       <label class="block text-400"
         >Condition Code<span class="text-red-500">*</span></label
       >
-      <select formControlName="DamageCode" class="textbox-180 text-400">
+      <select formControlName="DamageId" class="textbox-180 text-400">
         <option value="">Select</option>
-        <option *ngFor="let option of damageCode" [value]="option">
-          {{ option }}
+        <option
+          *ngFor="let option of conditionCodeList"
+          [value]="option.DMDamageId"
+        >
+          {{ option.DamageCode }}
         </option>
       </select>
       <div

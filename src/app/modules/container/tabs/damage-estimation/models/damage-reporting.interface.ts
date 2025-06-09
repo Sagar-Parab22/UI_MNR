@@ -56,7 +56,7 @@ export interface SharedDataType {
   MFgName: string;
   ISOSzType?: string;
   ContainerNo: string;
-  IsStandAlone: string;
+  IsStandAlone: boolean;
 }
 
 export interface RepairItem {

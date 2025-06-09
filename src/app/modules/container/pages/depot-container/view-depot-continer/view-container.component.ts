@@ -142,7 +142,7 @@ export class ViewDepotContainerComponent {
       MfgId: this.containerData?.MfgId || "",
       MFgName: this.containerData?.MFgName || "",
       ContainerNo: this.containerData?.ContainerNo || "",
-      IsStandAlone: "false",
+      IsStandAlone: false,
     };
     this.sharedService?.setData(data);
   }

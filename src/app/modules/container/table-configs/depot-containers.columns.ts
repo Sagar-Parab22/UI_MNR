@@ -8,7 +8,7 @@ export const LIST_DEPOT_CONTAINERS_COLUMNS: TableColumnSort[] = [
     isLink: true,
   },
   { field: "OperatorCodeName", label: "Operator", isSortable: true },
-  { field: "ISOSizeType", label: " ISO Size/Type", isSortable: true },
+  { field: "ISOSzType", label: " ISO Size/Type", isSortable: true },
   { field: "EstimateNo", label: "Estimation No", isSortable: true },
   { field: "EstimateStatus", label: "Estimation Status", isSortable: true },
   { field: "ConditionCode", label: "Condition ", isSortable: true },

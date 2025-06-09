@@ -203,7 +203,7 @@ export class ViewContainerComponent
       MfgId: this.containerData?.MfgId || "",
       MFgName: this.containerData?.MFgName || "",
       ContainerNo: this.containerData?.ContainerNo || "",
-      IsStandAlone: "true",
+      IsStandAlone: true,
     };
     this.sharedService?.setData(data);
   }
