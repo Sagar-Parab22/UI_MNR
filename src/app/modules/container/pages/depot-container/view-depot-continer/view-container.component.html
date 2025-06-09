@@ -58,7 +58,7 @@
     </div>
     <div>
       <div class="block text-400">Depot Condition Code</div>
-      <div class="text-700">{{ depotContainer?.DepotConditionCode }}</div>
+      <div class="text-700">{{ depotContainer?.ConditionCode }}</div>
     </div>
     <div>
       <div class="block text-400">EIR Number</div>
@@ -127,17 +127,13 @@
       <div class="text-700">{{ depotContainer?.Comments }}</div>
     </div>
   </div>
-<app-upload-image [containerData]="containerData"></app-upload-image>
+  <app-upload-image [containerData]="containerData"></app-upload-image>
 
-
-
-<app-status-message
-[message]="statusMessage"
-[type]="statusType"
-></app-status-message>
-
+  <app-status-message
+    [message]="statusMessage"
+    [type]="statusType"
+  ></app-status-message>
 </div>
-
 
 <div class="py-2"></div>
 <app-tabs></app-tabs>

@@ -20,7 +20,7 @@ import { StatusMessageComponent } from "../../../../../shared/components/status-
     NzIconModule,
     ReactiveFormsModule,
     UploadImageComponent,
-    StatusMessageComponent
+    StatusMessageComponent,
   ],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
@@ -42,7 +42,8 @@ export class ViewDepotContainerComponent {
   @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
-  
+  imageOfDamageContainer: string | null = null;
+
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
       this.depotContainerId = params["id"];
@@ -60,6 +61,73 @@ export class ViewDepotContainerComponent {
     );
   }
 
+  selectedFiles: File[] = [];
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files) {
+      this.selectedFiles = Array.from(input.files);
+    }
+  }
+
+  onUpload(): void {
+    if (this.selectedFiles.length === 0) return;
+
+    for (const file of this.selectedFiles) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = reader.result as string;
+        const base64String = (reader.result as string).split(",")[1];
+        const body = {
+          image: base64String, // key: 'image', value: base64 string
+        };
+
+        this.containerService
+          .uploadImage(base64String, this.containerData.ID)
+          .subscribe({
+            next: (response: any) => {
+              console.log("Response:", response);
+            },
+            error: (err: any) => {
+              console.error("Upload error:", err);
+            },
+          });
+      };
+      reader.readAsDataURL(file);
+    }
+    this.selectedFiles = [];
+  }
+
+  onViewDamageImages(): void {
+    // Navigate to the damage images view or open a modal
+    // Example: this.router.navigate(['/damage-images']);
+    this.getImageOfDamageContainer();
+    alert("View Damage Images clicked!");
+  }
+
+  getImageOfDamageContainer(): void {
+    this.containerService
+      .getImageOfDamageContainer(this.containerData.ID)
+      .subscribe(
+        (response: any) => {
+          console.log("API Response:", response);
+
+          const base64Data = response[0]?.BPhoto;
+
+          if (base64Data && base64Data.length > 100) {
+            this.imageOfDamageContainer =
+              "data:image/jpeg;base64," + base64Data;
+            console.log("Image URL:", this.imageOfDamageContainer);
+          } else {
+            console.warn("Invalid or empty base64 data");
+            this.imageOfDamageContainer = null;
+          }
+        },
+        (error) => {
+          console.error("Error fetching image:", error);
+        }
+      );
+  }
   sendData() {
     const data: SharedDataType = {
       OperatorID: this.containerData?.OperatorId,
