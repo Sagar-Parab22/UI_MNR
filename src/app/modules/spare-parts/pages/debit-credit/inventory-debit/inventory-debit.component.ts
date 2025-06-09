@@ -17,6 +17,7 @@ import { SparesService } from "../../../services/spares.service";
 import { LIST_DEBIT_COLUMNS } from "../../../table-configs/debit.columns";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { Observable } from "rxjs/internal/Observable";
 
 @Component({
   selector: "app-inventory-debit",
@@ -45,7 +46,7 @@ export class InventoryDebitComponent implements OnInit {
   fb: FormBuilder = inject(FormBuilder);
   originalRows: any[] = [];
   filteredRows: any[] = [];
-
+  inventoryDedit$ = new Observable<any>();
   sortColumn: string = "";
   sortDirection: "asc" | "desc" = "asc";
   columns: TableColumnSort[] = LIST_DEBIT_COLUMNS;
@@ -157,8 +158,9 @@ export class InventoryDebitComponent implements OnInit {
   }
 
   loadDebitData(): void {
+    this.inventoryDedit$ = this.sparesService.getDebitList();
     this.sparesService.getDebitList().subscribe((data: any[]) => {
-      this.rows = data;
+      this.rows = [...data];
       this.originalRows = [...data];
       this.updatePagedRows();
     });

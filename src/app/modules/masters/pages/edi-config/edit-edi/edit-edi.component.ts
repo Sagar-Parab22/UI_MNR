@@ -37,7 +37,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   comId: any;
 
   communicationVisibility = {
-    ftpPath: false,
+    ftpPath: true,
     sftpKeyPath: false,
     sftpHost: false,
     toAddress: false,
@@ -56,7 +56,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-     ;
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
 
     this.route.queryParams.subscribe((params) => {
@@ -168,9 +167,10 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     });
   }
 
-  onCommunicationTypeChange(value: any): void {
-    this.comId = value;
-    let selectedOption = String(this.comId);
+  onCommunicationTypeChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.comId = selectedValue;
+
     this.communicationVisibility = {
       ftpPath: false,
       sftpKeyPath: false,
@@ -178,7 +178,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       toAddress: false,
     };
 
-    switch (selectedOption) {
+    switch (selectedValue) {
       case "1740": // FTP
         this.communicationVisibility.ftpPath = true;
         break;
