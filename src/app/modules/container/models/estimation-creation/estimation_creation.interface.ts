@@ -34,7 +34,7 @@ export interface EstimateTransactionDto {
   ISOSizeType?: string;
   DepotSzTy?: string;
   OperatorCodeName?: string;
-  IsStandAlone?: number;
+  IsStandAlone?: string | boolean;
 }
 
 export interface EstimateTransactionResponse {

@@ -166,7 +166,7 @@ export class EditContainerComponent implements OnInit {
   initForm(): void {
     this.editForm = this.fb.group({
       ContainerNo: ["", Validators.required],
-      ISOSizeType: [""],
+      OPSSizeType: [""],
       DepotSzTy: [""],
       PhysicalInFlw: [""],
       CSCPlateNo: [""],
@@ -287,7 +287,7 @@ export class EditContainerComponent implements OnInit {
 
           this.editForm.patchValue({
             ContainerNo: containerData.ContainerNo,
-            ISOSizeType: containerData.ISOSizeType,
+            OPSSizeType: containerData.ISOSizeType,
             DepotSzTy: containerData.DepotSzTy,
             PhysicalInFlw: this.formatToDateTimeLocal(
               containerData.PhysicalInFlw
@@ -321,7 +321,7 @@ export class EditContainerComponent implements OnInit {
 
       const dto: EstimateTransactionDto = {
         ContainerNo: formValue.ContainerNo,
-        ISOSizeType: formValue.ISOSizeType,
+        OPSSizeType: formValue.OPSSizeType,
         DepotSzTy: formValue.DepotSzTy,
         PhysicalInFlw: this.formatToDateTimeLocal(formValue.PhysicalInFlw),
         OperatorCodeName: formValue.OperatorCodeName,
@@ -339,7 +339,7 @@ export class EditContainerComponent implements OnInit {
         DriverLSCNo: formValue.DriverLSCNo,
         GeoId: 4,
         CrtBy: "4",
-        IsStandAlone: 0,
+        IsStandAlone: "false",
         // Add any other required fields from form
       };
 

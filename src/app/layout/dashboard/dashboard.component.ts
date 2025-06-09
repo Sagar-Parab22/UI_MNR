@@ -59,7 +59,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
     const params = new HttpParams().set("Key", this.UniqueKey);
     this.http
-      .get<UserDetailsResponse>(`${environment.userDetailApi}/GetUserDetails`, {
+      .get<UserDetailsResponse>(`${environment.userDetailApi}GetUserDetails`, {
         params,
       })
       .pipe(takeUntil(this.destroy$))
