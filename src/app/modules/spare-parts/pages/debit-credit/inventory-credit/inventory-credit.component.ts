@@ -20,6 +20,7 @@ import { Credit } from "../../../models/credit/credit.interface";
 import { SparesService } from "../../../services/spares.service";
 import { LIST_CREDIT_COLUMNS } from "../../../table-configs/credit.coulmns";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-inventory-credit",
@@ -32,6 +33,7 @@ import { SharedDataService2 } from "../../../../../shared/service/shared-data2.s
     PaginationComponent,
     SortableTableComponent,
     ReactiveFormsModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./inventory-credit.component.html",
   styleUrl: "./inventory-credit.component.css",
@@ -55,6 +57,8 @@ export class InventoryCreditComponent implements OnInit {
   sortColumn: string = "";
   sortDirection: "asc" | "desc" = "asc";
   filteredRows: any[] = [];
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   columns: TableColumnSort[] = LIST_CREDIT_COLUMNS;
   // MastersService = inject(MastersService)
@@ -66,7 +70,7 @@ export class InventoryCreditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.refresh$.subscribe(() => {
+    this.sharedService2.refresh$.subscribe(() => {
       this.loadCreditData();
     });
 
@@ -74,12 +78,20 @@ export class InventoryCreditComponent implements OnInit {
       search: [""],
     });
 
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
 
       if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 2000);
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
       }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
     });
 
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
@@ -185,21 +197,22 @@ export class InventoryCreditComponent implements OnInit {
     };
 
     this.sparesService.updateCredit(creditBody).subscribe({
-      next: () => {
-        // Apply CREDIT addition without clearing the input fields
-        updatedRow.ClosingQuantity += creditBody.Quantity;
-        updatedRow.AvailableQuantity += creditBody.Quantity;
+      next: (response: any) => {
+        const message =
+          response.description || "Inventory Credited Successfully.";
+        const type = response.type === "ERROR" ? "error" : "success";
 
-        this.editingIndex = null;
-        this.sharedService.setSuccessMessage(
-          "Inventory Credited successfully."
-        );
+        if (type === "success") {
+          updatedRow.ClosingQuantity += creditBody.Quantity;
+          updatedRow.AvailableQuantity += creditBody.Quantity;
+          this.editingIndex = null;
+        }
+
+        this.sharedService2.setStatusMessage(message, type);
       },
-      error: (err) => {
-        this.sharedService2.setStatusMessage(
-          "Update failed." + err?.error?.description.toString(),
-          "error"
-        );
+      error: (error) => {
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
       },
     });
   }
@@ -228,6 +241,7 @@ export class InventoryCreditComponent implements OnInit {
     );
 
     const filteredData = (this.filteredRows || []).map((row: any) => {
+      debugger;
       const filteredRow: any = {};
       visibleColumnKeys.forEach((key) => {
         filteredRow[columnLabels[key]] = row[key];

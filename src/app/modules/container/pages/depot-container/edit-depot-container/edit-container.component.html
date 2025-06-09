@@ -61,7 +61,7 @@
       <label class="block text-400">
         Container Number <span class="text-red-500">*</span>
       </label>
-    
+
       <!-- Input Field with (input) event -->
       <input
         type="text"
@@ -69,9 +69,9 @@
         class="textbox-180 text-400"
         (input)="onContainerSearch($any($event.target).value)"
       />
-    
-      <!-- Suggestion List -->
-      <ul *ngIf="containerList.length > 0" class="text-400 ">
+
+      <!-- Suggestion List: show only if containerList has items AND input is not empty -->
+      <ul *ngIf="containerList.length > 0 && containerNoValue" class="text-400">
         <li
           *ngFor="let container of containerList"
           (click)="fillContainerNo(container)"
@@ -81,9 +81,6 @@
         </li>
       </ul>
     </div>
-    
-
-
 
     <div>
       <label class="block text-400"
@@ -112,12 +109,11 @@
       </div>
     </div>
 
-    <div *ngIf="estimateType=='U' || estimateType=='B'">
-      <label class="block text-400">Manufacturer <span class="text-red-500">*</span></label>
-      <select
-        formControlName="MfgName"
-        class="textbox-180 text-400"
+    <div *ngIf="estimateType == 'U' || estimateType == 'B'">
+      <label class="block text-400"
+        >Manufacturer <span class="text-red-500">*</span></label
       >
+      <select formControlName="MfgName" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of ManufactureName" [value]="option.Id">
           {{ option.Name }}

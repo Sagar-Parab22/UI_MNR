@@ -13,9 +13,14 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { EstimateType } from "../../external-container/add-container/add-container.types";
 import { EstimateTransactionDto } from "../../../models/estimation-creation/estimation_creation.interface";
-import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from "rxjs/operators";
+import {
+  debounceTime,
+  distinctUntilChanged,
+  switchMap,
+  takeUntil,
+} from "rxjs/operators";
 import { DamageReportingService } from "../../../tabs/damage-estimation/damage-reporting/service/damage-reporting.service";
-import { Subject } from "rxjs";
+import { of, Subject } from "rxjs";
 
 @Component({
   selector: "app-edit-container",
@@ -31,6 +36,7 @@ export class EditContainerComponent implements OnInit {
   containerList: any[] = [];
   selectedQualityCode: string = "";
   depotContainerList: any[] = [];
+  containerNoValue: string = "";
   yearOfManufactureList: any[] = [];
   grade: any[] = [];
   container: any;
@@ -46,7 +52,6 @@ export class EditContainerComponent implements OnInit {
   ManufactureName: any;
   damageService = inject(DamageReportingService);
   private destroy$ = new Subject<void>();
-
 
   constructor(
     private fb: FormBuilder,
@@ -67,30 +72,39 @@ export class EditContainerComponent implements OnInit {
       this.containerId = params["id"];
     });
 
-    this.editForm.get('ContainerNo')?.valueChanges
-    .pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      switchMap((text: string) => this.containerService.searchContainers(text)) // Adjust to your service
-    )
-    .subscribe({
-      next: (containers: any[]) => {
-        this.containerList = containers || [];
-      },
-      error: (err) => {
-        console.error('Error fetching containers:', err);
-        this.containerList = [];
-      },
-    });
+    this.editForm
+      .get("ContainerNo")
+      ?.valueChanges.pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((text: string) => {
+          if (text.trim().length < 2) {
+            this.containerList = [];
+            return of([]);
+          }
+          return this.containerService.searchContainers(text);
+        })
+      )
+      .subscribe({
+        next: (containers) => {
+          this.containerList = containers || [];
+        },
+        error: () => {
+          this.containerList = [];
+        },
+      });
   }
 
   onContainerSearch(query: string): void {
-    if (query?.trim()?.length < 2) {
+    this.containerNoValue = query.trim();
+
+    // Show suggestions only if input length >= 2
+    if (this.containerNoValue.length < 2) {
       this.containerList = [];
       return;
     }
-  
-    this.containerService.searchContainers(query).subscribe({
+
+    this.containerService.searchContainers(this.containerNoValue).subscribe({
       next: (data) => (this.containerList = data),
       error: () => (this.containerList = []),
     });
@@ -135,7 +149,6 @@ export class EditContainerComponent implements OnInit {
       IsStandAlone: [""],
       Grade: [""],
       MfgName: [""],
-
     });
   }
 
@@ -162,7 +175,6 @@ export class EditContainerComponent implements OnInit {
   }
 
   onEstimateTypeChange(event: Event): void {
-     ;
     const selectedEstimateType = (event.target as HTMLSelectElement).value;
 
     const estimateCode = this.estimateTypeOptions.find(
@@ -170,7 +182,6 @@ export class EditContainerComponent implements OnInit {
     )?.Code;
     this.estimateType = estimateCode;
     const MfgName = this.editForm.get("MfgName");
-     ;
     if (this.estimateType == "B" || this.estimateType == "U") {
       if (MfgName) {
         MfgName.setValidators(Validators.required);
@@ -225,21 +236,23 @@ export class EditContainerComponent implements OnInit {
 
   fillContainerNo(container: any): void {
     if (!container?.ContainerNo) return;
-  
+
     this.containerList = []; // Hide suggestions
-  
+
     this.containerService
       .getContainerDetailsByNumber(container.ContainerNo)
       .subscribe({
         next: (data: any[]) => {
           const containerData = data?.[0];
           if (!containerData) return;
-  
+
           this.editForm.patchValue({
             ContainerNo: containerData.ContainerNo,
             ISOSizeType: containerData.ISOSizeType,
             DepotSzTy: containerData.DepotSzTy,
-            PhysicalInFlw: this.formatToDateTimeLocal(containerData.PhysicalInFlw),
+            PhysicalInFlw: this.formatToDateTimeLocal(
+              containerData.PhysicalInFlw
+            ),
             CSCPlateNo: containerData.CSCPlateNo,
             QualityId: containerData.QualityId?.toString(),
             QualityCode: containerData.QualityCode,
@@ -262,7 +275,6 @@ export class EditContainerComponent implements OnInit {
         },
       });
   }
-  
 
   onSubmit(): void {
     if (this.editForm.valid) {

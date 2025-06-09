@@ -14,7 +14,6 @@
         class="textbox-150 text-400 mb-0"
         formControlName="search"
       />
-
     </div>
   </form>
 
@@ -35,12 +34,10 @@
 <div
   class="flex items-center justify-between border-y border-border-grey py-2 mb-2"
 >
-
   <app-records-per-page
     [totalRecords]="rows.length"
     (pageSizeChange)="onPageSizeChanged($event)"
   ></app-records-per-page>
-
 </div>
 
 <div *ngIf="successMessage" class="add">
@@ -52,6 +49,11 @@
     ✖
   </button>
 </div>
+
+<app-status-message
+  [message]="statusMessage"
+  [type]="statusType"
+></app-status-message>
 
 <!-- Responsive Table -->
 <div class="overflow-x-auto">

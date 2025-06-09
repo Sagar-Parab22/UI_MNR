@@ -16,6 +16,7 @@ import { TableColumnSort } from "../../../models/table-col-sort";
 import { SparesService } from "../../../services/spares.service";
 import { LIST_DEBIT_COLUMNS } from "../../../table-configs/debit.columns";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-inventory-debit",
@@ -27,6 +28,7 @@ import { SharedDataService2 } from "../../../../../shared/service/shared-data2.s
     RecordsPerPageComponent,
     PaginationComponent,
     ReactiveFormsModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./inventory-debit.component.html",
   styleUrl: "./inventory-debit.component.css",
@@ -48,6 +50,8 @@ export class InventoryDebitComponent implements OnInit {
   sortDirection: "asc" | "desc" = "asc";
   columns: TableColumnSort[] = LIST_DEBIT_COLUMNS;
   sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   SparesService = inject(SparesService);
   constructor(
@@ -57,7 +61,7 @@ export class InventoryDebitComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.sharedService.refresh$.subscribe(() => {
+    this.sharedService2.refresh$.subscribe(() => {
       this.loadDebitData();
     });
 
@@ -65,12 +69,20 @@ export class InventoryDebitComponent implements OnInit {
       search: [""],
     });
 
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
 
       if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
       }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
     });
 
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
@@ -182,21 +194,23 @@ export class InventoryDebitComponent implements OnInit {
     };
 
     this.sparesService.updateDedit(debitBody).subscribe({
-      next: () => {
-        updatedRow.ClosingQuantity += debitBody.Quantity;
-        updatedRow.AvailableQuantity += debitBody.Quantity;
+      next: (response: any) => {
+        const message =
+          response.description || "Inventory Debited Successfully.";
+        const type = response.type === "ERROR" ? "error" : "success";
 
-        this.editingIndex = null;
-        this.sharedService2.setStatusMessage(
-          "Inventory Debited successfully.",
-          "success"
-        );
+        if (type === "success") {
+          updatedRow.ClosingQuantity += debitBody.Quantity;
+          updatedRow.AvailableQuantity += debitBody.Quantity;
+          this.editingIndex = null;
+        }
+
+        this.sharedService2.setStatusMessage(message, type);
       },
-      error: (err) =>
-        this.sharedService2.setStatusMessage(
-          "Update failed." + err?.error?.description.toString(),
-          "error"
-        ),
+      error: (error) => {
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
+      },
     });
 
     this.sparesService.getDebitList();
@@ -215,7 +229,7 @@ export class InventoryDebitComponent implements OnInit {
       },
       {}
     );
-
+    debugger;
     const filteredData = (this.filteredRows || []).map((row: any) => {
       const filteredRow: any = {};
       visibleColumnKeys.forEach((key) => {
