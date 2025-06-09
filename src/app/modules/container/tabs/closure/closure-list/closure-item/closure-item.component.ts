@@ -110,33 +110,44 @@ export class ClosureItemComponent
   }
 
   fillAllJobOrders(): void {
-     ;
     const estimateID = this.EstimateID;
     const siteID = 4;
     this.clouserService
-      .getPendingWorkOrderDetails(estimateID, siteID)
+      .getCompleteJobOrderList(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.jobOrderData = data[this.index];
             this.getPendingJobOrderCompletionList(
-              this.jobOrderData.EstimateID,
+              this.EstimateID,
               4 // TODO
             );
-            this.EstimateID = this.jobOrderData.EstimateID;
-            this.EstimateDetailID = this.jobOrderData.EstimateDetailID;
+            this.EstimateID = this.EstimateID;
+            this.EstimateDetailID = this.jobOrderData.ID;
             this.ClosureForm.patchValue({
               startTime: this.convertToDateTimeLocal(
-                this.jobOrderData.EstimateCreatedDate
+                this.jobOrderData.AssignedOn || ""
+
               ),
               endTime: this.getCurrentDateTimeLocal(),
             });
 
             this.minDateTime = this.convertToDateTimeLocal(
-              this.jobOrderData.EstimateCreatedDate
+              this.jobOrderData.AssignedOn || ""
             );
             this.maxDateTime = this.getCurrentDateTimeLocal();
+
+            this.getReassignJobOrderList(
+              4,
+              this.jobOrderData.StaffId,
+              this.jobOrderData.ID,
+              this.jobOrderData.JONumber
+            );
+            this.getTimeSheet(
+              this.jobOrderData.StaffId,
+              this.jobOrderData.JONumber
+            );
           }
         },
         error: (error) => {
@@ -398,29 +409,15 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-          // Navigate to container list with success state
-          this.route.navigate(['/container'], {
-            queryParams: {
-              status: 'success',
-              message: 'Job order completed successfully',
-              refresh: true
-            }
-          });
+          const message = response.description || "Job order completed successfully.";
+          const type = response.type === "ERROR" ? "error" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.route.navigate(['/container']);
         },
         error: (error) => {
-          this.logger?.error(
-            "Error occurred",
-            error,
-            this.constructor.name,
-            "completeJobOrder"
-          );
-          // Navigate with error state
-          this.route.navigate(['/container'], {
-            queryParams: {
-              status: 'error',
-              message: 'Failed to complete job order'
-            }
-          });
+          const message = error?.error?.description || "Failed to complete job order.";
+          this.sharedService2.setStatusMessage(message, "error");
+          this.route.navigate(['/container']);
         }
       });
   }

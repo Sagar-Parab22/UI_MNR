@@ -819,7 +819,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
             RP2: String(item?.RP2 || ""),
             Qty: Number(mainFormData?.Qty) || 0,
             Max: String(this.damageReportingMax || "0"),
-            Responsible: String(this.formSelectionData?.responsibleCode || ""),
+            Responsible: String(this.formSelectionData?.responsibleCode || item?.Responsible),
             Comments: String(mainFormData?.Comments || ""),
             MaterialRate: Number(item?.MaterialRate) || 0,
             LabourHrs: Number(item?.LabourHrs) || 0,
@@ -829,7 +829,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
             TotalValue: Number(item?.TotalValue) || 0,
             LabourCharges: Number(item?.LabourCharges) || 0,
             EstimateDoneBy: String(
-              this.formSelectionData?.estimateDoneById || ""
+              this.formSelectionData?.estimateDoneById || ''
             ),
             Length: Number(item?.Length) || 0,
             Width: Number(item?.Width) || 0,

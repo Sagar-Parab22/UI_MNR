@@ -125,7 +125,13 @@ export class WorkOrderComponent
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.workOrder = data[0];
-            this.workOrder && this.WorkOrderForm.patchValue(this.workOrder);
+            this.WorkOrderForm.patchValue({
+              ApprovedTime: this.workOrder.ApprovedTime,
+              EstimateSendBy: this.workOrder.EstimateSendBy,
+              EstimateStatus: this.workOrder.EstimateStatus,
+              EstimateCompletedOn: this.workOrder.EstimateCompletedOn,
+              EstimateID: this.workOrder.EstimateID,
+            });
             this.getRepairSetItemDetail();
           }
         },

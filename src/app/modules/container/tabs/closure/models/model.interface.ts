@@ -1,4 +1,7 @@
 export interface EstimateDetails {
+  ID: number;
+  StaffId: number;
+  JONumber: string;
   ACEPNo: string;
   ApprovedBy: string;
   ApprovedTime: string;
@@ -15,6 +18,7 @@ export interface EstimateDetails {
   EIRNo: string;
   EstimateCompletedOn: string;
   EstimateCreatedDate: string;
+  AssignedOn?: string;
   EstimateID: number;
   EstimateSendBy: string;
   EstimateStatus: string;
