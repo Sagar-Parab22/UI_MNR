@@ -135,7 +135,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     private router: Router,
     private route: ActivatedRoute,
     public sharedDataService: SharedDataService,
-    public sharedService2: SharedDataService2
+    public sharedService2: SharedDataService2,
   ) {
     this.initForm();
   }
@@ -192,6 +192,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     });
     this.loadInitialData();
     this.indexDbService.getData("T_Container", "MNRKey").then((data: any) => {
+      console.log(data);
       this.containerData = data;
 
       this.getEstimateDoneBy(data.EstimateDoneBy);
@@ -201,6 +202,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.getByContainer();
 
     this.sharedService.getPartData().subscribe((data) => {
+      console.log("Received in Component B:", data);
       this.partsData = data;
     });
   }
@@ -215,6 +217,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   addPartComponent() {
+    if (this.damageForm.invalid) {
+      this.damageForm.markAllAsTouched(); // optional: show validation errors
+      return;
+    }
     const newIndex = this.parts.length;
     this.parts.push({
       PartUOMID: "",
@@ -436,6 +442,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         ...this.parts[index],
         ...data,
       };
+      console.log("Updated parts array:", this.parts);
     }
   }
 
@@ -485,6 +492,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
         this.damageForm.get(key)?.reset();
       }
     });
+
     if (!selectedItem) {
       this.ComponentCodeList = [];
       this.RepairModeCodeDataList = [];
@@ -563,6 +571,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.damageReportingService
       .getEstimateDoneBy()
       .subscribe((response: any) => {
+        console.log("Response:", response);
         this.estimateDoneBy = response;
       });
   }
@@ -573,6 +582,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       .subscribe((response: any) => {
         this.estimateDoneBy = response;
         this.damageForm.patchValue({ EstimateDoneBy: Number(id) });
+
+        console.log(this.damageForm);
       });
   }
 
@@ -599,6 +610,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any[]) => {
+          console.log("RepairSetItemDetails:", data);
           this.RepairSetItemDetailsData = data;
           this.sharedService.setRepairSetItemDetailsData(
             this.RepairSetItemDetailsData
@@ -636,6 +648,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       .GetComponentCode(SiteID, LocationCode, ComponentCode)
       .pipe(takeUntil(this.destroy$))
       .subscribe((response: any) => {
+        //console.log("Response:", response);
         this.ComponentCodeList = response;
       });
   }
@@ -720,6 +733,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       Width: 0,
       Length: 0,
     });
+
+if(this.parts.length> 0){
+  this.parts = [];
+}    
   }
 
   private markFormGroupTouched(formGroup: FormGroup) {
