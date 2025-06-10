@@ -94,9 +94,27 @@ export class AddPartComponent
     this.partForm = this.fb.group({
       partNo: ["", Validators.required],
       Qty: [0, [Validators.required, Validators.min(0)]],
-      MaxQty: [0, [Validators.required, Validators.min(0)]],
+      MaxQty: [0],
       PartUOMID: ["", Validators.required],
       comments: [""],
+    });
+
+    this.partForm.get("Qty")?.setValidators([
+      Validators.required,
+      Validators.min(0),
+      (control) => {
+        const max = this.partForm.get("MaxQty")?.value || 0;
+        const qty = control.value || 0;
+        return qty > max ? { maxExceeded: true } : null;
+      },
+    ]);
+
+    // Subscribe to Qty changes to validate against Max
+    this.partForm.get("Qty")?.valueChanges.subscribe((qty) => {
+      const max = this.partForm.get("MaxQty")?.value || 0;
+      if (qty > max) {
+        this.partForm.get("Qty")?.setValue(max);
+      }
     });
   }
 
