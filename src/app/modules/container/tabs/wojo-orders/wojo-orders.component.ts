@@ -55,7 +55,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   private sharedService2 = inject(SharedDataService2);
   confirmationMessage = '';
   pendingConfirmation = false;
-  confirmationAction: 'deleteJobOrder' | 'deleteWorkOrder' | null = null;
+  confirmationAction: 'deleteJobOrder' | 'deleteWorkOrder' | 'printAfterUpdate' | null = null;
   private destroy$ = new Subject<void>();
   estimateId: number;
   foremanData: any[] = [];
@@ -63,6 +63,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   StaffIdValue: any;
 statusMessage:any;
 statusType:any;
+confirmationCallback: ((confirmed: boolean) => void) | null = null;
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
   }
@@ -239,7 +240,16 @@ statusType:any;
     };
     this.workjoborderService.updatejoborder(data).subscribe({
       next: (res) => {
-        this.submitted.emit();
+        this.confirmationMessage = "Do you want to print the Work Order?";
+        this.confirmationAction = 'printAfterUpdate';
+        this.pendingConfirmation = true;
+        // this.submitted.emit();
+
+        this.confirmationCallback=(confirmed :boolean)=>{
+          if(!confirmed){
+            this.submitted.emit();
+          }
+        }
       },
       error: (error) => {
         this.logger?.error(
@@ -267,13 +277,27 @@ statusType:any;
       this.deleteJobOrder();
     } else if (this.confirmationAction === 'deleteWorkOrder') {
       this.deleteWorkOrder();
+    }else if (this.confirmationAction === 'printAfterUpdate') {
+      this.printEstimate();
+      this.submitted.emit();
     }
   
     this.confirmationAction = null;
+
+    if (this.confirmationCallback) {
+      this.confirmationCallback(true); 
+      this.confirmationCallback = null;
+    }
   }
   
   cancelAction() {
     this.pendingConfirmation = false;
+
+    if (this.confirmationCallback) {
+      this.confirmationCallback(false); // false means user declined
+      this.confirmationCallback = null;
+    }
+    
     this.confirmationAction = null;
   }
   
