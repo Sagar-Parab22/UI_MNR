@@ -89,7 +89,6 @@ export class AddCountryComponent implements OnInit {
   //   this.isSubmitting = true;
   //   // Simulate an API call or logic here
   //   setTimeout(() => {
-  //     console.log('Form Data:', this.countryForm.value);
   //     this.isSubmitting = false;
   //   }, 1000);
   // }
@@ -99,7 +98,6 @@ export class AddCountryComponent implements OnInit {
       this.isSubmitting = true; // ✅ Add this line
       this.masterService.addCountry(this.countryForm.value).subscribe({
         next: (response) => {
-          console.log("Country added successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.countryForm.reset();
@@ -113,7 +111,6 @@ export class AddCountryComponent implements OnInit {
         },
       });
     } else {
-      console.log("Form is invalid");
     }
   }
 

@@ -81,7 +81,6 @@ export class ModeCodeSetListComponent {
   }
 
   editRow(row: any): void {
-    console.log("Editing row:", row);
     this.router.navigate(["masters/repair-material/mode-code-sets/view"], {
       queryParams: { id: row.ID },
     });
@@ -124,7 +123,6 @@ export class ModeCodeSetListComponent {
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
-      console.log("Form changes:", values);
     });
   }
 

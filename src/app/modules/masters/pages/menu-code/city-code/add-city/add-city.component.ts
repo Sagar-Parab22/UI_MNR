@@ -49,14 +49,9 @@ export class AddCityComponent {
     if (this.cityForm.invalid) {
       return;
     }
-
     this.isSubmitting = true;
-
-    console.log('Form Data:', this.cityForm.value);
-
     this.masterService.addCity(this.cityForm.value).subscribe({
       next: (response) => {
-        console.log('Component added successfully:', response);
         this.sharedService.triggerRefresh();
         this.isSubmitting = false;
         this.cityForm.reset();

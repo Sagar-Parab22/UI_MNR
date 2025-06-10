@@ -27,7 +27,6 @@ export class ViewComponentComponent implements OnInit {
     this.master.viewComponentById(this.componentId).subscribe(
       (data: any) => {
         this.componentData = data[0];
-        console.log(this.componentData);
       },
       (error: any) => {
         console.error("Error fetching component data:", error);

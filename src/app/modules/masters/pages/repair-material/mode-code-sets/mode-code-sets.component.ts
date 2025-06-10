@@ -65,7 +65,6 @@ export class ModeCodeSetsComponent {
           (data: any) => {
             this.codeSetData = data[0];
             this.repairForm.patchValue(data[0]);
-            console.log(this.codeSetData);
           },
           (error) => {
             console.error("Error fetching component data:", error);
@@ -86,12 +85,10 @@ export class ModeCodeSetsComponent {
       return;
     }
     this.isSubmitting = true;
-    console.log("Form Data:", this.repairForm.value);
 
     if (this.operationType == "Add") {
       this.masterService.addModeCodeSet(this.repairForm.value).subscribe({
         next: (response) => {
-          console.log("Mode Code Set added successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.repairForm.reset();
@@ -110,7 +107,6 @@ export class ModeCodeSetsComponent {
     } else {
       this.masterService.updateModeCodeSet(this.repairForm.value).subscribe({
         next: (response) => {
-          console.log("Mode Code Set updated successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.repairForm.reset();

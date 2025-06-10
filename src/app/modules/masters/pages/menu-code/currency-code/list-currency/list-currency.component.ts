@@ -110,11 +110,9 @@ export class ListCurrencyComponent {
   }
 
   // deleteRow(row: any): void {
-  //   console.log('Deleting row:', row);
   //   this.masterService.deleteCurrency(row.ID)
   //     .subscribe({
   //       next: (res) => {
-  //         console.log('Delete successful:', res);
   //         this.getCurrency();
   //       },
   //       error: (err) => {

@@ -30,12 +30,10 @@
 //     );
 //   }
 //   onFileClick() {
-//     console.log('File Name clicked:');
 //     this.router.navigate(['spares/inventory/file-view']);
 //   }
 
 //   onPO() {
-//     console.log('PO Number clicked:');
 //     this.router.navigate(['spares/inventory/po-view']);
 //   }
 

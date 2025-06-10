@@ -129,7 +129,6 @@ export class DamageReportingService {
   ///////////// code for damage estimation ///
   // setPartData(partData: any) {
   //   this.partData.next(partData);
-  //   console.log(partData);
   // }
 
   // getPartData(): Observable<any> {

@@ -102,7 +102,6 @@ export class ModeCodeSetsViewComponent {
 
     this.masterService.updateModeCodeSet(repairset).subscribe({
       next: (response) => {
-        console.log("Mode Code Set updated successfully:", response);
         this.sharedService.triggerRefresh();
         this.isSubmitting = false;
         this.form.reset();

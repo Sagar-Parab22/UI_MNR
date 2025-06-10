@@ -108,7 +108,6 @@ export class ModeCodeListComponent {
 
   getModeCode(modeCodeSetId: number | string): void {
     if (!modeCodeSetId) {
-      console.log("Mode Code Set ID is not provided.");
       return;
     }
 

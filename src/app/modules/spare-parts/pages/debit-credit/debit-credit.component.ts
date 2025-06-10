@@ -22,6 +22,5 @@ export class DebitCreditComponent {
   activeTab = 0;
 
   constructor(private route: ActivatedRoute) {
-    // console.log(this.route.snapshot.url)
   }
 }

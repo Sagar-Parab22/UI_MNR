@@ -78,11 +78,9 @@ export class ListCountryComponent {
   }
 
   // deleteRow(row: any): void {
-  //   console.log('Deleting row:', row);
   //   this.masterService.deleteCountry(row.ID)
   //     .subscribe({
   //       next: (res) => {
-  //         console.log('Delete successful:', res);
   //         this.getCountry();
   //       },
   //       error: (err) => {
@@ -136,7 +134,6 @@ export class ListCountryComponent {
         return components;
       })
     );
-    console.log(this.countryData$);
   }
 
   exportToExcel(): void {

@@ -71,7 +71,6 @@ export class CodeCostComponent {
               Amount: data[0].Amount,
               IsActive: data[0].IsActive,
             });
-            console.log(this.codeCost);
           },
           (error) => {
             console.error("Error fetching component data:", error);
@@ -119,7 +118,6 @@ export class CodeCostComponent {
     if (this.operationType == "Add") {
       this.masterService.addCodeCost(this.repairForm.value).subscribe({
         next: (response) => {
-          console.log("Code Cost added successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.repairForm.reset();
@@ -136,9 +134,6 @@ export class CodeCostComponent {
        ;
       this.masterService.updateCodeCost(this.repairForm.value).subscribe({
         next: (response) => {
-           ;
-
-          console.log("Location updated successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.repairForm.reset();

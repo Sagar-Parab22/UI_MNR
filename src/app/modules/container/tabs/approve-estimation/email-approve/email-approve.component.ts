@@ -82,10 +82,6 @@ export class EmailApproveComponent implements OnInit, OnDestroy, AfterViewInit {
       .replace(/\s*class="[^"]*"/g, "")
       .replace(/\s+/g, " ")
       .trim();
-
-    //console.log('Captured HTML:', this.renderedHtml);
-
-    //this.sendHtmlEmail(finalHtml); // optional: trigger send now
   }
 
   private initForm(): void {

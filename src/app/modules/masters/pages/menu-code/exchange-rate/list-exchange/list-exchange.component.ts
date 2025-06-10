@@ -105,7 +105,6 @@ export class ListExchangeComponent {
     );
     if (confirmDelete) {
       // Implement delete logic here
-      console.log("Deleting row:", row);
     }
   }
 

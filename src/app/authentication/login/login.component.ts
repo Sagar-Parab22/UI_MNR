@@ -22,7 +22,7 @@ export class LoginComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {
-    // window.location.href = environment.EntraUserUrl;
+    window.location.href = environment.EntraUserUrlDirect;
   }
 
   login() {

@@ -56,7 +56,6 @@ export class AddCurrencyComponent {
     if (this.currencyForm.valid) {
       this.masterService.addCurrency(this.currencyForm.value).subscribe({
         next: (response) => {
-          console.log('Currency added successfully:', response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.currencyForm.reset();
@@ -64,7 +63,6 @@ export class AddCurrencyComponent {
         },
       });
     } else {
-      console.log('Form is invalid');
     }
     this.masterService.viewCurrency();
   }

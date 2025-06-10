@@ -106,7 +106,6 @@ export class AddPartComponent
       .get("partNo")
       ?.valueChanges.pipe(takeUntil(this.destroy$))
       .subscribe((value) => {
-        console.log("PartNo changed:", value);
         if (value) {
           const selectedPart = this.PartCodeList.find(
             (part) => part.partNo === value

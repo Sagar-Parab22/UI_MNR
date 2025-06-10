@@ -34,7 +34,6 @@ export class AuthtokenComponent {
     private route: ActivatedRoute
   ) {}
   ngOnInit(): void {
-     ;
     this.route.queryParams.subscribe((params) => {
       this.UniqueKey = params["Key"];
       setTimeout(() => {
@@ -47,7 +46,9 @@ export class AuthtokenComponent {
       });
       this.httpClient
         .get(
-          environment.EntraUserAPIUrl + "GetUserDetails?Key=" + this.UniqueKey,
+          environment.EntraUserAPIUrl +
+            "UserDetails/GetUserDetails?Key=" +
+            this.UniqueKey,
           { headers: reqHeader }
         )
         .subscribe({

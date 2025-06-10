@@ -139,7 +139,6 @@ export class InventoryFileListComponent implements OnInit {
 
     this.sparesService.uploadSparePart(row.id).subscribe({
       next: (response) => {
-        console.log("Upload successful:", response);
         // Navigate to po-view page with the file ID
         this.router.navigate(["/spares/inventory/po-view"], {
           queryParams: { id: row.id },

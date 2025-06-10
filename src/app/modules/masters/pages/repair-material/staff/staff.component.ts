@@ -103,19 +103,15 @@ export class StaffComponent {
   // onSubmit() {
   //   if (this.repairStaffForm.valid) {
   //     this.isSubmitting = true;
-  //     console.log(this.repairStaffForm.value);
   //     // You can handle the form submission here (e.g., call an API).
   //     // After submission, reset the form or show a success message.
   //     this.isSubmitting = false;
   //     this.masterService.addStaff(this.repairStaffForm.value).subscribe({
   //       next: (res) => {
-  //         console.log(res);
   //       },
   //       error: (err) => {
-  //         console.log(err);
   //       },
   //       complete: () => {
-  //         console.log('complete');
   //       },
   //     })
 
