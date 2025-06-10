@@ -195,7 +195,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       console.log(data);
       this.containerData = data;
 
-      this.getEstimateDoneBy(data.EstimateDoneBy);
+      this.getEstimateDoneBy();
     });
     this.getSharedData();
 
@@ -576,12 +576,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       });
   }
 
-  getEstimateDoneBy(id: any) {
+  getEstimateDoneBy() {
     this.damageReportingService
       .getEstimateDoneBy()
       .subscribe((response: any) => {
         this.estimateDoneBy = response;
-        this.damageForm.patchValue({ EstimateDoneBy: Number(id) });
+        this.damageForm.patchValue({ EstimateDoneBy: Number() });
 
         console.log(this.damageForm);
       });

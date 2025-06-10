@@ -273,9 +273,7 @@ export class ApproveEstimationComponent
         const message = response.description || "Update completed.";
           const type = response.type === "ERROR" ? "error" : "success";
           this.sharedService2.setStatusMessage(message, type);
-        this.route.navigate(["/container/view"], {
-          queryParams: { id: this.EstimationID },
-        });
+        this.submitted.emit();
       },
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";
