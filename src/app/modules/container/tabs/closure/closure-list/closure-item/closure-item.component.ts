@@ -109,7 +109,6 @@ export class ClosureItemComponent
     this.ClosureForm.get("endTime")?.valueChanges.subscribe(() =>
       this.calculateDuration()
     );
-    this.startAutoUpdate();
     this.fillAllJobOrders();
   }
 
@@ -271,7 +270,6 @@ export class ClosureItemComponent
   }
 
   ngOnDestroy(): void {
-    this.stopAutoUpdate();
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -482,6 +480,8 @@ export class ClosureItemComponent
         return;
       }
     }
+
+    this.calculateDuration();
   }
 
   validateEndTime(): void {
@@ -507,6 +507,8 @@ export class ClosureItemComponent
       endControl.setErrors({ beforeStart: true });
       return;
     }
+
+    this.calculateDuration();
   }
 
   showDeletePrompt(): void {
@@ -524,18 +526,5 @@ export class ClosureItemComponent
 
   clearDeletePrompt(): void {
     this.pendingDeleteRow = null;
-  }
-
-  startAutoUpdate(): void {
-    this.startTimeInterval = setInterval(() => {
-      const now = this.convertToDateTimeLocal(new Date().toISOString());
-      this.ClosureForm.get("endTime")?.setValue(now, { emitEvent: false });
-    }, 1000);
-  }
-
-  stopAutoUpdate(): void {
-    if (this.startTimeInterval) {
-      clearInterval(this.startTimeInterval);
-    }
   }
 }
