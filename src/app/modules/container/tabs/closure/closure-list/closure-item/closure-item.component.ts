@@ -64,9 +64,14 @@ export class ClosureItemComponent
   EstimateDetailID: number;
   EstimateID: number;
   pendingDeleteRow: any = null;
-  @ViewChild('deleteMessage') deleteMessageRef!: ElementRef;
-  statusMessage: string = '';
-  statusType: 'success' | 'error' = 'success';
+  @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
+  statusMessage: string = "";
+  statusType: "success" | "error" = "success";
+  timesheetCount: number;
+  isCompleting: boolean;
+  previousStartTime: string | null = null;
+  previousEndTime: string | null = null;
+  startTimeInterval: any;
 
   constructor(
     public inject: Injector,
@@ -74,9 +79,7 @@ export class ClosureItemComponent
     private clouserService: ClouserService,
     private closureSharedService: ClosureSharedService,
     public sharedService2: SharedDataService2,
-    private router: Router,
-
-
+    private router: Router
   ) {
     super(inject);
   }
@@ -106,6 +109,7 @@ export class ClosureItemComponent
     this.ClosureForm.get("endTime")?.valueChanges.subscribe(() =>
       this.calculateDuration()
     );
+    this.startAutoUpdate();
     this.fillAllJobOrders();
   }
 
@@ -118,25 +122,25 @@ export class ClosureItemComponent
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
+            debugger;
             this.jobOrderData = data[this.index];
-            this.getPendingJobOrderCompletionList(
-              this.EstimateID,
-              4 // TODO
-            );
+            this.getPendingJobOrderCompletionList(this.EstimateID, 4);
             this.EstimateID = this.EstimateID;
             this.EstimateDetailID = this.jobOrderData.ID;
             this.ClosureForm.patchValue({
               startTime: this.convertToDateTimeLocal(
-                this.jobOrderData.AssignedOn || ""
-
+                this.jobOrderData.CrtDate || ""
               ),
               endTime: this.getCurrentDateTimeLocal(),
             });
 
             this.minDateTime = this.convertToDateTimeLocal(
-              this.jobOrderData.AssignedOn || ""
+              this.jobOrderData.CrtDate || ""
             );
+
             this.maxDateTime = this.getCurrentDateTimeLocal();
+            this.previousStartTime = this.ClosureForm.get("startTime")?.value;
+            this.previousEndTime = this.ClosureForm.get("endTime")?.value;
 
             this.getReassignJobOrderList(
               4,
@@ -167,7 +171,6 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-           ;
           if (Array.isArray(data) && data.length > 0) {
             this.pendingJobOrderCompletionList = data[this.index];
 
@@ -212,7 +215,6 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-           ;
           this.reassignJobOrderList = data;
         },
         error: (error) => {
@@ -239,6 +241,12 @@ export class ClosureItemComponent
           this.ClosureForm.patchValue({
             startTime: this.convertToDateTimeLocal(lastItem.ToTime),
           });
+          this.minDateTime = this.convertToDateTimeLocal(lastItem.ToTime);
+          this.previousStartTime = this.ClosureForm.get("startTime")?.value;
+
+          this.timesheetCount = this.timeSheet.length;
+          if (this.timesheetCount > 0) this.isCompleting = false;
+          else this.isCompleting = true;
         },
         error: (error) => {
           this.logger?.error(
@@ -263,6 +271,7 @@ export class ClosureItemComponent
   }
 
   ngOnDestroy(): void {
+    this.stopAutoUpdate();
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -353,14 +362,13 @@ export class ClosureItemComponent
       Flag: this.Flag,
       JONo: this.pendingJobOrderCompletionList.JONumber,
     };
-     ;
+    debugger;
 
     this.clouserService
       .InsertTimeSheet(timeSheetDto)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-           ;
           this.getTimeSheet(
             this.pendingJobOrderCompletionList.StaffId,
             this.pendingJobOrderCompletionList.JONumber
@@ -409,21 +417,22 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-          const message = response.description || "Job order completed successfully.";
+          const message =
+            response.description || "Job order completed successfully.";
           const type = response.type === "ERROR" ? "error" : "success";
           this.sharedService2.setStatusMessage(message, type);
-          this.route.navigate(['/container']);
+          this.route.navigate(["/container"]);
         },
         error: (error) => {
-          const message = error?.error?.description || "Failed to complete job order.";
+          const message =
+            error?.error?.description || "Failed to complete job order.";
           this.sharedService2.setStatusMessage(message, "error");
-          this.route.navigate(['/container']);
-        }
+          this.route.navigate(["/container"]);
+        },
       });
   }
 
   onDelete() {
-    debugger
     const data: any = {
       JONo: this.pendingJobOrderCompletionList.JONumber,
       StaffId: this.pendingJobOrderCompletionList.StaffId,
@@ -436,25 +445,68 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-          ;
-         const message = response.description || "Deleted Successfully.";
-         const type = response.type === "ERROR" ? "error" : "error";
-         this.sharedService2.setStatusMessage(message, type);
-         this.router.navigate(["/container"]);
-         
-       },
-       error: (error) => {
-         const message = error?.error?.description || "Something went wrong.";
-         this.sharedService2.setStatusMessage(message, "error");
-
-       },
+          const message = response.description || "Deleted Successfully.";
+          const type = response.type === "ERROR" ? "error" : "error";
+          this.sharedService2.setStatusMessage(message, type);
+          this.router.navigate(["/container"]);
+        },
+        error: (error) => {
+          const message = error?.error?.description || "Something went wrong.";
+          this.sharedService2.setStatusMessage(message, "error");
+        },
       });
-
-    throw new Error("Method not implemented.");
   }
 
-  onChange(): void {
-    this.Flag = "Auto";
+  validateStartTime(): void {
+    const startControl = this.ClosureForm.get("startTime");
+    const endControl = this.ClosureForm.get("endTime");
+
+    if (!startControl?.value) return;
+
+    const start = new Date(startControl.value);
+    const min = new Date(this.minDateTime);
+
+    startControl.setErrors(null);
+
+    if (start.getTime() < min.getTime()) {
+      startControl.setValue(this.previousStartTime);
+      startControl.setErrors({ minTime: true });
+      return;
+    }
+
+    if (endControl?.value) {
+      const end = new Date(endControl.value);
+      if (start.getTime() > end.getTime()) {
+        startControl.setValue(this.previousStartTime);
+        startControl.setErrors({ afterEnd: true });
+        return;
+      }
+    }
+  }
+
+  validateEndTime(): void {
+    const endControl = this.ClosureForm.get("endTime");
+    const startControl = this.ClosureForm.get("startTime");
+
+    if (!endControl?.value || !startControl?.value) return;
+
+    const end = new Date(endControl.value);
+    const start = new Date(startControl.value);
+    const max = new Date(this.maxDateTime);
+
+    endControl.setErrors(null);
+
+    if (end.getTime() > max.getTime()) {
+      endControl.setValue(this.previousEndTime);
+      endControl.setErrors({ maxTime: true });
+      return;
+    }
+
+    if (end.getTime() < start.getTime()) {
+      endControl.setValue(this.previousEndTime);
+      endControl.setErrors({ beforeStart: true });
+      return;
+    }
   }
 
   showDeletePrompt(): void {
@@ -462,20 +514,6 @@ export class ClosureItemComponent
   }
 
   confirmDelete(): void {
-    // if (this.pendingDeleteRow?.ID) {
-    //   this.clouserService.deleteJobOrder(this.pendingDeleteRow.ID).subscribe({
-    //     next: (response: any) => {
-    //       this.statusMessage = response?.messages[0].description || "Job order deleted successfully.";
-    //       this.statusType = response?.response?.messages[0].type === "ERROR" ? "error" : "success";
-    //       this.clearDeletePrompt();
-    //     },
-    //     error: (err: Error) => {
-    //       console.error("Delete failed:", err);
-    //       this.clearDeletePrompt();
-    //     },
-    //   });
-    // }
-
     this.pendingDeleteRow = false;
     this.onDelete();
   }
@@ -486,5 +524,18 @@ export class ClosureItemComponent
 
   clearDeletePrompt(): void {
     this.pendingDeleteRow = null;
+  }
+
+  startAutoUpdate(): void {
+    this.startTimeInterval = setInterval(() => {
+      const now = this.convertToDateTimeLocal(new Date().toISOString());
+      this.ClosureForm.get("endTime")?.setValue(now, { emitEvent: false });
+    }, 1000);
+  }
+
+  stopAutoUpdate(): void {
+    if (this.startTimeInterval) {
+      clearInterval(this.startTimeInterval);
+    }
   }
 }

@@ -42,6 +42,7 @@ export interface EstimateDetails {
   SentOn: string;
   TotalCharges: number;
   EstimateDetailID: number;
+  CrtDate?: string;
 }
 
 export interface JobOrder {
