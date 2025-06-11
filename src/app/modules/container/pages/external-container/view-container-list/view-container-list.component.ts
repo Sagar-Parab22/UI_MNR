@@ -103,7 +103,6 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
 
   // fetchEstimationList(): void {
   //   // this.containerService.getEstimationList().pipe(takeUntil(this.destroy$)).subscribe((data: any) => {
-  //   //   console.log(data);
   //   //   this.containerList = data;
   //   this.ContainerListData$ = this.containerService
   //     .getEstimationList()
@@ -144,9 +143,6 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
         );
       });
     }
-    debugger;
-    console.log("Filtered Data:", filteredData);
-
     this.ContainerListData$ = of(filteredData);
   }
 
@@ -154,7 +150,6 @@ export class ViewContainerListComponent implements OnInit, OnDestroy {
     this.containerService.getEstimationStatus().subscribe({
       next: (res) => {
         this.estimationStatusList = res;
-        console.log("Estimation status list:", this.estimationStatusList);
       },
       error: (err) => {
         console.error("Failed to load Estimation Status list", err);

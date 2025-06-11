@@ -105,6 +105,7 @@ export interface ContainerTypeData {
   LabourRate?: number;
   LabourCharges?: number;
   ID?: number;
+  OperatorId?: number;
   SizeTypeID?: string;
   [key: string]: any;
 }

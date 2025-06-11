@@ -86,7 +86,6 @@ export class ListGastoolComponent {
 
   // Edit row action
   editRow(row: any): void {
-    console.log("Editing row:", row);
     this.router.navigate(["masters/gas-tools/add-component"], {
       queryParams: { id: row.ID },
     });
@@ -148,7 +147,6 @@ export class ListGastoolComponent {
 
   private listenToFormChanges(): void {
     this.filterForm.valueChanges.subscribe((values) => {
-      console.log("Form changes:", values);
     });
   }
 

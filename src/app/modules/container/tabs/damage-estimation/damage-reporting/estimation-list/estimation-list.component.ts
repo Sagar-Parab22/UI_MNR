@@ -140,6 +140,9 @@ export class EstimationListComponent
       });
 
     this.getByContainer();
+    this.sharedService.getSharedData().subscribe((data) => {
+      this.receivedData = data;
+    });
   }
 
   ngDocheck() {
@@ -147,7 +150,6 @@ export class EstimationListComponent
   }
 
   getSharedData() {
-    debugger;
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;

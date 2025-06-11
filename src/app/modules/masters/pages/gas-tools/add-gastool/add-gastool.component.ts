@@ -74,7 +74,6 @@ export class AddGastoolComponent {
           (data: any) => {
             this.gasToolData = data[0];
             this.gasToolForm.patchValue(data[0]);
-            console.log(this.gasToolData);
           },
           (error) => {
             console.error("Error fetching component data:", error);
@@ -94,17 +93,13 @@ export class AddGastoolComponent {
   // // Handle form submission
   // onSubmit(): void {
   //   if (this.gasToolForm.valid) {
-  //     //console.log('Form Submitted:', this.gasToolForm.value);
   //     this.masterService.addGasTools(this.gasToolForm.value).subscribe({
   //       next: (res: any) => {
-  //         console.log(res);
   //       },
   //       error: (err: any) => {
-  //         console.log(err);
   //       },
   //     });
   //   } else {
-  //     console.log('Form is invalid');
   //   }
   // }
 
@@ -112,14 +107,10 @@ export class AddGastoolComponent {
     if (this.gasToolForm.invalid) {
       return;
     }
-
     this.isSubmitting = true;
-
-    console.log("Form Data:", this.gasToolForm.value);
     if (this.operationType == "Add") {
       this.masterService.addGasTools(this.gasToolForm.value).subscribe({
         next: (response) => {
-          console.log("Component added successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.gasToolForm.reset();
@@ -134,7 +125,6 @@ export class AddGastoolComponent {
     } else {
       this.masterService.updateGasTools(this.gasToolForm.value).subscribe({
         next: (response) => {
-          console.log("Gas Tool updated successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.gasToolForm.reset();

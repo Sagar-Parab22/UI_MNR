@@ -106,9 +106,6 @@ export class ListContractComponent {
       this.maerskForm.markAllAsTouched();
       return;
     }
-
-    console.log("Form Submitted ✅");
-    console.log(this.maerskForm.value);
   }
 
   editRow(index: number): void {

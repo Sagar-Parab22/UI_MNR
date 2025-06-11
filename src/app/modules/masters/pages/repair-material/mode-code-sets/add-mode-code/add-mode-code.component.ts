@@ -65,7 +65,6 @@ export class AddModeCodeComponent implements OnInit {
   getRepairMaterialDetail() {
     this.masterService.getRepairMaterialDetail().subscribe({
       next: (res) => {
-        console.log("Data:", res);
         this.repairMaterialData = res;
         res.forEach((item: any) => {
           if (this.form.contains(item.Code)) {

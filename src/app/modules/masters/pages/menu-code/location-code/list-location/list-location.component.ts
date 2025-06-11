@@ -81,7 +81,6 @@ export class ListLocationComponent {
   }
 
   editRow(row: any): void {
-    console.log("Editing row:", row);
     this.router.navigate(["masters/location/add-location"], {
       queryParams: { id: row.ID },
     });
@@ -141,8 +140,7 @@ export class ListLocationComponent {
   }
 
   private listenToFormChanges(): void {
-    this.searchForm.valueChanges.subscribe((values) => {
-      console.log("Form changes:", values);
+    this.searchForm.valueChanges.subscribe((values) => {;
     });
   }
 

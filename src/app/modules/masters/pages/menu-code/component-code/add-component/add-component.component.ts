@@ -65,7 +65,6 @@ export class AddComponentComponent {
           (data: any) => {
             this.componentData = data[0];
             this.componentForm.patchValue(data[0]);
-            console.log(this.componentData);
           },
           (error) => {
             console.error("Error fetching component data:", error);
@@ -101,7 +100,6 @@ export class AddComponentComponent {
             }
             if (message.code) {
               let locationId = message.code;
-              console.log("Location ID:", locationId);
             }
           }
           setTimeout(() => {
@@ -119,7 +117,6 @@ export class AddComponentComponent {
     } else {
       this.masterService.updateComponent(this.componentForm.value).subscribe({
         next: (response) => {
-          console.log("Component updated successfully:", response);
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.componentForm.reset();

@@ -83,6 +83,10 @@ export class SharedService {
     this.dataSource.next(data);
   }
 
+  public getSharedData(): Observable<SharedDataType | null> {
+    return this.dataSource.asObservable();
+  }
+
   setEstimationData(data: EstimationData) {
     this.estimationDataSubject.next(data);
   }

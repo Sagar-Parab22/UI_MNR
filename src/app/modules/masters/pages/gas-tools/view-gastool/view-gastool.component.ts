@@ -29,7 +29,6 @@ export class ViewGastoolComponent {
     this.master.viewGasToolById(this.gasToolId).subscribe(
       (data: any) => {
         this.gasToolData = data[0];
-        console.log( this.gasToolData);
         
       },
       (error: any) => {

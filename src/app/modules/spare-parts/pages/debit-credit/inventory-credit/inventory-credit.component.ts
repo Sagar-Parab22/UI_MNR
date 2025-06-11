@@ -222,11 +222,9 @@ export class InventoryCreditComponent implements OnInit {
   }
 
   handleLinkClick(event: any): void {
-    // console.log(event);
   }
 
   deleteRow(event: any): void {
-    console.log(event);
   }
 
   exportToExcel(): void {

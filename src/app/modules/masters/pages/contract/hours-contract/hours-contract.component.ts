@@ -93,7 +93,6 @@ export class HoursContractComponent {
 
   getContractCodeList(): void {
     this.masterService.getContractCodeListById().subscribe((response) => {
-      console.log(response);
       this.contractCodeList = response;
     });
   }
@@ -114,7 +113,6 @@ export class HoursContractComponent {
     this.masterService
       .getContractCodeList(selectedValue)
       .subscribe((response) => {
-        console.log(response);
         this.PartsContractData = response;
         this.hourForm.patchValue({
           ContractName: this.PartsContractData[0].ContractName,
@@ -174,9 +172,7 @@ export class HoursContractComponent {
           this.router.navigate(["masters/contract"]);
           },
         });
-      console.log("Form Submitted:", this.hourForm.value);
     } else {
-      console.log("Form is invalid");
     }
   }
 

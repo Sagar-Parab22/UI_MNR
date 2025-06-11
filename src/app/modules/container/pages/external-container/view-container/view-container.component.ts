@@ -81,14 +81,10 @@ export class ViewContainerComponent
       .getImageOfDamageContainer(this.containerData.ID)
       .subscribe(
         (response: any) => {
-          console.log("API Response:", response);
-
           const base64Data = response[0]?.BPhoto;
-
           if (base64Data && base64Data.length > 100) {
             this.imageOfDamageContainer =
               "data:image/jpeg;base64," + base64Data;
-            console.log("Image URL:", this.imageOfDamageContainer);
           } else {
             console.warn("Invalid or empty base64 data");
             this.imageOfDamageContainer = null;
@@ -126,7 +122,6 @@ export class ViewContainerComponent
           .uploadImage(base64String, this.containerData.ID)
           .subscribe({
             next: (response: any) => {
-              console.log("Response:", response);
             },
             error: (err: any) => {
               console.error("Upload error:", err);

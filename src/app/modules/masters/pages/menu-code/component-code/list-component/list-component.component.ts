@@ -163,7 +163,6 @@ export class ListComponentComponent {
 
   private listenToFormChanges(): void {
     this.searchForm.valueChanges.subscribe((values) => {
-      console.log("Form changes:", values);
     });
   }
 

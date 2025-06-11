@@ -59,7 +59,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
     const params = new HttpParams().set("Key", this.UniqueKey);
     this.http
-      .get<UserDetailsResponse>(`${environment.userDetailApi}/GetUserDetails`, {
+      .get<UserDetailsResponse>(`${environment.EntraUserAPIUrl}UserDetails/GetUserDetails`, {
         params,
       })
       .pipe(takeUntil(this.destroy$))
@@ -84,6 +84,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
             this.logger.error("No sites found in response");
           }
         },
+        error: (error) => {
+          this.logger.error("Error fetching user details:", error);
+        }
       });
   }
 

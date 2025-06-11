@@ -112,8 +112,6 @@ export class DepotContainerComponent {
         );
       });
     }
-     ;
-    console.log("Filtered Data:", filteredData);
 
     this.DepotContainerListData$ = of(filteredData);
     this.loading = false;
@@ -123,7 +121,6 @@ export class DepotContainerComponent {
     this.containerService.getEstimationStatus().subscribe({
       next: (res) => {
         this.estimationStatusList = res;
-        console.log("Estimation status list:", this.estimationStatusList);
       },
       error: (err) => {
         console.error("Failed to load Estimation Status list", err);

@@ -65,10 +65,6 @@ export class UploadImageComponent implements OnInit {
     //if (this.selectedFiles.length === 0) return;
     // const file = event.target.files[0];
     // if (!file) return;
-
-    console.log('Selected Files:', this.selectedFiles);
-
-
     for (const file of this.selectedFiles) {
       // const fileName = file.name;
       const url = await this.blobService.uploadFile(file)
@@ -79,12 +75,10 @@ export class UploadImageComponent implements OnInit {
         .uploadImage(fileName, this.containerData.ID)
         .subscribe({
           next: (response: any) => {
-            //console.log("Response:", response);
             this.handleSuccess();
             this.clearFileInput();
           },
           error: (err: any) => {
-            //console.error("Upload error:", err);
             this.handleError()
           },
         });
@@ -117,7 +111,6 @@ export class UploadImageComponent implements OnInit {
             this.statusType = 'error';
             return
           }
-          //console.log('API Response:', response);
           if (this.uploadedImageUrl.length !== 0) {
             this.imageOfDamageContainer = this.uploadedImageUrl
           }
@@ -132,7 +125,6 @@ export class UploadImageComponent implements OnInit {
           // if (base64Data && base64Data.length > 100) {
           //   this.imageOfDamageContainer =base64Data;
           //     //"data:image/jpeg;base64," + base64Data;
-          //   //console.log('Image URL:', this.imageOfDamageContainer);
           // } else {
           //   // console.warn('Invalid or empty base64 data');
           //   this.imageOfDamageContainer = null;

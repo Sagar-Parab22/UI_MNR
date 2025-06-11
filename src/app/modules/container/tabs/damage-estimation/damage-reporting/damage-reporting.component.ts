@@ -68,7 +68,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   estimateDoneById: any;
   RepairSetItemDetailsData: any[] = [];
   partsData: Part[] = [];
-
+  isPrintEnabled: boolean = false;
   RepairModeCodeList: string[];
   DamageTypeList: any[] = [];
   RepairTypeList: any[] = [];
@@ -135,7 +135,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     private router: Router,
     private route: ActivatedRoute,
     public sharedDataService: SharedDataService,
-    public sharedService2: SharedDataService2
+    public sharedService2: SharedDataService2,
   ) {
     this.initForm();
   }
@@ -195,7 +195,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       console.log(data);
       this.containerData = data;
 
-      this.getEstimateDoneBy(data.EstimateDoneBy);
+      this.getEstimateDoneBy();
     });
     this.getSharedData();
 
@@ -217,6 +217,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   addPartComponent() {
+    if (this.damageForm.invalid) {
+      this.damageForm.markAllAsTouched(); // optional: show validation errors
+      return;
+    }
     const newIndex = this.parts.length;
     this.parts.push({
       PartUOMID: "",
@@ -456,8 +460,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     const LocationCode = selectedItem.Code;
     let Text: string = "";
     const isLiveRefer = "";
-    let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
-    let EstimateId: number = this.containerData.ID ?? 0;
+    // let OperatorCode: number = this.receivedData?.OperatorID ?? 0;
+    let OperatorCode: number = this.receivedData?.IsStandAlone ? Number(this.containerData?.OperatorId) || 0 : Number(this.receivedData?.OperatorID) || 0;
+    let EstimateId: number = this.receivedData?.IsStandAlone ? Number(this.containerData?.ID) || 0 : Number(this.receivedData?.EstimationID) || 0;
     let SiteID: number = 4;
 
     this.damageReportingService
@@ -482,6 +487,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   /// All Dropdown Data /////
   /// Location Code /////
   fillLocationCodeDependent(selectedItem: any) {
+    Object.keys(this.damageForm.controls).forEach((key) => {
+      if (key !== "LocationCode") {
+        this.damageForm.get(key)?.reset();
+      }
+    });
+
     if (!selectedItem) {
       this.ComponentCodeList = [];
       this.RepairModeCodeDataList = [];
@@ -565,12 +576,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       });
   }
 
-  getEstimateDoneBy(id: any) {
+  getEstimateDoneBy() {
     this.damageReportingService
       .getEstimateDoneBy()
       .subscribe((response: any) => {
         this.estimateDoneBy = response;
-        this.damageForm.patchValue({ EstimateDoneBy: Number(id) });
+        this.damageForm.patchValue({ EstimateDoneBy: Number() });
 
         console.log(this.damageForm);
       });
@@ -722,6 +733,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       Width: 0,
       Length: 0,
     });
+
+if(this.parts.length> 0){
+  this.parts = [];
+}    
   }
 
   private markFormGroupTouched(formGroup: FormGroup) {
@@ -787,25 +802,25 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       // Create the final payload
       const finalPayload = {
         GeoId: 4,
-        EstimateId: Number(this.containerData?.ID) || 0,
+        EstimateId: this.receivedData?.IsStandAlone ? Number(this.containerData?.ID) || 0 : Number(this.receivedData?.EstimationID) || 0,
         EstimateNo: String(this.receivedData?.EstimateNo || ""),
         EstimateDoneBy: String(this.formSelectionData?.estimateDoneById || "4"),
-        CSCPlateNo: String(this.containerData?.CSCPlateNo || ""),
-        ManfMonthYr: String(this.containerData?.ContMfgYr || ""),
-        ContPayLoad: Number(this.containerData?.ContPayload) || 0,
-        ContTareWt: Number(this.containerData?.ContTareWeight) || 0,
-        ACEPNo: String(this.containerData?.ACEPNo || ""),
+        CSCPlateNo: String(this.containerData?.CSCPlateNo || "" || this.receivedData?.CSCPlateNo),
+        ManfMonthYr: String(this.containerData?.ContMfgYr || "" || this.receivedData?.ManfMonthYr),
+        ContPayLoad: Number(this.containerData?.ContPayload || "" || this.receivedData?.ContPayLoad) || 0,
+        ContTareWt: Number(this.containerData?.ContTareWeight || "" || this.receivedData?.ContTareWt) || 0,
+        ACEPNo: String(this.containerData?.ACEPNo || "" || this.receivedData?.ACEPNo),
         CompleteUpdate: this.estimateType,
         ESTSTATUSTYPE: "A",
         CrtBy: "admin",
-        MfgId: String(this.containerData?.MfgId || ""),
+        MfgId: String(this.containerData?.MfgId || "" || this.receivedData?.MfgId),
         DMCurrencyId: 34,
         SiteID: 4,
-        MFgName: String(this.containerData?.MfgName || ""),
+        MFgName: String(this.containerData?.MfgName || "" || this.receivedData?.MFgName),
         Comments: String(this.containerData?.Comments || ""),
         PendingEstimationCompletion: this.pendingEstimationNewData.map(
           (item: PendingEstimation, index: number) => ({
-            EstimateId: Number(this.containerData?.ID) || 0,
+            EstimateId: this.receivedData?.IsStandAlone ? Number(this.containerData?.ID) || 0 : Number(this.receivedData?.EstimationID) || 0,
             EstimateDtlID: index === 0 ? Number(item?.EstimateDtlID) || 0 : 0,
             RepairSetItemId:
               Number(item?.RepairSetItemId) ||
@@ -869,6 +884,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
               this.sharedDataService.setSuccessMessage(
                 "Damage Estimation updated successfully."
               );
+              this.isPrintEnabled = true;
             }
           },
           error: (error) => {

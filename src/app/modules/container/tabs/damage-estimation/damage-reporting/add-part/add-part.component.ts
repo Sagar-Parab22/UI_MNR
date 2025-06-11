@@ -1,13 +1,28 @@
-import { Component, EventEmitter, Injector, Input, Output, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Injector,
+  Input,
+  Output,
+  OnDestroy,
+  OnInit,
+} from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { LogClass } from "../../../../../../shared/utils/logger";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
 import { Subject, takeUntil } from "rxjs";
 import { AddPartService } from "../service/Add-Part.service";
-import { PartCodeService, SharedService } from "../service/Estimation-DataShare.service";
-import { MaxQtyData, PartNumberUOMData, PartTypeData } from "../../models/damage-reporting.interface";
+import {
+  PartCodeService,
+  SharedService,
+} from "../service/Estimation-DataShare.service";
+import {
+  MaxQtyData,
+  PartNumberUOMData,
+  PartTypeData,
+} from "../../models/damage-reporting.interface";
 import { CommonModule, NgFor } from "@angular/common";
-import { catchError, finalize } from 'rxjs/operators';
+import { catchError, finalize } from "rxjs/operators";
 import { SearchableDropdownComponent } from "../../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ReactiveFormsModule } from "@angular/forms";
@@ -22,7 +37,7 @@ import { DamageReportingService } from "../service/damage-reporting.service";
     NzIconModule,
     CommonModule,
     SearchableDropdownComponent,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   templateUrl: "./add-part.component.html",
   styleUrl: "./add-part.component.css",
@@ -30,17 +45,16 @@ import { DamageReportingService } from "../service/damage-reporting.service";
 export class AddPartComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector,
-       
-      ) { }
+      constructor(public injector: Injector) {}
     }
   )
-  implements OnInit, OnDestroy {
+  implements OnInit, OnDestroy
+{
   @Input() partIndex!: number;
   @Output() partData = new EventEmitter<any>();
   @Output() onRemovePart = new EventEmitter<number>(); // New output for removing parts
   @Output() allPartsData = new EventEmitter<any>(); // New output for all parts combined
-  
+
   private destroy$ = new Subject<void>();
   PartCodeList: PartTypeData[] = [];
   receivedData: any;
@@ -49,9 +63,9 @@ export class AddPartComponent
   maxQty: number = 0;
   isMaxQtyDisabled: boolean = true;
   isLoading: boolean = false;
-  errorMessage: string = '';
+  errorMessage: string = "";
   partForm: FormGroup;
-  partDtlNo: string = '';
+  partDtlNo: string = "";
   parts: Part[] = [];
 
   // Static property to store all parts data across all component instances
@@ -78,22 +92,42 @@ export class AddPartComponent
 
   private initForm() {
     this.partForm = this.fb.group({
-      partNo: ['', Validators.required],
+      partNo: ["", Validators.required],
       Qty: [0, [Validators.required, Validators.min(0)]],
-      MaxQty: [0, [Validators.required, Validators.min(0)]],
-      PartUOMID: [0, Validators.required],
-      comments: ['']
+      MaxQty: [0],
+      PartUOMID: ["", Validators.required],
+      comments: [""],
+    });
+
+    this.partForm.get("Qty")?.setValidators([
+      Validators.required,
+      Validators.min(0),
+      (control) => {
+        const max = this.partForm.get("MaxQty")?.value || 0;
+        const qty = control.value || 0;
+        return qty > max ? { maxExceeded: true } : null;
+      },
+    ]);
+
+    // Subscribe to Qty changes to validate against Max
+    this.partForm.get("Qty")?.valueChanges.subscribe((qty) => {
+      const max = this.partForm.get("MaxQty")?.value || 0;
+      if (qty > max) {
+        this.partForm.get("Qty")?.setValue(max);
+      }
     });
   }
 
   private setupFormSubscription() {
     // Subscribe to partNo changes
-    this.partForm.get('partNo')?.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(value => {
-        console.log('PartNo changed:', value);
+    this.partForm
+      .get("partNo")
+      ?.valueChanges.pipe(takeUntil(this.destroy$))
+      .subscribe((value) => {
         if (value) {
-          const selectedPart = this.PartCodeList.find(part => part.partNo === value);
+          const selectedPart = this.PartCodeList.find(
+            (part) => part.partNo === value
+          );
           if (selectedPart) {
             this.GetMaxQty(selectedPart);
           }
@@ -101,11 +135,9 @@ export class AddPartComponent
       });
 
     // Subscribe to all form changes to auto-save data
-    this.partForm.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(() => {
-        this.autoSavePartData();
-      });
+    this.partForm.valueChanges.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      this.autoSavePartData();
+    });
   }
 
   getSharedData() {
@@ -193,7 +225,7 @@ export class AddPartComponent
 
   GetMaxQty(selectedItem: any) {
     this.isLoading = true;
-    this.errorMessage = '';
+    this.errorMessage = "";
     const partDtlId: number = selectedItem?.partId;
     this.partDtlNo = selectedItem?.partNo;
 
@@ -208,8 +240,9 @@ export class AddPartComponent
       .getMaxQty(partDtlId)
       .pipe(
         takeUntil(this.destroy$),
-        catchError(error => {
-          this.errorMessage = 'Failed to load maximum quantity. Please try again.';
+        catchError((error) => {
+          this.errorMessage =
+            "Failed to load maximum quantity. Please try again.";
           this.logger?.error(
             "Error Occurred",
             error,
@@ -237,7 +270,7 @@ export class AddPartComponent
             this.maxQty = 0;
             this.isMaxQtyDisabled = true;
           }
-        }
+        },
       });
   }
 
@@ -252,15 +285,15 @@ export class AddPartComponent
         MaxQty: formValues.MaxQty,
         PartUOMID: formValues.PartUOMID,
         comments: formValues.comments,
-        partDtlNo: this.partDtlNo
+        partDtlNo: this.partDtlNo,
       };
 
       // Store in static collection
       AddPartComponent.allPartsCollection[this.partIndex] = partData;
-      
+
       // Emit individual part data
       this.partData.emit(partData);
-      
+
       // Send to service
       this.SharedService.setPartData(partData);
     }
@@ -268,7 +301,6 @@ export class AddPartComponent
 
   // Manual save when clicking the + button
   allDataGet() {
-     
     if (this.partForm.valid) {
       const formValues = this.partForm.getRawValue();
       const partData = {
@@ -278,23 +310,23 @@ export class AddPartComponent
         MaxQty: formValues.MaxQty,
         PartUOMID: formValues.PartUOMID,
         comments: formValues.comments,
-        partDtlNo: this.partDtlNo
+        partDtlNo: this.partDtlNo,
       };
 
       // Store in static collection
       AddPartComponent.allPartsCollection[this.partIndex] = partData;
-      
+
       // Emit individual part data
       this.partData.emit(partData);
-      
+
       // Emit all parts data as single object
       this.emitAllPartsData();
-      
+
       // Send to service
       this.SharedService.setPartData(partData);
     } else {
       // Mark all fields as touched to show validation errors
-      Object.keys(this.partForm.controls).forEach(key => {
+      Object.keys(this.partForm.controls).forEach((key) => {
         this.partForm.get(key)?.markAsTouched();
       });
     }
@@ -308,7 +340,7 @@ export class AddPartComponent
       // Flatten all parts into single level object
       flattenedParts: this.getFlattenedPartsData(),
       // Array format
-      partsArray: Object.values(AddPartComponent.allPartsCollection)
+      partsArray: Object.values(AddPartComponent.allPartsCollection),
     };
 
     this.allPartsData.emit(allPartsAsObject);
@@ -317,16 +349,18 @@ export class AddPartComponent
   // Get flattened parts data (all fields in one object)
   private getFlattenedPartsData() {
     const flattened: any = {};
-    
-    Object.entries(AddPartComponent.allPartsCollection).forEach(([index, partData]: [string, any]) => {
-      const partNum = parseInt(index) + 1;
-      flattened[`part${partNum}_partNo`] = partData.partNo;
-      flattened[`part${partNum}_Qty`] = partData.Qty;
-      flattened[`part${partNum}_MaxQty`] = partData.MaxQty;
-      flattened[`part${partNum}_PartUOMID`] = partData.PartUOMID;
-      flattened[`part${partNum}_comments`] = partData.comments;
-      flattened[`part${partNum}_partDtlNo`] = partData.partDtlNo;
-    });
+
+    Object.entries(AddPartComponent.allPartsCollection).forEach(
+      ([index, partData]: [string, any]) => {
+        const partNum = parseInt(index) + 1;
+        flattened[`part${partNum}_partNo`] = partData.partNo;
+        flattened[`part${partNum}_Qty`] = partData.Qty;
+        flattened[`part${partNum}_MaxQty`] = partData.MaxQty;
+        flattened[`part${partNum}_PartUOMID`] = partData.PartUOMID;
+        flattened[`part${partNum}_comments`] = partData.comments;
+        flattened[`part${partNum}_partDtlNo`] = partData.partDtlNo;
+      }
+    );
 
     return flattened;
   }
@@ -342,7 +376,7 @@ export class AddPartComponent
     return {
       totalParts: Object.keys(AddPartComponent.allPartsCollection).length,
       parts: AddPartComponent.allPartsCollection,
-      partsArray: Object.values(AddPartComponent.allPartsCollection)
+      partsArray: Object.values(AddPartComponent.allPartsCollection),
     };
   }
 
@@ -364,5 +398,9 @@ export class AddPartComponent
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  resetForm() {
+    this.partForm.reset();
   }
 }
