@@ -108,7 +108,7 @@
     <select
     formControlName="selectedForemanId"
       class="textbox-250 text-400"
-      (change)="onForemanChange()"
+      (change)="onForemanChange($event)"
       [value]="selectedForemanId"
     >
       <option value="">Select</option>

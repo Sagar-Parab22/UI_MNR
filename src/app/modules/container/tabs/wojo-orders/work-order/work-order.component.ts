@@ -343,9 +343,11 @@ export class WorkOrderComponent
       });
   }
 
-  onForemanChange() {
+  onForemanChange(event: Event) {
     const selectedId = this.WorkOrderForm.get('selectedForemanId')?.value;
     this.dataSent.emit(selectedId);
+    const selectedValue = +(event.target as HTMLSelectElement).value;
+    this.StaffIdValue = selectedValue;
   }
 
   getForeManData(): void {
