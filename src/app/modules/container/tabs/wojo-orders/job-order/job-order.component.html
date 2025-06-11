@@ -1,4 +1,6 @@
 <form [formGroup]="JobOrderForm">
+  <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+
   <div class="flex justify-between items-start gap-4">
     <!-- Left info area -->
     <div class="flex items-start gap-2 flex-wrap flex-grow mt-2">
@@ -148,12 +150,13 @@
     </div>
 
     <!-- Foreman Assignment and Remarks -->
-    <div class="grid md:grid-cols-4 gap-2 mt-8">
+    <div class="grid md:grid-cols-2 gap-2 mt-8">
       <div>
         <p class="text-400">Assign the Job Order to Foreman <span class="text-red-500">*</span></p>
         <select
+        formControlName="selectedForemanId"
           class="textbox-250 text-400"
-          (change)="onForemanChange($event)"
+          (change)="onForemanChange()"
           [value]="selectedForemanId"
         >
           <option value="">Select</option>
@@ -161,12 +164,23 @@
             {{ foreman.FullName }}
           </option>
         </select>
+        <div
+        *ngIf="
+          JobOrderForm.get('selectedForemanId')?.errors &&
+          JobOrderForm.get('selectedForemanId')?.touched
+        "
+        class="text-red-500 text-sm mt-1"
+      >
+        <span *ngIf="JobOrderForm.get('selectedForemanId')?.errors?.['required']"
+          >Assign the Job Order to Foreman is required</span
+        >
+        </div>
       </div>
       <div>
         <p class="text-400">Remarks (if any)</p>
         <textarea
           rows="3"
-          class="w-full border border-border-grey rounded px-3 py-1 text-400"
+          class=" border border-border-grey rounded px-3 py-1 text-400"
           (input)="onTextareaInput($event)"
           [value]="remark"
         ></textarea>

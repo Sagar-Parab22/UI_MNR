@@ -35,7 +35,6 @@ export class EmailApproveService {
       }),
     };
 
-    debugger;
     return this.http.post(
       API_URLS.ESTIMATION_APPROVAL.EmailApproval,
       { EmailBody: emailBody },

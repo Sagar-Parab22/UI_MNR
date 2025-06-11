@@ -73,7 +73,6 @@ export class VendorListComponent implements OnInit, OnChanges {
   getVendorList() {
     this.sparesService.getVendorsList(this.inventoryID).subscribe({
       next: (data: any[]) => {
-        debugger;
         this.vendorList = data;
       },
       error: (err) => {},

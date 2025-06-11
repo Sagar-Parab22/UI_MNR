@@ -176,7 +176,7 @@ export class EstimationListComponent
               const pendingItems = this.estimateForm.get(
                 "PendingEstimationCompletion"
               ) as FormArray;
-              pendingItems.clear();
+              // pendingItems.clear();
               this.sharedService.setGridDataList(this.estimationCompletionData);
               // Add each estimation as a new form group
               if (
