@@ -114,8 +114,6 @@ export class AddVendorComponent implements OnInit {
       return;
     }
 
-    debugger;
-
     const inventoryData: InventoryData = {
       ID: this.InventoryData.ID || 0,
       PartNo: this.InventoryData.PartNo || "",
@@ -143,7 +141,6 @@ export class AddVendorComponent implements OnInit {
   }
 
   newInventory() {
-    debugger;
     if (!this.InventoryData || this.isEditMode) {
       this.InventoryData = {
         ID: this.inventoryId,

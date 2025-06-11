@@ -150,7 +150,7 @@
     </div>
 
     <!-- Foreman Assignment and Remarks -->
-    <div class="grid md:grid-cols-4 gap-2 mt-8">
+    <div class="grid md:grid-cols-2 gap-2 mt-8">
       <div>
         <p class="text-400">Assign the Job Order to Foreman <span class="text-red-500">*</span></p>
         <select
@@ -180,7 +180,7 @@
         <p class="text-400">Remarks (if any)</p>
         <textarea
           rows="3"
-          class="w-full border border-border-grey rounded px-3 py-1 text-400"
+          class=" border border-border-grey rounded px-3 py-1 text-400"
           (input)="onTextareaInput($event)"
           [value]="remark"
         ></textarea>

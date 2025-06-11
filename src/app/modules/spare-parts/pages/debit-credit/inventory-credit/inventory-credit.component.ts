@@ -169,7 +169,6 @@ export class InventoryCreditComponent implements OnInit {
     this.inventoryCredit$ = this.sparesService.getCreditList();
 
     this.sparesService.getCreditList().subscribe((data: any[]) => {
-      debugger;
       this.rows = [...data];
       this.originalRows = [...data];
       this.updatePagedRows();
@@ -228,7 +227,6 @@ export class InventoryCreditComponent implements OnInit {
   }
 
   exportToExcel(): void {
-    debugger;
     const visibleColumnKeys = this.columns.map((col) => col.field);
     const columnLabels = this.columns.reduce(
       (acc: Record<string, string>, col) => {
@@ -239,7 +237,6 @@ export class InventoryCreditComponent implements OnInit {
     );
 
     const filteredData = (this.filteredRows || []).map((row: any) => {
-      debugger;
       const filteredRow: any = {};
       visibleColumnKeys.forEach((key) => {
         filteredRow[columnLabels[key]] = row[key];

@@ -177,7 +177,6 @@ export class InventoryDebitComponent implements OnInit {
   }
 
   saveRow(index: number): void {
-    debugger;
     const updatedRow = this.rows[index];
 
     if (updatedRow.enterDebitQty > updatedRow.AvailableQuantity) {
@@ -231,7 +230,6 @@ export class InventoryDebitComponent implements OnInit {
       },
       {}
     );
-    debugger;
     const filteredData = (this.filteredRows || []).map((row: any) => {
       const filteredRow: any = {};
       visibleColumnKeys.forEach((key) => {
