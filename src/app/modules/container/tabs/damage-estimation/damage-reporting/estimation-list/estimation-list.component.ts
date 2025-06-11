@@ -35,7 +35,7 @@ interface ContainerData {
   EstimateDtlID?: number;
   RepairSetItemId?: number;
   RepairModeCode?: string;
-  RepairModeCodedesc?: string;
+  RepairModeCodeDesc?: string;
   ModeCode?: string;
   ModeDescription?: string;
   LocationCode?: string;
@@ -47,7 +47,7 @@ interface ContainerData {
   Height?: number;
   Qty?: number;
   Max?: number;
-  PartNo1?: string;
+  PartNo?: string;
   PartNo2?: string;
   PartNo3?: string;
   PartNo4?: string;
@@ -221,7 +221,7 @@ export class EstimationListComponent
     // Create new item using the helper method
     const newItem = this.createEstimationItem({
       RepairModeCode: formData.repairModeCodes,
-      RepairModeCodedesc: formData.RepairModeCodedesc,
+      RepairModeCodeDesc: formData.RepairModeCodedesc,
       LocationCode: formData.locationCodeName,
       CompCode: formData.componentCodeName,
       RepairSetItemId: Number(formData.RepairSetItemId),
@@ -232,7 +232,7 @@ export class EstimationListComponent
       Length: formData.length,
       Qty: formData.qty,
       Max: formData.maxQty,
-      PartNo1: formData.partNumberName1,
+      PartNo: formData.partNumberName1,
       PartNo2: formData.partNumberName2,
       PartNo3: formData.partNumberName3,
       PartNo4: formData.partNumberName4,
@@ -308,7 +308,7 @@ export class EstimationListComponent
       EstimateDtlID: [data.EstimateDtlID || 0],
       RepairSetItemId: [data.RepairSetItemId || 0],
       RepairModeCode: [data.RepairModeCode || ""],
-      RepairModeCodedesc: [data.RepairModeCodedesc || ""],
+      RepairModeCodedesc: [data.RepairModeCodeDesc || ""],
       LocationCode: [data.LocationCode || ""],
       CompCode: [data.CompCode || ""],
       RP1: [data.RP1 || ""],
@@ -319,7 +319,7 @@ export class EstimationListComponent
       Length: [data.Length || 0],
       Qty: [data.Qty || 0],
       Max: [data.Max || 0],
-      PartNo1: [data.PartNo1 || ""],
+      PartNo1: [data.PartNo || ""],
       PartNo2: [data.PartNo2 || ""],
       PartNo3: [data.PartNo3 || ""],
       PartNo4: [data.PartNo4 || ""],
