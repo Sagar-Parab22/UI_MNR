@@ -100,16 +100,13 @@ export class EstimationListComponent
     public inject: Injector,
     private sharedService: SharedService,
     private fb: FormBuilder,
-
     private containerService: ContainerService,
     public sharedService2: SharedDataService2
   ) {
     super(inject);
     this.getSharedData();
-    this.getByContainer();
   }
 
-  // new code ////
   ngOnInit() {
     this.estimateForm = this.fb.group({
       ACEPNo: [""],
@@ -139,10 +136,14 @@ export class EstimationListComponent
         }
       });
 
-    this.getByContainer();
     this.sharedService.getSharedData().subscribe((data) => {
       this.receivedData = data;
+      if (this.receivedData) {
+        this.getByContainer();
+      }
     });
+
+    this.estimationGridList();
   }
 
   ngDocheck() {
@@ -163,33 +164,30 @@ export class EstimationListComponent
       const containerId = params["id"];
       if (Number(containerId) > 0) {
         this.containerService
-          .getByContainer(containerId, this.receivedData?.IsStandAlone)
-          .pipe(takeUntil(this.destroy$))
+          .getByContainer(containerId, this.receivedData?.IsStandAlone?.toString())
           .subscribe({
             next: (data: any) => {
               this.containerData = data[0];
-              this.estimationCompletionData =
-                this.containerData?.["PendingEstimationCompletion"] || [];
-              this.PendingEstimationCompletion =
-                this.containerData?.["PendingEstimationCompletion"] || [];
-              // Clear existing form array
-              const pendingItems = this.estimateForm.get(
-                "PendingEstimationCompletion"
-              ) as FormArray;
-              // pendingItems.clear();
+  
+              // Extract estimation data
+              this.estimationCompletionData = this.containerData?.["PendingEstimationCompletion"] || [];
+              this.PendingEstimationCompletion = [...this.estimationCompletionData]; // if needed for view binding
+  
+              const pendingItems = this.estimateForm.get("PendingEstimationCompletion") as FormArray;
+  
+              // Clear existing form array to avoid duplicate entries
+              pendingItems.clear();
+  
+              // Send data to shared service for other components if needed
               this.sharedService.setGridDataList(this.estimationCompletionData);
-              // Add each estimation as a new form group
-              if (
-                this.estimationCompletionData &&
-                this.estimationCompletionData.length > 0
-              ) {
-                this.estimationCompletionData.forEach(
-                  (estimate: ContainerData) => {
-                    const newItem = this.createEstimationItem(estimate);
-                    this.setupValueChangeSubscriptions(newItem);
-                    pendingItems.push(newItem);
-                  }
-                );
+  
+              // Populate the form array
+              if (this.estimationCompletionData.length > 0) {
+                this.estimationCompletionData.forEach((estimate: ContainerData) => {
+                  const newItem = this.createEstimationItem(estimate); // map API object to formGroup
+                  this.setupValueChangeSubscriptions(newItem); // add any value change logic
+                  pendingItems.push(newItem); // push to FormArray
+                });
               }
             },
             error: (error) => {

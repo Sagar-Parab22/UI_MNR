@@ -198,7 +198,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       this.getEstimateDoneBy();
     });
     this.getSharedData();
-
     this.getByContainer();
 
     this.sharedService.getPartData().subscribe((data) => {
@@ -252,76 +251,94 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.route.queryParams.subscribe((params) => {
       const containerId = params["id"];
       if (Number(containerId) > 0) {
-        this.containerService
-          .getByContainer(containerId, this.receivedData?.IsStandAlone)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe({
-            next: (data: any) => {
-              this.containerData = data[0];
-              this.estimationCompletionData =
-                this.containerData?.["PendingEstimationCompletion"] || [];
-
-              if (
-                this.estimationCompletionData &&
-                this.estimationCompletionData.length > 0
-              ) {
-                const estimationData = this.estimationCompletionData[0];
-                this.damageForm.patchValue({
-                  LocationCode: "",
-                  RepairModeCodeDesc: "",
-                  CompCode: "",
-                  RP1: "",
-                  RP2: "",
-                  Qty: "",
-                  Max: "",
-                  Responsible: "",
-                  UOMID: "",
-                  Length: "",
-                  Width: "",
-                  Height: "",
-                  PQt1: "",
-                  PQt2: "",
-                  PQt3: "",
-                  PQt4: "",
-                  PQt5: "",
-                  Part1UOMID: "",
-                  Part2UOMID: "",
-                });
-
-                // Update formSelectionData
-                this.formSelectionData = {
-                  ...this.formSelectionData,
-                  locationCodeName: estimationData.LocationCode,
-                  repairModeCodeName: estimationData.RepairModeCodeDesc,
-                  compCode: estimationData.CompCode,
-                  damageTypeCode: estimationData.RP1,
-                  repairTypeCode: estimationData.RP2,
-                  responsibleCode: estimationData.responsibleCode,
-                  length: estimationData.Length,
-                  width: estimationData.Width,
-                  height: estimationData.Height,
-                  qty: estimationData.Qty,
-                  maxQty: this.damageReportingMax,
-                  materialRate: estimationData.MaterialRate,
-                  labourHrs: estimationData.LabourHrs,
-                  labourRate: estimationData.LabourCharges,
-                  materialValue: estimationData.MaterialValue,
-                  labourValue: estimationData.LabourValue,
-                  totalValue: estimationData.TotalValue,
-                  partNumberName1: estimationData.PartNo,
-                  partNumberName2: estimationData.PartNo2,
-                  partNumberName3: estimationData.PartNo3,
-                  partNumberName4: estimationData.PartNo4,
-                  partNumberName5: estimationData.PartNo5,
-                };
-              }
+        // Ensure we have the required data before making the API call
+        if (this.receivedData === null) {
+          this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
+            next: (data) => {
+              this.receivedData = data;
+              this.makeContainerApiCall(containerId);
             },
             error: (error) => {
-              console.error("Error fetching container data:", error);
-            },
+              console.error("Error getting shared data:", error);
+            }
           });
+        } else {
+          this.makeContainerApiCall(containerId);
+        }
       }
     });
+  }
+
+  private makeContainerApiCall(containerId: string): void {
+    const isStandAlone = this.receivedData?.IsStandAlone?.toString() || "false";
+    this.containerService
+      .getByContainer(containerId, isStandAlone)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: any) => {
+          this.containerData = data[0];
+          this.estimationCompletionData =
+            this.containerData?.["PendingEstimationCompletion"] || [];
+
+          if (
+            this.estimationCompletionData &&
+            this.estimationCompletionData.length > 0
+          ) {
+            const estimationData = this.estimationCompletionData[0];
+            this.damageForm.patchValue({
+              LocationCode: "",
+              RepairModeCodeDesc: "",
+              CompCode: "",
+              RP1: "",
+              RP2: "",
+              Qty: "",
+              Max: "",
+              Responsible: "",
+              UOMID: "",
+              Length: "",
+              Width: "",
+              Height: "",
+              PQt1: "",
+              PQt2: "",
+              PQt3: "",
+              PQt4: "",
+              PQt5: "",
+              Part1UOMID: "",
+              Part2UOMID: "",
+            });
+
+            // Update formSelectionData
+            this.formSelectionData = {
+              ...this.formSelectionData,
+              locationCodeName: estimationData.LocationCode,
+              repairModeCodeName: estimationData.RepairModeCodeDesc,
+              compCode: estimationData.CompCode,
+              damageTypeCode: estimationData.RP1,
+              repairTypeCode: estimationData.RP2,
+              responsibleCode: estimationData.responsibleCode,
+              length: estimationData.Length,
+              width: estimationData.Width,
+              height: estimationData.Height,
+              qty: estimationData.Qty,
+              maxQty: this.damageReportingMax,
+              materialRate: estimationData.MaterialRate,
+              labourHrs: estimationData.LabourHrs,
+              labourRate: estimationData.LabourCharges,
+              materialValue: estimationData.MaterialValue,
+              labourValue: estimationData.LabourValue,
+              totalValue: estimationData.TotalValue,
+              partNumberName1: estimationData.PartNo,
+              partNumberName2: estimationData.PartNo2,
+              partNumberName3: estimationData.PartNo3,
+              partNumberName4: estimationData.PartNo4,
+              partNumberName5: estimationData.PartNo5,
+            };
+          }
+        },
+        error: (error) => {
+          console.error("Error fetching container data:", error);
+        },
+      });
   }
 
   getLocationCode() {

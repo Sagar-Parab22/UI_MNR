@@ -152,6 +152,8 @@ export class ViewContainerComponent
           .subscribe({
             next: async (data: any) => {
               this.containerData = data[0];
+              this.containerData.PendingEstimationCompletion =
+                this.containerData?.["PendingEstimationCompletion"] || [];
               try {
                 await this.indexdbService.addData(
                   "T_Container",
