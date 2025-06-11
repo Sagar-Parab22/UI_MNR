@@ -10,7 +10,7 @@ import {
   SimpleChanges,
 } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { VendorFormItem } from "../../models/vendor/vendor.interface";
+import { VendorFormItem, VendorStockData } from "../../models/vendor/vendor.interface";
 import { SparesService } from "../../services/spares.service";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
@@ -31,11 +31,14 @@ export class VendorListComponent implements OnInit, OnChanges {
   // Input property to receive vendor data from parent
   @Input() vendorForms: VendorFormItem[] = [];
 
+  @Input() vendorData: any[];
+
   readonly sparesService = inject(SparesService);
   partNo: string | null = null;
   inventoryID: number = 0;
   currencyList: any[] = [];
   vendorList: any;
+  vendorStockDataArray: any[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -59,6 +62,17 @@ export class VendorListComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+
+    // if (changes['vendorData'] && this.vendorData?.length) {
+    //     this.populateVendorStockData(this.vendorData);
+    // }
+    console.log("Vendor Data onchnages:", this.vendorData);
+
+    if (changes['vendorData'] && this.vendorData?.length) {
+      this.appendToVendorStockData(this.vendorData);
+    }
+
+
     if (changes["vendorForms"]) {
       // Ensure IDs are assigned properly
       if (this.vendorForms) {
@@ -72,15 +86,47 @@ export class VendorListComponent implements OnInit, OnChanges {
 
   getVendorList() {
     this.sparesService.getVendorsList(this.inventoryID).subscribe({
-      next: (data: any[]) => {
+      next: (data: VendorStockData[]) => {
+        // debugger;
         this.vendorList = data;
+        this.populateVendorStockData(this.vendorList);
       },
-      error: (err) => {},
+      error: (err) => { },
     });
+  }
+
+  populateVendorStockData(vendorData: VendorStockData[]) {
+
+    this.vendorStockDataArray = vendorData.map(
+      ({ CurrencyName, CurrencyID, ID, ManufacturerName, ManufacturerPartNo, OpeningQuantity, Price, StockInQuantity, StockInventoryID, Vendor }) => ({
+        CurrencyName,
+        CurrencyID,
+        ID,
+        ManufacturerName,
+        ManufacturerPartNo,
+        OpeningQuantity,
+        Price,
+        StockInQuantity,
+        StockInventoryID,
+        Vendor
+      })
+    );
+
+    console.log("Vendor Stock Data Array:", this.vendorStockDataArray);
+  }
+
+  appendToVendorStockData(vendorData: any[]): void {
+    this.vendorStockDataArray = [
+      ...this.vendorStockDataArray,
+      ...vendorData
+    ];
+
+    console.log("Updated Vendor Stock Data Array:", this.vendorStockDataArray);
   }
 
   // Method to handle edit request and emit to parent
   editVendor(vendor: VendorFormItem): void {
+    console.log("Edit Vendor:", vendor);
     this.editVendorEvent.emit({ ...vendor });
   }
 

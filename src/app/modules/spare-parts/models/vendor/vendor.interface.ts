@@ -1,3 +1,17 @@
+export interface VendorStockData {
+  CurrencyName: string;
+  CurrencyID: number;
+  ID: number;
+  ManufacturerName: string;
+  ManufacturerPartNo: string;
+  OpeningQuantity: number;
+  Price: number;
+  StockInQuantity: number;
+  StockInventoryID: number;
+  Vendor: string;
+}
+
+
 export interface VendorFormItem {
   ID: number;
   CurrencyID: number;

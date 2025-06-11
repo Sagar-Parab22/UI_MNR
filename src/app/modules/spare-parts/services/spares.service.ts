@@ -286,11 +286,20 @@ export class SparesService {
     );
   }
 
-  addParts(parts: InventoryData): Observable<InventoryData> {
-    return this.baseApiService.post<InventoryData, InventoryData>(
+  addParts(parts: InventoryData,userID:number): Observable<InventoryData> {
+    // return this.baseApiService.post<InventoryData, InventoryData>(
+    //   API_URLS.SPAREPARTS_INVENTORY.ADDEDITPARTS,
+    //   parts
+    // );
+    const headers = new HttpHeaders({
+      'userId': userID // Set the userId header expected by backend
+    });
+
+    return this.baseApiService.posts<InventoryData>(
       API_URLS.SPAREPARTS_INVENTORY.ADDEDITPARTS,
-      parts
-    );
+      parts,
+      {headers}
+    )
   }
 
  

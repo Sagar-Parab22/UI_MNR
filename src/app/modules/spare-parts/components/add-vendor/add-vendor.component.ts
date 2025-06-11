@@ -7,7 +7,7 @@ import {
   Output,
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { ReactiveFormsModule, FormsModule } from "@angular/forms";
+import { ReactiveFormsModule, FormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { VendorListComponent } from "../vendor-list/vendor-list.component";
 import { MastersService } from "../../../masters/services/masters.service";
@@ -40,9 +40,15 @@ export class AddVendorComponent implements OnInit {
   @Output() vendorsUpdated = new EventEmitter<VendorFormItem[]>();
   @Input() InventoryData: SparePartPayload;
 
+  @Output()
+  vendorAddedEvent = new EventEmitter();
+
   readonly masterService = inject(MastersService);
   readonly inventoryService = inject(InventoryService);
   readonly sparesService = inject(SparesService);
+
+  vendorNewForm: FormGroup;
+  vendorFormArray: any[] = [];
 
   vendorForm: VendorFormItem = {
     ID: 0,
@@ -73,17 +79,35 @@ export class AddVendorComponent implements OnInit {
 
   constructor(
     private readonly router: Router,
-    private readonly route: ActivatedRoute
-  ) {}
+    private readonly route: ActivatedRoute,
+    private fb: FormBuilder
+  ) { }
 
   ngOnInit(): void {
     this.loadCurrencies();
+    this.initializeVendorForm();
     this.route.queryParams.subscribe((params) => {
       this.inventoryId = Number(params["id"]) || 0;
       this.isEditMode = this.inventoryId > 0;
       // if (this.isEditMode) {
       this.loadVendors();
       // }
+    });
+
+    //isEditVendor
+  }
+
+  initializeVendorForm() {
+    this.vendorNewForm = this.fb.group({
+      ID: [0],
+      Vendor: ['', Validators.required],
+      ManufacturerName: [''],
+      ManufacturerPartNo: [''],
+      OpeningQuantity: ['', [Validators.required, Validators.min(0)]],
+      StockInQuantity: ['', Validators.min(0)],
+      Price: ['', [Validators.required, Validators.min(0)]],
+      CurrencyID: [0, Validators.required],
+      CurrencyName: ['']
     });
   }
 
@@ -97,6 +121,58 @@ export class AddVendorComponent implements OnInit {
       },
     });
   }
+
+  addNewVendor() {
+    if (this.vendorNewForm.valid) {
+      this.vendorFormArray = [...this.vendorFormArray, this.vendorNewForm.value];
+    }
+    this.vendorAddedEvent.emit(this.vendorFormArray);
+    this.vendorNewForm.reset();
+    if (this.isEditVendor) {
+      this.isEditVendor = false;
+    }
+  }
+
+  onCurrencyChange(event: any): void {
+    const selectedCurrency = this.currencyList.find(
+      (currency) => currency.ID === Number(event.target.value)
+    );
+    if (selectedCurrency) {
+      this.vendorForm.CurrencyID = selectedCurrency.ID;
+    }
+
+    if (selectedCurrency) {
+      this.vendorNewForm.patchValue({
+        CurrencyName: selectedCurrency.Name
+      });
+    }
+  }
+
+  setFormValues(vendorData: any) {
+    this.isEditVendor = true;
+
+    // console.log("vendor data in setFormValues", vendorData);
+
+    this.vendorNewForm.patchValue({
+      ID: vendorData.ID,
+      Vendor: vendorData.Vendor,
+      ManufacturerName: vendorData.ManufacturerName,
+      ManufacturerPartNo: vendorData.ManufacturerPartNo,
+      OpeningQuantity: vendorData.OpeningQuantity,
+      StockInQuantity: vendorData.StockInQuantity,
+      Price: vendorData.Price,
+      CurrencyID: vendorData.CurrencyID,
+      CurrencyName: vendorData.CurrencyName
+    });
+    // If you need to select the currency in the dropdown
+    if (vendorData.CurrencyID) {
+      const currencyToSelect = this.currencyList.find(c => Number(c.ID) === Number(vendorData.CurrencyID));
+      this.vendorNewForm.get('CurrencyID')?.setValue(currencyToSelect?.ID || null);
+    }
+  }
+
+
+
 
   refreshPage(): void {
     this.loadCurrencies();
@@ -127,17 +203,17 @@ export class AddVendorComponent implements OnInit {
       DeleteID: this.InventoryData.DeleteID || [],
     };
 
-    this.sparesService.addParts(inventoryData).subscribe({
-      next: (response) => {
-        if (response?.ID) {
-          this.InventoryData.ID = response.ID;
-          this.addVendor();
-        }
-      },
-      error: (error) => {
-        // console.error("Error adding part:", error);
-      },
-    });
+    // this.sparesService.addParts(inventoryData).subscribe({
+    //   next: (response) => {
+    //     if (response?.ID) {
+    //       this.InventoryData.ID = response.ID;
+    //       this.addVendor();
+    //     }
+    //   },
+    //   error: (error) => {
+    //     // console.error("Error adding part:", error);
+    //   },
+    // });
   }
 
   newInventory() {
@@ -166,6 +242,9 @@ export class AddVendorComponent implements OnInit {
       this.addVendor();
     }
   }
+
+
+
 
   addVendor() {
     if (!this.vendorsId) {
@@ -218,13 +297,7 @@ export class AddVendorComponent implements OnInit {
       next: (response) => {
         this.isSubmitting = false;
         this.loadVendors();
-        this.vendorForm.Vendor = "";
-        this.vendorForm.ManufacturerName = "";
-        this.vendorForm.ManufacturerPartNo = "";
-        this.vendorForm.OpeningQuantity = 0;
-        this.vendorForm.StockInQuantity = 0;
-        this.vendorForm.Price = 0;
-        this.vendorForm.CurrencyID = 0;
+        this.resetVendorForm();
       },
       error: (error) => {
         this.isSubmitting = false;
@@ -232,14 +305,17 @@ export class AddVendorComponent implements OnInit {
     });
   }
 
-  onCurrencyChange(event: any): void {
-    const selectedCurrency = this.currencyList.find(
-      (currency) => currency.ID === Number(event.target.value)
-    );
-    if (selectedCurrency) {
-      this.vendorForm.CurrencyID = selectedCurrency.ID;
-    }
+  resetVendorForm(): void {
+    this.vendorForm.Vendor = "";
+    this.vendorForm.ManufacturerName = "";
+    this.vendorForm.ManufacturerPartNo = "";
+    this.vendorForm.OpeningQuantity = 0;
+    this.vendorForm.StockInQuantity = 0;
+    this.vendorForm.Price = 0;
+    this.vendorForm.CurrencyID = 0;
   }
+
+
 
   editVendor(vendor: VendorFormItem): void {
     this.vendorForm = { ...vendor };
@@ -269,22 +345,22 @@ export class AddVendorComponent implements OnInit {
   }
 
   resetForm(): void {
-    this.vendorForm = {
-      ID: 0,
-      CurrencyID: 0,
-      OpeningQuantity: 0,
-      StockInQuantity: 0,
-      Price: 0,
-      Vendor: "",
-      ManufacturerName: "",
-      ManufacturerPartNo: "",
-      MaxQuantity: 0,
-      CedexCode: "",
-      PartDescription: "",
-      PartNo: "",
-      AvailableQuantity: 0,
-      ClosingQuantity: 0,
-    };
-    this.isEditMode = false;
+    // this.vendorForm = {
+    //   ID: 0,
+    //   CurrencyID: 0,
+    //   OpeningQuantity: 0,
+    //   StockInQuantity: 0,
+    //   Price: 0,
+    //   Vendor: "",
+    //   ManufacturerName: "",
+    //   ManufacturerPartNo: "",
+    //   MaxQuantity: 0,
+    //   CedexCode: "",
+    //   PartDescription: "",
+    //   PartNo: "",
+    //   AvailableQuantity: 0,
+    //   ClosingQuantity: 0,
+    // };
+    // this.isEditMode = false;
   }
 }

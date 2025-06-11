@@ -195,6 +195,10 @@ export const API_URLS = {
     DELETEVENDORS: "StockInventory/DeleteVendors",
   },
 
+  SPAREPARTS:{
+    GETVENDOR:'/spare-parts/vendors',
+  },
+
   SPAREPARTS_INVENTORY_FILES: {
     GETSTCOKINVENTORYFILE: "uploadList",
     UPLOAD_INVENTORY: "SparePart/UploadInventory",
