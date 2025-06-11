@@ -218,11 +218,10 @@ export class ContainerService {
   getByContainer(id: any, isStandAlone: any): Observable<any[]> {
     const headers = new HttpHeaders({
       SiteID: "4",
-      EstimateID: id,
-      IsStandAlone: isStandAlone,
+      EstimateID: id.toString(),
+      IsStandAlone: isStandAlone?.toString(),  // ✅ Convert boolean to string
     });
-    debugger;
-
+  
     return this.baseApiService.getHeaders(
       API_URLS.EST_CREATE.GET_BY_CONTAINER,
       { headers }

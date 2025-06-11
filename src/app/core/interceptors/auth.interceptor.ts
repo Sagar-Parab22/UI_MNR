@@ -13,7 +13,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  const token = sessionStorage.getItem('access_token');
+  const token = localStorage.getItem('jwt');
   if (token) {
     const authReq = req.clone({
       setHeaders: {

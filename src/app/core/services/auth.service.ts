@@ -33,12 +33,12 @@ import { API_URLS } from "../../shared/constants/constants";
 
     // This could also check localStorage, cookies, or a BehaviorSubject
     isLoggedIn(): boolean {
-      const token = sessionStorage.getItem('access_token');
+      const token = localStorage.getItem('jwt');
       return !!token;
     }
   
     logout(): void {
-      sessionStorage.removeItem('access_token');
+      localStorage.removeItem('jwt');
       // Add redirection if needed
     }
   }
