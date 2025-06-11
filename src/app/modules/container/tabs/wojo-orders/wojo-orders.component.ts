@@ -35,7 +35,7 @@ import { DamageReportingService } from "../damage-estimation/damage-reporting/se
     CommonModule,
     JobOrderListComponent,
     NzIconModule,
-    StatusMessageComponent
+    StatusMessageComponent,
   ],
   templateUrl: "./wojo-orders.component.html",
   styleUrl: "./wojo-orders.component.css",
@@ -53,17 +53,21 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   @Output() submitted = new EventEmitter<void>();
   EstimateID: number;
   private sharedService2 = inject(SharedDataService2);
-  confirmationMessage = '';
+  confirmationMessage = "";
   pendingConfirmation = false;
-  confirmationAction: 'deleteJobOrder' | 'deleteWorkOrder' | 'printAfterUpdate' | null = null;
+  confirmationAction:
+    | "deleteJobOrder"
+    | "deleteWorkOrder"
+    | "printAfterUpdate"
+    | null = null;
   private destroy$ = new Subject<void>();
   estimateId: number;
   foremanData: any[] = [];
   siteID: number = 4;
   StaffIdValue: any;
-statusMessage:any;
-statusType:any;
-confirmationCallback: ((confirmed: boolean) => void) | null = null;
+  statusMessage: any;
+  statusType: any;
+  confirmationCallback: ((confirmed: boolean) => void) | null = null;
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
   }
@@ -158,14 +162,20 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
     this.sharedData.data$.pipe(take(1)).subscribe({
       next: (value) => {
         this.jobOrderData = value;
-  
-        if (!Array.isArray(this.jobOrderData) || this.jobOrderData.length === 0) {
-          this.statusMessage = 'No job orders to delete';
-          this.statusType = 'error';
-          this.sharedService2.setStatusMessage(this.statusMessage, this.statusType);
+
+        if (
+          !Array.isArray(this.jobOrderData) ||
+          this.jobOrderData.length === 0
+        ) {
+          this.statusMessage = "No job orders to delete";
+          this.statusType = "error";
+          this.sharedService2.setStatusMessage(
+            this.statusMessage,
+            this.statusType
+          );
           return;
         }
-  
+
         from(this.jobOrderData)
           .pipe(
             mergeMap(({ index, ...jobOrder }) => {
@@ -177,7 +187,12 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
               };
               return this.workjoborderService.deleteJobOrder(data).pipe(
                 catchError((err) => {
-                  this.logger?.error("Error deleting job order:", err, this.constructor.name, "deleteJobOrder");
+                  this.logger?.error(
+                    "Error deleting job order:",
+                    err,
+                    this.constructor.name,
+                    "deleteJobOrder"
+                  );
                   return of({ description: "Deletion failed", type: "ERROR" });
                 })
               );
@@ -189,17 +204,17 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
               const type = "success";
               this.sharedService2.setStatusMessage(message, type);
               this.router.navigate(["/container"]);
-            }
+            },
           });
       },
       error: () => {
         const message = "Unable to fetch job order data.";
         this.sharedService2.setStatusMessage(message, "error");
         this.router.navigate(["/container"]);
-      }
+      },
     });
   }
-  
+
   onWorkOrderData($event: string) {
     this.childData = $event;
   }
@@ -238,18 +253,19 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
       StaffId: this.StaffIdValue,
       CrtBy: 4,
     };
+    debugger;
     this.workjoborderService.updatejoborder(data).subscribe({
       next: (res) => {
         this.confirmationMessage = "Do you want to print the Work Order?";
-        this.confirmationAction = 'printAfterUpdate';
+        this.confirmationAction = "printAfterUpdate";
         this.pendingConfirmation = true;
         // this.submitted.emit();
 
-        this.confirmationCallback=(confirmed :boolean)=>{
-          if(!confirmed){
+        this.confirmationCallback = (confirmed: boolean) => {
+          if (!confirmed) {
             this.submitted.emit();
           }
-        }
+        };
       },
       error: (error) => {
         this.logger?.error(
@@ -262,34 +278,35 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
     });
   }
 
-  showDeleteConfirmation(action: 'deleteJobOrder' | 'deleteWorkOrder') {
+  showDeleteConfirmation(action: "deleteJobOrder" | "deleteWorkOrder") {
     this.pendingConfirmation = true;
     this.confirmationAction = action;
-    this.confirmationMessage = action === 'deleteJobOrder'
-      ? 'Are you sure you want to delete the Job Order?'
-      : 'Are you sure you want to delete the Work Order?';
+    this.confirmationMessage =
+      action === "deleteJobOrder"
+        ? "Are you sure you want to delete the Job Order?"
+        : "Are you sure you want to delete the Work Order?";
   }
-  
+
   confirmAction() {
     this.pendingConfirmation = false;
-  
-    if (this.confirmationAction === 'deleteJobOrder') {
+
+    if (this.confirmationAction === "deleteJobOrder") {
       this.deleteJobOrder();
-    } else if (this.confirmationAction === 'deleteWorkOrder') {
+    } else if (this.confirmationAction === "deleteWorkOrder") {
       this.deleteWorkOrder();
-    }else if (this.confirmationAction === 'printAfterUpdate') {
+    } else if (this.confirmationAction === "printAfterUpdate") {
       this.printEstimate();
       this.submitted.emit();
     }
-  
+
     this.confirmationAction = null;
 
     if (this.confirmationCallback) {
-      this.confirmationCallback(true); 
+      this.confirmationCallback(true);
       this.confirmationCallback = null;
     }
   }
-  
+
   cancelAction() {
     this.pendingConfirmation = false;
 
@@ -297,10 +314,9 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
       this.confirmationCallback(false); // false means user declined
       this.confirmationCallback = null;
     }
-    
+
     this.confirmationAction = null;
   }
-  
 
   showReAssign() {
     this.reAssignFlag = true;
@@ -312,8 +328,7 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
     });
     const estimateId = Number(this.EstimateID);
     const siteId = 4;
- 
+
     this.damageReportingService.printWorkOrder(estimateId, siteId);
   }
- 
 }
