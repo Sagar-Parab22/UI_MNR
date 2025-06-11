@@ -105,7 +105,7 @@ export class JobOrderComponent
       ModeCode: [""],
       Qty: [0, [Validators.required, Validators.min(0)]],
       TotalValue: [0, [Validators.required, Validators.min(0)]],
-      selectedForemanId:[0,[Validators.required]]
+      selectedForemanId:["",[Validators.required]]
     });
   }
 
@@ -182,7 +182,10 @@ export class JobOrderComponent
           ) {
             this.jobOrderData = data[this.index];
             if (this.jobOrderData) {
-              this.JobOrderForm.patchValue(this.jobOrderData);
+              this.JobOrderForm.patchValue({
+                ...this.jobOrderData,
+                selectedForemanId: this.jobOrderData.AssignedTo || ""
+              });
             }
           }
         },
