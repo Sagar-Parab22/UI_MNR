@@ -141,7 +141,7 @@ export class ClosureItemComponent
             this.maxDateTime = this.getCurrentDateTimeLocal();
             this.previousStartTime = this.ClosureForm.get("startTime")?.value;
             this.previousEndTime = this.ClosureForm.get("endTime")?.value;
-
+            this.isCompleting = true;
             this.getReassignJobOrderList(
               4,
               this.jobOrderData.StaffId,
