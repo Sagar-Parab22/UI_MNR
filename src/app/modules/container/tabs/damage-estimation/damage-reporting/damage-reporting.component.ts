@@ -1,6 +1,7 @@
 import {
   Component,
   EventEmitter,
+  inject,
   Injector,
   Input,
   NgModule,
@@ -42,6 +43,7 @@ import {
 } from "../models/damage-reporting.interface";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { ContainerDataService } from "../../../services/container-data.service";
 
 @Component({
   selector: "app-damage-reporting",
@@ -122,8 +124,14 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   damageReportingMessage: string = "";
 
   ContainerNo: string;
+  operatorID:number;
+  itemDataObject: any={
+    GeoId: 4,
+    ErrorMsg: ''
+  };
   @Output() submitted = new EventEmitter<void>();
 
+  containerDataService = inject(ContainerDataService);
   constructor(
     public inject: Injector,
     private damageReportingService: DamageReportingService,
@@ -187,6 +195,11 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   ngOnInit(): void {
+    this.containerDataService.containerDataID$.subscribe((data) => {
+      this.operatorID = data;
+      this.itemDataObject.OperatorID = this.operatorID;
+    });
+
     this.estimateForm = this.fb.group({
       PendingEstimationCompletion: this.fb.array([]),
     });
@@ -525,6 +538,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   /// Repair Mode Code /////
   SetOnReapirModeCodeChange(selectedItem: any) {
+
+    this.itemDataObject.RepairSetItemId=selectedItem.Id;
+
     this.formSelectionData.RepairSetItemId = selectedItem.Id;
     this.formSelectionData.repairModeCodes = selectedItem.ModeCode;
     this.formSelectionData.RepairModeCodedesc = selectedItem.Description;
