@@ -27,11 +27,13 @@ import {
 import { JobOrderService } from "../services/shared_data.service";
 import { ActivatedRoute } from "@angular/router";
 import { JobOrderReassignComponent } from "./job-order-reassign/job-order-reassign.component";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-job-order",
   standalone: true,
-  imports: [CommonModule, NzIconModule, JobOrderReassignComponent, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, NzIconModule, JobOrderReassignComponent, ReactiveFormsModule, FormsModule, StatusMessageComponent],
   templateUrl: "./job-order.component.html",
   styleUrl: "./job-order.component.css",
 })
@@ -75,6 +77,9 @@ export class JobOrderComponent
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
   reassignFlag: boolean = false;
+  private sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: 'success' | 'error' = 'success';
 
 
   constructor(
@@ -100,6 +105,7 @@ export class JobOrderComponent
       ModeCode: [""],
       Qty: [0, [Validators.required, Validators.min(0)]],
       TotalValue: [0, [Validators.required, Validators.min(0)]],
+      selectedForemanId:[0,[Validators.required]]
     });
   }
 
@@ -116,6 +122,29 @@ export class JobOrderComponent
     this.getWorkOrderData();
     this.getSpDetails();
 
+    this.sharedService2.statusMessage$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((message) => {
+      this.statusMessage = message;
+    });
+  
+  this.sharedService2.statusType$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((type) => {
+      this.statusType = type;
+    });
+
+
+  }
+
+  showStatusMessage(message: string, type: 'success' | 'error' = 'success') {
+    this.statusMessage = message;
+    this.statusType = type;
+  
+    // Auto-clear after 5 seconds
+    setTimeout(() => {
+      this.statusMessage = null;
+    }, 5000);
   }
 
   private getWorkOrderData(): void {
@@ -168,13 +197,12 @@ export class JobOrderComponent
       });
   }
 
-  onForemanChange(event: Event): void {
-    const selectElement = event.target as HTMLSelectElement;
-    this.selectedForemanId = selectElement.value;
+  onForemanChange(): void {
     if (this.check) {
       this.setData();
     }
   }
+  
 
   onTextareaInput(event: Event): void {
     this.remark = (event.target as HTMLTextAreaElement).value;
@@ -243,12 +271,12 @@ export class JobOrderComponent
   }
 
   private setData(): void {
-     ;
+    const selectedForemanId = this.JobOrderForm.get('selectedForemanId')?.value
     const data = {
       index: this.index,
       EstimateDtlId: this.jobOrderData?.EstimateDetailId,
       JobNo: this.jobOrderData?.JobOrder,
-      AssignedTo: this.selectedForemanId,
+      AssignedTo: selectedForemanId,
       Remark: this.remark,
     };
     this.sharedData.setData(data);
@@ -280,14 +308,28 @@ export class JobOrderComponent
   }
 
   onCheckboxChange(event: Event): void {
-    const isChecked = (event.target as HTMLInputElement).checked;
+    const input = event.target as HTMLInputElement;
+    const isChecked = input.checked;
+  
+    const selectedForemanId = this.JobOrderForm.get('selectedForemanId')?.value;
+  
+    if (isChecked && !selectedForemanId) {
+      input.checked = false;
+      this.check = false;
+      this.showStatusMessage("Please select a foreman before proceeding.", "error");
+      return;
+    }
+  
     this.check = isChecked;
-    if (isChecked) {
+  
+    if (isChecked && selectedForemanId) {
       this.setData();
     } else {
       this.sharedData.removeDataByIndex(this.index);
     }
   }
+  
+  
 
   validateValue(item: JobOrderDetail): void {
     if (!item) return;
