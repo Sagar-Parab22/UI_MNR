@@ -121,7 +121,6 @@ export class ClosureItemComponent
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
-            debugger;
             this.jobOrderData = data[this.index];
             this.getPendingJobOrderCompletionList(this.EstimateID, 4);
             this.EstimateID = this.EstimateID;
