@@ -21,7 +21,8 @@
   <div class="p-4 border border-border-grey bg-white shadow-sm -mt-[1px] rounded-b-md">
     <ng-container [ngSwitch]="currentStep">
       <app-damage-reporting *ngSwitchCase="0" (submitted)="completeStep()"></app-damage-reporting>
-      <app-approve-estimation *ngSwitchCase="1" (submitted)="completeStep()" (goBack)="prevStep()"></app-approve-estimation>      <app-wojo-orders *ngSwitchCase="2" (submitted)="completeStep()"></app-wojo-orders>
+      <app-approve-estimation *ngSwitchCase="1" (submitted)="completeStep()" (goBack)="prevStep()"></app-approve-estimation>  
+        <app-wojo-orders *ngSwitchCase="2" (submitted)="completeStep()"></app-wojo-orders>
       <app-closure *ngSwitchCase="3" (submitted)="completeStep()"></app-closure>
     </ng-container>
   </div>

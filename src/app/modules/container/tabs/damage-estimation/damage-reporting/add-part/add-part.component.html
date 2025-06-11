@@ -15,6 +15,9 @@
           " class="text-red-500 text-sm">
           Part Number is required
         </div>
+        <div *ngIf="errorMsg" class="text-red-500 text-xs">
+          {{ errorMsg }}
+        </div>
       </div>
 
       <!-- Material Qty and Max Qty -->

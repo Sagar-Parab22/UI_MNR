@@ -247,6 +247,7 @@ export const API_URLS = {
     DELETE_ESTIMATE: "PendingApproval/DeleteEstimateDetails",
     PRINT_ESTIMATE: "PendingApproval/PrintEstimate",
     PRINT_WORKORDER: "PendingApproval/PrintEstimatePendingWorkOrderDetails",
+    STOCKPART_MAPPING:"EstimateCreation/CheckStockPartNoMappedAgainstPartno"
   },
 
   ESTIMATION_APPROVAL: {

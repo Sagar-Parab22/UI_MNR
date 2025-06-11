@@ -22,6 +22,7 @@ import { SharedService } from "../../../tabs/damage-estimation/damage-reporting/
 import { IndexDbServiceService } from "../../../tabs/damage-estimation/damage-reporting/service/index-db-service.service";
 import { UploadImageComponent } from "../../../tabs/damage-estimation/damage-reporting/upload-image/upload-image.component";
 import { SharedDataType } from "../../../tabs/damage-estimation/models/damage-reporting.interface";
+import { ContainerDataService } from "../../../services/container-data.service";
 
 @LogClass()
 @Component({
@@ -62,6 +63,8 @@ export class ViewContainerComponent
   base64Image: string = "";
   previewUrl: string | ArrayBuffer | null = null;
   @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
+
+  containerDataService = inject(ContainerDataService);
 
   constructor(
     public inject: Injector,
@@ -151,6 +154,9 @@ export class ViewContainerComponent
           .pipe(takeUntil(this.destroy$))
           .subscribe({
             next: async (data: any) => {
+            //  console.log("operatorId", data[0].OperatorId);
+              this.containerDataService.sendContainerID(data[0].OperatorId);
+
               this.containerData = data[0];
               this.containerData.PendingEstimationCompletion =
                 this.containerData?.["PendingEstimationCompletion"] || [];

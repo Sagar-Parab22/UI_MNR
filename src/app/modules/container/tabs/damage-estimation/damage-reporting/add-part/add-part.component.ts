@@ -29,6 +29,14 @@ import { ReactiveFormsModule } from "@angular/forms";
 import { Part } from "../../models/damage-reporting.interface";
 import { DamageReportingService } from "../service/damage-reporting.service";
 
+export interface RepairSetItem {
+  GeoId: number;
+  OperatorId: number;
+  RepairSetItemId: number;
+  PartNo: string;
+  ErrorMsg: string;
+}
+
 @LogClass()
 @Component({
   selector: "app-add-part",
@@ -42,6 +50,8 @@ import { DamageReportingService } from "../service/damage-reporting.service";
   templateUrl: "./add-part.component.html",
   styleUrl: "./add-part.component.css",
 })
+
+
 export class AddPartComponent
   extends LoggerHolderMixin(
     class {
@@ -54,6 +64,7 @@ export class AddPartComponent
   @Output() partData = new EventEmitter<any>();
   @Output() onRemovePart = new EventEmitter<number>(); // New output for removing parts
   @Output() allPartsData = new EventEmitter<any>(); // New output for all parts combined
+  @Input() itemData!: RepairSetItem;
 
   private destroy$ = new Subject<void>();
   PartCodeList: PartTypeData[] = [];
@@ -67,6 +78,7 @@ export class AddPartComponent
   partForm: FormGroup;
   partDtlNo: string = "";
   parts: Part[] = [];
+  errorMsg: string = "";
 
   // Static property to store all parts data across all component instances
   static allPartsCollection: { [key: number]: any } = {};
@@ -83,6 +95,10 @@ export class AddPartComponent
   }
 
   ngOnInit(): void {
+
+
+    console.log('item data..',this.itemData)
+
     this.getSharedData();
     this.getPartCode();
     this.getPartUOM();
@@ -224,6 +240,11 @@ export class AddPartComponent
   }
 
   GetMaxQty(selectedItem: any) {
+
+    this.itemData.PartNo = selectedItem?.partId.toString();
+
+    this.checkPartMapped();
+
     this.isLoading = true;
     this.errorMessage = "";
     const partDtlId: number = selectedItem?.partId;
@@ -272,6 +293,24 @@ export class AddPartComponent
           }
         },
       });
+  }
+
+  checkPartMapped() :boolean  {
+    this.errorMsg = "";
+    this.addPartService.getMappedStockPart(this.itemData).subscribe({
+      next: (res:any) => {
+        console.log('Response:', res);
+        if(res.type==="ERROR"){
+          this.errorMsg = "Map partcodes to inventory partnumbers";
+          this.partForm.get('partNo')?.reset();
+        }
+      },
+      error: (err) => {
+        console.error('Error:', err);
+      }
+    })
+
+    return true
   }
 
   // Auto-save part data whenever form changes

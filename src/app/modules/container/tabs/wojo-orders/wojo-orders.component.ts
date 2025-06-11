@@ -6,6 +6,7 @@ import {
   OnInit,
   OnDestroy,
   inject,
+  ViewChild,
 } from "@angular/core";
 import { WorkOrderComponent } from "./work-order/work-order.component";
 import { FormsModule } from "@angular/forms";
@@ -67,6 +68,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   StaffIdValue: any;
   statusMessage: any;
   statusType: any;
+
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
@@ -130,7 +132,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                   return of(null);
                 })
               );
-            }, 1) // Process 2 updates in parallel
+            }, 1)
           );
         })
       )
@@ -330,5 +332,9 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     const siteId = 4;
 
     this.damageReportingService.printWorkOrder(estimateId, siteId);
+  }
+  completeStep() {
+    debugger;
+    this.submitted.emit();
   }
 }
