@@ -7,6 +7,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  ViewChild
 } from "@angular/core";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
 import {
@@ -14,6 +15,7 @@ import {
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
+  Validators,
 } from "@angular/forms";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { Subject } from "rxjs/internal/Subject";
@@ -25,11 +27,15 @@ import {
 } from "../models/model.interface";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { Router, ActivatedRoute } from "@angular/router";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { DamageReportingService } from "../../damage-estimation/damage-reporting/service/damage-reporting.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { WojoOrdersComponent } from "../wojo-orders.component";
 
 @Component({
   selector: "app-work-order",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NzIconModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule, NzIconModule, FormsModule,StatusMessageComponent],
   templateUrl: "./work-order.component.html",
   styleUrl: "./work-order.component.css",
 })
@@ -53,17 +59,42 @@ export class WorkOrderComponent
   maxValue = 10;
   repairItem: JobOrderDetail[] = [];
   @Output() dataSent = new EventEmitter<string>();
-
+  selectedForemanId: string = "";
   WorkOrderDataView = FormGroup;
+  estimateId: number;
+  StaffIdValue: any;
+  confirmationMessage = '';
+  pendingConfirmation = false;
+  EstimateID: number;
+  statusMessage:any;
+  statusType:any;
+  confirmationAction: 'deleteJobOrder' | 'deleteWorkOrder' | 'printAfterUpdate' | null = null;
+  confirmationCallback: ((confirmed: boolean) => void) | null = null;
+  @Output() submitted = new EventEmitter<void>();
+  private sharedService2 = inject(SharedDataService2);
+  // @ViewChild(WojoOrdersComponent) wojoOrdersComp!: WojoOrdersComponent;
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService
+    private orderService: WorkJobOrderService,
+    private workjoborderService: WorkJobOrderService,
+    private router:Router,
+    private damageReportingService: DamageReportingService,
+    private route: ActivatedRoute,
+    public act:WojoOrdersComponent
+    
+
   ) {
     super(inject);
   }
 
   ngOnInit(): void {
+    this.route.queryParams
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((params) => {
+      this.estimateId = params["id"];
+    });
+
     this.initializeForm();
     this.getWorkOrderData();
     this.getForeManData();
@@ -107,6 +138,7 @@ export class WorkOrderComponent
       OperatorId: [null],
       ISOSizeTypeId: [null],
       ModeCodeDescription: [""],
+      selectedForemanId:["",[Validators.required]]
     });
   }
 
@@ -131,6 +163,7 @@ export class WorkOrderComponent
               EstimateStatus: this.workOrder.EstimateStatus,
               EstimateCompletedOn: this.workOrder.EstimateCompletedOn,
               EstimateID: this.workOrder.EstimateID,
+              selectedForemanId: (this.workOrder as any).AssignedTo || ""
             });
             this.getRepairSetItemDetail();
           }
@@ -144,6 +177,113 @@ export class WorkOrderComponent
           );
         },
       });
+  }
+
+  showDeleteConfirmation() {
+    this.pendingConfirmation = true;
+   this.confirmationAction = 'deleteWorkOrder';
+    this.confirmationMessage = "Are you sure you want to delete the Work Order?"
+  }
+
+  print() {
+    this.pendingConfirmation = true;
+   this.confirmationAction = 'printAfterUpdate';
+    this.confirmationMessage = "Do you want to print the Work Order?"
+  }
+  
+  confirmAction() {
+    debugger
+    this.pendingConfirmation = false;
+  
+   if (this.confirmationAction === 'deleteWorkOrder') {
+      this.deleteWorkOrder();
+    }else if (this.confirmationAction === 'printAfterUpdate') {
+      this.printEstimate();
+      this.submitted.emit();
+    }
+  
+    this.confirmationAction = null;
+
+    if (this.confirmationCallback) {
+      this.confirmationCallback(true); 
+      this.confirmationCallback = null;
+    }
+  }
+  
+  cancelAction() {
+    debugger
+    this.pendingConfirmation = false;
+
+    if (this.confirmationCallback) {
+      this.confirmationCallback(false); // false means user declined
+      this.confirmationCallback = null;
+    }
+    
+    this.confirmationAction = null;
+  }
+  
+
+  updateWorkOrderData() {
+    const data = {
+      GeoId: 4,
+      EstimateID: this.estimateId,
+      StaffId: this.StaffIdValue,
+      CrtBy: 4,
+    };
+    if(this.WorkOrderForm.invalid){
+      this.WorkOrderForm.markAllAsTouched();
+      return;
+    }
+    this.workjoborderService.updatejoborder(data).subscribe({
+      next: (res) => {
+        this.print();
+        this.pendingConfirmation = true;
+        // this.submitted.emit();
+
+        this.confirmationCallback=(confirmed :boolean)=>{
+          if(!confirmed){
+            debugger
+            this.act.completeStep();       }
+        }
+      },
+      error: (error) => {
+        this.logger?.error(
+          "Error Occured",
+          error,
+          this.constructor.name,
+          "updateJobOrder"
+        );
+      },
+    });
+  }
+
+  printEstimate() {
+    this.route.queryParams.subscribe((params) => {
+      this.EstimateID = params["id"];
+    });
+    const estimateId = Number(this.EstimateID);
+    const siteId = 4;
+ 
+    this.damageReportingService.printWorkOrder(estimateId, siteId);
+  }
+
+  deleteWorkOrder() {
+    const EstiamteID = this.estimateId;
+    const SiteID = 4;
+    this.workjoborderService.deleteWorkOrder(EstiamteID, SiteID).subscribe({
+      next: (response) => {
+        const message =
+          response.description || "Work Order Deleted Successfully.";
+        const type = response.type === "ERROR" ? "error" : "error";
+        this.sharedService2.setStatusMessage(message, type);
+        this.router.navigate(["/container"]);
+      },
+      error: (error) => {
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
+        this.router.navigate(["/container"]);
+      },
+    });
   }
 
   getSpDetails() {
@@ -203,6 +343,11 @@ export class WorkOrderComponent
       });
   }
 
+  onForemanChange() {
+    const selectedId = this.WorkOrderForm.get('selectedForemanId')?.value;
+    this.dataSent.emit(selectedId);
+  }
+
   getForeManData(): void {
     this.orderService
       .getStaffDetails(this.siteID)
@@ -233,11 +378,6 @@ export class WorkOrderComponent
 
   toggleEdit(item: any) {
     item.IsEditable = !item.IsEditable;
-  }
-
-  onForemanChange(event: Event) {
-    const selectElement = event.target as HTMLSelectElement;
-    this.dataSent.emit(selectElement.value);
   }
 
   ngOnDestroy(): void {
