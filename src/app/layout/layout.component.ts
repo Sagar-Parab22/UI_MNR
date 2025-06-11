@@ -112,7 +112,6 @@ export class LayoutComponent implements OnInit {
     this.activeMenu = this.topLevelRoute;
 
     this.getSite();
-    this.username = sessionStorage.getItem("username");
     this.setDefaultSubTab(this.activeMenu);
     
     this.fetchMenu();
@@ -271,7 +270,7 @@ export class LayoutComponent implements OnInit {
   }
 
   logout() {
-    localStorage.clear();
+    // localStorage.clear();
     // this.router.navigate(['/login']);
     window.location.href = environment.logoutUrl;
   

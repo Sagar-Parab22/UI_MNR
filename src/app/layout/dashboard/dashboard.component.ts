@@ -71,13 +71,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
           }
 
           if (response.SessionInfo?.Token) {
-            sessionStorage.setItem("token", response.SessionInfo.Token);
+            localStorage.setItem("token", response.SessionInfo.Token);
           }
 
           const sites = response.Sites;
           if (sites && sites.length > 0) {
             const siteId = sites[0].SiteID.toString();
-            sessionStorage.setItem("siteId", siteId);
+            localStorage.setItem("siteId", siteId);
             this.logger.info("Site ID stored successfully");
             this.loadSiteId();
           } else {
@@ -91,7 +91,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private loadSiteId(): void {
-    const siteId = sessionStorage.getItem("siteId");
+    const siteId = localStorage.getItem("siteId");
     if (siteId) {
       // Handle site ID loading logic
     }
