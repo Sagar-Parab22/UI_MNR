@@ -42,4 +42,8 @@ export class AddPartService {
     );
   }
 
+  getMappedStockPart(itemBody: any){
+    return this.baseApiService.post(API_URLS.ESTIMATION_CREATION.STOCKPART_MAPPING,itemBody);
+  }
+
 }
