@@ -101,7 +101,6 @@ export class JobOrderReassignComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: any[]) => {
-          debugger;
           this.damageData = data;
         },
         error: (error: Error) => {

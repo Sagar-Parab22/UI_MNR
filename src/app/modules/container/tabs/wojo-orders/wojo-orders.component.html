@@ -1,23 +1,13 @@
 <div class="flex items-center justify-center gap-8 text-400">
   <label class="inline-flex items-center gap-2">
-    <input
-      type="radio"
-      name="orderType"
-      value="work"
-      [(ngModel)]="selectedOrderType"
-      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500"
-    />
+    <input type="radio" name="orderType" value="work" [(ngModel)]="selectedOrderType"
+      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500" />
     <span>Work Order</span>
   </label>
 
   <label class="inline-flex items-center gap-2">
-    <input
-      type="radio"
-      name="orderType"
-      value="job"
-      [(ngModel)]="selectedOrderType"
-      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500"
-    />
+    <input type="radio" name="orderType" value="job" [(ngModel)]="selectedOrderType"
+      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500" />
     <span>Job Order</span>
   </label>
 </div>
@@ -30,57 +20,53 @@
   </div>
 </div>
 
-<app-work-order  *ngIf="selectedOrderType === 'work'" (dataSent)="onWorkOrderData($event)"></app-work-order>
+<app-work-order *ngIf="selectedOrderType === 'work'" (dataSent)="onWorkOrderData($event)"></app-work-order>
 <app-job-order-list *ngIf="selectedOrderType === 'job'"></app-job-order-list>
 
 <ng-container *ngIf="selectedOrderType === 'job' && updateJobOrderFlag">
-  <app-job-order-list [showReassignPanel]="reAssignFlag" ></app-job-order-list>
+  <app-job-order-list [showReassignPanel]="reAssignFlag"></app-job-order-list>
   <!-- <app-job-order-reassign></app-job-order-reassign> -->
 </ng-container>
-      <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
-<div class="flex items-center justify-between px-4 py-3">
-  <!-- Left-aligned Print button -->
-  <button class="btn-cancel" (click)="printEstimate()">Print</button>
+<app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+<div class="flex flex-col gap-4 px-4 py-3">
 
-  <!-- Right-aligned Actions -->
+  <!-- Work Order Section -->
   <ng-container *ngIf="selectedOrderType === 'work'">
-
-    <div class="p-4 grid md:grid-cols-2 gap-2">
+    <div class="grid md:grid-cols-2 gap-4">
       <div>
-        <!-- Your label -->
         <p class="text-400">Assign the Work Order to Foreman <span class="text-red-500">*</span></p>
-        <select class="textbox-250 text-400"  (change)="onForemanChange($event)" >
-          <option *ngFor="let foreman of foremanData"  [value]="foreman.Id">
+        <select class="textbox-250 text-400" (change)="onForemanChange($event)">
+          <option value="" disabled selected>Select</option>
+          <option *ngFor="let foreman of foremanData" [value]="foreman.Id">
             {{ foreman.FullName }}
           </option>
         </select>
       </div>
-      <!-- <div>
-        <p class="text-400">Remarks (if any)</p>
-        <textarea rows="3" class="w-full border border-border-grey rounded px-3 py-1 text-400"></textarea>
-      </div> -->
-      </div>
+    </div>
 
-
-    <div class="flex items-center space-x-2">
+    <div class="flex justify-end gap-2">
       <button class="btn-warning" (click)="showDeleteConfirmation('deleteWorkOrder')">Delete Work Order</button>
       <button class="btn-add text-white" (click)="updateWorkOrderData()">Update Work Order</button>
     </div>
   </ng-container>
 
+  <!-- Job Order Section -->
   <ng-container *ngIf="selectedOrderType === 'job'">
-    <div class="flex items-center space-x-2">
-      <button class="btn-warning" (click)="showDeleteConfirmation('deleteJobOrder')">Delete Job Order</button>
-      <button
-        *ngIf="updateJobOrderFlag"
-        class="bg-gray-300 btn-cancel"
-        (click)="showReAssign()"
-      >
-        Re-assign Job Order
-      </button>
-      <button class="btn-add text-white" (click)="updateJobOrder()">
-        Update Job Order
-      </button>
-    </div>
+      <div *ngIf="updateJobOrderFlag">
+        <button class="bg-gray-300 btn-cancel" (click)="showReAssign()">
+          Re-assign Job Order
+        </button>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button class="btn-warning" (click)="showDeleteConfirmation('deleteJobOrder')">
+          Delete Job Order
+        </button>
+
+        <button class="btn-add text-white" (click)="updateJobOrder()">
+          Update Job Order
+        </button>
+      </div>
   </ng-container>
+
 </div>
