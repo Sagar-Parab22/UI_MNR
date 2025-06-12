@@ -66,10 +66,15 @@ export class ClouserService {
     );
   }
 
-  getTimeSheet(JobNumber: string, StaffId: number): Observable<any> {
+  getTimeSheet(
+    JobNumber: string,
+    StaffId: number,
+    EstimateDetailID: number
+  ): Observable<any> {
     const headers = new HttpHeaders({
       JobNumber: JobNumber.toString(),
       StaffId: StaffId.toString(),
+      EstimateDetailId: EstimateDetailID.toString(),
     });
 
     return this.baseApiService.getHeaders(API_URLS.CLOUSER.TIMESHEET_LIST, {

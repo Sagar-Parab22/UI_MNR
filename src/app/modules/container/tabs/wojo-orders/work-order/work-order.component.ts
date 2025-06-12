@@ -66,9 +66,9 @@ export class WorkOrderComponent
   confirmationMessage = '';
   pendingConfirmation = false;
   EstimateID: number;
-  statusMessage:any;
-  statusType:any;
-  confirmationAction: 'deleteJobOrder' | 'deleteWorkOrder' | 'printAfterUpdate' | null = null;
+  statusMessage: string | null = null;
+  statusType: 'success' | 'error' = 'success';
+  confirmationAction: 'deleteWorkOrder' | 'printAfterUpdate' | null = null;
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   @Output() submitted = new EventEmitter<void>();
   private sharedService2 = inject(SharedDataService2);
@@ -96,9 +96,27 @@ export class WorkOrderComponent
     });
 
     this.initializeForm();
-    this.getWorkOrderData();
+    // this.getWorkOrderData();
     this.getForeManData();
     this.getSpDetails();
+    
+    this.sharedService2.statusMessage$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((message) => {
+      this.statusMessage = message;
+    });
+  
+  this.sharedService2.statusType$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((type) => {
+      this.statusType = type;
+    });
+    
+    this.sharedService2.refresh$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(() => {
+      this.getWorkOrderData();
+    });
   }
 
   initializeForm(): void {
@@ -343,9 +361,11 @@ export class WorkOrderComponent
       });
   }
 
-  onForemanChange() {
+  onForemanChange(event: Event) {
     const selectedId = this.WorkOrderForm.get('selectedForemanId')?.value;
     this.dataSent.emit(selectedId);
+    const selectedValue = +(event.target as HTMLSelectElement).value;
+    this.StaffIdValue = selectedValue;
   }
 
   getForeManData(): void {

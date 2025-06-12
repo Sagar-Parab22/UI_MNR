@@ -1,5 +1,7 @@
 
 <form [formGroup]="WorkOrderForm">
+  <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+
 <!-- Work Order Header -->
 <div class="border-b border-border-grey pb-2 mb-4">
   <hr class="p-2" />
@@ -108,7 +110,7 @@
     <select
     formControlName="selectedForemanId"
       class="textbox-250 text-400"
-      (change)="onForemanChange()"
+      (change)="onForemanChange($event)"
       [value]="selectedForemanId"
     >
       <option value="">Select</option>

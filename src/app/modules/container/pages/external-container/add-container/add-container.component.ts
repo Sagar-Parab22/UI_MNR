@@ -304,6 +304,7 @@ export class AddContainerComponent
         GeoId: Number(formValue.GeoId),
         PhysicalInFlw: String(formValue.PhysicalInFlw),
       };
+      this.isSubmitting = true;
 
       this.containerService.saveContainer(dto).subscribe({
         next: (response: any) => {
@@ -311,12 +312,14 @@ export class AddContainerComponent
             response.description || "External Container Added Successfully.";
           const type = response.type === "ERROR" ? "error" : "success";
           this.sharedService2.setStatusMessage(message, type);
+          this.isSubmitting=false;
           this.router.navigate(["/container"]);
         },
         error: (error) => {
           const message = error?.error?.description || "Something went wrong.";
           this.sharedService2.setStatusMessage(message, "error");
           this.router.navigate(["/container"]);
+          this.isSubmitting=false;
         },
       });
     } else {

@@ -270,7 +270,7 @@ export class ApproveEstimationComponent
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
       next: (response) => {
-        const message = response.description || "Update completed.";
+        const message = response.description || "Estimation is Approved.";
           const type = response.type === "ERROR" ? "error" : "success";
           this.sharedService2.setStatusMessage(message, type);
         this.submitted.emit();
