@@ -15,11 +15,13 @@ import { SparesService } from "../../services/spares.service";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 import { MastersService } from "../../../masters/services/masters.service";
+import { VendorDataService } from "../../services/vendor-data.service";
+import { ConfirmDeleteComponent } from "../../../../shared/components/confirm-delete/confirm-delete.component";
 
 @Component({
   selector: "app-vendor-list",
   standalone: true,
-  imports: [CommonModule, NzIconModule, FormsModule],
+  imports: [CommonModule, NzIconModule, FormsModule, ConfirmDeleteComponent],
   templateUrl: "./vendor-list.component.html",
   styleUrl: "./vendor-list.component.css",
 })
@@ -30,21 +32,36 @@ export class VendorListComponent implements OnInit, OnChanges {
 
   // Input property to receive vendor data from parent
   @Input() vendorForms: VendorFormItem[] = [];
+  private _vendorData: VendorFormItem[] = [];
 
-  @Input() vendorData: any[];
+  @Input() // not required
+  set vendorData(value: VendorFormItem[]) {
+    if (value && Array.isArray(value)) {
+      this._vendorData = [...value]; // clone to avoid mutation
+      this.vendorStockDataArray = [...this._vendorData];
+      //console.log('SETTER fired → vendorStockDataArray updated:', this.vendorStockDataArray);
+    }
+  }
 
+  vendorDataService = inject(VendorDataService);
   readonly sparesService = inject(SparesService);
   partNo: string | null = null;
   inventoryID: number = 0;
   currencyList: any[] = [];
   vendorList: any;
   vendorStockDataArray: any[] = [];
+  pendingDeleteVendor: VendorFormItem | null = null;
+  pendingDeleteIndex: number | null = null;
+  vendorName: string = "";
 
   constructor(
     private route: ActivatedRoute,
     private masterService: MastersService
   ) {
     this.loadCurrencies();
+  }
+  get vendorData(): VendorFormItem[] {
+    return this._vendorData;
   }
 
   ngOnInit(): void {
@@ -62,17 +79,6 @@ export class VendorListComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-
-    // if (changes['vendorData'] && this.vendorData?.length) {
-    //     this.populateVendorStockData(this.vendorData);
-    // }
-    console.log("Vendor Data onchnages:", this.vendorData);
-
-    if (changes['vendorData'] && this.vendorData?.length) {
-      this.appendToVendorStockData(this.vendorData);
-    }
-
-
     if (changes["vendorForms"]) {
       // Ensure IDs are assigned properly
       if (this.vendorForms) {
@@ -111,40 +117,93 @@ export class VendorListComponent implements OnInit, OnChanges {
         Vendor
       })
     );
-
-    console.log("Vendor Stock Data Array:", this.vendorStockDataArray);
   }
 
-  appendToVendorStockData(vendorData: any[]): void {
-    this.vendorStockDataArray = [
-      ...this.vendorStockDataArray,
-      ...vendorData
-    ];
+  trackById(index: number, item: any): any {
+    return item.ID;
+  }
 
-    console.log("Updated Vendor Stock Data Array:", this.vendorStockDataArray);
+  updateOrAddVendorRow(vendor: VendorFormItem): void {
+    if (!vendor) return;
+
+    if (vendor.ID && vendor.ID !== 0) {
+      // 🔁 Update existing backend row
+      const index = this.vendorStockDataArray.findIndex(v => v.ID === vendor.ID);
+      if (index !== -1) {
+        this.vendorStockDataArray[index] = { ...vendor };
+      }
+    } else {
+      // ➕ Add new row
+      this.vendorStockDataArray = [...this.vendorStockDataArray, { ...vendor }];
+    }
+    // Always trigger rebind
+    this.vendorStockDataArray = [...this.vendorStockDataArray];
+
+    this.vendorDataService.setVendorStockData(this.vendorStockDataArray);
+  }
+
+  triggerDelete(vendor: VendorFormItem, index: number): void {
+  
+    vendor.SingleDeleteID =vendor.ID
+    vendor.ID=this.inventoryID;
+
+    this.vendorName = vendor.Vendor; // Store the vendor name for the delete confirmation
+    this.pendingDeleteVendor = vendor;
+    this.pendingDeleteIndex = index;
+  }
+
+  deleteNewVendor(index: number): void {
+    this.vendorStockDataArray.splice(index, 1);
+    this.vendorStockDataArray = [...this.vendorStockDataArray]; // Force UI update
+
+    this.vendorDataService.setVendorStockData(this.vendorStockDataArray);
+  }
+
+  confirmDelete(): void {
+
+    if (!this.pendingDeleteVendor || this.pendingDeleteIndex === null) return;
+    this.vendorName = this.pendingDeleteVendor.Vendor
+
+    if (this.pendingDeleteVendor.ID === 0) {
+      this.deleteNewVendor(this.pendingDeleteIndex);
+    } else {
+      this.deleteVendor(this.pendingDeleteVendor.ID, this.pendingDeleteVendor);
+    }
+    this.clearPendingDelete();
+  }
+
+  cancelDelete(): void {
+    this.clearPendingDelete();
+  }
+
+  private clearPendingDelete(): void {
+    this.pendingDeleteVendor = null;
+    this.pendingDeleteIndex = null;
   }
 
   // Method to handle edit request and emit to parent
   editVendor(vendor: VendorFormItem): void {
-    console.log("Edit Vendor:", vendor);
-    this.editVendorEvent.emit({ ...vendor });
+    // console.log("Edit Vendor:", vendor);
+    if (vendor.ID !== 0) {
+      this.editVendorEvent.emit({ ...vendor });
+    }
+
   }
 
   // Method to handle delete with proper event emission
-  deleteVendor(id: number): void {
-    if (confirm("Are you sure you want to delete this vendor?")) {
-      this.sparesService.deleteVendor(id).subscribe({
-        next: () => {
-          // Update local array and emit to parent
-          const updatedVendors = this.vendorForms.filter((v) => v.ID !== id);
-          this.vendorForms = [...updatedVendors];
-          this.vendorsUpdated.emit(this.vendorForms);
-        },
-        error: (error) => {
-          // console.error("Error deleting vendor:", error);
-        },
-      });
-    }
+  deleteVendor(id: number, vendor: any): void {
+
+    this.sparesService.deleteVendor(id, vendor).subscribe({
+      next: () => {
+
+        this.vendorStockDataArray = this.vendorStockDataArray.filter(v => v.ID !== id);
+        this.vendorDataService.setVendorStockData(this.vendorStockDataArray);
+      },
+      error: (error) => {
+        // console.error("Error deleting vendor:", error);
+      },
+    });
+    
   }
 
   loadCurrencies(): void {

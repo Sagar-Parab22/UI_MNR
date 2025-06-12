@@ -1,5 +1,11 @@
 <div class="border border-border-grey overflow-hidden">
-  <h3 class="text-700-title p-2">Added Vendors</h3>
+  <div class="flex items-center justify-between p-2">
+    <h3 class="text-700-title p-2">Added Vendors</h3>
+    <div>
+      <app-confirm-delete [vendorName]="vendorName" *ngIf="pendingDeleteVendor" (confirm)="confirmDelete()"
+        (cancel)="cancelDelete()"></app-confirm-delete>
+    </div>
+  </div>
 
   <table class="w-full table-auto text-400 border-t border-border-grey">
     <thead>
@@ -15,7 +21,8 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let vendor of vendorStockDataArray" class="border-t border-border-grey">
+      <tr *ngFor="let vendor of vendorStockDataArray;let i = index; trackBy: trackById"
+        class="border-t border-border-grey">
         <td class="px-3 py-2">{{ vendor.Vendor }}</td>
         <td class="px-3 py-2">{{ vendor.ManufacturerName }}</td>
         <td class="px-3 py-2">{{ vendor.ManufacturerPartNo }}</td>
@@ -25,10 +32,16 @@
         <td class="px-3 py-2">{{ vendor.CurrencyName }}</td>
         <td class="px-2 py-2 text-center align-middle">
           <div class="flex justify-center items-center gap-2">
-            <button (click)="deleteVendor(vendor.ID)" class="p-1" type="button">
+            <button (click)="triggerDelete(vendor, i)" class="p-1" type="button">
               <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
             </button>
-            <button (click)="editVendor(vendor)" class="p-1" type="button">
+            <!-- <button *ngIf="vendor.ID !== 0" (click)="deleteVendor(vendor.ID)" class="p-1" type="button">
+              <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
+            </button>
+            <button *ngIf="vendor.ID === 0" (click)="deleteNewVendor(i)" class="p-1" type="button">
+              <nz-icon nzType="delete" nzTheme="outline" class="text-text-red"></nz-icon>
+            </button> -->
+            <button *ngIf="vendor.ID !== 0" (click)="editVendor(vendor)" class="p-1" type="button">
               <nz-icon nzType="edit" nzTheme="outline" class="text-text-blue"></nz-icon>
             </button>
           </div>

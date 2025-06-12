@@ -326,13 +326,13 @@ export class SparesService {
     return of(updatedVendor);
   }
  
-  deleteVendor(id: number): Observable<void> {
+  deleteVendor(id: number, vendor:any): Observable<void> {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       // const encodedId = btoa(id.toString());
       headersObj['ID'] = id.toString();
     }
-    return this.baseApiService.deleteWithHeaders<void>(API_URLS.SPAREPARTS_INVENTORY.DELETEVENDORS, headersObj);
+    return this.baseApiService.post(API_URLS.SPAREPARTS_INVENTORY.DELETEVENDORS, vendor);
   }
 
   

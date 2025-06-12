@@ -5,6 +5,7 @@ import {
   Input,
   OnInit,
   Output,
+  ViewChild,
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { ReactiveFormsModule, FormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
@@ -42,6 +43,7 @@ export class AddVendorComponent implements OnInit {
 
   @Output()
   vendorAddedEvent = new EventEmitter();
+  @ViewChild('vendorListRef') vendorListRef!: VendorListComponent;
 
   readonly masterService = inject(MastersService);
   readonly inventoryService = inject(InventoryService);
@@ -49,6 +51,8 @@ export class AddVendorComponent implements OnInit {
 
   vendorNewForm: FormGroup;
   vendorFormArray: any[] = [];
+  selectedVendor: VendorFormItem | null = null;
+  updatedVendorToSend: VendorFormItem | null = null;
 
   vendorForm: VendorFormItem = {
     ID: 0,
@@ -122,16 +126,7 @@ export class AddVendorComponent implements OnInit {
     });
   }
 
-  addNewVendor() {
-    if (this.vendorNewForm.valid) {
-      this.vendorFormArray = [...this.vendorFormArray, this.vendorNewForm.value];
-    }
-    this.vendorAddedEvent.emit(this.vendorFormArray);
-    this.vendorNewForm.reset();
-    if (this.isEditVendor) {
-      this.isEditVendor = false;
-    }
-  }
+
 
   onCurrencyChange(event: any): void {
     const selectedCurrency = this.currencyList.find(
@@ -150,9 +145,7 @@ export class AddVendorComponent implements OnInit {
 
   setFormValues(vendorData: any) {
     this.isEditVendor = true;
-
-    // console.log("vendor data in setFormValues", vendorData);
-
+    this.selectedVendor = vendorData;
     this.vendorNewForm.patchValue({
       ID: vendorData.ID,
       Vendor: vendorData.Vendor,
@@ -171,7 +164,23 @@ export class AddVendorComponent implements OnInit {
     }
   }
 
+  addNewVendorRow(): void {
+    const formValue = this.vendorNewForm.value;
 
+    const vendorToSend: VendorFormItem = {
+      ...this.selectedVendor,
+      ...formValue,
+      ID: this.selectedVendor?.ID || 0
+    };
+
+    // 🔁 Send the row explicitly to child
+    this.vendorListRef.updateOrAddVendorRow(vendorToSend);
+
+    // reset
+    this.vendorNewForm.reset();
+    this.selectedVendor = null;
+    this.isEditVendor = false;
+  }
 
 
   refreshPage(): void {
@@ -203,17 +212,6 @@ export class AddVendorComponent implements OnInit {
       DeleteID: this.InventoryData.DeleteID || [],
     };
 
-    // this.sparesService.addParts(inventoryData).subscribe({
-    //   next: (response) => {
-    //     if (response?.ID) {
-    //       this.InventoryData.ID = response.ID;
-    //       this.addVendor();
-    //     }
-    //   },
-    //   error: (error) => {
-    //     // console.error("Error adding part:", error);
-    //   },
-    // });
   }
 
   newInventory() {
@@ -242,8 +240,6 @@ export class AddVendorComponent implements OnInit {
       this.addVendor();
     }
   }
-
-
 
 
   addVendor() {
@@ -297,7 +293,7 @@ export class AddVendorComponent implements OnInit {
       next: (response) => {
         this.isSubmitting = false;
         this.loadVendors();
-        this.resetVendorForm();
+        // this.resetVendorForm();
       },
       error: (error) => {
         this.isSubmitting = false;
@@ -305,15 +301,15 @@ export class AddVendorComponent implements OnInit {
     });
   }
 
-  resetVendorForm(): void {
-    this.vendorForm.Vendor = "";
-    this.vendorForm.ManufacturerName = "";
-    this.vendorForm.ManufacturerPartNo = "";
-    this.vendorForm.OpeningQuantity = 0;
-    this.vendorForm.StockInQuantity = 0;
-    this.vendorForm.Price = 0;
-    this.vendorForm.CurrencyID = 0;
-  }
+  // resetVendorForm(): void {
+  //   this.vendorForm.Vendor = "";
+  //   this.vendorForm.ManufacturerName = "";
+  //   this.vendorForm.ManufacturerPartNo = "";
+  //   this.vendorForm.OpeningQuantity = 0;
+  //   this.vendorForm.StockInQuantity = 0;
+  //   this.vendorForm.Price = 0;
+  //   this.vendorForm.CurrencyID = 0;
+  // }
 
 
 

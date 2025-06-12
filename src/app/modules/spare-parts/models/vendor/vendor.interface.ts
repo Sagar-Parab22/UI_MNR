@@ -27,6 +27,8 @@ export interface VendorFormItem {
   PartNo: string;
   AvailableQuantity: number;
   ClosingQuantity: number;
+  SingleDeleteID?: number;
+
 }
 
 export interface SparePartPayload {

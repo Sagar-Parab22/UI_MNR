@@ -60,7 +60,7 @@
           <!-- Add Vendor Button -->
           <div class="flex items-end h-full">
             <div class="flex items-end gap-4 mb-[13px]">
-              <button type="button" class="btn-add" (click)="addNewVendor()" [disabled]="vendorNewForm.invalid">
+              <button type="button" class="btn-add"  (click)="addNewVendorRow()" [disabled]="vendorNewForm.invalid">
                 {{ isEditVendor ? "Update" : "Add" }} Vendor
               </button>
               <button type="button" class="btn-cancel" (click)="resetForm()">
@@ -76,6 +76,6 @@
 
 <!-- Vendor List Component with proper input/output bindings -->
 <div class="mt-4">
-  <app-vendor-list [vendorData]="vendorFormArray" [vendorForms]="vendorForms"
+  <app-vendor-list #vendorListRef  [vendorData]="vendorFormArray" [vendorForms]="vendorForms"
     (vendorsUpdated)="onVendorsUpdated($event)" (editVendorEvent)="setFormValues($event)"></app-vendor-list>
 </div>

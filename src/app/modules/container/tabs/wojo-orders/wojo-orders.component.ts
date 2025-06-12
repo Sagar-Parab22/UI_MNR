@@ -319,7 +319,7 @@ confirmationCallback: ((confirmed: boolean) => void) | null = null;
     this.damageReportingService.printWorkOrder(estimateId, siteId);
   }
   completeStep(){
-    debugger
+    //
     this.submitted.emit();
   }
 }

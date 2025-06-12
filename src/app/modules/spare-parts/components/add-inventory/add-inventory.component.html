@@ -29,6 +29,11 @@
             type="text"
             formControlName="PartNo"
             class="textbox-180 text-400"
+            [readonly]="isEditMode"
+            [ngClass]="{
+              'textbox-180 text-400 bg-gray-100 text-gray-500 cursor-not-allowed': isEditMode,
+              'textbox-180 text-400': !isEditMode
+            }"
             appUppercase
           />
         </div>
@@ -130,7 +135,6 @@
           (vendorAdded)="onVendorAdded($event)"
           (vendorsUpdated)="onVendorsUpdated($event)"
           [InventoryData]="InventoryDatas"
-          (vendorAddedEvent)="onAddVendor($event)"
         ></app-add-vendor>
       </div>
 

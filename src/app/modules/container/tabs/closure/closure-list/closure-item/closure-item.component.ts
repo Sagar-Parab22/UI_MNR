@@ -359,7 +359,7 @@ export class ClosureItemComponent
       Flag: this.Flag,
       JONo: this.pendingJobOrderCompletionList.JONumber,
     };
-    debugger;
+    //debugger;
 
     this.clouserService
       .InsertTimeSheet(timeSheetDto)
