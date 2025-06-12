@@ -477,7 +477,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   getSharedData() {
-    debugger;
+    //debugger;
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;
@@ -782,7 +782,7 @@ if(this.parts.length> 0){
   }
 
   submit(event: string) {
-    debugger;
+    //debugger;
     const estimateDoneControl = this.damageForm.get("EstimateDoneBy");
 
     // Step 1: Add required validator (if not already added)

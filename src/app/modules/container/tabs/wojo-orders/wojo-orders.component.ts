@@ -333,8 +333,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
     this.damageReportingService.printWorkOrder(estimateId, siteId);
   }
-  completeStep() {
-    debugger;
+
+  completeStep(){
     this.submitted.emit();
   }
 }

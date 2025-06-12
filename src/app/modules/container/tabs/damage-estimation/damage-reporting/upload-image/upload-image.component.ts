@@ -62,11 +62,7 @@ export class UploadImageComponent implements OnInit {
 
   async onUpload() {
 
-    //if (this.selectedFiles.length === 0) return;
-    // const file = event.target.files[0];
-    // if (!file) return;
     for (const file of this.selectedFiles) {
-      // const fileName = file.name;
       const url = await this.blobService.uploadFile(file)
       this.uploadedImageUrl.push(url); // Add the URL to the array
       const fileName = getFileNameFromBlobUrl(url)
@@ -76,7 +72,7 @@ export class UploadImageComponent implements OnInit {
         .subscribe({
           next: (response: any) => {
             this.handleSuccess();
-            this.clearFileInput();
+           // this.clearFileInput();
           },
           error: (err: any) => {
             this.handleError()
@@ -85,6 +81,7 @@ export class UploadImageComponent implements OnInit {
     }
     this.selectedFiles = [];
     this.uploadedFiles = [];
+    this.clearFileInput();
   }
   handleSuccess() {
     this.statusMessage = 'Upload successful';

@@ -210,7 +210,7 @@ export class WorkOrderComponent
   }
   
   confirmAction() {
-    debugger
+    //
     this.pendingConfirmation = false;
   
    if (this.confirmationAction === 'deleteWorkOrder') {
@@ -229,7 +229,7 @@ export class WorkOrderComponent
   }
   
   cancelAction() {
-    debugger
+    //
     this.pendingConfirmation = false;
 
     if (this.confirmationCallback) {
@@ -260,7 +260,7 @@ export class WorkOrderComponent
 
         this.confirmationCallback=(confirmed :boolean)=>{
           if(!confirmed){
-            debugger
+            //debugger
             this.act.completeStep();       }
         }
       },
