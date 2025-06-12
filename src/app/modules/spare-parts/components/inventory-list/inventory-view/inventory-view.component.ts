@@ -42,6 +42,11 @@ export class InventoryViewComponent {
         this.partDetails.PartType = data[0].PartType;
         this.partDetails.PartCategory = data[0].PartCategory;
         this.partDetails.PartSubCategory = data[0].PartSubCategory;
+        this.partDetails.CedexCode = data[0].CedexCode;
+        this.partDetails.IsRefrigerant = data[0].IsRefrigerant;
+        this.partDetails.GasType = data[0].GasType;
+        this.partDetails.MaxQuantity = data[0].MaxQuantity;
+        this.partDetails.IsConsumable = data[0].IsConsumable;
         
         console.log('Fetched part details:', this.partDetails);
       },

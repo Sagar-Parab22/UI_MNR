@@ -29,6 +29,11 @@
             type="text"
             formControlName="PartNo"
             class="textbox-180 text-400"
+            [readonly]="isEditMode"
+            [ngClass]="{
+              'textbox-180 text-400 bg-gray-100 text-gray-500 cursor-not-allowed': isEditMode,
+              'textbox-180 text-400': !isEditMode
+            }"
             appUppercase
           />
         </div>
@@ -125,7 +130,7 @@
       <div class="border-b border-gray-300 py-2 mb-4"></div>
 
       <!-- Add Vendor Component -->
-      <div>
+      <div class="bg-gray-100 p-4 rounded-md shadow-sm">
         <app-add-vendor
           (vendorAdded)="onVendorAdded($event)"
           (vendorsUpdated)="onVendorsUpdated($event)"
@@ -153,8 +158,8 @@
             (click)="onSubmit()"
             [disabled]="inventoryForm.invalid"
           >
-            <span *ngIf="operationType == 'Add'">Add</span>
-            <span *ngIf="operationType == 'Edit'">Save</span>
+            <span *ngIf="operationType == 'Add'">Add Inventory</span>
+            <span *ngIf="operationType == 'Edit'">Update</span>
           </button>
         </div>
       </div>

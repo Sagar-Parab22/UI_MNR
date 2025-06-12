@@ -10,7 +10,7 @@ import { encodeBase64 } from "../utils/base64.util";
 export class BaseApiService {
   //private readonly BASE_URL = `${environment.apiBaseUrl}/`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   private readonly httpOptions = {
     headers: new HttpHeaders({ "Content-Type": "application/json" }),
@@ -133,6 +133,13 @@ export class BaseApiService {
 
     return this.http.delete<TResponse>(url, { headers });
   }
+
+  // deleteWithBodyOnly<TResponse>(
+  //   url: string,
+  //   body: any,
+  // ) : Observable<TResponse>{
+  //   return this.http.delete(url,body)
+  // }
 
   deleteWithBody<TResponse>(
     url: string,
