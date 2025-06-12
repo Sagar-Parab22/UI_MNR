@@ -55,8 +55,8 @@
         </div>
  
         <div class="flex gap-2">
-          <div class="w-[25%]">
-            <label class="block text-400">Material Qty <span class="text-red-500">*</span></label>
+          <div class="w-[30%]">
+            <label class="block text-sm font-medium text-gray-700">Material Qty <span class="text-red-500">*</span></label>
             <input type="number" class="textbox-150 w-full" formControlName="Qty" min="0" />
             <div *ngIf="damageForm.get('Qty')?.invalid && damageForm.get('Qty')?.touched" class="text-red-500 text-sm">
               <span *ngIf="damageForm.get('Qty')?.errors?.['required']">Material Quantity is required</span>
@@ -65,7 +65,7 @@
           </div>
  
           <div class="w-[25%]">
-            <label class="block text-400">Max Qty</label>
+            <label class="block text-sm font-medium text-gray-700">Max Qty</label>
             <input type="number" class="textbox-150 w-full" formControlName="Max" min="0" readonly />
             <div *ngIf="damageForm.get('Max')?.invalid && damageForm.get('Max')?.touched" class="text-red-500 text-sm">
               <span *ngIf="damageForm.get('Max')?.errors?.['required']">Max Quantity is required</span>
@@ -114,7 +114,7 @@
         <div class="flex gap-2">
           <!-- Material Qty -->
           <div class="w-[25%]">
-            <label class="block text-400">Length</label>
+            <label class="block text-sm font-medium text-gray-700">Length</label>
             <input type="number" class="textbox-150 w-full" formControlName="Length" min="0" />
             <div *ngIf="damageForm.get('Length')?.invalid && damageForm.get('Length')?.touched"
               class="text-red-500 text-sm">
@@ -124,7 +124,7 @@
           </div>
  
           <div class="w-[25%]">
-            <label class="block text-400">Width</label>
+            <label class="block text-sm font-medium text-gray-700">Width</label>
             <input type="number" class="textbox-150 w-full" formControlName="Width" min="0" />
             <div *ngIf="damageForm.get('Width')?.invalid && damageForm.get('Width')?.touched"
               class="text-red-500 text-sm">
@@ -134,7 +134,7 @@
           </div>
  
           <div class="w-[25%]">
-            <label class="block text-400">Height</label>
+            <label class="block text-sm font-medium text-gray-700">Height</label>
             <input type="number" class="textbox-150 w-full" formControlName="Height" min="0" />
             <div *ngIf="damageForm.get('Height')?.invalid && damageForm.get('Height')?.touched"
               class="text-red-500 text-sm">

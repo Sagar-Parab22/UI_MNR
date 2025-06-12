@@ -148,7 +148,8 @@ export class ClosureItemComponent
             );
             this.getTimeSheet(
               this.jobOrderData.StaffId,
-              this.jobOrderData.JONumber
+              this.jobOrderData.JONumber,
+              this.EstimateDetailID
             );
           }
         },
@@ -187,7 +188,8 @@ export class ClosureItemComponent
             );
             this.getTimeSheet(
               this.pendingJobOrderCompletionList.StaffId,
-              this.pendingJobOrderCompletionList.JONumber
+              this.pendingJobOrderCompletionList.JONumber,
+              this.EstimateDetailID
             );
           }
         },
@@ -226,9 +228,13 @@ export class ClosureItemComponent
       });
   }
 
-  getTimeSheet(staffId: number, JobNumber: string): void {
+  getTimeSheet(
+    staffId: number,
+    JobNumber: string,
+    EstimateDetailID: number
+  ): void {
     this.clouserService
-      .getTimeSheet(JobNumber, staffId)
+      .getTimeSheet(JobNumber, staffId, EstimateDetailID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
@@ -359,7 +365,7 @@ export class ClosureItemComponent
       Flag: this.Flag,
       JONo: this.pendingJobOrderCompletionList.JONumber,
     };
-    debugger;
+    //debugger;
 
     this.clouserService
       .InsertTimeSheet(timeSheetDto)
@@ -368,7 +374,8 @@ export class ClosureItemComponent
         next: (data) => {
           this.getTimeSheet(
             this.pendingJobOrderCompletionList.StaffId,
-            this.pendingJobOrderCompletionList.JONumber
+            this.pendingJobOrderCompletionList.JONumber,
+            this.EstimateDetailID
           );
         },
         error: (error) => {

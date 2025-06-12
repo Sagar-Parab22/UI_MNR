@@ -117,10 +117,12 @@ export class JobOrderComponent
         this.estimateID = params['id'];
       });
       
-    this.getJobOrderData();
+    // this.getJobOrderData();
     this.getForeManData();
     this.getWorkOrderData();
     this.getSpDetails();
+
+   
 
     this.sharedService2.statusMessage$
     .pipe(takeUntil(this.destroy$))
@@ -134,7 +136,11 @@ export class JobOrderComponent
       this.statusType = type;
     });
 
-
+    this.sharedService2.refresh$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(() => {
+      this.getJobOrderData();
+    });
   }
 
   showStatusMessage(message: string, type: 'success' | 'error' = 'success') {
