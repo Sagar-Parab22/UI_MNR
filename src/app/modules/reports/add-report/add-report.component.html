@@ -1,0 +1,70 @@
+<div>
+  <!-- Breadcrumb -->
+  <div class="text-400-breadcrumb mb-3">
+    <a class="text-text-blue cursor-pointer" (click)="onCancel()"
+      >Report List</a
+    >
+    <span class="mx-1 text-gray-500">&gt;&gt;</span>
+    <span>Add New Report Request</span>
+  </div>
+</div>
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="reportForm"
+>
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <div class="flex items-center gap-2 py-2">
+      <h2 class="text-700-title">Add New Report Request</h2>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 sm:grid-cols-4 gap-4 mb-4">
+    <!-- Report Name -->
+    <div>
+      <p class="text-400">Report Name</p>
+      <input
+        type="text"
+        class="textbox-250 text-400"
+        formControlName="reportName"
+      />
+    </div>
+
+    <!-- Report Type (Dropdown) -->
+    <div>
+      <p class="text-400">Report Type</p>
+      <select class="textbox-250 text-400" formControlName="reportType">
+        <option value="" disabled>Select Report Type</option>
+        <option *ngFor="let type of reportTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Report File Type (Dropdown) -->
+    <div>
+      <p class="text-400">Report File Type</p>
+      <select class="textbox-250 text-400" formControlName="fileType">
+        <option value="" disabled>Select File Type</option>
+        <option *ngFor="let type of fileTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn-cancel" (click)="onCancel()">
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="btn-add"
+      (click)="onSubmit()"
+      [disabled]="reportForm.invalid || isSubmitting"
+    >
+      Add
+    </button>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<!-- Title and Actions -->
+<form [formGroup]="filterForm">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
+      <span class="text-700-title py-2">Report List</span>
+      <button
+        class="ml-auto btn-add whitespace-nowrap"
+        (click)="addNewReport()"
+      >
+        + New Report
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex justify-between flex-wrap items-center gap-4 mb-4">
+      <div class="flex flex-wrap items-center gap-4">
+        <input
+          type="search"
+          placeholder="Search"
+          formControlName="searchTerm"
+          class="textbox-150 text-400 mb-0"
+        />
+
+        <div class="flex items-center gap-2">
+          <label class="text-400 mb-0">Report Type</label>
+          <select
+            class="textbox-150 text-400 mb-0"
+            formControlName="reportType"
+          >
+            <option value="All">All</option>
+            <option *ngFor="let type of reportTypes" [value]="type">
+              {{ type }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right Side: Export Button -->
+      <div>
+        <button (click)="exportToExcel()" class="flex items-center gap-2">
+          <nz-icon
+            nzType="file-excel"
+            class="text-btn-excel text-text-green"
+            nzTheme="fill"
+          ></nz-icon>
+          <span class="text-400 mb-0 text-text-blue text-center">
+            Export List to Excel
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Records per Page -->
+    <div class="border-y border-border-grey py-2 mb-2">
+      <app-records-per-page
+        [totalRecords]="rows.length"
+        (pageSizeChange)="onPageSizeChanged($event)"
+      ></app-records-per-page>
+    </div>
+
+    <!-- Table -->
+    <div class="w-full overflow-x-auto">
+      <table class="min-w-full text-400 border border-border-grey">
+        <thead class="bg-bg-grey text-left">
+          <tr>
+            <th class="px-2 py-2">Report ID</th>
+            <th class="px-2 py-2">Report Name</th>
+            <th class="px-2 py-2">Report Type</th>
+            <th class="px-2 py-2">Report File Type</th>
+            <th class="px-2 py-2">No. of Downloads</th>
+            <th class="px-2 py-2">Created By</th>
+            <th class="px-2 py-2">Created On</th>
+            <th class="px-2 py-2 text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let row of pagedRows; let i = index"
+            class="border border-border-grey even:bg-table-row"
+          >
+            <td class="px-2 py-2">{{ row.reportId }}</td>
+            <td class="px-2 py-2">{{ row.reportName }}</td>
+            <td class="px-2 py-2">{{ row.reportType }}</td>
+            <td class="px-2 py-2">{{ row.fileType }}</td>
+            <td class="px-2 py-2">{{ row.downloads }}</td>
+            <td class="px-2 py-2">{{ row.createdBy }}</td>
+            <td class="px-2 py-2">
+              {{ row.createdOn | date : "dd MMM yyyy HH:mm" }}
+            </td>
+            <td class="px-2 py-2 text-center">
+              <div class="flex justify-center gap-2">
+                <button class="text-text-blue" (click)="downloadReport(row)">
+                  <nz-icon nzType="download" nzTheme="outline"></nz-icon>
+                </button>
+                <button class="text-text-red" (click)="deleteReport(row)">
+                  <nz-icon nzType="delete" nzTheme="outline"></nz-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <app-pagination
+      [total]="rows.length"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChanged($event)"
+    ></app-pagination>
+  </div>
+</form>
