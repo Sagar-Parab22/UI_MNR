@@ -1,0 +1,77 @@
+<!-- Report Request Form -->
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="dumpReportForm"
+>
+  <!-- Row 1: Report Code + Report Name -->
+  <h3 class="text-700-title py-2">Dump Report</h3>
+
+  <div class="border-b border-border-grey mb-4"></div>
+
+  <div class="flex gap-4 mb-4">
+    <div class="w-[50%]">
+      <label class="text-400 block">Report Request Number</label>
+      <input type="text" class="textbox-180" formControlName="dumpReportCode" />
+    </div>
+    <div class="w-[50%]">
+      <label class="text-400 block"
+        >Give a Name to the Requested Report for easy identification in Report
+        Queue</label
+      >
+      <input
+        type="text"
+        class="textbox-180 w-full"
+        formControlName="reportName"
+      />
+    </div>
+  </div>
+
+  <!-- Row 2: Parent Business Party -->
+  <div class="mb-4">
+    <label class="text-400 block">User's Parent Business Party Code/Name</label>
+    <input
+      type="text"
+      class="textbox-420 w-full bg-bg-grey"
+      formControlName="parentBusinessPartyCode"
+      readonly
+    />
+  </div>
+
+  <!-- Row 3: Dates + Depot Code -->
+  <div class="flex flex-wrap items-end gap-4 mb-4">
+    <!-- From Date -->
+    <div class="w-[25%]">
+      <label class="text-400 block">Report Request FROM Date</label>
+      <input
+        type="datetime-local"
+        class="textbox-180 text-400"
+        formControlName="ValidFrom"
+      />
+    </div>
+
+    <!-- To Date -->
+    <div class="w-[25%]">
+      <label class="text-400 block">Report Request TO Date</label>
+      <input
+        type="datetime-local"
+        class="textbox-180 text-400"
+        formControlName="ValidUntil"
+      />
+    </div>
+
+    <!-- Depot Code -->
+    <div class="w-[25%]">
+      <label class="text-400 block">Select Depot Code/Name</label>
+      <select class="textbox-180 text-400" formControlName="depotCode">
+        <option *ngFor="let depot of depotList" [value]="depot.value">
+          {{ depot.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Submit Button -->
+    <div>
+      <button class="btn-add bg-[#09ADD2] mb-2">Request Report</button>
+    </div>
+  </div>
+</div>

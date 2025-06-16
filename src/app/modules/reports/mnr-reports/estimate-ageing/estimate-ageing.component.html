@@ -1,0 +1,83 @@
+<!-- Spare Part Usage Report Form -->
+<div
+  class="border border-border-grey p-4 bg-white"
+  [formGroup]="estimateAgeingForm"
+>
+  <h3 class="text-700-title py-2">Estimate Ageing Report</h3>
+  <hr class="mb-4 border-border-grey" />
+
+  <!-- Row 1: Report Request Number & Report Name -->
+  <div class="flex gap-4 mb-4">
+    <div class="w-1/2">
+      <label class="text-400 block">Report Request Number</label>
+      <input type="text" class="textbox-180" formControlName="requestNumber" />
+    </div>
+
+    <div class="w-1/2">
+      <label class="text-400 block">
+        Give a Name to the Requested Report for easy identification in Report
+        Queue
+      </label>
+      <input
+        type="text"
+        class="textbox-180 w-full"
+        formControlName="reportName"
+      />
+    </div>
+  </div>
+
+  <!-- Row 2: Parent Business Party -->
+  <div class="mb-4">
+    <label class="text-400 block">User's Parent Business Party Code/Name</label>
+    <input
+      type="text"
+      class="textbox-420 bg-bg-grey w-full"
+      formControlName="parentBusinessPartyCode"
+      readonly
+    />
+  </div>
+
+  <!-- Row 3: Dates -->
+  <div class="flex flex-wrap gap-4 items-end mb-4">
+    <div>
+      <label class="text-400 block">Days</label>
+      <input type="text" class="textbox-180 text-400" formControlName="days" />
+    </div>
+
+    <div>
+      <label class="text-400 block">For Shop</label>
+      <select class="textbox-180 text-400" formControlName="shop">
+        <option value="ALL">ALL</option>
+        <option *ngFor="let shop of shopList" [value]="shop.value">
+          {{ shop.name }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label class="text-400 block">Container Operator</label>
+      <select class="textbox-180 text-400" formControlName="containerOperator">
+        <option value="ALL">ALL</option>
+        <option *ngFor="let op of containerOperators" [value]="op.value">
+          {{ op.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Mode -->
+    <div>
+      <label class="text-400 block">Mode</label>
+      <select class="textbox-180 text-400" formControlName="mode">
+        <option value="ALL">ALL</option>
+        <option *ngFor="let mode of modeList" [value]="mode.value">
+          {{ mode.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="w-auto">
+      <button class="btn-add bg-[#09ADD2] mb-2">Request Report</button>
+    </div>
+  </div>
+</div>
