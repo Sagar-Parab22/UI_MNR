@@ -134,7 +134,13 @@ export class AddComponentComponent {
   }
 
   onReset(): void {
-    this.componentForm.reset({ IsActive: true });
+    const currentCode = this.componentForm.get('Code')?.value;
+    const currentIsActive = this.componentForm.get('IsActive')?.value;
+    this.componentForm.reset();
+    this.componentForm.patchValue({
+      Code: currentCode,
+      IsActive: currentIsActive ?? true
+    });
   }
   onCancel(): void {
     this.componentForm.reset({ IsActive: true });
