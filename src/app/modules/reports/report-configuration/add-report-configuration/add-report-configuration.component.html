@@ -1,0 +1,190 @@
+<div>
+  <h2 class="text-700-title py-2">New Report Configuration</h2>
+</div>
+
+<div>
+  <!-- Breadcrumb -->
+  <div class="text-400-breadcrumb py-2">
+    <a class="text-text-blue cursor-pointer" (click)="onCancel()"
+      >Report Configuration</a
+    >
+    <span class="mx-1 text-gray-500">&gt;&gt;</span>
+    <span>Add New Report Request</span>
+  </div>
+</div>
+<div
+  class="w-full border border-border-grey p-4 bg-white"
+  [formGroup]="reportForm"
+>
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
+    <div class="flex items-center gap-2 py-2">
+      <h2 class="text-700-title">Add New Report</h2>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+    <!-- Report Name -->
+    <div>
+      <p class="text-400">Report Name</p>
+      <input
+        type="text"
+        class="textbox-420 text-400"
+        formControlName="reportName"
+      />
+    </div>
+
+    <div>
+      <p class="text-400">Rdl File path</p>
+      <input
+        type="text"
+        class="textbox-420 text-400"
+        formControlName="rdlFilePath"
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+    <div>
+      <p class="text-400">Email Body</p>
+      <input
+        type="text"
+        class="textarea text-400"
+        formControlName="emailBody"
+      />
+    </div>
+
+    <!-- Report Type (Dropdown) -->
+    <div>
+      <p class="text-400">Report Type</p>
+      <select class="textbox-250 text-400" formControlName="reportType">
+        <option value="" disabled>Select Report Type</option>
+        <option *ngFor="let type of reportTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Report Queries Section -->
+  <div class="border border-border-grey p-4 mb-4">
+    <h3 class="text-700-title border-b border-border-grey mb-2 pb-1">
+      Report Queries
+    </h3>
+
+    <!-- Query Name + Add Query -->
+    <div class="flex items-center gap-2 mb-4">
+      <input
+        type="text"
+        class="textbox-420 text-400"
+        placeholder="Query Name"
+        [(ngModel)]="queryName"
+        name="queryName"
+      />
+      <button type="button" class="btn-cancel" (click)="addQuery()">
+        + Add Query
+      </button>
+    </div>
+
+    <!-- List of Added Queries -->
+    <div
+      *ngFor="let query of queries; let i = index"
+      class="border border-border-grey rounded mb-4 p-3 bg-bg-grey"
+    >
+      <!-- Query Title + Delete -->
+      <div class="flex justify-between items-center mb-2">
+        <h4 class="font-semibold text-400">
+          {{ query.name || "Unnamed Query" }}
+        </h4>
+        <button
+          type="button"
+          class="text-red-600 font-bold"
+          (click)="removeQuery(i)"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Parameters -->
+      <div>
+        <h5 class="font-semibold text-400 mb-2">Add Parameters</h5>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center mb-2">
+          <input
+            type="text"
+            class="textbox-150"
+            placeholder="Label Name"
+            [(ngModel)]="newParam.label"
+            name="label"
+          />
+          <input
+            type="text"
+            class="textbox-150"
+            placeholder="Parameter Field Name"
+            [(ngModel)]="newParam.fieldName"
+            name="fieldName"
+          />
+          <input
+            type="text"
+            class="textbox-150"
+            placeholder="Field Type"
+            [(ngModel)]="newParam.fieldType"
+            name="fieldType"
+          />
+
+          <div class="flex items-center gap-2">
+            <label class="text-400">Is Mandatory?</label>
+            <label class="inline-flex items-center">
+              <input
+                type="radio"
+                [(ngModel)]="newParam.isMandatory"
+                [value]="true"
+                name="mandatory-{{ i }}"
+              />
+              <span class="ml-1">Yes</span>
+            </label>
+            <label class="inline-flex items-center">
+              <input
+                type="radio"
+                [(ngModel)]="newParam.isMandatory"
+                [value]="false"
+                name="mandatory-{{ i }}"
+              />
+              <span class="ml-1">No</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="btn-cancel" (click)="addParameter(i)">
+          + Add Parameter
+        </button>
+
+        <!-- Parameter List -->
+        <div
+          class="mt-2 pl-2 border-l border-border-grey"
+          *ngIf="query.parameters?.length"
+        >
+          <div *ngFor="let param of query.parameters" class="text-400 py-1">
+            - {{ param.label }} ({{ param.fieldName }} | {{ param.fieldType }} |
+            Mandatory: {{ param.isMandatory ? "Yes" : "No" }})
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn-cancel" (click)="onCancel()">
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="btn-add"
+      (click)="onSubmit()"
+      [disabled]="reportForm.invalid || isSubmitting"
+    >
+      Add
+    </button>
+  </div>
+</div>

@@ -117,6 +117,10 @@ export class LayoutComponent implements OnInit {
     this.fetchMenu();
   }
 
+  isReportsMenu(): boolean {
+    return this.activeTopMenu?.Title === 'Reports';
+  }
+
   //dynamic menu
   fetchMenu() {
     this.menuData = JSON.parse(localStorage.getItem('Menus') || '{"Menus": []}');;
@@ -128,14 +132,23 @@ export class LayoutComponent implements OnInit {
   // dynamic menu
   selectTopMenu(menu: MenuItem) {
     this.activeTopMenu = menu;
-    this.showSidebar = true;
+    const isReports = this.isReportsMenu();
+    
+    // Hide sidebar for Reports
+    this.showSidebar = !isReports && !!menu.Items?.length;
   
-    // Select first sub-tab if present
-    if (menu.Items?.length) {
+    if (isReports) {
+      // For Reports, clear activeSubTab and navigate to main route
+      this.activeSubTab = null;
+      if (menu.ComponentRoutes) {
+        this.router.navigate([menu.ComponentRoutes]);
+      }
+    } else if (menu.Items?.length) {
+      // For non-Reports with sub-items
       this.activeSubTab = menu.Items[0];
       this.router.navigate([menu.Items[0].ComponentRoutes]);
     } else if (menu.ComponentRoutes) {
-      // If no sub-tabs, navigate to main route
+      // For menus without sub-items
       this.activeSubTab = null;
       this.router.navigate([menu.ComponentRoutes]);
     }
@@ -221,8 +234,9 @@ export class LayoutComponent implements OnInit {
   }
 
   showSidebarMenu() {
-    this.activeMenu = this.topLevelRoute;
-    this.showSidebar = !this.showSidebar;
+    if (!this.isReportsMenu()) {
+      this.showSidebar = !this.showSidebar;
+    }
   }
 
   toggleDropdown(dropdown: string, event: MouseEvent) {

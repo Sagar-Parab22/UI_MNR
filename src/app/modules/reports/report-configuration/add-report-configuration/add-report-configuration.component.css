@@ -1,0 +1,9 @@
+.textarea {
+    width: 420px;
+    height: 62px;
+    border-radius: 3px;
+    border: 1px solid #ccc; /* or your preferred border color */
+    padding: 5px 10px;
+    resize: none; /* optional: prevents manual resizing */
+    font-family: inherit;
+  }
