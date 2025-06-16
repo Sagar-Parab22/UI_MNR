@@ -2,20 +2,19 @@
   <h2 class="text-700-title py-2">Add New Report Request</h2>
 </div>
 
-<div>
-  <!-- Breadcrumb -->
-  <div class="text-400-breadcrumb py-2">
-    <a class="text-text-blue cursor-pointer" (click)="onCancel()"
-      >Report Queue</a
-    >
-    <span class="mx-1 text-gray-500">&gt;&gt;</span>
-    <span>Add New Report Request</span>
-  </div>
+<!-- Breadcrumb -->
+<div class="text-400-breadcrumb py-2">
+  <a class="text-text-blue cursor-pointer" (click)="onCancel()">Report Queue</a>
+  <span class="mx-1 text-gray-500">&gt;&gt;</span>
+  <span>Add New Report Request</span>
 </div>
+
+<!-- Main Card -->
 <div
   class="w-full border border-border-grey p-4 bg-white"
   [formGroup]="reportForm"
 >
+  <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
@@ -24,21 +23,22 @@
     </div>
   </div>
 
+  <!-- Input Fields -->
   <div class="grid grid-cols-3 sm:grid-cols-4 gap-4 mb-4">
     <!-- Report Name -->
     <div>
       <p class="text-400">Report Name</p>
       <input
         type="text"
-        class="textbox-250 text-400"
+        class="textbox-180 text-400"
         formControlName="reportName"
       />
     </div>
 
-    <!-- Report Type (Dropdown) -->
+    <!-- Report Type -->
     <div>
-      <p class="text-400">Report Type</p>
-      <select class="textbox-250 text-400" formControlName="reportType">
+      <label class="text-400 block">Report Type</label>
+      <select formControlName="reportType" class="textbox-180 text-400">
         <option value="" disabled>Select Report Type</option>
         <option *ngFor="let type of reportTypes" [value]="type">
           {{ type }}
@@ -46,10 +46,10 @@
       </select>
     </div>
 
-    <!-- Report File Type (Dropdown) -->
+    <!-- File Type -->
     <div>
       <p class="text-400">Report File Type</p>
-      <select class="textbox-250 text-400" formControlName="fileType">
+      <select class="textbox-180 text-400" formControlName="fileType">
         <option value="" disabled>Select File Type</option>
         <option *ngFor="let type of fileTypes" [value]="type">
           {{ type }}
@@ -58,7 +58,24 @@
     </div>
   </div>
 
-  <div class="flex justify-end gap-2">
+  <!-- Dynamic Section -->
+  <div class="mt-6" [ngSwitch]="reportForm.get('reportType')?.value">
+    <app-dump-report *ngSwitchCase="'Dump Report'"></app-dump-report>
+    <app-spare-part-usage
+      *ngSwitchCase="'Spare Part usage'"
+    ></app-spare-part-usage>
+    <app-estimate-ageing
+      *ngSwitchCase="'Estimate Ageing'"
+    ></app-estimate-ageing>
+    <app-repair-summary *ngSwitchCase="'Repair Summary'"></app-repair-summary>
+
+    <div *ngSwitchDefault class="text-gray-500">
+      Select a report type to continue.
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex justify-end gap-2 mt-6">
     <button type="button" class="btn-cancel" (click)="onCancel()">
       Cancel
     </button>
