@@ -34,7 +34,7 @@ export class AddCurrencyComponent {
 
   initForm(): void {
     this.currencyForm = this.fb.group({
-      Code: ['', Validators.required],
+      Code: ['', [Validators.required, Validators.pattern('^[A-Za-z]+$')]],
       Name: ['', Validators.required],
       LongName: [''],
       IsInvoice: [true],
@@ -46,6 +46,26 @@ export class AddCurrencyComponent {
       SiteID: [4],
       ErrorMsg:""
     });
+  }
+
+  allowOnlyAlphabets(event: KeyboardEvent) {
+    const char = String.fromCharCode(event.keyCode || event.which);
+    const input = event.target as HTMLInputElement;
+    const currentValue = input.value;
+
+    const isAlpha = /^[a-zA-Z]$/.test(char);
+    const isSpace = char === " ";
+
+    // Prevent non-alpha and non-space
+    if (!isAlpha && !isSpace) {
+      event.preventDefault();
+      return;
+    }
+
+    // Prevent multiple spaces in a row
+    if (isSpace && currentValue.endsWith(" ")) {
+      event.preventDefault();
+    }
   }
 
   toggleForm(): void {
