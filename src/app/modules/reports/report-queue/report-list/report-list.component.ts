@@ -3,13 +3,14 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { ExcelExportService } from '../../../shared/components/export-excel/export-excel.service';
-import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
-import { RecordsPerPageComponent } from '../../../shared/components/records-per-page/records-per-page.component';
-import { SortableTableComponent } from '../../../shared/components/sortable-table/sortable-table.component';
-import { StatusMessageComponent } from '../../../shared/components/status-message/status-message.component';
-import { TableColumnSort } from '../../masters/models/table-col-sort';
-import { LIST_REPORT_COLUMNS } from '../table-configs/report.columns';
+import { ExcelExportService } from '../../../../shared/components/export-excel/export-excel.service';
+import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
+import { RecordsPerPageComponent } from '../../../../shared/components/records-per-page/records-per-page.component';
+import { SortableTableComponent } from '../../../../shared/components/sortable-table/sortable-table.component';
+import { StatusMessageComponent } from '../../../../shared/components/status-message/status-message.component';
+import { TableColumnSort } from '../../../masters/models/table-col-sort';
+import { LIST_REPORT_COLUMNS } from '../../table-configs/report.columns';
+
 
 @Component({
   selector: 'app-report-list',
