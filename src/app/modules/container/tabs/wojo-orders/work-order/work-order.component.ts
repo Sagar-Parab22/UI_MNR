@@ -1,30 +1,11 @@
 import { CommonModule } from "@angular/common";
-import {
-  Component,
-  EventEmitter,
-  inject,
-  Injector,
-  OnDestroy,
-  OnInit,
-  Output,
-  ViewChild
-} from "@angular/core";
+import { Component, EventEmitter, inject, Injector, OnDestroy, OnInit, Output } from "@angular/core";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
-import {
-  FormBuilder,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from "@angular/forms";
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { Subject } from "rxjs/internal/Subject";
 import { takeUntil } from "rxjs";
-import {
-  Estimate,
-  JobOrderDetail,
-  RepairItem,
-} from "../models/model.interface";
+import { Estimate, JobOrderDetail, RepairItem } from "../models/model.interface";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { Router, ActivatedRoute } from "@angular/router";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
@@ -50,14 +31,12 @@ export class WorkOrderComponent
   WorkOrderForm!: FormGroup;
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
-  private activatedRoute = inject(ActivatedRoute);
-  workOrder: Estimate;
+  workOrder: any = {};
   foremanData: any[] = [];
   siteID: number = 4;
   EstimationID: number = 0;
   yourValue = 0;
   maxValue = 10;
-  repairItem: JobOrderDetail[] = [];
   @Output() dataSent = new EventEmitter<string>();
   selectedForemanId: string = "";
   WorkOrderDataView = FormGroup;
@@ -76,11 +55,10 @@ export class WorkOrderComponent
 
   constructor(
     public inject: Injector,
-    private orderService: WorkJobOrderService,
-    private workjoborderService: WorkJobOrderService,
     private router:Router,
-    private damageReportingService: DamageReportingService,
     private route: ActivatedRoute,
+    public workJobOrderService: WorkJobOrderService,
+    private damageReportingService: DamageReportingService,
     public act:WojoOrdersComponent
     
 
@@ -96,7 +74,7 @@ export class WorkOrderComponent
     });
 
     this.initializeForm();
-    // this.getWorkOrderData();
+    this.getWorkOrderData();
     this.getForeManData();
     this.getSpDetails();
     
@@ -161,40 +139,26 @@ export class WorkOrderComponent
   }
 
   private getWorkOrderData() {
-    this.activatedRoute.queryParams.subscribe((params: any) => {
-      const containerId = params["id"];
-      this.EstimationID = containerId;
-    });
-
-    const estimateID: number = this.EstimationID;
-    const siteID: number = 4;
-    this.orderService
-      .getPendingWorkOrderDetails(estimateID, siteID)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data) => {
-          if (Array.isArray(data) && data.length > 0) {
-            this.workOrder = data[0];
-            this.WorkOrderForm.patchValue({
-              ApprovedTime: this.workOrder.ApprovedTime,
-              EstimateSendBy: this.workOrder.EstimateSendBy,
-              EstimateStatus: this.workOrder.EstimateStatus,
-              EstimateCompletedOn: this.workOrder.EstimateCompletedOn,
-              EstimateID: this.workOrder.EstimateID,
-              selectedForemanId: (this.workOrder as any).AssignedTo || ""
-            });
-            this.getRepairSetItemDetail();
-          }
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error occured ",
-            error,
-            this.constructor.name,
-            "ngOnInit"
-          );
-        },
+    debugger
+    this.workJobOrderService.getWorkOrderData();
+    if (this.workJobOrderService.workOrder) {
+      this.workOrder = this.workJobOrderService.workOrder;
+      this.WorkOrderForm.patchValue({
+        ApprovedTime: this.workOrder?.ApprovedTime || '',
+        EstimateSendBy: this.workOrder?.EstimateSendBy || '',
+        EstimateStatus: this.workOrder?.EstimateStatus || '',
+        EstimateCompletedOn: this.workOrder?.EstimateCompletedOn || '',
+        EstimateID: this.workOrder?.EstimateID || null,
+        Number: this.workOrder?.Number || '',
+        LongName: this.workOrder?.LongName || '',
+        Code: this.workOrder?.Code || '',
+        DIMValue: this.workOrder?.DIMValue || '',
+        OperatorSizeType: this.workOrder?.OperatorSizeType || '',
+        EIRNo: this.workOrder?.EIRNo || '',
+        InFlowDt: this.workOrder?.InFlowDt || '',
+        CSCPlateNo: this.workOrder?.CSCPlateNo || '',
       });
+    }
   }
 
   showDeleteConfirmation() {
@@ -252,7 +216,7 @@ export class WorkOrderComponent
       this.WorkOrderForm.markAllAsTouched();
       return;
     }
-    this.workjoborderService.updatejoborder(data).subscribe({
+    this.workJobOrderService.updatejoborder(data).subscribe({
       next: (res) => {
         this.print();
         this.pendingConfirmation = true;
@@ -286,79 +250,15 @@ export class WorkOrderComponent
   }
 
   deleteWorkOrder() {
-    const EstiamteID = this.estimateId;
-    const SiteID = 4;
-    this.workjoborderService.deleteWorkOrder(EstiamteID, SiteID).subscribe({
-      next: (response) => {
-        const message =
-          response.description || "Work Order Deleted Successfully.";
-        const type = response.type === "ERROR" ? "error" : "error";
-        this.sharedService2.setStatusMessage(message, type);
-        this.router.navigate(["/container"]);
-      },
-      error: (error) => {
-        const message = error?.error?.description || "Something went wrong.";
-        this.sharedService2.setStatusMessage(message, "error");
-        this.router.navigate(["/container"]);
-      },
-    });
+    this.workJobOrderService.deleteWorkOrderData();
   }
 
   getSpDetails() {
-    const EstiamteID: number = this.EstimationID;
-
-    this.orderService
-      .getSpDetails(EstiamteID)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data) => {
-          if (Array.isArray(data) && data.length > 0) {
-            this.repairItem = data.map((item: any) => ({
-              ...item,
-              IsEditable: false,
-            }));
-          }
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error occured ",
-            error,
-            this.constructor.name,
-            "ngOnInit"
-          );
-        },
-      });
+  this.workJobOrderService.getSpDetailsData();
   }
 
   getRepairSetItemDetail() {
-    const data = {
-      siteID: this.siteID,
-      RepairModeCode: this.workOrder?.ModeCodeDescription,
-      ISOSizeTypeId: this.workOrder?.ISOSizeTypeId,
-      OperatorId: this.workOrder?.OperatorId,
-      EstimateId: this.WorkOrderForm.get("EstimateID")?.value,
-    };
-    this.orderService
-      .getRepairSetItemDetails(data)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data) => {
-          // this = data
-          //   .filter((item: any) => item.PartCode !== null)
-          //   .map((item: any) => ({
-          //     ...item,
-          //     IsEditable: false,
-          //   }));
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error occured ",
-            error,
-            this.constructor.name,
-            "getRepairSetItemDetail"
-          );
-        },
-      });
+    this.workJobOrderService.getRepairSetItemDetail();
   }
 
   onForemanChange(event: Event) {
@@ -369,22 +269,7 @@ export class WorkOrderComponent
   }
 
   getForeManData(): void {
-    this.orderService
-      .getStaffDetails(this.siteID)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data) => {
-          this.foremanData = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error occured ",
-            error,
-            this.constructor.name,
-            "getForeManData"
-          );
-        },
-      });
+    this.workJobOrderService.getJobOrderData();
   }
 
   validateValue(item: any) {

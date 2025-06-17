@@ -1,14 +1,36 @@
 import { HttpHeaders } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { Observable } from "rxjs";
+import { Observable, Subject } from "rxjs";
 import { API_URLS } from "../../../shared/constants/constants";
 import { BaseApiService } from "../../../shared/service/base-api.service";
+import { ActivatedRoute, Router } from "@angular/router";
+import { takeUntil } from "rxjs";
+import { Estimate, JobOrderDetail } from "../tabs/wojo-orders/models/model.interface";
+import { SharedDataService2 } from "../../../shared/service/shared-data2.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class WorkJobOrderService {
-  constructor(private baseApiService: BaseApiService) {}
+
+
+  private destroy$ = new Subject<void>();
+
+
+  EstimationID: number = 0;
+  siteID: number = 4;
+
+  workOrder: Estimate;
+  foremanData: any[] = [];
+  repairItem: JobOrderDetail[] = [];
+
+
+  constructor(
+    private baseApiService: BaseApiService,
+    private route: ActivatedRoute,
+    private sharedService2: SharedDataService2,
+    private router: Router,
+  ) {}
 
   getPendingWorkOrderDetails(
     estimateID: number,
@@ -118,5 +140,117 @@ export class WorkJobOrderService {
       data
     );
   }
+
+
+
+  //// All Work Order Details ///
+
+  getWorkOrderData(){
+    this.route.queryParams.subscribe((params: any) => {
+      const containerId = params["id"];
+      this.EstimationID = containerId;
+    });
+
+    const estimateID: number = this.EstimationID;
+    this.getPendingWorkOrderDetails(estimateID, this.siteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            this.workOrder = data[0];
+ 
+            this.getRepairSetItemDetail();
+          }
+        },
+        error: (error) => {
+          
+        },
+      });
+  }
+
+
+  getRepairSetItemDetail() {
+    const data = {
+      siteID: 4,
+      RepairModeCode: this.workOrder?.ModeCodeDescription,
+      ISOSizeTypeId: this.workOrder?.ISOSizeTypeId,
+      OperatorId: this.workOrder?.OperatorId,
+      EstimateId: this.workOrder?.EstimateID,
+    };
+    this.getRepairSetItemDetails(data)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          // this = data
+          //   .filter((item: any) => item.PartCode !== null)
+          //   .map((item: any) => ({
+          //     ...item,
+          //     IsEditable: false,
+          //   }));
+        },
+        error: () => {
+
+        },
+      });
+  }
+
+
+  getJobOrderData(){
+    this.getStaffDetails(this.siteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          this.foremanData = data;
+        },
+        error: (error) => {
+         
+        },
+      });
+
+  }
+
+
+  getSpDetailsData(){
+    const EstiamteID: number = this.EstimationID;
+
+    this.getSpDetails(EstiamteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            this.repairItem = data.map((item: any) => ({
+              ...item,
+              IsEditable: false,
+            }));
+          }
+        },
+        error: () => {
+        
+        },
+      });
+
+  }
+
+  deleteWorkOrderData(){
+    const EstiamteID = this.EstimationID;
+    this.deleteWorkOrder(EstiamteID, this.siteID).subscribe({
+      next: (response) => {
+        const message =
+          response.description || "Work Order Deleted Successfully.";
+        const type = response.type === "ERROR" ? "error" : "error";
+        this.sharedService2.setStatusMessage(message, type);
+        this.router.navigate(["/container"]);
+      },
+      error: (error) => {
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
+        this.router.navigate(["/container"]);
+      },
+    });
+  }
+
+
+
+  //// All Job Order Details ///
  
 }
