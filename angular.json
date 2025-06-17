@@ -42,45 +42,59 @@
             "scripts": []
           },
           "configurations": {
-            "production": {
-              "optimization": true,
-              "sourceMap": false,
-              "namedChunks": false,
-              "extractLicenses": true,
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "2MB",
-                  "maximumError": "2.5MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2kB",
-                  "maximumError": "4kB"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true
-            }
-          },
+  "production": {
+    "fileReplacements": [
+      {
+        "replace": "src/environments/environment.ts",
+        "with": "src/environments/environment.prod.ts"
+      }
+    ],
+    "optimization": true,
+    "sourceMap": false,
+    "namedChunks": false,
+    "extractLicenses": true,
+    "budgets": [
+      {
+        "type": "initial",
+        "maximumWarning": "2MB",
+        "maximumError": "2.5MB"
+      },
+      {
+        "type": "anyComponentStyle",
+        "maximumWarning": "2kB",
+        "maximumError": "4kB"
+      }
+    ],
+    "outputHashing": "all"
+  },
+  "development": {
+    "fileReplacements": [
+      {
+        "replace": "src/environments/environment.ts",
+        "with": "src/environments/environment.ts"
+      }
+    ],
+    "optimization": false,
+    "extractLicenses": false,
+    "sourceMap": true
+  }
+},
           "defaultConfiguration": "production"
         },
-        "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "MnRUI_Proj:build:production"
-            },
-            "development": {
-              "buildTarget": "MnRUI_Proj:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
+       "serve": {
+  "builder": "@angular-devkit/build-angular:dev-server",
+  "configurations": {
+    "production": {
+      "buildTarget": "MnRUI_Proj:build:production",
+      "browserTarget": "MnRUI_Proj:build:production"
+    },
+    "development": {
+      "buildTarget": "MnRUI_Proj:build:development",
+      "browserTarget": "MnRUI_Proj:build:development"
+    }
+  },
+  "defaultConfiguration": "development"
+},
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n"
         },

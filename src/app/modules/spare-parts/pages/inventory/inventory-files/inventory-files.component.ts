@@ -26,6 +26,7 @@ export class InventoryFilesComponent {
   fileUploaded: File | null = null;
   sparesService = inject(SparesService);
   sharedService2 = inject(SharedDataService2);
+  invalidFileType: boolean = false;
 
   constructor(private fb: FormBuilder) {}
 
@@ -51,37 +52,41 @@ export class InventoryFilesComponent {
     this.fileInput.nativeElement.click();
   }
 
-  handleFileInput(event: Event): void {
-    const input = event.target as HTMLInputElement;
+  showFileError(): boolean {
+    const filesControl = this.inventoryForm.get("files");
+    return (
+      (filesControl?.invalid && filesControl?.touched) || this.invalidFileType
+    );
+  }
 
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-      const fileName = file.name.toLowerCase();
-      const validExtension = fileName.endsWith(".xlsx");
-      const validMimeType =
-        file.type ===
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  getFileErrorMessage(): string {
+    if (this.invalidFileType) {
+      return "Please upload only .xlsx files";
+    }
+    if (this.inventoryForm.get("files")?.errors?.["required"]) {
+      return "File is required";
+    }
+    return "";
+  }
 
-      if (validExtension && validMimeType) {
+  handleFileInput(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const validExtensions = [".xlsx"];
+      const fileExtension = file.name
+        .substring(file.name.lastIndexOf("."))
+        .toLowerCase();
+
+      if (validExtensions.includes(fileExtension)) {
         this.selectedFileName = file.name;
-        this.fileUploaded = file;
-        this.isFileSelected = true;
-        this.inventoryForm.get("files")?.setValue(file);
+        this.inventoryForm.patchValue({ files: file.name });
+        this.invalidFileType = false;
       } else {
-        const message = "Please upload a valid .xlsx file.";
-        const type = "error";
-        this.sharedService2.setStatusMessage(message, type);
-        input.value = ""; // Clear the input
+        this.invalidFileType = true;
         this.selectedFileName = "";
-        this.fileUploaded = null;
-        this.isFileSelected = false;
-        this.inventoryForm.get("files")?.setValue(null);
+        this.inventoryForm.patchValue({ files: "" });
+        this.fileInput.nativeElement.value = "";
       }
-    } else {
-      this.selectedFileName = "";
-      this.fileUploaded = null;
-      this.isFileSelected = false;
-      this.inventoryForm.get("files")?.setValue(null);
     }
   }
 

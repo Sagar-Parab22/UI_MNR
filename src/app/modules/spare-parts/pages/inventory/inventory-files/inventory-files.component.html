@@ -43,6 +43,10 @@
             accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           />
         </div>
+
+        <div *ngIf="showFileError()" class="text-red-500 text-sm mt-1">
+          {{ getFileErrorMessage() }}
+        </div>
       </div>
 
       <!-- Right Section: Download Template -->
