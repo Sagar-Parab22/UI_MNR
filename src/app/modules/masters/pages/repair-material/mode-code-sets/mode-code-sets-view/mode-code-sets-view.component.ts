@@ -65,7 +65,7 @@ export class ModeCodeSetsViewComponent {
         this.Code = this.modeCodeSetData?.Code;
         // Bind values after data is loaded
         this.editedModeName = this.modeCodeSetData?.Name || "";
-        this.Name = this.modeCodeSetData?.Name;
+        // this.Name = this.modeCodeSetData?.Name;
         this.editedStatus = this.modeCodeSetData?.IsActive ?? true;
         this.sendData();
       },
@@ -76,7 +76,6 @@ export class ModeCodeSetsViewComponent {
   }
 
   sendData() {
-     ;
     this.dataService.updateData({ Code: this.Code });
   }
 
@@ -93,11 +92,12 @@ export class ModeCodeSetsViewComponent {
   }
 
   saveModeCodeSet() {
+    debugger;
     const repairset: RepairSet = {
       ID: this.modeCodeSetData?.ID,
       Code: this.modeCodeSetData?.Code,
-      Name: this.Name,
-      IsActive: this.IsActive,
+      Name: this.editedModeName,
+      IsActive: this.editedStatus,
     };
 
     this.masterService.updateModeCodeSet(repairset).subscribe({
@@ -113,18 +113,18 @@ export class ModeCodeSetsViewComponent {
         ]);
       },
     });
+    this.Name = this.editedModeName;
+    this.IsActive = this.editedStatus;
     this.modeCodeSetData.Name = this.editedModeName;
     this.modeCodeSetData.IsActive = this.editedStatus;
     this.isEditMode = false;
   }
 
   onNameChange(event: any) {
-     ;
     this.Name = event.target.value.trim();
   }
 
   onStatusChange(event: any) {
-     ;
     const selectedValue = event.target.value;
     if (selectedValue === "0: true") {
       this.IsActive = true;
