@@ -27,6 +27,8 @@ import { MenuItem } from "../core/models/menu.model";
 })
 export class LayoutComponent implements OnInit {
   currentRoute: string = "";
+  currentRouteData: any = "";
+  TitleName: any = "";
 
   profileDropdownVisible = false;
   siteDropdownVisible = false;
@@ -79,7 +81,6 @@ export class LayoutComponent implements OnInit {
   ];
 
   activeSubTab: MenuItem | null = null;
-  //activeSubTab: any = "";
   activeSubTabs: any = "";
   menuData: { Menus: MenuItem[] } = {} as any;
   topMenus: MenuItem[] = [];
@@ -108,12 +109,12 @@ export class LayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.currentRoute = this.router.url;
     this.showSidebar = true;
     this.activeMenu = this.topLevelRoute;
 
     this.getSite();
     this.setDefaultSubTab(this.activeMenu);
-    
     this.fetchMenu();
   }
 
@@ -123,12 +124,45 @@ export class LayoutComponent implements OnInit {
 
   //dynamic menu
   fetchMenu() {
+    debugger
     this.menuData = JSON.parse(localStorage.getItem('Menus') || '{"Menus": []}');;
     this.topMenus = Array.isArray( this.menuData) ?  this.menuData : [];
     this.activeTopMenu = this.topMenus.find(m => m.Items?.length) || this.topMenus[0];
 
-    console.log('menudata',this.menuData);
+
+    this.topMenus.forEach(menu => {
+      if(menu.Items?.length){
+        menu.Items.forEach(item => {
+          item.ComponentRoutes;
+       
+          this.currentRouteData = item.ComponentRoutes;
+        });
+      }
+    });
+
+
+    let test = this.currentRouteData === this.router.url;
+    this.findRouteData(this.topMenus, this.router.url);
+
   }
+
+
+  findRouteData(menu: any[], currentUrl: string): any {
+    for (let parent of menu) {
+      if (parent.ComponentRoutes === currentUrl) {
+        this.TitleName = parent.Title;
+        this.activeTopMenu = parent.Items;
+      }
+  
+      const child = parent.Items?.find((item: any) => item.ComponentRoutes === currentUrl);
+      if (child) {
+        this.TitleName = child.Title;
+        this.activeTopMenu = child;
+      }
+    }
+    return null;
+  }
+  
   // dynamic menu
   selectTopMenu(menu: MenuItem) {
     this.activeTopMenu = menu;
@@ -138,7 +172,6 @@ export class LayoutComponent implements OnInit {
     this.showSidebar = !isReports && !!menu.Items?.length;
   
     if (isReports) {
-      // For Reports, clear activeSubTab and navigate to main route
       this.activeSubTab = null;
       if (menu.ComponentRoutes) {
         this.router.navigate([menu.ComponentRoutes]);
@@ -162,14 +195,6 @@ export class LayoutComponent implements OnInit {
     }
   }
 
-  // setActiveSubTab(tab: TabLink): void {
-  //  // this.activeSubTab = tab.name;
-  //   this.activeSubTabs = tab;
-  //   this.router.navigate([tab.link], { relativeTo: this.route });
-  //   //this.router.navigateByUrl()
-  //   // Optionally load data or navigate here
-  // }
-
  
   setDefaultSubTab(menu: string) {
     const cleanedUrl = this.router.url.replace(/^\/+/, "");
@@ -181,21 +206,6 @@ export class LayoutComponent implements OnInit {
       const match = tabs.find((tab) => tab.link === cleanedUrl);
       return match?.name || tabs[0]?.name || "";
     };
-
-    // switch (menu) {
-    //   case "dashboard":
-    //     this.activeSubTab = getMatchingTabName(this.dashboardTabs);
-    //     break;
-    //   case "container":
-    //     this.activeSubTab = getMatchingTabName(this.containerTabs);
-    //     break;
-    //   case "masters":
-    //     this.activeSubTab = getMatchingTabName(this.masterTab);
-    //     break;
-    //   case "spares":
-    //     this.activeSubTab = getMatchingTabName(this.spareTab);
-    //     break;
-    // }
   }
   navigateWithSidebar(route: string, menu: string) {
     //
