@@ -112,7 +112,7 @@
       [value]="selectedForemanId"
     >
       <option value="">Select</option>
-      <option *ngFor="let foreman of foremanData" [value]="foreman.Id">
+      <option *ngFor="let foreman of workJobOrderService.foremanData" [value]="foreman.Id">
         {{ foreman.FullName }}
       </option>
     </select>

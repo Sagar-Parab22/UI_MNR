@@ -32,7 +32,6 @@ export class WorkOrderComponent
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
   workOrder: any = {};
-  foremanData: any[] = [];
   siteID: number = 4;
   EstimationID: number = 0;
   yourValue = 0;
