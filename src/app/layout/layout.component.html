@@ -251,7 +251,11 @@
     <div class="flex-1">
       <div
         class="flex items-center space-x-2 px-4 py-2"
-        *ngIf="activeTopMenu?.Title !== 'Reports'"
+        *ngIf="
+          activeTopMenu?.Title !== 'Reports' &&
+          activeTopMenu?.Title !== 'Dashboard' &&
+          activeTopMenu?.Items?.length
+        "
       >
         <!-- Toggle Button -->
         <button
@@ -278,7 +282,7 @@
 
         <!-- Div2 - Dynamic Title -->
         <div class="text-lg font-semibold text-gray-800">
-          {{ activeSubTab?.Title || TitleName || ""}}
+          {{ activeSubTab?.Title || activeTopMenu?.Title || "" }}
         </div>
       </div>
 

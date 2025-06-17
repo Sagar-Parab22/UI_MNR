@@ -17,6 +17,7 @@ import {
 import { NavItem, TabLink } from "./models/layout.interface";
 import { environment } from "../../environment/environment";
 import { MenuItem } from "../core/models/menu.model";
+import { filter } from "rxjs/operators";
 
 @Component({
   selector: "app-layout",
@@ -45,7 +46,6 @@ export class LayoutComponent implements OnInit {
     { label: "Container", route: "/container", key: "container" },
     { label: "Masters", route: "/masters", key: "masters" },
     { label: "Spare Parts", route: "/spares", key: "spares" },
-    // { label: 'Reports', route: '/reports', key: 'reports' },
   ];
 
   dashboardTabs: TabLink[] = [
@@ -56,20 +56,12 @@ export class LayoutComponent implements OnInit {
   containerTabs: TabLink[] = [
     { name: "External Containers", link: "container" },
     { name: "Depot Containers", link: "container/depot" },
-    // { name: "Pending Estimations", link: "container/pending-est" },
   ];
 
   spareTab: TabLink[] = [
-    {
-      name: "Spare Parts Inventory",
-      link: "spares/inventory",
-    },
-    {
-      name: "Inventory Debit & Credit",
-      link: "spares/dac",
-    },
+    { name: "Spare Parts Inventory", link: "spares/inventory" },
+    { name: "Inventory Debit & Credit", link: "spares/dac" },
     { name: "Inventory Mapping", link: "spares/mapping" },
-    // { name: "CERFA Certificate", link: "spares/cerfa" },
   ];
 
   masterTab: TabLink[] = [
@@ -90,19 +82,12 @@ export class LayoutComponent implements OnInit {
   elRef = inject(ElementRef);
   router = inject(Router);
   route = inject(ActivatedRoute);
-  userDetails: any ;
+  userDetails: any;
+
   constructor() {
-    // this.router.events.subscribe(event => {
-    //   this.currentRoute = this.router.url;
-    //   if (event instanceof NavigationEnd) {
-    //     this.showSidebar = false;
-    //     this.activeMenu = null;
-    //   }
-    // });
     this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        // this.currentRoute = event.urlAfterRedirects;
         this.currentRoute = this.router.url;
       }
     });
@@ -110,149 +95,132 @@ export class LayoutComponent implements OnInit {
 
   ngOnInit(): void {
     this.currentRoute = this.router.url;
-    this.showSidebar = true;
-    this.activeMenu = this.topLevelRoute;
-
-    this.getSite();
-    this.setDefaultSubTab(this.activeMenu);
     this.fetchMenu();
+    this.setupRouteListener();
+    this.getSite();
   }
 
-  isReportsMenu(): boolean {
-    return this.activeTopMenu?.Title === 'Reports';
+  private setupRouteListener() {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.setMenuBasedOnRoute(event.urlAfterRedirects);
+      });
   }
 
-  //dynamic menu
-  fetchMenu() {
-    debugger
-    this.menuData = JSON.parse(localStorage.getItem('Menus') || '{"Menus": []}');;
-    this.topMenus = Array.isArray( this.menuData) ?  this.menuData : [];
-    this.activeTopMenu = this.topMenus.find(m => m.Items?.length) || this.topMenus[0];
+  private setMenuBasedOnRoute(url: string) {
+    // Find the menu that matches the current route
+    const matchingMenu = this.topMenus.find(
+      (menu) =>
+        url.includes(menu.ComponentRoutes) ||
+        (menu.Items &&
+          menu.Items.some((item) => url.includes(item.ComponentRoutes)))
+    );
 
+    if (matchingMenu) {
+      this.activeTopMenu = matchingMenu;
 
-    this.topMenus.forEach(menu => {
-      if(menu.Items?.length){
-        menu.Items.forEach(item => {
-          item.ComponentRoutes;
-       
-          this.currentRouteData = item.ComponentRoutes;
-        });
+      if (matchingMenu.Items) {
+        const matchingSubItem = matchingMenu.Items.find((item) =>
+          url.includes(item.ComponentRoutes)
+        );
+        this.activeSubTab = matchingSubItem || matchingMenu.Items[0];
+      } else {
+        this.activeSubTab = null;
       }
-    });
 
-
-    let test = this.currentRouteData === this.router.url;
-    this.findRouteData(this.topMenus, this.router.url);
-
+      this.storeMenuState();
+    }
   }
 
+  private storeMenuState() {
+    localStorage.setItem(
+      "activeMenuState",
+      JSON.stringify({
+        topMenu: this.activeTopMenu
+          ? { Title: this.activeTopMenu.Title }
+          : null,
+        subTab: this.activeSubTab ? { Title: this.activeSubTab.Title } : null,
+      })
+    );
+  }
 
-  findRouteData(menu: any[], currentUrl: string): any {
-    for (let parent of menu) {
-      if (parent.ComponentRoutes === currentUrl) {
-        this.TitleName = parent.Title;
-        this.activeTopMenu = parent.Items;
-      }
-  
-      const child = parent.Items?.find((item: any) => item.ComponentRoutes === currentUrl);
-      if (child) {
-        this.TitleName = child.Title;
-        this.activeTopMenu = child;
+  private restoreMenuState() {
+    const storedState = localStorage.getItem("activeMenuState");
+    if (storedState) {
+      const state = JSON.parse(storedState);
+      if (state.topMenu) {
+        this.activeTopMenu =
+          this.topMenus.find((m) => m.Title === state.topMenu.Title) || null;
+
+        if (state.subTab && this.activeTopMenu?.Items) {
+          this.activeSubTab =
+            this.activeTopMenu.Items.find(
+              (i) => i.Title === state.subTab.Title
+            ) || null;
+        }
       }
     }
-    return null;
   }
-  
-  // dynamic menu
+
+  fetchMenu() {
+    this.menuData = JSON.parse(
+      localStorage.getItem("Menus") || '{"Menus": []}'
+    );
+    this.topMenus = Array.isArray(this.menuData) ? this.menuData : [];
+
+    this.restoreMenuState();
+
+    if (!this.activeTopMenu) {
+      this.setMenuBasedOnRoute(this.router.url);
+    }
+
+    if (!this.activeTopMenu && this.topMenus.length) {
+      this.activeTopMenu = this.topMenus[0];
+      if (this.activeTopMenu.Items?.length) {
+        this.activeSubTab = this.activeTopMenu.Items[0];
+      }
+    }
+
+    this.showSidebar = !!this.activeTopMenu?.Items?.length;
+  }
+
   selectTopMenu(menu: MenuItem) {
     this.activeTopMenu = menu;
-    const isReports = this.isReportsMenu();
-    
-    // Hide sidebar for Reports
-    this.showSidebar = !isReports && !!menu.Items?.length;
-  
-    if (isReports) {
-      this.activeSubTab = null;
-      if (menu.ComponentRoutes) {
-        this.router.navigate([menu.ComponentRoutes]);
-      }
-    } else if (menu.Items?.length) {
-      // For non-Reports with sub-items
+    this.showSidebar = !!menu.Items?.length;
+
+    if (menu.Items?.length) {
       this.activeSubTab = menu.Items[0];
       this.router.navigate([menu.Items[0].ComponentRoutes]);
     } else if (menu.ComponentRoutes) {
-      // For menus without sub-items
       this.activeSubTab = null;
       this.router.navigate([menu.ComponentRoutes]);
     }
+
+    this.storeMenuState();
   }
 
-  // dynamic menu
   setActiveSubTab(tab: MenuItem) {
     this.activeSubTab = tab;
     if (tab.ComponentRoutes) {
       this.router.navigate([tab.ComponentRoutes]);
     }
+    this.storeMenuState();
   }
 
- 
-  setDefaultSubTab(menu: string) {
-    const cleanedUrl = this.router.url.replace(/^\/+/, "");
-
-    const getMatchingTabName = (
-      tabs: { name: string; link: string }[] | undefined
-    ) => {
-      if (!tabs) return "";
-      const match = tabs.find((tab) => tab.link === cleanedUrl);
-      return match?.name || tabs[0]?.name || "";
-    };
+  showSidebarMenu() {
+    this.showSidebar = !this.showSidebar;
   }
-  navigateWithSidebar(route: string, menu: string) {
-    //
-    if (this.currentRoute !== route) {
-      this.router.navigate([route], { relativeTo: this.route }).then(() => {
-        this.activeMenu = menu; // set the sidebar section
-        this.showSidebar = true; // show sidebar
-      });
-    } else {
-      // Already on same route, just show the sidebar again
-      this.activeMenu = menu;
-      this.showSidebar = true;
-    }
-    //   }
-    this.setDefaultSubTab(menu);
-  }
-
-  // get activeTabList() {
-  //   switch (this.activeMenu) {
-  //     case "dashboard":
-  //       return this.dashboardTabs;
-  //     case "container":
-  //       return this.containerTabs;
-  //     case "masters":
-  //       return this.masterTab;
-  //     case "spares":
-  //       return this.spareTab;
-  //     default:
-  //       return [];
-  //   }
-  // }
 
   get topLevelRoute(): string {
     const segments = this.router.url.split("/");
     return segments[1] || "";
   }
 
-  showSidebarMenu() {
-    if (!this.isReportsMenu()) {
-      this.showSidebar = !this.showSidebar;
-    }
-  }
-
   toggleDropdown(dropdown: string, event: MouseEvent) {
-    event.stopPropagation(); // Stop event from bubbling to document click
+    event.stopPropagation();
     if (this.activeDropdown === dropdown) {
-      event.preventDefault(); // Prevent default behavior if needed
+      event.preventDefault();
       this.closeDropdowns();
     } else {
       this.closeDropdowns();
@@ -274,7 +242,6 @@ export class LayoutComponent implements OnInit {
 
   @HostListener("document:click", ["$event"])
   handleOutsideClick(event: MouseEvent) {
-    // Close dropdowns only if clicking outside
     if (!this.elRef.nativeElement.contains(event.target as Node)) {
       this.closeDropdowns();
     }
@@ -294,9 +261,6 @@ export class LayoutComponent implements OnInit {
   }
 
   logout() {
-    // localStorage.clear();
-    // this.router.navigate(['/login']);
     window.location.href = environment.logoutUrl;
-  
   }
 }
