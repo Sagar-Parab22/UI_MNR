@@ -130,6 +130,7 @@ export class SparesService {
   }
 
   uploadSparePart(id: string | number) {
+    debugger;
     const headers = new HttpHeaders({
       ID: id.toString(),
       IsApproval: "true",
@@ -163,14 +164,14 @@ export class SparesService {
   }
 
   getInventoryList(): Observable<any[]> {
-    const headers = { ID: "0", IsApproval: "true" };
+    const headers = { ID: "0", IsApproval: "false" };
     return this.http.get<any[]>(
       API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY,
       { headers }
     );
   }
   getInventoryLists(): Observable<any[]> {
-    const headers = { ID: "0", IsApproval: "true" };
+    const headers = { ID: "0", IsApproval: "false" };
     return this.http.get<any[]>(
       API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY,
       { headers }

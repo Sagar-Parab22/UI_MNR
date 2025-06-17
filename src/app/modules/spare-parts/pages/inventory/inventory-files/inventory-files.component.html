@@ -44,8 +44,8 @@
           />
         </div>
 
-        <div *ngIf="showFileError()" class="text-red-500 text-sm mt-1">
-          {{ getFileErrorMessage() }}
+        <div *ngIf="invalidFileType" class="text-red-500 text-sm mt-1">
+          Please upload a valid .xlsx file.
         </div>
       </div>
 
