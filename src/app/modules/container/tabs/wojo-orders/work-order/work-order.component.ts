@@ -148,6 +148,7 @@ export class WorkOrderComponent
         EstimateSendBy: this.workOrder?.EstimateSendBy || '',
         EstimateStatus: this.workOrder?.EstimateStatus || '',
         EstimateCompletedOn: this.workOrder?.EstimateCompletedOn || '',
+        EstimateCreatedDate: this.workOrder?.EstimateCreatedDate || '',
         EstimateID: this.workOrder?.EstimateID || null,
         Number: this.workOrder?.Number || '',
         LongName: this.workOrder?.LongName || '',
