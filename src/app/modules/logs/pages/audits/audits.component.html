@@ -1,0 +1,34 @@
+<!-- Tabs Wrapper -->
+<div class="w-full">
+  <!-- Tabs Header -->
+  <div class="flex border-border-grey">
+    <button
+      *ngFor="let tab of tabs; let i = index"
+      (click)="activeTab = i"
+      [ngClass]="{
+        ' text-[#00000]  bg-white border border-b-0 border-[#009CB1] -mb-[1px]':
+          activeTab === i,
+        'hover:text-[#FFFFFF] text-[#FFFFFF]': activeTab !== i
+      }"
+      class="h-[40px] px-6 py-2 text-400-title transition-all bg-[#009CB1] mr-[5px] mb-0 duration-150 rounded-tl-lg rounded-tr-lg"
+    >
+      {{ tab.label }}
+    </button>
+  </div>
+
+  <!-- Tabs Content Area -->
+  <div class="p-4 border border-[#009CB1] bg-white shadow-sm -mt-[1px]">
+    <ng-container *ngIf="activeTab === 0">
+      <!-- Audit Log Content -->
+      <app-audit-log></app-audit-log>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 1">
+      <!-- Error Log Content -->
+      <app-error-log></app-error-log>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 2">
+      <!-- User Navigation Log Content -->
+      <app-user-navigation></app-user-navigation>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<form [formGroup]="errorLogForm">
+  <div class="w-full border border-border-grey p-4 bg-white">
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
+      <h2 class="text-700-title">Error Logs</h2>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="flex flex-wrap gap-4 items-end mb-4">
+      <!-- From Date -->
+      <div class="w-[25%] pr-2">
+        <label class="text-400 block">From Date</label>
+        <input
+          type="date"
+          formControlName="fromDate"
+          class="textbox-180 text-400"
+        />
+      </div>
+
+      <!-- To Date -->
+      <div>
+        <label class="text-400 block">To Date</label>
+        <input
+          type="date"
+          formControlName="toDate"
+          class="textbox-180 text-400"
+        />
+
+        <button type="button" class="btn-cancel ml-4" (click)="applyFilter()">
+          Filter
+        </button>
+      </div>
+
+      <!-- Filter Button -->
+      <div class="flex gap-2"></div>
+    </div>
+
+    <div class="border border-border-grey mb-2"></div>
+    <div class="flex justify-between flex-wrap items-center gap-4 mb-2">
+      <!-- Search Box -->
+      <div class="flex flex-wrap items-center gap-4">
+        <input
+          formControlName="search"
+          type="search"
+          placeholder="Search"
+          class="textbox-150 text-400 mb-0"
+        />
+      </div>
+
+      <div>
+        <button (click)="exportToExcel()" class="flex items-center gap-2">
+          <nz-icon
+            nzType="file-excel"
+            class="text-btn-excel text-text-green"
+            nzTheme="fill"
+          ></nz-icon>
+          <span class="text-400 mb-0 text-text-blue text-center">
+            Export List to Excel
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <app-sortable-table
+      [data$]="errorLogsData$"
+      [columns]="columns"
+      [searchTerm]="errorLogForm.get('search')?.value"
+      [showActions]="false"
+    ></app-sortable-table>
+  </div>
+</form>
