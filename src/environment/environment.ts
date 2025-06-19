@@ -27,10 +27,10 @@ export const environment = {
 
   azureStorageBaseUrl: "https://mnrblbstg01.blob.core.windows.net",
   azureStorageConnectionString:
-    "https://mnrblbstg01.blob.core.windows.net/?sp=racwdli&st=2025-06-11T12:47:03Z&se=2025-06-16T20:47:03Z&skoid=94ae65c6-fe29-4fb2-8641-0c12af2f346d&sktid=3ed9ad82-5a8b-43cf-9b4a-d0dc6b3d34ae&skt=2025-06-11T12:47:03Z&ske=2025-06-16T20:47:03Z&sks=b&skv=2024-11-04&sv=2024-11-04&sr=c&sig=wgdi4dGKYXXo2gBnymWpPJbgQgs6xQV%2BmpLzu5RdUkg%3D",
+    "https://mnrblbstg01.blob.core.windows.net/?sp=racwdli&st=2025-06-18T11:01:42Z&se=2025-06-24T19:01:42Z&skoid=94ae65c6-fe29-4fb2-8641-0c12af2f346d&sktid=3ed9ad82-5a8b-43cf-9b4a-d0dc6b3d34ae&skt=2025-06-18T11:01:42Z&ske=2025-06-24T19:01:42Z&sks=b&skv=2024-11-04&sv=2024-11-04&sr=c&sig=GG9giigSI1VjkPBUv%2BXWw99H%2F%2B8TiDTxjia0TD101kc%3D",
   azureStorageContainerName: "images-1",
   sasToken:
-    "sp=racwdli&st=2025-06-11T12:47:03Z&se=2025-06-16T20:47:03Z&skoid=94ae65c6-fe29-4fb2-8641-0c12af2f346d&sktid=3ed9ad82-5a8b-43cf-9b4a-d0dc6b3d34ae&skt=2025-06-11T12:47:03Z&ske=2025-06-16T20:47:03Z&sks=b&skv=2024-11-04&sv=2024-11-04&sr=c&sig=wgdi4dGKYXXo2gBnymWpPJbgQgs6xQV%2BmpLzu5RdUkg%3D",
+    "sp=racwdli&st=2025-06-18T11:01:42Z&se=2025-06-24T19:01:42Z&skoid=94ae65c6-fe29-4fb2-8641-0c12af2f346d&sktid=3ed9ad82-5a8b-43cf-9b4a-d0dc6b3d34ae&skt=2025-06-18T11:01:42Z&ske=2025-06-24T19:01:42Z&sks=b&skv=2024-11-04&sv=2024-11-04&sr=c&sig=GG9giigSI1VjkPBUv%2BXWw99H%2F%2B8TiDTxjia0TD101kc%3D",
 
   //------------------------------------------------------------------------------------------------//
 

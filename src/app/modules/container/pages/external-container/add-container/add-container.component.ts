@@ -106,7 +106,7 @@ export class AddContainerComponent
       GeoId: [4], //
       CrtBy: [""], // Added for completeness
       PhysicalInFlw: [""],
-      MfgName: [""],
+      MFgCode: [""],
     });
   }
 
@@ -266,7 +266,7 @@ export class AddContainerComponent
       (option) => option.Id === Number(selectedEstimateType)
     )?.Code;
     this.estimateType = estimateCode;
-    const MfgName = this.containerForm.get("MfgName");
+    const MfgName = this.containerForm.get("MFgCode");
      ;
     if (this.estimateType == "B" || this.estimateType == "U") {
       if (MfgName) {
@@ -275,7 +275,7 @@ export class AddContainerComponent
       }
     } else {
       if (MfgName) {
-        const mfgNameControl = this.containerForm.get("MfgName");
+        const mfgNameControl = this.containerForm.get("MFgCode");
         if (mfgNameControl) {
           mfgNameControl.setValue("");
         }
@@ -285,6 +285,20 @@ export class AddContainerComponent
     }
     // this.sharedService.setErrorMessage("Invalid Estimate Type selected.");
     //  this.EstimateType = this.estimateTypeOptions.filter(a=>a.Id== Number(selectedEstimateType))[0].Code;
+  }
+
+  
+
+   onManufacturerChange(event: Event): void {
+    const selectedManufacturer = (event.target as HTMLSelectElement).value;
+    const manufacturer = this.ManufactureName.find(
+      (option: any) => option.Code === selectedManufacturer
+    );
+    if (manufacturer) {
+      this.containerForm.patchValue({
+        MfgName: manufacturer.Code,
+      });
+    }
   }
 
   Submit(): void {

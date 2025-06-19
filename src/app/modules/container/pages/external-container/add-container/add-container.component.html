@@ -50,8 +50,9 @@
     <div *ngIf="estimateType=='U' || estimateType=='B'">
       <label class="block text-400">Manufacturer <span class="text-red-500">*</span></label>
       <select
-        formControlName="MfgName"
+        formControlName="MFgCode"
         class="textbox-180 text-400"
+        (change)="onManufacturerChange($event)"
       >
         <option value="">Select</option>
         <option *ngFor="let option of ManufactureName" [value]="option.Id">
