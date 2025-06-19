@@ -109,28 +109,42 @@ export class LayoutComponent implements OnInit {
   }
 
   private setMenuBasedOnRoute(url: string) {
-    // Find the menu that matches the current route
-    const matchingMenu = this.topMenus.find(
-      (menu) =>
-        url.includes(menu.ComponentRoutes) ||
-        (menu.Items &&
-          menu.Items.some((item) => url.includes(item.ComponentRoutes)))
-    );
+    this.activeTopMenu = null;
+    this.activeSubTab = null;
 
-    if (matchingMenu) {
-      this.activeTopMenu = matchingMenu;
+    for (const menu of this.topMenus) {
+      if (menu.Items) {
+        let deepestMatch: MenuItem | null = null;
+        let deepestLength = 0;
 
-      if (matchingMenu.Items) {
-        const matchingSubItem = matchingMenu.Items.find((item) =>
-          url.includes(item.ComponentRoutes)
-        );
-        this.activeSubTab = matchingSubItem || matchingMenu.Items[0];
-      } else {
-        this.activeSubTab = null;
+        for (const item of menu.Items) {
+          if (item.ComponentRoutes && url.includes(item.ComponentRoutes)) {
+            if (item.ComponentRoutes.length > deepestLength) {
+              deepestMatch = item;
+              deepestLength = item.ComponentRoutes.length;
+            }
+          }
+        }
+
+        if (deepestMatch) {
+          this.activeTopMenu = menu;
+          this.activeSubTab = deepestMatch;
+          break;
+        }
+
+        if (menu.ComponentRoutes && url.includes(menu.ComponentRoutes)) {
+          this.activeTopMenu = menu;
+          if (menu.Items.length) {
+            this.activeSubTab = menu.Items[0];
+            if (url.endsWith(menu.ComponentRoutes)) {
+              this.router.navigate([menu.Items[0].ComponentRoutes]);
+            }
+          }
+          break;
+        }
       }
-
-      this.storeMenuState();
     }
+    this.storeMenuState();
   }
 
   private storeMenuState() {
@@ -169,16 +183,11 @@ export class LayoutComponent implements OnInit {
     );
     this.topMenus = Array.isArray(this.menuData) ? this.menuData : [];
 
-    this.restoreMenuState();
+    if (this.topMenus.length > 0) {
+      this.restoreMenuState();
 
-    if (!this.activeTopMenu) {
-      this.setMenuBasedOnRoute(this.router.url);
-    }
-
-    if (!this.activeTopMenu && this.topMenus.length) {
-      this.activeTopMenu = this.topMenus[0];
-      if (this.activeTopMenu.Items?.length) {
-        this.activeSubTab = this.activeTopMenu.Items[0];
+      if (!this.activeTopMenu) {
+        this.setMenuBasedOnRoute(this.router.url);
       }
     }
 
@@ -191,7 +200,12 @@ export class LayoutComponent implements OnInit {
 
     if (menu.Items?.length) {
       this.activeSubTab = menu.Items[0];
-      this.router.navigate([menu.Items[0].ComponentRoutes]);
+      const currentRoute = this.router.url;
+      if (
+        !menu.Items.some((item) => currentRoute.includes(item.ComponentRoutes))
+      ) {
+        this.router.navigate([menu.Items[0].ComponentRoutes]);
+      }
     } else if (menu.ComponentRoutes) {
       this.activeSubTab = null;
       this.router.navigate([menu.ComponentRoutes]);
@@ -201,11 +215,12 @@ export class LayoutComponent implements OnInit {
   }
 
   setActiveSubTab(tab: MenuItem) {
-    this.activeSubTab = tab;
     if (tab.ComponentRoutes) {
-      this.router.navigate([tab.ComponentRoutes]);
+      this.router.navigate([tab.ComponentRoutes]).then(() => {
+        this.activeSubTab = tab;
+        this.storeMenuState();
+      });
     }
-    this.storeMenuState();
   }
 
   showSidebarMenu() {
