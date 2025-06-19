@@ -12,7 +12,7 @@ import {
 } from "@angular/core";
 import { TabsComponent } from "../../../tabs/tabs.component";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { ReactiveFormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { ContainerService } from "../../../services/container.service";
 import { Subject, takeUntil } from "rxjs";
@@ -23,8 +23,6 @@ import { IndexDbServiceService } from "../../../tabs/damage-estimation/damage-re
 import { UploadImageComponent } from "../../../tabs/damage-estimation/damage-reporting/upload-image/upload-image.component";
 import { SharedDataType } from "../../../tabs/damage-estimation/models/damage-reporting.interface";
 import { ContainerDataService } from "../../../services/container-data.service";
-import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
-import { EstimationStateService } from "../../../tabs/damage-estimation/damage-reporting/service/estimation-state.service";
 
 @LogClass()
 @Component({
@@ -37,7 +35,6 @@ import { EstimationStateService } from "../../../tabs/damage-estimation/damage-r
     NzIconModule,
     ReactiveFormsModule,
     UploadImageComponent,
-    SearchableDropdownComponent
   ],
   templateUrl: "./view-container.component.html",
   styleUrl: "./view-container.component.css",
@@ -57,9 +54,6 @@ export class ViewContainerComponent
   selectedFileName: string = "";
   isFileSelected: boolean = false;
   imageOfDamageContainer: string | null = null;
-  currencyCodeList: any[] = [];
-  CurrencyId: number = 0;
-  CommentText: string ="";
 
   private route: ActivatedRoute = inject(ActivatedRoute);
   private containerService = inject(ContainerService);
@@ -69,10 +63,8 @@ export class ViewContainerComponent
   base64Image: string = "";
   previewUrl: string | ArrayBuffer | null = null;
   @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
-  damageForm: FormGroup= new FormGroup({});
-  estimateService = inject(EstimationStateService);
+
   containerDataService = inject(ContainerDataService);
-   fb = inject(FormBuilder);
 
   constructor(
     public inject: Injector,
@@ -84,49 +76,7 @@ export class ViewContainerComponent
   }
 
   ngOnInit(): void {
-
-    this.initialiseForm();
     this.getByContainer();
-    this.getCurrencies()
-
-    this.damageForm.get('comments')?.valueChanges.subscribe(value => {
-      console.log('Comments changed:', value);
-
-      this.CommentText = value;
-      this.estimateService.updateEstimationState({
-        Comments: value,
-        dmCurrencyId: this.CurrencyId,
-      })
-      // You can also call any method or update a variable here
-    });
-    
-  }
-
-  initialiseForm() {
-    this.damageForm= this.fb.group({
-      currencyCode: [null],
-      comments: [''],
-    })
-  }
-
-  onCurrencyCodeChange(event: any) {
-    console.log("Selected Currency Code:", event.CurrencyId);
-    this.CurrencyId = event.CurrencyId;
-    this.estimateService.updateEstimationState({
-      dmCurrencyId: event.CurrencyId,
-      Comments: this.damageForm.value.comments,
-    })
-  }
-
-  getCurrencies() {
-    this.containerService.getCurrency().subscribe({
-      next: (res: any) => {
-        this.currencyCodeList = res;
-      },
-      error: (err: any) => {
-        console.log(err);
-      },
-    });
   }
 
   getImageOfDamageContainer(): void {

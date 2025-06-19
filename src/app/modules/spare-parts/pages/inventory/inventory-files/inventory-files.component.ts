@@ -9,6 +9,7 @@ import {
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { SparesService } from "../../../services/spares.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 
 @Component({
   selector: "app-inventory-files",
@@ -26,6 +27,8 @@ export class InventoryFilesComponent {
   fileUploaded: File | null = null;
   sparesService = inject(SparesService);
   sharedService2 = inject(SharedDataService2);
+  sharedService = inject(SharedDataService);
+  invalidFileType: boolean = false;
 
   constructor(private fb: FormBuilder) {}
 
@@ -66,11 +69,10 @@ export class InventoryFilesComponent {
         this.selectedFileName = file.name;
         this.fileUploaded = file;
         this.isFileSelected = true;
+        this.invalidFileType = false; // ✅ Clear error
         this.inventoryForm.get("files")?.setValue(file);
       } else {
-        const message = "Please upload a valid .xlsx file.";
-        const type = "error";
-        this.sharedService2.setStatusMessage(message, type);
+        this.invalidFileType = true; // ✅ Show error
         input.value = ""; // Clear the input
         this.selectedFileName = "";
         this.fileUploaded = null;
@@ -78,6 +80,7 @@ export class InventoryFilesComponent {
         this.inventoryForm.get("files")?.setValue(null);
       }
     } else {
+      this.invalidFileType = false;
       this.selectedFileName = "";
       this.fileUploaded = null;
       this.isFileSelected = false;
@@ -104,6 +107,8 @@ export class InventoryFilesComponent {
         const type = response.type === "ERROR" ? "error" : "success";
         this.sharedService2.setStatusMessage(message, type);
         this.onReset();
+        this.sharedService2.triggerRefresh();
+        this.sparesService.getInventoryList();
       },
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";

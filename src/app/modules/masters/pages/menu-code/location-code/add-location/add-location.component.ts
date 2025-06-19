@@ -229,7 +229,13 @@ export class AddLocationComponent {
   }
 
   onReset(): void {
+    const currentCode = this.locationForm.get('Code')?.value;
+    const currentIsActive = this.locationForm.get('IsActive')?.value;
     this.locationForm.reset();
+    this.locationForm.patchValue({
+      Code: currentCode,
+      IsActive: currentIsActive ?? true
+    });
   }
 
   toggleForm(): void {

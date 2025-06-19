@@ -30,6 +30,7 @@
           (keyup)="checkCode($event)"
           class="textbox-180"
           formControlName="Code"
+          (keypress)="allowOnlyAlphabets($event)"
           appUppercase
         />
         <div
@@ -59,7 +60,9 @@
         <label class="text-400 block"
           >Currency Name <span class="text-text-red">*</span></label
         >
-        <input type="text" class="textbox-180" formControlName="Name" />
+        <input type="text" class="textbox-180" formControlName="Name" 
+        (keypress)="allowOnlyAlphabets($event)"
+        />
         <div
           *ngIf="
             currencyForm.get('Name')?.invalid &&

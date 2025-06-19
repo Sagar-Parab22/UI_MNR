@@ -127,7 +127,7 @@ export class ApproveEstimationComponent
       containerNo: this.estimationData?.ContainerNo || "",
       estimateStatus: "N",
       flag: "N",
-      siteID: 5,
+      siteID: 4,
       isActive: true,
     };
 
@@ -233,28 +233,31 @@ export class ApproveEstimationComponent
     });
   }
 
-  // reEstimate() {
-  //   const estiamteDto: EstimateHeaderDto = {
-  //     estimateId: this.EstimationID,
-  //     containerNo: this.estimationData?.ContainerNo || "",
-  //     estimateStatus: "R",
-  //     flag: "R",
-  //     siteID: 4,
-  //     isActive: true
-  //   };
-
-  //   this.approvalService.updateStatus(estiamteDto).subscribe({
-  //     next: (data) => {
-  //       this.route.navigate(['/container']);
-  //     },
-  //     error: (error) => {
-  //       this.logger?.error("error", error, this.constructor.name, "reEstimate");
-  //     },
-  //   });
-  // }
-
   reEstimate() {
-    this.goBack.emit();
+    const estiamteDto: EstimateHeaderDto = {
+      estimateId: this.EstimationID,
+      containerNo: this.estimationData?.ContainerNo || "",
+      estimateStatus: "R",
+      flag: "R",
+      siteID: 4,
+      isActive: true,
+    };
+
+    this.approvalService.updateStatus(estiamteDto).subscribe({
+      next: (response) => {
+        const message = response.description || "Estimation is Approved.";
+        const type = response.type === "ERROR" ? "error" : "success";
+        this.sharedService2.setStatusMessage(message, type);
+        this.goBack.emit();
+      },
+      error: (error) => {
+        const message = error?.error?.description || "Something went wrong.";
+        this.sharedService2.setStatusMessage(message, "error");
+        // this.route.navigate(["/container/view"], {
+        //   queryParams: { id: this.EstimationID },
+        // });
+      },
+    });
   }
 
   approve() {
@@ -291,7 +294,6 @@ export class ApproveEstimationComponent
     });
     const estimateId = Number(this.EstimationID);
     const siteId = 4;
- 
     this.damageReportingService.printEstimate(estimateId, siteId);
   }
 }

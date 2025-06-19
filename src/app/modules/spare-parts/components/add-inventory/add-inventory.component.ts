@@ -240,6 +240,26 @@ export class AddInventoryComponent implements OnInit {
     }
   }
 
+  checkCode(event: any): void {
+    const code = event.target.value?.trim();
+    if (!code) return;
+    this.SparesService.getSpareParts().subscribe({
+      next: (response: any) => {
+        const existingCode = response.find(
+          (item: any) => item.PartNo?.toLowerCase() === code.toLowerCase()
+        );
+        if (existingCode) {
+          this.inventoryForm.get("PartNo")?.setErrors({ duplicate: true });
+        } else {
+          this.inventoryForm.get("PartNo")?.setErrors(null);
+        }
+      },
+      error: (error) => {
+        console.error("Error checking code:", error);
+      },
+    });
+  }
+
   saveVendors(inventoryID: number) {
     this.partVendorData.ID = inventoryID;
 

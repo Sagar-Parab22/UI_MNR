@@ -84,7 +84,10 @@ export class InventoryFileListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadInventoryListData();
+    this.sharedService2.refresh$.subscribe(() => {
+      this.loadInventoryListData();
+    });
+
     this.filterForm = this.fb.group({
       searchTerm: [""],
     });
@@ -114,7 +117,6 @@ export class InventoryFileListComponent implements OnInit {
   }
 
   loadInventoryListData(): void {
-     ;
     this.sparesService.getInventoryList().subscribe({
       next: (data) => {
         const formatted = Array.isArray(data)

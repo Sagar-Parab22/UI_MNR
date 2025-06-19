@@ -1,4 +1,3 @@
-
 <form [formGroup]="WorkOrderForm">
   <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
 
@@ -6,13 +5,13 @@
 <div class="border-b border-border-grey pb-2 mb-4">
   <hr class="p-2" />
   <h2 class="text-700-title">
-    Work Order ID - <span> {{workOrder.Number}}</span>
+    Work Order ID - <span> {{workOrder?.Number || ''}}</span>
     <!-- <span class="px-3"> | </span>
     <span class="text-orange-600 px-3" *ngIf="true">Pending</span>
     <span class="text-green-600 px-3" *ngIf="true">RSC2/Harsh</span>
     <span class="text-green-600 px-3" *ngIf="true">Re-Assigned</span> -->
   </h2>
-  <p class="text-400">Updated on - {{workOrder.ApprovedTime}}</p>
+  <p class="text-400">Updated on - {{workOrder?.ApprovedTime || ''}}</p>
 </div>
 
 <!-- Work Order Info Grid -->
@@ -21,28 +20,27 @@
 >
   <div>
     <p class="text-400">Estimation ID</p>
-    <p class="text-700">{{workOrder.EstimateID}}</p>
+    <p class="text-700">{{workOrder?.EstimateID || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimate Created Date</p>
-    <p class="text-700">{{workOrder.EstimateCompletedOn}}</p>
+    <p class="text-700">{{workOrder?.EstimateCreatedDate || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Completed On</p>
-    <p class="text-700">{{workOrder.EstimateCompletedOn}}</p>
-
+    <p class="text-700">{{workOrder?.EstimateCompletedOn || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Status</p>
-    <p class="text-700">{{workOrder.EstimateStatus}}</p>
+    <p class="text-700">{{workOrder?.EstimateStatus || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Sent On</p>
-    <p class="text-700">{{workOrder.ApprovedTime}}</p>
+    <p class="text-700">{{workOrder?.ApprovedTime || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Sent By</p>
-    <p class="text-700">{{workOrder.EstimateSendBy}}</p>
+    <p class="text-700">{{workOrder?.EstimateSendBy || ''}}</p>
   </div>
   <div>
     <p class="text-400">Approval Updated On</p>
@@ -55,7 +53,7 @@
 </div>
 
 <div class="py-2"></div>
-<div class="border border-border-grey overflow-x-auto" *ngIf="repairItem.length > 0">
+<div class="border border-border-grey overflow-x-auto" *ngIf="workJobOrderService.repairItem.length > 0">
   <!-- <ng-container *ngIf="!updateJobOrderFlag"> -->
     <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
 
@@ -76,7 +74,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of repairItem; let i = index" class="border-b border-border-grey text-400">
+        <tr *ngFor="let item of workJobOrderService.repairItem; let i = index" class="border-b border-border-grey text-400">
           <td class="px-3 py-2 whitespace-nowrap">{{ item.Mode }}</td>
           <td class="px-3 py-2">{{ item.Mode + item.Code }}</td>
           <td class="px-3 py-2">{{ item.PartCode }}</td>
@@ -114,7 +112,7 @@
       [value]="selectedForemanId"
     >
       <option value="">Select</option>
-      <option *ngFor="let foreman of foremanData" [value]="foreman.Id">
+      <option *ngFor="let foreman of workJobOrderService.foremanData" [value]="foreman.Id">
         {{ foreman.FullName }}
       </option>
     </select>

@@ -1,12 +1,20 @@
 <div class="flex flex-col min-h-screen rounded-md">
   <!-- Header -->
   <header class="bg-white px-4 flex relative h-12 md:h-8 shadow-md">
-    <img src="./assets/images/logo.png" alt="LogStar Appointment System" class="h-10 md:h-8" />
+    <img
+      src="./assets/images/logo.png"
+      alt="LogStar Appointment System"
+      class="h-10 md:h-8"
+    />
 
     <div
-      class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 bg-[#2262CC] text-white px-4 py-2 w-[30%] min-w-[150px] max-w-[280px] rounded-b-md shadow-md h-6 items-center justify-between z-[60]">
+      class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 bg-[#2262CC] text-white px-4 py-2 w-[30%] min-w-[150px] max-w-[280px] rounded-b-md shadow-md h-6 items-center justify-between z-[60]"
+    >
       <div class="flex items-center space-x-2">
-        <span class="text-sm">Welcome, <span class="font-medium">{{userDetails.UserName}}</span></span>
+        <span class="text-sm"
+          >Welcome,
+          <span class="font-medium">{{ userDetails.DisplayName }}</span></span
+        >
 
         <!-- Profile Dropdown -->
 
@@ -57,39 +65,68 @@
 
     <!-- Mobile Menu Toggle -->
     <div class="relative w-full">
-      <button (click)="toggleDropdown('mobile', $event)"
-        class="md:hidden text-gray-700 focus:outline-none absolute right-4 mb-auto">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      <button
+        (click)="toggleDropdown('mobile', $event)"
+        class="md:hidden text-gray-700 focus:outline-none absolute right-4 mb-auto"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
         </svg>
       </button>
     </div>
 
     <!-- Logout Button -->
     <a (click)="logout()" class="cursor-pointer">
-      <img src="./assets/images/logout.png" alt="Logout" class="h-6 cursor-pointer hidden md:block" />
+      <img
+        src="./assets/images/logout.png"
+        alt="Logout"
+        class="h-6 cursor-pointer hidden md:block"
+      />
     </a>
   </header>
 
   <!-- Mobile Dropdown Menu -->
-  <div *ngIf="mobileDropdownVisible"
-    class="absolute top-12 right-4 bg-white shadow-md rounded-md w-48 py-2 z-50 md:hidden">
+  <div
+    *ngIf="mobileDropdownVisible"
+    class="absolute top-12 right-4 bg-white shadow-md rounded-md w-48 py-2 z-50 md:hidden"
+  >
     <div class="px-4 py-2 bg-[#2262CC] text-white rounded-t-md">
       <span class="block text-sm">Welcome,</span>
       <span class="block font-medium">User Name, Role</span>
     </div>
 
-    <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Profile</a>
+    <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+      >My Profile</a
+    >
     <label class="block px-4 py-2 text-gray-700">Site:</label>
 
-    <select class="block ml-4 w-40 px-4 py-2 border rounded-md text-black" [(ngModel)]="selectedSite" name="site">
+    <select
+      class="block ml-4 w-40 px-4 py-2 border rounded-md text-black"
+      [(ngModel)]="selectedSite"
+      name="site"
+    >
       <option value="" selected disabled>Select Site</option>
       <option *ngFor="let site of siteList" [value]="site.DPsiteID">
         {{ site.DPname }}
       </option>
     </select>
 
-    <a routerLink="/login" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
+    <a
+      routerLink="/login"
+      class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+      >Logout</a
+    >
   </div>
 
   <!-- Navigation -->
@@ -113,13 +150,24 @@
     </ng-container>
   </nav> -->
 
-  <nav id="navbar2" class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold">
+  <nav
+    id="navbar2"
+    class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold"
+  >
     <ng-container *ngFor="let item of topMenus; let i = index">
-      <button class="h-full px-4 flex items-center justify-center transition-all" [ngClass]="{
-        'bg-white text-black': router.url.includes(item.ComponentRoutes),
-        'border-r border-white': !router.url.includes(item.ComponentRoutes) && i !== topMenus.length - 1,
-        'text-white hover:bg-[#026b83]': !router.url.includes(item.ComponentRoutes)
-      }" (click)="selectTopMenu(item)">
+      <button
+        class="h-full px-4 flex items-center justify-center transition-all"
+        [ngClass]="{
+          'bg-white text-black': router.url.includes(item.ComponentRoutes),
+          'border-r border-white':
+            !router.url.includes(item.ComponentRoutes) &&
+            i !== topMenus.length - 1,
+          'text-white hover:bg-[#026b83]': !router.url.includes(
+            item.ComponentRoutes
+          )
+        }"
+        (click)="selectTopMenu(item)"
+      >
         {{ item.Title }}
       </button>
     </ng-container>
@@ -175,42 +223,68 @@
           </button>
         </div>
       </ng-template> -->
-
     </div>
 
     <!-- <div class="flex flex-1"> -->
     <!-- Sidebar for submenu if exists -->
-    <div *ngIf="activeTopMenu?.Items?.length && showSidebar"
-      class=" self-start border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden">
+    <div
+      *ngIf="activeTopMenu?.Items?.length && showSidebar"
+      class="self-start border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden"
+    >
       <ng-container *ngFor="let sub of activeTopMenu?.Items; let i = index">
-        <button (click)="setActiveSubTab(sub)" [ngClass]="{
+        <button
+          (click)="setActiveSubTab(sub)"
+          [ngClass]="{
             'bg-white text-[#00AFC6] font-semibold': activeSubTab === sub,
             'bg-[#00AFC6] text-white hover:bg-[#04BFD8]': activeSubTab !== sub,
             'rounded-t-md': i === 0,
-            'rounded-b-md': i === ((activeTopMenu?.Items?.length ?? 0) - 1)
-          }" class="sidebar-tab">
+            'rounded-b-md': i === (activeTopMenu?.Items?.length ?? 0) - 1
+          }"
+          class="sidebar-tab"
+        >
           {{ sub.Title }}
         </button>
       </ng-container>
     </div>
 
-
     <div></div>
     <div class="flex-1">
-      <div class="flex items-center space-x-2 px-4 py-2">
+      <div
+        class="flex items-center space-x-2 px-4 py-2"
+        *ngIf="
+          activeTopMenu?.Title !== 'Reports' &&
+          activeTopMenu?.Title !== 'Dashboard' &&
+          activeTopMenu?.Items?.length
+        "
+      >
         <!-- Toggle Button -->
         <button
           class="w-[28px] h-[28px] bg-[#048AA8] text-white rounded-r flex items-center justify-center hover:bg-[#026b83] shadow"
-          (click)="showSidebarMenu()" [attr.aria-label]="showSidebar ? 'Hide Sidebar' : 'Show Sidebar'">
-          <svg [ngClass]="{ 'rotate-180': !showSidebar }" xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          (click)="showSidebarMenu()"
+          [attr.aria-label]="showSidebar ? 'Hide Sidebar' : 'Show Sidebar'"
+        >
+          <svg
+            [ngClass]="{ 'rotate-180': !showSidebar }"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 transition-transform duration-300"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
         </button>
 
         <!-- Div2 - Dynamic Title -->
         <div class="text-lg font-semibold text-gray-800">
-          {{ activeSubTab?.Title || activeTopMenu?.Title }}
+          <div class="text-lg font-semibold text-gray-800">
+            {{ activeSubTab?.Title || activeTopMenu?.Title || "" }}
+          </div>
         </div>
       </div>
 
@@ -225,12 +299,15 @@
 
   <!-- Footer -->
   <footer
-    class="bg-[#D3E3F0] p-2 text-center text-gray-700 flex flex-col md:flex-row items-center justify-between h-auto md:h-9 w-full mt-auto shadow-md">
+    class="bg-[#D3E3F0] p-2 text-center text-gray-700 flex flex-col md:flex-row items-center justify-between h-auto md:h-9 w-full mt-auto shadow-md"
+  >
     <div class="text-xs">App Version - V35.04.000 R2.4</div>
 
     <div class="text-xs">
       Copyright &copy; 2025 Envecon Global Solutions. All Rights Reserved.
-      <a href="https://www.envecon.com" class="text-blue-600">www.envecon.com</a>
+      <a href="https://www.envecon.com" class="text-blue-600"
+        >www.envecon.com</a
+      >
     </div>
 
     <div class="text-xs flex flex-col items-center">

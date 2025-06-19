@@ -134,10 +134,6 @@ export class AddPartComponent
     });
   }
 
-  getFormData() {
-    return this.partForm.valid ? this.partForm.value : null;
-  }
-
   private setupFormSubscription() {
     // Subscribe to partNo changes
     this.partForm
@@ -245,8 +241,6 @@ export class AddPartComponent
 
   GetMaxQty(selectedItem: any) {
 
-   
-
     this.itemData.PartNo = selectedItem?.partId.toString();
 
     this.checkPartMapped();
@@ -299,10 +293,6 @@ export class AddPartComponent
           }
         },
       });
-
-      //  this.partForm.patchValue({
-      // partNo: selectedItem?.partNo,
-      // })
   }
 
   checkPartMapped() :boolean  {
