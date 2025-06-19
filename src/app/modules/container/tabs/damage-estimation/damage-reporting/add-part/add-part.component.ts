@@ -133,6 +133,9 @@ export class AddPartComponent
       }
     });
   }
+  getFormData() {
+    return this.partForm.valid ? this.partForm.value : null;
+  }
 
   private setupFormSubscription() {
     // Subscribe to partNo changes
