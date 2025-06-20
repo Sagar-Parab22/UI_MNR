@@ -287,6 +287,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.estimationObject.ESTSTATUSTYPE="A"
     this.estimationObject.dmCurrencyId= this.estimationStateObject.dmCurrencyId;
     this.estimationObject.Comments= this.estimationStateObject.Comments;
+    this.estimationObject.EstimateNo= String(this.receivedData?.EstimateNo || ""),
+    this.estimationObject.CrtBy= "4"
 
     this.estimationObject.PendingEstimationCompletion.push(this.damageForm.value);
 
@@ -360,7 +362,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       ESTSTATUSTYPE: "A",
       dmCurrencyId: this.estimationStateObject.dmCurrencyId,
       Comments: this.estimationStateObject.Comments,
-      PendingEstimationCompletion: []
+      PendingEstimationCompletion: [],
+      EstimateNo: String(this.receivedData?.EstimateNo || ""),
+      CrtBy:"4"
     };
   }
 

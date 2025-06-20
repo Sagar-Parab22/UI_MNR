@@ -324,6 +324,8 @@ export class EstimationListComponent
       ESTSTATUSTYPE: estimationObject.ESTSTATUSTYPE,
       dmCurrencyId: estimationObject.dmCurrencyId,
       Comments: estimationObject.Comments,
+      EstimateNo: estimationObject.EstimateNo,
+      CrtBy: estimationObject.CrtBy,
       PendingEstimationCompletion: [],
     }
 
@@ -378,6 +380,8 @@ export class EstimationListComponent
                 CompleteUpdate: "U",
                 ESTSTATUSTYPE: "A",
                 dmCurrencyId: 0,
+                EstimateNo: this.containerData?.EstimateNo,
+                CrtBy: this.containerData?.["CrtBy"],
                 PendingEstimationCompletion: [],
               }
               this.populateEstimationPartList(this.estimationCompletionData);
