@@ -40,12 +40,15 @@ export class UserNavigationComponent {
     const oneWeekAgo = new Date();
     oneWeekAgo.setDate(today.getDate() - 7);
 
-    this.userNavigationLogForm = this.fb.group({
-      user: [""],
-      fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
-      toDate: [today.toISOString().substring(0, 10)],
-      search: [""],
-    });
+    this.userNavigationLogForm = this.fb.group(
+      {
+        user: [""],
+        fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
+        toDate: [today.toISOString().substring(0, 10)],
+        search: [""],
+      },
+      { validators: this.validateDateRange }
+    );
     this.logsService.getUserList();
     this.getUserNavigation();
   }
@@ -56,6 +59,16 @@ export class UserNavigationComponent {
 
   get toDate(): string {
     return this.userNavigationLogForm.get("toDate")?.value + "T23:59:59";
+  }
+  validateDateRange(group: FormGroup) {
+    const from = group.get("fromDate")?.value;
+    const to = group.get("toDate")?.value;
+
+    if (from && to && new Date(from) > new Date(to)) {
+      return { dateRangeInvalid: true };
+    }
+
+    return null;
   }
 
   getUserNavigation(): void {

@@ -40,11 +40,14 @@ export class ErrorLogComponent {
     const oneWeekAgo = new Date();
     oneWeekAgo.setDate(today.getDate() - 7);
 
-    this.errorLogForm = this.fb.group({
-      fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
-      toDate: [today.toISOString().substring(0, 10)],
-      search: [""],
-    });
+    this.errorLogForm = this.fb.group(
+      {
+        fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
+        toDate: [today.toISOString().substring(0, 10)],
+        search: [""],
+      },
+      { validators: this.validateDateRange }
+    );
     // this.getTableName();
     this.getErrorLogs();
   }
@@ -54,6 +57,17 @@ export class ErrorLogComponent {
 
   get toDate(): string {
     return this.errorLogForm.get("toDate")?.value + "T23:59:59";
+  }
+
+  validateDateRange(group: FormGroup) {
+    const from = group.get("fromDate")?.value;
+    const to = group.get("toDate")?.value;
+
+    if (from && to && new Date(from) > new Date(to)) {
+      return { dateRangeInvalid: true };
+    }
+
+    return null;
   }
 
   getErrorLogs(): void {
