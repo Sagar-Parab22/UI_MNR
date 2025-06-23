@@ -86,8 +86,7 @@
       [data$]="userNavigationLogsData$"
       [columns]="columns"
       [searchTerm]="userNavigationLogForm.get('search')?.value"
-      [canEdit]="canEditRow"
-      (editRow)="editRow($event)"
+      [showActions]="false"
     ></app-sortable-table>
   </div>
 </form>
