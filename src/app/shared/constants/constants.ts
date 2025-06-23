@@ -101,6 +101,7 @@ export const API_URLS = {
     SPARE_PARTS_STOCK_UPDT: "spare-part/stock-update",
     REPAIR_MODE: "RepairModeCode/SaveRepairModeCode",
     UPDATE_REPAIR_MODE: "RepairModeCode",
+    DELETE_REPAIR_MODE: "RepairModeCode",
     LIST_REPAIR_MODE: "RepairModeCode/GetRepairSetList",
     VIEW_REPAIR_MODE: "RepairModeCode/GetRepairModeCodeSetById",
     REPAIR_SET_ITEM: "RepairModeCode/GetRepairSetItemList",
@@ -252,9 +253,8 @@ export const API_URLS = {
     PRINT_ESTIMATE: "PendingApproval/PrintEstimate",
     PRINT_WORKORDER: "PendingApproval/PrintEstimatePendingWorkOrderDetails",
 
-    STOCKPART_MAPPING:"EstimateCreation/CheckStockPartNoMappedAgainstPartno",
+    STOCKPART_MAPPING: "EstimateCreation/CheckStockPartNoMappedAgainstPartno",
     CURRENCY_LIST: "EstimateCreation/CurrencyList",
-
   },
 
   ESTIMATION_APPROVAL: {

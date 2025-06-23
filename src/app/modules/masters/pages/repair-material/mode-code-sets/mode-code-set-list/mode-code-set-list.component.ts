@@ -122,8 +122,7 @@ export class ModeCodeSetListComponent {
   }
 
   private listenToFormChanges(): void {
-    this.searchForm.valueChanges.subscribe((values) => {
-    });
+    this.searchForm.valueChanges.subscribe((values) => {});
   }
 
   // getModeCodeSet() {
