@@ -28,6 +28,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ReactiveFormsModule } from "@angular/forms";
 import { Part } from "../../models/damage-reporting.interface";
 import { DamageReportingService } from "../service/damage-reporting.service";
+import { CheckPartCodeService } from "../../../../services/checkPartCode.service";
 
 export interface RepairSetItem {
   GeoId: number;
@@ -55,11 +56,10 @@ export interface RepairSetItem {
 export class AddPartComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) {}
+      constructor(public injector: Injector) { }
     }
   )
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   @Input() partIndex!: number;
   @Output() partData = new EventEmitter<any>();
   @Output() onRemovePart = new EventEmitter<number>(); // New output for removing parts
@@ -79,6 +79,7 @@ export class AddPartComponent
   partDtlNo: string = "";
   parts: Part[] = [];
   errorMsg: string = "";
+  partsCodeArray: string[] = [];
 
   // Static property to store all parts data across all component instances
   static allPartsCollection: { [key: number]: any } = {};
@@ -89,15 +90,23 @@ export class AddPartComponent
     private partCodeSharedService: PartCodeService,
     private fb: FormBuilder,
     public damageReportingService: DamageReportingService,
-    public SharedService: SharedService
+    public SharedService: SharedService,
+    private partCodeServ: CheckPartCodeService
   ) {
     super(inject);
   }
 
   ngOnInit(): void {
 
+    this.partCodeServ.getData().subscribe((res) => {
+      this.partsCodeArray = res
+    });
 
-    console.log('item data..',this.itemData)
+  //  console.log('partsCodeArray', this.partsCodeArray)
+
+    this.getSharedData();
+
+    console.log('item data..', this.itemData)
 
     this.getSharedData();
     this.getPartCode();
@@ -105,6 +114,8 @@ export class AddPartComponent
     this.initForm();
     // this.setupFormSubscription();
   }
+
+
 
   private initForm() {
     this.partForm = this.fb.group({
@@ -242,11 +253,22 @@ export class AddPartComponent
       });
   }
 
+  onPartNoSelected(selected: any) {
+    const selectedPartNo = selected?.partNo || ''; // assuming selected object has `partNo`
+
+    if (this.partsCodeArray.includes(selectedPartNo)) {
+      this.errorMsg = 'This part is already used.';
+      this.partForm.get('partNo')?.reset(); // reset the select control
+    } else {
+      this.errorMsg = ''; // clear error if new
+      // optionally: add to `allParts` if needed
+    }
+  }
+
   GetMaxQty(selectedItem: any) {
-
-    this.itemData.PartNo = selectedItem?.partId.toString();
-
+    this.onPartNoSelected(selectedItem);
     this.checkPartMapped();
+    this.itemData.PartNo = selectedItem?.partId.toString();
 
     this.isLoading = true;
     this.errorMessage = "";
@@ -298,12 +320,12 @@ export class AddPartComponent
       });
   }
 
-  checkPartMapped() :boolean  {
+  checkPartMapped(): boolean {
     this.errorMsg = "";
     this.addPartService.getMappedStockPart(this.itemData).subscribe({
-      next: (res:any) => {
+      next: (res: any) => {
         console.log('Response:', res);
-        if(res.type==="ERROR"){
+        if (res.type === "ERROR") {
           this.errorMsg = "Map partcodes to inventory partnumbers";
           this.partForm.get('partNo')?.reset();
         }

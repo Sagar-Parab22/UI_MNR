@@ -48,6 +48,7 @@ import {
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { ContainerDataService } from "../../../services/container-data.service";
+import { CheckPartCodeService } from "../../../services/checkPartCode.service";
 
 @Component({
   selector: "app-damage-reporting",
@@ -157,6 +158,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     private route: ActivatedRoute,
     public sharedDataService: SharedDataService,
     public sharedService2: SharedDataService2,
+    private partCodeServ:CheckPartCodeService
   ) {
     //this.initForm();
     this.initDamageForm();
@@ -204,7 +206,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   addGridData() {
-    this.onAddToGrid()
+    this.onAddPartToGrid()
     this.parts = []; // temporary
 
     this.addEstimateToGrid();
@@ -243,7 +245,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
    
   }
 
-  onAddToGrid() {
+  onAddPartToGrid() {
+    this.estimationObject.PendingEstimationCompletion=[];
     const partsData = this.partComponents
       .map(comp => comp.getFormData())
       .filter(data => !!data); // only valid forms
@@ -373,10 +376,11 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   addEstimateToGrid() {
+   // debugger;
     const pendingEstimateArray = this.estimationObject.PendingEstimationCompletion;
 
     //console.log("pendingEstimateArray:", pendingEstimateArray);
-
+    this.estimationDamageList = [];
     this.estimationDamageList = pendingEstimateArray.map((item: any) => {
       const cloned: any = {
         EstimateId: item.EstimateId,
@@ -413,6 +417,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   //  console.log("EstimationDamageList:", this.estimationDamageList);
     this.estimationListRef.addEstimationToRow(this.estimationDamageList,this.estimationObject);
+    this.estimationObject.PendingEstimationCompletion=[];
   }
   private initForm() {
     this.damageForm = this.fb.group({

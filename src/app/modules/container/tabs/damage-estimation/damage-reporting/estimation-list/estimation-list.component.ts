@@ -8,6 +8,7 @@ import {
   SharedService,
   EstimationData,
   GridData,
+  PartCodeService,
 } from "../service/Estimation-DataShare.service";
 import {
   FormBuilder,
@@ -26,6 +27,7 @@ import {
 } from "../../models/damage-reporting.interface";
 import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
+import { CheckPartCodeService } from "../../../../services/checkPartCode.service";
 
 interface ContainerData {
   ID: number;
@@ -102,12 +104,18 @@ export class EstimationListComponent
   estimateTopObj: any = {};
   existingTopEstObject: any = {}
   valueChangeFlag: boolean = false;
+  allPartsArray: string[] = [];
+  manualChangeFlag: boolean = false;
+  estimationObjectArray: any[] = [];
+  firstEntryFlag: boolean = false;
+
   constructor(
     public inject: Injector,
     private sharedService: SharedService,
     private fb: FormBuilder,
     private containerService: ContainerService,
-    public sharedService2: SharedDataService2
+    public sharedService2: SharedDataService2,
+    private partCodeServ: CheckPartCodeService
   ) {
     super(inject);
     this.getSharedData();
@@ -153,7 +161,8 @@ export class EstimationListComponent
   }
 
   onValueChange(index: number): void {
-    this.valueChangeFlag = true;
+    // this.valueChangeFlag = true;
+
     const row = this.estimationPartsArray[index];
     const qty = row.Qty || 0;
     const matRate = row.MaterialRate || 0;
@@ -164,70 +173,86 @@ export class EstimationListComponent
     row.LabourValue = labourHrs * labourRate;
     row.TotalValue = row.MaterialValue + row.LabourValue;
 
-
     console.log('updated estimationPartsArray', this.estimationPartsArray);
     this.generateFinalPayload(this.estimationPartsArray);
   }
 
+  // onQtyChange(index: number): void {
+  //   this.valueChangeFlag = true;
+  //   const row = this.estimationPartsArray[index];
+  //   const qty = row.Qty || 0;
+  //   const matRate = row.MaterialRate || 0;
+  //   const labourRate = row.LabourRate || 0;
+  //   const labourHrs = row.LabourHrs || 0;
+  //   row.MaterialValue = qty * matRate;
+  // }
+
   generateFinalPayload(estimationPartsArray: any): void {
+
+    console.log('generate final payload estimationPartsArray', estimationPartsArray);
 
     if (Object.keys(this.estimateTopObj).length === 0) {
       this.estimateTopObj = { ...this.existingTopEstObject }
     }
-    const pendingEstimation = estimationPartsArray.map((row: any) => ({
-      EstimateID: this.estimateTopObj.estimateId,
-      RepairSetItemId: row.RepairSetItemId,
-      RepairModeCode: row.RepairModeCode,
-      RepairModeCodeDesc: row.RepairModeCodedesc,
-      LocationCode: row.LocationCode,
-      CompCode: row.CompCode,
-      RP1: row.RP1,
-      RP2: row.RP2,
-      Comments: row.Comments,
-      Height: row.Height,
-      Width: row.Width,
-      Length: row.Length,
-      Qty: row.Qty,
-      Max: row.Max,
-      Parts: [
-        {
-          PartNo: row.part1,
-          Qty: row.Qty1,
-          PartUOMID: row.UOMID1,
-        },
-        {
-          PartNo: row.part2,
-          Qty: row.Qty2,
-          PartUOMID: row.UOMID2,
-        },
-        {
-          PartNo: row.part3,
-          Qty: row.Qty3,
-          PartUOMID: row.UOMID3,
-        },
-        {
-          PartNo: row.part4,
-          Qty: row.Qty4,
-          PartUOMID: row.UOMID4,
-        },
-        {
-          PartNo: row.part5,
-          Qty: row.Qty5,
-          PartUOMID: row.UOMID5,
-        },
-      ],
-      Responsible: row.Responsible,
-      MaterialRate: row.MaterialRate,
-      LabourHrs: row.LabourHrs,
-      LabourRate: row.LabourRate,
-      LabourCharges: row.LabourCharges,
-      LabourValue: row.LabourValue,
-      MaterialValue: row.MaterialValue,
-      TotalValue: row.TotalValue,
-    }))
 
+    if (estimationPartsArray.length === 0) {
+      this.estimateTopObj.PendingEstimationCompletion = [];
+    }
+    else {
+      const pendingEstimation = estimationPartsArray.map((row: any) => ({
+        EstimateID: this.estimateTopObj.estimateId,
+        RepairSetItemId: row.RepairSetItemId,
+        RepairModeCode: row.RepairModeCode,
+        RepairModeCodeDesc: row.RepairModeCodedesc,
+        LocationCode: row.LocationCode,
+        CompCode: row.CompCode,
+        RP1: row.RP1,
+        RP2: row.RP2,
+        Comments: row.Comments,
+        Height: row.Height,
+        Width: row.Width,
+        Length: row.Length,
+        Qty: row.Qty,
+        Max: row.Max,
+        Parts: [
+          {
+            PartNo: row.part1,
+            Qty: row.Qty1,
+            PartUOMID: row.UOMID1,
+          },
+          {
+            PartNo: row.part2,
+            Qty: row.Qty2,
+            PartUOMID: row.UOMID2,
+          },
+          {
+            PartNo: row.part3,
+            Qty: row.Qty3,
+            PartUOMID: row.UOMID3,
+          },
+          {
+            PartNo: row.part4,
+            Qty: row.Qty4,
+            PartUOMID: row.UOMID4,
+          },
+          {
+            PartNo: row.part5,
+            Qty: row.Qty5,
+            PartUOMID: row.UOMID5,
+          },
+        ],
+        Responsible: row.Responsible,
+        MaterialRate: row.MaterialRate,
+        LabourHrs: row.LabourHrs,
+        LabourRate: row.LabourRate,
+        LabourCharges: row.LabourCharges,
+        LabourValue: row.LabourValue,
+        MaterialValue: row.MaterialValue,
+        TotalValue: row.TotalValue,
+      }))
 
-    this.estimateTopObj.PendingEstimationCompletion = pendingEstimation;
+      this.estimateTopObj.PendingEstimationCompletion = pendingEstimation;
+    }
     console.log('final payload', this.estimateTopObj);
   }
 
@@ -303,7 +328,23 @@ export class EstimationListComponent
       }
 
       this.estimationPartsArray.push(estimationRow)
+
+      //this.estimationPartsArray = [{ ...estimationRow }]
     })
+
+    this.estimationPartsArray.forEach((_, index) => {
+      this.onValueChange(index);
+    });
+
+    this.allPartsArray = this.estimationPartsArray.flatMap((obj: any) =>
+      [obj.part1, obj.part2, obj.part3, obj.part4, obj.part5].filter(p => p) // remove empty strings
+    );
+
+    if (this.estimationPartsArray.length === 0) {
+      this.allPartsArray.length = 0;
+    }
+
+    this.partCodeServ.setData(this.allPartsArray);
 
   }
   getResponsibleLabel(code: string): string {
@@ -317,6 +358,8 @@ export class EstimationListComponent
 
   addEstimationToRow(estimationObjectArray: any, estimationObject: any) {
 
+    debugger;
+    this.estimationObjectArray = estimationObjectArray;
     this.estimateTopObj = {
       estimateId: estimationObject.estimateId,
       estimateDoneBy: estimationObject.estimateDoneBy,
@@ -331,19 +374,53 @@ export class EstimationListComponent
 
     console.log('estimationObject list', estimationObjectArray);
 
-    this.estimationPartsArray = [...this.estimationPartsArray, ...estimationObjectArray]
-    this.estimationPartsArray = [...this.estimationPartsArray]
+    console.log('estimationObject', estimationObject);
+
+    console.log('estimationPartsArray before', this.estimationPartsArray)
+
+    this.existingTopEstObject = this.estimateTopObj;
+
+    this.estimationPartsArray = [...this.estimationPartsArray, ...this.estimationObjectArray]
+
+
+    console.log('estimationPartsArray after', this.estimationPartsArray)
+
+    // estimationObjectArray.length=0;
+    this.estimationObjectArray.length = 0;
+
+    this.estimationPartsArray.forEach((_, index) => {
+      this.onValueChange(index);
+    });
+
+    this.allPartsArray = this.estimationPartsArray.flatMap((obj: { part1: any; part2: any; part3: any; part4: any; part5: any; }) =>
+      [obj.part1, obj.part2, obj.part3, obj.part4, obj.part5].filter(p => p) // remove empty strings
+    );
+    if (this.estimationPartsArray.length === 0) {
+      this.allPartsArray.length = 0;
+      this.partCodeServ.setData(this.allPartsArray);
+    }
+
   }
 
   getFinalPayLoad() {
-    if (this.valueChangeFlag) {
-      this.valueChangeFlag = false;
+
+    console.log('get final payload')
+    if (this.manualChangeFlag) {
+      this.manualChangeFlag = false;
       return this.estimateTopObj
     } else {
+      console.log('else executed')
+
       this.generateFinalPayload(this.estimationPartsArray);
       return this.estimateTopObj
     }
 
+  }
+  removeRow(index: number) {
+    this.estimationPartsArray.splice(index, 1);
+    this.estimationPartsArray = [...this.estimationPartsArray];
+
+    console.log('after remove', this.estimationPartsArray)
   }
 
   ngDocheck() {
@@ -373,13 +450,12 @@ export class EstimationListComponent
               this.estimationCompletionData = this.containerData?.["PendingEstimationCompletion"] || [];
               this.PendingEstimationCompletion = [...this.estimationCompletionData]; // if needed for view binding
 
-
               this.existingTopEstObject = {
                 estimateId: this.containerData?.ID,
                 estimateDoneBy: this.containerData?.EstimateDoneBy,
                 CompleteUpdate: "U",
                 ESTSTATUSTYPE: "A",
-                dmCurrencyId: 0,
+                dmCurrencyId: this.containerData?.["DMCurrencyId"],
                 EstimateNo: this.containerData?.EstimateNo,
                 CrtBy: this.containerData?.["CrtBy"],
                 PendingEstimationCompletion: [],
@@ -557,10 +633,7 @@ export class EstimationListComponent
     return item.get("Parts") as FormArray;
   }
 
-  removeRow(index: number) {
-    this.estimationPartsArray.splice(index, 1);
-    this.estimationPartsArray = [...this.estimationPartsArray];
-  }
+
 
   removeRow2(index: number) {
     const pendingItems = this.estimateForm.get(

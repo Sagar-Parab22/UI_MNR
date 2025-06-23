@@ -123,8 +123,8 @@
               {{repair.Height}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" name="Qty" [(ngModel)]="repair.Qty" (ngModelChange)="onValueChange(i)"
-                class="px-2 py-1 border border-gray-300 rounded text-right w-[50px]" />
+              <input type="number" name="Qty" [(ngModel)]="repair.Qty" (keydown)="manualChangeFlag = true" (ngModelChange)="onValueChange(i)"
+                class="px-2 py-1 border border-gray-300 rounded text-right w-[75px]" />
               <!-- {{repair.Qty}} -->
             </td>
 
@@ -155,11 +155,13 @@
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
               <input type="number" name="MaterialRate" [(ngModel)]="repair.MaterialRate"
                 (ngModelChange)="onValueChange(i)"
-                class="px-2 py-1 border border-gray-300 rounded text-right w-[50px]" />
+                (keydown)="manualChangeFlag = true"
+                class="px-2 py-1 border border-gray-300 rounded text-right w-[75px]" />
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
               <input type="number" name="LabourHrs" [(ngModel)]="repair.LabourHrs" (ngModelChange)="onValueChange(i)"
-                class="px-2 py-1 border border-gray-300 rounded text-right w-[50px]" />
+              (keydown)="manualChangeFlag = true"
+                class="px-2 py-1 border border-gray-300 rounded text-right w-[75px]" />
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
               {{repair.MaterialValue?? 0}}
