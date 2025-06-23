@@ -1,14 +1,14 @@
 import { TableColumnSort } from "../../masters/models/table-col-sort";
 
 export const AUDIT_LOG_COLUMNS: TableColumnSort[] = [
-  { field: "table", label: "Table" },
-  { field: "operation", label: "Operation" },
-  { field: "keyValue", label: "Key Value" },
-  { field: "column", label: "Column" },
-  { field: "newValue", label: "New Value" },
-  { field: "oldValue", label: "Old Value" },
-  { field: "changedAt", label: "Changed At" },
-  { field: "changedBy", label: "Changed By" },
+  { field: "TableName", label: "Table" },
+  { field: "Operation", label: "Operation" },
+  { field: "KeyValue", label: "Key Value" },
+  { field: "ColumnName", label: "Column" },
+  { field: "NewValue", label: "New Value" },
+  { field: "OldValue", label: "Old Value" },
+  { field: "ChangedAt", label: "Changed At" },
+  { field: "ChangedBy", label: "Changed By" },
 ];
 
 export const AUDIT_LOG_ROW_ACTIONS = {

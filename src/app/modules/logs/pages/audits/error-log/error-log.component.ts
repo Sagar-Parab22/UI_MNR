@@ -1,12 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ERROR_LOG_COLUMNS } from "../../../table-configs/error-log.columns";
 import { CommonModule } from "@angular/common";
 import { NzIconModule } from "ng-zorro-antd/icon";
-import { of } from "rxjs";
+import { Observable, of } from "rxjs";
 import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
 import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
 import { TableColumnSort } from "../../../../masters/models/table-col-sort";
+import { LogsService } from "../../../services/logs.service";
 
 @Component({
   selector: "app-error-log",
@@ -24,41 +25,69 @@ export class ErrorLogComponent {
   errorLogForm: FormGroup;
 
   tableOptions = ["Request Event", "Error Event", "Login Event"];
-
+  errorLogsData$ = new Observable<any>();
+  logs: any[] = [];
   columns: TableColumnSort[] = ERROR_LOG_COLUMNS;
-
-  errorLogsData$ = of([
-    {
-      timestamp: "29-05-2025, 3:35:24 PM",
-      message: "NullReferenceException in EventProcessor",
-      stackTrace:
-        "at EventProcessor.ProcessEvent(Event e) in Processor.cs:line 45",
-      page: "/events/view",
-    },
-    {
-      timestamp: "29-05-2025, 4:15:10 PM",
-      message: "Failed to load user profile",
-      stackTrace: "at UserService.LoadProfile() in UserService.cs:line 102",
-      page: "/users/profile",
-    },
-  ]);
+  logsService = inject(LogsService);
 
   constructor(
     private fb: FormBuilder,
     private excelExportService: ExcelExportService
-  ) {
+  ) {}
+
+  ngOnInit(): void {
+    const today = new Date();
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(today.getDate() - 7);
+
     this.errorLogForm = this.fb.group({
-      tableName: [""],
-      fromDate: [""],
-      toDate: [""],
+      fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
+      toDate: [today.toISOString().substring(0, 10)],
       search: [""],
+    });
+    // this.getTableName();
+    this.getErrorLogs();
+  }
+  get fromDate(): string {
+    return this.errorLogForm.get("fromDate")?.value + "T00:00:00";
+  }
+
+  get toDate(): string {
+    return this.errorLogForm.get("toDate")?.value + "T23:59:59";
+  }
+
+  getErrorLogs(): void {
+    this.logsService.getErrorLog(this.fromDate, this.toDate).subscribe({
+      next: (data) => {
+        this.errorLogsData$ = of(data);
+      },
+      error: (err) => {
+        console.error("Error fetching logs:", err);
+      },
     });
   }
 
   applyFilter(): void {
-    const formData = this.errorLogForm.value;
-    console.log("Apply Filter:", formData);
-    // Use this to trigger a filter (API or client-side) in a real implementation
+    const fromDate = this.errorLogForm.get("fromDate")?.value;
+    const toDate = this.errorLogForm.get("toDate")?.value;
+
+    if (!fromDate || !toDate) {
+      console.warn("Date range is incomplete");
+      return;
+    }
+
+    const from = fromDate + "T00:00:00";
+    const to = toDate + "T23:59:59";
+
+    this.logsService.getErrorLog(from, to).subscribe({
+      next: (data) => {
+        this.logs = data;
+        this.errorLogsData$ = of(data);
+      },
+      error: (err) => {
+        console.error("Error filtering logs", err);
+      },
+    });
   }
 
   exportToExcel(): void {

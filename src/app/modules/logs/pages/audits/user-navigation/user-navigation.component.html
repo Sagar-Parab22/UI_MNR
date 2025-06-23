@@ -14,8 +14,8 @@
         <label class="text-400 block">User</label>
         <select class="textbox-180 text-400" formControlName="user">
           <option value="">All</option>
-          <option *ngFor="let user of userOptions" [value]="user">
-            {{ user }}
+          <option *ngFor="let user of logsService.userList" [value]="user.User">
+            {{ user.User }}
           </option>
         </select>
       </div>
@@ -26,6 +26,7 @@
         <input
           type="date"
           formControlName="fromDate"
+          (change)="applyFilter()"
           class="textbox-180 text-400"
         />
       </div>

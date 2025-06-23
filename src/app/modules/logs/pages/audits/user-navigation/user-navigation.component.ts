@@ -1,12 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
 import { USER_NAVIGATION_LOG_COLUMNS } from "../../../table-configs/user-navigation-log.columns";
 import { TableColumnSort } from "../../../../masters/models/table-col-sort";
-import { of } from "rxjs";
+import { Observable, of } from "rxjs";
 import { CommonModule } from "@angular/common";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
+import { LogsService } from "../../../services/logs.service";
 
 @Component({
   selector: "app-user-navigation",
@@ -23,31 +24,11 @@ import { SortableTableComponent } from "../../../../../shared/components/sortabl
 export class UserNavigationComponent {
   userNavigationLogForm: FormGroup;
   canEditRow = true;
-
-  userOptions = ["admin@logstarexp.com", "user@logstarexp.com"];
+  logs: any[] = [];
 
   columns: TableColumnSort[] = USER_NAVIGATION_LOG_COLUMNS;
-
-  userNavigationLogsData$ = of([
-    {
-      user: "admin@logstarexp.com",
-      pageUrl: "/dashboard",
-      timeStamp: "29-05-2025, 3:35:24 PM",
-      ip: "192.168.1.1",
-    },
-    {
-      user: "admin@logstarexp.com",
-      pageUrl: "/settings",
-      timeStamp: "29-05-2025, 3:40:10 PM",
-      ip: "192.168.1.2",
-    },
-    {
-      user: "john.doe@example.com",
-      pageUrl: "/logs",
-      timeStamp: "30-05-2025, 10:15:45 AM",
-      ip: "192.168.1.3",
-    },
-  ]);
+  logsService = inject(LogsService);
+  userNavigationLogsData$ = new Observable<any>();
 
   constructor(
     private fb: FormBuilder,
@@ -55,11 +36,38 @@ export class UserNavigationComponent {
   ) {}
 
   ngOnInit(): void {
+    const today = new Date();
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(today.getDate() - 7);
+
     this.userNavigationLogForm = this.fb.group({
       user: [""],
-      fromDate: [""],
-      toDate: [""],
+      fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
+      toDate: [today.toISOString().substring(0, 10)],
       search: [""],
+    });
+    this.logsService.getUserList();
+    this.getUserNavigation();
+  }
+
+  get fromDate(): string {
+    return this.userNavigationLogForm.get("fromDate")?.value + "T00:00:00";
+  }
+
+  get toDate(): string {
+    return this.userNavigationLogForm.get("toDate")?.value + "T23:59:59";
+  }
+
+  getUserNavigation(): void {
+    this.logsService.getUserNavigation(this.fromDate, this.toDate).subscribe({
+      next: (data) => {
+        this.logs = data;
+        this.userNavigationLogsData$ = of(data);
+        console.log("Fetched Logs:", this.logs);
+      },
+      error: (err) => {
+        console.error("Error fetching logs", err);
+      },
     });
   }
 
@@ -68,9 +76,26 @@ export class UserNavigationComponent {
   }
 
   applyFilter(): void {
-    const formData = this.userNavigationLogForm.value;
-    console.log("Apply Filter:", formData);
-    // Call your service and reassign `auditLogsData$` as per `tableName`, `fromDate`, `toDate`
+    const fromDate = this.userNavigationLogForm.get("fromDate")?.value;
+    const toDate = this.userNavigationLogForm.get("toDate")?.value;
+
+    if (!fromDate || !toDate) {
+      console.warn("Date range is incomplete");
+      return;
+    }
+
+    const from = fromDate + "T00:00:00";
+    const to = toDate + "T23:59:59";
+
+    this.logsService.getUserNavigation(from, to).subscribe({
+      next: (data) => {
+        this.logs = data;
+        this.userNavigationLogsData$ = of(data);
+      },
+      error: (err) => {
+        console.error("Error filtering logs", err);
+      },
+    });
   }
 
   exportToExcel(): void {

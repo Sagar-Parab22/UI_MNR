@@ -1,12 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { of } from "rxjs";
+import { Observable, of } from "rxjs";
 import { TableColumnSort } from "../../../../masters/models/table-col-sort";
 import { AUDIT_LOG_COLUMNS } from "../../../table-configs/audit-log.columns";
 import { CommonModule } from "@angular/common";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
 import { ExcelExportService } from "../../../../../shared/components/export-excel/export-excel.service";
+import { LogsService } from "../../../services/logs.service";
 
 @Component({
   selector: "app-audit-log",
@@ -23,72 +24,10 @@ import { ExcelExportService } from "../../../../../shared/components/export-exce
 export class AuditLogComponent {
   auditLogForm: FormGroup;
 
-  tableOptions = ["Request Event", "Error Event", "Login Event"];
-
   columns: TableColumnSort[] = AUDIT_LOG_COLUMNS;
-
-  auditLogsData$ = of([
-    {
-      table: "Request Event",
-      operation: "DELETE",
-      keyValue: "Deleted ID: 1938",
-      column: "IsActive",
-      newValue: "",
-      oldValue: "TEST1",
-      changedAt: "29-05-2025, 3:35:24 PM",
-      changedBy: "admin@logstarexp.com",
-    },
-    {
-      table: "Request Event",
-      operation: "DELETE",
-      keyValue: "Deleted ID: 1938",
-      column: "MdbByTokenID",
-      newValue: "",
-      oldValue: "",
-      changedAt: "29-05-2025, 3:35:24 PM",
-      changedBy: "admin@logstarexp.com",
-    },
-    {
-      table: "Request Event",
-      operation: "DELETE",
-      keyValue: "Deleted ID: 1938",
-      column: "TypeID",
-      newValue: "",
-      oldValue: "0",
-      changedAt: "29-05-2025, 3:35:24 PM",
-      changedBy: "admin@logstarexp.com",
-    },
-    {
-      table: "Request Event",
-      operation: "DELETE",
-      keyValue: "Deleted ID: 1938",
-      column: "EventDataID",
-      newValue: "",
-      oldValue: "1541",
-      changedAt: "29-05-2025, 3:35:24 PM",
-      changedBy: "admin@logstarexp.com",
-    },
-    {
-      table: "Request Event",
-      operation: "DELETE",
-      keyValue: "Deleted ID: 1938",
-      column: "VoucherCustomerID",
-      newValue: "",
-      oldValue: "0",
-      changedAt: "29-05-2025, 3:35:24 PM",
-      changedBy: "admin@logstarexp.com",
-    },
-    {
-      table: "Request Event",
-      operation: "DELETE",
-      keyValue: "Deleted ID: 1938",
-      column: "ID",
-      newValue: "",
-      oldValue: "1938",
-      changedAt: "29-05-2025, 3:35:24 PM",
-      changedBy: "admin@logstarexp.com",
-    },
-  ]);
+  auditLogsData$ = new Observable<any>();
+  logsService = inject(LogsService);
+  logs: any[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -96,18 +35,80 @@ export class AuditLogComponent {
   ) {}
 
   ngOnInit(): void {
+    const today = new Date();
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(today.getDate() - 7);
+
     this.auditLogForm = this.fb.group({
       tableName: [""],
-      fromDate: [""],
-      toDate: [""],
+      fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
+      toDate: [today.toISOString().substring(0, 10)],
       search: [""],
     });
+    // this.getTableName();
+    this.getAuditLogs();
+    this.logsService.getTableName();
+  }
+
+  // getTableName(): void {
+  //   this.logsService.getTableName().subscribe({
+  //     next: (data) => {
+  //       this.tableOptions = data;
+  //     },
+  //     error: (err) => {
+  //       console.error("Error fetching logs:", err);
+  //     },
+  //   });
+  // }
+
+  get fromDate(): string {
+    return this.auditLogForm.get("fromDate")?.value + "T00:00:00";
+  }
+
+  get toDate(): string {
+    return this.auditLogForm.get("toDate")?.value + "T23:59:59";
+  }
+
+  getAuditLogs(): void {
+    this.logsService
+      .getAuditLog(
+        this.auditLogForm.value.tableName,
+        this.fromDate,
+        this.toDate
+      )
+      .subscribe({
+        next: (data) => {
+          this.auditLogsData$ = of(data);
+        },
+        error: (err) => {
+          console.error("Error fetching logs:", err);
+        },
+      });
   }
 
   applyFilter(): void {
-    const formData = this.auditLogForm.value;
-    console.log("Apply Filter:", formData);
-    // Call your service and reassign `auditLogsData$` as per `tableName`, `fromDate`, `toDate`
+    const fromDate = this.auditLogForm.get("fromDate")?.value;
+    const toDate = this.auditLogForm.get("toDate")?.value;
+
+    if (!fromDate || !toDate) {
+      console.warn("Date range is incomplete");
+      return;
+    }
+
+    const from = fromDate + "T00:00:00";
+    const to = toDate + "T23:59:59";
+
+    this.logsService
+      .getAuditLog(this.auditLogForm.value.tableName, from, to)
+      .subscribe({
+        next: (data) => {
+          this.logs = data;
+          this.auditLogsData$ = of(data);
+        },
+        error: (err) => {
+          console.error("Error filtering logs", err);
+        },
+      });
   }
 
   exportToExcel(): void {

@@ -10,7 +10,7 @@ import { encodeBase64 } from "../utils/base64.util";
 export class BaseApiService {
   //private readonly BASE_URL = `${environment.apiBaseUrl}/`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   private readonly httpOptions = {
     headers: new HttpHeaders({ "Content-Type": "application/json" }),
@@ -41,8 +41,8 @@ export class BaseApiService {
     return this.http.post<TResponse>(url, body);
   }
 
-  get<TResponse>(url: string): Observable<TResponse> {
-    return this.http.get<TResponse>(url);
+  get<T>(url: string, options?: { params?: HttpParams }): Observable<T> {
+    return this.http.get<T>(url, options);
   }
 
   async getAsync<TResponse>(url: string): Promise<TResponse> {
@@ -71,15 +71,30 @@ export class BaseApiService {
   getWithHeaders<TResponse>(
     url: string,
     headersObj: { [key: string]: string },
+    queryParamsObj?: { [key: string]: any },
     id?: string | number
   ): Observable<TResponse> {
     const headers = new HttpHeaders(headersObj);
-    // Append encoded ID if provided
+    let params = new HttpParams();
+
+    if (queryParamsObj) {
+      Object.keys(queryParamsObj).forEach((key) => {
+        if (
+          queryParamsObj[key] !== null &&
+          queryParamsObj[key] !== undefined &&
+          queryParamsObj[key] !== ""
+        ) {
+          params = params.set(key, queryParamsObj[key]);
+        }
+      });
+    }
+
     if (id !== undefined && id !== null) {
       const encodedId = encodeBase64(id.toString());
       url = `${url}/${encodedId}`;
     }
-    return this.http.get<TResponse>(url, { headers });
+
+    return this.http.get<TResponse>(url, { headers, params });
   }
 
   async getWithHeadersAsync<TResponse>(
