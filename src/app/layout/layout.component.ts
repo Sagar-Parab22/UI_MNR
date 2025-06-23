@@ -18,6 +18,8 @@ import { NavItem, TabLink } from "./models/layout.interface";
 import { environment } from "../../environment/environment";
 import { MenuItem } from "../core/models/menu.model";
 import { filter } from "rxjs/operators";
+import { LogsService } from "../modules/logs/services/logs.service";
+import { NavigationItem } from "./models/navigation.interface";
 
 @Component({
   selector: "app-layout",
@@ -82,6 +84,7 @@ export class LayoutComponent implements OnInit {
   elRef = inject(ElementRef);
   router = inject(Router);
   route = inject(ActivatedRoute);
+  logsService = inject(LogsService);
   userDetails: any;
 
   constructor() {
@@ -94,6 +97,17 @@ export class LayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.logsService
+          .logNavigation(event.urlAfterRedirects, navigator.userAgent)
+          .subscribe({
+            next: () => console.log("Navigation log saved"),
+            error: (err) => console.error("Navigation log failed", err),
+          });
+      });
+
     this.currentRoute = this.router.url;
     this.fetchMenu();
     this.setupRouteListener();
