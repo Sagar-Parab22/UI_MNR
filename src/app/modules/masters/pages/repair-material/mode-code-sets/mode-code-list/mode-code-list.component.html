@@ -49,6 +49,36 @@
     </button>
   </div>
 
+  <div *ngIf="successMessage" class="add">
+    <span>{{ successMessage }} <a class="underline cursor-pointer"></a></span>
+    <button
+      (click)="successMessage = null"
+      class="ml-4 font-bold text-lg leading-none"
+    >
+      ✖
+    </button>
+  </div>
+  <div *ngIf="pendingDeleteRow" class="delete">
+    <span
+      >Do you want to InActive
+      <strong>{{ pendingDeleteRow?.Code }}</strong> Repair Mode Code?</span
+    >
+    <div class="flex gap-2">
+      <button
+        class="ml-4 bg-bg-grey px-3 py-1 rounded"
+        (click)="confirmDelete()"
+      >
+        Yes
+      </button>
+      <button
+        class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+        (click)="cancelDelete()"
+      >
+        No
+      </button>
+    </div>
+  </div>
+
   <!-- Table -->
   <div class="overflow-x-auto">
     <table class="min-w-full text-400 border border-table-grey text-center">
@@ -114,7 +144,7 @@
               {{ row.IsActive ? "Active" : "InActive" }}
             </td>
             <td class="px-2 py-2 text-center">
-              <button>
+              <button (click)="deleteRow(row)">
                 <nz-icon
                   nzType="delete"
                   nzTheme="outline"

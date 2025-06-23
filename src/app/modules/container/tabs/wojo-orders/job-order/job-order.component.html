@@ -1,5 +1,8 @@
 <form [formGroup]="JobOrderForm">
-  <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+  <app-status-message
+    [message]="statusMessage"
+    [type]="statusType"
+  ></app-status-message>
 
   <div class="flex justify-between items-start gap-4">
     <!-- Left info area -->
@@ -104,9 +107,14 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let repairItems of repairItem" class="border-b border-border-grey text-400">
+          <tr
+            *ngFor="let repairItems of repairItem"
+            class="border-b border-border-grey text-400"
+          >
             <td class="px-3 py-2 whitespace-nowrap">{{ repairItems.Mode }}</td>
-            <td class="px-3 py-2">{{ repairItems.Mode + repairItems.Description }}</td>
+            <td class="px-3 py-2">
+              {{ repairItems.Description }}
+            </td>
             <td class="px-3 py-2">{{ repairItems.PartCode }}</td>
             <td class="px-3 py-2">{{ repairItems.PartDescription }}</td>
             <td class="px-3 py-2">{{ repairItems.IsRefrigerant }}</td>
@@ -121,7 +129,7 @@
                 [ngModelOptions]="{ standalone: true }"
               />
             </td>
-            <td class="px-3 py-2">{{repairItems.ConsumedQuantity}}</td>
+            <td class="px-3 py-2">{{ repairItems.ConsumedQuantity }}</td>
             <td class="px-3 py-2 whitespace-nowrap">
               <textarea
                 class="w-full border rounded px-2 py-1 text-sm"
@@ -152,9 +160,11 @@
     <!-- Foreman Assignment and Remarks -->
     <div class="grid md:grid-cols-2 gap-2 mt-8">
       <div>
-        <p class="text-400">Assign the Job Order to Foreman <span class="text-red-500">*</span></p>
+        <p class="text-400">
+          Assign the Job Order to Foreman <span class="text-red-500">*</span>
+        </p>
         <select
-        formControlName="selectedForemanId"
+          formControlName="selectedForemanId"
           class="textbox-250 text-400"
           (change)="onForemanChange()"
           [value]="selectedForemanId"
@@ -165,31 +175,35 @@
           </option>
         </select>
         <div
-        *ngIf="
-          JobOrderForm.get('selectedForemanId')?.errors &&
-          JobOrderForm.get('selectedForemanId')?.touched
-        "
-        class="text-red-500 text-sm mt-1"
-      >
-        <span *ngIf="JobOrderForm.get('selectedForemanId')?.errors?.['required']"
-          >Assign the Job Order to Foreman is required</span
+          *ngIf="
+            JobOrderForm.get('selectedForemanId')?.errors &&
+            JobOrderForm.get('selectedForemanId')?.touched
+          "
+          class="text-red-500 text-sm mt-1"
         >
+          <span
+            *ngIf="JobOrderForm.get('selectedForemanId')?.errors?.['required']"
+            >Assign the Job Order to Foreman is required</span
+          >
         </div>
       </div>
       <div>
         <p class="text-400">Remarks (if any)</p>
         <textarea
           rows="3"
-          class=" border border-border-grey rounded px-3 py-1 text-400"
+          class="border border-border-grey rounded px-3 py-1 text-400"
           (input)="onTextareaInput($event)"
           [value]="remark"
         ></textarea>
       </div>
     </div>
     <div>
-      <input type="checkbox"  (change)="onReAssignCheckboxChange($event)" />
+      <input type="checkbox" (change)="onReAssignCheckboxChange($event)" />
       Reassign
     </div>
   </div>
-  <app-job-order-reassign [showReassignPanel]="reassignFlag" [JobOrder]="jobOrder"></app-job-order-reassign>
+  <app-job-order-reassign
+    [showReassignPanel]="reassignFlag"
+    [JobOrder]="jobOrder"
+  ></app-job-order-reassign>
 </form>
