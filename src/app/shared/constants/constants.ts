@@ -195,8 +195,8 @@ export const API_URLS = {
     DELETEVENDORS: "StockInventory/DeleteVendors",
   },
 
-  SPAREPARTS:{
-    GETVENDOR:'/spare-parts/vendors',
+  SPAREPARTS: {
+    GETVENDOR: "/spare-parts/vendors",
   },
 
   SPAREPARTS_INVENTORY_FILES: {
@@ -251,8 +251,10 @@ export const API_URLS = {
     DELETE_ESTIMATE: "PendingApproval/DeleteEstimateDetails",
     PRINT_ESTIMATE: "PendingApproval/PrintEstimate",
     PRINT_WORKORDER: "PendingApproval/PrintEstimatePendingWorkOrderDetails",
+
     STOCKPART_MAPPING:"EstimateCreation/CheckStockPartNoMappedAgainstPartno",
     CURRENCY_LIST: "EstimateCreation/CurrencyList",
+
   },
 
   ESTIMATION_APPROVAL: {
@@ -281,5 +283,14 @@ export const API_URLS = {
     COMPLETEJOBOREDER: "PendingJobOrderCompletion/CompleteJobOrder",
     INSERTTIMESHEET: "PendingJobOrderCompletion/InsertTimeSheet",
     COMPLETEJOBORDER: "PendingJobOrderCompletion/CompleteJobOrder",
+  },
+
+  LOGS: {
+    ERRORLOG_LIST: "AuditLogList/GetErrorLogs",
+    AUDITLOG_LIST: "AuditLogList/GetItems",
+    TABLE_NAME: "AuditLogList/TableNames",
+    USER_NAVIGATION: "AuditLogList/GetUserNavigation",
+    LOG_NAVIGATION: "AuditLogList/SaveUserNavigation",
+    USER_LIST: "AuditLogList/UserNames",
   },
 };

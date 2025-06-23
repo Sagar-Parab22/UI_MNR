@@ -14,8 +14,11 @@
         <label class="text-400 block">Table Name</label>
         <select class="textbox-180 text-400" formControlName="tableName">
           <option value="">All</option>
-          <option *ngFor="let table of tableOptions" [value]="table">
-            {{ table }}
+          <option
+            *ngFor="let table of logsService.tableList"
+            [value]="table.Name"
+          >
+            {{ table.Name }}
           </option>
         </select>
       </div>
@@ -43,7 +46,12 @@
           Filter
         </button>
       </div>
-
+      <div
+        *ngIf="auditLogForm && auditLogForm.touched && auditLogForm.errors?.['dateRangeInvalid']"
+        class="text-text-red text-400"
+      >
+        From Date should not be greater than To Date.
+      </div>
       <!-- Filter Button -->
       <div class="flex gap-2"></div>
     </div>

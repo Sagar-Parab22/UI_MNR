@@ -62,6 +62,7 @@ export class AddContainerComponent
   damageService = inject(DamageReportingService);
   sharedService2 = inject(SharedDataService2);
   ManufactureName: any;
+  manufacturerCode: number | undefined = 0;
 
   constructor(
     public inject: Injector,
@@ -292,8 +293,9 @@ export class AddContainerComponent
    onManufacturerChange(event: Event): void {
     const selectedManufacturer = (event.target as HTMLSelectElement).value;
     const manufacturer = this.ManufactureName.find(
-      (option: any) => option.Code === selectedManufacturer
+      (option: any) => option.Id === Number(selectedManufacturer)
     );
+    this.manufacturerCode = manufacturer.Code;
     if (manufacturer) {
       this.containerForm.patchValue({
         MfgName: manufacturer.Code,
@@ -316,6 +318,8 @@ export class AddContainerComponent
         ContPayLoad: Number(formValue.ContPayLoad),
         ContTareWt: Number(formValue.ContTareWt),
         GeoId: Number(formValue.GeoId),
+        MFgCode: String(this.manufacturerCode),
+        MfgName: String(this.manufacturerCode),
         PhysicalInFlw: String(formValue.PhysicalInFlw),
       };
       this.isSubmitting = true;
