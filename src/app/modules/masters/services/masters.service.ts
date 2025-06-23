@@ -661,15 +661,14 @@ export class MastersService {
     );
   }
 
-  deleteModeCodeList(id?: string | number): Observable<CodeCostResponse[]> {
-    let headersObj: { [key: string]: string } = {};
-    if (id !== undefined && id !== null) {
-      const encodedId = btoa(id.toString());
-      headersObj["RepairMaterialID"] = encodedId;
-    }
+  deleteModeCodeList(id: string | number): Observable<CodeCostResponse[]> {
+    const headers = {
+      RepairSetID: id.toString(),
+      SiteID: "4",
+    };
     return this.baseApiService.deleteWithHeaders<CodeCostResponse[]>(
-      API_URLS.INV_MAP.UPDATE_REPAIR_MODE,
-      headersObj
+      API_URLS.INV_MAP.DELETE_REPAIR_MODE,
+      headers
     );
   }
 
