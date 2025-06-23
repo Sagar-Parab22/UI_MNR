@@ -39,12 +39,15 @@ export class AuditLogComponent {
     const oneWeekAgo = new Date();
     oneWeekAgo.setDate(today.getDate() - 7);
 
-    this.auditLogForm = this.fb.group({
-      tableName: [""],
-      fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
-      toDate: [today.toISOString().substring(0, 10)],
-      search: [""],
-    });
+    this.auditLogForm = this.fb.group(
+      {
+        tableName: [""],
+        fromDate: [oneWeekAgo.toISOString().substring(0, 10)],
+        toDate: [today.toISOString().substring(0, 10)],
+        search: [""],
+      },
+      { validators: this.validateDateRange }
+    );
     // this.getTableName();
     this.getAuditLogs();
     this.logsService.getTableName();
@@ -86,29 +89,31 @@ export class AuditLogComponent {
       });
   }
 
-  applyFilter(): void {
-    const fromDate = this.auditLogForm.get("fromDate")?.value;
-    const toDate = this.auditLogForm.get("toDate")?.value;
+  validateDateRange(group: FormGroup) {
+    const from = group.get("fromDate")?.value;
+    const to = group.get("toDate")?.value;
 
-    if (!fromDate || !toDate) {
-      console.warn("Date range is incomplete");
-      return;
+    if (from && to && new Date(from) > new Date(to)) {
+      return { dateRangeInvalid: true };
     }
 
-    const from = fromDate + "T00:00:00";
-    const to = toDate + "T23:59:59";
+    return null;
+  }
 
-    this.logsService
-      .getAuditLog(this.auditLogForm.value.tableName, from, to)
-      .subscribe({
-        next: (data) => {
-          this.logs = data;
-          this.auditLogsData$ = of(data);
-        },
-        error: (err) => {
-          console.error("Error filtering logs", err);
-        },
-      });
+  applyFilter(): void {
+    const from = this.fromDate;
+    const to = this.toDate;
+    const tableName = this.auditLogForm.value.tableName;
+
+    this.logsService.getAuditLog(tableName, from, to).subscribe({
+      next: (data) => {
+        this.logs = data;
+        this.auditLogsData$ = of(data);
+      },
+      error: (err) => {
+        console.error("Error filtering logs", err);
+      },
+    });
   }
 
   exportToExcel(): void {

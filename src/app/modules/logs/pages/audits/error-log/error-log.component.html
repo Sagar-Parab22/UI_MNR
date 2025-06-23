@@ -32,6 +32,12 @@
           Filter
         </button>
       </div>
+      <div
+        *ngIf="errorLogForm && errorLogForm.touched && errorLogForm.errors?.['dateRangeInvalid']"
+        class="text-text-red text-400"
+      >
+        From Date should not be greater than To Date.
+      </div>
 
       <!-- Filter Button -->
       <div class="flex gap-2"></div>
