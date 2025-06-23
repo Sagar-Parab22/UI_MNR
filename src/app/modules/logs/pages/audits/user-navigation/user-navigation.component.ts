@@ -23,7 +23,6 @@ import { LogsService } from "../../../services/logs.service";
 })
 export class UserNavigationComponent {
   userNavigationLogForm: FormGroup;
-  canEditRow = true;
   logs: any[] = [];
 
   columns: TableColumnSort[] = USER_NAVIGATION_LOG_COLUMNS;
@@ -82,10 +81,6 @@ export class UserNavigationComponent {
         console.error("Error fetching logs", err);
       },
     });
-  }
-
-  editRow(row: any): void {
-    console.log("Edit Row:", row);
   }
 
   applyFilter(): void {
