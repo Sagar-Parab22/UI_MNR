@@ -89,4 +89,24 @@ export class AddCityComponent {
   onReset(): void {
     this.cityForm.reset();
   }
+
+  allowOnlyAlphabets(event: KeyboardEvent) {
+    const char = String.fromCharCode(event.keyCode || event.which);
+    const input = event.target as HTMLInputElement;
+    const currentValue = input.value;
+
+    const isAlpha = /^[a-zA-Z\s]+$/.test(char);
+    const isSpace = char === " ";
+
+    // Prevent non-alpha and non-space
+    if (!isAlpha && !isSpace) {
+      event.preventDefault();
+      return;
+    }
+
+    // Prevent multiple spaces in a row
+    if (isSpace && currentValue.endsWith(" ")) {
+      event.preventDefault();
+    }
+  }
 }

@@ -54,6 +54,7 @@
           (keyup)="checkCode($event)"
           class="textbox-180"
           formControlName="Code"
+          (keypress)="allowOnlyAlphabets($event)"
           appUppercase
         />
         <div
