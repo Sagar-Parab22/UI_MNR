@@ -1,127 +1,81 @@
-<form [formGroup]="estimateForm" class="border border-border-grey shadow-sm mt-4">
+<form class="border border-border-grey shadow-sm mt-4">
   <div class="text-700-title px-4 py-3 border-b border-border-grey text-700">
     Estimation
   </div>
- <app-status-message [message]="damageReportingMessage" [type]="'error'"></app-status-message>
+  <app-status-message [message]="damageReportingMessage" [type]="'error'"></app-status-message>
 
   <div class="relative" style="height: calc(100vh - 500px)">
     <div class="absolute inset-0 overflow-auto">
       <table class="min-w-full text-center border-separate border-spacing-0">
         <thead class="bg-[#09ADD2] text-white sticky top-0 z-20">
           <tr>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Actions
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Mode + Code
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Description
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Loc Code
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Comp Code
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Damage Type
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Repair Type
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               L(Length)
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               W(Width)
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               H(Height)
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Qty
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Max
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Part Number1
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Part Number2
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Part Number3
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Part Number4
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Part Number5
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Responsible
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Material Rate
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Labour Hrs
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Material Charges
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Labour Charges
             </th>
-            <th
-              class="px-4 py-3 border-r border-white font-medium whitespace-nowrap"
-            >
+            <th class="px-4 py-3 border-r border-white font-medium whitespace-nowrap">
               Total Charges
             </th>
             <!-- <th class="px-4 py-3 text-center font-medium whitespace-nowrap">
@@ -130,8 +84,9 @@
           </tr>
         </thead>
 
-        <tbody formArrayName="PendingEstimationCompletion">
-          <tr *ngFor="let repair of pendingItems.controls; let i = index" [formGroupName]="i"
+        <!-- <tbody formArrayName="PendingEstimationCompletion"> -->
+        <tbody>
+          <tr *ngFor="let repair of estimationPartsArray; let i = index"
             class="hover:bg-gray-50 transition-colors duration-150">
             <td class="px-4 py-3 border-b border-gray-100 text-center sticky left-0 bg-white">
               <button type="button" (click)="removeRow(i)"
@@ -141,79 +96,85 @@
             </td>
 
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RepairModeCode" class="text-left" readonly/>
+              {{repair.RepairModeCode}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RepairModeCodedesc" class="rounded text-left" readonly/>
+              {{repair.RepairModeCodedesc}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="LocationCode" class="rounded text-left" readonly/>
+              {{repair.LocationCode}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="CompCode" class="rounded text-left" readonly/>
+              {{repair.CompCode}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RP1" class="rounded text-left" readonly/>
+              {{repair.RP1}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="RP2" class="rounded text-left" readonly/>
+              {{repair.RP2}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Length" class="rounded text-right" readonly/>
+              {{repair.Length}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Width" class="rounded text-right" readonly/>
+              {{repair.Width}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Height" class="rounded text-right" readonly/>
+              {{repair.Height}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Qty" class="px-2 py-1 border border-gray-300 rounded text-right" />
-            </td>
-
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="Max" class="rounded text-right" readonly/>
+              <input type="number" name="Qty" [(ngModel)]="repair.Qty" (keydown)="manualChangeFlag = true" (ngModelChange)="onValueChange(i)"
+                class="px-2 py-1 border border-gray-300 rounded text-right w-[75px]" />
+              <!-- {{repair.Qty}} -->
             </td>
 
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo1" class="rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo2" class="rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo3" class="rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo4" class="rounded text-left" readonly/>
-            </td>
-            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="PartNo5" class="rounded text-left" readonly />
+              {{repair.Max}}
             </td>
 
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input formControlName="Responsible" class="rounded text-left" readonly />
+              {{repair.part1}}
+            </td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
+              {{repair.part2}}
+            </td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
+              {{repair.part3}}
+            </td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
+              {{repair.part4}}
+            </td>
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
+              {{repair.part5}}
             </td>
 
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-                <input type="number" formControlName="MaterialRate"
-                  class="px-2 py-1 border border-gray-300 rounded text-right" />
+              {{getResponsibleLabel(repair.Responsible)}}
+            </td>
+
+            <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
+              <input type="number" name="MaterialRate" [(ngModel)]="repair.MaterialRate"
+                (ngModelChange)="onValueChange(i)"
+                (keydown)="manualChangeFlag = true"
+                class="px-2 py-1 border border-gray-300 rounded text-right w-[75px]" />
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="LabourHrs"
-                class="px-2 py-1 border border-gray-300 rounded text-right" />
+              <input type="number" name="LabourHrs" [(ngModel)]="repair.LabourHrs" (ngModelChange)="onValueChange(i)"
+              (keydown)="manualChangeFlag = true"
+                class="px-2 py-1 border border-gray-300 rounded text-right w-[75px]" />
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="MaterialValue"
-                class="text-right" readonly/>
+              {{repair.MaterialValue?? 0}}
+              <!-- {{getMaterialValue(repair) }} -->
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-                <input type="number" formControlName="LabourRate"
-                  class="text-right" readonly/>
+
+              {{repair.LabourCharges?? 0}}
             </td>
             <td class="px-4 py-3 align-top text-left border-b border-gray-100 whitespace-nowrap">
-              <input type="number" formControlName="TotalValue"
-                class="text-right" readonly/>
+
+              {{repair.TotalValue?? 0}}
+              <!-- {{calculateTotalCharges(repair)}} -->
             </td>
           </tr>
 

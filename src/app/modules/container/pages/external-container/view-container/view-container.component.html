@@ -39,7 +39,7 @@
   </div>
 
   <div *ngIf="showForm">
-    <form class="grid grid-cols-4 gap-4 px-2 mb-2">
+    <form [formGroup]="damageForm" class="grid grid-cols-4 gap-4 px-2 mb-2">
       <div>
         <div class="block text-400">Operator Code/Name</div>
         <div class="text-700">{{ containerData?.OperatorCodeName }}</div>
@@ -108,35 +108,23 @@
         <div class="text-700">{{containerData.MfgName}}</div>
       </div>
       <div>
-        <div class="block text-400">Estimate Currency(as required by Operator)</div>
+        <div class="block text-400">Estimate Currency(required by Operator)</div>
+        <app-searchable-dropdown [items]="currencyCodeList" [labelField]="'CurrencyCode'" [valueField]="'CurrencyId'"Add commentMore actions
+            [placeholder]="'Select Currency Code'" (selectionChange)="onCurrencyCodeChange($event)"
+            formControlName="currencyCode" class="w-full">
+          </app-searchable-dropdown>
         <!-- <div class="text-700">{{containerData.TruckNumber}}</div> -->
       </div>
       <div>
-        <div class="block text-400">Material Charges(Operator Account)</div>
+        <div class="block text-400">Comments</div>
+        <input
+          type="text"Add commentMore actions
+          class="w-full border border-gray-300 rounded px-2 py-1"
+          placeholder="Enter Comments"
+          formControlName="comments"/>
         <!-- <div class="text-700">{{containerData.DriverName}}</div> -->
       </div>
-      <div>
-        <div class="block text-400">Labour Charges(Operator Account)</div>
-        <!-- <div class="text-700">{{containerData.DriverLicenseNumber}}</div> -->
-      </div>
-      <div>
-        <div class="block text-400">Material Charges(3rd Party Account)</div>
-        <!-- <div class="text-700">{{containerData.DriverName}}</div> -->
-      </div>
-      <div>
-        <div class="block text-400">Labour Charges(3rd Party Account)</div>
-        <!-- <div class="text-700">{{containerData.DriverLicenseNumber}}</div> -->
-      </div>
-
-      <div>
-        <div class="block text-400">Total Charges for Job Order</div>
-        <!-- <div class="text-700">ABC Transport</div> -->
-      </div>
-
-      <div>
-        <div class="block text-400">Comments </div>
-        <div class="text-700">{{ containerData?.Comments }}</div>
-      </div>
+     
     </form>
   </div>  
 <app-upload-image [containerData]="containerData"></app-upload-image>

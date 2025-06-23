@@ -199,6 +199,10 @@ export class ContainerService {
     );
   }
 
+  getCurrency(): Observable<any>  {
+    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.CURRENCY_LIST,{SiteID: "4",isPart:'0'})
+  }
+
   getByContainerData(): Observable<any> {
     return this.route.queryParams.pipe(
       switchMap((params) => {
