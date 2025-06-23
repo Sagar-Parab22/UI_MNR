@@ -672,6 +672,21 @@ export class MastersService {
     );
   }
 
+  deleteModeCodeSetList(
+    id: string | number,
+    repairSetItemId: string | number
+  ): Observable<CodeCostResponse[]> {
+    const headers = {
+      RepairSetID: id.toString(),
+      SiteID: "4",
+      RepairSetItemID: repairSetItemId.toString(),
+    };
+    return this.baseApiService.deleteWithHeaders<CodeCostResponse[]>(
+      API_URLS.INV_MAP.DELETE_REPAIR_MODE_SET,
+      headers
+    );
+  }
+
   getPaginatedModeCodeList(
     repairSetId: string | number,
     page: number,

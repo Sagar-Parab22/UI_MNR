@@ -102,6 +102,7 @@ export const API_URLS = {
     REPAIR_MODE: "RepairModeCode/SaveRepairModeCode",
     UPDATE_REPAIR_MODE: "RepairModeCode",
     DELETE_REPAIR_MODE: "RepairModeCode",
+    DELETE_REPAIR_MODE_SET: "RepairModeCode/RepairSetItem",
     LIST_REPAIR_MODE: "RepairModeCode/GetRepairSetList",
     VIEW_REPAIR_MODE: "RepairModeCode/GetRepairModeCodeSetById",
     REPAIR_SET_ITEM: "RepairModeCode/GetRepairSetItemList",
