@@ -109,10 +109,22 @@
       </div>
       <div>
         <div class="block text-400">Estimate Currency(required by Operator)</div>
-        <app-searchable-dropdown [items]="currencyCodeList" [labelField]="'CurrencyCode'" [valueField]="'CurrencyId'"Add commentMore actions
+        <!-- <app-searchable-dropdown [items]="currencyCodeList" [labelField]="'CurrencyCode'" [valueField]="'CurrencyId'"Add commentMore actions
             [placeholder]="'Select Currency Code'" (selectionChange)="onCurrencyCodeChange($event)"
             formControlName="currencyCode" class="w-full">
-          </app-searchable-dropdown>
+          </app-searchable-dropdown> -->
+          <select
+            class="form-control textbox-180"
+            formControlName="currencyCode"
+            (change)="onCurrencyCodeChange($event)"
+          >
+            <option
+              *ngFor="let curr of currencyCodeList"
+              [value]="curr.CurrencyId"
+            >
+              {{ curr.CurrencyCode }}
+            </option>
+          </select>
         <!-- <div class="text-700">{{containerData.TruckNumber}}</div> -->
       </div>
       <div>

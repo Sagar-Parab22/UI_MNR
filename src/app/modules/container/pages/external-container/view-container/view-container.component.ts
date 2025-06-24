@@ -96,12 +96,15 @@ export class ViewContainerComponent
       })
       // You can also call any method or update a variable here
     });
+   
   }
   initialiseForm() {
     this.damageForm= this.fb.group({
       currencyCode: [null],
       comments: [''],
     })
+
+   
   }
 
   onCurrencyCodeChange(event: any) {
@@ -117,11 +120,24 @@ export class ViewContainerComponent
     this.containerService.getCurrency().subscribe({
       next: (res: any) => {
         this.currencyCodeList = res;
+       // console.log("currencyCodeList", this.currencyCodeList);
+        this.damageForm.patchValue({
+          currencyCode: this.currencyCodeList[0]?.CurrencyId || null,
+        });
+        this.estimateService.updateEstimationState({
+          dmCurrencyId: this.damageForm.value.currencyCode,
+          Comments: this.damageForm.value.comments,
+        })
+        
       },
       error: (err: any) => {
         console.log(err);
       },
     });
+
+     // Add this line to log the currencyCodeList array
+
+   
   }
 
   getImageOfDamageContainer(): void {
