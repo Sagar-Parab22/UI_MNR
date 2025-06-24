@@ -37,7 +37,10 @@ export class ModeCodeListComponent {
   originalRows: any[] = [];
   SharingService = inject(DataSharingService);
   successMessage: string | null = null;
-
+  pendingDeleteCode: string | null = null;
+  pendingDeleteId: string | number | null = null;
+  pendingDeleteRow: any = null;
+  deleteMessage: string | null = null;
   editingRowId: number | null = null;
 
   constructor(
@@ -65,8 +68,6 @@ export class ModeCodeListComponent {
     this.filterForm.get("search")!.valueChanges.subscribe((value) => {
       this.applyFilter(value);
     });
-     ;
-
     this.SharingService.dataListSource.subscribe((data: any) => {
       if (data) {
         this.rows = data;
@@ -78,7 +79,6 @@ export class ModeCodeListComponent {
     this.masterService
       .getModeCodeList(this.modeCodeSetId)
       .subscribe((data: any[]) => {
-         ;
         this.rows = data;
         this.originalRows = [...data];
         this.filteredRows = [...data];
@@ -87,7 +87,6 @@ export class ModeCodeListComponent {
   }
 
   applyFilter(searchTerm: string): void {
-     ;
     searchTerm = searchTerm.toLowerCase();
 
     const filteredRows = this.allRows.filter((row) =>
@@ -113,7 +112,10 @@ export class ModeCodeListComponent {
 
     this.masterService.getModeCodeList(modeCodeSetId).subscribe({
       next: (data) => {
-        this.allRows = data.map((item: any) => ({ ...item, expanded: false }));
+        this.allRows = [...data];
+        this.rows = [...data];
+        this.filteredRows = [...data];
+        this.currentPage = 1;
         this.updatePagedRows();
       },
       error: (error) => {
@@ -162,5 +164,40 @@ export class ModeCodeListComponent {
 
   onCancelEdit(): void {
     this.editingRowId = null;
+  }
+
+  promptDelete(row: any): void {
+    this.pendingDeleteCode = row.Code; // adjust if key is different
+    this.pendingDeleteId = row.ID;
+  }
+
+  confirmDelete(): void {
+    if (this.pendingDeleteRow?.ID) {
+      this.masterService
+        .deleteModeCodeSetList(this.modeCodeSetId, this.pendingDeleteRow.ID)
+        .subscribe({
+          next: () => {
+            this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
+            this.getModeCode(this.modeCodeSetId); // Refresh table
+            this.clearDeletePrompt();
+          },
+          error: (err) => {
+            console.error("Delete failed:", err);
+            this.clearDeletePrompt();
+          },
+        });
+    }
+  }
+
+  cancelDelete(): void {
+    this.clearDeletePrompt();
+  }
+
+  private clearDeletePrompt(): void {
+    this.pendingDeleteRow = null;
+  }
+
+  deleteRow(row: any): void {
+    this.pendingDeleteRow = row;
   }
 }
