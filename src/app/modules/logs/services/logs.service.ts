@@ -38,10 +38,10 @@ export class LogsService {
   ): Observable<any[]> {
     debugger;
     const headers: any = {
-      tableName: tableName,
       SiteID: "4",
     };
 
+    if (tableName) headers["tableName"] = tableName;
     if (fromDate) headers["Fromdate"] = fromDate;
     if (toDate) headers["Todate"] = toDate;
 
@@ -51,7 +51,12 @@ export class LogsService {
     );
   }
 
-  getUserNavigation(FromDate?: string, ToDate?: string): Observable<any[]> {
+  getUserNavigation(
+    FromDate?: string,
+    ToDate?: string,
+    UserId?: string
+  ): Observable<any[]> {
+    debugger;
     const headersObj: { [key: string]: string } = {};
 
     if (FromDate) {
@@ -60,6 +65,10 @@ export class LogsService {
 
     if (ToDate) {
       headersObj["ToDate"] = ToDate;
+    }
+
+    if (UserId && UserId.trim() !== "") {
+      headersObj["UserId"] = UserId;
     }
 
     return this.baseApiService.getWithHeaders(

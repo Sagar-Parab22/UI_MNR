@@ -12,7 +12,11 @@
       <!-- Table Name -->
       <div class="w-[25%] pr-2">
         <label class="text-400 block">Table Name</label>
-        <select class="textbox-180 text-400" formControlName="tableName">
+        <select
+          class="textbox-180 text-400"
+          formControlName="tableName"
+          (change)="onTableChange($event)"
+        >
           <option value="">All</option>
           <option
             *ngFor="let table of logsService.tableList"

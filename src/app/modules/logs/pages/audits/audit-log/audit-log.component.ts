@@ -50,7 +50,7 @@ export class AuditLogComponent {
     );
     // this.getTableName();
     this.getAuditLogs();
-    this.logsService.getTableName();
+    this.getTableName();
   }
 
   // getTableName(): void {
@@ -64,6 +64,10 @@ export class AuditLogComponent {
   //   });
   // }
 
+  getTableName() {
+    this.logsService.getTableName();
+  }
+
   get fromDate(): string {
     return this.auditLogForm.get("fromDate")?.value + "T00:00:00";
   }
@@ -72,13 +76,19 @@ export class AuditLogComponent {
     return this.auditLogForm.get("toDate")?.value + "T23:59:59";
   }
 
+  get tableName(): string {
+    return this.auditLogForm.value.tableName;
+  }
+
+  onTableChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.auditLogForm.get("tableName")?.setValue(selectedValue);
+    this.getAuditLogs();
+  }
+
   getAuditLogs(): void {
     this.logsService
-      .getAuditLog(
-        this.auditLogForm.value.tableName,
-        this.fromDate,
-        this.toDate
-      )
+      .getAuditLog(this.tableName, this.fromDate, this.toDate)
       .subscribe({
         next: (data) => {
           this.auditLogsData$ = of(data);
