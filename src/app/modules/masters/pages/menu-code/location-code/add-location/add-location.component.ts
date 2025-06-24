@@ -196,7 +196,6 @@ export class AddLocationComponent {
     }
     this.isSubmitting = true;
     if (this.operationType == "Add") {
-       ;
       this.masterService.addLocation(this.locationForm.value).subscribe({
         next: () => {
           this.sharedService.setSuccessMessage(
@@ -214,7 +213,17 @@ export class AddLocationComponent {
         },
       });
     } else {
-      this.masterService.updateLocation(this.locationForm.value).subscribe({
+      // For edit operation, include prevComponentIds and prevRepairIds
+      const editPayload = {
+        ...this.locationForm.value,
+
+        componentIds: this.locationForm.get('componentIds')?.value || [],
+        repairIds: this.locationForm.get('repairIds')?.value || [],
+
+        prevComponentIds: this.locationData?.componentIds || [],
+        prevRepairIds: this.locationData?.repairIds || []
+      };
+      this.masterService.updateLocation(editPayload).subscribe({
         next: () => {
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
@@ -224,6 +233,11 @@ export class AddLocationComponent {
           );
           this.router.navigate(["/masters/location/add-component"]);
         },
+        error: (error) => {
+          console.error("Error updating location:", error);
+          this.error = "Failed to update location";
+          this.isSubmitting = false;
+        }
       });
     }
   }
