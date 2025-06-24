@@ -18,7 +18,7 @@ export class InventoryPoViewComponent {
   fileList: any[] = [];
   partList: any[] = [];
   sharedService2 = inject(SharedDataService2);
-
+  userName: string;
   constructor(
     private spare: SparesService,
     private route: ActivatedRoute,
@@ -60,6 +60,9 @@ export class InventoryPoViewComponent {
         });
       }
     });
+
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
   }
 
   handleClick(): void {

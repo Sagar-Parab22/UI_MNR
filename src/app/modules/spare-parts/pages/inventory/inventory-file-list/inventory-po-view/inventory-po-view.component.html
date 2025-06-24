@@ -10,9 +10,9 @@
   <div class="flex justify-between items-center border-b pb-2 mb-4">
     <h2 class="text-700-title">{{ fileData?.poNumber }}</h2>
     <p>
-      Uploaded by – <span class="font-medium">{{ fileData?.uploadedBy }}</span
+      Uploaded by – <span class="font-medium">{{ userName }}</span
       >, Uploaded on –
-      <span class="font-medium">{{ fileData?.uploadedOn }}</span>
+      <span class="font-medium">{{ fileData?.CrtDate | date : "dd MMM yyyy" }}</span>
     </p>
   </div>
 

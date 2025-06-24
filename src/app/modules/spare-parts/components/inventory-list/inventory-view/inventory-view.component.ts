@@ -19,7 +19,7 @@ export class InventoryViewComponent {
   partDetails: any;
   inventoryID: number;
   vendorForms: VendorFormItem[] = [];
-
+  userName: string;
 
   constructor(private route: ActivatedRoute, private router:Router) {}
 
@@ -29,6 +29,8 @@ export class InventoryViewComponent {
       this.inventoryID = params['id'];
     });
     this.fetchPartDetails();
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
   }
 
   fetchPartDetails(): void {
@@ -47,6 +49,8 @@ export class InventoryViewComponent {
         this.partDetails.GasType = data[0].GasType;
         this.partDetails.MaxQuantity = data[0].MaxQuantity;
         this.partDetails.IsConsumable = data[0].IsConsumable;
+        this.partDetails.CrtDate = data[0].CrtDate;
+        this.partDetails.MdDate = data[0].MdDate;
         
         console.log('Fetched part details:', this.partDetails);
       },

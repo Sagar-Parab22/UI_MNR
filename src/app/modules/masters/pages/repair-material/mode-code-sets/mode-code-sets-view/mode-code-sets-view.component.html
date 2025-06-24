@@ -27,7 +27,7 @@
     </div>
     <p class="text-400">
       Added On - {{ modeCodeSetData?.CrtDate | date : "dd MMM yyyy" }}, Last
-      Edited - {{ modeCodeSetData?.updatedOn | date : "dd MMM yyyy" }}
+      Edited - {{ modeCodeSetData?.MdDate | date : "dd MMM yyyy" }}
     </p>
   </div>
 
@@ -89,7 +89,7 @@
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <!-- <p class="text-700">John Doe</p> -->
+      <p class="text-700">{{ userName }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>

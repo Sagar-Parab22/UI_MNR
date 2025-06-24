@@ -15,7 +15,7 @@ export class ViewGastoolComponent {
 
 
   gasToolId: string;
-
+  userName: string;
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
   router = inject(Router);
@@ -35,6 +35,9 @@ export class ViewGastoolComponent {
         console.error('Error fetching gas tool data:', error);
       }
     );
+
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
     }
 
     editGasTool(){

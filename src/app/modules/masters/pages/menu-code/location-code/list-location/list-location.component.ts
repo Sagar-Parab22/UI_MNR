@@ -3,7 +3,7 @@ import { NzIconModule } from "ng-zorro-antd/icon";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
-import { Observable, Subject } from "rxjs";
+import { Observable, of, Subject } from "rxjs";
 import { SortIconComponent } from "../../../../../../shared/components/sort-icon/sort-icon.component";
 import { SortableTableComponent } from "../../../../../../shared/components/sortable-table/sortable-table.component";
 import { TableColumnSort } from "../../../../models/table-col-sort";
@@ -128,13 +128,19 @@ export class ListLocationComponent {
   getLocation() {
     const status = this.searchForm.get("status")?.value;
     this.locationData$ = this.masterService.getLocation().pipe(
+      // map((locations) => {
+      //   if (status === "Active") {
+      //     return locations.filter((loc) => loc.IsActive === true);
+      //   } else if (status === "InActive") {
+      //     return locations.filter((loc) => loc.IsActive === false);
+      //   }
+      //   return locations;
+      // })
+
+
       map((locations) => {
-        if (status === "Active") {
-          return locations.filter((loc) => loc.IsActive === true);
-        } else if (status === "InActive") {
-          return locations.filter((loc) => loc.IsActive === false);
-        }
-        return locations;
+        let filteredLocations = locations.filter((loc) => loc.IsActive === true);
+        this.locationData$ = of(filteredLocations)
       })
     );
   }

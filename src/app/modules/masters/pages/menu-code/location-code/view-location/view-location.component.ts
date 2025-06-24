@@ -18,6 +18,7 @@ export class ViewLocationComponent {
   repairItemMappingList: { value: string; text: string }[] = [];
 
   locationId: string;
+  userName: string;
 
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
@@ -29,6 +30,8 @@ export class ViewLocationComponent {
     });
     this.viewLocation();
 
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
   }
 
   viewLocation() {

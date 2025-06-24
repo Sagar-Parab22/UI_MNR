@@ -16,7 +16,7 @@
     </div>
     <p class="text-400">
       Added On - {{ gasToolData?.CrtDate | date:'dd MMM yyyy' }},
-      Last Edited - {{ gasToolData?.updatedOn | date:'dd MMM yyyy' }}
+      Last Edited - {{ gasToolData?.MdDate | date:'dd MMM yyyy' }}
     </p>
   </div>
 
@@ -32,7 +32,7 @@
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ userName }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>

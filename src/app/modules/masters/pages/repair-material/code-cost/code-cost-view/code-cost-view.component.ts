@@ -15,7 +15,7 @@ export class CodeCostViewComponent {
 
 
   codeCostId: string;
-
+  userName: string;
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
   router = inject(Router);
@@ -33,6 +33,8 @@ export class CodeCostViewComponent {
         console.error('Error fetching component data:', error);
       }
     );
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
     }
 
     editCodeCost(){

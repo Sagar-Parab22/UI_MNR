@@ -22,7 +22,7 @@
     </div>
     <p class="text-400">
       Added On - {{ locationData?.crtDate | date : "dd MMM yyyy" }}, Last Edited
-      - {{ locationData?.updatedOn | date : "dd MMM yyyy" }}
+      - {{ locationData?.mdDate | date : "dd MMM yyyy" }}
     </p>
   </div>
 
@@ -38,7 +38,7 @@
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">John Doe</p>
+      <p class="text-700">{{ userName }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>

@@ -23,8 +23,8 @@
       </a>
     </div>
     <p class="text-400">
-      Added On - {{ partDetails?.CrtDate }}, Last Edited -
-      {{ partDetails?.LastEditedOn }}
+      Added On - {{ partDetails?.CrtDate | date : "dd MMM yyyy" }}, Last Edited -
+      {{ partDetails?.MdDate | date : "dd MMM yyyy" }}
     </p>
   </div>
 
@@ -40,7 +40,7 @@
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">{{ partDetails?.CrtBy }}</p>
+      <p class="text-700">{{ userName }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>

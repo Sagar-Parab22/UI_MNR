@@ -15,7 +15,7 @@ export class StaffViewComponent {
 
 
   staffId: string;
-
+  userName: string;
   route = inject(ActivatedRoute);  
   master = inject(MastersService);  
   router = inject(Router);
@@ -35,6 +35,8 @@ export class StaffViewComponent {
         console.error('Error fetching component data:', error);
       }
     );
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
     }
 
     editStaffView(){

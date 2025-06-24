@@ -14,6 +14,7 @@ export class ViewComponentComponent implements OnInit {
   componentData: any;
 
   componentId: string;
+  userName: string;
 
   route = inject(ActivatedRoute);
   master = inject(MastersService);
@@ -32,6 +33,8 @@ export class ViewComponentComponent implements OnInit {
         console.error("Error fetching component data:", error);
       }
     );
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
   }
 
   editComponent() {

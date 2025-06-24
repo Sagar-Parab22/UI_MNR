@@ -40,7 +40,7 @@ export class ModeCodeSetsViewComponent {
   Name: string;
   Code: string;
   IsActive: boolean;
-
+  userName: string;
   editedModeName: string = "";
   editedStatus: boolean = false;
   constructor(
@@ -73,6 +73,8 @@ export class ModeCodeSetsViewComponent {
         console.error("Error fetching component data:", error);
       }
     );
+    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userName = userData.DisplayName;
   }
 
   sendData() {

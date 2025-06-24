@@ -267,8 +267,9 @@ export class AddPartComponent
 
   GetMaxQty(selectedItem: any) {
     this.onPartNoSelected(selectedItem);
-    this.checkPartMapped();
     this.itemData.PartNo = selectedItem?.partId.toString();
+    this.checkPartMapped();
+
 
     this.isLoading = true;
     this.errorMessage = "";
