@@ -88,8 +88,9 @@ export class AuditLogComponent {
   }
 
   get userName(): string {
+    debugger;
     this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
-    return this.userDetails?.Email || "N/A";
+    return this.userDetails?.UserName || "N/A";
   }
 
   private transformLogs(logs: any[]): any[] {

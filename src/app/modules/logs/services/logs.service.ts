@@ -144,17 +144,18 @@ export class LogsService {
     deviceInfo: string = "Visited",
     ipAddress?: string
   ): Observable<any> {
+    debugger;
     const userDetailsRaw =
       localStorage.getItem("UserDetails") ||
       sessionStorage.getItem("UserDetails");
 
-    let userEmail = "anonymous";
+    let user = "anonymous";
     let siteId = localStorage.getItem("siteId");
 
     if (userDetailsRaw) {
       try {
         const userDetails = JSON.parse(userDetailsRaw);
-        userEmail = userDetails.Email || "anonymous";
+        user = userDetails.UserName || "anonymous";
         siteId = userDetails.SiteID || siteId;
       } catch (err) {
         console.error("Failed to parse user details:", err);
@@ -168,7 +169,7 @@ export class LogsService {
 
       ipPromise.then((systemIP) => {
         const log: NavigationItem = {
-          UserID: userEmail,
+          UserID: user,
           PageUrl: pageUrl || null,
           Timestamp: this.getCurrentTimestamp(),
           DeviceInfo: deviceInfo || null,
