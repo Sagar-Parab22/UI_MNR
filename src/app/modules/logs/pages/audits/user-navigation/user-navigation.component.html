@@ -12,7 +12,11 @@
       <!-- Table Name -->
       <div class="w-[25%] pr-2">
         <label class="text-400 block">User</label>
-        <select class="textbox-180 text-400" formControlName="user">
+        <select
+          class="textbox-180 text-400"
+          formControlName="user"
+          (change)="onUserChange($event)"
+        >
           <option value="">All</option>
           <option *ngFor="let user of logsService.userList" [value]="user.User">
             {{ user.User }}

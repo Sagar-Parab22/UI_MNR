@@ -48,8 +48,12 @@ export class UserNavigationComponent {
       },
       { validators: this.validateDateRange }
     );
-    this.logsService.getUserList();
+    this.getUsers();
     this.getUserNavigation();
+
+    this.userNavigationLogForm.get("user")?.valueChanges.subscribe(() => {
+      this.getUserNavigation();
+    });
   }
 
   get fromDate(): string {
@@ -59,6 +63,11 @@ export class UserNavigationComponent {
   get toDate(): string {
     return this.userNavigationLogForm.get("toDate")?.value + "T23:59:59";
   }
+
+  get userId(): string {
+    return this.userNavigationLogForm.get("user")?.value;
+  }
+
   validateDateRange(group: FormGroup) {
     const from = group.get("fromDate")?.value;
     const to = group.get("toDate")?.value;
@@ -70,40 +79,35 @@ export class UserNavigationComponent {
     return null;
   }
 
+  getUsers() {
+    this.logsService.getUserList();
+  }
+
   getUserNavigation(): void {
-    this.logsService.getUserNavigation(this.fromDate, this.toDate).subscribe({
-      next: (data) => {
-        this.logs = data;
-        this.userNavigationLogsData$ = of(data);
-        console.log("Fetched Logs:", this.logs);
-      },
-      error: (err) => {
-        console.error("Error fetching logs", err);
-      },
-    });
+    debugger;
+    this.logsService
+      .getUserNavigation(this.fromDate, this.toDate, this.userId)
+      .subscribe({
+        next: (data) => {
+          this.userNavigationLogsData$ = of(data);
+        },
+        error: (err) => {
+          console.error("Error fetching logs", err);
+        },
+      });
+  }
+
+  onUserChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.userNavigationLogForm.get("user")?.setValue(selectedValue);
+    this.getUserNavigation();
   }
 
   applyFilter(): void {
-    const fromDate = this.userNavigationLogForm.get("fromDate")?.value;
-    const toDate = this.userNavigationLogForm.get("toDate")?.value;
-
-    if (!fromDate || !toDate) {
-      console.warn("Date range is incomplete");
+    if (this.userNavigationLogForm.invalid) {
       return;
     }
-
-    const from = fromDate + "T00:00:00";
-    const to = toDate + "T23:59:59";
-
-    this.logsService.getUserNavigation(from, to).subscribe({
-      next: (data) => {
-        this.logs = data;
-        this.userNavigationLogsData$ = of(data);
-      },
-      error: (err) => {
-        console.error("Error filtering logs", err);
-      },
-    });
+    this.getUserNavigation();
   }
 
   exportToExcel(): void {
