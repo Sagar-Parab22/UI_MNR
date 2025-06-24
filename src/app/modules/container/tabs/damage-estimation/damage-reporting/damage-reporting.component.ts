@@ -210,6 +210,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.parts = []; // temporary
 
     this.addEstimateToGrid();
+    this.loadInitialData();
+    this.damageForm.reset();
   }
 
   submit(completeUpdt:string){
