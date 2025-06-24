@@ -28,6 +28,7 @@ export class AuditLogComponent {
   auditLogsData$ = new Observable<any>();
   logsService = inject(LogsService);
   logs: any[] = [];
+  userDetails: any;
 
   constructor(
     private fb: FormBuilder,
@@ -86,12 +87,25 @@ export class AuditLogComponent {
     this.getAuditLogs();
   }
 
+  get userName(): string {
+    this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
+    return this.userDetails?.Email || "N/A";
+  }
+
+  private transformLogs(logs: any[]): any[] {
+    return logs.map((log) => ({
+      ...log,
+      ChangedBy: this.userName,
+    }));
+  }
+
   getAuditLogs(): void {
     this.logsService
       .getAuditLog(this.tableName, this.fromDate, this.toDate)
       .subscribe({
         next: (data) => {
-          this.auditLogsData$ = of(data);
+          const transformed = this.transformLogs(data);
+          this.auditLogsData$ = of(transformed);
         },
         error: (err) => {
           console.error("Error fetching logs:", err);
@@ -117,8 +131,9 @@ export class AuditLogComponent {
 
     this.logsService.getAuditLog(tableName, from, to).subscribe({
       next: (data) => {
+        const transformed = this.transformLogs(data);
         this.logs = data;
-        this.auditLogsData$ = of(data);
+        this.auditLogsData$ = of(transformed);
       },
       error: (err) => {
         console.error("Error filtering logs", err);
