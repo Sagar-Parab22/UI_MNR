@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, Injector, OnDestroy, OnInit, inject } from "@angular/core";
+import { AfterViewInit, Component, Injector, OnDestroy, OnInit, inject } from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { LoggerHolderMixin } from "../../../../../../shared/mixins/Logger.mixin";
 import { Subject, takeUntil } from "rxjs";
@@ -120,6 +120,7 @@ export class EstimationListComponent
     super(inject);
     this.getSharedData();
   }
+ 
 
   ngOnInit() {
     this.estimateForm = this.fb.group({
@@ -190,6 +191,30 @@ export class EstimationListComponent
   //   const labourHrs = row.LabourHrs || 0;
   //   row.MaterialValue = qty * matRate;
   // }
+
+  getExistingLocationModeArray(): any[] {
+   
+    //LocationCode
+    //RepairModeCode
+    const existingLocationModeArray: any[] = [];
+
+    //console.log('estimationPartsArray now', this.estimationPartsArray);
+
+    this.estimationPartsArray.forEach((row: any) => {
+
+      const locationCode = row.LocationCode;
+      const repairModeCode = row.RepairModeCode;
+
+      // 
+      const newPair = {
+        locationCode: locationCode,
+        modeCode: repairModeCode
+      }
+      existingLocationModeArray.push(newPair)
+    })
+    //console.log('existingLocationModeArray', existingLocationModeArray);
+    return existingLocationModeArray
+  }
 
   generateFinalPayload(estimationPartsArray: any): void {
 
@@ -416,7 +441,7 @@ export class EstimationListComponent
 
       this.generateFinalPayload(this.estimationPartsArray);
 
-      console.log('final payload getFinalPayLoad' , this.estimateTopObj)
+      console.log('final payload getFinalPayLoad', this.estimateTopObj)
 
       return this.estimateTopObj
     }
