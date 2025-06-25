@@ -173,6 +173,9 @@
       </button>
     </div>
 
+    <app-status-message  [message]="statusMessage"
+    [type]="statusType"></app-status-message>
+
     <div *ngIf="damageReportingMessage" class="add">
       <span>{{ damageReportingMessage }} <a class="underline cursor-pointer"></a></span>
       <button (click)="damageReportingMessage = ''" class="ml-4 font-bold text-lg leading-none">
