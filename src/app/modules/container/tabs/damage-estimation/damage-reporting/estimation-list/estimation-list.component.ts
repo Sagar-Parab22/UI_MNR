@@ -108,6 +108,7 @@ export class EstimationListComponent
   manualChangeFlag: boolean = false;
   estimationObjectArray: any[] = [];
   firstEntryFlag: boolean = false;
+  approveStatus:boolean = false;
 
   constructor(
     public inject: Injector,
@@ -159,6 +160,18 @@ export class EstimationListComponent
     });
 
     this.estimationGridList();
+  }
+
+  IsEstimateApproved(){
+    this.containerService.getEstimateApproveStatus(this.estimateTopObj.estimateId).subscribe((res: any) => {
+      if (res) {
+        if( res[0].Status=== 'A'){
+          this.approveStatus = true;
+
+        }
+       // this.damageReportingType = res.Type;
+      }
+    })
   }
 
   onValueChange(index: number): void {
@@ -374,6 +387,7 @@ export class EstimationListComponent
     }
 
     this.partCodeServ.setData(this.allPartsArray);
+    this.IsEstimateApproved();
 
   }
   getResponsibleLabel(code: string): string {

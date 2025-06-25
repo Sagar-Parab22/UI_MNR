@@ -78,6 +78,7 @@ export const API_URLS = {
     DEPOT_CONTAINER: "EstimateCreation/ViewPendingEstimationDetail",
     ADD_DEPOT_CONTAINER: "EstimateCreation/NewEstimate",
     ESTIMATION_STATUS: "EstimateCreation/LOVDetail",
+    
   },
   EXCH_RATE: {
     EXCH_RATE: "ExchangeRate/exchange-rate",
@@ -256,6 +257,7 @@ export const API_URLS = {
 
     STOCKPART_MAPPING: "EstimateCreation/CheckStockPartNoMappedAgainstPartno",
     CURRENCY_LIST: "EstimateCreation/CurrencyList",
+
   },
 
   ESTIMATION_APPROVAL: {
@@ -264,6 +266,7 @@ export const API_URLS = {
     DELETE_ESTIMATE: "ApprovePendingEstimateWO/DeleteEstimate",
     EmailApproval_DATA: "ApprovePendingEstimateWO/RepairSetDetails",
     EmailApproval: "ApprovePendingEstimateWO/EmailApproval",
+    ESTIMATE_APPROVE_STATUS:"EstimateCreation/EstimateStatus"
   },
 
   WORKJOBORDER: {
