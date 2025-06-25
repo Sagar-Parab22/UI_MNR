@@ -63,6 +63,9 @@ export class JobOrderListComponent extends LoggerHolderMixin(
       .subscribe({
         next: (data) => {
           this.jobOrder = data;
+
+          console.log("job order data", this.jobOrder);
+
         },
         error: (error) => {
           this.logger?.error(
