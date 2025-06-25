@@ -916,14 +916,16 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   /// Estimate Done By /////
-  fillEstimateDoneBy(selectedItem: any) {
+  fillEstimateDoneBy(event: Event) {
+    
+    const selectedId = (event.target as HTMLSelectElement).value;
     this.estimageDoneByFlag = true;
     // 1. Update local tracking object
-    this.formSelectionData.estimateDoneById =
-      selectedItem?.Id?.toString() || "";
+    this.formSelectionData.estimateDoneById = selectedId;
+   
 
     // ✅ 2. Update the reactive form control
-    this.damageForm.get("EstimateDoneBy")?.setValue(selectedItem?.Id || null);
+    this.damageForm.get("EstimateDoneBy")?.setValue(selectedId);
     this.damageForm.get("EstimateDoneBy")?.markAsTouched();
     this.damageForm.get("EstimateDoneBy")?.updateValueAndValidity();
 
