@@ -17,6 +17,7 @@ import { Router, ActivatedRoute } from "@angular/router";
 import { share } from "rxjs";
 import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 import { DamageReportingService } from "../damage-estimation/damage-reporting/service/damage-reporting.service";
+import { UserUtil } from "../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-approve-estimation",
@@ -33,10 +34,11 @@ import { DamageReportingService } from "../damage-estimation/damage-reporting/se
 export class ApproveEstimationComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) { }
+      constructor(public injector: Injector) {}
     }
   )
-  implements OnInit {
+  implements OnInit
+{
   showOldEstimations = false;
   EstimationID: number = 0;
   SiteID: number = 4;
@@ -53,10 +55,9 @@ export class ApproveEstimationComponent
     message: string;
     type: string;
   }>();
-  confirmationMessage = '';
+  confirmationMessage = "";
   pendingConfirmation = false;
-  confirmationAction: 'delete' | 'notRepair' | null = null;
-
+  confirmationAction: "delete" | "notRepair" | null = null;
 
   constructor(
     public inject: Injector,
@@ -89,7 +90,7 @@ export class ApproveEstimationComponent
       PartyMaterialCharge: [0],
       TotalCharges: [0],
       EstimateStatus: [""],
-      CrtByTokenID: [0],
+      CrtByTokenID: [UserUtil.getUserDetailID()],
       CrtDate: [""],
       ToAddress: [""],
     });
@@ -172,25 +173,26 @@ export class ApproveEstimationComponent
 
   // Show confirmation before delete
   showDeleteConfirmation(): void {
-    this.confirmationMessage = 'Are you sure you want to delete this estimation ? ';
+    this.confirmationMessage =
+      "Are you sure you want to delete this estimation ? ";
     this.pendingConfirmation = true;
-    this.confirmationAction = 'delete';
+    this.confirmationAction = "delete";
   }
 
   // Show confirmation before marking as not repair
   doNotRepair(): void {
-    this.confirmationMessage = 'Do you want to mark this as Not Repair ? ';
+    this.confirmationMessage = "Do you want to mark this as Not Repair ? ";
     this.pendingConfirmation = true;
-    this.confirmationAction = 'notRepair';
+    this.confirmationAction = "notRepair";
   }
 
   // Handle confirmation
   confirmAction(): void {
     this.pendingConfirmation = false;
 
-    if (this.confirmationAction === 'delete') {
+    if (this.confirmationAction === "delete") {
       this.onDelete();
-    } else if (this.confirmationAction === 'notRepair') {
+    } else if (this.confirmationAction === "notRepair") {
       this.confirmDoNotRepair();
     }
 
@@ -202,7 +204,6 @@ export class ApproveEstimationComponent
     this.pendingConfirmation = false;
     this.confirmationAction = null;
   }
-
 
   // doNotRepair() {
   //   const estiamteDto: EstimateHeaderDto = {
@@ -274,8 +275,8 @@ export class ApproveEstimationComponent
     this.approvalService.updateStatus(estiamteDto).subscribe({
       next: (response) => {
         const message = response.description || "Estimation is Approved.";
-          const type = response.type === "ERROR" ? "error" : "success";
-          this.sharedService2.setStatusMessage(message, type);
+        const type = response.type === "ERROR" ? "error" : "success";
+        this.sharedService2.setStatusMessage(message, type);
         this.submitted.emit();
       },
       error: (error) => {

@@ -14,6 +14,7 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-hours-contract",
@@ -65,7 +66,7 @@ export class HoursContractComponent {
         ValidUntil: ["", Validators.required],
         SiteID: ["4"],
         OperatorId: [""],
-        CrtByTokenID: [Number("1234")],
+        CrtByTokenID: [UserUtil.getUserDetailID()],
         files: [""],
       }
       // {
@@ -161,15 +162,17 @@ export class HoursContractComponent {
         .addHourContract(updatedValue, this.fileUploaded)
         .subscribe({
           next: (response: any) => {
-            const message = response.description || "Hours Contract Uploaded Successfully.";
+            const message =
+              response.description || "Hours Contract Uploaded Successfully.";
             const type = response.type === "ERROR" ? "error" : "success";
             this.sharedService2.setStatusMessage(message, type);
             this.router.navigate(["masters/contract"]);
           },
           error: (error: any) => {
-            const message = error?.error?.description || "Hours Contract Not Uploaded.";
-          this.sharedService2.setStatusMessage(message, "error");
-          this.router.navigate(["masters/contract"]);
+            const message =
+              error?.error?.description || "Hours Contract Not Uploaded.";
+            this.sharedService2.setStatusMessage(message, "error");
+            this.router.navigate(["masters/contract"]);
           },
         });
     } else {

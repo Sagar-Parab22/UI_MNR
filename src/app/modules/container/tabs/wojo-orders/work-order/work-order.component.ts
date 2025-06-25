@@ -1,22 +1,47 @@
 import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, inject, Injector, OnDestroy, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Injector,
+  OnDestroy,
+  OnInit,
+  Output,
+} from "@angular/core";
 import { LoggerHolderMixin } from "../../../../../shared/mixins/Logger.mixin";
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 import { WorkJobOrderService } from "../../../services/wojo.service";
 import { Subject } from "rxjs/internal/Subject";
 import { takeUntil } from "rxjs";
-import { Estimate, JobOrderDetail, RepairItem } from "../models/model.interface";
+import {
+  Estimate,
+  JobOrderDetail,
+  RepairItem,
+} from "../models/model.interface";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { Router, ActivatedRoute } from "@angular/router";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { DamageReportingService } from "../../damage-estimation/damage-reporting/service/damage-reporting.service";
 import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 import { WojoOrdersComponent } from "../wojo-orders.component";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-work-order",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NzIconModule, FormsModule,StatusMessageComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    NzIconModule,
+    FormsModule,
+    StatusMessageComponent,
+  ],
   templateUrl: "./work-order.component.html",
   styleUrl: "./work-order.component.css",
 })
@@ -41,12 +66,12 @@ export class WorkOrderComponent
   WorkOrderDataView = FormGroup;
   estimateId: number;
   StaffIdValue: any;
-  confirmationMessage = '';
+  confirmationMessage = "";
   pendingConfirmation = false;
   EstimateID: number;
   statusMessage: string | null = null;
-  statusType: 'success' | 'error' = 'success';
-  confirmationAction: 'deleteWorkOrder' | 'printAfterUpdate' | null = null;
+  statusType: "success" | "error" = "success";
+  confirmationAction: "deleteWorkOrder" | "printAfterUpdate" | null = null;
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   @Output() submitted = new EventEmitter<void>();
   private sharedService2 = inject(SharedDataService2);
@@ -54,46 +79,44 @@ export class WorkOrderComponent
 
   constructor(
     public inject: Injector,
-    private router:Router,
+    private router: Router,
     private route: ActivatedRoute,
     public workJobOrderService: WorkJobOrderService,
     private damageReportingService: DamageReportingService,
-    public act:WojoOrdersComponent
-    
-
+    public act: WojoOrdersComponent
   ) {
     super(inject);
   }
 
   ngOnInit(): void {
     this.route.queryParams
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((params) => {
-      this.estimateId = params["id"];
-    });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((params) => {
+        this.estimateId = params["id"];
+      });
 
     this.initializeForm();
     this.getWorkOrderData();
     this.getForeManData();
     this.getSpDetails();
-    
+
     this.sharedService2.statusMessage$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((message) => {
-      this.statusMessage = message;
-    });
-  
-  this.sharedService2.statusType$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((type) => {
-      this.statusType = type;
-    });
-    
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((message) => {
+        this.statusMessage = message;
+      });
+
+    this.sharedService2.statusType$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((type) => {
+        this.statusType = type;
+      });
+
     this.sharedService2.refresh$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(() => {
-      this.getWorkOrderData();
-    });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.getWorkOrderData();
+      });
   }
 
   initializeForm(): void {
@@ -126,72 +149,73 @@ export class WorkOrderComponent
       TotalCharges: [0],
       ApprovedBy: [""],
       ApprovedTime: [""],
-      CrtByTokenID: [null],
+      CrtByTokenID: [UserUtil.getUserDetailID()],
       EstimateCreatedDate: [""],
       EDILogCreatedDate: [""],
       Name: [""],
       OperatorId: [null],
       ISOSizeTypeId: [null],
       ModeCodeDescription: [""],
-      selectedForemanId:["",[Validators.required]]
+      selectedForemanId: ["", [Validators.required]],
     });
   }
 
   private getWorkOrderData() {
-    debugger
+    debugger;
     this.workJobOrderService.getWorkOrderData();
     if (this.workJobOrderService.workOrder) {
       this.workOrder = this.workJobOrderService.workOrder;
       this.WorkOrderForm.patchValue({
-        ApprovedTime: this.workOrder?.ApprovedTime || '',
-        EstimateSendBy: this.workOrder?.EstimateSendBy || '',
-        EstimateStatus: this.workOrder?.EstimateStatus || '',
-        EstimateCompletedOn: this.workOrder?.EstimateCompletedOn || '',
-        EstimateCreatedDate: this.workOrder?.EstimateCreatedDate || '',
+        ApprovedTime: this.workOrder?.ApprovedTime || "",
+        EstimateSendBy: this.workOrder?.EstimateSendBy || "",
+        EstimateStatus: this.workOrder?.EstimateStatus || "",
+        EstimateCompletedOn: this.workOrder?.EstimateCompletedOn || "",
+        EstimateCreatedDate: this.workOrder?.EstimateCreatedDate || "",
         EstimateID: this.workOrder?.EstimateID || null,
-        Number: this.workOrder?.Number || '',
-        LongName: this.workOrder?.LongName || '',
-        Code: this.workOrder?.Code || '',
-        DIMValue: this.workOrder?.DIMValue || '',
-        OperatorSizeType: this.workOrder?.OperatorSizeType || '',
-        EIRNo: this.workOrder?.EIRNo || '',
-        InFlowDt: this.workOrder?.InFlowDt || '',
-        CSCPlateNo: this.workOrder?.CSCPlateNo || '',
+        Number: this.workOrder?.Number || "",
+        LongName: this.workOrder?.LongName || "",
+        Code: this.workOrder?.Code || "",
+        DIMValue: this.workOrder?.DIMValue || "",
+        OperatorSizeType: this.workOrder?.OperatorSizeType || "",
+        EIRNo: this.workOrder?.EIRNo || "",
+        InFlowDt: this.workOrder?.InFlowDt || "",
+        CSCPlateNo: this.workOrder?.CSCPlateNo || "",
       });
     }
   }
 
   showDeleteConfirmation() {
     this.pendingConfirmation = true;
-   this.confirmationAction = 'deleteWorkOrder';
-    this.confirmationMessage = "Are you sure you want to delete the Work Order?"
+    this.confirmationAction = "deleteWorkOrder";
+    this.confirmationMessage =
+      "Are you sure you want to delete the Work Order?";
   }
 
   print() {
     this.pendingConfirmation = true;
-   this.confirmationAction = 'printAfterUpdate';
-    this.confirmationMessage = "Do you want to print the Work Order?"
+    this.confirmationAction = "printAfterUpdate";
+    this.confirmationMessage = "Do you want to print the Work Order?";
   }
-  
+
   confirmAction() {
     //
     this.pendingConfirmation = false;
-  
-   if (this.confirmationAction === 'deleteWorkOrder') {
+
+    if (this.confirmationAction === "deleteWorkOrder") {
       this.deleteWorkOrder();
-    }else if (this.confirmationAction === 'printAfterUpdate') {
+    } else if (this.confirmationAction === "printAfterUpdate") {
       this.printEstimate();
       this.submitted.emit();
     }
-  
+
     this.confirmationAction = null;
 
     if (this.confirmationCallback) {
-      this.confirmationCallback(true); 
+      this.confirmationCallback(true);
       this.confirmationCallback = null;
     }
   }
-  
+
   cancelAction() {
     //
     this.pendingConfirmation = false;
@@ -200,10 +224,9 @@ export class WorkOrderComponent
       this.confirmationCallback(false); // false means user declined
       this.confirmationCallback = null;
     }
-    
+
     this.confirmationAction = null;
   }
-  
 
   updateWorkOrderData() {
     const data = {
@@ -212,7 +235,7 @@ export class WorkOrderComponent
       StaffId: this.StaffIdValue,
       CrtBy: 4,
     };
-    if(this.WorkOrderForm.invalid){
+    if (this.WorkOrderForm.invalid) {
       this.WorkOrderForm.markAllAsTouched();
       return;
     }
@@ -222,11 +245,12 @@ export class WorkOrderComponent
         this.pendingConfirmation = true;
         // this.submitted.emit();
 
-        this.confirmationCallback=(confirmed :boolean)=>{
-          if(!confirmed){
+        this.confirmationCallback = (confirmed: boolean) => {
+          if (!confirmed) {
             //debugger
-            this.act.completeStep();       }
-        }
+            this.act.completeStep();
+          }
+        };
       },
       error: (error) => {
         this.logger?.error(
@@ -245,7 +269,7 @@ export class WorkOrderComponent
     });
     const estimateId = Number(this.EstimateID);
     const siteId = 4;
- 
+
     this.damageReportingService.printWorkOrder(estimateId, siteId);
   }
 
@@ -254,7 +278,7 @@ export class WorkOrderComponent
   }
 
   getSpDetails() {
-  this.workJobOrderService.getSpDetailsData();
+    this.workJobOrderService.getSpDetailsData();
   }
 
   getRepairSetItemDetail() {
@@ -262,7 +286,7 @@ export class WorkOrderComponent
   }
 
   onForemanChange(event: Event) {
-    const selectedId = this.WorkOrderForm.get('selectedForemanId')?.value;
+    const selectedId = this.WorkOrderForm.get("selectedForemanId")?.value;
     this.dataSent.emit(selectedId);
     const selectedValue = +(event.target as HTMLSelectElement).value;
     this.StaffIdValue = selectedValue;

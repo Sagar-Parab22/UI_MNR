@@ -84,7 +84,6 @@ export class UserNavigationComponent {
   }
 
   getUserNavigation(): void {
-    debugger;
     this.logsService
       .getUserNavigation(this.fromDate, this.toDate, this.userId)
       .subscribe({

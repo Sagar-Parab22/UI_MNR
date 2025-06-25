@@ -12,6 +12,7 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { MastersService } from "../../../services/masters.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { getAuditFields } from "../../../../../shared/utils/form.utils";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-code-cost",
@@ -51,7 +52,7 @@ export class CodeCostComponent {
       Amount: ["", [Validators.required, Validators.min(0)]],
       IsActive: [true],
       SiteID: ["4"],
-      CrtByTokenID: [0],
+      CrtByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 
@@ -131,7 +132,6 @@ export class CodeCostComponent {
         },
       });
     } else {
-       ;
       this.masterService.updateCodeCost(this.repairForm.value).subscribe({
         next: (response) => {
           this.sharedService.triggerRefresh();

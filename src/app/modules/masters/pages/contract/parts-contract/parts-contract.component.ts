@@ -14,6 +14,7 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 interface ContractCode {
   contractCode: string;
@@ -61,7 +62,7 @@ export class PartsContractComponent {
   private readonly fb = inject(FormBuilder);
   private readonly location = inject(Location);
 
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.initForm();
@@ -79,7 +80,7 @@ export class PartsContractComponent {
         ValidUntil: ["", Validators.required],
         SiteID: ["4"],
         OperatorId: [""],
-        CrtByTokenID: [Number("1234")],
+        CrtByTokenID: [UserUtil.getUserDetailID()],
         files: [""],
       }
       // {
@@ -180,31 +181,34 @@ export class PartsContractComponent {
         console.error("No file uploaded");
         return;
       }
-  
-      this.masterService.addHourContract(updatedValue, this.fileUploaded).subscribe({
-        next: (response: any) => {
-          const message = response.description || "Parts Contract Uploaded Successfully.";
-          const type = response.type === "ERROR" ? "error" : "success";
-          this.sharedService2.setStatusMessage(message, type);
-          this.router.navigate(["masters/contract"]);
-        },
-        error: (error: any) => {
-          const message = error?.error?.description || "Parts Contract Not Uploaded.";
-          this.sharedService2.setStatusMessage(message, "error");
-          this.router.navigate(["masters/contract"]);
-        }
-      });
+
+      this.masterService
+        .addHourContract(updatedValue, this.fileUploaded)
+        .subscribe({
+          next: (response: any) => {
+            const message =
+              response.description || "Parts Contract Uploaded Successfully.";
+            const type = response.type === "ERROR" ? "error" : "success";
+            this.sharedService2.setStatusMessage(message, type);
+            this.router.navigate(["masters/contract"]);
+          },
+          error: (error: any) => {
+            const message =
+              error?.error?.description || "Parts Contract Not Uploaded.";
+            this.sharedService2.setStatusMessage(message, "error");
+            this.router.navigate(["masters/contract"]);
+          },
+        });
     } else {
     }
   }
-  
 
   onReset(): void {
     this.partForm.reset({
       OperatorId: "1",
       ContractCodeId: "1",
       SiteID: "4",
-      CrtByTokenID: 1234,
+      CrtByTokenID: UserUtil.getUserDetailID(),
     });
     this.resetFileInput();
     this.errorMessage = null;

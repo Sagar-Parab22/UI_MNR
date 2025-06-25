@@ -1,22 +1,28 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
   Validators,
-} from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { MastersService } from '../../../../services/masters.service';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
-import { UppercaseDirective } from '../../../../../../shared/directives/uppercase.directive';
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { MastersService } from "../../../../services/masters.service";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
+import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
+import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
 
 @Component({
-  selector: 'app-add-currency',
+  selector: "app-add-currency",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule, UppercaseDirective],
-  templateUrl: './add-currency.component.html',
-  styleUrl: './add-currency.component.css',
+  imports: [
+    CommonModule,
+    NzIconModule,
+    ReactiveFormsModule,
+    UppercaseDirective,
+  ],
+  templateUrl: "./add-currency.component.html",
+  styleUrl: "./add-currency.component.css",
 })
 export class AddCurrencyComponent {
   showForm: boolean = true;
@@ -34,17 +40,17 @@ export class AddCurrencyComponent {
 
   initForm(): void {
     this.currencyForm = this.fb.group({
-      Code: ['', [Validators.required, Validators.pattern('^[A-Za-z]+$')]],
-      Name: ['', Validators.required],
-      LongName: [''],
+      Code: ["", [Validators.required, Validators.pattern("^[A-Za-z]+$")]],
+      Name: ["", Validators.required],
+      LongName: [""],
       IsInvoice: [true],
       IsTariff: [true],
       IsActive: [true],
-      CrtByTokenID: [Number(sessionStorage.getItem('userTokenID'))],
+      CrtByTokenID: [UserUtil.getUserDetailID()],
       MdByTokenID: [null],
       MdDate: [null],
       SiteID: [4],
-      ErrorMsg:""
+      ErrorMsg: "",
     });
   }
 
@@ -79,7 +85,9 @@ export class AddCurrencyComponent {
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.currencyForm.reset();
-          this.sharedService.setSuccessMessage('Currency Code added successfully.');
+          this.sharedService.setSuccessMessage(
+            "Currency Code added successfully."
+          );
         },
       });
     } else {
@@ -93,19 +101,21 @@ export class AddCurrencyComponent {
 
     this.masterService.viewCurrency().subscribe({
       next: (response: any) => {
-        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        const location = response.find(
+          (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
+        );
         if (location) {
-          this.currencyForm.get('Code')?.setErrors({ duplicate: true });
-          this.error = 'This code already exists';
+          this.currencyForm.get("Code")?.setErrors({ duplicate: true });
+          this.error = "This code already exists";
         } else {
-          this.currencyForm.get('Code')?.setErrors(null);
+          this.currencyForm.get("Code")?.setErrors(null);
           this.error = null;
         }
       },
       error: (err) => {
-        console.error('Error checking code:', err);
-        this.error = 'Error checking code availability';
-      }
+        console.error("Error checking code:", err);
+        this.error = "Error checking code availability";
+      },
     });
   }
 

@@ -12,6 +12,7 @@ import { MastersService } from "../../../services/masters.service";
 import { getAuditFields } from "../../../../../shared/utils/form.utils";
 import { ActivatedRoute, Router } from "@angular/router";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-staff",
@@ -50,7 +51,7 @@ export class StaffComponent {
       CategoryId: [null, Validators.required],
       SkillLevel: ["", [Validators.required, Validators.min(1)]],
       SiteId: [Number("4")], // change to siteId
-      crtByTokenID: [Number("1234")],
+      crtByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 

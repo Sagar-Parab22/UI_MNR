@@ -3,7 +3,7 @@ import { TableColumnSort } from "../../masters/models/table-col-sort";
 export const AUDIT_LOG_COLUMNS: TableColumnSort[] = [
   { field: "TableName", label: "Table" },
   { field: "Operation", label: "Operation" },
-  { field: "KeyValue", label: "Key Value" },
+  { field: "keyValue", label: "Key Value" },
   { field: "ColumnName", label: "Column" },
   { field: "NewValue", label: "New Value" },
   { field: "OldValue", label: "Old Value" },

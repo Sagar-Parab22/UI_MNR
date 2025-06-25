@@ -14,6 +14,7 @@ import { MastersService } from "../../../../services/masters.service";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { Router } from "@angular/router";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
+import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-add-country",
@@ -24,7 +25,7 @@ import { UppercaseDirective } from "../../../../../../shared/directives/uppercas
     NzIconModule,
     ListCountryComponent,
     ReactiveFormsModule,
-    UppercaseDirective
+    UppercaseDirective,
   ],
   templateUrl: "./add-country.component.html",
   styleUrl: "./add-country.component.css",
@@ -52,8 +53,8 @@ export class AddCountryComponent implements OnInit {
       ],
 
       IsActive: [true],
-      CrtByTokenID: [Number(sessionStorage.getItem("userTokenID"))],
-      MdByTokenID: [null],
+      CrtByTokenID: [UserUtil.getUserDetailID()],
+      MdByTokenID: [UserUtil.getUserDetailID()],
       MdDate: [null],
     });
   }

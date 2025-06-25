@@ -1,22 +1,28 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { Component, inject } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
   Validators,
-} from '@angular/forms';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { SharedDataService } from '../../../../../../shared/service/shared-data.service';
-import { MastersService } from '../../../../services/masters.service';
-import { UppercaseDirective } from '../../../../../../shared/directives/uppercase.directive';
+} from "@angular/forms";
+import { NzIconModule } from "ng-zorro-antd/icon";
+import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
+import { MastersService } from "../../../../services/masters.service";
+import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
+import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
 
 @Component({
-  selector: 'app-add-city',
+  selector: "app-add-city",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ReactiveFormsModule, UppercaseDirective],
-  templateUrl: './add-city.component.html',
-  styleUrl: './add-city.component.css',
+  imports: [
+    CommonModule,
+    NzIconModule,
+    ReactiveFormsModule,
+    UppercaseDirective,
+  ],
+  templateUrl: "./add-city.component.html",
+  styleUrl: "./add-city.component.css",
 })
 export class AddCityComponent {
   showForm: boolean = true;
@@ -30,15 +36,15 @@ export class AddCityComponent {
 
   ngOnInit(): void {
     this.cityForm = this.fb.group({
-      ID:[0],
-      CountryId:[null, Validators.required],
-      Code: ['', Validators.required],
-      Name: ['', Validators.required],
-      LongName:[],
+      ID: [0],
+      CountryId: [null, Validators.required],
+      Code: ["", Validators.required],
+      Name: ["", Validators.required],
+      LongName: [],
       IsActive: [true],
-      CrtByTokenID: [0],
+      CrtByTokenID: [UserUtil.getUserDetailID()],
     });
-    this.masterService.getcountryList()
+    this.masterService.getcountryList();
   }
 
   toggleForm(): void {
@@ -55,13 +61,13 @@ export class AddCityComponent {
         this.sharedService.triggerRefresh();
         this.isSubmitting = false;
         this.cityForm.reset();
-        this.sharedService.setSuccessMessage('City Code added successfully.');
+        this.sharedService.setSuccessMessage("City Code added successfully.");
       },
       error: (error) => {
-        console.error('Error adding component:', error);
+        console.error("Error adding component:", error);
         this.isSubmitting = false;
       },
-    })
+    });
   }
 
   checkCode(event: any): void {
@@ -70,19 +76,21 @@ export class AddCityComponent {
 
     this.masterService.viewCity().subscribe({
       next: (response: any) => {
-        const location = response.find((loc: any) => loc.Code.toLowerCase() === code.toLowerCase());
+        const location = response.find(
+          (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
+        );
         if (location) {
-          this.cityForm.get('Code')?.setErrors({ duplicate: true });
-          this.error = 'This code already exists';
+          this.cityForm.get("Code")?.setErrors({ duplicate: true });
+          this.error = "This code already exists";
         } else {
-          this.cityForm.get('Code')?.setErrors(null);
+          this.cityForm.get("Code")?.setErrors(null);
           this.error = null;
         }
       },
       error: (err) => {
-        console.error('Error checking code:', err);
-        this.error = 'Error checking code availability';
-      }
+        console.error("Error checking code:", err);
+        this.error = "Error checking code availability";
+      },
     });
   }
 

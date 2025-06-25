@@ -36,7 +36,6 @@ export class LogsService {
     fromDate?: string,
     toDate?: string
   ): Observable<any[]> {
-    debugger;
     const headers: any = {
       SiteID: "4",
     };
@@ -56,7 +55,6 @@ export class LogsService {
     ToDate?: string,
     UserId?: string
   ): Observable<any[]> {
-    debugger;
     const headersObj: { [key: string]: string } = {};
 
     if (FromDate) {
@@ -144,7 +142,6 @@ export class LogsService {
     deviceInfo: string = "Visited",
     ipAddress?: string
   ): Observable<any> {
-    debugger;
     const userDetailsRaw =
       localStorage.getItem("UserDetails") ||
       sessionStorage.getItem("UserDetails");

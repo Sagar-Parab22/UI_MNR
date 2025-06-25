@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, DebugElement, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { NzButtonModule } from "ng-zorro-antd/button";
 import {
@@ -14,6 +14,7 @@ import { SharedDataService } from "../../../../../../shared/service/shared-data.
 import { getAuditFields } from "../../../../../../shared/utils/form.utils";
 import { ActivatedRoute, Router } from "@angular/router";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
+import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-add-component",
@@ -24,7 +25,7 @@ import { UppercaseDirective } from "../../../../../../shared/directives/uppercas
     FormsModule,
     NzIconModule,
     ReactiveFormsModule,
-    UppercaseDirective
+    UppercaseDirective,
   ],
   templateUrl: "./add-component.component.html",
   styleUrl: "./add-component.component.css",
@@ -43,6 +44,7 @@ export class AddComponentComponent {
   constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit(): void {
+    debugger;
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
 
     this.componentForm = this.fb.group({
@@ -52,7 +54,7 @@ export class AddComponentComponent {
       LongName: [""],
       // frName: [''],
       IsActive: [true],
-      crtByTokenID: [0],
+      crtByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 
@@ -134,12 +136,12 @@ export class AddComponentComponent {
   }
 
   onReset(): void {
-    const currentCode = this.componentForm.get('Code')?.value;
-    const currentIsActive = this.componentForm.get('IsActive')?.value;
+    const currentCode = this.componentForm.get("Code")?.value;
+    const currentIsActive = this.componentForm.get("IsActive")?.value;
     this.componentForm.reset();
     this.componentForm.patchValue({
       Code: currentCode,
-      IsActive: currentIsActive ?? true
+      IsActive: currentIsActive ?? true,
     });
   }
   onCancel(): void {

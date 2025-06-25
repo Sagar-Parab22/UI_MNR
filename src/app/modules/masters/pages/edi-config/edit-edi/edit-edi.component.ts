@@ -15,6 +15,7 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { finalize, takeUntil } from "rxjs/operators";
 import { pipe, Subject } from "rxjs";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-edit-edi",
@@ -339,7 +340,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
         parseInt(this.operatorForm.get("CommunicationID")?.value) || 0,
       EDITypeID: 3,
       IsActive: true,
-      CrtByTokenID: 123,
+      CrtByTokenID: UserUtil.getUserDetailID(),
       CrtDate: new Date().toISOString(),
       MdByTokenID: null,
       MdDate: null,

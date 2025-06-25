@@ -14,6 +14,7 @@ import { MastersService } from "../../../services/masters.service";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { getAuditFields } from "../../../../../shared/utils/form.utils";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-add-gastool",
@@ -59,7 +60,7 @@ export class AddGastoolComponent {
       ControlDate: ["", Validators.required],
       DateOfPurchase: ["", Validators.required],
       IsActive: [true],
-      CrtByTokenID: [0],
+      CrtByTokenID: [UserUtil.getUserDetailID()],
       MdByTokenID: [null],
       MdDate: [null],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
