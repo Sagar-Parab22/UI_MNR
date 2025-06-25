@@ -84,14 +84,14 @@
           </tr>
         </thead>
 
-        <!-- <tbody formArrayName="PendingEstimationCompletion"> -->
+        <!-- <tbody formArrayName="PendingEstimationCompletion"> !approveStatus-->
         <tbody>
           <tr *ngFor="let repair of estimationPartsArray; let i = index"
             class="hover:bg-gray-50 transition-colors duration-150">
             <td class="px-4 py-3 border-b border-gray-100 text-center sticky left-0 bg-white">
-              <button type="button" (click)="removeRow(i)"
+              <button *ngIf="repair.EstimateDtlID === 0 || !approveStatus"   type="button" (click)="removeRow(i)"
                 class="text-red-500 hover:text-red-700 transition-colors duration-150 font-bold px-2 py-1 rounded">
-                X
+                x
               </button>
             </td>
 

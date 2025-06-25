@@ -40,11 +40,10 @@ import { StatusMessageComponent } from "../../../../../shared/components/status-
 export class JobOrderComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) {}
+      constructor(public injector: Injector) { }
     }
   )
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   @Input() jobOrder: any;
   @Input() index!: number;
   @Input() data: any;
@@ -66,7 +65,7 @@ export class JobOrderComponent
   estimateID: number = 0;
   siteID: number = 4;
   foremanData: ForemanData[] = [];
-  repairItem: JobOrderDetail[] = [];
+  repairItemList: JobOrderDetail[] = [];
   workOrder: Estimate;
   selectedForemanId: string = "";
   remark: string = "";
@@ -105,48 +104,48 @@ export class JobOrderComponent
       ModeCode: [""],
       Qty: [0, [Validators.required, Validators.min(0)]],
       TotalValue: [0, [Validators.required, Validators.min(0)]],
-      selectedForemanId:["",[Validators.required]]
+      selectedForemanId: ["", [Validators.required]]
     });
   }
 
   ngOnInit(): void {
-    
+
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
       .subscribe((params: any) => {
         this.estimateID = params['id'];
       });
-      
+
     // this.getJobOrderData();
     this.getForeManData();
     this.getWorkOrderData();
     this.getSpDetails();
 
-   
+
 
     this.sharedService2.statusMessage$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((message) => {
-      this.statusMessage = message;
-    });
-  
-  this.sharedService2.statusType$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((type) => {
-      this.statusType = type;
-    });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((message) => {
+        this.statusMessage = message;
+      });
+
+    this.sharedService2.statusType$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((type) => {
+        this.statusType = type;
+      });
 
     this.sharedService2.refresh$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(() => {
-      this.getJobOrderData();
-    });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.getJobOrderData();
+      });
   }
 
   showStatusMessage(message: string, type: 'success' | 'error' = 'success') {
     this.statusMessage = message;
     this.statusType = type;
-  
+
     // Auto-clear after 5 seconds
     setTimeout(() => {
       this.statusMessage = null;
@@ -211,7 +210,7 @@ export class JobOrderComponent
       this.setData();
     }
   }
-  
+
 
   onTextareaInput(event: Event): void {
     this.remark = (event.target as HTMLTextAreaElement).value;
@@ -242,19 +241,19 @@ export class JobOrderComponent
   private getRepairSetItemDetail(): void {
     if (!this.workOrder) return;
 
-    const data = {
-      siteID: this.siteID,
-      RepairModeCode: this.workOrder.ModeCodeDescription,
-      ISOSizeTypeId: this.workOrder.ISOSizeTypeId,
-      OperatorId: this.workOrder.OperatorId,
-      EstimateId: this.workOrder.EstimateID,
-    };
+    // const data = { //commented on 25/06/2025
+    //   siteID: this.siteID,
+    //   RepairModeCode: this.workOrder.ModeCodeDescription,
+    //   ISOSizeTypeId: this.workOrder.ISOSizeTypeId,
+    //   OperatorId: this.workOrder.OperatorId,
+    //   EstimateId: this.workOrder.EstimateID,
+    // };
 
     // this.orderService
     //   .getRepairSetItemDetails(data)
     //   .subscribe({
     //     next: (data) => {
-    //       this.repairItem = data.map((item: any) => ({
+    //       this.repairItemList = data.map((item: any) => ({
     //         ...item,
     //         IsEditable: false,
     //         IssuanceQty: 0,
@@ -298,11 +297,13 @@ export class JobOrderComponent
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
-            this.repairItem = data.map(item => ({
-              ...item,
-              IsRepairItem: this.repairItem.length > 0 ? true : false,
-              IsEditable: false
-            }));
+            this.repairItemList = data
+              .filter(item => item.EstimateDetailID === this.jobOrder.EstimateDetailId)
+              .map(item => ({
+                ...item,
+                IsRepairItem: this.repairItemList.length > 0 ? true : false,
+                IsEditable: false
+              }));
           }
         },
         error: (error) => {
@@ -319,26 +320,26 @@ export class JobOrderComponent
   onCheckboxChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     const isChecked = input.checked;
-  
+
     const selectedForemanId = this.JobOrderForm.get('selectedForemanId')?.value;
-  
+
     if (isChecked && !selectedForemanId) {
       input.checked = false;
       this.check = false;
       this.showStatusMessage("Please select a foreman before proceeding.", "error");
       return;
     }
-  
+
     this.check = isChecked;
-  
+
     if (isChecked && selectedForemanId) {
       this.setData();
     } else {
       this.sharedData.removeDataByIndex(this.index);
     }
   }
-  
-  
+
+
 
   validateValue(item: JobOrderDetail): void {
     if (!item) return;
@@ -382,5 +383,5 @@ export class JobOrderComponent
     const isChecked = (event.target as HTMLInputElement).checked;
     this.reassignFlag = isChecked;
   }
-  
+
 }

@@ -17,6 +17,7 @@ import { Router, ActivatedRoute } from "@angular/router";
 import { share } from "rxjs";
 import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 import { DamageReportingService } from "../damage-estimation/damage-reporting/service/damage-reporting.service";
+import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-approve-estimation",
@@ -26,7 +27,8 @@ import { DamageReportingService } from "../damage-estimation/damage-reporting/se
     OldEstimationComponent,
     NzIconModule,
     ReactiveFormsModule,
-  ],
+    StatusMessageComponent
+],
   templateUrl: "./approve-estimation.component.html",
   styleUrl: "./approve-estimation.component.css",
 })
@@ -56,6 +58,8 @@ export class ApproveEstimationComponent
   confirmationMessage = '';
   pendingConfirmation = false;
   confirmationAction: 'delete' | 'notRepair' | null = null;
+  statusType: "success" | "error" = "success";
+  statusMessages: string | null = null;
 
 
   constructor(
@@ -273,10 +277,16 @@ export class ApproveEstimationComponent
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
       next: (response) => {
-        const message = response.description || "Estimation is Approved.";
-          const type = response.type === "ERROR" ? "error" : "success";
-          this.sharedService2.setStatusMessage(message, type);
-        this.submitted.emit();
+       // const message = response.description || "Estimation is Approved.";
+       if(response.success === false){
+        this.statusType = "error";
+        this.statusMessages =response.messages[0].description;
+       }else{
+        this.submitted.emit(); 
+       }
+          //const type = response.type === "ERROR" ? "error" : "success";
+        //  this.sharedService2.setStatusMessage(message, type);
+        // for navigate back
       },
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";

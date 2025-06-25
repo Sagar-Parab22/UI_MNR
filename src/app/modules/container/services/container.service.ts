@@ -99,6 +99,13 @@ export class ContainerService {
   //   });
   // }
 
+  getEstimateApproveStatus(estimateID:number): Observable<any> {
+    return this.baseApiService.getWithHeaders(
+      API_URLS.ESTIMATION_APPROVAL.ESTIMATE_APPROVE_STATUS,
+      { SiteID: "4", EstimateID: estimateID.toString() }
+    );
+  }
+
   getContainerById(EstimateID: any): Observable<any> {
     const headers = new HttpHeaders({
       SiteID: "4",
