@@ -173,7 +173,11 @@ export class EstimationListComponent
     row.LabourValue = labourHrs * labourRate;
     row.TotalValue = row.MaterialValue + row.LabourValue;
 
-    console.log('updated estimationPartsArray', this.estimationPartsArray);
+    //console.log('row', row);
+
+    // console.log('estimationPartsArray', this.estimationPartsArray);
+
+    // console.log('updated estimationPartsArray', this.estimationPartsArray);
     this.generateFinalPayload(this.estimationPartsArray);
   }
 
@@ -189,7 +193,7 @@ export class EstimationListComponent
 
   generateFinalPayload(estimationPartsArray: any): void {
 
-    console.log('generate final payload estimationPartsArray', estimationPartsArray);
+    //console.log('generate final payload estimationPartsArray', estimationPartsArray);
 
     if (Object.keys(this.estimateTopObj).length === 0) {
       this.estimateTopObj = { ...this.existingTopEstObject }
@@ -358,7 +362,6 @@ export class EstimationListComponent
 
   addEstimationToRow(estimationObjectArray: any, estimationObject: any) {
 
-    debugger;
     this.estimationObjectArray = estimationObjectArray;
     this.estimateTopObj = {
       estimateId: estimationObject.estimateId,
@@ -372,11 +375,11 @@ export class EstimationListComponent
       PendingEstimationCompletion: [],
     }
 
-    console.log('estimationObject list', estimationObjectArray);
+    // console.log('estimationObject list', estimationObjectArray);
 
-    console.log('estimationObject', estimationObject);
+    // console.log('estimationObject', estimationObject);
 
-    console.log('estimationPartsArray before', this.estimationPartsArray)
+    // console.log('estimationPartsArray before', this.estimationPartsArray)
 
     this.existingTopEstObject = this.estimateTopObj;
 
@@ -412,6 +415,9 @@ export class EstimationListComponent
       console.log('else executed')
 
       this.generateFinalPayload(this.estimationPartsArray);
+
+      console.log('final payload getFinalPayLoad' , this.estimateTopObj)
+
       return this.estimateTopObj
     }
 
@@ -419,6 +425,14 @@ export class EstimationListComponent
   removeRow(index: number) {
     this.estimationPartsArray.splice(index, 1);
     this.estimationPartsArray = [...this.estimationPartsArray];
+
+    this.allPartsArray = this.estimationPartsArray.flatMap((obj: { part1: any; part2: any; part3: any; part4: any; part5: any; }) =>
+      [obj.part1, obj.part2, obj.part3, obj.part4, obj.part5].filter(p => p) // remove empty strings
+    );
+    if (this.estimationPartsArray.length === 0) {
+      this.allPartsArray.length = 0;
+      this.partCodeServ.setData(this.allPartsArray);
+    }
 
     console.log('after remove', this.estimationPartsArray)
   }

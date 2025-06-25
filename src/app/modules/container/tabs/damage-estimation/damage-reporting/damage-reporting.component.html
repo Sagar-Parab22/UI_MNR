@@ -1,5 +1,5 @@
 <div class="p-6 bg-white rounded-lg shadow-sm space-y-6">
-   
+
   <form [formGroup]="damageForm">
     <div class="space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -15,7 +15,7 @@
             Location Code is required
           </div>
         </div>
- 
+
         <!-- Repair Mode -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-400">Repair Mode <span class="text-red-500">*</span></label>
@@ -28,7 +28,7 @@
             Repair Mode is required
           </div>
         </div>
- 
+
         <!-- Component Code -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-400">Component Code <span class="text-red-500">*</span></label>
@@ -41,7 +41,7 @@
             Component Code is required
           </div>
         </div>
- 
+
         <!-- Damage Type -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-400">Damage Type <span class="text-red-500">*</span></label>
@@ -53,7 +53,7 @@
             Damage Type is required
           </div>
         </div>
- 
+
         <div class="flex gap-2">
           <div class="w-[30%]">
             <label class="block text-sm font-medium text-400">Material Qty <span class="text-red-500">*</span></label>
@@ -63,7 +63,7 @@
               <span *ngIf="damageForm.get('Qty')?.errors?.['min']">Quantity must be 0 or greater</span>
             </div>
           </div>
- 
+
           <div class="w-[25%]">
             <label class="block text-sm font-medium text-400">Max Qty</label>
             <input type="number" class="textbox-150 w-full" formControlName="Max" min="0" readonly />
@@ -73,7 +73,7 @@
             </div>
           </div>
         </div>
- 
+
         <!-- Repair Type -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-400">Repair Type <span class="text-red-500">*</span></label>
@@ -85,7 +85,7 @@
             Repair Type is required
           </div>
         </div>
- 
+
         <!-- UOM -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-400">UOM</label>
@@ -98,7 +98,7 @@
             UOM is required
           </div>
         </div>
- 
+
         <!-- Responsible -->
         <div class="space-y-2">
           <label class="block text-sm font-medium text-400">Responsible<span class="text-red-500">*</span></label>
@@ -106,11 +106,12 @@
             [placeholder]="'Select Responsible'" formControlName="Responsible"
             (selectionChange)="fillResponsibleDependent($event)" class="w-full">
           </app-searchable-dropdown>
-          <div *ngIf="damageForm.get('Responsible')?.invalid && damageForm.get('Responsible')?.touched" class="text-red-500 text-sm">
+          <div *ngIf="damageForm.get('Responsible')?.invalid && damageForm.get('Responsible')?.touched"
+            class="text-red-500 text-sm">
             Responsible is required
           </div>
         </div>
- 
+
         <div class="flex gap-2">
           <!-- Material Qty -->
           <div class="w-[25%]">
@@ -122,7 +123,7 @@
               <span *ngIf="damageForm.get('Length')?.errors?.['min']">Length must be 0 or greater</span>
             </div>
           </div>
- 
+
           <div class="w-[25%]">
             <label class="block text-sm font-medium text-400">Width</label>
             <input type="number" class="textbox-150 w-full" formControlName="Width" min="0" />
@@ -132,7 +133,7 @@
               <span *ngIf="damageForm.get('Width')?.errors?.['min']">Width must be 0 or greater</span>
             </div>
           </div>
- 
+
           <div class="w-[25%]">
             <label class="block text-sm font-medium text-400">Height</label>
             <input type="number" class="textbox-150 w-full" formControlName="Height" min="0" />
@@ -145,84 +146,90 @@
         </div>
       </div>
     </div>
-<br>
- 
-  <!-- Parts Section -->
-  <div class="space-y-4">
-    <div class="flex justify-between items-center">
-      <h3 *ngIf="parts.length > 0" class="text-lg font-medium text-gray-900">Parts</h3>
-      <button *ngIf="parts.length < 5" (click)="addPartComponent()"
-        class="btn-add">
-        Add Part
+    <br>
+
+    <!-- Parts Section -->
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 *ngIf="parts.length > 0" class="text-lg font-medium text-gray-900">Parts</h3>
+        <button *ngIf="parts.length < 5" (click)="addPartComponent()" class="btn-add">
+          Add Part
+        </button>
+      </div>
+
+      <!-- Dynamic Parts -->
+      <div *ngFor="let part of parts; let i = index" class="border border-gray-200 rounded-lg bg-gray-50 p-4 relative">
+        <app-add-part #partComp [partIndex]="i" [itemData]="itemDataObject"
+          (partData)="onPartDataReceived($event, i)"></app-add-part>
+        <button (click)="removePartComponent(i)" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
+          <nz-icon nzType="close" nzTheme="outline" />
+        </button>
+      </div>
+    </div>
+    <br>
+    <div class="flex justify-end">
+      <button [disabled]="damageForm.invalid" (click)="addGridData()" class="btn-add bg-[#09ADD2]">
+        Add To Grid
       </button>
     </div>
- 
-    <!-- Dynamic Parts -->
-    <div *ngFor="let part of parts; let i = index" class="border border-gray-200 rounded-lg bg-gray-50 p-4 relative">
-      <app-add-part #partComp [partIndex]="i" [itemData]="itemDataObject" (partData)="onPartDataReceived($event, i)"></app-add-part>
-      <button (click)="removePartComponent(i)" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600">
-        <nz-icon nzType="close" nzTheme="outline" />
+
+    <div *ngIf="damageReportingMessage" class="add">
+      <span>{{ damageReportingMessage }} <a class="underline cursor-pointer"></a></span>
+      <button (click)="damageReportingMessage = ''" class="ml-4 font-bold text-lg leading-none">
+        ✖
       </button>
     </div>
-  </div>
- <br>
-  <div class="flex justify-end">
-    <button  [disabled]="damageForm.invalid" (click)="addGridData()"
-      class="btn-add bg-[#09ADD2]"
-      >
-      Add To Grid
-    </button>
-  </div>
 
-  <div *ngIf="damageReportingMessage" class="add">
-    <span>{{ damageReportingMessage }} <a class="underline cursor-pointer"></a></span>
-    <button
-      (click)="damageReportingMessage = ''"
-      class="ml-4 font-bold text-lg leading-none"
-    >
-      ✖
-    </button>
-  </div>
-
-  <div *ngIf="pendingDelete" class="delete">
-    <span>Do you want to Delete Estimate?</span>
-    <div class="flex gap-2">
-      <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDoNotRepair()">Yes</button>
-      <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDoNotRepair()">No</button>
+    <div *ngIf="pendingDelete" class="delete">
+      <span>Do you want to Delete Estimate?</span>
+      <div class="flex gap-2">
+        <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDoNotRepair()">Yes</button>
+        <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDoNotRepair()">No</button>
+      </div>
     </div>
-  </div>
-  <!-- Estimation List -->
-  <app-estimation-list #estimationListRef></app-estimation-list>
+    <!-- Estimation List -->
+    <app-estimation-list #estimationListRef></app-estimation-list>
 
-  <div class="py-2 w-[400px]">
-    <label class="block text-sm font-medium text-400 mb-2">Estimate Done By <span class="text-red-500">*</span></label>
-    <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
-      [placeholder]="'Select Estimate Done By'" formControlName="EstimateDoneBy" (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
-    </app-searchable-dropdown>
-    <div *ngIf="damageForm.get('EstimateDoneBy')?.invalid && damageForm.get('EstimateDoneBy')?.touched" class="text-red-500 text-sm mt-1">
+    <div class="py-2 w-[400px]">
+      <label class="block text-sm font-medium text-400 mb-2">Estimate Done By <span
+          class="text-red-500">*</span></label>
+      <!-- <app-searchable-dropdown [items]="estimateDoneBy" [labelField]="'StaffCodename'" [valueField]="'Id'"
+        [placeholder]="'Select Estimate Done By'" formControlName="EstimateDoneBy"
+        (selectionChange)="fillEstimateDoneBy($event)" style="width: 150px;">
+      </app-searchable-dropdown> -->
+
+      <select class="form-control textbox-180 w-[250px]" formControlName="EstimateDoneBy" (change)="fillEstimateDoneBy($event)">
+        <option value="" >Select Estimate Done By</option>
+        <option *ngFor="let curr of estimateDoneBy" [value]="curr.Id">
+          {{ curr.StaffCodename }}
+        </option>
+      </select>
+      <!-- <div *ngIf="damageForm.get('EstimateDoneBy')?.invalid && damageForm.get('EstimateDoneBy')?.touched" class="text-red-500 text-sm mt-1">
       Estimate Done By is required
+    </div> -->
+      <div *ngIf="!estimageDoneByFlag" class="text-red-500 text-sm mt-1">
+        Estimate Done By is required
+      </div>
+      <div *ngIf="!currencyFlag" class="text-red-500 text-sm mt-1">
+        Currency is required
+      </div>
     </div>
-  </div>
- 
-  <!-- Action Buttons -->
-  <div class="flex justify-between pt-4 border-t border-gray-200">
-    <div class="space-x-3">
-      <button class="btn-cancel" (click)="onReset()">Reset</button>
-      <button class="btn-cancel" (click)="downloadEstimate()"  [disabled]="!isPrintEnabled"
-      print btn>Print</button>
-      <button class="btn-warning" (click)="showDeleteConfirmation()">Delete</button>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-between pt-4 border-t border-gray-200">
+      <div class="space-x-3">
+        <button class="btn-cancel" (click)="onReset()">Reset</button>
+        <button class="btn-cancel" (click)="downloadEstimate()" [disabled]="!isPrintEnabled" print btn>Print</button>
+        <button class="btn-warning" (click)="showDeleteConfirmation()">Delete</button>
+      </div>
+      <div class="space-x-3">
+        <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+        <button type="submit" (click)="submit('U')" class="btn-add  w-[75px]">Save
+        </button>
+        <button (click)="submit('C')" class="btn-add bg-[#09ADD2] w-[75px]">
+          Submit
+        </button>
+      </div>
     </div>
-    <div class="space-x-3">
-      <button class="btn-cancel" (click)="onCancel()">Cancel</button>
-      <button    type="submit"
-      (click)="submit('U')" class="btn-add  w-[75px]">Save
-      </button>
-      <button
-      (click)="submit('C')"
-      class="btn-add bg-[#09ADD2] w-[75px]" >
-      Submit
-    </button>
-    </div>
-  </div>
-    </form>
+  </form>
 </div>
