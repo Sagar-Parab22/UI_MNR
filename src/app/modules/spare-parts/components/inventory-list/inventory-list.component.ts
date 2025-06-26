@@ -145,7 +145,9 @@ export class InventoryListComponent implements OnInit {
 
   deleteRow(row: SparePart): void {
     if (!row.IsActive) {
-      alert("Cannot delete inactive inventory items.");
+      const message = "Cannot delete inactive inventory items.";
+      const type = "error";
+      this.sharedService2.setStatusMessage(message, type);
       return;
     }
     this.pendingDeleteRow = row;

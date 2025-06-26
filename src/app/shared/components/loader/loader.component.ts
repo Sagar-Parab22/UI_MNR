@@ -9,5 +9,6 @@ import { Component, Input } from "@angular/core";
   styleUrl: "./loader.component.css",
 })
 export class LoaderComponent {
-  @Input() loading: boolean = false;
+  @Input() loading: boolean = true;
+  @Input() loadingText?: string;
 }
