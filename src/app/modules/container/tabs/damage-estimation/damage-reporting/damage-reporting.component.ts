@@ -151,6 +151,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   existingLocationModeArray: any[] = []
   statusType: "success" | "error" = "success";
   statusMessage: string | null = null;
+  locationModeCodeExistFlag: boolean = false;
+  approveStatus:boolean = false;
+
 
 
   @Output() submitted = new EventEmitter<void>();
@@ -210,6 +213,22 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       this.partsData = data;
     });
 
+    this.IsEstimateApproved();
+
+  }
+
+  IsEstimateApproved(){
+    this.containerService.getEstimateApproveStatus(this.EstimationID ).subscribe((res: any) => {
+      if (res) {
+        if( res[0].Status=== 'A'){
+          this.approveStatus = true;
+
+          console.log('Estimate is approved in damage reporting', this.approveStatus);
+
+        }
+       // this.damageReportingType = res.Type;
+      }
+    })
   }
 
 
@@ -230,34 +249,57 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       return;
     }
 
-    const exists = this.locationModeArray.some(
+    this.locationModeCodeExistFlag = this.locationModeArray.some(
       pair =>
         pair.locationCode === newPair.locationCode &&
         pair.modeCode === newPair.modeCode
     );
 
-    if (!exists) {
-      this.locationModeArray.push(newPair);
+    // if (!exists) {
+    //   this.locationModeArray.push(newPair);
+    // } else {
+    //   this.statusMessage = "LocationCode And Mode Code already exists.";
+    //   this.statusType = "error";
+    //   this.getLocationCode();
+    //   this.getRepairType();
+
+    //   // setTimeout(() => {
+    //   //   this.statusMessage = "";
+    //   // }, 1000);
+    //   //console.log('Pair already exists, not adding.');
+    // }
+  }
+
+  pushToLocationModeArray(): boolean  {
+
+   let  returValue = true;
+
+    if (!this.locationModeCodeExistFlag) {
+      this.locationModeArray.push({
+        locationCode: this.damageForm.value.LocationCode,
+        modeCode: this.formSelectionData.repairModeCodes
+      });
     } else {
       this.statusMessage = "LocationCode And Mode Code already exists.";
       this.statusType = "error";
       this.getLocationCode();
       this.getRepairType();
-
-      // setTimeout(() => {
-      //   this.statusMessage = "";
-      // }, 1000);
-      //console.log('Pair already exists, not adding.');
+      returValue = false;
     }
+
+    return returValue;
   }
 
   addGridData() {
-    this.onAddPartToGrid()
-    this.parts = []; // temporary
 
-    this.addEstimateToGrid();
-    this.loadInitialData();
-    this.damageForm.reset();
+    if(this.pushToLocationModeArray()) {
+      this.onAddPartToGrid()
+      this.parts = []; // temporary
+      this.addEstimateToGrid();
+      this.loadInitialData();
+      this.damageForm.reset();
+    }
+   
   }
 
   submit(completeUpdt: string) {
@@ -276,7 +318,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
     // console.log('finalPayLoadObj.estimateDoneBy', finalPayLoadObj.estimateDoneBy);
     // console.log('this.formSelectionData.estimateDoneById', this.formSelectionData.estimateDoneById);
-    
+
 
     if (Number(finalPayLoadObj.estimateDoneBy) > 0) {
       this.estimageDoneByFlag = true;
@@ -538,10 +580,13 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
 
   private loadInitialData() {
+    //const selectedItem =0;
     this.getLocationCode();
     this.getDamageType();
     this.getRepairType();
     this.getResponsible();
+   // this.getRepairModeCode(selectedItem)
+   this.damageForm.get('RepairModeCodedesc')?.setValue(null);;
     this.getUOM();
     this.addPartComponent;
   }
@@ -917,12 +962,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   /// Estimate Done By /////
   fillEstimateDoneBy(event: Event) {
-    
+
     const selectedId = (event.target as HTMLSelectElement).value;
     this.estimageDoneByFlag = true;
     // 1. Update local tracking object
     this.formSelectionData.estimateDoneById = selectedId;
-   
+
 
     // ✅ 2. Update the reactive form control
     this.damageForm.get("EstimateDoneBy")?.setValue(selectedId);

@@ -1,7 +1,7 @@
 <div class="p-6 bg-white rounded-lg shadow-sm space-y-6">
 
-  <form [formGroup]="damageForm">
-    <div class="space-y-6">
+  <form [formGroup]="damageForm" >
+    <div class="space-y-6" [ngClass]="{ 'pointer-events-none opacity-60': approveStatus }">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Location Code -->
         <div class="space-y-2">
@@ -149,7 +149,7 @@
     <br>
 
     <!-- Parts Section -->
-    <div class="space-y-4">
+    <div class="space-y-4" [ngClass]="{ 'pointer-events-none opacity-60': approveStatus }">
       <div class="flex justify-between items-center">
         <h3 *ngIf="parts.length > 0" class="text-lg font-medium text-gray-900">Parts</h3>
         <button *ngIf="parts.length < 5" (click)="addPartComponent()" class="btn-add">
