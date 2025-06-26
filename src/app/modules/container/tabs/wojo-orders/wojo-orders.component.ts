@@ -95,6 +95,12 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.getForeManData();
   }
 
+  print() {
+    this.pendingConfirmation = true;
+    this.confirmationAction = "printAfterUpdate";
+    this.confirmationMessage = "Do you want to print the Work Order?";
+  }
+
   updateJobOrder(): void {
     this.sharedData.data$
       .pipe(
@@ -115,12 +121,13 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
               return this.workjoborderService.updatejoborder(data).pipe(
                 tap((res) => {
-                  this.logger?.info(
-                    "Successfully updating job order",
-                    res,
-                    this.constructor.name
-                  );
-                  this.submitted.emit();
+                  // this.logger?.info(
+                  //   "Successfully updating job order",
+                  //   res,
+                  //   this.constructor.name
+                  // );
+                  this.print();
+                  // this.submitted.emit();
                 }),
                 catchError((error) => {
                   this.logger?.error(

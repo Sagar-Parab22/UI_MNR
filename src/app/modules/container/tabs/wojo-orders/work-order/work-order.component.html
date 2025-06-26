@@ -5,13 +5,13 @@
 <div class="border-b border-border-grey pb-2 mb-4">
   <hr class="p-2" />
   <h2 class="text-700-title">
-    Work Order ID - <span> {{workOrder?.Number || ''}}</span>
+    Work Order ID - <span> {{this.workJobOrderService.workOrder?.Number || ''}}</span>
     <!-- <span class="px-3"> | </span>
     <span class="text-orange-600 px-3" *ngIf="true">Pending</span>
     <span class="text-green-600 px-3" *ngIf="true">RSC2/Harsh</span>
     <span class="text-green-600 px-3" *ngIf="true">Re-Assigned</span> -->
   </h2>
-  <p class="text-400">Updated on - {{workOrder?.ApprovedTime || ''}}</p>
+  <p class="text-400">Updated on - {{this.workJobOrderService.workOrder?.ApprovedTime || ''}}</p>
 </div>
 
 <!-- Work Order Info Grid -->
@@ -20,31 +20,31 @@
 >
   <div>
     <p class="text-400">Estimation ID</p>
-    <p class="text-700">{{workOrder?.EstimateID || ''}}</p>
+    <p class="text-700">{{ this.workJobOrderService.workOrder?.EstimateID || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimate Created Date</p>
-    <p class="text-700">{{workOrder?.EstimateCreatedDate || ''}}</p>
+    <p class="text-700">{{this.workJobOrderService.workOrder?.EstimateCreatedDate || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Completed On</p>
-    <p class="text-700">{{workOrder?.EstimateCompletedOn || ''}}</p>
+    <p class="text-700">{{ this.workJobOrderService.workOrder?.EstimateCompletedOn || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Status</p>
-    <p class="text-700">{{workOrder?.EstimateStatus || ''}}</p>
+    <p class="text-700">{{ this.workJobOrderService.workOrder?.EstimateStatus || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Sent On</p>
-    <p class="text-700">{{workOrder?.ApprovedTime || ''}}</p>
+    <p class="text-700">{{ this.workJobOrderService.workOrder?.ApprovedTime || ''}}</p>
   </div>
   <div>
     <p class="text-400">Estimation Sent By</p>
-    <p class="text-700">{{workOrder?.EstimateSendBy || ''}}</p>
+    <p class="text-700">{{ this.workJobOrderService.workOrder?.EstimateSendBy || ''}}</p>
   </div>
   <div>
     <p class="text-400">Approval Updated On</p>
-    <p class="text-700">{{WorkOrderForm.get("ApprovedTime")?.value}}</p>
+    <p class="text-700">{{ this.workJobOrderService.workOrder?.ApprovedTime || ''}}</p>
   </div>
   <div>
     <p class="text-400">Approval Updated By</p>

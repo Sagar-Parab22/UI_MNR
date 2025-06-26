@@ -19,6 +19,7 @@ import { SharedDataService2 } from "../../../../shared/service/shared-data2.serv
 import { DamageReportingService } from "../damage-estimation/damage-reporting/service/damage-reporting.service";
 import { UserUtil } from "../../../../shared/utils/userDetails.utils";
 import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
+import { ContainerService } from "../../services/container.service";
 
 @Component({
   selector: "app-approve-estimation",
@@ -66,7 +67,8 @@ export class ApproveEstimationComponent
   constructor(
     public inject: Injector,
     private approvalService: ApprovalService,
-    private damageReportingService: DamageReportingService
+    private damageReportingService: DamageReportingService,
+    public containerService: ContainerService
   ) {
     super(inject);
 
@@ -120,6 +122,8 @@ export class ApproveEstimationComponent
           this.logger?.error("error", error, this.constructor.name, "ngOnInit");
         },
       });
+
+      this.IsEstimateApproved();
   }
 
   toggleOldEstimations() {
@@ -306,5 +310,9 @@ export class ApproveEstimationComponent
     const estimateId = Number(this.EstimationID);
     const siteId = 4;
     this.damageReportingService.printEstimate(estimateId, siteId);
+  }
+
+  IsEstimateApproved(){
+    this.containerService.IsEstimateApproved(this.EstimationID);
   }
 }
