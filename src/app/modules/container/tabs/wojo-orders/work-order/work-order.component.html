@@ -137,7 +137,7 @@
     </div>
   </div>
 <div class="flex justify-end gap-2">
-  <button class="btn-warning" (click)="showDeleteConfirmation()">Delete Work Order</button>
-  <button class="btn-add text-white" (click)="updateWorkOrderData()">Update Work Order</button>
+  <button class="btn-warning" *ngIf="!this.containerService.WoJobStatus" (click)="showDeleteConfirmation()">Delete Work Order</button>
+  <button class="btn-add text-white" *ngIf="!this.containerService.WoJobStatus" (click)="updateWorkOrderData()">Update Work Order</button>
 </div>
 </form>

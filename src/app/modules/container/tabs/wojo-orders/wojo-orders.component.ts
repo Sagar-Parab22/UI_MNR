@@ -26,6 +26,7 @@ import { Route } from "@angular/router";
 import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
 import { DamageReportingService } from "../damage-estimation/damage-reporting/service/damage-reporting.service";
+import { ContainerService } from "../../services/container.service";
 
 @Component({
   selector: "app-wojo-orders",
@@ -80,7 +81,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     private workjoborderService: WorkJobOrderService,
     private route: ActivatedRoute,
     private router: Router,
-    private damageReportingService: DamageReportingService
+    private damageReportingService: DamageReportingService,
+    public containerService: ContainerService
   ) {
     super(inject);
   }
@@ -93,6 +95,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       });
 
     this.getForeManData();
+    this.IsEstimateApproved();
   }
 
   print() {
@@ -285,6 +288,10 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
         );
       },
     });
+  }
+
+  IsEstimateApproved(){
+    this.containerService.IsEstimateApproved(this.estimateId);
   }
 
   showDeleteConfirmation(action: "deleteJobOrder" | "deleteWorkOrder") {

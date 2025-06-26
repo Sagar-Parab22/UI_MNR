@@ -29,6 +29,7 @@ export class ContainerService {
   containerData$ = this.containerDataSubject.asObservable();
   private destroy$ = new Subject<void>();
   approveStatus:boolean = false;
+  WoJobStatus:boolean = false;
 
   constructor(
     private baseApiService: BaseApiService,
@@ -277,7 +278,9 @@ export class ContainerService {
       if (res) {
         if( res[0].Status=== 'A'){
           this.approveStatus = true;
-
+        }
+        if(res[0].JobOrderStatus === 'P'){
+          this.WoJobStatus = true;
         }
        // this.damageReportingType = res.Type;
       }
