@@ -52,6 +52,7 @@ import { SharedDataService2 } from "../../../../../shared/service/shared-data2.s
 import { ContainerDataService } from "../../../services/container-data.service";
 import { CheckPartCodeService } from "../../../services/checkPartCode.service";
 import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { LoaderComponent } from "../../../../../shared/components/loader/loader.component";
 
 @Component({
   selector: "app-damage-reporting",
@@ -64,7 +65,8 @@ import { StatusMessageComponent } from "../../../../../shared/components/status-
     ReactiveFormsModule,
     SearchableDropdownComponent,
     NzIconModule,
-    StatusMessageComponent
+    StatusMessageComponent,
+    LoaderComponent
   ],
   templateUrl: "./damage-reporting.component.html",
   styleUrl: "./damage-reporting.component.css",
@@ -151,6 +153,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   existingLocationModeArray: any[] = []
   statusType: "success" | "error" = "success";
   statusMessage: string | null = null;
+  locationModeCodeExistFlag: boolean = false;
+  loading: boolean = false;
+
 
 
   @Output() submitted = new EventEmitter<void>();
@@ -165,7 +170,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     private partCodeService: PartCodeService,
     private fb: FormBuilder,
     private indexDbService: IndexDbServiceService,
-    private containerService: ContainerService,
+    public containerService: ContainerService,
     private router: Router,
     private route: ActivatedRoute,
     public sharedDataService: SharedDataService,
@@ -210,6 +215,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       this.partsData = data;
     });
 
+    this.IsEstimateApproved();
+
+  }
+
+  IsEstimateApproved(){
+    this.containerService.IsEstimateApproved(this.EstimationID );
   }
 
 
@@ -230,34 +241,57 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       return;
     }
 
-    const exists = this.locationModeArray.some(
+    this.locationModeCodeExistFlag = this.locationModeArray.some(
       pair =>
         pair.locationCode === newPair.locationCode &&
         pair.modeCode === newPair.modeCode
     );
 
-    if (!exists) {
-      this.locationModeArray.push(newPair);
+    // if (!exists) {
+    //   this.locationModeArray.push(newPair);
+    // } else {
+    //   this.statusMessage = "LocationCode And Mode Code already exists.";
+    //   this.statusType = "error";
+    //   this.getLocationCode();
+    //   this.getRepairType();
+
+    //   // setTimeout(() => {
+    //   //   this.statusMessage = "";
+    //   // }, 1000);
+    //   //console.log('Pair already exists, not adding.');
+    // }
+  }
+
+  pushToLocationModeArray(): boolean  {
+
+   let  returValue = true;
+
+    if (!this.locationModeCodeExistFlag) {
+      this.locationModeArray.push({
+        locationCode: this.damageForm.value.LocationCode,
+        modeCode: this.formSelectionData.repairModeCodes
+      });
     } else {
       this.statusMessage = "LocationCode And Mode Code already exists.";
       this.statusType = "error";
       this.getLocationCode();
       this.getRepairType();
-
-      // setTimeout(() => {
-      //   this.statusMessage = "";
-      // }, 1000);
-      //console.log('Pair already exists, not adding.');
+      returValue = false;
     }
+
+    return returValue;
   }
 
   addGridData() {
-    this.onAddPartToGrid()
-    this.parts = []; // temporary
 
-    this.addEstimateToGrid();
-    this.loadInitialData();
-    this.damageForm.reset();
+    if(this.pushToLocationModeArray()) {
+      this.onAddPartToGrid()
+      this.parts = []; // temporary
+      this.addEstimateToGrid();
+      this.loadInitialData();
+      this.damageForm.reset();
+    }
+   
   }
 
   submit(completeUpdt: string) {
@@ -276,7 +310,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
     // console.log('finalPayLoadObj.estimateDoneBy', finalPayLoadObj.estimateDoneBy);
     // console.log('this.formSelectionData.estimateDoneById', this.formSelectionData.estimateDoneById);
-    
+
 
     if (Number(finalPayLoadObj.estimateDoneBy) > 0) {
       this.estimageDoneByFlag = true;
@@ -538,10 +572,13 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
 
   private loadInitialData() {
+    //const selectedItem =0;
     this.getLocationCode();
     this.getDamageType();
     this.getRepairType();
     this.getResponsible();
+   // this.getRepairModeCode(selectedItem)
+   this.damageForm.get('RepairModeCodedesc')?.setValue(null);;
     this.getUOM();
     this.addPartComponent;
   }
@@ -917,12 +954,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   /// Estimate Done By /////
   fillEstimateDoneBy(event: Event) {
-    
+
     const selectedId = (event.target as HTMLSelectElement).value;
     this.estimageDoneByFlag = true;
     // 1. Update local tracking object
     this.formSelectionData.estimateDoneById = selectedId;
-   
+
 
     // ✅ 2. Update the reactive form control
     this.damageForm.get("EstimateDoneBy")?.setValue(selectedId);
@@ -1284,6 +1321,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   downloadEstimate() {
+    this.loading = true;
     this.route.queryParams.subscribe((params) => {
       this.EstimationID = params["id"];
     });
@@ -1291,6 +1329,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     const siteId = 4;
 
     this.damageReportingService.printEstimate(estimateId, siteId);
+    this.loading = false;
   }
 
   showDeleteConfirmation(): void {

@@ -31,6 +31,7 @@ import { DamageReportingService } from "../../damage-estimation/damage-reporting
 import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 import { WojoOrdersComponent } from "../wojo-orders.component";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
+import { ContainerService } from "../../../services/container.service";
 
 @Component({
   selector: "app-work-order",
@@ -83,7 +84,8 @@ export class WorkOrderComponent
     private route: ActivatedRoute,
     public workJobOrderService: WorkJobOrderService,
     private damageReportingService: DamageReportingService,
-    public act: WojoOrdersComponent
+    public act: WojoOrdersComponent,
+    public containerService: ContainerService
   ) {
     super(inject);
   }
@@ -117,6 +119,8 @@ export class WorkOrderComponent
       .subscribe(() => {
         this.getWorkOrderData();
       });
+
+    this.IsEstimateApproved();
   }
 
   initializeForm(): void {
@@ -161,27 +165,7 @@ export class WorkOrderComponent
   }
 
   private getWorkOrderData() {
-    debugger;
     this.workJobOrderService.getWorkOrderData();
-    if (this.workJobOrderService.workOrder) {
-      this.workOrder = this.workJobOrderService.workOrder;
-      this.WorkOrderForm.patchValue({
-        ApprovedTime: this.workOrder?.ApprovedTime || "",
-        EstimateSendBy: this.workOrder?.EstimateSendBy || "",
-        EstimateStatus: this.workOrder?.EstimateStatus || "",
-        EstimateCompletedOn: this.workOrder?.EstimateCompletedOn || "",
-        EstimateCreatedDate: this.workOrder?.EstimateCreatedDate || "",
-        EstimateID: this.workOrder?.EstimateID || null,
-        Number: this.workOrder?.Number || "",
-        LongName: this.workOrder?.LongName || "",
-        Code: this.workOrder?.Code || "",
-        DIMValue: this.workOrder?.DIMValue || "",
-        OperatorSizeType: this.workOrder?.OperatorSizeType || "",
-        EIRNo: this.workOrder?.EIRNo || "",
-        InFlowDt: this.workOrder?.InFlowDt || "",
-        CSCPlateNo: this.workOrder?.CSCPlateNo || "",
-      });
-    }
   }
 
   showDeleteConfirmation() {
@@ -307,6 +291,10 @@ export class WorkOrderComponent
 
   toggleEdit(item: any) {
     item.IsEditable = !item.IsEditable;
+  }
+
+  IsEstimateApproved(){
+    this.containerService.IsEstimateApproved(this.estimateId);
   }
 
   ngOnDestroy(): void {

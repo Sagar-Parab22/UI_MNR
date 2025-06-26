@@ -26,6 +26,7 @@ import { Route } from "@angular/router";
 import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
 import { DamageReportingService } from "../damage-estimation/damage-reporting/service/damage-reporting.service";
+import { ContainerService } from "../../services/container.service";
 
 @Component({
   selector: "app-wojo-orders",
@@ -80,7 +81,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     private workjoborderService: WorkJobOrderService,
     private route: ActivatedRoute,
     private router: Router,
-    private damageReportingService: DamageReportingService
+    private damageReportingService: DamageReportingService,
+    public containerService: ContainerService
   ) {
     super(inject);
   }
@@ -93,6 +95,13 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       });
 
     this.getForeManData();
+    this.IsEstimateApproved();
+  }
+
+  print() {
+    this.pendingConfirmation = true;
+    this.confirmationAction = "printAfterUpdate";
+    this.confirmationMessage = "Do you want to print the Work Order?";
   }
 
   updateJobOrder(): void {
@@ -115,12 +124,13 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
               return this.workjoborderService.updatejoborder(data).pipe(
                 tap((res) => {
-                  this.logger?.info(
-                    "Successfully updating job order",
-                    res,
-                    this.constructor.name
-                  );
-                  this.submitted.emit();
+                  // this.logger?.info(
+                  //   "Successfully updating job order",
+                  //   res,
+                  //   this.constructor.name
+                  // );
+                  this.print();
+                  // this.submitted.emit();
                 }),
                 catchError((error) => {
                   this.logger?.error(
@@ -278,6 +288,10 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
         );
       },
     });
+  }
+
+  IsEstimateApproved(){
+    this.containerService.IsEstimateApproved(this.estimateId);
   }
 
   showDeleteConfirmation(action: "deleteJobOrder" | "deleteWorkOrder") {

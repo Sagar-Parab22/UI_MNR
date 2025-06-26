@@ -106,13 +106,13 @@
     <button class="btn-cancel">Print</button>
 
     <div class="flex gap-2 ml-auto">
-      <button class="btn-warning" (click)="showDeleteConfirmation()">Delete</button>
-      <button class="btn-warning" (click)="doNotRepair()">
+      <button class="btn-warning" *ngIf="!this.containerService.approveStatus" (click)="showDeleteConfirmation()">Delete</button>
+      <button class="btn-warning" *ngIf="!this.containerService.approveStatus" (click)="doNotRepair()">
         Do Not Repair
       </button>
-      <button class="btn-cancel" (click)="emailApprove()">Email Approve</button>
-      <button class="btn-cancel" (click)="reEstimate()">Re-Estimate</button>
-      <button class="btn-add" (click)="approve()">Approve</button>
+      <button class="btn-cancel" *ngIf="!this.containerService.approveStatus" (click)="emailApprove()">Email Approve</button>
+      <button class="btn-cancel" *ngIf="!this.containerService.approveStatus" (click)="reEstimate()">Re-Estimate</button>
+      <button class="btn-add" *ngIf="!this.containerService.approveStatus" (click)="approve()">Approve</button>
     </div>
   </div>
 </form>

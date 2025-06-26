@@ -20,7 +20,7 @@ export class WorkJobOrderService {
   EstimationID: number = 0;
   siteID: number = 4;
 
-  workOrder: Estimate;
+  workOrder: Estimate | null = null;
   foremanData: any[] = [];
   repairItem: JobOrderDetail[] = [];
 
