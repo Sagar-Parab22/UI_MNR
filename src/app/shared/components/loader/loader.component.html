@@ -1,1 +1,4 @@
-<div class="loader-div" *ngIf="loading"><div class="custom-loader"></div></div>
+<div class="loader-div" *ngIf="loading">
+  <div class="custom-loader"></div>
+  <div class="loading-text" *ngIf="loadingText">{{ loadingText }}</div>
+</div>

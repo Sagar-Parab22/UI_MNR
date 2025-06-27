@@ -28,6 +28,8 @@ export class ContainerService {
   private containerDataSubject = new BehaviorSubject<any>(null);
   containerData$ = this.containerDataSubject.asObservable();
   private destroy$ = new Subject<void>();
+  approveStatus:boolean = false;
+  WoJobStatus:boolean = false;
 
   constructor(
     private baseApiService: BaseApiService,
@@ -269,5 +271,19 @@ export class ContainerService {
     return this.http.get(API_URLS.EST_CREATE.IMAGE_OF_DAMAGE_CONTAINER, {
       headers,
     });
+  }
+
+  IsEstimateApproved(estimateID:number){
+    this.getEstimateApproveStatus(estimateID).subscribe((res: any) => {
+      if (res) {
+        if( res[0].Status=== 'A'){
+          this.approveStatus = true;
+        }
+        if(res[0].JobOrderStatus === 'P'){
+          this.WoJobStatus = true;
+        }
+       // this.damageReportingType = res.Type;
+      }
+    })
   }
 }

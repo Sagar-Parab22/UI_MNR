@@ -52,6 +52,7 @@ import { SharedDataService2 } from "../../../../../shared/service/shared-data2.s
 import { ContainerDataService } from "../../../services/container-data.service";
 import { CheckPartCodeService } from "../../../services/checkPartCode.service";
 import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { LoaderComponent } from "../../../../../shared/components/loader/loader.component";
 
 @Component({
   selector: "app-damage-reporting",
@@ -64,7 +65,8 @@ import { StatusMessageComponent } from "../../../../../shared/components/status-
     ReactiveFormsModule,
     SearchableDropdownComponent,
     NzIconModule,
-    StatusMessageComponent
+    StatusMessageComponent,
+    LoaderComponent
   ],
   templateUrl: "./damage-reporting.component.html",
   styleUrl: "./damage-reporting.component.css",
@@ -152,7 +154,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   statusType: "success" | "error" = "success";
   statusMessage: string | null = null;
   locationModeCodeExistFlag: boolean = false;
-  approveStatus:boolean = false;
+  loading: boolean = false;
 
 
 
@@ -168,7 +170,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     private partCodeService: PartCodeService,
     private fb: FormBuilder,
     private indexDbService: IndexDbServiceService,
-    private containerService: ContainerService,
+    public containerService: ContainerService,
     private router: Router,
     private route: ActivatedRoute,
     public sharedDataService: SharedDataService,
@@ -218,17 +220,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   IsEstimateApproved(){
-    this.containerService.getEstimateApproveStatus(this.EstimationID ).subscribe((res: any) => {
-      if (res) {
-        if( res[0].Status=== 'A'){
-          this.approveStatus = true;
-
-          console.log('Estimate is approved in damage reporting', this.approveStatus);
-
-        }
-       // this.damageReportingType = res.Type;
-      }
-    })
+    this.containerService.IsEstimateApproved(this.EstimationID );
   }
 
 
@@ -1329,6 +1321,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   downloadEstimate() {
+    this.loading = true;
     this.route.queryParams.subscribe((params) => {
       this.EstimationID = params["id"];
     });
@@ -1336,6 +1329,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     const siteId = 4;
 
     this.damageReportingService.printEstimate(estimateId, siteId);
+    this.loading = false;
   }
 
   showDeleteConfirmation(): void {

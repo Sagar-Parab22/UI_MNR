@@ -116,7 +116,7 @@ export class EstimationListComponent
     public inject: Injector,
     private sharedService: SharedService,
     private fb: FormBuilder,
-    private containerService: ContainerService,
+    public containerService: ContainerService,
     public sharedService2: SharedDataService2,
     private partCodeServ: CheckPartCodeService
   ) {
@@ -172,15 +172,7 @@ export class EstimationListComponent
   }
 
   IsEstimateApproved(){
-    this.containerService.getEstimateApproveStatus(this.estimateTopObj.estimateId).subscribe((res: any) => {
-      if (res) {
-        if( res[0].Status=== 'A'){
-          this.approveStatus = true;
-
-        }
-       // this.damageReportingType = res.Type;
-      }
-    })
+    this.containerService.IsEstimateApproved(this.estimateTopObj.estimateId);
   }
 
   onValueChange(index: number): void {
