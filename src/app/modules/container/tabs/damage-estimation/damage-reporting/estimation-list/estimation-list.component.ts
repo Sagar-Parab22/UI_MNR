@@ -346,7 +346,7 @@ export class EstimationListComponent
         Width: estimation.Width,
         Length: estimation.Length,
         Qty: estimation.Qty,
-        Max: estimation.Max,
+        Max: estimation.MaxQty,
         part1: estimation.PartNo,
         part2: estimation.PartNo2,
         part3: estimation.PartNo3,
