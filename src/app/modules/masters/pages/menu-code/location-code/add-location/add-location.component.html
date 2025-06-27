@@ -70,10 +70,10 @@
           class="text-red-500 text-sm mt-1"
         >
           <span *ngIf="locationForm.get('Name')?.errors?.['required']"
-            >Code is required</span
+            >Name is required</span
           >
           <span *ngIf="locationForm.get('Name')?.errors?.['duplicate']"
-            >This code already exists</span
+            >This Name already exists</span
           >
         </div>
       </div>
@@ -108,7 +108,7 @@
         </select> -->
         <app-multi-select-dropdown
           formControlName="componentIds"
-          [placeholder]="'Select Repair Types'"
+          [placeholder]="'Select Component Code'"
           optionKey="ID"
           optionValue="Code"
           [options]="masterService.componentIdsList"
