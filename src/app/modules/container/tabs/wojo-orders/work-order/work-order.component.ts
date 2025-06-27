@@ -161,7 +161,7 @@ export class WorkOrderComponent
   }
 
   private getWorkOrderData() {
-    debugger;
+    //debugger;
     this.workJobOrderService.getWorkOrderData();
     if (this.workJobOrderService.workOrder) {
       this.workOrder = this.workJobOrderService.workOrder;

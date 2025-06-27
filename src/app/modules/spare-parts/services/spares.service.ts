@@ -130,7 +130,7 @@ export class SparesService {
   }
 
   uploadSparePart(id: string | number) {
-    debugger;
+   // debugger;
     const headers = new HttpHeaders({
       ID: id.toString(),
       IsApproval: "true",

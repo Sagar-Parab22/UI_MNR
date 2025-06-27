@@ -199,7 +199,7 @@ export class InventoryDebitComponent implements OnInit {
         const message =
           response.description || "Inventory Debited Successfully.";
         const type = response.type === "ERROR" ? "error" : "success";
-        debugger;
+        //debugger;
         if (type === "success") {
           updatedRow.ClosingQuantity -= debitBody.Quantity;
           updatedRow.AvailableQuantity -= debitBody.Quantity;

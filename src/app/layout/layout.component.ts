@@ -88,7 +88,7 @@ export class LayoutComponent implements OnInit {
   userDetails: any;
 
   constructor() {
-    debugger;
+  
     this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {

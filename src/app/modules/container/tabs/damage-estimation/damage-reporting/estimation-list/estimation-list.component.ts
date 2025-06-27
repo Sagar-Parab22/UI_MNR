@@ -109,6 +109,8 @@ export class EstimationListComponent
   estimationObjectArray: any[] = [];
   firstEntryFlag: boolean = false;
   approveStatus:boolean = false;
+  containerIDByQueryParam:number = 0;
+  populateEstimationPartListFlag: boolean = false;
 
   constructor(
     public inject: Injector,
@@ -124,6 +126,11 @@ export class EstimationListComponent
  
 
   ngOnInit() {
+
+    this.route.queryParams.subscribe((params) => {
+      this.containerIDByQueryParam = params["id"];
+    });
+
     this.estimateForm = this.fb.group({
       ACEPNo: [""],
       CSCPlateNo: [""],
@@ -158,6 +165,8 @@ export class EstimationListComponent
         this.getByContainer();
       }
     });
+
+   //this.getByContainer();
 
     this.estimationGridList();
   }
@@ -322,6 +331,9 @@ export class EstimationListComponent
 
   populateEstimationPartList(estimationData: any) {
 
+   if(this.populateEstimationPartListFlag === true){
+    return;}
+
     console.log('populate estimationData', estimationData);
 
     estimationData.forEach((estimation: any) => {
@@ -370,6 +382,8 @@ export class EstimationListComponent
       }
 
       this.estimationPartsArray.push(estimationRow)
+
+      this.populateEstimationPartListFlag = true;
 
       //this.estimationPartsArray = [{ ...estimationRow }]
     })
@@ -490,11 +504,12 @@ export class EstimationListComponent
   }
 
   getByContainer(): void {
-    this.route.queryParams.subscribe((params) => {
-      const containerId = params["id"];
-      if (Number(containerId) > 0) {
+    
+    // this.route.queryParams.subscribe((params) => {
+    //   const containerId = params["id"];
+      if (Number(this.containerIDByQueryParam) > 0) {
         this.containerService
-          .getByContainer(containerId, this.receivedData?.IsStandAlone?.toString())
+          .getByContainer(this.containerIDByQueryParam, this.receivedData?.IsStandAlone?.toString())
           .subscribe({
             next: (data: any) => {
               this.containerData = data[0];
@@ -537,7 +552,7 @@ export class EstimationListComponent
             },
           });
       }
-    });
+    //});
   }
 
   private setupValueChangeSubscriptions(formGroup: FormGroup): void {

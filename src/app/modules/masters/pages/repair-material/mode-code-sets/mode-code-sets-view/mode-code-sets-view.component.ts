@@ -94,7 +94,7 @@ export class ModeCodeSetsViewComponent {
   }
 
   saveModeCodeSet() {
-    debugger;
+    //debugger;
     const repairset: RepairSet = {
       ID: this.modeCodeSetData?.ID,
       Code: this.modeCodeSetData?.Code,
