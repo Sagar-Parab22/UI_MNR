@@ -38,6 +38,7 @@ module.exports = {
       fontFamily: {
         arial: ["Arial"],
         sansserif: ["sans-serif"],
+        nunito: ["Nunito"],
       },
       fontSize: {
         "xxs-custom": ["10px", "1"],

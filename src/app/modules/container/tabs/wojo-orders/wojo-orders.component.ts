@@ -290,7 +290,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     });
   }
 
-  IsEstimateApproved(){
+  IsEstimateApproved() {
     this.containerService.IsEstimateApproved(this.estimateId);
   }
 
@@ -348,7 +348,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.damageReportingService.printWorkOrder(estimateId, siteId);
   }
 
-  completeStep(){
+  completeStep() {
     this.submitted.emit();
   }
 }

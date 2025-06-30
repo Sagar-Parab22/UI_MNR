@@ -9,10 +9,10 @@
         @apply px-4 py-1 pb-[15px] border-t-8 border-transparent transition-all;
       }
       .sidebar-tab {
-        @apply w-full text-left px-4 py-2 transition-colors duration-200 border rounded-[5px];
+        @apply w-full text-left px-4 py-2 transition-colors duration-200 border rounded-l-[5px];
       }
       .sidebar-tab-active{
-        @apply bg-white text-black  border-b border-[#009CB1];
+        @apply bg-white text-black border-b border-[#009CB1];
       }
       .sidebar-tab-inactive{
         @apply bg-[#009CB1] text-white border-b border-white hover:bg-[#007c90];
@@ -29,6 +29,47 @@
     overflow: hidden;
   }
   
+
+ /* In your global CSS file */
+.active-tab {
+  @apply bg-white text-black border-t border-[#048AA8];
+  margin-top: 3px; 
+  padding-top: 3px; 
+}
+
+/* layout.component.css */
+.active-menu {
+    background-color: white !important;
+    color: black !important;
+  }
+
+.sidebar {
+    transition: transform 0.3s ease-in-out;
+}
+.sidebar.closed {
+    transform: translateX(-100%);
+}
+
+/* .profile-dropdown,
+.site-dropdown {
+  position: absolute;
+  z-index: 10; 
+} */
+
+#navigation {
+  z-index: 5; /* Ensure navigation is above other content */
+}
+
+.masthead-container {
+  position: relative;
+  z-index: 40; /* Higher than nav bar (30) but lower than dropdowns (50) */
+}
+
+/* Add styles for the main content area */
+main {
+  position: relative;
+  z-index: 1;
+}
 
 
   

@@ -1,103 +1,116 @@
 <div class="flex flex-col min-h-screen rounded-md">
   <!-- Header -->
-  <header class="bg-white px-4 flex relative h-12 md:h-8 shadow-md">
+  <header
+    id="masthead"
+    class="bg-white px-4 flex justify-between items-center h-30 md:h-10 shadow-md fixed top-0 left-0 right-0 z-10 transition-all duration-300"
+    [ngClass]="{ '-translate-y-full opacity-0': isHidden }"
+  >
     <img
-      src="./assets/images/logo.png"
+      src="./assets/images/logo2.png"
       alt="LogStar Appointment System"
-      class="h-10 md:h-8"
+      class="w-28 h-10 mb-1 md:h-12 -mt-1"
     />
 
     <div
-      class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 bg-[#2262CC] text-white px-4 py-2 w-[30%] min-w-[150px] max-w-[280px] rounded-b-md shadow-md h-6 items-center justify-between z-[60]"
+      class="absolute mb-4 left-1/2 transform -translate-x-1/2 bg-[#2262CC] text-white inline-flex items-center justify-between px-4 py-2 min-w-fit max-w-full rounded-b-md shadow-md h-8"
     >
-      <div class="flex items-center space-x-2">
-        <span class="text-sm"
-          >Welcome,
-          <span class="font-medium">{{ userDetails.DisplayName }}</span></span
+      <span class="text-sm whitespace-nowrap"
+        >Welcome,
+        <span class="font-medium">{{ userDetails.DisplayName }}</span></span
+      >
+
+      <!-- Profile Dropdown -->
+      <div class="relative">
+        <!-- <svg
+          (click)="toggleDropdown('profile', $event)"
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-4 h-4 cursor-pointer"
+          viewBox="0 0 20 20"
+          fill="currentColor"
         >
+          <path
+            fill-rule="evenodd"
+            d="M5.23 7.21a.75.75 0 011.06-.02L10 10.585l3.71-3.396a.75.75 0 011.06 1.06l-4.24 3.884a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01.02-1.06z"
+            clip-rule="evenodd"
+          />
+        </svg> -->
+        <!-- Profile Dropdown Popup -->
+        <!-- <div
+            *ngIf="profileDropdownVisible"
+            class="absolute right-0 bg-white shadow-lg p-6 rounded-lg w-40 h-16 text-center profile-dropdown"
+            (click)="closeProfileDropdown()"
+          >
+            <a href="#" class="block px-4 text-gray-700 hover:bg-gray-100"
+              >My Profile</a
+            >
+          </div> -->
+      </div>
 
-        <!-- Profile Dropdown -->
-
-        <!-- <div class="relative">
-          <svg (click)="toggleDropdown('profile', $event)" xmlns="http://www.w3.org/2000/svg"
-            class="w-4 h-4 cursor-pointer" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd"
-              d="M5.23 7.21a.75.75 0 011.06-.02L10 10.585l3.71-3.396a.75.75 0 011.06 1.06l-4.24 3.884a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01.02-1.06z"
-              clip-rule="evenodd" />
+      <div class="border-l border-white h-3 mx-3"></div>
+      <!-- Centered Dropdown Modal -->
+      <div class="relative inline-block">
+        <div class="cursor-pointer">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+            stroke="currentColor"
+            class="size-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+            />
           </svg>
+        </div>
 
-          <div *ngIf="profileDropdownVisible"
-            class="absolute right-0 mt-2 w-48 bg-white shadow-md rounded-md  z-[1000]"
-            (click)="$event.stopPropagation()">
-            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">My Profile</a>
-            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</a>
-            <div class="border-t border-gray-200 my-1"></div>
-            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
-          </div>
-        </div> -->
-
-        <!-- <div class="border-l border-white h-5 mx-3"></div> -->
-
-        <!-- Settings Dropdown -->
-        <!-- <div class="relative">
-
-          <svg (click)="toggleDropdown('site', $event)" xmlns="http://www.w3.org/2000/svg" fill="none"
-            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6 cursor-pointer">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-          </svg>
-
-          <div *ngIf="siteDropdownVisible"
-            class="absolute fixed right-0 mt-2 w-50 bg-white shadow-md rounded-md py-2 z-50 dropdown-content">
-            <label class="block px-4 py-2 text-gray-700">Site:</label>
-            <select class="block ml-2 mr-2 w-50 px-4 py-2 border rounded-md text-black" [(ngModel)]="selectedSite"
-              name="site">
-              <option value="" selected disabled>Select Site</option>
-              <option *ngFor="let site of siteList" [value]=" site.DPsiteID">
-                {{site.DPname}}
-              </option>
-            </select>
-          </div>
+        <!-- <div
+          *ngIf="isDropdownOpen"
+          class="absolute right-0 bg-white shadow-lg p-6 rounded-lg w-80 text-center site-dropdown"
+        >
+          <span class="block text-lg font-semibold mb-4 text-black"
+            >Select Site</span
+          >
+          <select
+            class="w-full border p-2 rounded text-black"
+            [(ngModel)]="selectedSite"
+            (change)="onSiteChange($event); closeDropdownSite()"
+          >
+            <option value="" disabled>Select Site</option>
+            <option *ngFor="let site of siteList" [value]="site.DPsiteID">
+              {{ site.DPname }}
+            </option>
+          </select>
         </div> -->
       </div>
     </div>
 
-    <!-- Mobile Menu Toggle -->
-    <div class="relative w-full">
-      <button
-        (click)="toggleDropdown('mobile', $event)"
-        class="md:hidden text-gray-700 focus:outline-none absolute right-4 mb-auto"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"
-          />
-        </svg>
-      </button>
-    </div>
-
     <!-- Logout Button -->
-    <a (click)="logout()" class="cursor-pointer">
-      <img
-        src="./assets/images/logout.png"
-        alt="Logout"
-        class="h-6 cursor-pointer hidden md:block"
-      />
-    </a>
+    <div class="relative group inline-block">
+      <a (click)="logout()" class="cursor-pointer">
+        <img
+          src="./assets/images/logout.png"
+          alt="Logout"
+          class="h-6 cursor-pointer hidden md:block"
+        />
+      </a>
+      <span
+        class="absolute bg-gray-800 text-white text-xs rounded py-1 px-2 whitespace-nowrap z-50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 top-[-30px] left-1/2 -translate-x-1/2"
+      >
+        Logout
+      </span>
+    </div>
   </header>
 
   <!-- Mobile Dropdown Menu -->
-  <div
+  <!-- <div
     *ngIf="mobileDropdownVisible"
     class="absolute top-12 right-4 bg-white shadow-md rounded-md w-48 py-2 z-50 md:hidden"
   >
@@ -127,7 +140,7 @@
       class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
       >Logout</a
     >
-  </div>
+  </div> -->
 
   <!-- Navigation -->
   <!-- <nav
@@ -150,19 +163,23 @@
     </ng-container>
   </nav> -->
 
+  <!-- Top Navigation Bar -->
   <nav
-    id="navbar2"
-    class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold"
+    id="navigation"
+    class="fixed bg-[#048AA8] text-white flex space-x-4 px-8 h-8 items-center left-0 right-0 transition-all duration-300 ease-in-out z-30"
+    [ngClass]="{
+      'top-0': isHidden,
+      'top-12 md:top-8': !isHidden
+    }"
+    (mouseover)="showMasthead()"
+    (mouseleave)="onMouseLeave()"
   >
     <ng-container *ngFor="let item of topMenus; let i = index">
       <button
         class="h-full px-4 flex items-center justify-center transition-all"
         [ngClass]="{
-          'bg-white text-black': router.url.includes(item.ComponentRoutes),
-          'border-r border-white':
-            !router.url.includes(item.ComponentRoutes) &&
-            i !== topMenus.length - 1,
-          'text-white hover:bg-[#026b83]': !router.url.includes(
+          'bg-white text-black mt-1': router.url.includes(item.ComponentRoutes),
+          'text-white hover:bg-[#037B97]': !router.url.includes(
             item.ComponentRoutes
           )
         }"
@@ -173,145 +190,120 @@
     </ng-container>
   </nav>
 
-  <!-- Layout -->
-  <div class="flex flex-1">
-    <!-- Dynamic Sidebar -->
-    <div *ngIf="showSidebar">
-      <!-- <ng-container [ngSwitch]="activeMenu">
-        <ng-container *ngSwitchCase="'dashboard'">
-          <ng-container
-            *ngTemplateOutlet="
-              sidebarTemplate;
-              context: { items: dashboardTabs }
-            "
-          ></ng-container>
-        </ng-container>
-        <ng-container *ngSwitchCase="'container'">
-          <ng-container
-            *ngTemplateOutlet="
-              sidebarTemplate;
-              context: { items: containerTabs }
-            "
-          ></ng-container>
-        </ng-container>
-        <ng-container *ngSwitchCase="'masters'">
-          <ng-container
-            *ngTemplateOutlet="sidebarTemplate; context: { items: masterTab }"
-          ></ng-container>
-        </ng-container>
-        <ng-container *ngSwitchCase="'spares'">
-          <ng-container
-            *ngTemplateOutlet="sidebarTemplate; context: { items: spareTab }"
-          ></ng-container>
-        </ng-container>
-      </ng-container> -->
-
-      <!-- <ng-template #sidebarTemplate let-items="items">
-        <div
-          class="border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden"
-        >
-          <button
-            *ngFor="let item of items"
-            (click)="setActiveSubTab(item)"
-            [ngClass]="{
-              'sidebar-tab-active': activeSubTabs === item,
-              'sidebar-tab-inactive': activeSubTabs !== item
-            }"
-            class="sidebar-tab"
-          >
-            {{ item.name }}
-          </button>
-        </div>
-      </ng-template> -->
-    </div>
-
-    <!-- <div class="flex flex-1"> -->
-    <!-- Sidebar for submenu if exists -->
+  <!-- Main Layout -->
+  <div class="flex transition-all duration-300">
     <div
-      *ngIf="activeTopMenu?.Items?.length && showSidebar"
-      class="self-start border-2 border-[#009CB1] rounded-md w-48 shadow-md mt-2 ml-2 overflow-hidden"
+      class="flex flex-col fixed z-20 transition-all duration-300"
+      [ngClass]="{
+        'top-8': isHidden,
+        'top-20 md:top-16': !isHidden
+      }"
     >
-      <ng-container *ngFor="let sub of activeTopMenu?.Items; let i = index">
-        <button
-          (click)="setActiveSubTab(sub)"
-          [ngClass]="{
-            'bg-white text-[#00AFC6] font-semibold': activeSubTab === sub,
-            'bg-[#00AFC6] text-white hover:bg-[#04BFD8]': activeSubTab !== sub,
-            'rounded-t-md': i === 0,
-            'rounded-b-md': i === (activeTopMenu?.Items?.length ?? 0) - 1
-          }"
-          class="sidebar-tab"
-        >
-          {{ sub.Title }}
-        </button>
-      </ng-container>
+      <!-- SIDEBAR -->
+      <div
+        *ngIf="activeTopMenu?.Items?.length && showSidebar"
+        class="left-0 z-20 w-[180px] bg-white border-2 border-[#009CB1] overflow-y-auto transition-all duration-300 mt-4 flex flex-col"
+        [ngClass]="{ 'top-8': isHidden, 'top-20 md:top-16': !isHidden }"
+        style="height: 100%"
+      >
+        <!-- SIDEBAR ITEMS -->
+        <div class="flex-1">
+          <ng-container *ngFor="let sub of activeTopMenu?.Items; let i = index">
+            <button
+              (click)="setActiveSubTab(sub)"
+              class="sidebar-tab text-left"
+              [ngClass]="{
+              'bg-white text-[#00AFC6] font-semibold': activeSubTab === sub,
+              'bg-[#00AFC6] text-white hover:bg-[#04BFD8]':
+                activeSubTab !== sub,
+            }"
+            >
+              {{ sub.Title }}
+            </button>
+          </ng-container>
+        </div>
+      </div>
     </div>
 
-    <div></div>
-    <div class="flex-1">
+    <!-- SIDEBAR TOGGLE BUTTON -->
+    <button
+      *ngIf="activeTopMenu?.Items?.length"
+      class="fixed w-[28px] h-[28px] bg-[#048AA8] border border-white rounded-tr-md rounded-br-md flex items-center justify-center transition-all duration-300 ease-in-out z-50 mt-4"
+      [ngClass]="{
+        'top-8': isHidden,
+        'top-20 md:top-16': !isHidden,
+        'left-0': !showSidebar,
+        'left-[180px]': showSidebar
+      }"
+      (click)="showSidebar = !showSidebar"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="white"
+        viewBox="0 0 24 24"
+        stroke-width="1"
+        stroke="white"
+        class="w-4 h-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          [attr.d]="showSidebar ? 'M15 19l-7-7 7-7' : 'M9 5l7 7-7 7'"
+        />
+      </svg>
+    </button>
+
+    <!-- Main Content -->
+    <main
+      class="flex-1 overflow-y-auto transition-all duration-300 pb-9 bg-white relative"
+      [ngClass]="{
+        'ml-[200px] ': activeTopMenu?.Items?.length && showSidebar,
+        'ml-[15px]': activeTopMenu?.Items?.length && !showSidebar,
+        'ml-[10px] mt-4': !activeTopMenu?.Items?.length && !showSidebar,
+        'top-8': isHidden,
+        'top-20 md:top-16': !isHidden
+      }"
+    >
+      <!-- Sub-header inside main content -->
       <div
-        class="flex items-center space-x-2 px-4 py-2"
         *ngIf="
           activeTopMenu?.Title !== 'Reports' &&
           activeTopMenu?.Title !== 'Dashboard' &&
           activeTopMenu?.Items?.length
         "
+        class="flex items-center px-1 sticky z-10 bg-white shadow-sm transition-all duration-300 mt-4"
+        [ngClass]="{ 'top-8': isHidden, 'top-20 md:top-16': !isHidden }"
+      ></div>
+
+      <!-- Routed Content Area -->
+      <div
+        class="flex-1 overflow-y-auto transition-all duration-300 pb-9 bg-white relative mx-4"
       >
-        <!-- Toggle Button -->
-        <button
-          class="w-[28px] h-[28px] bg-[#048AA8] text-white rounded-r flex items-center justify-center hover:bg-[#026b83] shadow"
-          (click)="showSidebarMenu()"
-          [attr.aria-label]="showSidebar ? 'Hide Sidebar' : 'Show Sidebar'"
-        >
-          <svg
-            [ngClass]="{ 'rotate-180': !showSidebar }"
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4 transition-transform duration-300"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-        </button>
-
-        <!-- Div2 - Dynamic Title -->
-        <div class="text-lg font-semibold text-gray-800">
-          <div class="text-lg font-semibold text-gray-800">
-            {{ activeSubTab?.Title || activeTopMenu?.Title || "" }}
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Content -->
-      <div class="p-4">
+        <!-- <div class="text-lg font-semibold text-gray-800 ml-4 mb-4">
+          {{ activeSubTab?.Title || activeTopMenu?.Title || "" }}
+        </div> -->
         <router-outlet></router-outlet>
       </div>
-    </div>
+    </main>
   </div>
 
   <!-- <router-outlet></router-outlet> -->
 
   <!-- Footer -->
   <footer
-    class="bg-[#D3E3F0] p-2 text-center text-gray-700 flex flex-col md:flex-row items-center justify-between h-auto md:h-9 w-full mt-auto shadow-md"
+    class="bg-[#D3E3F0] text-center p-1 text-gray-700 flex flex-col md:flex-row items-center justify-between w-full shadow-md h-auto fixed bottom-0 left-0 right-0 z-20"
   >
-    <div class="text-xs">App Version - V35.04.000 R2.4</div>
+    <div class="text-[10px] md:text-xs">App Version - V1.2.0 R1.1</div>
 
-    <div class="text-xs">
-      Copyright &copy; 2025 Envecon Global Solutions. All Rights Reserved.
+    <div class="text-[10px] md:text-xs">
+      Copyright © 2025 Envecon Global Solutions. All Rights Reserved.
       <a href="https://www.envecon.com" class="text-blue-600"
         >www.envecon.com</a
       >
     </div>
 
-    <div class="text-xs flex flex-col items-center">
-      <p>Powered by</p>
+    <div class="text-[10px] md:text-xs flex flex-col items-center p-1">
+      <p class="mb-0">Powered by</p>
       <img src="assets/images/footer_Logo.png" alt="Envecon Logo" class="h-4" />
     </div>
   </footer>

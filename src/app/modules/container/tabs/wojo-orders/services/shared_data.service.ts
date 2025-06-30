@@ -8,8 +8,10 @@ export class JobOrderService {
   private data = new BehaviorSubject<any[]>([]);
   data$ = this.data.asObservable();
 
+  private fullDataSubject = new BehaviorSubject<any[]>([]);
+  fullData$ = this.fullDataSubject.asObservable();
+
   setData(data: any) {
-     ;
     const currentData = this.data.getValue();
     const existingIndex = currentData.findIndex(
       (item) => item.index === data.index
@@ -30,5 +32,9 @@ export class JobOrderService {
       (item) => +item.index !== +indexToRemove
     );
     this.data.next(filteredData);
+  }
+
+  setFullData(data: any[]) {
+    this.fullDataSubject.next(data);
   }
 }
