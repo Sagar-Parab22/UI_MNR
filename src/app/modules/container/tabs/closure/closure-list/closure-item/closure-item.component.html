@@ -1,11 +1,17 @@
 <!-- Main Form Container -->
 <div *ngIf="pendingDeleteRow" class="delete" #deleteMessage>
-  <span>Do you want to delete <strong>{{ pendingDeleteRow?.JobOrder }}</strong> Job Order?</span>
+  <span
+    >Do you want to delete <strong>{{ pendingDeleteRow?.JobOrder }}</strong> Job
+    Order?</span
+  >
   <div class="flex gap-2">
     <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmDelete()">
       Yes
     </button>
-    <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelDelete()">
+    <button
+      class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+      (click)="cancelDelete()"
+    >
       No
     </button>
   </div>
@@ -26,11 +32,15 @@
           <label for="jobOrderCheckbox" class="sr-only">Select Job Order</label>
         </div>
         <h2 class="text-lg font-semibold text-gray-900">
-          Job Order ID - <span class="font-medium">{{ ClosureForm.get('JoNumber')?.value }}</span>
+          Job Order ID -
+          <span class="font-medium">{{
+            ClosureForm.get("JoNumber")?.value
+          }}</span>
         </h2>
       </div>
       <p class="mt-2 text-sm text-gray-500">
-        Updated on & by - {{pendingJobOrderCompletionList?.AssignedOn}} , {{pendingJobOrderCompletionList?.AssignedTo}}
+        Updated on & by - {{ pendingJobOrderCompletionList.AssignedOn }} ,
+        {{ pendingJobOrderCompletionList.AssignedTo }}
       </p>
     </div>
 
@@ -38,8 +48,12 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
       <!-- Artisan Info -->
       <div class="space-y-2">
-        <label class="block text-sm font-medium text-gray-700">Artisan Code/Name</label>
-        <div class="text-base text-gray-900">{{ ClosureForm.get('AssignedTo')?.value }}</div>
+        <label class="block text-sm font-medium text-gray-700"
+          >Artisan Code/Name</label
+        >
+        <div class="text-base text-gray-900">
+          {{ ClosureForm.get("AssignedTo")?.value }}
+        </div>
       </div>
 
       <!-- Start Date & Time -->
@@ -55,15 +69,27 @@
             [max]="maxDateTime"
             (change)="validateStartTime()"
             class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            [class.border-red-500]="ClosureForm.get('startTime')?.invalid && ClosureForm.get('startTime')?.touched"
+            [class.border-red-500]="
+              ClosureForm.get('startTime')?.invalid &&
+              ClosureForm.get('startTime')?.touched
+            "
           />
         </div>
-        <div *ngIf="ClosureForm.get('startTime')?.invalid && ClosureForm.get('startTime')?.touched"
-             class="text-sm text-red-600 mt-1">
+        <div
+          *ngIf="
+            ClosureForm.get('startTime')?.invalid &&
+            ClosureForm.get('startTime')?.touched
+          "
+          class="text-sm text-red-600 mt-1"
+        >
           Valid start date and time are required
         </div>
-        <div *ngIf="ClosureForm.get('startTime')?.errors?.['maxTime']" class="text-red-500 text-sm mt-1">
-          Start Time cannot be in the past.  </div>
+        <div
+          *ngIf="ClosureForm.get('startTime')?.errors?.['maxTime']"
+          class="text-red-500 text-sm mt-1"
+        >
+          Start Time cannot be in the past.
+        </div>
       </div>
 
       <!-- End Date & Time -->
@@ -79,23 +105,37 @@
             [max]="maxDateTime"
             (change)="validateEndTime()"
             class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            [class.border-red-500]="ClosureForm.get('endTime')?.invalid && ClosureForm.get('endTime')?.touched"
+            [class.border-red-500]="
+              ClosureForm.get('endTime')?.invalid &&
+              ClosureForm.get('endTime')?.touched
+            "
           />
         </div>
-        <div *ngIf="ClosureForm.get('endTime')?.invalid && ClosureForm.get('endTime')?.touched"
-             class="text-sm text-red-600 mt-1">
+        <div
+          *ngIf="
+            ClosureForm.get('endTime')?.invalid &&
+            ClosureForm.get('endTime')?.touched
+          "
+          class="text-sm text-red-600 mt-1"
+        >
           Valid end date and time are required
         </div>
-        <div *ngIf="ClosureForm.get('endTime')?.errors?.['maxTime']" class="text-red-500 text-sm mt-1">
-          End Time cannot be in the future.  </div>
+        <div
+          *ngIf="ClosureForm.get('endTime')?.errors?.['maxTime']"
+          class="text-red-500 text-sm mt-1"
+        >
+          End Time cannot be in the future.
+        </div>
       </div>
 
       <!-- Time Spent -->
       <div class="space-y-2">
-        <label class="block text-sm font-medium text-gray-700">Time Spent</label>
+        <label class="block text-sm font-medium text-gray-700"
+          >Time Spent</label
+        >
         <input
           type="text"
-          style="padding: 10px;"
+          style="padding: 10px"
           formControlName="timeSpent"
           (input)="onTimeInput($event)"
           placeholder="HH:MM"
@@ -123,34 +163,67 @@
         <table class="min-w-full divide-y divide-gray-200">
           <thead class="bg-gray-50">
             <tr>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Artisan Code/Name
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Start Date & Time
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 End Date & Time
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Time Spent
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Created By
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Created On
               </th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
-            <tr *ngFor="let t of timeSheet; let i = index" class="hover:bg-gray-50">
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ t.SttafCodeName }}</td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ t.StartTime }}</td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ t.ToTime }}</td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ t.TotalTime }}</td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ "John Doe" }}</td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ t.CrtDate }}</td>
+            <tr
+              *ngFor="let t of timeSheet; let i = index"
+              class="hover:bg-gray-50"
+            >
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                {{ t.SttafCodeName }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {{ t.StartTime }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {{ t.ToTime }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {{ t.TotalTime }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {{ "John Doe" }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {{ t.CrtDate }}
+              </td>
             </tr>
           </tbody>
         </table>
@@ -160,11 +233,17 @@
     <!-- Action Buttons -->
     <div class="flex justify-end mt-4">
       <div class="flex gap-4">
-        <button class="btn-warning" (click)="showDeletePrompt()">Delete Job Order</button>
-        <button class="btn-add" (click)="completeJobOrder()"[disabled]="isCompleting" >Complete Job Order</button>
+        <button class="btn-warning" (click)="showDeletePrompt()">
+          Delete Job Order
+        </button>
+        <button
+          class="btn-add"
+          (click)="completeJobOrder()"
+          [disabled]="isCompleting"
+        >
+          Complete Job Order
+        </button>
       </div>
     </div>
   </div>
 </form>
-
-
