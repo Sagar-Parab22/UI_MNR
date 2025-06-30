@@ -20,7 +20,7 @@
       <p class="text-400">
         Added On -
         <span>{{ depotContainer?.CrtDate | date : "dd MMM yyyy" }}</span
-        >, 
+        >,
         <!-- Last Edited -
         <span>{{ depotContainer?.LastEditedOn | date : "dd MMM yyyy" }}</span> -->
       </p>
@@ -91,9 +91,9 @@
       <div class="block text-400">ACEP Number</div>
       <div class="text-700">{{ depotContainer?.ACEPNo }}</div>
     </div>
-    <div>
+    <div *ngIf="containerData?.EstimateType !== 'Box'">
       <div class="block text-400">Manufacturer</div>
-      <!-- <div class="text-700">{{depotContainer.TruckNumber}}</div> -->
+      <div class="text-700">{{ depotContainer?.MfgName }}</div>
     </div>
     <div>
       <div class="block text-400">
@@ -128,8 +128,9 @@
       <div class="text-700">{{ depotContainer?.Comments }}</div>
     </div>
   </div>
-  <app-upload-image [containerData]="containerData"></app-upload-image>
-
+  <div class="border border-border-grey my-4 p-2">
+    <app-upload-image [containerData]="containerData"></app-upload-image>
+  </div>
   <app-status-message
     [message]="statusMessage"
     [type]="statusType"
