@@ -103,9 +103,29 @@ export class InventoryFilesComponent {
 
     this.sparesService.uploadInventory(formData).subscribe({
       next: (response: any) => {
-        const message = response.description || "File Uploaded Successfully.";
-        const type = response.type === "ERROR" ? "error" : "success";
-        this.sharedService2.setStatusMessage(message, type);
+        let additionalMessages: string[] = [];
+        if (response.data) {
+          try {
+            const parsedData = JSON.parse(response.data);
+            additionalMessages = parsedData.map((item: any) => item.Message);
+          } catch (e) {
+            console.error("Failed to parse response.data:", e);
+          }
+        }
+
+        const mainMessage =
+          response?.messages?.[0]?.description || "File Uploaded Successfully.";
+        const type =
+          response?.messages?.[0]?.type === "SUCCESS" ? "error" : "success";
+        this.sharedService2.setStatusMessage(mainMessage, type);
+
+        // Show additional messages if any
+        if (additionalMessages.length) {
+          additionalMessages.forEach((msg) => {
+            this.sharedService2.setStatusMessage(msg, "error"); // or another way you show multiple alerts
+          });
+        }
+
         this.onReset();
         this.sharedService2.triggerRefresh();
         this.sparesService.getInventoryList();
