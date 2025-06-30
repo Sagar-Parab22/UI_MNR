@@ -96,18 +96,26 @@
         <td *ngIf="showActions">
           <div class="flex justify-center items-center gap-2">
             <button *ngIf="canEdit" (click)="handleEdit(row)" class="p-1">
-              <nz-icon
+              <i
+                class="fa-regular fa-pen-to-square text-blue-600 cursor-pointer text-lg hover:text-blue-800"
+              ></i>
+            </button>
+
+            <!-- <nz-icon
                 nzType="edit"
                 nzTheme="outline"
                 class="text-text-blue"
-              ></nz-icon>
-            </button>
-            <button *ngIf="canDelete" (click)="handleDelete(row)" class="p-1">
-              <nz-icon
+              ></nz-icon> -->
+
+            <!-- <nz-icon
                 nzType="delete"
                 nzTheme="outline"
                 class="text-text-red"
-              ></nz-icon>
+              ></nz-icon> -->
+            <button *ngIf="canDelete" (click)="handleDelete(row)" class="p-1">
+              <i
+                class="fa-solid fa-trash text-red-600 cursor-pointer text-lg hover:text-red-800"
+              ></i>
             </button>
           </div>
         </td>

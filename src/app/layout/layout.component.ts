@@ -32,7 +32,9 @@ export class LayoutComponent implements OnInit {
   currentRoute: string = "";
   currentRouteData: any = "";
   TitleName: any = "";
-
+  isHidden: boolean = false;
+  private hideTimeout: any;
+  isDropdownOpen = false;
   profileDropdownVisible = false;
   siteDropdownVisible = false;
   mobileDropdownVisible = false;
@@ -88,7 +90,6 @@ export class LayoutComponent implements OnInit {
   userDetails: any;
 
   constructor() {
-    debugger;
     this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -113,6 +114,22 @@ export class LayoutComponent implements OnInit {
     this.fetchMenu();
     this.setupRouteListener();
     this.getSite();
+
+    this.hideTimeout = setTimeout(() => this.hideMasthead(), 3000);
+  }
+
+  onMouseLeave() {
+    if (!this.isDropdownOpen && !this.profileDropdownVisible) {
+      this.startMastheadHideShow();
+    }
+  }
+  private startMastheadHideShow() {
+    if (this.hideTimeout) {
+      clearTimeout(this.hideTimeout);
+    }
+    this.hideTimeout = setTimeout(() => {
+      this.hideMasthead();
+    }, 5000); // 5 seconds delay
   }
 
   private setupRouteListener() {
@@ -250,8 +267,12 @@ export class LayoutComponent implements OnInit {
   toggleDropdown(dropdown: string, event: MouseEvent) {
     event.stopPropagation();
     if (this.activeDropdown === dropdown) {
+      this.showMasthead();
       event.preventDefault();
       this.closeDropdowns();
+      if (this.hideTimeout) {
+        clearTimeout(this.hideTimeout);
+      }
     } else {
       this.closeDropdowns();
       this.activeDropdown = dropdown;
@@ -288,6 +309,24 @@ export class LayoutComponent implements OnInit {
     // this.http.get("http://127.0.0.1:8000/DepotOperations/").subscribe((res: any) => {
     //   this.siteList = res;
     // });
+  }
+
+  showMasthead() {
+    this.isHidden = false;
+    if (this.hideTimeout) {
+      clearTimeout(this.hideTimeout);
+    }
+    // Remove the timeout reset from here - we'll handle it separately
+  }
+
+  // Hide masthead with proper conditions
+  hideMasthead() {
+    if (!this.isDropdownOpen && !this.profileDropdownVisible) {
+      this.isHidden = true;
+      if (this.hideTimeout) {
+        clearTimeout(this.hideTimeout);
+      }
+    }
   }
 
   logout() {

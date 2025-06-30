@@ -167,18 +167,24 @@
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center items-center gap-2">
                 <button (click)="editRow(row.ID)">
-                  <nz-icon
+                  <!-- <nz-icon
                     nzType="edit"
                     nzTheme="outline"
                     class="text-text-blue p-1"
-                  ></nz-icon>
+                  ></nz-icon> -->
+                  <i
+                    class="fa-solid fa-pen-to-square text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
+                  ></i>
                 </button>
                 <button (click)="deleteRow(row.ID)">
-                  <nz-icon
+                  <!-- <nz-icon
                     nzType="delete"
                     nzTheme="outline"
                     class="text-text-red p-1"
-                  ></nz-icon>
+                  ></nz-icon> -->
+                  <i
+                    class="fa-solid fa-trash text-red-600 cursor-pointer text-lg hover:text-red-800"
+                  ></i>
                 </button>
               </div>
             </td>

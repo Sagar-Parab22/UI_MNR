@@ -4,56 +4,64 @@
 @tailwind utilities;
 
 @layer components {
-  .body {
-    @apply font-sansserif;
-  }
-  
+
+  html, body, button, input, select, textarea, .mat-typography {
+  font-family: 'Nunito', Arial, sans-serif !important;
+}
+  .masthead-hidden {
+  @apply -translate-y-full opacity-0;
+}
+ 
+.nav-shifted {
+  @apply top-0;
+}
+
   .text-400 {
-    @apply font-sansserif font-normal mb-3 text-xs-custom tracking-normal text-text-black;
+    @apply font-nunito font-normal mb-3 text-sm tracking-normal text-text-black;
   }
 
   .text-400-breadcrumb {
-    @apply font-sansserif font-normal mb-3 text-xxs-custom tracking-normal text-text-black;
+    @apply font-nunito font-normal mb-3 text-sm tracking-normal text-text-black;
   }
 
   .text-400-title {
-    @apply font-sansserif font-normal mb-3 text-s-custom tracking-normal text-text-black;
+    @apply font-nunito font-normal mb-3 text-sm tracking-normal text-text-black;
   }
 
   .text-700 {
-    @apply font-sansserif font-title mb-3 text-xs-custom tracking-normal text-text-black;
+    @apply font-nunito font-title mb-3 text-sm font-bold tracking-normal text-text-black;
   }
 
   .text-700-title {
-    @apply font-sansserif font-title mb-3 text-s-custom tracking-normal text-text-black;
+    @apply font-nunito font-title font-bold mb-3 text-lg tracking-normal text-text-black;
   }
 
   .btn-add {
-    @apply px-4 py-2 rounded-[5px] border border-[1px] border-btn-add-border bg-btn-add-bg text-700 mb-0 text-btn-add-text transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-4 py-2 rounded-[5px] border border-[1px] border-btn-add-border bg-btn-add-bg text-400 mb-0 text-btn-add-text transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   
   .btn-cancel {
-    @apply px-4 py-2 rounded-[5px] border border-[1px] border-btn-cancel-border bg-btn-cancel-bg mb-0 text-700 transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-4 py-2 rounded-[5px] border border-[1px] border-btn-cancel-border bg-btn-cancel-bg mb-0 text-400 transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   
   .btn-warning {
-    @apply px-4 py-2 rounded-[5px] border border-btn-warning-border bg-btn-warning-bg text-700 mb-0 text-btn-warning-text;
+    @apply px-4 py-2 rounded-[5px] border border-btn-warning-border bg-btn-warning-bg text-400 mb-0 text-btn-warning-text;
   }
 
   .textbox-150 {
-    @apply w-[150px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[5px]  px-2 py-1  border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white;
+    @apply w-[150px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[2.5px]  px-2   border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white;
   }
 
   .textbox-180 {
-    @apply w-[180px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[5px]  px-2 py-1  border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white;
+    @apply w-[180px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[2.5px]  px-2   border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white;
   }  
   
   .textbox-420 {
-    @apply w-[420px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[5px]  px-2 py-1  border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white ;
+    @apply w-[420px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[2.5px]  px-2   border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white ;
   }
 
   .textbox-250 {
-    @apply w-[250px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[5px]  px-2 py-1  border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white ;
+    @apply w-[250px] h-[25px] rounded-[3px] border border-textbox-border px-[10px] py-[2.5px]  px-2   border-gray-300 focus:ring-2 focus:ring-[#009CB1] focus:border-transparent transition-all duration-300 bg-white ;
   }
 
   .setting-icon{
