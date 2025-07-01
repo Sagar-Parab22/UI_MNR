@@ -7,9 +7,7 @@
 </div>
 
 <div class="w-full border border-border-grey p-4 bg-white">
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <!-- Title / ID -->
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ containerData?.ContainerNo }}</h2>
@@ -22,18 +20,11 @@
         <!-- Last Edited -
         <span>{{ containerData?.LastEditedOn | date: 'dd MMM yyyy' }}</span> -->
       </p>
-      
+
       <!-- Toggle Button -->
-      <button
-        (click)="toggleForm()"
-        class="px-2 rounded hover:bg-gray-100 transition-colors duration-150"
-        title="Toggle Form"
-      >
-        <nz-icon
-          [nzType]="showForm ? 'up-circle' : 'down-circle'"
-          nzTheme="outline"
-          class="up-down-circle"
-        ></nz-icon>
+      <button (click)="toggleForm()" class="px-2 rounded hover:bg-gray-100 transition-colors duration-150"
+        title="Toggle Form">
+        <nz-icon [nzType]="showForm ? 'up-circle' : 'down-circle'" nzTheme="outline" class="up-down-circle"></nz-icon>
       </button>
     </div>
   </div>
@@ -109,39 +100,25 @@
       </div>
       <div>
         <div class="block text-400">Estimate Currency(required by Operator)</div>
-        <!-- <app-searchable-dropdown [items]="currencyCodeList" [labelField]="'CurrencyCode'" [valueField]="'CurrencyId'"Add commentMore actions
-            [placeholder]="'Select Currency Code'" (selectionChange)="onCurrencyCodeChange($event)"
-            formControlName="currencyCode" class="w-full">
-          </app-searchable-dropdown> -->
-          <select
-            class="form-control textbox-180"
-            formControlName="currencyCode"
-            (change)="onCurrencyCodeChange($event)"
-          >
-            <option
-              *ngFor="let curr of currencyCodeList"
-              [value]="curr.CurrencyId"
-            >
-              {{ curr.CurrencyCode }}
-            </option>
-          </select>
-        <!-- <div class="text-700">{{containerData.TruckNumber}}</div> -->
+
+        <select class="form-control textbox-180" formControlName="currencyCode" (change)="onCurrencyCodeChange($event)">
+          <option *ngFor="let curr of currencyCodeList" [value]="curr.CurrencyId">
+            {{ curr.CurrencyCode }}
+          </option>
+        </select>
       </div>
       <div>
         <div class="block text-400">Comments</div>
-        <input
-          type="text"Add commentMore actions
-          class="w-full border border-gray-300 rounded px-2 py-1"
-          placeholder="Enter Comments"
-          formControlName="comments"/>
+        <input type="text" Add commentMore actions class="w-full border border-gray-300 rounded px-2 py-1"
+          placeholder="Enter Comments" formControlName="comments" />
         <!-- <div class="text-700">{{containerData.DriverName}}</div> -->
       </div>
-     
+
     </form>
-  </div>  
-<app-upload-image [containerData]="containerData"></app-upload-image>
-<!-- damage-reporting.component.html -->
-<!-- <div class="upload-section" style="display: flex; align-items: center; gap: 16px;">
+  </div>
+  <app-upload-image [containerData]="containerData"></app-upload-image>
+  <!-- damage-reporting.component.html -->
+  <!-- <div class="upload-section" style="display: flex; align-items: center; gap: 16px;">
   <input type="file" (change)="onFileSelected($event)" multiple>
   <button (click)="onUpload()" [disabled]="!selectedFiles.length" style="background: linear-gradient(green, #006400); color: white; padding: 8px 32px; border: none; border-radius: 2px; font-size: 18px;">
     Upload

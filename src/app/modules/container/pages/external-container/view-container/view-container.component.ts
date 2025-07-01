@@ -103,8 +103,6 @@ export class ViewContainerComponent
       currencyCode: [null],
       comments: [''],
     })
-
-   
   }
 
   onCurrencyCodeChange(event: any) {
