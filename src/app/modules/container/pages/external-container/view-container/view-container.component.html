@@ -1,7 +1,9 @@
 <!-- Breadcrumb -->
 <div class="text-400-breadcrumb mb-3">
   <!-- <span class="text-primary font-medium cursor-pointer">&larr;</span> -->
-  <span (click)="back()" class="ml-2 text-text-blue cursor-pointer">External Containers</span>
+  <span (click)="back()" class="ml-2 text-text-blue cursor-pointer"
+    >External Containers</span
+  >
   <span class="mx-1 text-text-grey">&gt;&gt;</span>
   <span>{{ containerData?.ContainerNo }}</span>
 </div>
@@ -16,7 +18,7 @@
     <div class="flex items-center gap-3">
       <p class="text-400">
         Added On -
-        <span>{{ containerData?.CrtDate | date: 'dd MMM yyyy' }}</span>
+        <span>{{ containerData?.CrtDate | date : "dd MMM yyyy" }}</span>
         <!-- Last Edited -
         <span>{{ containerData?.LastEditedOn | date: 'dd MMM yyyy' }}</span> -->
       </p>
@@ -70,7 +72,9 @@
       </div>
       <div>
         <div class="block text-400">Physical Inflow Date & Time</div>
-        <div class="text-700">{{ containerData?.InPhysicalTime | date:'MMM d, y, h:mm'}}</div>
+        <div class="text-700">
+          {{ containerData?.InPhysicalTime | date : "MMM d, y, h:mm" }}
+        </div>
       </div>
       <div>
         <div class="block text-400">CSC Plate Number</div>
@@ -86,7 +90,7 @@
         <div class="text-700">{{ containerData?.ContPayload }}</div>
       </div>
       <div>
-        <div class="block text-400">Container Tare Weight (kgs) </div>
+        <div class="block text-400">Container Tare Weight (kgs)</div>
         <div class="text-700">{{ containerData?.ContTareWeight }}</div>
       </div>
 
@@ -94,11 +98,12 @@
         <div class="block text-400">ACEP Number</div>
         <div class="text-700">{{ containerData?.ACEPNo }}</div>
       </div>
-      <div>
+      <div *ngIf="containerData?.EstimateType !== 'Box'">
         <div class="block text-400">Manufacturer</div>
-        <div class="text-700">{{containerData?.MFgName}}</div>
+        <div class="text-700">{{ containerData?.MfgName }}</div>
       </div>
       <div>
+
         <div class="block text-400">Estimate Currency(required by Operator)</div>
 
         <select class="form-control textbox-180" formControlName="currencyCode" (change)="onCurrencyCodeChange($event)">
@@ -117,6 +122,7 @@
     </form>
   </div>
   <app-upload-image [containerData]="containerData"></app-upload-image>
+
   <!-- damage-reporting.component.html -->
   <!-- <div class="upload-section" style="display: flex; align-items: center; gap: 16px;">
   <input type="file" (change)="onFileSelected($event)" multiple>

@@ -1,6 +1,6 @@
 
   <div *ngFor="let entry of pendingJobOrderCompletionList , let i = index" >
-    <app-closure-item [index]="i"></app-closure-item>
+    <app-closure-item [pendingJobOrder]="entry" [index]="i"></app-closure-item>
   </div>
   
 <!-- 

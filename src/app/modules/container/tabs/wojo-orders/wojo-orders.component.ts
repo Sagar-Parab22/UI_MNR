@@ -101,7 +101,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   print() {
     this.pendingConfirmation = true;
     this.confirmationAction = "printAfterUpdate";
-    this.confirmationMessage = "Do you want to print the Work Order?";
+    this.confirmationMessage = "Do you want to print the Job Order?";
   }
 
   updateJobOrder(): void {
@@ -124,12 +124,18 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
               return this.workjoborderService.updatejoborder(data).pipe(
                 tap((res) => {
-                  // this.logger?.info(
-                  //   "Successfully updating job order",
-                  //   res,
-                  //   this.constructor.name
-                  // );
-                  this.print();
+                  this.confirmationMessage =
+                    "Do you want to print the Job Order?";
+                  this.confirmationAction = "printAfterUpdate";
+                  this.pendingConfirmation = true;
+                  // this.submitted.emit();
+
+                  this.confirmationCallback = (confirmed: boolean) => {
+                    if (!confirmed) {
+                      this.submitted.emit();
+                    }
+                  };
+
                   // this.submitted.emit();
                 }),
                 catchError((error) => {
@@ -265,7 +271,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       StaffId: this.StaffIdValue,
       CrtBy: 4,
     };
-   // debugger;
+    // debugger;
     this.workjoborderService.updatejoborder(data).subscribe({
       next: (res) => {
         this.confirmationMessage = "Do you want to print the Work Order?";
@@ -290,7 +296,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     });
   }
 
-  IsEstimateApproved(){
+  IsEstimateApproved() {
     this.containerService.IsEstimateApproved(this.estimateId);
   }
 
@@ -316,7 +322,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     }
 
     this.confirmationAction = null;
-
+    debugger;
     if (this.confirmationCallback) {
       this.confirmationCallback(true);
       this.confirmationCallback = null;
@@ -348,7 +354,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.damageReportingService.printWorkOrder(estimateId, siteId);
   }
 
-  completeStep(){
+  completeStep() {
     this.submitted.emit();
   }
 }

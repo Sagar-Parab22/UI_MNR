@@ -183,7 +183,7 @@ export class PartsContractComponent {
       }
 
       this.masterService
-        .addHourContract(updatedValue, this.fileUploaded)
+        .addPartsContract(updatedValue, this.fileUploaded)
         .subscribe({
           next: (response: any) => {
             const message =

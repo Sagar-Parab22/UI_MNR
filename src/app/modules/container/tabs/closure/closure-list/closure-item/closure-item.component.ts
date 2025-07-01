@@ -30,6 +30,7 @@ import { CommonModule } from "@angular/common";
 import { ClosureSharedService } from "../../services/sharedService.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
+import { formatToDateTimeLocal } from "../../../../../../shared/utils/convertToDate";
 
 @Component({
   selector: "app-closure-item",
@@ -47,6 +48,7 @@ export class ClosureItemComponent
   implements OnDestroy, OnInit
 {
   @Input() index!: number;
+  @Input() pendingJobOrder:any
   private destroy$ = new Subject<void>();
   private activatedRoute = inject(ActivatedRoute);
   private route = inject(Router);
@@ -122,15 +124,21 @@ export class ClosureItemComponent
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.jobOrderData = data[this.index];
-            this.getPendingJobOrderCompletionList(this.EstimateID, 4);
-            this.EstimateID = this.EstimateID;
+           // this.getPendingJobOrderCompletionList(this.EstimateID, 4);
+           // this.EstimateID = this.EstimateID;
             this.EstimateDetailID = this.jobOrderData.ID;
             this.ClosureForm.patchValue({
-              startTime: this.convertToDateTimeLocal(
-                this.jobOrderData.CrtDate || ""
-              ),
+              // startTime: this.convertToDateTimeLocal(
+              //   this.jobOrderData.CrtDate || ""
+              // ),
               endTime: this.getCurrentDateTimeLocal(),
             });
+
+            // console.log("this.jobOrderData.CrtDate",this.convertToDateTimeLocal(
+            //   this.jobOrderData.CrtDate || ""
+            // ));
+            // console.log("endTime",this.getCurrentDateTimeLocal());
+            
 
             this.minDateTime = this.convertToDateTimeLocal(
               this.jobOrderData.CrtDate || ""
@@ -140,6 +148,22 @@ export class ClosureItemComponent
             this.previousStartTime = this.ClosureForm.get("startTime")?.value;
             this.previousEndTime = this.ClosureForm.get("endTime")?.value;
             this.isCompleting = true;
+
+            this.pendingJobOrderCompletionList = data[this.index];
+
+            this.ClosureForm.get("JoNumber")?.setValue(
+              this.pendingJobOrderCompletionList.JONumber
+            );
+            this.ClosureForm.get("AssignedTo")?.setValue(
+              this.pendingJobOrderCompletionList.AssignedTo
+            );
+
+            this.ClosureForm.get("startTime")?.setValue(
+              formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn)
+            );
+
+            // console.log("closure form",formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn))
+
             this.getReassignJobOrderList(
               4,
               this.jobOrderData.StaffId,
@@ -170,6 +194,9 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
+
+          //console.log("getPendingJobOrderCompletionList data",data);
+
           if (Array.isArray(data) && data.length > 0) {
             this.pendingJobOrderCompletionList = data[this.index];
 
@@ -179,6 +206,19 @@ export class ClosureItemComponent
             this.ClosureForm.get("AssignedTo")?.setValue(
               this.pendingJobOrderCompletionList.AssignedTo
             );
+
+            // this.ClosureForm.get("startTime")?.setValue(
+            //   formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn)
+            // );
+
+         //   console.log("closure form",this.ClosureForm.value)
+
+            // this.ClosureForm.patchValue({
+            //   startTime:
+            //     this.pendingJobOrderCompletionList?.AssignedOn || ""
+            // });
+
+            // console.log("this.pendingJobOrderCompletionList",formatToDateTimeLocal(this.pendingJobOrderCompletionList.AssignedOn || ""));
 
             this.getReassignJobOrderList(
               4,
@@ -210,22 +250,22 @@ export class ClosureItemComponent
     EstimateDtlID: number,
     JONo: string
   ): void {
-    this.clouserService
-      .getReassignJobOrderList(staffId, siteID, EstimateDtlID, JONo)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data) => {
-          this.reassignJobOrderList = data;
-        },
-        error: (error) => {
-          this.logger?.error(
-            "Error occured ",
-            error,
-            this.constructor.name,
-            "getReassignJobOrderList"
-          );
-        },
-      });
+    // this.clouserService
+    //   .getReassignJobOrderList(staffId, siteID, EstimateDtlID, JONo)
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe({
+    //     next: (data) => {
+    //       this.reassignJobOrderList = data;
+    //     },
+    //     error: (error) => {
+    //       this.logger?.error(
+    //         "Error occured ",
+    //         error,
+    //         this.constructor.name,
+    //         "getReassignJobOrderList"
+    //       );
+    //     },
+    //   });
   }
 
   getTimeSheet(
@@ -238,19 +278,20 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          if (!Array.isArray(data) && data.length <= 0) return;
+          if ( data.length > 0) {
 
           this.timeSheet = data;
           const lastItem = this.timeSheet[this.timeSheet.length - 1];
           this.ClosureForm.patchValue({
-            startTime: this.convertToDateTimeLocal(lastItem.ToTime),
+            startTime: this.convertToDateTimeLocal(lastItem?.ToTime),
           });
-          this.minDateTime = this.convertToDateTimeLocal(lastItem.ToTime);
+          this.minDateTime = this.convertToDateTimeLocal(lastItem?.ToTime);
           this.previousStartTime = this.ClosureForm.get("startTime")?.value;
 
           this.timesheetCount = this.timeSheet.length;
           if (this.timesheetCount > 0) this.isCompleting = false;
           else this.isCompleting = true;
+        }
         },
         error: (error) => {
           this.logger?.error(
