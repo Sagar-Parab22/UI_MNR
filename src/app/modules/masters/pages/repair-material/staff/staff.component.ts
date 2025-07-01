@@ -42,7 +42,7 @@ export class StaffComponent {
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
-
+    debugger;
     this.repairStaffForm = this.fb.group({
       Id: [0],
       Code: ["", Validators.required],
@@ -52,6 +52,7 @@ export class StaffComponent {
       SkillLevel: ["", [Validators.required, Validators.min(1)]],
       SiteId: [Number("4")], // change to siteId
       crtByTokenID: [UserUtil.getUserDetailID()],
+      mdByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 

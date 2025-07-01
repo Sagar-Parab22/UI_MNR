@@ -13,6 +13,7 @@ import {
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { RepairSet } from "../../../../models/mode-code-set/modeCodeSet.interface";
 import { DataSharingService } from "../services/modecode.service";
+import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-mode-code-sets-view",
@@ -73,7 +74,7 @@ export class ModeCodeSetsViewComponent {
         console.error("Error fetching component data:", error);
       }
     );
-    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    const userData = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.userName = userData.DisplayName;
   }
 
@@ -100,6 +101,8 @@ export class ModeCodeSetsViewComponent {
       Code: this.modeCodeSetData?.Code,
       Name: this.editedModeName,
       IsActive: this.editedStatus,
+      CrtBy: UserUtil.getUserDetailID(),
+      mdByTokenID: UserUtil.getUserDetailID(),
     };
 
     this.masterService.updateModeCodeSet(repairset).subscribe({

@@ -92,10 +92,16 @@
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center gap-2">
                 <button class="text-text-blue" (click)="downloadReport(row)">
-                  <nz-icon nzType="download" nzTheme="outline"></nz-icon>
+                  <!-- <nz-icon nzType="download" nzTheme="outline"></nz-icon> -->
+                  <i
+                    class="fas fa-download text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
+                  ></i>
                 </button>
                 <button class="text-text-red" (click)="deleteReport(row)">
-                  <nz-icon nzType="delete" nzTheme="outline"></nz-icon>
+                  <!-- <nz-icon nzType="delete" nzTheme="outline"></nz-icon> -->
+                  <i
+                    class="fa-solid fa-trash text-red-600 cursor-pointer text-lg hover:text-red-800"
+                  ></i>
                 </button>
               </div>
             </td>

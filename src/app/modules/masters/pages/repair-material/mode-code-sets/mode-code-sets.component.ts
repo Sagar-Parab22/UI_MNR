@@ -13,6 +13,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { SharedDataService } from "../../../../../shared/service/shared-data.service";
 import { MastersService } from "../../../services/masters.service";
 import { getAuditFields } from "../../../../../shared/utils/form.utils";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-mode-code-sets",
@@ -52,7 +53,8 @@ export class ModeCodeSetsComponent {
       IsBoxUnitReq: [true, Validators.required],
       IsPartReq: [true, Validators.required],
       IsActive: [true, Validators.required],
-      CrtBy: 4,
+      CrtByTokenID: [UserUtil.getUserDetailID()],
+      MdByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 

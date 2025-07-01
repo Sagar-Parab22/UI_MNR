@@ -15,7 +15,9 @@
     <div class="flex items-center gap-3">
       <p class="text-400">
         Added On -
+
         <span>{{ depotContainer?.CrtDate | date : "dd MMM yyyy" }}</span>,
+
         <!-- Last Edited -
         <span>{{ depotContainer?.LastEditedOn | date : "dd MMM yyyy" }}</span> -->
       </p>
@@ -86,9 +88,9 @@
       <div class="block text-400">ACEP Number</div>
       <div class="text-700">{{ depotContainer?.ACEPNo }}</div>
     </div>
-    <div>
+    <div *ngIf="containerData?.EstimateType !== 'Box'">
       <div class="block text-400">Manufacturer</div>
-      <!-- <div class="text-700">{{depotContainer.TruckNumber}}</div> -->
+      <div class="text-700">{{ depotContainer?.MfgName }}</div>
     </div>
     <div>
       <div>
@@ -128,10 +130,12 @@
       <div class="block text-400">Comments</div>
       <div class="text-700">{{ depotContainer?.Comments }}</div>
     </div>
+
   </form>
   <app-upload-image [containerData]="containerData"></app-upload-image>
 
   <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+
 </div>
 
 <div class="py-2"></div>

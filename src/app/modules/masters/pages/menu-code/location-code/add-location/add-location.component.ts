@@ -17,6 +17,7 @@ import { MultiSelectDropdownComponent } from "../../../../../../shared/component
 import { Location } from "@angular/common";
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from "rxjs";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
+import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
 
 @Component({
   selector: "app-add-location",
@@ -28,7 +29,7 @@ import { UppercaseDirective } from "../../../../../../shared/directives/uppercas
     ReactiveFormsModule,
     NzIconModule,
     MultiSelectDropdownComponent,
-    UppercaseDirective
+    UppercaseDirective,
   ],
   templateUrl: "./add-location.component.html",
   styleUrl: "./add-location.component.css",
@@ -118,6 +119,8 @@ export class AddLocationComponent {
       IsActive: [true],
       componentIds: [""],
       repairIds: [""],
+      crtByTokenID: [UserUtil.getUserDetailID()],
+      mdByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(
         this.fb,
         this.operationType === "Edit" ? "edit" : "create"
@@ -217,11 +220,11 @@ export class AddLocationComponent {
       const editPayload = {
         ...this.locationForm.value,
 
-        componentIds: this.locationForm.get('componentIds')?.value || [],
-        repairIds: this.locationForm.get('repairIds')?.value || [],
+        componentIds: this.locationForm.get("componentIds")?.value || [],
+        repairIds: this.locationForm.get("repairIds")?.value || [],
 
         prevComponentIds: this.locationData?.componentIds || [],
-        prevRepairIds: this.locationData?.repairIds || []
+        prevRepairIds: this.locationData?.repairIds || [],
       };
       this.masterService.updateLocation(editPayload).subscribe({
         next: () => {
@@ -237,18 +240,18 @@ export class AddLocationComponent {
           console.error("Error updating location:", error);
           this.error = "Failed to update location";
           this.isSubmitting = false;
-        }
+        },
       });
     }
   }
 
   onReset(): void {
-    const currentCode = this.locationForm.get('Code')?.value;
-    const currentIsActive = this.locationForm.get('IsActive')?.value;
+    const currentCode = this.locationForm.get("Code")?.value;
+    const currentIsActive = this.locationForm.get("IsActive")?.value;
     this.locationForm.reset();
     this.locationForm.patchValue({
       Code: currentCode,
-      IsActive: currentIsActive ?? true
+      IsActive: currentIsActive ?? true,
     });
   }
 
