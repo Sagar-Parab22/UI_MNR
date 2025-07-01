@@ -3,9 +3,9 @@ export const environment = {
 
   //Development//
 
-   apiBaseUrl: "https://localhost:7252/mnr",
+  //  apiBaseUrl: "https://localhost:7252/mnr",
 
-  // apiBaseUrl: "http://172.16.23.54:4900/mnr",
+  apiBaseUrl: "http://172.16.23.54:4969/mnr",
 
   DMSUrl: "http://172.16.23.54:8030/DMS/EmptyGateIn/GetContainerListForMNR",
 
@@ -36,7 +36,7 @@ export const environment = {
 
   //Deployment//
 
-  // apiBaseUrl: "http://172.16.23.54:4900/mnr",
+  // apiBaseUrl: "http://172.16.23.54:4969/mnr",
 
   // DMSUrl: "http://172.16.23.54:8030/DMS/EmptyGateIn/GetContainerListForMNR",
 
@@ -54,6 +54,7 @@ export const environment = {
 
   // logoutUrl: "https://umnapiqa.logstarerp.com/api/Auth/logout",
 
+  //------------------------------------------------------------------------------------------------//
 
   //DEMO//
 
