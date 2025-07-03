@@ -59,3 +59,8 @@ export interface MnrmReport extends Auditable {
     CrtByTokenID: string;
     CrtDate: string;
   }
+
+  export interface ReportQueryName {
+    ID: number;
+    query: string;
+  }

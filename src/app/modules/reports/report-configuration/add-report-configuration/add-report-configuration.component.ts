@@ -14,7 +14,7 @@ import { Observable, of } from "rxjs";
 import { LIST_REPORT_CONFIGURATION_COLUMNS } from "../../table-configs/report.columns";
 import { ReportsService } from "../../services/reports.service";
 import { getAuditFields } from "../../../../shared/utils/form.utils";
-import { MnrmReport, MnrmReportParameter, MnrmReportQuery } from "../../models/report.model";
+import { MnrmReport, MnrmReportParameter, MnrmReportQuery, ReportQueryName } from "../../models/report.model";
 
 @Component({
   selector: "app-add-report-configuration",
@@ -32,7 +32,7 @@ export class AddReportConfigurationComponent {
   queries: any[] = [];
   columns: TableColumnSort[] = LIST_REPORT_CONFIGURATION_COLUMNS;
   reportConfigData$ = new Observable<any>();
-  queryNameList: string[] = [];
+  queryNameList: ReportQueryName[] = [];
   mnrmReportParameters: any[] = [];
   mnrmReportParameters$ = new Observable<any>();
   //mnrmReportQueries: any[] = [];
@@ -73,7 +73,7 @@ export class AddReportConfigurationComponent {
 
       if (this.reportId > 0) {
         this.editFlag = true;
-        this.addReportBtnText = "Update Report"
+        //this.addReportBtnText = "Update Report"
         this.getReportConfigurationById(this.reportId);
       }
     });
@@ -81,7 +81,7 @@ export class AddReportConfigurationComponent {
 
   getReportConfigurationById(reportId: number) {
     this.reportService.getReportConfigDetails(String(reportId)).subscribe((res: any) => {
-      console.log('detail res', res);
+    //  console.log('detail res', res);
       if (res && res.mnrmReportQueries && res.mnrmReportParameters) {
         this.mapResponseToForm(res);
       } else {
@@ -90,7 +90,10 @@ export class AddReportConfigurationComponent {
     })
   }
   private mapResponseToForm(res: any): void {
-    this.queryNameList = res.mnrmReportQueries.map((item: any) => item.Name);
+    this.queryNameList = res.mnrmReportQueries.map((item: any) => ({
+      ID: item.ID,
+      query: item.Name
+    }));
     this.mnrmReportParameters = res.mnrmReportParameters;
     this.mnrmReportParameters$ = of(this.mnrmReportParameters);
 
@@ -105,8 +108,8 @@ export class AddReportConfigurationComponent {
   initialiseReportConfigForm() {
 
     this.reportForm = this.fb.group({
-      ID: [null],
-      SiteID: [null],
+      ID: [0],
+      SiteID: [0],
       reportName: [''],
       rdlFilePath: [''],
       emailBody: [''],
@@ -114,6 +117,7 @@ export class AddReportConfigurationComponent {
       mnrmReportParameters: this.fb.array([]),
       sourceQuery: [''],
       queryName: [''],
+      paramID: [0],
       labelName: [''],
       fieldName: [''],
       fieldType: [''],
@@ -136,19 +140,29 @@ export class AddReportConfigurationComponent {
     const queryNameControl = this.reportForm.get('queryName');
     const name = queryNameControl?.value?.trim();
 
-    if (name && !this.queryNameList.includes(name)) {
-      this.queryNameList.push(name);
+    if (name && !this.queryNameList.some(item => item.query === name)) {
+      this.queryNameList.push({ ID: 0, query: name });
       queryNameControl?.reset();
     }
   }
 
   removeQueryName(index: number) {
-    this.queryNameList.splice(index, 1);
+   // this.queryNameList.splice(index, 1);
+    const queryID = this.queryNameList[index].ID;
+    if (queryID > 0) {
+      this.reportService.deleteReportQuery(String(queryID)).subscribe((res: any) => {
+        if (res) {
+          if (String(res.Type).toLowerCase === "Success".toLowerCase) {
+            this.queryNameList.splice(index, 1);
+          }
+        }
+      })
+    }
   }
 
-  removeQuery(index: number) {
-    this.queries.splice(index, 1);
-  }
+  // removeQuery(index: number) {
+  //   this.queries.splice(index, 1);
+  // }
 
   removeParameter() {
 
@@ -156,6 +170,7 @@ export class AddReportConfigurationComponent {
   addParameter() {
 
     const newParamObject = {
+      ID: this.reportForm.value.paramID,
       Label: this.reportForm.value.labelName,
       ParameterFieldName: this.reportForm.value.fieldName,
       Type: this.reportForm.value.fieldType,
@@ -167,11 +182,21 @@ export class AddReportConfigurationComponent {
         this.operationType === "Edit" ? "edit" : "create"
       ).controls,
     };
-    this.mnrmReportParameters = [...this.mnrmReportParameters, newParamObject];
+
+    if (this.paramterBtnText === "Update Parameter") {
+      const index = this.mnrmReportParameters.findIndex(
+        param => param.ID === this.reportForm.value.paramID
+      );
+      if (index !== -1) {
+
+        this.mnrmReportParameters[index] = { ...this.mnrmReportParameters[index], ...newParamObject };
+      }
+    } else {
+      this.mnrmReportParameters = [...this.mnrmReportParameters, newParamObject];
+    }
     this.mnrmReportParameters$ = of(this.mnrmReportParameters);
 
     this.resetReportParamFields();
-    //console.log('this.mnrmReportParameters', this.mnrmReportParameters);
   }
 
   resetReportParamFields() {
@@ -188,6 +213,7 @@ export class AddReportConfigurationComponent {
     this.paramterBtnText = "Update Parameter"
 
     this.reportForm.patchValue({
+      paramID: paramRow.ID,
       labelName: paramRow.Label,
       fieldName: paramRow.ParameterFieldName,
       fieldType: paramRow.Type,
@@ -196,12 +222,19 @@ export class AddReportConfigurationComponent {
     });
   }
   deleteRow(paramRow: any) {
-    const index = this.mnrmReportParameters.findIndex(r => r.ID === paramRow.ID);
-    if (index > -1) {
-      this.mnrmReportParameters.splice(index, 1);
-      this.mnrmReportParameters = [...this.mnrmReportParameters]; // triggers change detection
-      this.mnrmReportParameters$ = of(this.mnrmReportParameters);
-    }
+
+    this.reportService.deleteReportParameter(paramRow.ID).subscribe((res: any) => {
+      if (res) {
+        if (String(res.Type).toLowerCase === "Success".toLowerCase) {
+          const index = this.mnrmReportParameters.findIndex(r => r.ID === paramRow.ID);
+          if (index > -1) {
+            this.mnrmReportParameters.splice(index, 1);
+            this.mnrmReportParameters = [...this.mnrmReportParameters]; // triggers change detection
+            this.mnrmReportParameters$ = of(this.mnrmReportParameters);
+          }
+        }
+      }
+    })
   }
 
   populateParamters() {
@@ -246,9 +279,9 @@ export class AddReportConfigurationComponent {
 
     for (let index = 0; index < this.queryNameList.length; index++) {
       const queryObject: MnrmReportQuery = {
-        ID: 0,
+        ID: this.queryNameList[index].ID,
         ReportID: 0,
-        Name: this.queryNameList[index],
+        Name: this.queryNameList[index].query,
         IsActive: true,
         CrtByTokenID: 0,
         CrtDate: this.dateTimeNow,
@@ -263,7 +296,7 @@ export class AddReportConfigurationComponent {
 
     for (let index = 0; index < this.mnrmReportParameters.length; index++) {
       const paramObject: MnrmReportParameter = {
-        ID: 0,
+        ID: this.mnrmReportParameters[index].ID,
         ReportID: 0,
         Label: this.mnrmReportParameters[index].Label,
         ParameterFieldName: this.mnrmReportParameters[index].ParameterFieldName,
@@ -284,7 +317,7 @@ export class AddReportConfigurationComponent {
     this.buildupReportData();
     this.buildMnrmReportQueriesObject();
     this.buildMnrmReportParametersObject();
-    console.log('this.mnrmReportObject', this.mnrmReportObject);
+    //console.log('this.mnrmReportObject', this.mnrmReportObject);
     // const reportConfigData = this.reportForm.value;
 
     this.reportService.saveReportParameters(this.mnrmReportObject, 4).subscribe((res: any) => {

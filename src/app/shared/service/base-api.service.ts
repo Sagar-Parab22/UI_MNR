@@ -149,6 +149,16 @@ export class BaseApiService {
     return this.http.delete<TResponse>(url, { headers });
   }
 
+  delete<TResponse>(
+    url: string,
+    headersObj: { [key: string]: string },
+  ): Observable<TResponse> {
+   
+    const headers = new HttpHeaders(headersObj);
+
+    return this.http.delete<TResponse>(url, { headers });
+  }
+
   // deleteWithBodyOnly<TResponse>(
   //   url: string,
   //   body: any,

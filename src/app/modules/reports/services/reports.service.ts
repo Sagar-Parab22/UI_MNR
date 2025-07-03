@@ -41,4 +41,12 @@ export class ReportsService {
     return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_CONFIG_DETAILS,{ID:reportID});
   }
 
+  deleteReportParameter(paramID:string):Observable<any>  {
+    return this.baseApiService.delete(API_URLS.REPORTS.DELETE_PARAMETERS,{ID:paramID});
+  }
+
+  deleteReportQuery(queryID:string):Observable<any>  {
+    return this.baseApiService.delete(API_URLS.REPORTS.DELETE_QUERY,{ID:queryID});
+  }
+
 }

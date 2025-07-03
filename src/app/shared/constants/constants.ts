@@ -187,6 +187,8 @@ export const API_URLS = {
     SAVE_REPORT_CONFIG: "ReportCreation/ReportConfigSave",
     GET_REPORT_CONFIG: "ReportCreation/GetReportConfigList",
     GET_REPORT_CONFIG_DETAILS: "ReportCreation/GetReportConfigItem",
+    DELETE_PARAMETERS: "ReportCreation/DeleteReportParameter",
+    DELETE_QUERY: "ReportCreation/DeleteReportQuries",//By Nikhil Tembhe
   },
 
   // Settings
