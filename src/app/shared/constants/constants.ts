@@ -180,6 +180,13 @@ export const API_URLS = {
     GENERATE: "/api/reports/generate",
     DOWNLOAD: "/api/reports/download",
     LIST: "/api/reports/list",
+    FIELD_TYPES: "ReportCreation/GetFieldTypes",
+    TYPE_LIST: "ReportCreation/GetReportTypeList",
+    SAVE_REPORT_PARAMETERS: "ReportCreation/SaveReportParameters",
+    GET_REPORT_PARAMETERS: "ReportCreation/GetReportParameters",
+    SAVE_REPORT_CONFIG: "ReportCreation/ReportConfigSave",
+    GET_REPORT_CONFIG: "ReportCreation/GetReportConfigList",
+    GET_REPORT_CONFIG_DETAILS: "ReportCreation/GetReportConfigItem",
   },
 
   // Settings
