@@ -15,6 +15,7 @@ import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
+import { downloadFileFromAssets } from "../../../../../shared/utils/file-download.util";
 
 @Component({
   selector: "app-hours-contract",
@@ -189,5 +190,10 @@ export class HoursContractComponent {
     if (this.fileInput && this.fileInput.nativeElement) {
       this.fileInput.nativeElement.value = "";
     }
+  }
+
+  downloadTemplate(): void {
+    // Download Excel template from assets
+    downloadFileFromAssets('files/Hours Contract Template.xlsx', 'HoursContractTemplate.xlsx');
   }
 }
