@@ -143,9 +143,9 @@ export class ReportListComponent implements OnInit {
     this.reportService.downloadReport(String(row.ID)).subscribe((response: ArrayBuffer) => {
       console.log('byte response', response);
       if(row.ReportFiletype==='PDF'){
-        this.downloadFileFromByteArray(response, row.ReportName+'.pdf', 'application/pdf');
+        this.downloadFileFromByteArray(response, row.ReportQueueName+'.pdf', 'application/pdf');
       }else{
-        this.downloadFileFromByteArray(response, row.ReportName+'.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        this.downloadFileFromByteArray(response, row.ReportQueueName+'.xls', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       }
     });
   }
