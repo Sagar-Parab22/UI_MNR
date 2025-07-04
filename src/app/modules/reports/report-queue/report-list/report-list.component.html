@@ -80,14 +80,14 @@
             *ngFor="let row of pagedRows; let i = index"
             class="border border-border-grey even:bg-table-row"
           >
-            <td class="px-2 py-2">{{ row.reportId }}</td>
-            <td class="px-2 py-2">{{ row.reportName }}</td>
-            <td class="px-2 py-2">{{ row.reportType }}</td>
-            <td class="px-2 py-2">{{ row.fileType }}</td>
-            <td class="px-2 py-2">{{ row.downloads }}</td>
-            <td class="px-2 py-2">{{ row.createdBy }}</td>
+            <td class="px-2 py-2">{{ row.ID }}</td>
+            <td class="px-2 py-2">{{ row.ReportName }}</td>
+            <td class="px-2 py-2">{{ row.ReportType }}</td>
+            <td class="px-2 py-2">{{ row.ReportFiletype }}</td>
+            <td class="px-2 py-2">{{ row.NoOfDownload }}</td>
+            <td class="px-2 py-2">{{ 'BY'}}</td>
             <td class="px-2 py-2">
-              {{ row.createdOn | date : "dd MMM yyyy HH:mm" }}
+              {{ row.CrtDate| date : "dd MMM yyyy HH:mm" }}
             </td>
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center gap-2">

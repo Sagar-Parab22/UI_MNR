@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { ExcelExportService } from '../../../../shared/components/export-excel/export-excel.service';
 import { TableColumnSort } from '../../../masters/models/table-col-sort';
 import { LIST_REPORT_COLUMNS } from '../../table-configs/report.columns';
@@ -10,6 +10,8 @@ import { PaginationComponent } from '../../../../shared/components/pagination/pa
 import { RecordsPerPageComponent } from '../../../../shared/components/records-per-page/records-per-page.component';
 import { SortableTableComponent } from '../../../../shared/components/sortable-table/sortable-table.component';
 import { StatusMessageComponent } from '../../../../shared/components/status-message/status-message.component';
+import { ReportsService } from '../../services/reports.service';
+import { ReportConfigMetadata } from '../../models/report.model';
 
 @Component({
   selector: 'app-report-configuration-list',
@@ -21,7 +23,7 @@ import { StatusMessageComponent } from '../../../../shared/components/status-mes
     PaginationComponent,
     SortableTableComponent,
     ReactiveFormsModule,
-    StatusMessageComponent,],
+    StatusMessageComponent,RouterModule],
   templateUrl: './report-configuration-list.component.html',
   styleUrl: './report-configuration-list.component.css'
 })
@@ -30,10 +32,11 @@ export class ReportConfigurationListComponent {
   excelExportService = inject(ExcelExportService);
 
   rows: any[] = [];
-  pagedRows: any[] = [];
+  pagedRows: ReportConfigMetadata[] = [];
   originalRows: any[] = [];
   filteredRows: any[] = [];
   filterForm!: FormGroup;
+  reportService = inject(ReportsService);
 
   pageSize = 10;
   currentPage = 1;
@@ -43,6 +46,9 @@ export class ReportConfigurationListComponent {
   constructor(private router: Router) {}
 
   ngOnInit(): void {
+
+    this.populateReportConfigList();
+
     this.filterForm = this.fb.group({
       searchTerm: [''],
       reportType: ['All'],  // Default to 'All'
@@ -72,6 +78,15 @@ export class ReportConfigurationListComponent {
   
     this.applyFilter(); // apply initially
     this.updatePagedRows();
+  }
+
+  populateReportConfigList() {
+    this.reportService.getReportConfigList().subscribe((res: ReportConfigMetadata[]) => {
+      if (res.length > 0) {
+        console.log('res-ConfigList', res)
+        this.pagedRows = res;
+      }
+    })
   }
   
 
