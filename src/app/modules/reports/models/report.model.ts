@@ -90,3 +90,13 @@ export interface MnrmReport extends Auditable {
     IsMandatory: boolean;
     [key: string]: any; // For additional fields
   }
+
+  export interface ReportQueueParameter {
+    ID: number;
+    CrtDate: string;
+    IsActive: boolean;
+    QueueID: number;
+    ParameterID: number;
+    Type: string;         // Consider using a union type like 'DropDown' | 'DateTime' if known
+    Value: string;        // ISO string for date or other string values
+  }

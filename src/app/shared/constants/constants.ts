@@ -191,7 +191,10 @@ export const API_URLS = {
     DELETE_QUERY: "ReportCreation/DeleteReportQuries",//By Nikhil Tembhe
     GET_REPORT_LIST: "ReportCreation/GetReportList",
     GET_REPORT_FILETYPE_LIST:"ReportCreation/GetReportFileTypeList",
-    GET_REPORT_PARAM_LIST:"ReportCreation/GetReportParameterList"
+    GET_REPORT_PARAM_LIST:"ReportCreation/GetReportParameterList",
+    GET_REPORT_QUERYDATA_LIST:"ReportCreation/GetQueryDataList",
+    SAVE_REPORT_CREATION:"ReportCreation/ReportCreationSave",
+    DOWNLOAD_REPORT: "ReportCreation/DownloadReportFile",
   },
 
   // Settings

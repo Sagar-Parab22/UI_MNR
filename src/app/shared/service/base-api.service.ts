@@ -68,6 +68,19 @@ export class BaseApiService {
   //   return this.http.get<TResponse>(url, { headers });
   // }
 
+  getWithHeadersDownload<TResponse>(
+    url: string,
+    bodyParams?: any,
+    headerParams?: { [key: string]: string },
+    responseType: 'arraybuffer' | 'json' = 'json'
+  ): Observable<TResponse> {
+    const headers = new HttpHeaders(headerParams || {});
+    return this.http.get<TResponse>(url, {
+      headers,
+      responseType: responseType as any // important cast
+    });
+  }
+
   getWithHeaders<TResponse>(
     url: string,
     headersObj: { [key: string]: string },

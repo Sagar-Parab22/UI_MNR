@@ -61,4 +61,25 @@ export class ReportsService {
     return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_PARAM_LIST,{ReportID:reportID});
   }
 
+  getReportQueryDataList(paramID:string):Observable<any>  {
+    //return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_PARAM_LIST,{ReportID:reportID});
+    return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_QUERYDATA_LIST,{ID:paramID,SiteID:'4'});
+  }
+
+  saveReportCreation(data:any,userId:string):Observable<any>  {
+    const headers = new HttpHeaders({
+      'userId': userId,
+    });
+    return this.baseApiService.posts(API_URLS.REPORTS.SAVE_REPORT_CREATION,data,{headers});
+  }
+
+  getDropdownOptionsById(paramId: string): Observable<{ Id: any; Name: string }[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_QUERYDATA_LIST,{ID:paramId,SiteID:'4'});
+  }
+
+  downloadReport(reportId: string): Observable<any> {
+    
+    return this.baseApiService.getWithHeadersDownload(API_URLS.REPORTS.DOWNLOAD_REPORT,null,{ID:reportId,userId:'4'}, 'arraybuffer');
+  }
+
 }

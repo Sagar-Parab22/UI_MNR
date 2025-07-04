@@ -44,7 +44,7 @@ export class ReportListComponent implements OnInit {
   reportTypes: string[] = ['Sales', 'Inventory', 'Finance'];
   columns: TableColumnSort[] = LIST_REPORT_COLUMNS;
   reportService = inject(ReportsService);
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     this.filterForm = this.fb.group({
@@ -52,38 +52,17 @@ export class ReportListComponent implements OnInit {
       reportType: ['All'],  // Default to 'All'
     });
 
-    this. populateReportList();
-  
-    // this.originalRows = [
-    //   {
-    //     reportId: 1,
-    //     reportName: 'Sales Q1',
-    //     reportType: 'Sales',
-    //     fileType: 'PDF',
-    //     downloads: 5,
-    //     createdBy: 'Admin',
-    //     createdOn: new Date(),
-    //   },
-    //   {
-    //     reportId: 2,
-    //     reportName: 'Inventory Overview',
-    //     reportType: 'Inventory',
-    //     fileType: 'XLSX',
-    //     downloads: 8,
-    //     createdBy: 'Manager',
-    //     createdOn: new Date(),
-    //   },
-    // ];
-  
+    this.populateReportList();
+
     this.rows = [...this.originalRows];
     this.filteredRows = [...this.originalRows];
-  
+
     this.filterForm.valueChanges.subscribe(() => this.applyFilter());
-  
+
     this.applyFilter(); // apply initially
     this.updatePagedRows();
   }
-  
+
   populateReportList() {
     this.reportService.getReportList().subscribe((response: ReportQueueItem[]) => {
       console.log(response);
@@ -99,7 +78,7 @@ export class ReportListComponent implements OnInit {
   applyFilter(): void {
     const searchTerm = this.filterForm.get('searchTerm')?.value?.toLowerCase() || '';
     const reportType = this.filterForm.get('reportType')?.value || 'All';
-  
+
     this.rows = this.originalRows.filter((row) => {
       const matchesSearch = Object.values(row).some((val) =>
         val?.toString().toLowerCase().includes(searchTerm)
@@ -107,12 +86,12 @@ export class ReportListComponent implements OnInit {
       const matchesType = reportType === 'All' ? true : row.reportType === reportType;
       return matchesSearch && matchesType;
     });
-  
+
     this.filteredRows = [...this.rows];
     this.currentPage = 1;
     this.updatePagedRows();
   }
-  
+
 
   onReportChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
@@ -161,9 +140,27 @@ export class ReportListComponent implements OnInit {
 
   downloadReport(row: any): void {
     console.log('Download:', row);
+    this.reportService.downloadReport(String(row.ID)).subscribe((response: ArrayBuffer) => {
+      console.log('byte response', response);
+      if(row.ReportFiletype==='PDF'){
+        this.downloadFileFromByteArray(response, row.ReportName+'.pdf', 'application/pdf');
+      }else{
+        this.downloadFileFromByteArray(response, row.ReportName+'.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      }
+    });
   }
 
-  addNewReport(){
+  addNewReport() {
     this.router.navigate(["/reports/add"]);
+  }
+
+  downloadFileFromByteArray(byteArray: ArrayBuffer, fileName: string, fileType: string): void {
+    const blob = new Blob([byteArray], { type: fileType });
+  const url = window.URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  link.click();
+  window.URL.revokeObjectURL(url);
   }
 }
