@@ -64,3 +64,29 @@ export interface MnrmReport extends Auditable {
     ID: number;
     query: string;
   }
+
+  export interface ReportQueueItem {
+    ID: number;
+    CrtDate: string;
+    IsActive: boolean;
+    IsComplete: number;
+    NoOfDownload: number;
+    ReportCompleteDate: string | null;
+    ReportFiletype: string;
+    ReportName: string;
+    ReportQueueName: string;
+    ReportType: string;
+    RptFileName: string;
+    Status: string;
+    Type: string;
+  }
+
+  export interface ReportParameter {
+    ID: number;
+    Label: string;
+    Type: string;
+    ParameterFieldName: string;
+    SourceQuery?: string;
+    IsMandatory: boolean;
+    [key: string]: any; // For additional fields
+  }

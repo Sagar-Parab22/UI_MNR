@@ -10,6 +10,8 @@ import { SortableTableComponent } from '../../../../shared/components/sortable-t
 import { StatusMessageComponent } from '../../../../shared/components/status-message/status-message.component';
 import { TableColumnSort } from '../../../masters/models/table-col-sort';
 import { LIST_REPORT_COLUMNS } from '../../table-configs/report.columns';
+import { ReportsService } from '../../services/reports.service';
+import { ReportQueueItem } from '../../models/report.model';
 
 
 @Component({
@@ -31,7 +33,7 @@ export class ReportListComponent implements OnInit {
   excelExportService = inject(ExcelExportService);
 
   rows: any[] = [];
-  pagedRows: any[] = [];
+  pagedRows: ReportQueueItem[] = [];
   originalRows: any[] = [];
   filteredRows: any[] = [];
   filterForm!: FormGroup;
@@ -41,6 +43,7 @@ export class ReportListComponent implements OnInit {
 
   reportTypes: string[] = ['Sales', 'Inventory', 'Finance'];
   columns: TableColumnSort[] = LIST_REPORT_COLUMNS;
+  reportService = inject(ReportsService);
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -48,27 +51,29 @@ export class ReportListComponent implements OnInit {
       searchTerm: [''],
       reportType: ['All'],  // Default to 'All'
     });
+
+    this. populateReportList();
   
-    this.originalRows = [
-      {
-        reportId: 1,
-        reportName: 'Sales Q1',
-        reportType: 'Sales',
-        fileType: 'PDF',
-        downloads: 5,
-        createdBy: 'Admin',
-        createdOn: new Date(),
-      },
-      {
-        reportId: 2,
-        reportName: 'Inventory Overview',
-        reportType: 'Inventory',
-        fileType: 'XLSX',
-        downloads: 8,
-        createdBy: 'Manager',
-        createdOn: new Date(),
-      },
-    ];
+    // this.originalRows = [
+    //   {
+    //     reportId: 1,
+    //     reportName: 'Sales Q1',
+    //     reportType: 'Sales',
+    //     fileType: 'PDF',
+    //     downloads: 5,
+    //     createdBy: 'Admin',
+    //     createdOn: new Date(),
+    //   },
+    //   {
+    //     reportId: 2,
+    //     reportName: 'Inventory Overview',
+    //     reportType: 'Inventory',
+    //     fileType: 'XLSX',
+    //     downloads: 8,
+    //     createdBy: 'Manager',
+    //     createdOn: new Date(),
+    //   },
+    // ];
   
     this.rows = [...this.originalRows];
     this.filteredRows = [...this.originalRows];
@@ -79,6 +84,17 @@ export class ReportListComponent implements OnInit {
     this.updatePagedRows();
   }
   
+  populateReportList() {
+    this.reportService.getReportList().subscribe((response: ReportQueueItem[]) => {
+      console.log(response);
+      this.pagedRows = response;
+      this.rows = response;
+      this.originalRows = [...this.rows];
+      this.filteredRows = [...this.rows];
+      this.applyFilter();
+    });
+  }
+
 
   applyFilter(): void {
     const searchTerm = this.filterForm.get('searchTerm')?.value?.toLowerCase() || '';

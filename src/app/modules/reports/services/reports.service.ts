@@ -49,4 +49,16 @@ export class ReportsService {
     return this.baseApiService.delete(API_URLS.REPORTS.DELETE_QUERY,{ID:queryID});
   }
 
+  getReportList():Observable<any>  {
+    return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_LIST,{userId: '4', siteId :'4'});
+  }
+
+  getReportFileTypeList():Observable<any>  {
+    return this.baseApiService.get(API_URLS.REPORTS.GET_REPORT_FILETYPE_LIST);
+  }
+
+  getReportParamList(reportID:string):Observable<any>  {
+    return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_PARAM_LIST,{ReportID:reportID});
+  }
+
 }

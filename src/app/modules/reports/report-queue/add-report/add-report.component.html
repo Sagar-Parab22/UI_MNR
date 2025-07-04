@@ -34,10 +34,10 @@
     <!-- Report Type -->
     <div>
       <label class="text-400 block">Report Type</label>
-      <select formControlName="reportType" class="textbox-180 text-400">
+      <select formControlName="reportType" class="textbox-180 text-400" (change)="onReportNameSelect($event)">
         <option value="" disabled>Select Report Type</option>
-        <option *ngFor="let type of reportTypes" [value]="type">
-          {{ type }}
+        <option *ngFor="let type of reportTypes" [value]="type.ID">
+          {{ type.Name }}
         </option>
       </select>
     </div>
@@ -47,15 +47,53 @@
       <p class="text-400">Report File Type</p>
       <select class="textbox-180 text-400" formControlName="fileType">
         <option value="" disabled>Select File Type</option>
-        <option *ngFor="let type of fileTypes" [value]="type">
-          {{ type }}
+        <option *ngFor="let type of fileTypes" [value]="type.ID">
+          {{ type.Name }}
         </option>
       </select>
     </div>
   </div>
 
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+    <ng-container *ngFor="let param of parameterList">
+      <div [formGroup]="reportForm">
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          {{ param.Label }}
+        </label>
+  
+        <!-- DropDown -->
+        <select
+          *ngIf="param.Type === 'DropDown'"
+          [formControlName]="param.ParameterFieldName"
+          class="w-full border border-gray-300 rounded px-2 py-1"
+        >
+          <option value="">Select</option>
+          <!-- <option *ngFor="let opt of getDropdownOptions(param)" [value]="opt.ID">
+            {{ opt.Name }}
+          </option> -->
+        </select>
+  
+        <!-- DateTime -->
+        <input
+          *ngIf="param.Type === 'DateTime'"
+          type="datetime-local"
+          [formControlName]="param.ParameterFieldName"
+          class="w-full border border-gray-300 rounded px-2 py-1"
+        />
+  
+        <!-- Default: Text -->
+        <input
+          *ngIf="param.Type !== 'DropDown' && param.Type !== 'DateTime'"
+          type="text"
+          [formControlName]="param.ParameterFieldName"
+          class="w-full border border-gray-300 rounded px-2 py-1"
+        />
+      </div>
+    </ng-container>
+  </div>
+
   <!-- Dynamic Section -->
-  <div class="mt-6" [ngSwitch]="reportForm.get('reportType')?.value">
+  <!-- <div class="mt-6" [ngSwitch]="reportForm.get('reportType')?.value">
     <app-dump-report *ngSwitchCase="'Dump Report'"></app-dump-report>
     <app-spare-part-usage
       *ngSwitchCase="'Spare Part usage'"
@@ -68,7 +106,7 @@
     <div *ngSwitchDefault class="text-gray-500">
       Select a report type to continue.
     </div>
-  </div>
+  </div> -->
 
   <!-- Buttons -->
   <div class="flex justify-end gap-2 mt-6">
