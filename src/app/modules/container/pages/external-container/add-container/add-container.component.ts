@@ -108,6 +108,7 @@ export class AddContainerComponent
       CrtBy: [""], // Added for completeness
       PhysicalInFlw: [""],
       MFgCode: [""],
+      EIRNo: [""],
     });
   }
 

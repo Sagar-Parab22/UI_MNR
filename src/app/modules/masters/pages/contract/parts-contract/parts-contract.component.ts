@@ -15,6 +15,7 @@ import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
+import { downloadFileFromAssets } from "../../../../../shared/utils/file-download.util";
 
 interface ContractCode {
   contractCode: string;
@@ -221,5 +222,9 @@ export class PartsContractComponent {
         this.markFormGroupTouched(control);
       }
     });
+  }
+
+  downloadTemplate(): void {
+    downloadFileFromAssets('files/Part Contract Template.xlsx', 'PartContractTemplate.xlsx');
   }
 }
