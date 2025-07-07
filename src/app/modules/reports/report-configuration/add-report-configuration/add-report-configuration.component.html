@@ -74,15 +74,36 @@
         <input type="text" class="border border-gray-300 rounded px-2 py-1 w-full" formControlName="fieldName" />
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Field Type<span
-            class="text-red-500">*</span></label>
-        <!-- <input type="text" class="border border-gray-300 rounded px-2 py-1 w-full" formControlName="fieldType" /> -->
-        <select class="border border-gray-300 rounded px-2 py-1 w-full" formControlName="fieldType">
+      <div class="relative">
+        <label class="block text-sm font-medium text-gray-700 mb-1 flex items-center gap-1">
+          Field Type<span class="text-red-500">*</span>
+      
+          <span
+            *ngIf="reportForm.get('fieldType')?.value === 'DateTime'"
+            class="relative group cursor-pointer text-blue-500"
+          >
+            <i class="fa fa-info-circle"></i>
+      
+            <!-- Tooltip above the icon -->
+            <div
+              class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-max bg-yellow-100 text-yellow-900 text-xs rounded px-2 py-1 shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10 whitespace-nowrap"
+            >
+              {{ tooltipText }}
+            </div>
+          </span>
+        </label>
+      
+        <select
+          class="border border-gray-300 rounded px-2 py-1 w-full"
+          formControlName="fieldType"
+        >
           <option value="" disabled>Select Field Type</option>
-          <option *ngFor="let type of fieldTypesList" [value]="type.value">{{ type.value }}</option>
+          <option *ngFor="let type of fieldTypesList" [value]="type.value">
+            {{ type.value }}
+          </option>
         </select>
       </div>
+      
 
       <div class="col-span-1 sm:col-span-2">
         <label class="block text-sm font-medium text-gray-700 mb-1">Is Mandatory?<span
@@ -98,6 +119,7 @@
           </label>
         </div>
       </div>
+
     </div>
     <div class="mb-4">
       <label class="block text-sm font-medium text-gray-700 mb-1">Source Query</label>
@@ -110,7 +132,8 @@
       </button>
     </div>
     <app-sortable-table [data$]="mnrmReportParameters$" [columns]="columns" [showActions]="true"
-      (editRow)="editRow($event) " (deleteRow)="deleteRow($event)" [canEdit]="true" [canDelete]="true"></app-sortable-table>
+      (editRow)="editRow($event) " (deleteRow)="deleteRow($event)" [canEdit]="true"
+      [canDelete]="true"></app-sortable-table>
 
   </div>
 
