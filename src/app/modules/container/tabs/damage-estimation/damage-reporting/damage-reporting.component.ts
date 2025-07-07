@@ -326,12 +326,11 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-         setTimeout(() => {
-          this.statusMessage = response.description;
-          this.statusType = response.type;
-         }, 1000);
-          console.log("Estimate submitted successfully:", response.description);
+        //  setTimeout(() => {
           this.damageReportingMessage = response.description;
+          this.statusType = "error";
+        //  }, 1000);s
+          this.damageReportingMessage = response.messages[0].description;
           setTimeout(() => {
             this.damageReportingMessage = "";
           }, 1000);
