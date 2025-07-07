@@ -306,9 +306,7 @@ export class LayoutComponent implements OnInit {
   }
 
   getSite() {
-    // this.http.get("http://127.0.0.1:8000/DepotOperations/").subscribe((res: any) => {
-    //   this.siteList = res;
-    // });
+
   }
 
   showMasthead() {
