@@ -53,6 +53,7 @@ export class AddReportConfigurationComponent {
   fieldTypesList: any[] = []
   reportId: number = 0;
   editFlag = false;
+  tooltipText = "For Date Range insert FromDate parameter before ToDate"
 
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
@@ -196,6 +197,8 @@ export class AddReportConfigurationComponent {
     }
     this.mnrmReportParameters$ = of(this.mnrmReportParameters);
 
+    //console.log('is mandatory mnrmReportParameters', this.mnrmReportParameters);
+
     this.resetReportParamFields();
   }
 
@@ -262,7 +265,7 @@ export class AddReportConfigurationComponent {
   }
   buildupReportData() {
 
-    this.mnrmReportObject.ID = 0;
+    this.mnrmReportObject.ID = this.editFlag ? this.reportId : 0;
     this.mnrmReportObject.SiteID = 4;
     this.mnrmReportObject.Name = this.reportForm.value.reportName;
     this.mnrmReportObject.TypeID = this.reportForm.value.reportType;
@@ -272,7 +275,6 @@ export class AddReportConfigurationComponent {
       this.mnrmReportObject.CrtDate = this.dateTimeNow,
       this.mnrmReportObject.MdByTokenID = 0,
       this.mnrmReportObject.MdDate = this.dateTimeNow
-
   }
 
   buildMnrmReportQueriesObject() {
@@ -280,7 +282,7 @@ export class AddReportConfigurationComponent {
     for (let index = 0; index < this.queryNameList.length; index++) {
       const queryObject: MnrmReportQuery = {
         ID: this.queryNameList[index].ID,
-        ReportID: 0,
+        ReportID: this.editFlag ? this.reportId : 0,
         Name: this.queryNameList[index].query,
         IsActive: true,
         CrtByTokenID: 0,
@@ -297,11 +299,11 @@ export class AddReportConfigurationComponent {
     for (let index = 0; index < this.mnrmReportParameters.length; index++) {
       const paramObject: MnrmReportParameter = {
         ID: this.mnrmReportParameters[index].ID,
-        ReportID: 0,
+        ReportID: this.editFlag ? this.reportId : 0,
         Label: this.mnrmReportParameters[index].Label,
         ParameterFieldName: this.mnrmReportParameters[index].ParameterFieldName,
         Type: this.mnrmReportParameters[index].Type,
-        IsMandatory: this.mnrmReportParameters[index].isMandatory,
+        IsMandatory: this.mnrmReportParameters[index].IsMandatory,
         SourceQuery: this.mnrmReportParameters[index].SourceQuery,
         IsActive: this.mnrmReportParameters[index].IsActive,
         CrtByTokenID: 0,
