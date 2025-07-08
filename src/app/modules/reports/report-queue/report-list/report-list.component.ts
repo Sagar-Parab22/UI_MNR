@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ExcelExportService } from '../../../../shared/components/export-excel/export-excel.service';
 import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
@@ -24,7 +24,7 @@ import { ReportQueueItem } from '../../models/report.model';
     PaginationComponent,
     SortableTableComponent,
     ReactiveFormsModule,
-    StatusMessageComponent,],
+    StatusMessageComponent, RouterModule],
   templateUrl: './report-list.component.html',
   styleUrl: './report-list.component.css'
 })
@@ -40,10 +40,13 @@ export class ReportListComponent implements OnInit {
 
   pageSize = 10;
   currentPage = 1;
-
+  reportId: number = 0;
+  editFlag = false;
+  addReportBtnText = "Create Report"
   reportTypes: string[] = ['Sales', 'Inventory', 'Finance'];
   columns: TableColumnSort[] = LIST_REPORT_COLUMNS;
   reportService = inject(ReportsService);
+  route = inject(ActivatedRoute)
   constructor(private router: Router) { }
 
   ngOnInit(): void {
@@ -142,10 +145,10 @@ export class ReportListComponent implements OnInit {
     console.log('Download:', row);
     this.reportService.downloadReport(String(row.ID)).subscribe((response: ArrayBuffer) => {
       console.log('byte response', response);
-      if(row.ReportFiletype==='PDF'){
-        this.downloadFileFromByteArray(response, row.ReportQueueName+'.pdf', 'application/pdf');
-      }else{
-        this.downloadFileFromByteArray(response, row.ReportQueueName+'.xls', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      if (row.ReportFiletype === 'PDF') {
+        this.downloadFileFromByteArray(response, row.ReportQueueName + '.pdf', 'application/pdf');
+      } else {
+        this.downloadFileFromByteArray(response, row.ReportQueueName + '.xls', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       }
     });
   }
@@ -156,11 +159,11 @@ export class ReportListComponent implements OnInit {
 
   downloadFileFromByteArray(byteArray: ArrayBuffer, fileName: string, fileType: string): void {
     const blob = new Blob([byteArray], { type: fileType });
-  const url = window.URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
-  link.click();
-  window.URL.revokeObjectURL(url);
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    window.URL.revokeObjectURL(url);
   }
 }

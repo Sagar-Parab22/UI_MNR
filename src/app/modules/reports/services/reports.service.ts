@@ -82,4 +82,8 @@ export class ReportsService {
     return this.baseApiService.getWithHeadersDownload(API_URLS.REPORTS.DOWNLOAD_REPORT,null,{ID:reportId,userId:'4'}, 'arraybuffer');
   }
 
+  getReportCreation(reportId: string): Observable<any> {
+    return this.baseApiService.getWithHeaders(API_URLS.REPORTS.GET_REPORT_CREATION,{ID:reportId});
+  }
+
 }

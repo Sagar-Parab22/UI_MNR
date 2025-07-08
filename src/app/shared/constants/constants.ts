@@ -195,6 +195,7 @@ export const API_URLS = {
     GET_REPORT_QUERYDATA_LIST:"ReportCreation/GetQueryDataList",
     SAVE_REPORT_CREATION:"ReportCreation/ReportCreationSave",
     DOWNLOAD_REPORT: "ReportCreation/DownloadReportFile",
+    GET_REPORT_CREATION:"ReportCreation/GetReportCreationItem"
   },
 
   // Settings
