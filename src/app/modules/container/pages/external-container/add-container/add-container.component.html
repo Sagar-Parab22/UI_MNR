@@ -80,37 +80,26 @@
       <div *ngIf="containerNoError">
         <small class="text-red-500">{{ containerNoError }}</small></div>
     </div>
-    <div>
+    <div style="width: 80%;">
       <label class="block text-400">Depot Size/Type <span class="text-red-500">*</span></label>
-      <select
+      <app-searchable-dropdown 
+        [items]="isoSizeTypeOptions"
+        [labelField]="'OperatorSizeType'"
+        [valueField]="'Id'"
+        [placeholder]="'Select ISO Size Type'"
         formControlName="OPSSizeType"
-        class="textbox-180 text-400"
-        (change)="onDepotSizeChange($event)"
-      >
-        <option value="">Select</option>
-        <option *ngFor="let option of isoSizeTypeOptions" [value]="option.Id">
-          {{ option.OperatorSizeType }}
-        </option>
-      </select>
-      <!-- <div
-        *ngIf="isFieldInvalid('OPSSizeType')"
-        class="text-red-500 text-sm mt-1"
-      >
-        Required field
-      </div> -->
+        (selectionChange)="onDepotSizeChange($event)"
+      ></app-searchable-dropdown>
     </div>
-
-    <div>
+    <div style="width: 80%;" >
       <label class="block text-400">Container ISO Size/Type <span class="text-red-500">*</span></label>
-      <select formControlName="SzTypeId" class="textbox-180 text-400">
-        <option value="">Select</option>
-        <option *ngFor="let option of isoSizeList" [value]="option.Id">
-          {{ option.ISOSzType }}
-        </option>
-      </select>
-      <!-- <div *ngIf="isFieldInvalid('SzTypeId')" class="text-red-500 text-sm mt-1">
-        Required field
-      </div> -->
+      <app-searchable-dropdown 
+        [items]="isoSizeList"
+        [labelField]="'ISOSzType'"
+        [valueField]="'Id'"
+        [placeholder]="'Select ISO Size Type'"
+        formControlName="SzTypeId"
+      ></app-searchable-dropdown>
     </div>
 
     <!-- Row 2 -->

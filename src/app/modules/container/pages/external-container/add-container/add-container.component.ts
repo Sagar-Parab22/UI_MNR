@@ -23,10 +23,11 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { UppercaseDirective } from "../../../../../shared/directives/uppercase.directive";
 import { DamageReportingService } from "../../../tabs/damage-estimation/damage-reporting/service/damage-reporting.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
 @Component({
   selector: "app-add-container",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, UppercaseDirective],
+  imports: [CommonModule, ReactiveFormsModule, UppercaseDirective, SearchableDropdownComponent],
   templateUrl: "./add-container.component.html",
   styleUrl: "./add-container.component.css",
 })
@@ -164,8 +165,8 @@ export class AddContainerComponent
       });
   }
 
-  onDepotSizeChange(event: Event): void {
-    const selectedDepotSize = (event.target as HTMLSelectElement).value;
+  onDepotSizeChange(event: any): void {
+    const selectedDepotSize = event.Id;
     const isoSizeTypeOption = this.isoSizeTypeOptions.find(
       (option) => option.Id === Number(selectedDepotSize)
     );
