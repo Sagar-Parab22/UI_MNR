@@ -89,23 +89,8 @@
 
     <!-- Row 2 -->
     <div class="flex flex-row mt-2">
-      <!-- <div class="w-[25%]">
-        <label class="text-400 block">Fr-Name</label>
-        <input
-          type="text"
-          class="textbox-180 text-400"
-          formControlName="frName"
-        />
-      </div> -->
-
       <div class="w-[25%]">
         <label class="text-400 block">Map Component Code</label>
-        <!-- <select class="textbox-420 text-400" formControlName="components">
-          <option>Select</option>
-          <option *ngFor="let item of componentCodeList" [value]="item.code">
-            {{ item.name }}
-          </option>
-        </select> -->
         <app-multi-select-dropdown
           formControlName="componentIds"
           [placeholder]="'Select Component Code'"
@@ -113,10 +98,13 @@
           optionValue="Code"
           [options]="masterService.componentIdsList"
           (optionChange)="repairTypeChanged($event)"
+          [maxDisplayItems]="3"
+          [searchable]="true"
+          [disabled]="false"
         >
         </app-multi-select-dropdown>
       </div>
-      <div class="w-[25%]">
+      <div class="w-[40%]">
         <label class="text-400 block">Map this code with Repair item</label>
         <app-multi-select-dropdown
           formControlName="repairIds"
@@ -125,6 +113,9 @@
           optionValue="Description"
           [options]="masterService.repairItemList"
           (optionChange)="repairTypeChanged($event)"
+          [maxDisplayItems]="3"
+          [searchable]="true"
+          [disabled]="false"
         >
         </app-multi-select-dropdown>
       </div>
