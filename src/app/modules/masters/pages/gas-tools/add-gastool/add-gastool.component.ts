@@ -61,8 +61,7 @@ export class AddGastoolComponent {
       DateOfPurchase: ["", Validators.required],
       IsActive: [true],
       CrtByTokenID: [UserUtil.getUserDetailID()],
-      MdByTokenID: [null],
-      MdDate: [null],
+      MdByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 
@@ -124,6 +123,7 @@ export class AddGastoolComponent {
         },
       });
     } else {
+      debugger;
       this.masterService.updateGasTools(this.gasToolForm.value).subscribe({
         next: (response) => {
           this.sharedService.triggerRefresh();

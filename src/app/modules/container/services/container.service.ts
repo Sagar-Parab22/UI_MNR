@@ -38,7 +38,7 @@ export class ContainerService {
 
   getDepotContainer(): Observable<any[]> {
     const params = new HttpParams()
-      .set("GeoId", "50")
+      .set("GeoId", "87")
       .set("Row", "0")
       .set("ContainerNo", "0");
     return this.http.get<any[]>(`${this.apiUrl}`, { params });
@@ -47,14 +47,14 @@ export class ContainerService {
   getContainerDetailsByNumber(containerno: string): Observable<any> {
     const params = new HttpParams()
       .set("containerno", containerno)
-      .set("GeoId", "50")
+      .set("GeoId", "87")
       .set("Row", "0");
     return this.http.get(`${this.apiUrl}`, { params });
   }
 
   searchContainers(query: string): Observable<any[]> {
     const params = new HttpParams()
-      .set("GeoId", "50")
+      .set("GeoId", "87")
       .set("Row", "0")
       .set("ContainerNo", query);
     return this.http.get<any[]>(`${this.apiUrl}`, { params });

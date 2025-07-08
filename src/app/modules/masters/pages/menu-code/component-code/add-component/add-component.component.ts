@@ -55,6 +55,7 @@ export class AddComponentComponent {
       // frName: [''],
       IsActive: [true],
       crtByTokenID: [UserUtil.getUserDetailID()],
+      mdByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 

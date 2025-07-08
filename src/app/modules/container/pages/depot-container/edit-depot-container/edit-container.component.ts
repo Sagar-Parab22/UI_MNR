@@ -58,6 +58,7 @@ export class EditContainerComponent implements OnInit {
   private destroy$ = new Subject<void>();
   qualityCodeList: QualityCode[] = [];
   conditionCodeList: ConditionCode[] = [];
+  manufacturerCode: number | undefined = 0;
 
   constructor(
     private fb: FormBuilder,
@@ -187,7 +188,7 @@ export class EditContainerComponent implements OnInit {
       CrtBy: [""],
       IsStandAlone: [""],
       Grade: [""],
-      MfgName: [""],
+      MFgCode: [""],
     });
   }
 
@@ -220,7 +221,7 @@ export class EditContainerComponent implements OnInit {
       (option) => option.Id === Number(selectedEstimateType)
     )?.Code;
     this.estimateType = estimateCode;
-    const MfgName = this.editForm.get("MfgName");
+    const MfgName = this.editForm.get("MFgCode");
     if (this.estimateType == "B" || this.estimateType == "U") {
       if (MfgName) {
         MfgName.setValidators(Validators.required);
@@ -228,7 +229,7 @@ export class EditContainerComponent implements OnInit {
       }
     } else {
       if (MfgName) {
-        const mfgNameControl = this.editForm.get("MfgName");
+        const mfgNameControl = this.editForm.get("MFgCode");
         if (mfgNameControl) {
           mfgNameControl.setValue("");
         }
@@ -337,6 +338,7 @@ export class EditContainerComponent implements OnInit {
         TruckNo: formValue.TruckNo,
         DriverName: formValue.DriverName,
         DriverLSCNo: formValue.DriverLSCNo,
+        MFgCode: String(this.manufacturerCode),
         GeoId: 4,
         CrtBy: "4",
         IsStandAlone: "false",
@@ -355,6 +357,19 @@ export class EditContainerComponent implements OnInit {
           this.sharedService2.setStatusMessage(message, "error");
           this.router.navigate(["/container/depot"]);
         },
+      });
+    }
+  }
+
+  onManufacturerChange(event: Event): void {
+    const selectedManufacturer = (event.target as HTMLSelectElement).value;
+    const manufacturer = this.ManufactureName.find(
+      (option: any) => option.Id === Number(selectedManufacturer)
+    );
+    this.manufacturerCode = manufacturer.Code;
+    if (manufacturer) {
+      this.editForm.patchValue({
+        MfgName: manufacturer.Code,
       });
     }
   }
