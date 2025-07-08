@@ -328,6 +328,7 @@ export class LayoutComponent implements OnInit {
   }
 
   logout() {
+    localStorage.clear();
     window.location.href = environment.logoutUrl;
   }
 }
