@@ -367,6 +367,7 @@
     <app-status-message
       [message]="statusMessage"
       [type]="statusType"
+      (messageCleared)="statusMessage = null"
     ></app-status-message>
 
     <div *ngIf="damageReportingMessage" class="add">
