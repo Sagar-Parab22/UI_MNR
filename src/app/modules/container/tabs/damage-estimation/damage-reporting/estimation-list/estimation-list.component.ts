@@ -479,7 +479,7 @@ export class EstimationListComponent
       this.partCodeServ.setData(this.allPartsArray);
     }
 
-    console.log('after remove', this.estimationPartsArray)
+    console.log('after remove', this.allPartsArray)
   }
 
   ngDocheck() {

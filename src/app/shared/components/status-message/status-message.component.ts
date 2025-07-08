@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, Input, SimpleChanges } from "@angular/core";
+import { Component, EventEmitter, Input, Output, SimpleChanges } from "@angular/core";
 
 @Component({
   selector: "app-status-message",
@@ -11,6 +11,7 @@ import { Component, Input, SimpleChanges } from "@angular/core";
 export class StatusMessageComponent {
   @Input() message: string | null = null;
   @Input() type: "success" | "error" = "success";
+  @Output() messageCleared = new EventEmitter<void>();
 
   private timeoutId: any;
 
@@ -25,6 +26,7 @@ export class StatusMessageComponent {
   }
 
   clearMessage() {
-    this.message = null;
+   // this.message = null;
+   this.messageCleared.emit(); 
   }
 }
