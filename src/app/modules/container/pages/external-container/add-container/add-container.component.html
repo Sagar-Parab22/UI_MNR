@@ -167,6 +167,21 @@
       </div>
     </div>
 
+    <div>
+      <label class="block text-400">EIR Number</label>
+      <input
+        type="text"
+        formControlName="EIRNo"
+        class="textbox-180 text-400"
+      />
+      <div
+        *ngIf="isFieldInvalid('EIRNo')"
+        class="text-red-500 text-sm mt-1"
+      >
+        Invalid format
+      </div>
+    </div>
+
     <!-- Row 3 -->
     <div>
       <label class="block text-400">Year of Manufacture</label>

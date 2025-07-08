@@ -1,17 +1,13 @@
 <!-- Breadcrumb -->
 <div class="text-400-breadcrumb mb-3">
   <!-- <span class="text-primary font-medium cursor-pointer">&larr;</span> -->
-  <span (click)="back()" class="ml-2 text-text-blue cursor-pointer"
-    >Depot Containers</span
-  >
+  <span (click)="back()" class="ml-2 text-text-blue cursor-pointer">Depot Containers</span>
   <span class="mx-1 text-text-grey">&gt;&gt;</span>
   <span>{{ depotContainer?.ContainerNo }}</span>
 </div>
 
 <div class="w-full border border-border-grey p-4 bg-white">
-  <div
-    class="flex items-center justify-between border-b border-border-grey mb-4"
-  >
+  <div class="flex items-center justify-between border-b border-border-grey mb-4">
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ depotContainer?.ContainerNo }}</h2>
     </div>
@@ -19,15 +15,16 @@
     <div class="flex items-center gap-3">
       <p class="text-400">
         Added On -
-        <span>{{ depotContainer?.CrtDate | date : "dd MMM yyyy" }}</span
-        >,
+
+        <span>{{ depotContainer?.CrtDate | date : "dd MMM yyyy" }}</span>,
+
         <!-- Last Edited -
         <span>{{ depotContainer?.LastEditedOn | date : "dd MMM yyyy" }}</span> -->
       </p>
     </div>
   </div>
 
-  <div class="grid grid-cols-4 gap-4 px-2 mb-2">
+  <form [formGroup]="damageForm" class="grid grid-cols-4 gap-4 px-2 mb-2">
     <div>
       <div class="block text-400">Operator Code/Name</div>
       <div class="text-700">{{ depotContainer?.OperatorCodeName }}</div>
@@ -96,8 +93,14 @@
       <div class="text-700">{{ depotContainer?.MfgName }}</div>
     </div>
     <div>
-      <div class="block text-400">
-        Estimate Currency(as required by Operator)
+      <div>
+        <div class="block text-400">Estimate Currency(required by Operator)</div>
+
+        <select class="form-control textbox-180" formControlName="currencyCode" (change)="onCurrencyCodeChange($event)">
+          <option *ngFor="let curr of currencyCodeList" [value]="curr.CurrencyId">
+            {{ curr.CurrencyCode }}
+          </option>
+        </select>
       </div>
       <!-- <div class="text-700">{{depotContainer.TruckNumber}}</div> -->
     </div>
@@ -127,14 +130,12 @@
       <div class="block text-400">Comments</div>
       <div class="text-700">{{ depotContainer?.Comments }}</div>
     </div>
-  </div>
-  <div class="border border-border-grey my-4 p-2">
-    <app-upload-image [containerData]="containerData"></app-upload-image>
-  </div>
-  <app-status-message
-    [message]="statusMessage"
-    [type]="statusType"
-  ></app-status-message>
+
+  </form>
+  <app-upload-image [containerData]="containerData"></app-upload-image>
+
+  <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+
 </div>
 
 <div class="py-2"></div>
