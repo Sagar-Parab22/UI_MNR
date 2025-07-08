@@ -68,6 +68,19 @@ export class BaseApiService {
   //   return this.http.get<TResponse>(url, { headers });
   // }
 
+  getWithHeadersDownload<TResponse>(
+    url: string,
+    bodyParams?: any,
+    headerParams?: { [key: string]: string },
+    responseType: 'arraybuffer' | 'json' = 'json'
+  ): Observable<TResponse> {
+    const headers = new HttpHeaders(headerParams || {});
+    return this.http.get<TResponse>(url, {
+      headers,
+      responseType: responseType as any // important cast
+    });
+  }
+
   getWithHeaders<TResponse>(
     url: string,
     headersObj: { [key: string]: string },
@@ -144,6 +157,16 @@ export class BaseApiService {
       const encodedId = encodeBase64(id.toString());
       headersObj["EncodedId"] = encodedId; // or use any specific header name like 'ComponentIdEncode'
     }
+    const headers = new HttpHeaders(headersObj);
+
+    return this.http.delete<TResponse>(url, { headers });
+  }
+
+  delete<TResponse>(
+    url: string,
+    headersObj: { [key: string]: string },
+  ): Observable<TResponse> {
+   
     const headers = new HttpHeaders(headersObj);
 
     return this.http.delete<TResponse>(url, { headers });

@@ -143,14 +143,25 @@
       </div>
     </div>
 
-    <div class="ml-4 mt-6">
-      <!-- Adjust `mt-6` as needed for vertical alignment -->
-      <a
-        class="text-blue-600 cursor-pointer"
-        href="src\assets\files\Hours Contract Template.xlsx"
+        <div class="ml-4 mt-6">
+      <!-- Method 1: Using JavaScript (current) -->
+      <button 
+        class="text-blue-600 cursor-pointer underline hover:no-underline flex items-center gap-2"
+        style="font-size: 16px;"
+        (click)="downloadTemplate()"
+        >
+        Download Template <i class="fas fa-download"></i>
+      </button>
+
+      <!-- Method 2: Direct HTML link (alternative) -->
+      <!-- <a 
+        href="assets/files/Hours Contract Template.xlsx" 
         download="HoursContractTemplate.xlsx"
-        >Download Template</a
+        class="text-blue-600 cursor-pointer underline hover:no-underline"
+        target="_blank"
       >
+        Download Template
+      </a> -->
     </div>
   </div>
 

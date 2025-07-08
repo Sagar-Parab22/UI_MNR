@@ -16,6 +16,7 @@ import { Router } from "@angular/router";
 import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
+import { downloadFileFromAssets } from "../../../../../shared/utils/file-download.util";
 
 interface RepairContract {
   ContractCode: string;
@@ -207,5 +208,10 @@ export class RepairContractComponent {
       SiteID: "4",
       CrtByTokenID: UserUtil.getUserDetailID(),
     });
+  }
+
+  downloadTemplate(): void {
+    // Download Excel template from assets
+    downloadFileFromAssets('files/Repair Contract Template.xlsx', 'RepairContractTemplate.xlsx');
   }
 }

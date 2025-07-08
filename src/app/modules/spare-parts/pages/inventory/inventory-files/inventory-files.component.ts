@@ -69,10 +69,10 @@ export class InventoryFilesComponent {
         this.selectedFileName = file.name;
         this.fileUploaded = file;
         this.isFileSelected = true;
-        this.invalidFileType = false; // ✅ Clear error
+        this.invalidFileType = false;
         this.inventoryForm.get("files")?.setValue(file);
       } else {
-        this.invalidFileType = true; // ✅ Show error
+        this.invalidFileType = true;
         input.value = ""; // Clear the input
         this.selectedFileName = "";
         this.fileUploaded = null;
@@ -97,42 +97,51 @@ export class InventoryFilesComponent {
 
   onSubmit(): void {
     if (!this.inventoryForm.valid || !this.fileUploaded) return;
+
     const formData = new FormData();
     formData.append("files", this.fileUploaded);
     formData.append("Remark", this.inventoryForm.get("remark")?.value);
 
     this.sparesService.uploadInventory(formData).subscribe({
       next: (response: any) => {
-        let additionalMessages: string[] = [];
-        if (response.data) {
+        const messageObj = response?.messages?.[0];
+        const isSuccess = messageObj?.type === "SUCCESS";
+        let finalMessage = "";
+
+        if (messageObj?.description) {
           try {
-            const parsedData = JSON.parse(response.data);
-            additionalMessages = parsedData.map((item: any) => item.Message);
-          } catch (e) {
-            console.error("Failed to parse response.data:", e);
+            const parsed = JSON.parse(messageObj.description);
+            finalMessage = parsed.map((item: any) => item.Message).join("\n");
+          } catch {
+            finalMessage = messageObj.description;
           }
         }
 
-        const mainMessage =
-          response?.messages?.[0]?.description || "File Uploaded Successfully.";
-        const type =
-          response?.messages?.[0]?.type === "SUCCESS" ? "error" : "success";
-        this.sharedService2.setStatusMessage(mainMessage, type);
+        this.sharedService2.setStatusMessage(
+          finalMessage,
+          isSuccess ? "success" : "error"
+        );
 
-        // Show additional messages if any
-        if (additionalMessages.length) {
-          additionalMessages.forEach((msg) => {
-            this.sharedService2.setStatusMessage(msg, "error"); // or another way you show multiple alerts
-          });
+        if (isSuccess) {
+          this.onReset();
+          this.sharedService2.triggerRefresh();
+          this.sparesService.getInventoryList();
         }
-
-        this.onReset();
-        this.sharedService2.triggerRefresh();
-        this.sparesService.getInventoryList();
       },
       error: (error) => {
-        const message = error?.error?.description || "Something went wrong.";
-        this.sharedService2.setStatusMessage(message, "error");
+        const messageObj = error?.error?.messages?.[0];
+        let errorMessage = "";
+
+        if (messageObj?.description) {
+          try {
+            const parsed = JSON.parse(messageObj.description);
+            errorMessage = parsed.map((item: any) => item.Message).join("\n");
+          } catch {
+            errorMessage = messageObj.description;
+          }
+        }
+
+        this.sharedService2.setStatusMessage(errorMessage, "error");
         this.onReset();
       },
     });

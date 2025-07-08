@@ -180,6 +180,22 @@ export const API_URLS = {
     GENERATE: "/api/reports/generate",
     DOWNLOAD: "/api/reports/download",
     LIST: "/api/reports/list",
+    FIELD_TYPES: "ReportCreation/GetFieldTypes",
+    TYPE_LIST: "ReportCreation/GetReportTypeList",
+    SAVE_REPORT_PARAMETERS: "ReportCreation/SaveReportParameters",
+    GET_REPORT_PARAMETERS: "ReportCreation/GetReportParameters",
+    SAVE_REPORT_CONFIG: "ReportCreation/ReportConfigSave",
+    GET_REPORT_CONFIG: "ReportCreation/GetReportConfigList",
+    GET_REPORT_CONFIG_DETAILS: "ReportCreation/GetReportConfigItem",
+    DELETE_PARAMETERS: "ReportCreation/DeleteReportParameter",
+    DELETE_QUERY: "ReportCreation/DeleteReportQuries",//By Nikhil Tembhe
+    GET_REPORT_LIST: "ReportCreation/GetReportList",
+    GET_REPORT_FILETYPE_LIST:"ReportCreation/GetReportFileTypeList",
+    GET_REPORT_PARAM_LIST:"ReportCreation/GetReportParameterList",
+    GET_REPORT_QUERYDATA_LIST:"ReportCreation/GetQueryDataList",
+    SAVE_REPORT_CREATION:"ReportCreation/ReportCreationSave",
+    DOWNLOAD_REPORT: "ReportCreation/DownloadReportFile",
+    GET_REPORT_CREATION:"ReportCreation/GetReportCreationItem"
   },
 
   // Settings

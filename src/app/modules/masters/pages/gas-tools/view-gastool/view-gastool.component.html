@@ -1,7 +1,9 @@
 <div>
   <!-- Breadcrumb -->
   <div class="text-400-breadcrumb mb-2">
-    <a routerLink="/masters/gas-tools" class="text-text-blue hover:underline">Gas Tool</a>
+    <a routerLink="/masters/gas-tools" class="text-text-blue hover:underline"
+      >Gas Tool</a
+    >
     &gt;&gt;
     <span>{{ gasToolData?.Description }}</span>
   </div>
@@ -9,14 +11,18 @@
 
 <div class="w-full border border-border-grey p-4 bg-white">
   <!-- Header -->
-  <div class="flex items-center justify-between border-b border-border-grey mb-4">
+  <div
+    class="flex items-center justify-between border-b border-border-grey mb-4"
+  >
     <div class="flex items-center gap-2 py-2">
       <h2 class="text-700-title">{{ gasToolData?.Description }}</h2>
-      <a (click)="editGasTool()" class="text-700-title text-text-blue underline">Edit</a>
+      <a (click)="editGasTool()" class="text-700-title text-text-blue underline"
+        >Edit</a
+      >
     </div>
     <p class="text-400">
-      Added On - {{ gasToolData?.CrtDate | date:'dd MMM yyyy' }},
-      Last Edited - {{ gasToolData?.MdDate | date:'dd MMM yyyy' }}
+      Added On - {{ gasToolData?.CrtDate | date : "dd MMM yyyy" }}, Last Edited
+      - {{ gasToolData?.MdDate | date : "dd MMM yyyy" }}
     </p>
   </div>
 
@@ -32,7 +38,7 @@
     </div>
     <div>
       <p class="text-400">Added By</p>
-      <p class="text-700">{{ userName }}</p>
+      <p class="text-700">{{ gasToolData?.CrtByTokenID }}</p>
     </div>
     <div>
       <p class="text-400">Last Edited By</p>
@@ -55,14 +61,18 @@
     </div>
     <div>
       <p class="text-400">Control Date of GAS Tool</p>
-      <p class="text-700">{{ gasToolData?.ControlDate | date:'dd MMM yyyy HH:mm' }}</p>
+      <p class="text-700">
+        {{ gasToolData?.ControlDate | date : "dd MMM yyyy HH:mm" }}
+      </p>
     </div>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <div>
       <p class="text-400">Date of Purchase of GAS Tool</p>
-      <p class="text-700">{{ gasToolData?.DateOfPurchase | date:'dd MMM yyyy HH:mm' }}</p>
+      <p class="text-700">
+        {{ gasToolData?.DateOfPurchase | date : "dd MMM yyyy HH:mm" }}
+      </p>
     </div>
   </div>
 </div>

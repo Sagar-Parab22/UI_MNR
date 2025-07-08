@@ -1,8 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild, forwardRef } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild, forwardRef, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
-
-
 
 @Component({
   selector: 'app-multi-select-dropdown',
@@ -19,8 +17,7 @@ import { FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/fo
   ]
 })
 
-
-export class MultiSelectDropdownComponent {
+export class MultiSelectDropdownComponent implements OnInit, OnChanges {
   @ViewChild('dropdownElement') dropdownElement!: ElementRef;
 
   @Input() options: any[] = [];
@@ -28,8 +25,12 @@ export class MultiSelectDropdownComponent {
   @Input() placeholder: string = 'Select.....';
   @Input() optionKey: string = 'id';
   @Input() optionValue: string = 'value';
+  @Input() maxDisplayItems: number = 3;
+  @Input() searchable: boolean = true;
+  @Input() disabled: boolean = false;
 
   @Output() labelRemoved = new EventEmitter<any[]>();
+  @Output() dropdownStateChange = new EventEmitter<boolean>();
 
   selectedOption: any[] = [];
   isDropdownOpen: boolean = false;
@@ -38,23 +39,49 @@ export class MultiSelectDropdownComponent {
   searchMultiText: string = '';
   isListShow: boolean = false;
   allChecked: boolean = false;
+  isFocused: boolean = false;
+  isSearching: boolean = false;
+  animationState: 'open' | 'closed' = 'closed';
 
   onChange: (value: any) => void = () => { };
   onTouched: () => void = () => { };
 
   ngOnInit(): void {
     this.filteredOptions = [...this.options || []];
-  }
-
-  toggleDropdown(): void {
-    this.filteredOptions = [...this.options || []];
-    this.isDropdownOpen = !this.isDropdownOpen;
-    this.isListShow = !this.isListShow;
-    this.searchMultiText = '';
     this.updateAllCheckedStatus();
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['options'] && !changes['options'].firstChange) {
+      this.filteredOptions = [...this.options || []];
+      this.updateAllCheckedStatus();
+      this.updateSelectedOptionsFromKeys();
+    }
+  }
+
+  toggleDropdown(): void {
+    if (this.disabled) return;
+    
+    this.isDropdownOpen = !this.isDropdownOpen;
+    this.animationState = this.isDropdownOpen ? 'open' : 'closed';
+    
+    if (this.isDropdownOpen) {
+      this.filteredOptions = [...this.options || []];
+      this.isListShow = true;
+      this.searchMultiText = '';
+      this.isFocused = true;
+    } else {
+      this.isListShow = false;
+      this.isFocused = false;
+      this.searchMultiText = '';
+    }
+    
+    this.updateAllCheckedStatus();
+    this.dropdownStateChange.emit(this.isDropdownOpen);
+  }
+
   toggleSelection(option: any): void {
+    if (this.disabled) return;
     const selectedIndex = this.selectedOption.findIndex(opt => opt[this.optionKey] === option[this.optionKey]);
     if (selectedIndex > -1) {
       this.selectedOption.splice(selectedIndex, 1);
@@ -73,6 +100,7 @@ export class MultiSelectDropdownComponent {
   }
 
   searchDropdown(): void {
+    this.isSearching = this.searchMultiText.trim().length > 0;
     if (this.searchMultiText.trim().length === 0) {
       this.filteredOptions = [...this.options || []];
       this.noresultFound = false;
@@ -96,6 +124,20 @@ export class MultiSelectDropdownComponent {
     this.updateAllCheckedStatus();
   }
 
+  onSearchFocus(): void {
+    this.isFocused = true;
+    if (!this.isDropdownOpen) {
+      this.toggleDropdown();
+    }
+  }
+
+  onSearchBlur(): void {
+    // Delay to allow for option clicks
+    setTimeout(() => {
+      this.isFocused = false;
+    }, 200);
+  }
+
   writeValue(value: any): void {
     if (value && Array.isArray(value)) {
       this.selectedOption = this.options.filter(option => value.includes(option[this.optionKey]));
@@ -106,6 +148,7 @@ export class MultiSelectDropdownComponent {
   }
 
   deselect(itemKey: string): void {
+    if (this.disabled) return;
     if (itemKey) {
       const optionSelection = this.selectedOption.filter(option => option[this.optionKey] === itemKey);
       this.labelRemoved.emit(optionSelection);
@@ -126,12 +169,43 @@ export class MultiSelectDropdownComponent {
   @HostListener('document:click', ['$event.target'])
   onClickOutside(targetElement: HTMLElement): void {
     if (this.dropdownElement && !this.dropdownElement.nativeElement.contains(targetElement)) {
-      this.isDropdownOpen = false;
-      this.isListShow = false;
+      this.closeDropdown();
     }
   }
 
+  @HostListener('keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent): void {
+    if (this.disabled) return;
+    
+    switch (event.key) {
+      case 'Escape':
+        this.closeDropdown();
+        break;
+      case 'Enter':
+        if (this.isDropdownOpen) {
+          event.preventDefault();
+          // Select first filtered option if available
+          if (this.filteredOptions.length > 0) {
+            this.toggleSelection(this.filteredOptions[0]);
+          }
+        } else {
+          this.toggleDropdown();
+        }
+        break;
+    }
+  }
+
+  closeDropdown(): void {
+    this.isDropdownOpen = false;
+    this.isListShow = false;
+    this.animationState = 'closed';
+    this.isFocused = false;
+    this.searchMultiText = '';
+    this.dropdownStateChange.emit(false);
+  }
+
   toggleAll(): void {
+    if (this.disabled) return;
     this.allChecked = !this.allChecked;
     if (this.allChecked) {
       this.selectedOption = [...this.filteredOptions];
@@ -148,12 +222,41 @@ export class MultiSelectDropdownComponent {
                        this.selectedOption.some(selected => selected[this.optionKey] === option[this.optionKey])
                      );
   }
+
+  updateSelectedOptionsFromKeys(): void {
+    // Update selected options when options array changes
+    if (this.selectedOption.length > 0) {
+      const selectedKeys = this.selectedOption.map(opt => opt[this.optionKey]);
+      this.selectedOption = this.options.filter(option => selectedKeys.includes(option[this.optionKey]));
+    }
+  }
   
   get displayedOptions(): any[] {
-    return this.selectedOption.slice(0, 3);
+    return this.selectedOption.slice(0, this.maxDisplayItems);
   }
 
   get remainingOptionsCount(): number {
-    return Math.max(0, this.selectedOption.length - 3);
+    return Math.max(0, this.selectedOption.length - this.maxDisplayItems);
+  }
+
+  get hasSelections(): boolean {
+    return this.selectedOption.length > 0;
+  }
+
+  get containerClasses(): string {
+    const classes = ['multiselect-dropdown-container'];
+    if (this.disabled) classes.push('disabled');
+    if (this.isFocused) classes.push('focused');
+    if (this.hasSelections) classes.push('has-selections');
+    if (this.isDropdownOpen) classes.push('dropdown-open');
+    return classes.join(' ');
+  }
+
+  get selectedItemsClasses(): string {
+    const classes = ['selected-items', 'form-control', 'text-400'];
+    if (this.disabled) classes.push('disabled');
+    if (this.isFocused) classes.push('focused');
+    if (this.hasSelections) classes.push('has-selections');
+    return classes.join(' ');
   }
 }

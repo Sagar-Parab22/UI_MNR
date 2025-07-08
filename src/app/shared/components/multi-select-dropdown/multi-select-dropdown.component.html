@@ -1,65 +1,84 @@
 <!-- multi-select-dropdown.component.html -->
-<div #dropdownElement class="multiselect-dropdown-container">
-  <div class="selected-items form-control text-400" (click)="toggleDropdown()">
-    <i
-      [ngClass]="isDropdownOpen ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"
-      class="angle-icon"
-      aria-hidden="true"
-    ></i>
-
-    @if (selectedOption.length === 0) {
-    <span class="placeholder">{{ placeholder }}</span>
-    } @for (item of displayedOptions; track item[optionKey]) {
-    <span class="selected-tag">
-      {{ item[optionValue] }}
-      <i
-        (click)="$event.stopPropagation(); deselect(item[optionKey])"
-        class="fa fa-times-circle-o"
-        aria-hidden="true"
-      ></i>
-    </span>
-    } @if (remainingOptionsCount > 0) {
-    <span class="more-count">+{{ remainingOptionsCount }} more</span>
-    }
+<div #dropdownElement [class]="containerClasses">
+  <div [class]="selectedItemsClasses" (click)="toggleDropdown()">
+    <div class="selected-content">
+      @if (selectedOption.length === 0) {
+        <span class="placeholder">{{ placeholder }}</span>
+      } @for (item of displayedOptions; track item[optionKey]) {
+        <span class="selected-tag" [class.removing]="false">
+          {{ item[optionValue] }}
+          <i
+            (click)="$event.stopPropagation(); deselect(item[optionKey])"
+            class="fa fa-times-circle-o remove-icon"
+            aria-hidden="true"
+            title="Remove {{ item[optionValue] }}"
+          ></i>
+        </span>
+      } @if (remainingOptionsCount > 0) {
+        <span class="more-count">+{{ remainingOptionsCount }} more</span>
+      }
+    </div>
+    <div class="dropdown-indicator">
+      <i class="fa fa-chevron-down angle-icon" [class.rotated]="isDropdownOpen"></i>
+    </div>
   </div>
 
   @if (isDropdownOpen) {
-  <div class="dropdown-panel">
-    <div class="search-container">
-      <input
-        type="search"
-        class="form-control search-input"
-        (input)="searchDropdown()"
-        [(ngModel)]="searchMultiText"
-        [placeholder]="placeholder"
-        value=""
-      />
-    </div>
-
-    @if (isListShow) {
-    <ul class="options-list">
-      @if (filteredOptions.length > 0) {
-      <!-- <li class="select-all-option" (click)="toggleAll()">
-              <div class="checkbox-container">
-                <input type="checkbox" [checked]="allChecked" />
-                <span>Select All</span>
-              </div>
-            </li> -->
-
-      @for (option of filteredOptions; track option[optionKey]) {
-      <li class="option-item" (click)="toggleSelection(option)">
-        <div class="checkbox-container">
-          <input type="checkbox" [checked]="isSelected(option)" />
-          <span>{{ option[optionValue] }}</span>
+    <div class="dropdown-panel" [class.animation-open]="animationState === 'open'">
+      @if (searchable) {
+        <div class="search-container">
+          <input
+            type="search"
+            class="form-control search-input"
+            (input)="searchDropdown()"
+            (focus)="onSearchFocus()"
+            (blur)="onSearchBlur()"
+            [(ngModel)]="searchMultiText"
+            [placeholder]="'Search ' + placeholder.toLowerCase()"
+            [class.searching]="isSearching"
+            value=""
+          />
+          @if (isSearching) {
+            <i class="fa fa-search search-icon"></i>
+          }
         </div>
-      </li>
-      } } @else {
-      <li class="no-result">No record found</li>
       }
-    </ul>
-    } @if (noresultFound) {
-    <div class="no-results-message">No record found</div>
-    }
-  </div>
+
+      @if (isListShow) {
+        <ul class="options-list">
+          @if (filteredOptions.length > 0) {
+            <li class="select-all-option" (click)="toggleAll()">
+              <div class="checkbox-container">
+                <input type="checkbox" [checked]="allChecked" [indeterminate]="!allChecked && selectedOption.length > 0" />
+                <span class="select-all-text">Select All ({{ filteredOptions.length }})</span>
+              </div>
+            </li>
+            <li class="divider"></li>
+
+            @for (option of filteredOptions; track option[optionKey]) {
+              <li class="option-item" 
+                  (click)="toggleSelection(option)"
+                  [class.selected]="isSelected(option)"
+                  [class.highlighted]="option === filteredOptions[0] && isFocused">
+                <div class="checkbox-container">
+                  <input type="checkbox" [checked]="isSelected(option)" />
+                  <span class="option-text">{{ option[optionValue] }}</span>
+                </div>
+              </li>
+            }
+          } @else {
+            <li class="no-result">
+              <i class="fa fa-search"></i>
+              <span>No records found</span>
+            </li>
+          }
+        </ul>
+      } @if (noresultFound) {
+        <div class="no-results-message">
+          <i class="fa fa-exclamation-circle"></i>
+          <span>No records found for "{{ searchMultiText }}"</span>
+        </div>
+      }
+    </div>
   }
 </div>

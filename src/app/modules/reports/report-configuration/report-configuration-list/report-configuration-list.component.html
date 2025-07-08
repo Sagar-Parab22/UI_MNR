@@ -4,7 +4,7 @@
     <div
       class="flex items-center justify-between border-b border-border-grey mb-4"
     >
-      <span class="text-700-title py-2">Report List</span>
+      <span class="text-700-title py-2">Report Configuration List</span>
       <button
         class="ml-auto btn-add whitespace-nowrap"
         (click)="addNewReport()"
@@ -65,8 +65,9 @@
       <table class="min-w-full text-400 border border-border-grey">
         <thead class="bg-bg-grey text-left">
           <tr>
-            <th class="px-2 py-2">Config. ID</th>
+            <!-- <th class="px-2 py-2">Config. ID</th> -->
             <th class="px-2 py-2">Report Name</th>
+            <th class="px-2 py-2">Report Type</th>
             <th class="px-2 py-2">Created By</th>
             <th class="px-2 py-2">Created On</th>
             <th class="px-2 py-2">RDL File Path</th>
@@ -78,13 +79,17 @@
             *ngFor="let row of pagedRows; let i = index"
             class="border border-border-grey even:bg-table-row"
           >
-            <td class="px-2 py-2">{{ row.configId }}</td>
-            <td class="px-2 py-2">{{ row.reportName }}</td>
-            <td class="px-2 py-2">{{ row.createdBy }}</td>
+            <!-- <td class="px-2 py-2">{{ row.ID }}</td> -->
+            <td class="px-2 py-2"><a [routerLink]="['/reports/addConfig']" 
+              [queryParams]="{ reportId: row.ID }" class="text-blue-600 hover:underline">
+              {{ row.Name }}
+            </a></td>
+            <td class="px-2 py-2">{{ row.ReportType }}</td>
+            <td class="px-2 py-2">{{ row.CrtByTokenID }}</td>
             <td class="px-2 py-2">
-              {{ row.createdOn | date : "dd MMM yyyy HH:mm" }}
+              {{ row.CrtDate | date : "dd MMM yyyy HH:mm" }}
             </td>
-            <td class="px-2 py-2">{{ row.rdlFilePath }}</td>
+            <td class="px-2 py-2">{{ row.RdlFilePath }}</td>
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center gap-2">
                 <button class="text-text-red" (click)="deleteReport(row)">
