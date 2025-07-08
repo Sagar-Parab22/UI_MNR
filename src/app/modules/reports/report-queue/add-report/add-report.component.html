@@ -26,7 +26,7 @@
       <p class="text-400">Report Name</p>
       <input
         type="text"
-        class="textbox-180 text-400"
+        class="textbox-180 text-400 w-[275px]"
         formControlName="reportName"
       />
     </div>
@@ -34,7 +34,7 @@
     <!-- Report Type -->
     <div>
       <label class="text-400 block">Report Type</label>
-      <select formControlName="reportType" class="textbox-180 text-400" (change)="onReportNameSelect($event)">
+      <select formControlName="reportType" class="textbox-180 text-400 w-[275px]" (change)="onReportNameSelect($event)">
         <option value="" disabled>Select Report Type</option>
         <option *ngFor="let type of reportTypes" [value]="type.ID">
           {{ type.Name }}
@@ -45,7 +45,7 @@
     <!-- File Type -->
     <div>
       <p class="text-400">Report File Type</p>
-      <select class="textbox-180 text-400" formControlName="fileType">
+      <select class="textbox-180 text-400 w-[275px]" formControlName="fileType">
         <option value="" disabled>Select File Type</option>
         <option *ngFor="let type of fileTypes" [value]="type.ID">
           {{ type.Name }}
@@ -121,7 +121,7 @@
       (click)="onSubmit()"
       [disabled]="reportForm.invalid || isSubmitting"
     >
-      Create Report
+      {{addReportBtnText}}
     </button>
   </div>
 </div>

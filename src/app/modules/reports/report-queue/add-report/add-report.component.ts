@@ -8,7 +8,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { DumpReportComponent } from "../../mnr-reports/dump-report/dump-report.component";
 import { EstimateAgeingComponent } from "../../mnr-reports/estimate-ageing/estimate-ageing.component";
 import { RepairSummaryComponent } from "../../mnr-reports/repair-summary/repair-summary.component";
@@ -53,6 +53,10 @@ export class AddReportComponent {
     ReportFiletypeID: 0,
     mnrtReportQueueParams:[]
   }
+  reportId: number = 0;
+  editFlag = false;
+  addReportBtnText = "Create Report"
+  route = inject(ActivatedRoute)
 
   ngOnInit(): void {
     this.reportForm = this.fb.group({
@@ -64,6 +68,42 @@ export class AddReportComponent {
 
     this.populateReportFileTypeList();
     this.populateReportConfigList();
+    this.getUrlQueryParam();
+  }
+
+  getUrlQueryParam() {
+    this.route.queryParams.subscribe((params) => {
+      const idParam = params['reportId'];
+      this.reportId = idParam ? +idParam : 0;
+
+      if (this.reportId > 0) {
+        this.editFlag = true;
+        this.addReportBtnText = "Update Report"
+        this.getReportCreationById(this.reportId);
+      }
+    });
+  }
+
+  getReportCreationById(reportId: number) {
+    this.reportService.getReportCreation(String(reportId)).subscribe((res: any) => {
+      //  console.log('detail res', res);
+      if (res && res.mnrtReportQueueParams) {
+        this.mapResponseToForm(res);
+      } else {
+        console.warn('Invalid response structure', res);
+      }
+    })
+  }
+
+  private mapResponseToForm(res: any): void { 
+
+    this.reportForm.patchValue({
+      reportName: res.Name,
+      reportType: res.ReportID,
+      fileType: res.ReportFileTypeID,
+      mnrtReportQueueParams: res.mnrtReportQueueParams,
+    });
+    this.fetchReportParameterDetails(res.ReportID)
   }
 
   onDropdownChange(parameter: any, event: any) {
