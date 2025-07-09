@@ -155,6 +155,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   statusMessage: string | null = null;
   locationModeCodeExistFlag: boolean = false;
   loading: boolean = false;
+  locModeNewPair = {
+    locationCode: "",
+    modeCode: ""
+  };
 
 
 
@@ -216,55 +220,30 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     });
 
     this.IsEstimateApproved();
-
   }
 
-  IsEstimateApproved(){
-    this.containerService.IsEstimateApproved(this.EstimationID );
+  IsEstimateApproved() {
+    this.containerService.IsEstimateApproved(this.EstimationID);
   }
-
 
   addLocationModePair(): void {
-    if (this.locationModeArray.length === 0) {
-      this.locationModeArray = this.estimationListRef.getExistingLocationModeArray();
-    }
 
-    const newPair = {
-      locationCode: this.damageForm.value.LocationCode,
-      modeCode: this.formSelectionData.repairModeCodes
-    };
-
-    console.log('new pair', newPair);
-
-    // Validation: prevent empty selections
-    if (!newPair.locationCode || !newPair.modeCode) {
+    this.locationModeArray = this.estimationListRef.getExistingLocationModeArray();
+    if (!this.locModeNewPair.locationCode || !this.locModeNewPair.modeCode) {
       return;
     }
-
     this.locationModeCodeExistFlag = this.locationModeArray.some(
       pair =>
-        pair.locationCode === newPair.locationCode &&
-        pair.modeCode === newPair.modeCode
+        pair.locationCode === this.locModeNewPair.locationCode &&
+        pair.modeCode === this.locModeNewPair.modeCode
     );
 
-    // if (!exists) {
-    //   this.locationModeArray.push(newPair);
-    // } else {
-    //   this.statusMessage = "LocationCode And Mode Code already exists.";
-    //   this.statusType = "error";
-    //   this.getLocationCode();
-    //   this.getRepairType();
-
-    //   // setTimeout(() => {
-    //   //   this.statusMessage = "";
-    //   // }, 1000);
-    //   //console.log('Pair already exists, not adding.');
-    // }
   }
 
-  pushToLocationModeArray(): boolean  {
+  pushToLocationModeArray(): boolean {
 
-   let  returValue = true;
+    let returnValue = true;
+    this.addLocationModePair();
 
     if (!this.locationModeCodeExistFlag) {
       this.locationModeArray.push({
@@ -276,22 +255,22 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       this.statusType = "error";
       this.getLocationCode();
       this.getRepairType();
-      returValue = false;
+      returnValue = false;
     }
 
-    return returValue;
+    return returnValue;
   }
 
   addGridData() {
 
-    if(this.pushToLocationModeArray()) {
+    if (this.pushToLocationModeArray()) {
       this.onAddPartToGrid()
       this.parts = []; // temporary
       this.addEstimateToGrid();
       this.loadInitialData();
       this.damageForm.reset();
     }
-   
+
   }
 
   submit(completeUpdt: string) {
@@ -326,10 +305,10 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-        //  setTimeout(() => {
+          //  setTimeout(() => {
           this.damageReportingMessage = response.description;
           this.statusType = "error";
-        //  }, 1000);s
+          //  }, 1000);s
           this.damageReportingMessage = response.messages[0].description;
           setTimeout(() => {
             this.damageReportingMessage = "";
@@ -580,8 +559,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.getDamageType();
     this.getRepairType();
     this.getResponsible();
-   // this.getRepairModeCode(selectedItem)
-   this.damageForm.get('RepairModeCodedesc')?.setValue(null);;
+    // this.getRepairModeCode(selectedItem)
+    this.damageForm.get('RepairModeCodedesc')?.setValue(null);;
     this.getUOM();
     this.addPartComponent;
   }
@@ -897,7 +876,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.getComponentCode(selectedItem);
     // Hide loading spinner in each API's subscribe next/error
 
-    this.addLocationModePair();
+    // this.addLocationModePair();
+    this.locModeNewPair.locationCode = this.damageForm.value.LocationCode;
   }
 
   /// Repair Mode Code /////
@@ -923,7 +903,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.repairSetItemDetails();
     this.getComponentCodeList();
 
-    this.addLocationModePair();
+    //this.addLocationModePair();
+    this.locModeNewPair.modeCode = this.formSelectionData.repairModeCodes;
   }
 
   /// Component Code /////
