@@ -42,7 +42,7 @@
             "scripts": []
           },
           "configurations": {
-            "production": {
+            "prod": {
               "optimization": true,
               "sourceMap": false,
               "namedChunks": false,
@@ -61,10 +61,27 @@
               ],
               "outputHashing": "all"
             },
-            "development": {
+            "dev": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environment/environment.ts",
+                  "with": "src/environment/environment.development.ts"
+                }
+              ]
+            },
+            "qa": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environment/environment.ts",
+                  "with": "src/environment/environment.qa.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -72,14 +89,17 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "MnRUI_Proj:build:production"
+            "prod": {
+              "buildTarget": "MnRUI_Proj:build:prod"
             },
-            "development": {
-              "buildTarget": "MnRUI_Proj:build:development"
+            "dev": {
+              "buildTarget": "MnRUI_Proj:build:dev"
+            },
+            "qa": {
+              "buildTarget": "MnRUI_Proj:build:qa"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "dev"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n"

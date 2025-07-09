@@ -6,6 +6,7 @@ import {
   HostListener,
   inject,
   OnInit,
+  signal,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import {
@@ -88,6 +89,7 @@ export class LayoutComponent implements OnInit {
   route = inject(ActivatedRoute);
   logsService = inject(LogsService);
   userDetails: any;
+  Apptitle = signal<string>(environment.displayName);
 
   constructor() {
     this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
@@ -116,6 +118,9 @@ export class LayoutComponent implements OnInit {
     this.getSite();
 
     this.hideTimeout = setTimeout(() => this.hideMasthead(), 3000);
+
+    // Apptitle = signal<string>(environment.displayName);
+    console.log(this.Apptitle());
   }
 
   onMouseLeave() {
