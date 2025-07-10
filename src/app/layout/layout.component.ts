@@ -332,6 +332,10 @@ export class LayoutComponent implements OnInit {
     }
   }
 
+  goHome() {
+    window.location.href = "https://userentrydemo.logstarerp.com/apppallet";
+  }
+
   logout() {
     localStorage.clear();
     window.location.href = environment.logoutUrl;

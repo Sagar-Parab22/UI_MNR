@@ -228,7 +228,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   getEdi(): void {
-    this.masterService.getedi().subscribe({
+    this.masterService.getedi(this.ediID).subscribe({
       next: (response: any) => {
         if (Array.isArray(response)) {
           this.rows = response;
@@ -329,9 +329,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
 
     // Format the data according to the backend requirements
     const formData = {
-      ID: this.ediID,
+      ID: 1,
       SiteID: 4,
-      OperatorID: 101,
+      OperatorID: this.ediID || "",
       Frequency: this.operatorForm.get("Frequency")?.value || "",
       FTPPath: this.operatorForm.get("FTPPath")?.value || "",
       SiteTranslation: this.operatorForm.get("OperatorName")?.value || "",

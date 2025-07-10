@@ -88,13 +88,13 @@
           *ngFor="let row of rows; let i = index"
           class="border border-border-grey"
         >
-          <td class="px-2 py-2 w-[25%]">
+          <td class="px-2 py-2 text-center">
             {{ row.EDIType }}
           </td>
-          <td class="px-2 py-2 w-[25%]">
+          <td class="px-2 py-2 text-center">
             {{ row.Frequency }}
           </td>
-          <td class="px-2 py-2 w-[25%]">
+          <td class="px-2 py-2 text-center">
             {{ row.ToAddress }}
           </td>
           <td class="px-2 py-2 text-center w-[15%]">
@@ -106,19 +106,17 @@
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
               <button (click)="editRow(row)" class="p-1">
-                <nz-icon
-                  nzType="edit"
-                  nzTheme="outline"
-                  class="text-text-blue"
-                ></nz-icon>
+                <i
+                class="fa-solid fa-pen-to-square text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
+              ></i>
               </button>
-              <button (click)="deleteRow(row)" class="p-1">
+              <!-- <button (click)="deleteRow(row)" class="p-1">
                 <nz-icon
                   nzType="delete"
                   nzTheme="outline"
                   class="text-text-red"
                 ></nz-icon>
-              </button>
+              </button> -->
             </div>
           </td>
         </tr>

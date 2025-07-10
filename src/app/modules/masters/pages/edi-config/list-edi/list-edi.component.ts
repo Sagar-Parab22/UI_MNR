@@ -31,6 +31,7 @@ export class ListEdiComponent implements OnInit {
   canDeleteRow = true;
   columns: TableColumnSort[] = LIST_EDI_COLUMNS;
   showText: boolean = false;
+  selectedOperator: string = "";
 
   public masterService = inject(MastersService);
   public fb = inject(FormBuilder);
@@ -50,8 +51,8 @@ export class ListEdiComponent implements OnInit {
   }
 
   onOperatorChange(event: Event): void {
-    const selectedOperator = (event.target as HTMLSelectElement).value;
-    if (selectedOperator) {
+    this.selectedOperator = (event.target as HTMLSelectElement).value;
+    if (this.selectedOperator) {
       this.showText = true;
       this.getEdi();
     }
@@ -59,7 +60,7 @@ export class ListEdiComponent implements OnInit {
 
   editRow(row: EdiResponse): void {
     this.router.navigate(["masters/edi-configuration/edit"], {
-      queryParams: { id: row.ID },
+      queryParams: { id: this.selectedOperator },
     });
   }
 
@@ -83,7 +84,7 @@ export class ListEdiComponent implements OnInit {
   }
 
   getEdi(): void {
-    this.masterService.getedi().subscribe({
+    this.masterService.getedi(this.selectedOperator).subscribe({
       next: (response: any) => {
         if (Array.isArray(response)) {
           this.rows = response;

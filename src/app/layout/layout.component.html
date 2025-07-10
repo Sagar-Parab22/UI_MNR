@@ -19,33 +19,6 @@
         <span class="font-medium">{{ userDetails.DisplayName }}</span></span
       >
 
-      <!-- Profile Dropdown -->
-      <div class="relative">
-        <!-- <svg
-          (click)="toggleDropdown('profile', $event)"
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-4 h-4 cursor-pointer"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M5.23 7.21a.75.75 0 011.06-.02L10 10.585l3.71-3.396a.75.75 0 011.06 1.06l-4.24 3.884a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01.02-1.06z"
-            clip-rule="evenodd"
-          />
-        </svg> -->
-        <!-- Profile Dropdown Popup -->
-        <!-- <div
-            *ngIf="profileDropdownVisible"
-            class="absolute right-0 bg-white shadow-lg p-6 rounded-lg w-40 h-16 text-center profile-dropdown"
-            (click)="closeProfileDropdown()"
-          >
-            <a href="#" class="block px-4 text-gray-700 hover:bg-gray-100"
-              >My Profile</a
-            >
-          </div> -->
-      </div>
-
       <div class="border-l border-white h-3 mx-3"></div>
       <!-- Centered Dropdown Modal -->
       <div class="relative inline-block">
@@ -70,26 +43,23 @@
             />
           </svg>
         </div>
-
-        <!-- <div
-          *ngIf="isDropdownOpen"
-          class="absolute right-0 bg-white shadow-lg p-6 rounded-lg w-80 text-center site-dropdown"
-        >
-          <span class="block text-lg font-semibold mb-4 text-black"
-            >Select Site</span
-          >
-          <select
-            class="w-full border p-2 rounded text-black"
-            [(ngModel)]="selectedSite"
-            (change)="onSiteChange($event); closeDropdownSite()"
-          >
-            <option value="" disabled>Select Site</option>
-            <option *ngFor="let site of siteList" [value]="site.DPsiteID">
-              {{ site.DPname }}
-            </option>
-          </select>
-        </div> -->
       </div>
+    </div>
+
+    <!-- Home Button -->
+     <div style="display: flex; justify-content: space-between;">
+    <div class="relative group inline-block mr-4">
+      <a (click)="goHome()" class="cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          class="h-6 w-6 text-gray-700 hover:text-blue-600 transition-colors duration-200">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4H9v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+      </a>
+      <span
+        class="absolute bg-gray-800 text-white text-xs rounded py-1 px-2 whitespace-nowrap z-50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 top-[-30px] left-1/2 -translate-x-1/2">
+        Home
+      </span>
     </div>
 
     <!-- Logout Button -->
@@ -107,62 +77,8 @@
         Logout
       </span>
     </div>
-  </header>
-
-  <!-- Mobile Dropdown Menu -->
-  <!-- <div
-    *ngIf="mobileDropdownVisible"
-    class="absolute top-12 right-4 bg-white shadow-md rounded-md w-48 py-2 z-50 md:hidden"
-  >
-    <div class="px-4 py-2 bg-[#2262CC] text-white rounded-t-md">
-      <span class="block text-sm">Welcome,</span>
-      <span class="block font-medium">User Name, Role</span>
     </div>
-
-    <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-      >My Profile</a
-    >
-    <label class="block px-4 py-2 text-gray-700">Site:</label>
-
-    <select
-      class="block ml-4 w-40 px-4 py-2 border rounded-md text-black"
-      [(ngModel)]="selectedSite"
-      name="site"
-    >
-      <option value="" selected disabled>Select Site</option>
-      <option *ngFor="let site of siteList" [value]="site.DPsiteID">
-        {{ site.DPname }}
-      </option>
-    </select>
-
-    <a
-      routerLink="/login"
-      class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-      >Logout</a
-    >
-  </div> -->
-
-  <!-- Navigation -->
-  <!-- <nav
-    id="navbar2"
-    class="bg-[#048AA8] text-white flex items-center h-10 sticky top-0 z-50 text-xs font-semibold"
-  >
-    <ng-container *ngFor="let item of navItems; let i = index">
-      <button
-        class="h-full px-4 flex items-center justify-center transition-all"
-        [ngClass]="{
-          'bg-white text-black': router.url.includes(item.route),
-          'border-r border-white':
-            !router.url.includes(item.route) && i !== navItems.length - 1,
-          'text-white hover:bg-[#026b83]': !router.url.includes(item.route)
-        }"
-        (click)="navigateWithSidebar(item.route, item.key)"
-      >
-        {{ item.label }}
-      </button>
-    </ng-container>
-  </nav> -->
-
+  </header>
   <!-- Top Navigation Bar -->
   <nav
     id="navigation"

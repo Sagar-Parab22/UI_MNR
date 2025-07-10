@@ -374,7 +374,7 @@ export class MastersService {
   getedi(id?: string): Observable<EdiResponse[]> {
     let headersObj: { [key: string]: string } = {};
     headersObj["SiteID"] = "4";
-    headersObj["OperatorId"] = "1";
+    headersObj["OperatorId"] = id || "0";
     headersObj["EDITypeId"] = "1";
     if (id) {
       headersObj["ID"] = id;
@@ -395,11 +395,11 @@ export class MastersService {
     return this.baseApiService.get(API_URLS.EDI_CONFIG.LOAD_FREQUENCY);
   }
 
-  updateEdi(ediBody: Edi): Observable<EdiResponse> {
+  updateEdi(ediBody: any): Observable<EdiResponse> {
     const headers = new HttpHeaders({
       "Content-Type": "application/json",
       SiteID: "4",
-      OperatorId: "1",
+      OperatorId: ediBody.OperatorID,
       EDITypeId: "1",
     });
     return this.baseApiService.posts<EdiResponse>(
