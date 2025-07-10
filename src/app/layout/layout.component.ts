@@ -333,7 +333,7 @@ export class LayoutComponent implements OnInit {
   }
 
   goHome() {
-    window.location.href = "https://userentrydemo.logstarerp.com/apppallet";
+    window.location.href = environment.homeUrl;
   }
 
   logout() {

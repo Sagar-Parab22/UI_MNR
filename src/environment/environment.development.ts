@@ -22,6 +22,8 @@ export const environment = {
 
     logoutUrl: "https://uedevapi.logstarerp.com/api/Auth/logout",
 
+    homeUrl: "http://172.16.22.100:9293/apppallet",
+
     azureStorageBaseUrl: "https://mnrblbstg01.blob.core.windows.net",
     azureStorageConnectionString:
       "https://mnrblbstg01.blob.core.windows.net/?sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",

@@ -75,6 +75,7 @@ export const environment = {
   EntraUserAPIUrl: "http://172.16.22.188:9091/umn/v1/",
 
   logoutUrl: "https://userentryapidemo.logstarerp.com/api/Auth/logout",
+  homeUrl: "https://userentrydemo.logstarerp.com/apppallet",
 
   azureStorageBaseUrl: "https://mnrblbstg01.blob.core.windows.net",
   azureStorageConnectionString:

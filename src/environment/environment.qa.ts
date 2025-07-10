@@ -22,6 +22,8 @@ export const environment = {
   
     logoutUrl: "https://umnapiqa.logstarerp.com/api/Auth/logout",
 
+    homeUrl: "https://umnapiqa.logstarerp.com/apppallet",
+
     //------------------------------------------------------------------------------------------------//
   
     azureStorageBaseUrl: "https://mnrblbstg01.blob.core.windows.net",
