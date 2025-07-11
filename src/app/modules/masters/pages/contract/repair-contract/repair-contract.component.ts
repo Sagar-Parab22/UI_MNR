@@ -17,6 +17,9 @@ import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.servi
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 import { downloadFileFromAssets } from "../../../../../shared/utils/file-download.util";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { parseExcelFile } from "../../../../../shared/utils/excel-reader.util";
+import { REPAIR_HEADER } from "../../../../../shared/constants/excel-headers";
 
 interface RepairContract {
   ContractCode: string;
@@ -32,7 +35,7 @@ interface RepairContract {
 @Component({
   selector: "app-repair-contract",
   standalone: true,
-  imports: [NzIconModule, CommonModule, ReactiveFormsModule],
+  imports: [NzIconModule, CommonModule, ReactiveFormsModule, StatusMessageComponent],
   templateUrl: "./repair-contract.component.html",
   styleUrl: "./repair-contract.component.css",
 })
@@ -49,6 +52,8 @@ export class RepairContractComponent {
   sharedService2 = inject(SharedDataService2);
   dateTimeUtils = inject(dateTimeUtils);
   validFrom: string = "";
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   operatorCodeList: any[] = [];
 
@@ -56,7 +61,7 @@ export class RepairContractComponent {
   private readonly fb = inject(FormBuilder);
   private readonly location = inject(Location);
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     this.initForm();
@@ -132,6 +137,26 @@ export class RepairContractComponent {
     const input = event.target as HTMLInputElement;
     if (input.files?.length) {
       const file = input.files[0];
+      // const fileName = file.name.toLowerCase();
+      // const allowedExtensions = [".xlsx", ".xls"];
+      // const fileExtension = fileName.substring(fileName.lastIndexOf("."));
+      // if (!allowedExtensions.includes(fileExtension)) {
+      //   this.statusMessage = "Invalid file type. Please upload an Excel file.";
+      //   this.statusType = "error";
+      //   this.resetFileInput();
+      //   return;
+      // }
+      parseExcelFile(
+        file,
+        REPAIR_HEADER,
+        (data) => "",
+        (errorMsg) => {
+          this.statusMessage = errorMsg;
+          this.statusType = "error";
+          this.resetFileInput();
+        } // or show error UI
+      );
+
       this.selectedFileName = file.name;
       this.isFileSelected = true;
       this.fileUploaded = file;

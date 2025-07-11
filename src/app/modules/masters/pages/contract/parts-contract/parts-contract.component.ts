@@ -16,6 +16,9 @@ import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.servi
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 import { downloadFileFromAssets } from "../../../../../shared/utils/file-download.util";
+import { parseExcelFile } from "../../../../../shared/utils/excel-reader.util";
+import { PART_HEADER } from "../../../../../shared/constants/excel-headers";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 interface ContractCode {
   contractCode: string;
@@ -37,7 +40,7 @@ interface PartsContract {
 @Component({
   selector: "app-parts-contract",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, StatusMessageComponent],
   templateUrl: "./parts-contract.component.html",
   styleUrl: "./parts-contract.component.css",
 })
@@ -58,6 +61,8 @@ export class PartsContractComponent {
   dateTimeUtils = inject(dateTimeUtils);
   ContractCodeId: number = 0;
   validFrom: string = "";
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
@@ -125,6 +130,16 @@ export class PartsContractComponent {
     const input = event.target as HTMLInputElement;
     if (input.files?.length) {
       const file = input.files[0];
+      parseExcelFile(
+        file,
+        PART_HEADER,
+        (data) => "",
+        (errorMsg) => {
+          this.statusMessage = errorMsg;
+          this.statusType = "error";
+          this.resetFileInput();
+        } // or show error UI
+      );
       this.selectedFileName = file.name;
       this.isFileSelected = true;
       this.fileUploaded = file;
