@@ -41,6 +41,7 @@ export class HoursContractComponent {
   isLoading: boolean = false;
   error: string | null = null;
   validFrom: string = "";
+  invalidFileType: boolean = false;
 
   constructor(
     private location: Location,
@@ -132,12 +133,33 @@ export class HoursContractComponent {
   handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
-      this.selectedFileName = input.files[0].name;
-      this.fileUploaded = input.files[0];
-      this.isFileSelected = true;
+      const file = input.files[0];
+      const fileName = file.name.toLowerCase();
+      const validExtension = fileName.endsWith(".xlsx");
+      const validMimeType =
+        file.type ===
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+      if (validExtension && validMimeType) {
+        this.selectedFileName = file.name;
+        this.fileUploaded = file;
+        this.isFileSelected = true;
+        this.invalidFileType = false;
+        this.hourForm.get("files")?.setValue(file);
+      } else {
+        this.invalidFileType = true;
+        input.value = ""; // Clear the input
+        this.selectedFileName = "";
+        this.fileUploaded = null;
+        this.isFileSelected = false;
+        this.hourForm.get("files")?.setValue(null);
+      }
     } else {
+      this.invalidFileType = false;
       this.selectedFileName = "";
+      this.fileUploaded = null;
       this.isFileSelected = false;
+      this.hourForm.get("files")?.setValue(null);
     }
   }
 

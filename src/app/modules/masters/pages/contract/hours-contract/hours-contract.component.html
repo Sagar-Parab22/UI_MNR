@@ -133,6 +133,8 @@
           type="file"
           class="hidden"
           (change)="handleFileInput($event)"
+          [attr.key]="selectedFileName"
+          accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         />
       </div>
       <div
