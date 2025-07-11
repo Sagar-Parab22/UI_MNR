@@ -63,6 +63,7 @@ export class PartsContractComponent {
   validFrom: string = "";
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
+  invalidFileType: boolean = false;
 
   private readonly masterService = inject(MastersService);
   private readonly fb = inject(FormBuilder);
@@ -128,7 +129,7 @@ export class PartsContractComponent {
 
   handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input.files?.length) {
+    if (input.files && input.files.length > 0) {
       const file = input.files[0];
       parseExcelFile(
         file,
@@ -144,7 +145,32 @@ export class PartsContractComponent {
       this.isFileSelected = true;
       this.fileUploaded = file;
       this.partForm.patchValue({ files: file.name });
+      const fileName = file.name.toLowerCase();
+      const validExtension = fileName.endsWith(".xlsx");
+      const validMimeType =
+        file.type ===
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+      if (validExtension && validMimeType) {
+        this.selectedFileName = file.name;
+        this.fileUploaded = file;
+        this.isFileSelected = true;
+        this.invalidFileType = false;
+        this.partForm.patchValue({ files: file.name });
+      } else {
+        this.invalidFileType = true;
+        input.value = ""; // Clear the input
+        this.selectedFileName = "";
+        this.fileUploaded = null;
+        this.isFileSelected = false;
+        this.partForm.patchValue({ files: "" });
+      }
     } else {
+      this.invalidFileType = false;
+      this.selectedFileName = "";
+      this.fileUploaded = null;
+      this.isFileSelected = false;
+      this.partForm.patchValue({ files: "" });
       this.resetFileInput();
     }
   }

@@ -54,6 +54,7 @@ export class RepairContractComponent {
   validFrom: string = "";
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
+  invalidFileType: boolean = false;
 
   operatorCodeList: any[] = [];
 
@@ -135,17 +136,8 @@ export class RepairContractComponent {
   // Handle file input change event
   handleFileInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input.files?.length) {
+    if (input.files && input.files.length > 0) {
       const file = input.files[0];
-      // const fileName = file.name.toLowerCase();
-      // const allowedExtensions = [".xlsx", ".xls"];
-      // const fileExtension = fileName.substring(fileName.lastIndexOf("."));
-      // if (!allowedExtensions.includes(fileExtension)) {
-      //   this.statusMessage = "Invalid file type. Please upload an Excel file.";
-      //   this.statusType = "error";
-      //   this.resetFileInput();
-      //   return;
-      // }
       parseExcelFile(
         file,
         REPAIR_HEADER,
@@ -161,7 +153,30 @@ export class RepairContractComponent {
       this.isFileSelected = true;
       this.fileUploaded = file;
       this.form.patchValue({ file: file.name });
+      const fileName = file.name.toLowerCase();
+      const validExtension = fileName.endsWith(".xlsx");
+      const validMimeType = file.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+      if (validExtension && validMimeType) {
+        this.selectedFileName = file.name;
+        this.isFileSelected = true;
+        this.fileUploaded = file;
+        this.invalidFileType = false;
+        this.form.patchValue({ file: file.name });
+      } else {
+        this.invalidFileType = true;
+        input.value = ""; // Clear the input
+        this.selectedFileName = "";
+        this.fileUploaded = null;
+        this.isFileSelected = false;
+        this.form.patchValue({ file: "" });
+      }
     } else {
+      this.invalidFileType = false;
+      this.selectedFileName = "";
+      this.fileUploaded = null;
+      this.isFileSelected = false;
+      this.form.patchValue({ file: "" });
       this.resetFileInput();
     }
   }

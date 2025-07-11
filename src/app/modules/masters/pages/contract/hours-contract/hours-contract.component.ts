@@ -46,6 +46,7 @@ export class HoursContractComponent {
   validFrom: string = "";
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
+  invalidFileType: boolean = false;
 
   constructor(
     private location: Location,
@@ -155,8 +156,11 @@ export class HoursContractComponent {
       this.fileUploaded = input.files[0];
       this.isFileSelected = true;
     } else {
+      this.invalidFileType = false;
       this.selectedFileName = "";
+      this.fileUploaded = null;
       this.isFileSelected = false;
+      this.hourForm.get("files")?.setValue(null);
     }
   }
 

@@ -22,7 +22,7 @@ export const environment = {
   
     logoutUrl: "https://umnapiqa.logstarerp.com/api/Auth/logout",
 
-    homeUrl: "https://umnapiqa.logstarerp.com/apppallet",
+    homeUrl: "http://172.16.23.54:9293/apppallet",
 
     //------------------------------------------------------------------------------------------------//
   
