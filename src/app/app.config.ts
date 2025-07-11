@@ -15,6 +15,7 @@ import { IconDefinition } from "@ant-design/icons-angular";
 import * as AllIcons from "@ant-design/icons-angular/icons";
 import { baseUrlInterceptor } from "./core/interceptors/base-url.interceptor";
 import { loaderInterceptor } from "./core/interceptors/loader.interceptor";
+import { authInterceptor } from "./core/interceptors/auth.interceptor";
 
 const antDesignIcons = AllIcons as {
   [key: string]: IconDefinition;
@@ -28,7 +29,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(
-      withInterceptors([baseUrlInterceptor, loaderInterceptor])
+      withInterceptors([baseUrlInterceptor, loaderInterceptor, authInterceptor])
     ),
     importProvidersFrom(AngularSvgIconModule.forRoot()),
     provideAnimationsAsync(),
