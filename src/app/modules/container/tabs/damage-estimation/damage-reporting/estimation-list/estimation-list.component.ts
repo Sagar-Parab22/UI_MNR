@@ -299,7 +299,13 @@ export class EstimationListComponent
     console.log('final payload', this.estimateTopObj);
   }
 
-
+  hasInvalidQuantity(): boolean {
+    return this.estimationPartsArray.some(row => {
+      const max = row.Max || 0;
+      const qty = row.Qty || 0;
+      return qty > max;
+    });
+  }
   // calculateMaterialCharges(repairItem: any):void {
   //   repairItem.MaterialValue = repairItem.Qty * repairItem.MaterialRate;
   // }

@@ -461,6 +461,7 @@
           type="submit"
           *ngIf="!this.containerService.approveStatus"
           (click)="submit('U')"
+          [disabled]="estimationListRef?.hasInvalidQuantity()"
           class="btn-add w-[75px]"
         >
           Save
@@ -468,6 +469,7 @@
         <button
           *ngIf="!this.containerService.approveStatus"
           (click)="submit('C')"
+          [disabled]="estimationListRef?.hasInvalidQuantity()"
           class="btn-add bg-[#09ADD2] w-[75px]"
         >
           Submit

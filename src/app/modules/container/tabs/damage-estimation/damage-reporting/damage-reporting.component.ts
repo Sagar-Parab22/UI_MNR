@@ -274,6 +274,15 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   submit(completeUpdt: string) {
+    // Check if any row has invalid quantity (Qty > Max)
+    if (this.estimationListRef?.hasInvalidQuantity()) {
+      this.sharedService2.setStatusMessage(
+        "Cannot submit: Some quantities exceed their maximum values. Please correct the quantities first.",
+        "error"
+      );
+      return;
+    }
+    
     const finalPayLoadObj = this.estimationListRef.getFinalPayLoad();
     //finalPayLoadObj.CurrencyID = this.estimationStateObject.dmCurrencyId;
     finalPayLoadObj.CompleteUpdate = completeUpdt;
@@ -1134,7 +1143,16 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   submit2(event: string) {
-    //debugger;
+    
+    // Check if any row has invalid quantity (Qty > Max)
+    if (this.estimationListRef?.hasInvalidQuantity()) {
+      this.sharedService2.setStatusMessage(
+        "Cannot submit: Some quantities exceed their maximum values. Please correct the quantities first.",
+        "error"
+      );
+      return;
+    }
+    
     const estimateDoneControl = this.damageForm.get("EstimateDoneBy");
 
     // Step 1: Add required validator (if not already added)
