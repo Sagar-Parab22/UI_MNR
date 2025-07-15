@@ -74,6 +74,7 @@ export class ClosureItemComponent
   previousStartTime: string | null = null;
   previousEndTime: string | null = null;
   startTimeInterval: any;
+  userName: string = "";
 
   constructor(
     public inject: Injector,
@@ -112,6 +113,11 @@ export class ClosureItemComponent
       this.calculateDuration()
     );
     this.fillAllJobOrders();
+    const user = localStorage.getItem("UserDetails");
+    if(user){
+      const userData = JSON.parse(user);
+      this.userName = userData.DisplayName;
+    }
   }
 
   fillAllJobOrders(): void {
