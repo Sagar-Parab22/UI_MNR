@@ -1,0 +1,23 @@
+export const LAB_HOURS_HEADER: string[] = ['ISO Code',
+  'LabourRate(Box)',
+  'Box Currency',
+  'LabourRate(Unit)',
+  'Unit Currency'];
+export const PART_HEADER: string[]=['Repair Mode',
+  'Repair Code',
+  'Part Number',
+  'Description',
+  'Part Number Selling Price',
+  'Currency',
+  'Mfg Code',
+  'Max Qty',
+  'IsRecycle'];
+export const REPAIR_HEADER: string[]=['Mode',
+  'Rep Code',
+  'Description',
+  'Man Hours',
+  'Matr Selling Price',
+  'Max Qty',
+  'Currency',
+  'Machine Type',
+  'LabourRate'];

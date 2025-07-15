@@ -210,12 +210,17 @@
           accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         />
       </div>
-      <div
+      <app-status-message
+        [message]="statusMessage"
+        [type]="statusType"
+        (messageCleared)="statusMessage = null"
+      ></app-status-message>
+      <!-- <div
         *ngIf="!isFileSelected && partForm.touched"
         class="text-text-red text-400 mt-1"
       >
         File selection is required
-      </div>
+      </div> -->
     </div>
 
     <div class="ml-4 mt-6">

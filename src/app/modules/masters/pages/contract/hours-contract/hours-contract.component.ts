@@ -16,11 +16,14 @@ import { dateTimeUtils } from "../../../../../shared/service/dateTimeUtils.servi
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 import { downloadFileFromAssets } from "../../../../../shared/utils/file-download.util";
+import { parseExcelFile } from "../../../../../shared/utils/excel-reader.util";
+import { LAB_HOURS_HEADER } from "../../../../../shared/constants/excel-headers";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-hours-contract",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, StatusMessageComponent],
   templateUrl: "./hours-contract.component.html",
   styleUrl: "./hours-contract.component.css",
 })
@@ -41,13 +44,15 @@ export class HoursContractComponent {
   isLoading: boolean = false;
   error: string | null = null;
   validFrom: string = "";
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
   invalidFileType: boolean = false;
 
   constructor(
     private location: Location,
     private fb: FormBuilder,
     private router: Router
-  ) {}
+  ) { }
 
   contractCodeList: any[] = [];
 
@@ -134,26 +139,22 @@ export class HoursContractComponent {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
-      const fileName = file.name.toLowerCase();
-      const validExtension = fileName.endsWith(".xlsx");
-      const validMimeType =
-        file.type ===
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-
-      if (validExtension && validMimeType) {
-        this.selectedFileName = file.name;
-        this.fileUploaded = file;
-        this.isFileSelected = true;
-        this.invalidFileType = false;
-        this.hourForm.get("files")?.setValue(file);
-      } else {
-        this.invalidFileType = true;
-        input.value = ""; // Clear the input
-        this.selectedFileName = "";
-        this.fileUploaded = null;
-        this.isFileSelected = false;
-        this.hourForm.get("files")?.setValue(null);
-      }
+      parseExcelFile(
+        file,
+        LAB_HOURS_HEADER,
+        (data) => "",
+        (errorMsg) => {
+          this.statusMessage = errorMsg;
+          this.statusType = "error";
+          this.selectedFileName = "";
+          this.isFileSelected = false;
+          this.fileUploaded = null;
+          //this.resetFileInput();
+        } // or show error UI
+      );
+      this.selectedFileName = input.files[0].name;
+      this.fileUploaded = input.files[0];
+      this.isFileSelected = true;
     } else {
       this.invalidFileType = false;
       this.selectedFileName = "";
