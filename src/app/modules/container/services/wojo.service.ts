@@ -91,6 +91,13 @@ export class WorkJobOrderService {
     );
   }
 
+  updateConsumedIssuance(data: any): Observable<any> {
+    return this.baseApiService.posts(
+      `${API_URLS.WORKJOBORDER.UPDATE_CONSUMED_ISSUANCE}`,
+      data
+    );
+  }
+
   deleteWorkOrder(EstiamteID: number, SiteID: number): Observable<any> {
     return this.baseApiService.deleteWithHeaders(
       API_URLS.WORKJOBORDER.DELETE_WORKORDER,

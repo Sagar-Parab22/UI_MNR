@@ -103,3 +103,22 @@ export interface JobOrderDto {
   EstimateDtlID: number;
   EstimateId: number;
 }
+
+export interface ConsumedIssuance {
+  mode: string;
+  code: string;
+  repairDescription: string;
+  partDescription: string;
+  partCode: string;
+  currency: string;
+  mfgCode: string;
+  maxQty: number;
+  id: number;
+  issuanceQuantity: number;
+  consumedQuantity: number;
+  unblockQuantity: number;
+  isRefrigerant: boolean;
+  issuanceRemark: string;
+  consumedRemark: string;
+  estimateId: number;
+}

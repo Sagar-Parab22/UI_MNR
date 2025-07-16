@@ -29,6 +29,7 @@ import { ActivatedRoute } from "@angular/router";
 import { JobOrderReassignComponent } from "./job-order-reassign/job-order-reassign.component";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
+import { ConsumedIssuance } from "../../closure/models/model.interface";
 
 @Component({
   selector: "app-job-order",
@@ -79,6 +80,7 @@ export class JobOrderComponent
   private sharedService2 = inject(SharedDataService2);
   statusMessage: string | null = null;
   statusType: 'success' | 'error' = 'success';
+  consumedIssuance: ConsumedIssuance[] = [];
 
 
   constructor(
@@ -104,7 +106,10 @@ export class JobOrderComponent
       ModeCode: [""],
       Qty: [0, [Validators.required, Validators.min(0)]],
       TotalValue: [0, [Validators.required, Validators.min(0)]],
-      selectedForemanId: ["", [Validators.required]]
+      selectedForemanId: ["", [Validators.required]],
+      IssuanceQuantity: [0, [Validators.min(0)]],
+      Remark: [""],
+      IsEditable: [false],
     });
   }
 
@@ -290,7 +295,7 @@ export class JobOrderComponent
     this.sharedData.setData(data);
   }
 
-  private getSpDetails(): void {
+   getSpDetails(): void {
     this.orderService
       .getSpDetails(this.estimateID)
       .pipe(takeUntil(this.destroy$))
@@ -307,17 +312,12 @@ export class JobOrderComponent
           }
         },
         error: (error) => {
-          this.logger?.error(
-            "Error fetching SP details",
-            error,
-            this.constructor.name,
-            "getSpDetails"
-          );
         },
       });
   }
 
   onCheckboxChange(event: Event): void {
+    debugger
     const input = event.target as HTMLInputElement;
     const isChecked = input.checked;
 
@@ -355,11 +355,55 @@ export class JobOrderComponent
     }
   }
 
-  toggleEdit(item: JobOrderDetail): void {
-    if (!item) return;
+  toggleEdit(item: any): void {
     item.IsEditable = !item.IsEditable;
     if (!item.IsEditable) {
       this.validateValue(item);
+      if(!item.IsEditable){
+        // Map the item to match ConsumedIssuance interface
+        const consumedIssuanceItem: ConsumedIssuance = {
+          mode: item.Mode,
+          code: item.Code,
+          repairDescription: item.Description,
+          partDescription: item.PartDescription,
+          partCode: item.PartCode,
+          currency: item.Currency,
+          mfgCode: item.MfgCode,
+          maxQty: item.MaxQty,
+          id: item.ID,
+          issuanceQuantity: item.IssuanceQuantity,//this.WorkOrderForm.get('IssuanceQuantity')?.value,//item.IssuanceQuantity,
+          consumedQuantity: item.ConsumedQuantity,
+          unblockQuantity: item.UnblockQuantity,
+          isRefrigerant: item.IsRefrigerant,
+          issuanceRemark: item.Remark,
+          consumedRemark: item.Remark,
+          estimateId: this.estimateID,
+        };
+        // Add to array if not already present, or update existing item
+        
+        const existingIndex = this.consumedIssuance.findIndex((ci: ConsumedIssuance) => ci.id === item.ID);
+      if (existingIndex !== -1) {
+        this.consumedIssuance[existingIndex] = consumedIssuanceItem;
+      } else {
+        this.consumedIssuance.push(consumedIssuanceItem);
+      }
+
+        this.orderService.updateConsumedIssuance(consumedIssuanceItem).subscribe({
+          next: (res) => {
+            console.log(res);
+            // Clear the array after successful update
+            this.consumedIssuance = [];
+          },
+          error: (error) => {
+            console.error('Error updating consumed issuance:', error);
+            // Remove the item from array on error
+            const errorIndex = this.consumedIssuance.findIndex((ci: ConsumedIssuance) => ci.id === item.ID);
+            if (errorIndex !== -1) {
+              this.consumedIssuance.splice(errorIndex, 1);  
+            }
+          }
+        });
+      }
     }
   }
 
@@ -377,6 +421,7 @@ export class JobOrderComponent
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.consumedIssuance = [];
   }
 
   onReAssignCheckboxChange(event: Event): void {

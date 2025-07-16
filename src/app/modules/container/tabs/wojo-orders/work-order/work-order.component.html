@@ -1,4 +1,4 @@
-<form [formGroup]="WorkOrderForm">
+<form>
   <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
 
 <!-- Work Order Header -->
@@ -53,7 +53,7 @@
 </div>
 
 <div class="py-2"></div>
-<div class="border border-border-grey overflow-x-auto" *ngIf="workJobOrderService.repairItem.length > 0">
+<div class="border border-border-grey overflow-x-auto" *ngIf="repairItem.length > 0">
   <!-- <ng-container *ngIf="!updateJobOrderFlag"> -->
     <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
 
@@ -74,7 +74,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of workJobOrderService.repairItem; let i = index" class="border-b border-border-grey text-400">
+        <tr *ngFor="let item of repairItem; let i = index" class="border-b border-border-grey text-400">
           <td class="px-3 py-2 whitespace-nowrap">{{ item.Mode }}</td>
           <td class="px-3 py-2">{{ item.Mode + item.Code }}</td>
           <td class="px-3 py-2">{{ item.PartCode }}</td>
@@ -82,13 +82,26 @@
           <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
           <td class="px-3 py-2">{{ item.MaxQty }}</td>
           <td class="px-3 py-2">
-            <input type="number" 
-              [readonly]="!item.IsEditable" (ngModelChange)="validateValue(item)" class="w-16 border rounded px-1 py-0.5" /> 
+              <input type="number"
+              [(ngModel)]="item.IssuanceQuantity"
+              name="issuanceQuantity{{ i }}"  
+              [readonly]="!item.IsEditable"
+              (ngModelChange)="validateValue(item)"
+             class="w-16 border rounded px-1 py-0.5" />
+              <div *ngIf="WorkOrderForm.get('IssuanceQuantity')?.touched && WorkOrderForm.get('IssuanceQuantity')?.invalid" class="text-red-500 text-xs mt-1">
+                <span *ngIf="WorkOrderForm.get('IssuanceQuantity')?.errors?.['min']">Quantity must be 0 or greater</span>
+              </div>
           </td> 
           <td class="px-3 py-2">{{ item.ConsumedQuantity }}</td>
           <td class="px-3 py-2 whitespace-nowrap">
-            <textarea class="w-full border rounded px-2 py-1 text-sm" rows="1" [readonly]="!item.IsEditable" >
-                      </textarea>  {{ item.Remark}}   </td>
+            <!-- <textarea class="w-full border rounded px-2 py-1 text-sm" rows="1" [readonly]="!item.IsEditable" >
+                      </textarea>  {{ item.Remark}}   </td> -->
+                      <textarea class="w-full border rounded px-2 py-1 text-sm"
+                rows="1"
+                name="remark{{ i }}"
+                [(ngModel)]="item.Remark"
+                [readonly]="!item.IsEditable">
+      </textarea>
           <td class="px-3 py-2 text-center">
             <button (click)="toggleEdit(item)" class="p-1 bg-transparent border-none cursor-pointer">
               <nz-icon [nzType]="item.IsEditable ? 'check' : 'edit'" nzTheme="outline" class="text-text-blue"></nz-icon>
@@ -106,7 +119,8 @@
   <div>
     <p class="text-400">Assign the Job Order to Foreman <span class="text-red-500">*</span></p>
     <select
-    formControlName="selectedForemanId"
+    name="selectedForemanId"
+    [(ngModel)]="selectedForemanId"
       class="textbox-250 text-400"
       (change)="onForemanChange($event)"
       [value]="selectedForemanId"
