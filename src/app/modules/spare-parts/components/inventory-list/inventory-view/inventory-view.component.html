@@ -64,8 +64,9 @@
     </div>
     <div>
       <p class="text-400">Status</p>
-      <p class="text-700">
-        {{ partDetails?.IsActive ? "Active" : "InActive" }}
+      <p class="text-700"  
+      [ngClass]="partDetails?.IsActive ? 'text-text-green' : 'text-text-red'">
+    {{ partDetails?.IsActive ? "Active" : "InActive" }}
       </p>
     </div>
   </div>

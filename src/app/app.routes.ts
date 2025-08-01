@@ -8,6 +8,7 @@ import { DashboardComponent } from "./layout/dashboard/dashboard.component";
 import { NotFoundComponent } from "./shared/components/not-found/not-found.component";
 import { AuthtokenComponent } from "./authentication/authtoken/authtoken.component";
 import { MenuComponent } from "./menu/menu.component";
+import { AuthGuard } from "./core/guards/auth.guard";
 
 export const routes: Routes = [
   { path: "", redirectTo: "/login", pathMatch: "full" },
@@ -25,6 +26,7 @@ export const routes: Routes = [
           import("./modules/container/container.module").then(
             (m) => m.ContainerModule
           ),
+        canActivate: [AuthGuard],
       },
       {
         path: "masters",
@@ -32,6 +34,7 @@ export const routes: Routes = [
           import("./modules/masters/masters.module").then(
             (m) => m.MastersModule
           ),
+        canActivate: [AuthGuard],
       },
       {
         path: "reports",
@@ -39,6 +42,7 @@ export const routes: Routes = [
           import("./modules/reports/reports.module").then(
             (m) => m.ReportsModule
           ),
+        canActivate: [AuthGuard],
       },
       {
         path: "spares",
@@ -46,11 +50,13 @@ export const routes: Routes = [
           import("./modules/spare-parts/spare-parts.module").then(
             (m) => m.SparePartsModule
           ),
+        canActivate: [AuthGuard],
       },
       {
         path: "logs",
         loadChildren: () =>
           import("./modules/logs/logs.module").then((m) => m.LogsModule),
+        canActivate: [AuthGuard],
       },
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
       { path: "**", component: NotFoundComponent },

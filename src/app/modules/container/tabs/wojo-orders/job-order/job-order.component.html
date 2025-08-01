@@ -108,10 +108,8 @@
             *ngFor="let item of repairItemList; let i = index"
             class="border-b border-border-grey text-400"
           >
-            <td class="px-3 py-2 whitespace-nowrap">{{ item.Mode }}</td>
-            <td class="px-3 py-2">
-              {{ item.Description }}
-            </td>
+            <td class="px-3 py-2 whitespace-nowrap">{{ item.Mode }} - {{ item.Code }}</td>
+            <td class="px-3 py-2">{{ item.Description }}</td>
             <td class="px-3 py-2">{{ item.PartCode }}</td>
             <td class="px-3 py-2">{{ item.PartDescription }}</td>
             <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
@@ -120,7 +118,7 @@
               <input
                 type="number"
                 [(ngModel)]="item.IssuanceQuantity"
-                [readonly]="!item.IsEditable"
+                [disabled]="!item.IsEditable"
                 (ngModelChange)="onQuantityChange(item)"
                 class="w-16 border rounded px-1 py-0.5"
                 [ngModelOptions]="{ standalone: true }"
@@ -132,8 +130,8 @@
               <textarea
                 class="w-full border rounded px-2 py-1 text-sm"
                 rows="1"
-                [readonly]="!item.IsEditable"
-                [(ngModel)]="item.Remark"
+                [disabled]="!item.IsEditable"
+                [(ngModel)]="item.IssuanceRemark"
                 (ngModelChange)="onRemarkChange(item, $event)"
                 [ngModelOptions]="{ standalone: true }"
               ></textarea>
@@ -190,7 +188,7 @@
           rows="3"
           class="border border-border-grey rounded px-3 py-1 text-400"
           (input)="onTextareaInput($event)"
-          formControlName="Remark"
+          formControlName="IssuanceRemark"
         ></textarea>
       </div>
     </div>

@@ -152,6 +152,7 @@ export interface JobOrderDetail {
   IsRecycle: string;
   IsRefrigerant: boolean;
   IssuanceQuantity: number;
+  IssuanceRemark: string;
   JONumber: string | null;
   LastJOCDate: string;
   LeakDetectionSystem: string;

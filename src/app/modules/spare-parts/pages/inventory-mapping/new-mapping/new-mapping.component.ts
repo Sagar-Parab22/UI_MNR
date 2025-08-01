@@ -99,7 +99,7 @@ export class NewMappingComponent implements OnInit {
     // this.setupFormListeners();
     this.getSiteList();
     this.getOperatorList();
-    this.getpartcodeList();
+    // this.getpartcodeList();
     this.getInventory();
     this.getStockDetails();
     this.getPartNoDetails();
@@ -184,7 +184,7 @@ export class NewMappingComponent implements OnInit {
   }
 
   getpartcodeList(): void {
-    this.SparesService.getPartCodeList().subscribe({
+    this.SparesService.getPartCodeList(this.mappingForm.get("OperatorID")?.value).subscribe({
       next: (data: PartCode[]) => {
         this.partCodeList = data;
       },
@@ -218,6 +218,12 @@ export class NewMappingComponent implements OnInit {
           // this.partCodeList = [];
         }
       });
+  }
+
+  getOperatorDetails(event: any): void {
+    const operatorId = event.target.value;
+    const operator = this.operatorList.find(op => op.value === operatorId);
+    this.getpartcodeList();
   }
 
   getInventory(): void {

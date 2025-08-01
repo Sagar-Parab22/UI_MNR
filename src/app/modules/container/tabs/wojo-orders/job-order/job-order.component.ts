@@ -108,7 +108,7 @@ export class JobOrderComponent
       TotalValue: [0, [Validators.required, Validators.min(0)]],
       selectedForemanId: ["", [Validators.required]],
       IssuanceQuantity: [0, [Validators.min(0)]],
-      Remark: [""],
+      IssuanceRemark: [""],
       IsEditable: [false],
     });
   }
@@ -290,7 +290,7 @@ export class JobOrderComponent
       EstimateDtlId: this.jobOrderData?.EstimateDetailId,
       JobNo: this.jobOrderData?.JobOrder,
       AssignedTo: selectedForemanId,
-      Remark: this.remark,
+      IssuanceRemark: this.remark,
     };
     this.sharedData.setData(data);
   }
@@ -375,8 +375,8 @@ export class JobOrderComponent
           consumedQuantity: item.ConsumedQuantity,
           unblockQuantity: item.UnblockQuantity,
           isRefrigerant: item.IsRefrigerant,
-          issuanceRemark: item.Remark,
-          consumedRemark: item.Remark,
+          issuanceRemark: item.IssuanceRemark,
+          consumedRemark: item.IssuanceRemark,
           estimateId: this.estimateID,
         };
         // Add to array if not already present, or update existing item

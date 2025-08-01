@@ -60,6 +60,7 @@
             class="textbox-180 text-400"
             formControlName="OperatorID"
             aria-label="Select operator"
+            (change)="getOperatorDetails($event)"
           >
             <option value="">Select Operator</option>
             <option

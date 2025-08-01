@@ -18,7 +18,7 @@ import {
   Validators,
 } from "@angular/forms";
 import { WorkJobOrderService } from "../../../services/wojo.service";
-import { Subject } from "rxjs/internal/Subject";
+import { Subject } from "rxjs";
 import { takeUntil } from "rxjs";
 import {
   Estimate,
@@ -69,18 +69,17 @@ export class WorkOrderComponent
   @Output() dataSent = new EventEmitter<string>();
   selectedForemanId: string = "";
   WorkOrderDataView = FormGroup;
-  estimateId: number;
+  estimateId!: number;
   StaffIdValue: any;
   confirmationMessage = "";
   pendingConfirmation = false;
-  EstimateID: number;
+  EstimateID!: number;
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
   confirmationAction: "deleteWorkOrder" | "printAfterUpdate" | null = null;
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   @Output() submitted = new EventEmitter<void>();
   private sharedService2 = inject(SharedDataService2);
-  // @ViewChild(WojoOrdersComponent) wojoOrdersComp!: WojoOrdersComponent;
   consumedIssuance: ConsumedIssuance[] = [];
 
   constructor(
@@ -149,7 +148,7 @@ export class WorkOrderComponent
       ContTareWeight: [0],
       ACEPNo: [""],
       RepairStaffName: [""],
-      EstimateCompletedOn: [""], // Adapted key without space
+      EstimateCompletedOn: [""],
       EstimateSendBy: [""],
       SentOn: [""],
       LineLabourCharge: [0],
@@ -168,11 +167,12 @@ export class WorkOrderComponent
       ModeCodeDescription: [""],
       selectedForemanId: ["", [Validators.required]],
       IssuanceQuantity: [0, [Validators.min(0)]],
-      Remark: [""],
+      IssuanceRemark: [""],
       IsEditable: [false],
+      repairItems: this.fb.array([]),
     });
 
-    // Add real-time validation for IssuanceQuantity
+    // Real-time validation for IssuanceQuantity (form-level, not per item)
     this.WorkOrderForm.get('IssuanceQuantity')?.valueChanges.subscribe((value) => {
       const issuanceQty = Number(value) || 0;
       if (issuanceQty < 0) {
@@ -180,15 +180,113 @@ export class WorkOrderComponent
         this.sharedService2.setStatusMessage("Issuance Quantity cannot be negative", "error");
       }
     });
-    
   }
 
-  get repairItems(): FormArray {
+  // ========== Utility Methods ==========
+  // Add this method so the template can use trackBy for repair items' ngFor.
+  trackByIndex(index: number, item: any): number {
+    return index;
+  }
+  createRepairItemFormGroup(item: any): FormGroup {
+    return this.fb.group({
+      Mode: [item.Mode || ''],
+      Code: [item.Code || ''],
+      PartCode: [item.PartCode || ''],
+      PartDescription: [item.PartDescription || ''],
+      Description: [item.Description || ''],
+      IsRefrigerant: [item.IsRefrigerant || false],
+      MaxQty: [item.MaxQty || 0],
+      IssuanceQuantity: [item.IssuanceQuantity || 0, [Validators.min(0)]],
+      ConsumedQuantity: [item.ConsumedQuantity || 0],
+      IssuanceRemark: [item.IssuanceRemark || ''],
+      IsEditable: [item.IsEditable || false],
+      ID: [item.ID || 0]
+    });
+  }
+
+  populateRepairItemsFormArray(): void {
+    const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+    repairItemsArray.clear();
+    this.repairItem.forEach((item, index) => {
+      const control = this.createRepairItemFormGroup(item);
+      repairItemsArray.push(control);
+      
+      if (!item.IsEditable) {
+        control.get('IssuanceQuantity')?.disable();
+        control.get('IssuanceRemark')?.disable();
+      } else {
+        control.get('IssuanceQuantity')?.enable();
+        control.get('IssuanceRemark')?.enable();
+      }
+    });
+  }
+
+  getRepairItemControl(index: number, controlName: string) {
+    const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+    return repairItemsArray.at(index)?.get(controlName);
+  }
+
+  get repairItemsArray(): FormArray {
     return this.WorkOrderForm.get('repairItems') as FormArray;
   }
 
-  private getWorkOrderData() {
-    //debugger;
+  syncFormDataWithRepairItems(): void {
+    const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+    this.repairItem.forEach((item, index) => {
+      if (repairItemsArray.at(index)) {
+        const formGroup = repairItemsArray.at(index) as FormGroup;
+        item.IssuanceQuantity = formGroup.get('IssuanceQuantity')?.value || 0;
+        item.IssuanceRemark = formGroup.get('IssuanceRemark')?.value || '';
+      }
+    });
+  }
+
+  validateValue(item: any, index?: number): void {
+    if (index !== undefined) {
+      const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+      const formGroup = repairItemsArray.at(index) as FormGroup;
+      const issuanceQtyControl = formGroup.get('IssuanceQuantity');
+      if (issuanceQtyControl) {
+        const value = issuanceQtyControl.value;
+        if (value > item.MaxQty) {
+          issuanceQtyControl.setValue(item.MaxQty);
+          this.sharedService2.setStatusMessage("Issuance quantity cannot exceed reserved quantity", "error");
+        }
+        if (value < 0) {
+          issuanceQtyControl.setValue(0);
+          this.sharedService2.setStatusMessage("Issuance quantity cannot be negative", "error");
+        }
+      }
+    } else {
+      // Legacy fallback (for arrays not in reactive forms)
+      if (item.issuanceQty > item.reservedQty) {
+        item.issuanceQty = item.reservedQty;
+      }
+      if (item.issuanceQty < 0) {
+        item.issuanceQty = 0;
+      }
+    }
+  }
+
+  checkFormValidation(): boolean {
+    // Debugging info (optional - can remove for prod)
+    const selectedForemanId = this.WorkOrderForm.get('selectedForemanId');
+    const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+    let hasErrors = false;
+    for (let i = 0; i < repairItemsArray.length; i++) {
+      const itemGroup = repairItemsArray.at(i) as FormGroup;
+      const issuanceQty = itemGroup.get('IssuanceQuantity');
+      if (issuanceQty?.invalid) {
+        hasErrors = true;
+      }
+    }
+    if (selectedForemanId?.invalid) {
+      hasErrors = true;
+    }
+    return !hasErrors;
+  }
+
+  private getWorkOrderData(): void {
     this.workJobOrderService.getWorkOrderData();
   }
 
@@ -200,23 +298,20 @@ export class WorkOrderComponent
     });
   }
 
-  showDeleteConfirmation() {
+  showDeleteConfirmation(): void {
     this.pendingConfirmation = true;
     this.confirmationAction = "deleteWorkOrder";
-    this.confirmationMessage =
-      "Are you sure you want to delete the Work Order?";
+    this.confirmationMessage = "Are you sure you want to delete the Work Order?";
   }
 
-  print() {
+  print(): void {
     this.pendingConfirmation = true;
     this.confirmationAction = "printAfterUpdate";
     this.confirmationMessage = "Do you want to print the Work Order?";
   }
 
-  confirmAction() {
-    //
+  confirmAction(): void {
     this.pendingConfirmation = false;
-
     if (this.confirmationAction === "deleteWorkOrder") {
       this.deleteWorkOrder();
     } else if (this.confirmationAction === "printAfterUpdate") {
@@ -232,44 +327,54 @@ export class WorkOrderComponent
     }
   }
 
-  cancelAction() {
-    //
+  cancelAction(): void {
     this.pendingConfirmation = false;
-
     if (this.confirmationCallback) {
-      this.confirmationCallback(false); // false means user declined
+      this.confirmationCallback(false);
       this.confirmationCallback = null;
     }
-
     this.confirmationAction = null;
   }
 
-  updateWorkOrderData() {
-    // Check if any IssuanceQuantity exceeds MaxQty
+  updateWorkOrderData(): void {
     if (this.hasIssuanceQuantity()) {
       this.sharedService2.setStatusMessage("Cannot update: Some issuance quantities exceed their maximum values. Please correct the quantities first.", "error");
       return;
     }
+    if (!this.checkFormValidation()) {
+      this.WorkOrderForm.markAllAsTouched();
+      const selectedForemanId = this.WorkOrderForm.get('selectedForemanId');
+      if (selectedForemanId?.invalid) {
+        this.sharedService2.setStatusMessage("Please select a Foreman to assign the job order.", "error");
+        return;
+      }
 
+      const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+      for (let i = 0; i < repairItemsArray.length; i++) {
+        const itemGroup = repairItemsArray.at(i) as FormGroup;
+        const issuanceQty = itemGroup.get('IssuanceQuantity');
+        if (issuanceQty?.invalid) {
+          this.sharedService2.setStatusMessage("Please correct the issuance quantities. All quantities must be 0 or greater.", "error");
+          return;
+        }
+      }
+
+      this.sharedService2.setStatusMessage("Please correct the form errors before submitting.", "error");
+      return;
+    }
     const data = {
       GeoId: 4,
       EstimateID: this.estimateId,
       StaffId: this.StaffIdValue,
       CrtBy: 4,
     };
-    if (this.WorkOrderForm.invalid) {
-      this.WorkOrderForm.markAllAsTouched();
-      return;
-    }
     this.workJobOrderService.updatejoborder(data).subscribe({
       next: (res) => {
         this.print();
         this.pendingConfirmation = true;
-        // this.submitted.emit();
 
         this.confirmationCallback = (confirmed: boolean) => {
           if (!confirmed) {
-            //debugger
             this.act.completeStep();
           }
         };
@@ -281,11 +386,12 @@ export class WorkOrderComponent
           this.constructor.name,
           "updateJobOrder"
         );
+        this.sharedService2.setStatusMessage("Error updating work order. Please try again.", "error");
       },
     });
   }
 
-  printEstimate() {
+  printEstimate(): void {
     this.route.queryParams.subscribe((params) => {
       this.EstimateID = params["id"];
     });
@@ -295,48 +401,36 @@ export class WorkOrderComponent
     this.damageReportingService.printWorkOrder(estimateId, siteId);
   }
 
-  deleteWorkOrder() {
+  deleteWorkOrder(): void {
     this.workJobOrderService.deleteWorkOrderData();
   }
 
-  getSpDetails() {
-    debugger
+  getSpDetails(): void {
     this.workJobOrderService.getSpDetails(this.estimateId)
-    .pipe(takeUntil(this.destroy$))
+   .pipe(takeUntil(this.destroy$))
     .subscribe({
       next: (data) => {
         if (Array.isArray(data) && data.length > 0) {
           this.repairItem = data.map((item: any) => ({
-            
             ...item,
             IsEditable: false,
           }));
-        }
-      },
-      error: () => {
-      },
-    });
-
-  //   const issuanceArray = this.WorkOrderForm.get('issuanceControls') as FormArray;
-
-  // this.repairItem.forEach(item => {
-  //   issuanceArray.push(
-  //     this.fb.control(item.IssuanceQuantity, [Validators.min(0)])
-  //   );
-  // });
-   // this.workJobOrderService.getSpDetailsData();
-
+          this.populateRepairItemsFormArray();
+          }
+        },
+        error: () => {},
+      });
   }
 
   get issuanceControls(): FormArray {
     return this.WorkOrderForm.get('issuanceControls') as FormArray;
   }
 
-  getRepairSetItemDetail() {
+  getRepairSetItemDetail(): void {
     this.workJobOrderService.getRepairSetItemDetail();
   }
 
-  onForemanChange(event: Event) {
+  onForemanChange(event: Event): void {
     const selectedId = this.WorkOrderForm.get("selectedForemanId")?.value;
     this.dataSent.emit(selectedId);
     const selectedValue = +(event.target as HTMLSelectElement).value;
@@ -347,19 +441,24 @@ export class WorkOrderComponent
     this.workJobOrderService.getJobOrderData();
   }
 
-  validateValue(item: any) {
-    if (item.issuanceQty > item.reservedQty) {
-      item.issuanceQty = item.reservedQty;
-    }
-    if (item.issuanceQty < 0) {
-      item.issuanceQty = 0;
-    }
-  }
-
-  toggleEdit(item: any) {
+  toggleEdit(item: any, index: number): void {
     item.IsEditable = !item.IsEditable;
-    if(!item.IsEditable){
-      // Map the item to match ConsumedIssuance interface
+    
+    // Update form control enable/disable state
+    const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+    const itemFormGroup = repairItemsArray.at(index) as FormGroup;
+    
+    if (!item.IsEditable) {
+      itemFormGroup.get('IssuanceQuantity')?.disable();
+      itemFormGroup.get('IssuanceRemark')?.disable();
+    } else {
+      itemFormGroup.get('IssuanceQuantity')?.enable();
+      itemFormGroup.get('IssuanceRemark')?.enable();
+    }
+    
+    if (!item.IsEditable) {
+      const repairItemsArray = this.WorkOrderForm.get('repairItems') as FormArray;
+      const itemFormGroup = repairItemsArray.at(index) as FormGroup;
       const consumedIssuanceItem: ConsumedIssuance = {
         mode: item.Mode,
         code: item.Code,
@@ -370,48 +469,44 @@ export class WorkOrderComponent
         mfgCode: item.MfgCode,
         maxQty: item.MaxQty,
         id: item.ID,
-        issuanceQuantity: item.IssuanceQuantity,//this.WorkOrderForm.get('IssuanceQuantity')?.value,//item.IssuanceQuantity,
+        issuanceQuantity: itemFormGroup.get('IssuanceQuantity')?.value || item.IssuanceQuantity,
         consumedQuantity: item.ConsumedQuantity,
         unblockQuantity: item.UnblockQuantity,
         isRefrigerant: item.IsRefrigerant,
-        issuanceRemark: item.Remark,
-        consumedRemark: item.Remark,
+        issuanceRemark: itemFormGroup.get('IssuanceRemark')?.value || item.IssuanceRemark,
+        consumedRemark: item.IssuanceRemark,
         estimateId: this.estimateId,
       };
-      // Add to array if not already present, or update existing item
       const existingIndex = this.consumedIssuance.findIndex(ci => ci.id === item.ID);
       if (existingIndex !== -1) {
         this.consumedIssuance[existingIndex] = consumedIssuanceItem;
       } else {
         this.consumedIssuance.push(consumedIssuanceItem);
       }
-      
+
       this.workJobOrderService.updateConsumedIssuance(consumedIssuanceItem).subscribe({
         next: (res) => {
-          console.log(res);
-          // Clear the array after successful update
           this.consumedIssuance = [];
+          this.sharedService2.setStatusMessage("Item updated successfully", "success");
         },
         error: (error) => {
-          console.error('Error updating consumed issuance:', error);
-          // Remove the item from array on error
           const errorIndex = this.consumedIssuance.findIndex(ci => ci.id === item.ID);
           if (errorIndex !== -1) {
             this.consumedIssuance.splice(errorIndex, 1);
           }
+          this.sharedService2.setStatusMessage("Error updating item", "error");
         }
       });
     }
   }
 
-  IsEstimateApproved(){
+  IsEstimateApproved(): void {
     this.containerService.IsEstimateApproved(this.estimateId);
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-    // Clear the consumed issuance array
     this.consumedIssuance = [];
   }
 }

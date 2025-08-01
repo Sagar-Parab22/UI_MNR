@@ -164,7 +164,7 @@ export class SparesService {
   }
 
   getInventoryList(): Observable<any[]> {
-    const headers = { ID: "0", IsApproval: "true" };
+    const headers = { ID: "0", IsApproval: "false" };
     return this.http.get<any[]>(
       API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY,
       { headers }
@@ -226,8 +226,8 @@ export class SparesService {
     });
   }
 
-  getPartCodeList(): Observable<any[]> {
-    const headers = { SiteID: "4", OperatorId: "1" };
+  getPartCodeList(operatorId: string): Observable<any[]> {
+    const headers = { SiteID: "4", OperatorId: operatorId };
     return this.http.get<any[]>(API_URLS.INVENTORY_MAPPING.PART_CODE_LIST, {
       headers,
     });

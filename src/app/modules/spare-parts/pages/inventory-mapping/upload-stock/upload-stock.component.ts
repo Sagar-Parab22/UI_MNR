@@ -19,6 +19,7 @@ import { LoggerService } from "../../../../../shared/service/logger.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { SparesService } from "../../../services/spares.service";
 import { Operator, Site } from "./model";
+import { downloadFileFromAssets } from "../../../../../shared/utils/file-download.util";
 
 @Component({
   selector: "app-upload-stock",
@@ -144,6 +145,10 @@ export class UploadStockComponent implements OnInit {
 
   back(): void {
     this.router.navigate(["/spares/mapping"]);
+  }
+
+  downloadTemplate(): void {
+    downloadFileFromAssets('files/Upload Stock Template.xlsx', 'UploadStockTemplate.xlsx');
   }
 
   onReset(): void {
