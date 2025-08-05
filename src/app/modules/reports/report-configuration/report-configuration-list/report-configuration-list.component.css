@@ -1,0 +1,66 @@
+/* Search field styling */
+.search-container {
+  position: relative;
+  display: inline-block;
+}
+
+.search-container input {
+  transition: all 0.3s ease;
+  border: 1px solid #d1d5db;
+}
+
+.search-container input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+
+.search-container input:hover {
+  border-color: #9ca3af;
+}
+
+.search-icon {
+  color: #9ca3af;
+  transition: color 0.3s ease;
+}
+
+.clear-icon {
+  color: #9ca3af;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.clear-icon:hover {
+  color: #6b7280;
+}
+
+/* Loading animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Table row hover effects */
+.table-row-hover:hover {
+  background-color: #f8fafc;
+  transition: background-color 0.2s ease;
+}
+
+/* Responsive design for search field */
+@media (max-width: 768px) {
+  .search-container {
+    width: 100%;
+  }
+  
+  .search-container input {
+    width: 100%;
+  }
+}

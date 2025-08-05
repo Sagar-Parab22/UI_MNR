@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ExcelExportService } from '../../../../shared/components/export-excel/export-excel.service';
@@ -12,6 +12,7 @@ import { SortableTableComponent } from '../../../../shared/components/sortable-t
 import { StatusMessageComponent } from '../../../../shared/components/status-message/status-message.component';
 import { ReportsService } from '../../services/reports.service';
 import { ReportConfigMetadata } from '../../models/report.model';
+import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-report-configuration-list',
@@ -27,7 +28,7 @@ import { ReportConfigMetadata } from '../../models/report.model';
   templateUrl: './report-configuration-list.component.html',
   styleUrl: './report-configuration-list.component.css'
 })
-export class ReportConfigurationListComponent {
+export class ReportConfigurationListComponent implements OnInit, OnDestroy {
   fb: FormBuilder = inject(FormBuilder);
   excelExportService = inject(ExcelExportService);
 
@@ -41,77 +42,152 @@ export class ReportConfigurationListComponent {
   pageSize = 10;
   currentPage = 1;
 
-  reportTypes: string[] = ['Sales', 'Inventory', 'Finance'];
+  reportTypes: any[] = [];
   columns: TableColumnSort[] = LIST_REPORT_COLUMNS;
+  
+  private destroy$ = new Subject<void>();
+  private searchSubject = new Subject<string>();
+
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-
+    this.initializeForm();
+    this.setupSearchDebouncing();
     this.populateReportConfigList();
+    this.getReportTypes();
+  }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+  getReportTypes() {
+    this.reportService.getReportConfigList().subscribe((response: any) => {
+      this.reportTypes = response;
+    });
+  }
+  private initializeForm(): void {
     this.filterForm = this.fb.group({
       searchTerm: [''],
-      reportType: ['All'],  // Default to 'All'
+      reportType: ['All'],
     });
-  
-    this.originalRows = [
-      {
-        configId: 1,
-        reportName: 'Sales Q1',
-        createdBy: 'Admin',
-        createdOn: new Date(),
-        rdlFilePath: 'path/to/sales_q1.rdl',
-      },
-      {
-        configId: 2,
-        reportName: 'Inventory Overview',
-        createdBy: 'Manager',
-        createdOn: new Date(),
-        rdlFilePath: 'path/to/inventory_overview.rdl',
-      },
-    ];
-  
-    this.rows = [...this.originalRows];
-    this.filteredRows = [...this.originalRows];
-  
-    this.filterForm.valueChanges.subscribe(() => this.applyFilter());
-  
-    this.applyFilter(); // apply initially
-    this.updatePagedRows();
+
+    // Listen to form changes
+    this.filterForm.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.applyFilter();
+      });
+  }
+
+  private setupSearchDebouncing(): void {
+    this.searchSubject
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(searchTerm => {
+        this.applyFilter(searchTerm);
+      });
   }
 
   populateReportConfigList() {
-    this.reportService.getReportConfigList().subscribe((res: ReportConfigMetadata[]) => {
-      if (res.length > 0) {
-        console.log('res-ConfigList', res)
-        this.pagedRows = res;
+    debugger;
+    this.reportService.getReportConfigList().subscribe({
+      next: (res: ReportConfigMetadata[]) => {
+        if (res && res.length > 0) {
+          console.log('res-ConfigList', res);
+          this.originalRows = [...res];
+          this.rows = [...res];
+          this.filteredRows = [...res];
+        } else {
+          this.originalRows = [];
+          this.rows = [];
+          this.filteredRows = [];
+        }
+        this.applyFilter();
+      },
+      error: (error) => {
+        console.error('Error fetching report config list:', error);
+        this.originalRows = [];
+        this.rows = [];
+        this.filteredRows = [];
       }
-    })
+    });
   }
-  
 
-  applyFilter(): void {
-    const searchTerm = this.filterForm.get('searchTerm')?.value?.toLowerCase() || '';
+  onSearchInput(event: Event): void {
+    const searchTerm = (event.target as HTMLInputElement).value;
+    this.searchSubject.next(searchTerm);
+  }
+
+  clearSearch(): void {
+    this.filterForm.get('searchTerm')?.setValue('');
+    this.applyFilter('');
+  }
+
+  applyFilter(searchTerm?: string): void {
+    const term = searchTerm || this.filterForm.get('searchTerm')?.value?.toLowerCase() || '';
     const reportType = this.filterForm.get('reportType')?.value || 'All';
-  
-    this.rows = this.originalRows.filter((row) => {
-      const matchesSearch = Object.values(row).some((val) =>
-        val?.toString().toLowerCase().includes(searchTerm)
+
+    // First filter by report type
+    let typeFilteredData = this.originalRows;
+    if(reportType && reportType !== 'All' && reportType !== ''){
+      typeFilteredData = this.originalRows.filter((item) => 
+      {
+        return (
+          (item.ReportType ?? "").toString().toLowerCase().trim() ===
+          reportType.toString().toLowerCase().trim()
+        );
+      });
+    }
+
+    // Then filter by search term
+    this.rows = typeFilteredData.filter((row) => {
+      // Search in specific fields that make sense for searching
+      const searchableFields = [
+        row.Name || '',
+        row.ReportType || '',
+        row.CrtByTokenID || '',
+        row.RdlFilePath || ''
+      ];
+
+      const matchesSearch = searchableFields.some(field =>
+        field.toString().toLowerCase().includes(term)
       );
-      const matchesType = reportType === 'All' ? true : row.reportType === reportType;
-      return matchesSearch && matchesType;
+      
+      return matchesSearch;
     });
   
     this.filteredRows = [...this.rows];
     this.currentPage = 1;
     this.updatePagedRows();
   }
-  
+
 
   onReportChange(event: Event): void {
     const selectedValue = (event.target as HTMLSelectElement).value;
     this.filterForm.get("reportType")?.setValue(selectedValue);
-    this.applyFilter();
+    this.fetchReportTypes();
+  }
+
+  fetchReportTypes() {
+    const reportTypes = this.filterForm.get("reportType")?.value;
+    let filterData = this.originalRows;
+    if(reportTypes && reportTypes !== 'All' && reportTypes !== ''){
+      filterData = this.originalRows.filter((item) => 
+      {
+        return (
+          (item.Name ?? "").toString().toLowerCase().trim() ===
+          reportTypes.toString().toLowerCase().trim()
+        );
+      });
+    }
+    this.rows = filterData;
+    this.filteredRows = [...this.rows];
+    this.currentPage = 1;
+    this.updatePagedRows();
   }
 
   onPageChanged(page: number): void {
@@ -150,6 +226,7 @@ export class ReportConfigurationListComponent {
   }
 
   deleteReport(row: any): void {
+    // Implementation for deleting report
     console.log('Delete:', row);
   }
 

@@ -12,6 +12,7 @@ import { TableColumnSort } from '../../../masters/models/table-col-sort';
 import { LIST_REPORT_COLUMNS } from '../../table-configs/report.columns';
 import { ReportsService } from '../../services/reports.service';
 import { ReportQueueItem } from '../../models/report.model';
+import { SharedDataService2 } from '../../../../shared/service/shared-data2.service';
 
 
 @Component({
@@ -43,16 +44,24 @@ export class ReportListComponent implements OnInit {
   reportId: number = 0;
   editFlag = false;
   addReportBtnText = "Create Report"
-  reportTypes: string[] = ['Sales', 'Inventory', 'Finance'];
+  reportTypes: any[] = [];
   columns: TableColumnSort[] = LIST_REPORT_COLUMNS;
   reportService = inject(ReportsService);
   route = inject(ActivatedRoute)
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
+  isSubmitting: boolean = false;
+  sharedService2 = inject(SharedDataService2);
   constructor(private router: Router) { }
 
   ngOnInit(): void {
     this.filterForm = this.fb.group({
       searchTerm: [''],
       reportType: ['All'],  // Default to 'All'
+    });
+
+    this.filterForm.get("searchTerm")!.valueChanges.subscribe((value) => {
+      this.applyFilter(value);
     });
 
     this.populateReportList();
@@ -64,8 +73,30 @@ export class ReportListComponent implements OnInit {
 
     this.applyFilter(); // apply initially
     this.updatePagedRows();
+    this.getReportTypes();
+
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 5000);
+      }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
   }
 
+  getReportTypes() {
+    this.reportService.getReportConfigList().subscribe((response: any) => {
+      this.reportTypes = response;
+    });
+  }
   populateReportList() {
     this.reportService.getReportList().subscribe((response: ReportQueueItem[]) => {
       console.log(response);
@@ -78,7 +109,7 @@ export class ReportListComponent implements OnInit {
   }
 
 
-  applyFilter(): void {
+  applyFilter(value?: string): void {
     const searchTerm = this.filterForm.get('searchTerm')?.value?.toLowerCase() || '';
     const reportType = this.filterForm.get('reportType')?.value || 'All';
 
@@ -86,7 +117,7 @@ export class ReportListComponent implements OnInit {
       const matchesSearch = Object.values(row).some((val) =>
         val?.toString().toLowerCase().includes(searchTerm)
       );
-      const matchesType = reportType === 'All' ? true : row.reportType === reportType;
+      const matchesType = reportType === 'All' ? true : row.ReportType === reportType;
       return matchesSearch && matchesType;
     });
 
@@ -96,11 +127,6 @@ export class ReportListComponent implements OnInit {
   }
 
 
-  onReportChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
-    this.filterForm.get("reportType")?.setValue(selectedValue);
-    this.applyFilter();
-  }
 
   onPageChanged(page: number): void {
     this.currentPage = page;
@@ -165,5 +191,28 @@ export class ReportListComponent implements OnInit {
     link.download = fileName;
     link.click();
     window.URL.revokeObjectURL(url);
+  }
+
+  onReportChange(event: Event): void {
+    debugger;
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    this.filterForm.get("reportType")?.setValue(selectedValue);
+    this.fetchReportTypes();
+  }
+
+  fetchReportTypes() {
+    debugger;
+    const reportTypes = this.filterForm.get("reportType")?.value;
+    let filterData = this.originalRows;
+    if(reportTypes && reportTypes !== 'All' && reportTypes !== ''){
+      filterData = this.originalRows.filter((item) => 
+      {
+        return (
+          (item.ReportName ?? "").toString().toLowerCase().trim() ===
+          reportTypes.toString().toLowerCase().trim()
+        );
+      });
+    }
+    this.pagedRows = filterData;
   }
 }

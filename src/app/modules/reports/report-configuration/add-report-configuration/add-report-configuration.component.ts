@@ -58,13 +58,21 @@ export class AddReportConfigurationComponent {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
   reportService = inject(ReportsService);
-  route = inject(ActivatedRoute)
+  route = inject(ActivatedRoute);
+  userDetails: any;
+  userID: number = 0;
+
+  constructor() { 
+    this.userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
+  }
 
   ngOnInit(): void {
+    debugger
     this.getUrlQueryParam()
     this.initialiseReportConfigForm();
     this.populateFieldType();
     this.populateReportTypes();
+    this.userID = this.userDetails.ID;
   }
 
   getUrlQueryParam() {
@@ -322,9 +330,12 @@ export class AddReportConfigurationComponent {
     //console.log('this.mnrmReportObject', this.mnrmReportObject);
     // const reportConfigData = this.reportForm.value;
 
-    this.reportService.saveReportParameters(this.mnrmReportObject, 4).subscribe((res: any) => {
+    this.reportService.saveReportParameters(this.mnrmReportObject, this.userID).subscribe((res: any) => {
       if (res) {
         this.reportConfigData$ = of(res.data)
+        setTimeout(() => {
+          this.router.navigate(["/reports/report-configuration"]);
+        }, 1000);
       }
     })
   }

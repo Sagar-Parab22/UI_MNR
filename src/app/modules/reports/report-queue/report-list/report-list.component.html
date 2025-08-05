@@ -15,10 +15,10 @@
 
         <div class="flex items-center gap-2">
           <label class="text-400 mb-0">Report Type</label>
-          <select class="textbox-150 text-400 mb-0" formControlName="reportType">
+          <select class="textbox-150 text-400 mb-0" formControlName="reportType" (change)="onReportChange($event)">
             <option value="All">All</option>
-            <option *ngFor="let type of reportTypes" [value]="type">
-              {{ type }}
+            <option *ngFor="let type of reportTypes" [value]="type.Name">
+              {{ type.Name }}
             </option>
           </select>
         </div>
@@ -40,6 +40,7 @@
       <app-records-per-page [totalRecords]="rows.length"
         (pageSizeChange)="onPageSizeChanged($event)"></app-records-per-page>
     </div>
+    <app-status-message [message]="statusMessage" [type]="statusType" [color]="statusType"></app-status-message>
 
     <!-- Table -->
     <div class="w-full overflow-x-auto">
@@ -61,11 +62,11 @@
           <tr *ngFor="let row of pagedRows; let i = index" class="border border-border-grey even:bg-table-row">
             <!-- <td class="px-2 py-2">{{ row.ID }}</td> -->
             <td class="px-2 py-2">
-              <!-- <a [routerLink]="['/reports/add']" 
+              <a [routerLink]="['/reports/add']" 
               [queryParams]="{ reportId: row.ID }" class="text-blue-600 hover:underline">
               {{ row.ReportName }}
-            </a> -->
-              {{ row.ReportQueueName }}
+            </a>
+              <!-- {{ row.ReportQueueName }} -->
             </td>
             <td class="px-2 py-2">{{ row.ReportName }}</td>
             <td class="px-2 py-2">{{ row.ReportType }}</td>

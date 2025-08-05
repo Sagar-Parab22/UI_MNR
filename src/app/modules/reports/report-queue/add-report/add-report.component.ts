@@ -16,6 +16,8 @@ import { SparePartUsageComponent } from "../../mnr-reports/spare-part-usage/spar
 import { ReportsService } from "../../services/reports.service";
 import { ReportParameter, ReportQueueParameter } from "../../models/report.model";
 import { convertToIsoWithOffset } from "../../../../shared/utils/convertToDate";
+import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
+import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-add-report",
@@ -24,6 +26,7 @@ import { convertToIsoWithOffset } from "../../../../shared/utils/convertToDate";
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
+    StatusMessageComponent,
     DumpReportComponent,
     EstimateAgeingComponent,
     RepairSummaryComponent,
@@ -57,6 +60,9 @@ export class AddReportComponent {
   editFlag = false;
   addReportBtnText = "Create Report"
   route = inject(ActivatedRoute)
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
+  sharedService2 = inject(SharedDataService2);
 
   ngOnInit(): void {
     this.reportForm = this.fb.group({
@@ -69,6 +75,11 @@ export class AddReportComponent {
     this.populateReportFileTypeList();
     this.populateReportConfigList();
     this.getUrlQueryParam();
+
+    let editId = this.route.snapshot.queryParamMap.get('reportId');
+    if(editId){
+        this.editFlag = true;
+    }
   }
 
   getUrlQueryParam() {
@@ -104,6 +115,11 @@ export class AddReportComponent {
       mnrtReportQueueParams: res.mnrtReportQueueParams,
     });
     this.fetchReportParameterDetails(res.ReportID)
+    
+    // Disable form controls when in edit mode
+    if (this.editFlag) {
+      this.reportForm.disable();
+    }
   }
 
   onDropdownChange(parameter: any, event: any) {
@@ -227,6 +243,11 @@ export class AddReportComponent {
       this.reportForm.addControl(param.ParameterFieldName, control);
     });
 
+    // Disable form controls when in edit mode
+    if (this.editFlag) {
+      this.reportForm.disable();
+    }
+
     //console.log('this.reportForm', this.reportForm.value)
   }
 
@@ -252,7 +273,12 @@ export class AddReportComponent {
     this.reportService.saveReportCreation(this.queueObject,'0').subscribe((res: any) => {
       if (res) {
         console.log('queue-res', res)
-       // this.router.navigate(["/reports"]);
+        this.router.navigate(["/reports"]);
+       setTimeout(() => {
+          this.statusMessage = res.description;
+          this.statusType = res.type === 'ERROR' ? 'error' : 'success';
+          this.sharedService2.setStatusMessage(res.description, this.statusType);
+       }, 1000);
       }
     })
 

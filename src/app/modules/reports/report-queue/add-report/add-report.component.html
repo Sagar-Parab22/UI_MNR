@@ -5,6 +5,12 @@
   <span>Add New Report Request</span>
 </div>
 
+
+<app-status-message
+[message]="statusMessage"
+[type]="statusType"
+></app-status-message>
+
 <!-- Main Card -->
 <div
   class="w-full border border-border-grey p-4 bg-white"
@@ -28,13 +34,14 @@
         type="text"
         class="textbox-180 text-400 w-[275px]"
         formControlName="reportName"
+        [disabled]="editFlag"
       />
     </div>
 
     <!-- Report Type -->
     <div>
       <label class="text-400 block">Report Type</label>
-      <select formControlName="reportType" class="textbox-180 text-400 w-[275px]" (change)="onReportNameSelect($event)">
+      <select formControlName="reportType" class="textbox-180 text-400 w-[275px]" (change)="onReportNameSelect($event)" [disabled]="editFlag">
         <option value="" disabled>Select Report Type</option>
         <option *ngFor="let type of reportTypes" [value]="type.ID">
           {{ type.Name }}
@@ -45,7 +52,7 @@
     <!-- File Type -->
     <div>
       <p class="text-400">Report File Type</p>
-      <select class="textbox-180 text-400 w-[275px]" formControlName="fileType">
+      <select class="textbox-180 text-400 w-[275px]" formControlName="fileType" [disabled]="editFlag">
         <option value="" disabled>Select File Type</option>
         <option *ngFor="let type of fileTypes" [value]="type.ID">
           {{ type.Name }}
@@ -67,6 +74,7 @@
           [formControlName]="param.ParameterFieldName"
           class="w-full border border-gray-300 rounded px-2 py-1"
           (change)="onDropdownChange(param,$event)"
+          [disabled]="editFlag"
         >
           <option value="">Select</option>
           <option *ngFor="let opt of dropdownDataMap[param.ParameterFieldName] || []" [value]="opt.Id">
@@ -81,6 +89,7 @@
           [formControlName]="param.ParameterFieldName"
           (change)="onDateTimeChange( param,$event)"
           class="w-full border border-gray-300 rounded px-2 py-1"
+          [disabled]="editFlag"
         />
   
         <!-- Default: Text -->
@@ -89,6 +98,7 @@
           type="text"
           [formControlName]="param.ParameterFieldName"
           class="w-full border border-gray-300 rounded px-2 py-1"
+          [disabled]="editFlag"
         />
       </div>
     </ng-container>
@@ -116,6 +126,7 @@
       Cancel
     </button>
     <button
+      *ngIf="!editFlag"
       type="button"
       class="btn-add"
       (click)="onSubmit()"

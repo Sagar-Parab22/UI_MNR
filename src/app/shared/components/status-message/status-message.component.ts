@@ -11,6 +11,7 @@ import { Component, EventEmitter, Input, Output, SimpleChanges } from "@angular/
 export class StatusMessageComponent {
   @Input() message: string | null = null;
   @Input() type: "success" | "error" = "success";
+  @Input() color: "success" | "error" = "success";
   @Output() messageCleared = new EventEmitter<void>();
 
   private timeoutId: any;

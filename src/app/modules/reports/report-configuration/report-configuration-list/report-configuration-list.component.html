@@ -21,6 +21,7 @@
           placeholder="Search"
           formControlName="searchTerm"
           class="textbox-150 text-400 mb-0"
+          (input)="onSearchInput($event)"
         />
 
         <div class="flex items-center gap-2">
@@ -28,10 +29,11 @@
           <select
             class="textbox-150 text-400 mb-0"
             formControlName="reportType"
+            (change)="onReportChange($event)"
           >
             <option value="All">All</option>
-            <option *ngFor="let type of reportTypes" [value]="type">
-              {{ type }}
+            <option *ngFor="let type of reportTypes" [value]="type.Name">
+              {{ type.Name }}
             </option>
           </select>
         </div>
@@ -71,7 +73,7 @@
             <th class="px-2 py-2">Created By</th>
             <th class="px-2 py-2">Created On</th>
             <th class="px-2 py-2">RDL File Path</th>
-            <th class="px-2 py-2 text-center">Actions</th>
+            <!-- <th class="px-2 py-2 text-center">Actions</th> -->
           </tr>
         </thead>
         <tbody>
@@ -91,14 +93,13 @@
             </td>
             <td class="px-2 py-2">{{ row.RdlFilePath }}</td>
             <td class="px-2 py-2 text-center">
-              <div class="flex justify-center gap-2">
+              <!-- <div class="flex justify-center gap-2">
                 <button class="text-text-red" (click)="deleteReport(row)">
-                  <!-- <nz-icon nzType="delete" nzTheme="outline"></nz-icon> -->
                   <i
                     class="fa-solid fa-trash text-red-600 cursor-pointer text-lg hover:text-red-800"
                   ></i>
                 </button>
-              </div>
+              </div> -->
             </td>
           </tr>
         </tbody>
