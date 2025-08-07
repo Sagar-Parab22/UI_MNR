@@ -93,7 +93,6 @@ export class ReportConfigurationListComponent implements OnInit, OnDestroy {
   }
 
   populateReportConfigList() {
-    debugger;
     this.reportService.getReportConfigList().subscribe({
       next: (res: ReportConfigMetadata[]) => {
         if (res && res.length > 0) {

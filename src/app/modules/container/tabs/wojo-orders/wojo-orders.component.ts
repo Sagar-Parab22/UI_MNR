@@ -271,7 +271,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       StaffId: this.StaffIdValue,
       CrtBy: 4,
     };
-    // debugger;
     this.workjoborderService.updatejoborder(data).subscribe({
       next: (res) => {
         this.confirmationMessage = "Do you want to print the Work Order?";
@@ -322,7 +321,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     }
 
     this.confirmationAction = null;
-    debugger;
     if (this.confirmationCallback) {
       this.confirmationCallback(true);
       this.confirmationCallback = null;

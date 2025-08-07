@@ -67,7 +67,6 @@ export class AddReportConfigurationComponent {
   }
 
   ngOnInit(): void {
-    debugger
     this.getUrlQueryParam()
     this.initialiseReportConfigForm();
     this.populateFieldType();

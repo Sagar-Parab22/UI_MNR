@@ -5,7 +5,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const excludedUrls = [
     '/auth/login',
     '/auth/forgot-password',
-    '/auth/reset-password'
+    '/auth/reset-password',
+    'http://172.16.23.54:8030/DMS/EmptyGateIn/GetContainerListForMNR'
   ];
 
   const shouldBypass = excludedUrls.some(url => req.url.includes(url));

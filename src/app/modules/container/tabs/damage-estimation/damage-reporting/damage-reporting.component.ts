@@ -134,6 +134,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     totalValue: 0,
   };
   EstimationID: number;
+  userCrtBy: string;
   damageReportingMessage: string = "";
 
   ContainerNo: string;
@@ -187,6 +188,9 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
 
   ngOnInit(): void {
 
+    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    // Ensure userCrtBy is always a string, not an array
+    this.userCrtBy = Array.isArray(userDetails.ID) ? userDetails.ID[0]?.toString() || '' : userDetails.ID?.toString() || '';
     this.route.queryParamMap.subscribe(params => {
       const idParam = params.get('id');
       this.EstimationID = idParam ? +idParam : 0;
@@ -272,6 +276,13 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     }
 
   }
+  // Utility method to ensure CrtBy is always a string
+  private ensureCrtByIsString(value: any): string {
+    if (Array.isArray(value)) {
+      return value[0]?.toString() || '';
+    }
+    return value?.toString() || '';
+  }
 
   submit(completeUpdt: string) {
     // Check if any row has invalid quantity (Qty > Max)
@@ -288,7 +299,8 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     finalPayLoadObj.CompleteUpdate = completeUpdt;
     finalPayLoadObj.estimateDoneBy = this.damageForm.value.EstimateDoneBy;
     finalPayLoadObj.dmCurrencyId = this.estimationStateObject.dmCurrencyId;
-
+    // Ensure CrtBy is always a string, not an array
+    finalPayLoadObj.CrtBy = this.ensureCrtByIsString(finalPayLoadObj.CrtBy);
     if (this.estimationStateObject.dmCurrencyId < 1 || this.estimationStateObject.dmCurrencyId === undefined) {
       this.currencyFlag = false;
       if (this.estimageDoneByFlag) {
@@ -339,7 +351,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   onAddPartToGrid() {
-    //debugger;
     this.estimationObject.PendingEstimationCompletion = [];
     const partsData = this.partComponents
       .map(comp => comp.getFormData())
@@ -386,7 +397,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     this.estimationObject.dmCurrencyId = this.estimationStateObject.dmCurrencyId;
     this.estimationObject.Comments = this.estimationStateObject.Comments;
     this.estimationObject.EstimateNo = String(this.receivedData?.EstimateNo || ""),
-      this.estimationObject.CrtBy = "4"
+      this.estimationObject.CrtBy = this.userCrtBy
 
     this.estimationObject.PendingEstimationCompletion.push(this.damageForm.value);
 
@@ -462,7 +473,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       Comments: this.estimationStateObject.Comments,
       PendingEstimationCompletion: [],
       EstimateNo: String(this.receivedData?.EstimateNo || ""),
-      CrtBy: "4"
+      CrtBy: Array.isArray(this.userCrtBy) ? this.userCrtBy[0]?.toString() || '' : this.userCrtBy?.toString() || ''
     };
   }
 
@@ -471,7 +482,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   addEstimateToGrid() {
-    //debugger;
     const pendingEstimateArray = this.estimationObject.PendingEstimationCompletion;
 
     //console.log("pendingEstimateArray:", pendingEstimateArray);
@@ -827,7 +837,6 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   }
 
   getSharedData() {
-    //debugger;
     this.sharedService.sharedData$.pipe(takeUntil(this.destroy$)).subscribe({
       next: (data) => {
         this.receivedData = data;
@@ -1302,7 +1311,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       this.EstimationID = params["id"];
     });
     const SiteID = 4; // TODO
-    const CrtBy = 4; // TODO
+    const CrtBy = Number(this.userCrtBy); // TODO
     const EstimateID = Number(this.EstimationID);
     const EstimateStatus = "D";
     this.damageReportingService

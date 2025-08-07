@@ -123,7 +123,6 @@ export class AddGastoolComponent {
         },
       });
     } else {
-      debugger;
       this.masterService.updateGasTools(this.gasToolForm.value).subscribe({
         next: (response) => {
           this.sharedService.triggerRefresh();

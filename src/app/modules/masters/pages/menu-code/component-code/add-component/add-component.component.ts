@@ -44,7 +44,6 @@ export class AddComponentComponent {
   constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit(): void {
-    //debugger;
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
 
     this.componentForm = this.fb.group({

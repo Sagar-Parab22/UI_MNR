@@ -194,14 +194,12 @@ export class ReportListComponent implements OnInit {
   }
 
   onReportChange(event: Event): void {
-    debugger;
     const selectedValue = (event.target as HTMLSelectElement).value;
     this.filterForm.get("reportType")?.setValue(selectedValue);
     this.fetchReportTypes();
   }
 
   fetchReportTypes() {
-    debugger;
     const reportTypes = this.filterForm.get("reportType")?.value;
     let filterData = this.originalRows;
     if(reportTypes && reportTypes !== 'All' && reportTypes !== ''){

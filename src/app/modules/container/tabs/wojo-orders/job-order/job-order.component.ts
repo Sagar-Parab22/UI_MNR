@@ -317,7 +317,6 @@ export class JobOrderComponent
   }
 
   onCheckboxChange(event: Event): void {
-    debugger
     const input = event.target as HTMLInputElement;
     const isChecked = input.checked;
 

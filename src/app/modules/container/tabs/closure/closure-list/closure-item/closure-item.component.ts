@@ -75,6 +75,7 @@ export class ClosureItemComponent
   previousEndTime: string | null = null;
   startTimeInterval: any;
   userName: string = "";
+  userCrtBy: string;
 
   constructor(
     public inject: Injector,
@@ -88,6 +89,8 @@ export class ClosureItemComponent
   }
 
   ngOnInit(): void {
+    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userCrtBy = userDetails.ID;
     this.activatedRoute.queryParams.subscribe((params: any) => {
       const containerId = params["id"];
       this.EstimateID = containerId;
@@ -407,12 +410,11 @@ export class ClosureItemComponent
       ArtisanEndDate: this.ClosureForm.get("endTime")?.value,
       TimeSpent: this.ClosureForm.get("timeSpent")?.value,
       StaffId: this.pendingJobOrderCompletionList.StaffId,
-      CrtBy: "4",
+      CrtBy: this.userCrtBy.toString(),
       GeoId: 4,
       Flag: this.Flag,
       JONo: this.pendingJobOrderCompletionList.JONumber,
     };
-    //debugger;
 
     this.clouserService
       .InsertTimeSheet(timeSheetDto)

@@ -33,7 +33,6 @@ export class TabsComponent {
   }
 
   completeStep() {
-    //debugger
     if (this.currentStep < this.steps.length - 1) {
       this.steps[this.currentStep].status = 'completed';
       this.steps[this.currentStep + 1].status = 'active';

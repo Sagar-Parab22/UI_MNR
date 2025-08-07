@@ -42,7 +42,6 @@ export class StaffComponent {
 
   ngOnInit(): void {
     const isEditMode = this.route.snapshot.params["id"] ? true : false;
-    debugger;
     this.repairStaffForm = this.fb.group({
       Id: [0],
       Code: ["", Validators.required],

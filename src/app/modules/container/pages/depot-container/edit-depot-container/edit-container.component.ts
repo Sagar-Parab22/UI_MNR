@@ -59,6 +59,7 @@ export class EditContainerComponent implements OnInit {
   qualityCodeList: QualityCode[] = [];
   conditionCodeList: ConditionCode[] = [];
   manufacturerCode: number | undefined = 0;
+  userCrtBy: string;
 
   constructor(
     private fb: FormBuilder,
@@ -68,6 +69,8 @@ export class EditContainerComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userCrtBy = userDetails.ID;
     this.initForm();
     this.getEstimateType();
     this.getYearOfManufacture();
@@ -340,7 +343,7 @@ export class EditContainerComponent implements OnInit {
         DriverLSCNo: formValue.DriverLSCNo,
         MFgCode: String(this.manufacturerCode),
         GeoId: 4,
-        CrtBy: "4",
+        CrtBy: this.userCrtBy,
         IsStandAlone: "false",
         // Add any other required fields from form
       };

@@ -422,7 +422,7 @@ export class EstimationListComponent
       dmCurrencyId: estimationObject.dmCurrencyId,
       Comments: estimationObject.Comments,
       EstimateNo: estimationObject.EstimateNo,
-      CrtBy: estimationObject.CrtBy,
+      CrtBy: Array.isArray(estimationObject.CrtBy) ? estimationObject.CrtBy[0]?.toString() || '' : estimationObject.CrtBy?.toString() || '',
       PendingEstimationCompletion: [],
     }
 
@@ -523,7 +523,7 @@ export class EstimationListComponent
                 ESTSTATUSTYPE: "A",
                 dmCurrencyId: this.containerData?.["DMCurrencyId"],
                 EstimateNo: this.containerData?.EstimateNo,
-                CrtBy: this.containerData?.["CrtBy"],
+                CrtBy: Array.isArray(this.containerData?.["CrtBy"]) ? this.containerData?.["CrtBy"][0]?.toString() || '' : this.containerData?.["CrtBy"]?.toString() || '',
                 PendingEstimationCompletion: [],
               }
               this.populateEstimationPartList(this.estimationCompletionData);
