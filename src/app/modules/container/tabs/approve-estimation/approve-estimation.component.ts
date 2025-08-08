@@ -63,6 +63,7 @@ export class ApproveEstimationComponent
   confirmationAction: "delete" | "notRepair" | null = null;
   statusType: "success" | "error" = "success";
   statusMessages: string | null = null;
+  userCrtBy: any;
 
   constructor(
     public inject: Injector,
@@ -107,6 +108,9 @@ export class ApproveEstimationComponent
       const containerId = params["id"];
       this.EstimationID = containerId;
     });
+
+    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userCrtBy = userDetails.ID;
 
     this.approvalService
       .getApprovalData(this.EstimationID, this.SiteID)
@@ -258,6 +262,16 @@ export class ApproveEstimationComponent
         const type = response.type === "ERROR" ? "error" : "success";
         this.sharedService2.setStatusMessage(message, type);
         this.goBack.emit();
+        this.containerService.addScreenEstimateStatus({
+          estimateId: this.EstimationID,
+          screenName: 'DamageReporting',
+          userId: Number(this.userCrtBy),
+          siteId: 4,
+        }).subscribe({
+          next: (data) => {
+            console.log('data', data);
+          },
+        });
       },
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";
@@ -288,6 +302,16 @@ export class ApproveEstimationComponent
           this.statusMessages = response.messages[0].description;
         } else {
           this.submitted.emit();
+          this.containerService.addScreenEstimateStatus({
+            estimateId: this.EstimationID,
+            screenName: 'WorkJobOrder',
+            userId: Number(this.userCrtBy),
+            siteId: 4,
+          }).subscribe({
+            next: (data) => {
+              console.log('data', data);
+            },
+          });
         }
         //const type = response.type === "ERROR" ? "error" : "success";
         //  this.sharedService2.setStatusMessage(message, type);

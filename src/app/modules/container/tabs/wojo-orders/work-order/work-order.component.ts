@@ -81,6 +81,7 @@ export class WorkOrderComponent
   @Output() submitted = new EventEmitter<void>();
   private sharedService2 = inject(SharedDataService2);
   consumedIssuance: ConsumedIssuance[] = [];
+  userCrtBy: any;
 
   constructor(
     public inject: Injector,
@@ -96,6 +97,8 @@ export class WorkOrderComponent
   }
 
   ngOnInit(): void {
+    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    this.userCrtBy = userDetails.ID;
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
       .subscribe((params) => {
@@ -366,7 +369,7 @@ export class WorkOrderComponent
       GeoId: 4,
       EstimateID: this.estimateId,
       StaffId: this.StaffIdValue,
-      CrtBy: 4,
+      CrtBy: Number(this.userCrtBy),
     };
     this.workJobOrderService.updatejoborder(data).subscribe({
       next: (res) => {

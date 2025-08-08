@@ -52,6 +52,7 @@ export class AddLocationComponent {
   locationData: any;
   select_id: any;
   selectedRepairInfo: any[] = [];
+  activeTab: number = 1;
 
   repairForm: FormGroup;
 
@@ -207,7 +208,7 @@ export class AddLocationComponent {
           this.locationForm.reset();
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
-          this.router.navigate(["/masters/location/add-component"]);
+          this.navigateToLocationList();
         },
         error: (error) => {
           console.error("Error adding component:", error);
@@ -234,7 +235,7 @@ export class AddLocationComponent {
           this.sharedService.setSuccessMessage(
             "Location Code Updated successfully."
           );
-          this.router.navigate(["/masters/location/add-component"]);
+          this.navigateToLocationList();
         },
         error: (error) => {
           console.error("Error updating location:", error);
@@ -264,12 +265,19 @@ export class AddLocationComponent {
       this.locationForm.reset({ IsActive: true });
       this.error = null;
     } else {
-      this.navigateBack();
+      this.navigateToLocationList();
     }
   }
 
-  private navigateBack(): void {
+  onBack(): void {
     this.router.navigate(["/masters/menu-code"]);
+  }
+
+  private navigateToLocationList(): void {
+    // Navigate back to the location list with active tab set to Location Code (index 1)
+    this.router.navigate(["/masters/menu-code"], { 
+      queryParams: { activeTab: 1 } 
+    });
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {

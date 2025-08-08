@@ -336,6 +336,18 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
           }, 1000);
           if (completeUpdt === "C") {
             this.submitted.emit();
+            const screenStatusPayload = {
+              estimateId: this.EstimationID,
+              screenName: 'ApproveEstimation',
+              userId: Number(this.userCrtBy),
+              siteId: 4,
+            };
+
+            this.containerService.addScreenEstimateStatus(screenStatusPayload).subscribe({
+              next: (data) => {
+                console.log('Screen estimate status data:', data);
+              },
+            });
           } else if (completeUpdt === "U") {
             this.sharedDataService.setSuccessMessage(
               "Damage Estimation updated successfully."
@@ -1355,6 +1367,12 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   cancelDoNotRepair(): void {
     this.pendingDelete = false;
   }
+  
+   getScreenEstimateStatus(){
+    this.containerService.getScreenEstimateStatus(this.EstimationID).subscribe((data) => {
+      console.log('data', data);
+    });
+   }
 
   ngOnDestroy(): void {
     this.destroy$.next();

@@ -78,6 +78,8 @@ export const API_URLS = {
     DEPOT_CONTAINER: "EstimateCreation/ViewPendingEstimationDetail",
     ADD_DEPOT_CONTAINER: "EstimateCreation/NewEstimate",
     ESTIMATION_STATUS: "EstimateCreation/LOVDetail",
+    SCREEN_ESTIMATE_STATUS_ID: "EstimateCreation/dashboard-status",
+    ADD_SCREEN_ESTIMATE_STATUS: "EstimateCreation/estimate-screen-status",
     
   },
   EXCH_RATE: {

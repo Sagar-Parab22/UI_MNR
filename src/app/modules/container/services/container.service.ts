@@ -30,6 +30,7 @@ export class ContainerService {
   private destroy$ = new Subject<void>();
   approveStatus:boolean = false;
   WoJobStatus:boolean = false;
+  EstimationID: any;
 
   constructor(
     private baseApiService: BaseApiService,
@@ -229,9 +230,10 @@ export class ContainerService {
   }
 
   getByContainer(id: any, isStandAlone: any): Observable<any[]> {
+    this.EstimationID = id;
     const headers = new HttpHeaders({
       SiteID: "4",
-      EstimateID: id.toString(),
+      EstimateID: this.EstimationID.toString(),
       IsStandAlone: isStandAlone?.toString(),  // ✅ Convert boolean to string
     });
   
@@ -288,5 +290,23 @@ export class ContainerService {
        // this.damageReportingType = res.Type;
       }
     })
+  }
+
+  addScreenEstimateStatus(payload: any): Observable<any> {
+    const headers = new HttpHeaders({
+      "Content-Type": "application/json",
+      "SiteID": payload.siteId.toString(),
+      "EstimateID": payload.estimateId.toString(),
+      "ScreenName": payload.screenName,
+      "UserID": payload.userId.toString(),
+    });
+    return this.baseApiService.posts(API_URLS.EST_CREATE.ADD_SCREEN_ESTIMATE_STATUS, payload, { headers });
+  }
+
+  getScreenEstimateStatus(estimateid:any): Observable<any> {
+    const headers = new HttpHeaders({
+      "EstimateID": estimateid,
+    });
+    return this.baseApiService.getHeaders(API_URLS.EST_CREATE.SCREEN_ESTIMATE_STATUS_ID, { headers });
   }
 }

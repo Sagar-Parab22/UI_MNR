@@ -51,10 +51,15 @@ export class ViewLocationComponent {
   }
 
   back() {
-    this.router.navigate(['masters/menu-code']);
+    // Navigate back to menu code with Location Code tab active (index 1)
+    this.router.navigate(['/masters/menu-code'], { 
+      queryParams: { activeTab: 1 } 
+    });
   }
 
   editLocation(){
-    this.router.navigate(['masters/location/add-location'], { queryParams: { id: this.locationId } });
+    this.router.navigate(['/masters/location/add-location'], { 
+      queryParams: { id: this.locationId } 
+    });
   }
 }

@@ -31,6 +31,7 @@ import { ClosureSharedService } from "../../services/sharedService.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 import { formatToDateTimeLocal } from "../../../../../../shared/utils/convertToDate";
+import { ContainerService } from "../../../../services/container.service";
 
 @Component({
   selector: "app-closure-item",
@@ -83,6 +84,7 @@ export class ClosureItemComponent
     private clouserService: ClouserService,
     private closureSharedService: ClosureSharedService,
     public sharedService2: SharedDataService2,
+    public containerService: ContainerService,
     private router: Router
   ) {
     super(inject);
@@ -475,6 +477,16 @@ export class ClosureItemComponent
           const type = response.type === "ERROR" ? "error" : "success";
           this.sharedService2.setStatusMessage(message, type);
           this.route.navigate(["/container"]);
+          this.containerService.addScreenEstimateStatus({
+            estimateId: this.EstimateID,
+            screenName: 'Closure',
+            userId: Number(this.userCrtBy),
+            siteId: 4,
+          }).subscribe({
+            next: (data) => {
+              console.log('data', data);
+            },
+          });
         },
         error: (error) => {
           const message =

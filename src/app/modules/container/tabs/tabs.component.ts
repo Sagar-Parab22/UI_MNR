@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ClosureComponent } from "./closure/closure.component";
 import { ApproveEstimationComponent } from "./approve-estimation/approve-estimation.component";
 import { WojoOrdersComponent } from "./wojo-orders/wojo-orders.component";
 import { DamageEstimationComponent } from "./damage-estimation/damage-estimation.component";
 import { Router } from '@angular/router';
 import { DamageReportingComponent } from './damage-estimation/damage-reporting/damage-reporting.component';
+import { ContainerService } from '../services/container.service';
 
 @Component({
   selector: 'app-tabs',
@@ -14,17 +15,21 @@ import { DamageReportingComponent } from './damage-estimation/damage-reporting/d
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.css'
 })
-export class TabsComponent {
+export class TabsComponent implements OnInit {
   steps = [
-    { label: 'Damage Reporting & Create Estimation', status: 'active' },
-    { label: 'Approve Estimation', status: 'active' },
-    { label: 'Work / Job Orders', status: 'active' },
-    { label: 'Closure', status: 'active' },//disabled
+    { label: 'Damage Reporting & Create Estimation', status: 'active', screenName: 'DamageReporting',code: 'D' },
+    { label: 'Approve Estimation', status: 'disabled', screenName: 'ApproveEstimation',code: 'A' },
+    { label: 'Work / Job Orders', status: 'disabled', screenName: 'WorkJobOrder',code: 'W' },
+    { label: 'Closure', status: 'disabled', screenName: 'Closure',code: 'C' },//disabled
   ];
 
   currentStep = 0;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private containerService: ContainerService) {}
+
+  ngOnInit(): void {
+    this.getScreenEstimateStatus();
+  }
 
   goToStep(index: number) {
     if (this.steps[index].status !== 'disabled') {
@@ -62,4 +67,30 @@ export class TabsComponent {
       this.router.navigate(['/container']);
     }
   }
+
+  getScreenEstimateStatus() {
+    debugger
+    this.containerService.getScreenEstimateStatus(this.containerService.EstimationID).subscribe((data) => {
+      console.log('data', data);
+  
+      const codeFromBackend = data?.DashboardStatus; // e.g., 'W'
+      const stepIndex = this.steps.findIndex(step => step.code === codeFromBackend);
+  
+      if (stepIndex !== -1) {
+        this.currentStep = stepIndex;
+  
+        // Mark previous steps as completed or active
+        for (let i = 0; i < this.steps.length; i++) {
+          if (i < stepIndex) {
+            this.steps[i].status = 'completed';
+          } else if (i === stepIndex) {
+            this.steps[i].status = 'active';
+          } else {
+            this.steps[i].status = 'disabled';
+          }
+        }
+      }
+    });
+  }
+  
 }

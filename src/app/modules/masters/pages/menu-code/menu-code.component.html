@@ -4,7 +4,7 @@
   <div class="flex border-border-grey">
     <button
       *ngFor="let tab of tabs; let i = index"
-      (click)="activeTab = i"
+      (click)="onTabClick(i)"
       [ngClass]="{
         ' text-[#00000]  bg-white border border-b-0 border-[#009CB1] -mb-[1px]':
           activeTab === i,
