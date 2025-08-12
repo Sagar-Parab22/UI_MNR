@@ -23,11 +23,19 @@
 </div>
 
 <!-- Spare Parts Grid -->
+<div class="flex flex-wrap items-center gap-4" style="padding-bottom: 10px;">
+  <input
+    [formControl]="searchControl"
+    type="search"
+    placeholder="Search"
+    class="textbox-150 text-400 mb-0"
+  />
+</div>
 <div
   class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
 >
   <div
-    *ngFor="let item of spareParts"
+    *ngFor="let item of filteredSpareParts"
     class="relative w-full max-w-xs sm:max-w-sm md:max-w-[200px] h-[240px] border border-border-grey rounded-[10px] shadow-md bg-white p-3 mb-4 hover:shadow-lg transition-shadow"
   >
     <!-- Refrigerant Badge -->
@@ -98,6 +106,8 @@
 </div>
 
 <!-- Empty State -->
-<!-- <div *ngIf="!isLoading && !error && spareParts.length === 0" class="text-center py-8">
-  <p class="text-gray-500">No spare parts found</p>
-</div> -->
+<div *ngIf="!isLoading && !error && filteredSpareParts.length === 0" class="text-center py-8">
+  <p class="text-gray-500">
+    {{ searchControl.value ? 'No spare parts found matching your search' : 'No spare parts found' }}
+  </p>
+</div>

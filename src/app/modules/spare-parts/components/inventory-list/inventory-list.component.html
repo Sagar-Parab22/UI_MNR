@@ -35,7 +35,7 @@
 <!-- Filter Row -->
 <form [formGroup]="filterForm">
   <div
-    *ngIf="!loading && !error"
+    *ngIf="!loading && !error  && !tableViewEnabled"
     class="flex justify-between flex-wrap items-center gap-4 py-2 border-t border-border-grey"
   >
     <div class="flex flex-wrap items-center gap-4">

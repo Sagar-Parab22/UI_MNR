@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, OnInit, OnDestroy } from "@angular/core";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { SparesService } from "../../../services/spares.service";
-import { Subject, takeUntil } from "rxjs";
+import { Subject, takeUntil, debounceTime, distinctUntilChanged } from "rxjs";
 
 interface SparePart {
   PartNo: string;
@@ -18,7 +19,7 @@ interface SparePart {
 @Component({
   selector: "app-inventory-card",
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: "./inventory-card.component.html",
   styleUrl: "./inventory-card.component.css",
 })
@@ -27,16 +28,45 @@ export class InventoryCardComponent implements OnInit, OnDestroy {
   private readonly sparesService = inject(SparesService);
 
   spareParts: SparePart[] = [];
+  filteredSpareParts: SparePart[] = [];
   isLoading = false;
   error: string | null = null;
+  searchControl = new FormControl('');
 
   ngOnInit(): void {
     this.loadSpareParts();
+    this.setupSearch();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  private setupSearch(): void {
+    this.searchControl.valueChanges
+      .pipe(
+        takeUntil(this.destroy$),
+        debounceTime(300),
+        distinctUntilChanged()
+      )
+      .subscribe(searchTerm => {
+        this.filterSpareParts(searchTerm || '');
+      });
+  }
+
+  private filterSpareParts(searchTerm: string): void {
+    if (!searchTerm.trim()) {
+      this.filteredSpareParts = [...this.spareParts];
+      return;
+    }
+
+    const term = searchTerm.toLowerCase().trim();
+    this.filteredSpareParts = this.spareParts.filter(item =>
+      item.PartNo.toLowerCase().includes(term) ||
+      item.PartDescription.toLowerCase().includes(term) ||
+      item.CedexCode.toLowerCase().includes(term)
+    );
   }
 
   private loadSpareParts(): void {
@@ -49,6 +79,7 @@ export class InventoryCardComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (response) => {
           this.spareParts = response;
+          this.filteredSpareParts = [...this.spareParts];
           this.isLoading = false;
         },
         error: (error) => {
