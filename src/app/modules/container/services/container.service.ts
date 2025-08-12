@@ -175,7 +175,7 @@ export class ContainerService {
       SiteID: "4",
     });
     return this.baseApiService.getHeaders(
-      API_URLS.EST_CREATE.PENDING_ESTIMATES,
+      API_URLS.EST_CREATE.ESTIMATIONS,
       { headers }
     );
   }
@@ -238,7 +238,7 @@ export class ContainerService {
     });
   
     return this.baseApiService.getHeaders(
-      API_URLS.EST_CREATE.GET_BY_CONTAINER,
+      API_URLS.EST_CREATE.DEPOT_CONTAINER,
       { headers }
     );
   }
@@ -300,7 +300,7 @@ export class ContainerService {
       "ScreenName": payload.screenName,
       "UserID": payload.userId.toString(),
     });
-    return this.baseApiService.posts(API_URLS.EST_CREATE.ADD_SCREEN_ESTIMATE_STATUS, payload, { headers });
+    return this.baseApiService.posts(API_URLS.EST_CREATE.SCREEN_ESTIMATE_STATUS, payload, { headers });
   }
 
   getScreenEstimateStatus(estimateid:any): Observable<any> {

@@ -79,7 +79,6 @@ export class RepairContractComponent {
         ValidUntil: ["", Validators.required],
         SiteID: ["4"],
         CrtByTokenID: [UserUtil.getUserDetailID()],
-        file: [""],
       }
       // {
       //   validators: this.dateTimeRangeValidator,

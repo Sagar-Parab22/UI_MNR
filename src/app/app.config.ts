@@ -16,6 +16,7 @@ import * as AllIcons from "@ant-design/icons-angular/icons";
 import { baseUrlInterceptor } from "./core/interceptors/base-url.interceptor";
 import { loaderInterceptor } from "./core/interceptors/loader.interceptor";
 import { authInterceptor } from "./core/interceptors/auth.interceptor";
+import { encryptHeaderInterceptor } from "./core/interceptors/encryptHeader.interceptor";
 
 const antDesignIcons = AllIcons as {
   [key: string]: IconDefinition;

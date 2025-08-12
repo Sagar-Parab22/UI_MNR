@@ -149,7 +149,7 @@ export class ListComponentComponent {
 
   getComponent() {
     const status = this.searchForm.get("status")?.value;
-    this.componentData$ = this.masterService.viewComponent().pipe(
+    this.componentData$ = this.masterService.getComponentList().pipe(
       map((components: ComponentResponse[]) => {
         if (status === "Active") {
           return components.filter((comp) => comp.IsActive);

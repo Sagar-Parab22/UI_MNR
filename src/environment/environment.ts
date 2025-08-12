@@ -84,4 +84,9 @@ export const environment = {
   sasToken:
     "sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",
 
+    encryption: {
+      aesGcmKey: "h/1pJMEzA3h+0mVtBa3qgWMr6c3GMOLpNyrN4nFwJvE=",
+      aesCbcKey: "U0ZVWXpGb3BaeE9IVHhmWA==",
+      aesCbcIV: "aHVudGVyM3Byb2pfSXY=",
+    },
 };

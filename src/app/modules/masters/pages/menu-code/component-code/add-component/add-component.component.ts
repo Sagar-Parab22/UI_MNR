@@ -152,7 +152,7 @@ export class AddComponentComponent {
   checkCode(event: any): void {
     const code = event.target.value?.trim();
     if (!code) return;
-    this.masterService.viewComponent().subscribe({
+    this.masterService.getComponentList().subscribe({
       next: (response: any) => {
         const existingCode = response.find(
           (item: any) => item.Code.toLowerCase() === code.toLowerCase()

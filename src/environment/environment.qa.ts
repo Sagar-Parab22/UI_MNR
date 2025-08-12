@@ -4,7 +4,7 @@ export const environment = {
   displayName: "QA",
   production: false,
   
-    apiBaseUrl: "http://172.16.23.54:4969/mnr",
+    apiBaseUrl: "http://172.16.23.54:9888/mnr",
   
     DMSUrl: "http://172.16.23.54:8030/DMS/EmptyGateIn/GetContainerListForMNR",
   
@@ -35,4 +35,9 @@ export const environment = {
   
     //------------------------------------------------------------------------------------------------//
   
+    encryption: {
+      aesGcmKey: "h/1pJMEzA3h+0mVtBa3qgWMr6c3GMOLpNyrN4nFwJvE=",
+      aesCbcKey: "U0ZVWXpGb3BaeE9IVHhmWA==",
+      aesCbcIV: "aHVudGVyM3Byb2pfSXY=",
+    },
   };

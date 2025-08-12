@@ -113,7 +113,7 @@ export class ListCityComponent {
 
   getCity() {
     const status = this.searchForm.get("status")?.value;
-    this.cityData$ = this.masterService.viewCity().pipe(
+    this.cityData$ = this.masterService.getCityList().pipe(
       map((components: CityResponse[]) => {
         if (status === "Active") {
           return components.filter((comp) => comp.IsActive);

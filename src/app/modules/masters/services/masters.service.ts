@@ -160,12 +160,18 @@ export class MastersService {
   }
 
   viewCountry(): Observable<CountryResponse[]> {
-    return this.baseApiService.get(API_URLS.COUNTRY.COUNTRY);
+    return this.baseApiService.getWithHeaders(API_URLS.COUNTRY.GET_COUNTRY, {
+      CountryID: "0",
+    });
+  }
+
+  getCountryList(): Observable<CountryResponse[]> {
+    return this.baseApiService.get(API_URLS.COUNTRY.GET_COUNTRY);
   }
 
   getcountryList() {
     this.baseApiService
-      .get(API_URLS.COUNTRY.COUNTRY)
+      .get(API_URLS.COUNTRY.GET_COUNTRY)
       .subscribe((response: any) => {
         this.countryList = response;
       });
@@ -189,6 +195,12 @@ export class MastersService {
 
   viewCity(): Observable<CityResponse[]> {
     return this.baseApiService.getWithHeaders(API_URLS.CITY.CITY, {
+      ID: "0",
+    });
+  }
+
+  getCityList(): Observable<CityResponse[]> {
+    return this.baseApiService.getWithHeaders(API_URLS.CITY.GET_CITY, {
       ID: "0",
     });
   }
@@ -321,6 +333,15 @@ export class MastersService {
     );
   }
 
+  getComponentList(): Observable<ComponentResponse[]> {
+    return this.baseApiService.getWithHeaders(
+      API_URLS.COMPO_CODE.LIST_COMPONENTS,
+      {
+        ComponentIdEncode: "0",
+      }
+    );
+  }
+
   viewComponentById(id?: string | number): Observable<ComponentResponse[]> {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
@@ -427,18 +448,12 @@ export class MastersService {
   ): Observable<ContractResponse> {
     const formData = new FormData();
 
-    //formData.append('ObjCodeContract', new Blob([JSON.stringify(contractBody)], { type: 'application/json' }));
-    formData.append("ObjCodeContract", JSON.stringify(contractBody));
-    formData.append("file", file);
-
-    for (const key in contractBody) {
-      if (
-        contractBody.hasOwnProperty(key) &&
-        contractBody[key] !== null &&
-        contractBody[key] !== undefined
-      ) {
-        formData.append(key, contractBody[key].toString());
-      }
+    Object.keys(contractBody).forEach(key => {
+      formData.append(`model.${key}`, contractBody[key]);
+    });
+  
+    if (file) {
+      formData.append('file', file, file.name);
     }
 
     return this.baseApiService.postFile(
@@ -483,17 +498,13 @@ export class MastersService {
   ): Observable<ContractResponse> {
     const formData = new FormData();
 
-    // Append individual form fields
-    for (const key in contractBody) {
-      if (
-        contractBody.hasOwnProperty(key) &&
-        contractBody[key] !== null &&
-        contractBody[key] !== undefined
-      ) {
-        formData.append(key, contractBody[key].toString());
-      }
+    Object.keys(contractBody).forEach(key => {
+      formData.append(`model.${key}`, contractBody[key]);
+    });
+  
+    if (file) {
+      formData.append('file', file, file.name);
     }
-    formData.append("files", file);
 
     return this.baseApiService.postFile(
       API_URLS.CONTRACT.PART_CONTRACT,
@@ -507,16 +518,13 @@ export class MastersService {
   ): Observable<HourContractUpdateRequest> {
     const formData = new FormData();
 
-    for (const key in contractBody) {
-      if (
-        contractBody.hasOwnProperty(key) &&
-        contractBody[key] !== null &&
-        contractBody[key] !== undefined
-      ) {
-        formData.append(key, contractBody[key].toString());
-      }
+    Object.keys(contractBody).forEach(key => {
+      formData.append(`model.${key}`, contractBody[key]);
+    });
+  
+    if (file) {
+      formData.append('file', file, file.name);
     }
-    formData.append("files", file);
 
     return this.baseApiService.postFile(
       API_URLS.CONTRACT.HOUR_CONTRACT,
@@ -726,7 +734,7 @@ export class MastersService {
   }
 
   getStaffList(): Observable<StaffResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.REP_STAFF.REPAIR_STAFF, {
+    return this.baseApiService.getWithHeaders(API_URLS.REP_STAFF.REPAIR_STAFF_LIST, {
       siteId: "4",
     });
   }
