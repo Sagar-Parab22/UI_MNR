@@ -94,7 +94,7 @@
                 [disabled]="!item.IsEditable">
             </textarea>
           </td>
-          <td class="px-3 py-2 text-center">
+          <td class="px-3 py-2 text-center" *ngIf="item.ID != null">
             <button type="button" (click)="toggleEdit(item, i)"class="p-1 bg-transparent border-none cursor-pointer">
             <nz-icon [nzType]="item.IsEditable ? 'check' : 'edit'"nzTheme="outline" class="text-text-blue"></nz-icon>
             </button>

@@ -303,10 +303,10 @@ export class JobOrderComponent
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.repairItemList = data
-              .filter(item => item.EstimateDetailID === this.jobOrder.EstimateDetailId)
+              // .filter(item => item.EstimateDetailID === this.jobOrder.EstimateDetailId)
               .map(item => ({
                 ...item,
-                IsRepairItem: this.repairItemList.length > 0 ? true : false,
+                // IsRepairItem: this.repairItemList.length > 0 ? true : false,
                 IsEditable: false
               }));
           }

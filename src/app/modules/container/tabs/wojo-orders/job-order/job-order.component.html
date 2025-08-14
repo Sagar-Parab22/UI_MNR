@@ -44,7 +44,7 @@
   </div>
 
   <!-- Job Order Info Grid -->
-  <div *ngIf="jobOrder.show" class="p-4">
+  <div  class="p-4">
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-6 gap-x-8">
       <div>
         <p class="text-400">Assigned On</p>
@@ -84,7 +84,7 @@
 
     <!-- Repair Materials Table -->
     <div class="border border-border-grey overflow-x-auto mt-4">
-      <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
+      <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials Job</h3>
 
       <table class="w-full text-left">
         <thead class="bg-purple-800 text-700 text-white">
@@ -136,7 +136,7 @@
                 [ngModelOptions]="{ standalone: true }"
               ></textarea>
             </td>
-            <td class="px-3 py-2 text-center">
+            <td class="px-3 py-2 text-center" *ngIf="item.ID != null">
               <button
                 (click)="toggleEdit(item)"
                 class="p-1 bg-transparent border-none cursor-pointer"

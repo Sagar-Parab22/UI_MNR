@@ -64,6 +64,7 @@ export class ApproveEstimationComponent
   statusType: "success" | "error" = "success";
   statusMessages: string | null = null;
   userCrtBy: any;
+  estimateDoneBy: any[] = [];
 
   constructor(
     public inject: Injector,
@@ -100,6 +101,7 @@ export class ApproveEstimationComponent
       CrtByTokenID: [UserUtil.getUserDetailID()],
       CrtDate: [""],
       ToAddress: [""],
+      ApproveBy: [""]
     });
   }
 
@@ -128,10 +130,22 @@ export class ApproveEstimationComponent
       });
 
       this.IsEstimateApproved();
+      this.getEstimateDoneBy();
   }
 
   toggleOldEstimations() {
     this.showOldEstimations = !this.showOldEstimations;
+  }
+
+  getEstimateDoneBy() {
+    debugger;
+    this.damageReportingService
+      .getEstimateDoneBy()
+      .subscribe((response: any) => {
+        this.estimateDoneBy = response;
+        this.estimationForm.patchValue({ ApproveBy: Number(this.estimateDoneBy[0].Id) });
+        // this.damageForm.patchValue({ EstimateDoneBy: Number() });
+      });
   }
 
   onDelete() {
@@ -142,6 +156,8 @@ export class ApproveEstimationComponent
       flag: "N",
       siteID: 4,
       isActive: true,
+      approvedBy: this.estimationForm.get("ApproveBy")?.value,
+      CrtBy: Number(this.userCrtBy),
     };
 
     this.approvalService.deleteEstimate(estiamteDto).subscribe({
@@ -166,6 +182,8 @@ export class ApproveEstimationComponent
       flag: "N",
       siteID: this.SiteID,
       isActive: true,
+      approvedBy: this.estimationForm.get("ApproveBy")?.value,
+      CrtBy: Number(this.userCrtBy),
     };
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
@@ -254,6 +272,8 @@ export class ApproveEstimationComponent
       flag: "R",
       siteID: 4,
       isActive: true,
+      approvedBy: this.estimationForm.get("ApproveBy")?.value,
+      CrtBy: Number(this.userCrtBy),
     };
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
@@ -292,6 +312,8 @@ export class ApproveEstimationComponent
       flag: "A",
       siteID: 4,
       isActive: true,
+      approvedBy: this.estimationForm.get("ApproveBy")?.value,
+      CrtBy: Number(this.userCrtBy),
     };
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
@@ -325,6 +347,10 @@ export class ApproveEstimationComponent
         });
       },
     });
+  }
+
+  fillEstimateDoneBy(event: any) {
+    this.estimationForm.get("ApproveBy")?.setValue(event.target.value);
   }
 
   printEstimate() {

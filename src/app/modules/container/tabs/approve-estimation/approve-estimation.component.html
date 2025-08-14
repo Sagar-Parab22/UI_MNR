@@ -99,6 +99,20 @@
       <p class="text-400">Damage Code</p>
       <p class="text-700">{{ estimationForm.get("DamageCode")?.value }}</p>
     </div>
+
+    <div>
+      <p class="text-400">Approved Reference By (Optional)</p>
+      <select
+        class="form-control textbox-180 w-[250px] text-400"
+        formControlName="ApproveBy"
+        (change)="fillEstimateDoneBy($event)"
+      >
+        <option value="">Select Reference By (Optional)</option>
+        <option *ngFor="let curr of estimateDoneBy" [value]="curr.Id">
+          {{ curr.StaffCodename }}
+        </option>
+      </select>
+    </div>
   </div>
 
   <!-- Action Buttons -->

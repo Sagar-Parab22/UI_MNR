@@ -285,7 +285,7 @@ export const API_URLS = {
   },
 
   ESTIMATION_APPROVAL: {
-    GET_ESTIMATE_BY_ID: "pending-approval/list",
+    GET_ESTIMATE_BY_ID: "pending-approval",
     UPDATE_ESTIMATE: "pending-estimate-approval/status",
     DELETE_ESTIMATE: "pending-estimate-approval/estimate",
     EmailApproval_DATA: "pending-estimate-approval/repair-set-details",

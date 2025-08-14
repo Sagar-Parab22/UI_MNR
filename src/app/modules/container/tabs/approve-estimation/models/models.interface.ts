@@ -34,4 +34,6 @@ export interface EstimateHeaderDto {
   flag: string;
   siteID: number;
   isActive: boolean;
+  approvedBy: number;
+  CrtBy: number;
 }

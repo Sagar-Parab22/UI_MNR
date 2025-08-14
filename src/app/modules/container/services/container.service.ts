@@ -277,11 +277,11 @@ export class ContainerService {
 
   IsEstimateApproved(estimateID:number){
     this.getEstimateApproveStatus(estimateID).subscribe((res: any) => {
-      if (res) {
-        if( res[0].Status=== 'A'){
+      if (res && res.length > 0) {
+        if(res[0].Status=== 'A'){
           this.approveStatus = true;
         }
-        if( res[0].Status=== 'N'){
+        if(res[0].Status=== 'N'){
           this.approveStatus = false;
         }
         if(res[0].JobOrderStatus === 'P'){
@@ -289,7 +289,7 @@ export class ContainerService {
         }
        // this.damageReportingType = res.Type;
       }
-    })
+    });
   }
 
   addScreenEstimateStatus(payload: any): Observable<any> {
@@ -297,7 +297,7 @@ export class ContainerService {
       "Content-Type": "application/json",
       "SiteID": payload.siteId.toString(),
       "EstimateID": payload.estimateId.toString(),
-      "ScreenName": payload.screenName,
+      "ScreenName": payload.screenName || "",
       "UserID": payload.userId.toString(),
     });
     return this.baseApiService.posts(API_URLS.EST_CREATE.SCREEN_ESTIMATE_STATUS, payload, { headers });
