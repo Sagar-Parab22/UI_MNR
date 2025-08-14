@@ -72,7 +72,7 @@ export const environment = {
   sessionTimeoutURL:
   "https://userentrydemo.logstarerp.com/login?Appkey=2F546BE6-9FF1-4A7C-B2FA-ADF0689A0895&SiteKey=2A1A1555-50E8-4DB3-96E6-1F8B3A6F02D5&EntityKey=021C2749-D2EB-4A95-A779-70039435D6B9&ReturnUrl=/customer/123",
 
-  EntraUserAPIUrl: "http://172.16.22.188:9091/umn/v1/",
+  EntraUserAPIUrl: "https://usermgmtapidemo.logstarerp.com/umn/v1/",
 
   logoutUrl: "https://userentryapidemo.logstarerp.com/api/Auth/logout",
   homeUrl: "https://userentrydemo.logstarerp.com/apppallet",
