@@ -101,7 +101,7 @@ export class ApproveEstimationComponent
       CrtByTokenID: [UserUtil.getUserDetailID()],
       CrtDate: [""],
       ToAddress: [""],
-      ApproveBy: [""]
+      ApproveBy: [""],
     });
   }
 
@@ -111,7 +111,7 @@ export class ApproveEstimationComponent
       this.EstimationID = containerId;
     });
 
-    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    const userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.userCrtBy = userDetails.ID;
 
     this.approvalService
@@ -129,8 +129,8 @@ export class ApproveEstimationComponent
         },
       });
 
-      this.IsEstimateApproved();
-      this.getEstimateDoneBy();
+    this.IsEstimateApproved();
+    this.getEstimateDoneBy();
   }
 
   toggleOldEstimations() {
@@ -138,13 +138,14 @@ export class ApproveEstimationComponent
   }
 
   getEstimateDoneBy() {
-    debugger;
     this.damageReportingService
       .getEstimateDoneBy()
       .subscribe((response: any) => {
-        this.estimateDoneBy = response;
-        this.estimationForm.patchValue({ ApproveBy: Number(this.estimateDoneBy[0].Id) });
-        // this.damageForm.patchValue({ EstimateDoneBy: Number() });
+        this.estimateDoneBy = response || [];
+        const curr = this.estimationForm.get("ApproveBy")?.value;
+        if (curr === null || curr === undefined) {
+          this.estimationForm.patchValue({ ApproveBy: "" });
+        }
       });
   }
 
@@ -282,16 +283,18 @@ export class ApproveEstimationComponent
         const type = response.type === "ERROR" ? "error" : "success";
         this.sharedService2.setStatusMessage(message, type);
         this.goBack.emit();
-        this.containerService.addScreenEstimateStatus({
-          estimateId: this.EstimationID,
-          screenName: 'DamageReporting',
-          userId: Number(this.userCrtBy),
-          siteId: 4,
-        }).subscribe({
-          next: (data) => {
-            console.log('data', data);
-          },
-        });
+        this.containerService
+          .addScreenEstimateStatus({
+            estimateId: this.EstimationID,
+            screenName: "DamageReporting",
+            userId: Number(this.userCrtBy),
+            siteId: 4,
+          })
+          .subscribe({
+            next: (data) => {
+              console.log("data", data);
+            },
+          });
       },
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";
@@ -324,16 +327,18 @@ export class ApproveEstimationComponent
           this.statusMessages = response.messages[0].description;
         } else {
           this.submitted.emit();
-          this.containerService.addScreenEstimateStatus({
-            estimateId: this.EstimationID,
-            screenName: 'WorkJobOrder',
-            userId: Number(this.userCrtBy),
-            siteId: 4,
-          }).subscribe({
-            next: (data) => {
-              console.log('data', data);
-            },
-          });
+          this.containerService
+            .addScreenEstimateStatus({
+              estimateId: this.EstimationID,
+              screenName: "WorkJobOrder",
+              userId: Number(this.userCrtBy),
+              siteId: 4,
+            })
+            .subscribe({
+              next: (data) => {
+                console.log("data", data);
+              },
+            });
         }
         //const type = response.type === "ERROR" ? "error" : "success";
         //  this.sharedService2.setStatusMessage(message, type);
@@ -362,7 +367,7 @@ export class ApproveEstimationComponent
     this.damageReportingService.printEstimate(estimateId, siteId);
   }
 
-  IsEstimateApproved(){
+  IsEstimateApproved() {
     this.containerService.IsEstimateApproved(this.EstimationID);
   }
 }

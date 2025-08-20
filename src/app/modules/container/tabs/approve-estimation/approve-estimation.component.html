@@ -20,17 +20,27 @@
   <div *ngIf="pendingConfirmation" class="delete">
     <span>{{ confirmationMessage }}</span>
     <div class="flex gap-2">
-      <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmAction()">Yes</button>
-      <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelAction()">No</button>
+      <button
+        class="ml-4 bg-bg-grey px-3 py-1 rounded"
+        (click)="confirmAction()"
+      >
+        Yes
+      </button>
+      <button
+        class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+        (click)="cancelAction()"
+      >
+        No
+      </button>
     </div>
   </div>
 
   <!-- Header Row -->
   <div class="border border-border-grey p-1">
     <app-status-message
-    [message]="statusMessages"
-    [type]="statusType"
-  ></app-status-message>
+      [message]="statusMessages"
+      [type]="statusType"
+    ></app-status-message>
 
     <div class="flex items-center justify-between flex-wrap">
       <div class="mt-2">
@@ -120,13 +130,41 @@
     <!-- <button class="btn-cancel">Print</button> -->
 
     <div class="flex gap-2 ml-auto">
-      <button class="btn-warning" *ngIf="!this.containerService.approveStatus" (click)="showDeleteConfirmation()">Delete</button>
-      <button class="btn-warning" *ngIf="!this.containerService.approveStatus" (click)="doNotRepair()">
+      <button
+        class="btn-warning"
+        *ngIf="!this.containerService.approveStatus"
+        (click)="showDeleteConfirmation()"
+      >
+        Delete
+      </button>
+      <button
+        class="btn-warning"
+        *ngIf="!this.containerService.approveStatus"
+        (click)="doNotRepair()"
+      >
         Do Not Repair
       </button>
-      <button class="btn-cancel" *ngIf="!this.containerService.approveStatus" (click)="emailApprove()">Email Approve</button>
-      <button class="btn-cancel" *ngIf="!this.containerService.approveStatus" (click)="reEstimate()">Re-Estimate</button>
-      <button class="btn-add" *ngIf="!this.containerService.approveStatus" (click)="approve()">Approve</button>
+      <button
+        class="btn-cancel"
+        *ngIf="!this.containerService.approveStatus"
+        (click)="emailApprove()"
+      >
+        Email Approve
+      </button>
+      <button
+        class="btn-cancel"
+        *ngIf="!this.containerService.approveStatus"
+        (click)="reEstimate()"
+      >
+        Re-Estimate
+      </button>
+      <button
+        class="btn-add"
+        *ngIf="!this.containerService.approveStatus"
+        (click)="approve()"
+      >
+        Approve
+      </button>
     </div>
   </div>
 </form>
