@@ -34,17 +34,25 @@ import { ConsumedIssuance } from "../../closure/models/model.interface";
 @Component({
   selector: "app-job-order",
   standalone: true,
-  imports: [CommonModule, NzIconModule, JobOrderReassignComponent, ReactiveFormsModule, FormsModule, StatusMessageComponent],
+  imports: [
+    CommonModule,
+    NzIconModule,
+    JobOrderReassignComponent,
+    ReactiveFormsModule,
+    FormsModule,
+    StatusMessageComponent,
+  ],
   templateUrl: "./job-order.component.html",
   styleUrl: "./job-order.component.css",
 })
 export class JobOrderComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) { }
+      constructor(public injector: Injector) {}
     }
   )
-  implements OnInit, OnDestroy {
+  implements OnInit, OnDestroy
+{
   @Input() jobOrder: any;
   @Input() index!: number;
   @Input() data: any;
@@ -79,9 +87,8 @@ export class JobOrderComponent
   reassignFlag: boolean = false;
   private sharedService2 = inject(SharedDataService2);
   statusMessage: string | null = null;
-  statusType: 'success' | 'error' = 'success';
+  statusType: "success" | "error" = "success";
   consumedIssuance: ConsumedIssuance[] = [];
-
 
   constructor(
     public inject: Injector,
@@ -114,19 +121,16 @@ export class JobOrderComponent
   }
 
   ngOnInit(): void {
-
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
       .subscribe((params: any) => {
-        this.estimateID = params['id'];
+        this.estimateID = params["id"];
       });
 
     // this.getJobOrderData();
     this.getForeManData();
     this.getWorkOrderData();
     this.getSpDetails();
-
-
 
     this.sharedService2.statusMessage$
       .pipe(takeUntil(this.destroy$))
@@ -147,7 +151,7 @@ export class JobOrderComponent
       });
   }
 
-  showStatusMessage(message: string, type: 'success' | 'error' = 'success') {
+  showStatusMessage(message: string, type: "success" | "error" = "success") {
     this.statusMessage = message;
     this.statusType = type;
 
@@ -194,7 +198,7 @@ export class JobOrderComponent
             if (this.jobOrderData) {
               this.JobOrderForm.patchValue({
                 ...this.jobOrderData,
-                selectedForemanId: this.jobOrderData.AssignedTo || ""
+                selectedForemanId: this.jobOrderData.AssignedTo || "",
               });
             }
           }
@@ -215,7 +219,6 @@ export class JobOrderComponent
       this.setData();
     }
   }
-
 
   onTextareaInput(event: Event): void {
     this.remark = (event.target as HTMLTextAreaElement).value;
@@ -284,7 +287,7 @@ export class JobOrderComponent
   }
 
   private setData(): void {
-    const selectedForemanId = this.JobOrderForm.get('selectedForemanId')?.value
+    const selectedForemanId = this.JobOrderForm.get("selectedForemanId")?.value;
     const data = {
       index: this.index,
       EstimateDtlId: this.jobOrderData?.EstimateDetailId,
@@ -295,7 +298,7 @@ export class JobOrderComponent
     this.sharedData.setData(data);
   }
 
-   getSpDetails(): void {
+  getSpDetails(): void {
     this.orderService
       .getSpDetails(this.estimateID)
       .pipe(takeUntil(this.destroy$))
@@ -304,28 +307,34 @@ export class JobOrderComponent
           if (Array.isArray(data) && data.length > 0) {
             this.repairItemList = data
               // .filter(item => item.EstimateDetailID === this.jobOrder.EstimateDetailId)
-              .map(item => ({
+              .map((item) => ({
                 ...item,
                 // IsRepairItem: this.repairItemList.length > 0 ? true : false,
-                IsEditable: false
+                IsEditable: false,
               }));
           }
         },
-        error: (error) => {
-        },
+        error: (error) => {},
       });
+  }
+
+  toggleForm(): void {
+    this.showForm = !this.showForm;
   }
 
   onCheckboxChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     const isChecked = input.checked;
 
-    const selectedForemanId = this.JobOrderForm.get('selectedForemanId')?.value;
+    const selectedForemanId = this.JobOrderForm.get("selectedForemanId")?.value;
 
     if (isChecked && !selectedForemanId) {
       input.checked = false;
       this.check = false;
-      this.showStatusMessage("Please select a foreman before proceeding.", "error");
+      this.showStatusMessage(
+        "Please select a foreman before proceeding.",
+        "error"
+      );
       return;
     }
 
@@ -337,8 +346,6 @@ export class JobOrderComponent
       this.sharedData.removeDataByIndex(this.index);
     }
   }
-
-
 
   validateValue(item: JobOrderDetail): void {
     if (!item) return;
@@ -358,7 +365,7 @@ export class JobOrderComponent
     item.IsEditable = !item.IsEditable;
     if (!item.IsEditable) {
       this.validateValue(item);
-      if(!item.IsEditable){
+      if (!item.IsEditable) {
         // Map the item to match ConsumedIssuance interface
         const consumedIssuanceItem: ConsumedIssuance = {
           mode: item.Mode,
@@ -370,7 +377,7 @@ export class JobOrderComponent
           mfgCode: item.MfgCode,
           maxQty: item.MaxQty,
           id: item.ID,
-          issuanceQuantity: item.IssuanceQuantity,//this.WorkOrderForm.get('IssuanceQuantity')?.value,//item.IssuanceQuantity,
+          issuanceQuantity: item.IssuanceQuantity, //this.WorkOrderForm.get('IssuanceQuantity')?.value,//item.IssuanceQuantity,
           consumedQuantity: item.ConsumedQuantity,
           unblockQuantity: item.UnblockQuantity,
           isRefrigerant: item.IsRefrigerant,
@@ -379,29 +386,35 @@ export class JobOrderComponent
           estimateId: this.estimateID,
         };
         // Add to array if not already present, or update existing item
-        
-        const existingIndex = this.consumedIssuance.findIndex((ci: ConsumedIssuance) => ci.id === item.ID);
-      if (existingIndex !== -1) {
-        this.consumedIssuance[existingIndex] = consumedIssuanceItem;
-      } else {
-        this.consumedIssuance.push(consumedIssuanceItem);
-      }
 
-        this.orderService.updateConsumedIssuance(consumedIssuanceItem).subscribe({
-          next: (res) => {
-            console.log(res);
-            // Clear the array after successful update
-            this.consumedIssuance = [];
-          },
-          error: (error) => {
-            console.error('Error updating consumed issuance:', error);
-            // Remove the item from array on error
-            const errorIndex = this.consumedIssuance.findIndex((ci: ConsumedIssuance) => ci.id === item.ID);
-            if (errorIndex !== -1) {
-              this.consumedIssuance.splice(errorIndex, 1);  
-            }
-          }
-        });
+        const existingIndex = this.consumedIssuance.findIndex(
+          (ci: ConsumedIssuance) => ci.id === item.ID
+        );
+        if (existingIndex !== -1) {
+          this.consumedIssuance[existingIndex] = consumedIssuanceItem;
+        } else {
+          this.consumedIssuance.push(consumedIssuanceItem);
+        }
+
+        this.orderService
+          .updateConsumedIssuance(consumedIssuanceItem)
+          .subscribe({
+            next: (res) => {
+              console.log(res);
+              // Clear the array after successful update
+              this.consumedIssuance = [];
+            },
+            error: (error) => {
+              console.error("Error updating consumed issuance:", error);
+              // Remove the item from array on error
+              const errorIndex = this.consumedIssuance.findIndex(
+                (ci: ConsumedIssuance) => ci.id === item.ID
+              );
+              if (errorIndex !== -1) {
+                this.consumedIssuance.splice(errorIndex, 1);
+              }
+            },
+          });
       }
     }
   }
@@ -427,5 +440,4 @@ export class JobOrderComponent
     const isChecked = (event.target as HTMLInputElement).checked;
     this.reassignFlag = isChecked;
   }
-
 }

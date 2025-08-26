@@ -1,13 +1,23 @@
 <div class="flex items-center justify-center gap-8 text-400">
   <label class="inline-flex items-center gap-2">
-    <input type="radio" name="orderType" value="work" [(ngModel)]="selectedOrderType"
-      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500" />
+    <input
+      type="radio"
+      name="orderType"
+      value="work"
+      [(ngModel)]="selectedOrderType"
+      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500"
+    />
     <span>Work Order</span>
   </label>
 
   <label class="inline-flex items-center gap-2">
-    <input type="radio" name="orderType" value="job" [(ngModel)]="selectedOrderType"
-      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500" />
+    <input
+      type="radio"
+      name="orderType"
+      value="job"
+      [(ngModel)]="selectedOrderType"
+      class="form-radio text-blue-600 border-gray-300 focus:ring-blue-500"
+    />
     <span>Job Order</span>
   </label>
 </div>
@@ -15,21 +25,34 @@
 <div *ngIf="pendingConfirmation" class="delete">
   <span>{{ confirmationMessage }}</span>
   <div class="flex gap-2">
-    <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmAction()">Yes</button>
-    <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelAction()">No</button>
+    <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmAction()">
+      Yes
+    </button>
+    <button
+      class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+      (click)="cancelAction()"
+    >
+      No
+    </button>
   </div>
 </div>
 
-<app-work-order *ngIf="selectedOrderType === 'work'" (dataSent)="onWorkOrderData($event)" (submitted)="completeStep()"></app-work-order>
+<app-work-order
+  *ngIf="selectedOrderType === 'work'"
+  (dataSent)="onWorkOrderData($event)"
+  (submitted)="completeStep()"
+></app-work-order>
 <app-job-order-list *ngIf="selectedOrderType === 'job'"></app-job-order-list>
 
 <ng-container *ngIf="selectedOrderType === 'job' && updateJobOrderFlag">
   <app-job-order-list [showReassignPanel]="reAssignFlag"></app-job-order-list>
   <!-- <app-job-order-reassign></app-job-order-reassign> -->
 </ng-container>
-<app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+<app-status-message
+  [message]="statusMessage"
+  [type]="statusType"
+></app-status-message>
 <div class="flex flex-col gap-4 px-4 py-3">
-
   <!-- Work Order Section -->
   <ng-container *ngIf="selectedOrderType === 'work'">
     <div class="grid md:grid-cols-2 gap-4">
@@ -43,7 +66,7 @@
         </select>
       </div>
     </div> -->
-<!-- 
+      <!-- 
     <div class="flex justify-end gap-2">
       <button class="btn-warning" (click)="showDeleteConfirmation('deleteWorkOrder')">Delete Work Order</button>
       <button class="btn-add text-white" (click)="updateWorkOrderData()">Update Work Order</button>
@@ -53,21 +76,28 @@
 
   <!-- Job Order Section -->
   <ng-container *ngIf="selectedOrderType === 'job'">
-      <div *ngIf="updateJobOrderFlag">
-        <button class="bg-gray-300 btn-cancel" (click)="showReAssign()">
-          Re-assign Job Order
-        </button>
-      </div>
+    <div *ngIf="updateJobOrderFlag">
+      <button class="bg-gray-300 btn-cancel" (click)="showReAssign()">
+        Re-assign Job Order
+      </button>
+    </div>
 
-      <div class="flex justify-end gap-2">
-        <button class="btn-warning" *ngIf="!this.containerService.WoJobStatus" (click)="showDeleteConfirmation('deleteJobOrder')">
-          Delete Job Order
-        </button>
+    <div class="flex justify-end gap-2">
+      <button
+        class="btn-warning"
+        *ngIf="!this.containerService.WoJobStatus"
+        (click)="showDeleteConfirmation('deleteJobOrder')"
+      >
+        Delete Job Order
+      </button>
 
-        <button class="btn-add text-white" *ngIf="!this.containerService.WoJobStatus" (click)="updateJobOrder()">
-          Update Job Order
-        </button>
-      </div>
+      <button
+        class="btn-add text-white"
+        *ngIf="!this.containerService.WoJobStatus"
+        (click)="updateJobOrder()"
+      >
+        Update Job Order
+      </button>
+    </div>
   </ng-container>
-
 </div>

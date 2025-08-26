@@ -276,6 +276,7 @@ export class MastersService {
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
       headersObj["LocationIdEncode"] = encodedId;
+      headersObj["SiteID"] = "4";
     }
 
     return this.baseApiService.getWithHeaders<LocationResponse[]>(
@@ -302,11 +303,11 @@ export class MastersService {
     let headersObj: { [key: string]: string } = {};
     if (id !== undefined && id !== null) {
       const encodedId = btoa(id.toString());
-      headersObj["ComponentId"] = encodedId;
+      headersObj["ComponentID"] = encodedId;
     }
 
     return this.baseApiService.deleteWithHeaders<ComponentResponse[]>(
-      API_URLS.COMPO_CODE.LIST_COMPONENTS,
+      API_URLS.COMPO_CODE.COMPONENTS,
       headersObj
     );
   }
@@ -448,12 +449,12 @@ export class MastersService {
   ): Observable<ContractResponse> {
     const formData = new FormData();
 
-    Object.keys(contractBody).forEach(key => {
+    Object.keys(contractBody).forEach((key) => {
       formData.append(`model.${key}`, contractBody[key]);
     });
-  
+
     if (file) {
-      formData.append('file', file, file.name);
+      formData.append("file", file, file.name);
     }
 
     return this.baseApiService.postFile(
@@ -498,12 +499,12 @@ export class MastersService {
   ): Observable<ContractResponse> {
     const formData = new FormData();
 
-    Object.keys(contractBody).forEach(key => {
+    Object.keys(contractBody).forEach((key) => {
       formData.append(`model.${key}`, contractBody[key]);
     });
-  
+
     if (file) {
-      formData.append('file', file, file.name);
+      formData.append("file", file, file.name);
     }
 
     return this.baseApiService.postFile(
@@ -518,12 +519,12 @@ export class MastersService {
   ): Observable<HourContractUpdateRequest> {
     const formData = new FormData();
 
-    Object.keys(contractBody).forEach(key => {
+    Object.keys(contractBody).forEach((key) => {
       formData.append(`model.${key}`, contractBody[key]);
     });
-  
+
     if (file) {
-      formData.append('file', file, file.name);
+      formData.append("file", file, file.name);
     }
 
     return this.baseApiService.postFile(
@@ -734,9 +735,12 @@ export class MastersService {
   }
 
   getStaffList(): Observable<StaffResponse[]> {
-    return this.baseApiService.getWithHeaders(API_URLS.REP_STAFF.REPAIR_STAFF_LIST, {
-      siteId: "4",
-    });
+    return this.baseApiService.getWithHeaders(
+      API_URLS.REP_STAFF.REPAIR_STAFF_LIST,
+      {
+        siteId: "4",
+      }
+    );
   }
 
   viewStaffById(id?: string | number): Observable<StaffResponse[]> {

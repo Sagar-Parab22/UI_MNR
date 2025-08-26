@@ -240,10 +240,15 @@
                 (click)="operationType = 'CREDIT'"
                 class="text-text-green"
               >
-                <nz-icon nzType="save" nzTheme="outline"></nz-icon>
+                <i
+                  class="fas fa-check text-green-600 cursor-pointer text-lg hover:text-green-800"
+                ></i>
               </button>
               <button (click)="cancelEdit()" class="text-red-600">
-                <nz-icon nzType="close" nzTheme="outline"></nz-icon>
+                <i
+                  class="fas fa-times text-red-600 cursor-pointer text-lg hover:text-red-800"
+                >
+                </i>
               </button>
             </div>
           </ng-container>
@@ -251,8 +256,8 @@
           <ng-template #editButton>
             <button (click)="editRow(i)">
               <i
-              class="fa-solid fa-pen-to-square text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
-            ></i>
+                class="fa-solid fa-pen-to-square text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
+              ></i>
             </button>
           </ng-template>
         </td>

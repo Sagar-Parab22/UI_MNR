@@ -65,6 +65,7 @@ export class ApproveEstimationComponent
   statusMessages: string | null = null;
   userCrtBy: any;
   estimateDoneBy: any[] = [];
+  isApproving = false;
 
   constructor(
     public inject: Injector,
@@ -307,7 +308,10 @@ export class ApproveEstimationComponent
   }
 
   approve() {
-    this.submitted.emit();
+    if (this.isApproving) return;
+    this.isApproving = true;
+    this.statusMessages = null;
+
     const estiamteDto: EstimateHeaderDto = {
       estimateId: this.EstimationID,
       containerNo: this.estimationData?.ContainerNo || "",
@@ -321,35 +325,48 @@ export class ApproveEstimationComponent
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
       next: (response) => {
-        // const message = response.description || "Estimation is Approved.";
-        if (response.success === false) {
+        const msg =
+          response?.messages?.[0]?.description ??
+          response?.description ??
+          "Unknown response.";
+        const isError =
+          response?.success === false ||
+          (response?.messages?.[0]?.type ?? "").toUpperCase() === "ERROR";
+
+        if (isError) {
           this.statusType = "error";
-          this.statusMessages = response.messages[0].description;
-        } else {
-          this.submitted.emit();
-          this.containerService
-            .addScreenEstimateStatus({
-              estimateId: this.EstimationID,
-              screenName: "WorkJobOrder",
-              userId: Number(this.userCrtBy),
-              siteId: 4,
-            })
-            .subscribe({
-              next: (data) => {
-                console.log("data", data);
-              },
-            });
+          this.statusMessages = msg || "Approval failed.";
+          this.isApproving = false;
+          return;
         }
-        //const type = response.type === "ERROR" ? "error" : "success";
-        //  this.sharedService2.setStatusMessage(message, type);
-        // for navigate back
+
+        this.statusType = "success";
+        this.statusMessages = msg || "Estimation is Approved.";
+        this.submitted.emit();
+
+        this.containerService
+          .addScreenEstimateStatus({
+            estimateId: this.EstimationID,
+            screenName: "WorkJobOrder",
+            userId: Number(this.userCrtBy),
+            siteId: 4,
+          })
+          .subscribe({
+            next: () => {},
+            error: () => {},
+          });
+
+        this.isApproving = false;
       },
       error: (error) => {
-        const message = error?.error?.description || "Something went wrong.";
-        this.sharedService2.setStatusMessage(message, "error");
-        this.route.navigate(["/container/view"], {
-          queryParams: { id: this.EstimationID },
-        });
+        const msg =
+          error?.error?.messages?.[0]?.description ||
+          error?.error?.description ||
+          error?.message ||
+          "Something went wrong.";
+        this.statusType = "error";
+        this.statusMessages = msg;
+        this.isApproving = false;
       },
     });
   }

@@ -219,6 +219,7 @@ export class InventoryDebitComponent implements OnInit {
 
   cancelEdit(): void {
     this.editingIndex = null;
+    this.loadDebitData();
   }
 
   exportToExcel(): void {

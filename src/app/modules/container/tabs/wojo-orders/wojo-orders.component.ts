@@ -89,7 +89,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   }
 
   ngOnInit(): void {
-    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    const userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.userCrtBy = userDetails.ID;
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
@@ -113,6 +113,15 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
         take(1),
         filter((value) => Array.isArray(value) && value.length > 0),
         mergeMap((jobOrders) => {
+          const allSelected = jobOrders.every((job: any) => job.isChecked);
+          if (!allSelected) {
+            // ❌ Show error using status message
+            this.sharedService2.setStatusMessage(
+              "Please select all job orders before updating.",
+              "error"
+            );
+            return of(null); // stop execution
+          }
           const records = jobOrders.map(({ index, ...rest }: any) => rest);
 
           return from(records).pipe(
@@ -136,16 +145,18 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                   this.confirmationCallback = (confirmed: boolean) => {
                     if (!confirmed) {
                       this.submitted.emit();
-                      this.containerService.addScreenEstimateStatus({
-                        estimateId: this.estimateId,
-                        screenName: 'Closure',
-                        userId: Number(this.userCrtBy),
-                        siteId: 4,
-                      }).subscribe({
-                        next: (data) => {
-                          console.log('data', data);
-                        },
-                      });
+                      this.containerService
+                        .addScreenEstimateStatus({
+                          estimateId: this.estimateId,
+                          screenName: "Closure",
+                          userId: Number(this.userCrtBy),
+                          siteId: 4,
+                        })
+                        .subscribe({
+                          next: (data) => {
+                            console.log("data", data);
+                          },
+                        });
                     }
                   };
 
@@ -367,15 +378,17 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
   completeStep() {
     this.submitted.emit();
-    this.containerService.addScreenEstimateStatus({
-      estimateId: this.estimateId,
-      screenName: 'Closure',
-      userId: Number(this.userCrtBy),
-      siteId: 4,
-    }).subscribe({
-      next: (data) => {
-        console.log('data', data);
-      },
-    });
+    this.containerService
+      .addScreenEstimateStatus({
+        estimateId: this.estimateId,
+        screenName: "Closure",
+        userId: Number(this.userCrtBy),
+        siteId: 4,
+      })
+      .subscribe({
+        next: (data) => {
+          console.log("data", data);
+        },
+      });
   }
 }

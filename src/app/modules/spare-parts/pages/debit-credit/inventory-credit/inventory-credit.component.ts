@@ -218,13 +218,12 @@ export class InventoryCreditComponent implements OnInit {
 
   cancelEdit(): void {
     this.editingIndex = null;
+    this.loadCreditData();
   }
 
-  handleLinkClick(event: any): void {
-  }
+  handleLinkClick(event: any): void {}
 
-  deleteRow(event: any): void {
-  }
+  deleteRow(event: any): void {}
 
   exportToExcel(): void {
     const visibleColumnKeys = this.columns.map((col) => col.field);
