@@ -61,7 +61,7 @@ export class InventoryPoViewComponent {
       }
     });
 
-    const userData = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    const userData = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.userName = userData.DisplayName;
   }
 

@@ -8,7 +8,13 @@ import {
   ViewChild,
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { ReactiveFormsModule, FormsModule, FormGroup, FormBuilder, Validators } from "@angular/forms";
+import {
+  ReactiveFormsModule,
+  FormsModule,
+  FormGroup,
+  FormBuilder,
+  Validators,
+} from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { VendorListComponent } from "../vendor-list/vendor-list.component";
 import { MastersService } from "../../../masters/services/masters.service";
@@ -43,7 +49,7 @@ export class AddVendorComponent implements OnInit {
 
   @Output()
   vendorAddedEvent = new EventEmitter();
-  @ViewChild('vendorListRef') vendorListRef!: VendorListComponent;
+  @ViewChild("vendorListRef") vendorListRef!: VendorListComponent;
 
   readonly masterService = inject(MastersService);
   readonly inventoryService = inject(InventoryService);
@@ -85,7 +91,7 @@ export class AddVendorComponent implements OnInit {
     private readonly router: Router,
     private readonly route: ActivatedRoute,
     private fb: FormBuilder
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.loadCurrencies();
@@ -104,14 +110,14 @@ export class AddVendorComponent implements OnInit {
   initializeVendorForm() {
     this.vendorNewForm = this.fb.group({
       ID: [0],
-      Vendor: ['', Validators.required],
-      ManufacturerName: [''],
-      ManufacturerPartNo: [''],
-      OpeningQuantity: ['', [Validators.required, Validators.min(0)]],
-      StockInQuantity: ['', Validators.min(0)],
-      Price: ['', [Validators.required, Validators.min(0)]],
+      Vendor: ["", Validators.required],
+      ManufacturerName: [""],
+      ManufacturerPartNo: [""],
+      OpeningQuantity: ["", [Validators.required, Validators.min(0)]],
+      StockInQuantity: ["", [Validators.required, Validators.min(0)]],
+      Price: ["", [Validators.required, Validators.min(0)]],
       CurrencyID: [0, Validators.required],
-      CurrencyName: ['']
+      CurrencyName: [""],
     });
   }
 
@@ -126,8 +132,6 @@ export class AddVendorComponent implements OnInit {
     });
   }
 
-
-
   onCurrencyChange(event: any): void {
     const selectedCurrency = this.currencyList.find(
       (currency) => currency.ID === Number(event.target.value)
@@ -138,7 +142,7 @@ export class AddVendorComponent implements OnInit {
 
     if (selectedCurrency) {
       this.vendorNewForm.patchValue({
-        CurrencyName: selectedCurrency.Name
+        CurrencyName: selectedCurrency.Name,
       });
     }
   }
@@ -155,12 +159,16 @@ export class AddVendorComponent implements OnInit {
       StockInQuantity: vendorData.StockInQuantity,
       Price: vendorData.Price,
       CurrencyID: vendorData.CurrencyID,
-      CurrencyName: vendorData.CurrencyName
+      CurrencyName: vendorData.CurrencyName,
     });
     // If you need to select the currency in the dropdown
     if (vendorData.CurrencyID) {
-      const currencyToSelect = this.currencyList.find(c => Number(c.ID) === Number(vendorData.CurrencyID));
-      this.vendorNewForm.get('CurrencyID')?.setValue(currencyToSelect?.ID || null);
+      const currencyToSelect = this.currencyList.find(
+        (c) => Number(c.ID) === Number(vendorData.CurrencyID)
+      );
+      this.vendorNewForm
+        .get("CurrencyID")
+        ?.setValue(currencyToSelect?.ID || null);
     }
   }
 
@@ -170,7 +178,7 @@ export class AddVendorComponent implements OnInit {
     const vendorToSend: VendorFormItem = {
       ...this.selectedVendor,
       ...formValue,
-      ID: this.selectedVendor?.ID || 0
+      ID: this.selectedVendor?.ID || 0,
     };
 
     // 🔁 Send the row explicitly to child
@@ -181,7 +189,6 @@ export class AddVendorComponent implements OnInit {
     this.selectedVendor = null;
     this.isEditVendor = false;
   }
-
 
   refreshPage(): void {
     this.loadCurrencies();
@@ -211,7 +218,6 @@ export class AddVendorComponent implements OnInit {
       MaxQuantity: this.InventoryData.MaxQuantity || 0,
       DeleteID: this.InventoryData.DeleteID || [],
     };
-
   }
 
   newInventory() {
@@ -240,7 +246,6 @@ export class AddVendorComponent implements OnInit {
       this.addVendor();
     }
   }
-
 
   addVendor() {
     if (!this.vendorsId) {
@@ -310,8 +315,6 @@ export class AddVendorComponent implements OnInit {
   //   this.vendorForm.Price = 0;
   //   this.vendorForm.CurrencyID = 0;
   // }
-
-
 
   editVendor(vendor: VendorFormItem): void {
     this.vendorForm = { ...vendor };

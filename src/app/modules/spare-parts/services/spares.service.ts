@@ -134,7 +134,7 @@ export class SparesService {
       ID: id.toString(),
       IsApproval: "true",
     });
-    return this.http.get("SparePart/upload", { headers });
+    return this.http.get("spare-part/upload", { headers });
   }
 
   downloadInventory(): Observable<any> {

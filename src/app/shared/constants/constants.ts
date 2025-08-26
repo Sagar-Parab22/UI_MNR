@@ -81,7 +81,6 @@ export const API_URLS = {
     ESTIMATION_STATUS: "estimate-creation/lov-detail",
     SCREEN_ESTIMATE_STATUS: "estimate-creation/estimate-screen-status",
     SCREEN_ESTIMATE_STATUS_ID: "estimate-creation/dashboard-status",
-    
   },
   EXCH_RATE: {
     EXCH_RATE: "exchange-rate",
@@ -170,7 +169,7 @@ export const API_URLS = {
     REPAIR_CONTRACT_LIST: "repair-contract",
     REPAIR_CONTRACT: "repair-contract/save-code-contract",
     OPERATOR_CODE_LIST: "repair-contract/operator-code-list",
-    
+
     PART_CONTRACT_LIST: "part-code/part-list",
     PART_CONTRACT: "part-code/part-contract",
     PARTCONTRACT_CODE_LIST: "part-code/contract-code",
@@ -180,7 +179,6 @@ export const API_URLS = {
     HOUR_CONTRACT: "hour-code/hour-contract",
     HOURCONTRACT_CODE_LIST: "hour-code/get-contract-code",
     HOURCONTRACT_CODE: "hour-code/contract-by-id",
-     
   },
 
   // Reports
@@ -196,14 +194,14 @@ export const API_URLS = {
     GET_REPORT_CONFIG: "report-creation/report-config-list",
     GET_REPORT_CONFIG_DETAILS: "report-creation/report-config-item",
     DELETE_PARAMETERS: "report-creation/report-parameter",
-    DELETE_QUERY: "report-creation/report-quries",//By Nikhil Tembhe
+    DELETE_QUERY: "report-creation/report-quries", //By Nikhil Tembhe
     GET_REPORT_LIST: "report-creation/report-list",
-    GET_REPORT_FILETYPE_LIST:"report-creation/report-file-type-list",
-    GET_REPORT_PARAM_LIST:"report-creation/report-parameter-list",
-    GET_REPORT_QUERYDATA_LIST:"report-creation/query-data-list",
-    SAVE_REPORT_CREATION:"report-creation/report-creation-save",
+    GET_REPORT_FILETYPE_LIST: "report-creation/report-file-type-list",
+    GET_REPORT_PARAM_LIST: "report-creation/report-parameter-list",
+    GET_REPORT_QUERYDATA_LIST: "report-creation/query-data-list",
+    SAVE_REPORT_CREATION: "report-creation/report-creation-save",
     DOWNLOAD_REPORT: "report-creation/download-report-file",
-    GET_REPORT_CREATION:"report-creation/report-creation-item"
+    GET_REPORT_CREATION: "report-creation/report-creation-item",
   },
 
   // Settings
@@ -255,7 +253,7 @@ export const API_URLS = {
     LIST_STOCK_INVENTORY: "stock-inventory/inventory-mapping-repair-mode-code",
     INVENTORY_MAPPING: "spare-part/list",
     UPDATE_STOCK_UPLOAD: "spare-part/inventory-mapping",
-    VIEW_INVENTORY_MAPPING: "spare-part/inventory-details",
+    VIEW_INVENTORY_MAPPING: "spare-part/inventory",
     STOCK_UPLOAD: "spare-part/inventory-stock-upload",
     DELETE_STOCK_INVENTORY: "spare-part/inventory-detail-status-change",
     EDIT_SPAREPART_MAPPING: "spare-part/inventory/inventoryId",
@@ -277,11 +275,12 @@ export const API_URLS = {
     MANUFACTURE_NAME: "estimate-creation/manufacture-name",
     DELETE_ESTIMATE: "pending-approval/estimate-details",
     PRINT_ESTIMATE: "pending-approval/print-estimate",
-    PRINT_WORKORDER: "pending-approval/print-estimate-pending-work-order-details",
+    PRINT_WORKORDER:
+      "pending-approval/print-estimate-pending-work-order-details",
 
-    STOCKPART_MAPPING: "estimate-creation/check-stock-partnumber-mapped-against-partnumber",
+    STOCKPART_MAPPING:
+      "estimate-creation/check-stock-partnumber-mapped-against-partnumber",
     CURRENCY_LIST: "estimate-creation/currency-list",
-
   },
 
   ESTIMATION_APPROVAL: {
@@ -290,7 +289,7 @@ export const API_URLS = {
     DELETE_ESTIMATE: "pending-estimate-approval/estimate",
     EmailApproval_DATA: "pending-estimate-approval/repair-set-details",
     EmailApproval: "pending-estimate-approval/emailapproval",
-    ESTIMATE_APPROVE_STATUS:"estimate-creation/estimate-status"
+    ESTIMATE_APPROVE_STATUS: "estimate-creation/estimate-status",
   },
 
   WORKJOBORDER: {
@@ -307,7 +306,8 @@ export const API_URLS = {
 
   CLOUSER: {
     PENDINGJOBOREDER_LIST: "pending-job-order-completion",
-    REASSIGNJOBOREDER_LIST: "pending-job-order-completion/re-assign-job-order-detail",
+    REASSIGNJOBOREDER_LIST:
+      "pending-job-order-completion/re-assign-job-order-detail",
     TIMESHEET_LIST: "pending-job-order-completion/timesheet-list",
     COMPLETEJOBOREDER: "pending-job-order-completion/complete-job-order",
     INSERTTIMESHEET: "pending-job-order-completion/insert-timesheet",

@@ -12,7 +12,9 @@
     <p>
       Uploaded by – <span class="font-medium">{{ userName }}</span
       >, Uploaded on –
-      <span class="font-medium">{{ fileData?.CrtDate | date : "dd MMM yyyy" }}</span>
+      <span class="font-medium">{{
+        fileData?.CrtDate | date : "dd MMM yyyy"
+      }}</span>
     </p>
   </div>
 

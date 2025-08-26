@@ -130,7 +130,7 @@ export class JobOrderComponent
     // this.getJobOrderData();
     this.getForeManData();
     this.getWorkOrderData();
-    this.getSpDetails();
+    //this.getSpDetails();
 
     this.sharedService2.statusMessage$
       .pipe(takeUntil(this.destroy$))
@@ -192,15 +192,18 @@ export class JobOrderComponent
           if (
             Array.isArray(data) &&
             data.length > 0 &&
-            this.index <= data.length
+            this.index < data.length
           ) {
+            // '<' not '<='
             this.jobOrderData = data[this.index];
-            if (this.jobOrderData) {
-              this.JobOrderForm.patchValue({
-                ...this.jobOrderData,
-                selectedForemanId: this.jobOrderData.AssignedTo || "",
-              });
-            }
+
+            this.JobOrderForm.patchValue({
+              ...this.jobOrderData,
+              selectedForemanId: this.jobOrderData.AssignedTo || "",
+            });
+
+            // Load SP details only for this JO
+            this.getSpDetailsForCurrentJob();
           }
         },
         error: (error) => {
@@ -209,6 +212,50 @@ export class JobOrderComponent
             error,
             this.constructor.name,
             "getJobOrderData"
+          );
+        },
+      });
+  }
+
+  private getSpDetailsForCurrentJob(): void {
+    if (!this.estimateID || !this.jobOrderData) {
+      this.repairItemList = [];
+      return;
+    }
+
+    const edid = this.jobOrderData.EstimateDetailId;
+    // ModeCode can have trailing spaces like "03/5122    "
+    const [modePart, codePart] = (this.jobOrderData.ModeCode || "")
+      .split("/")
+      .map((s) => (s ?? "").trim());
+
+    this.orderService
+      .getSpDetails(this.estimateID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (rows) => {
+          const list = (Array.isArray(rows) ? rows : []).map((item) => ({
+            ...item,
+            IsEditable: false,
+          }));
+
+          // Prefer filtering by EstimateDetailId; fall back to Mode+Code if needed
+          this.repairItemList = list.filter((x) => {
+            const xEdid = x.EstimateDetailID ?? x.EstimateDetailId;
+            const xMode = `${x.Mode ?? ""}`.trim();
+            const xCode = `${x.Code ?? ""}`.trim();
+            return (
+              (edid && xEdid === edid) ||
+              (modePart && codePart && xMode === modePart && xCode === codePart)
+            );
+          });
+        },
+        error: (error) => {
+          this.logger?.error(
+            "Error fetching SP details",
+            error,
+            this.constructor.name,
+            "getSpDetailsForCurrentJob"
           );
         },
       });
