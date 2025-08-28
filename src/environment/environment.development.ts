@@ -1,12 +1,10 @@
 export const environment = {
-
   displayName: "Development",
   production: false,
 
-    //------------------------------------------------------------------------------------------------//
-  apiBaseUrl: "https://localhost:7252/mnr",
-  // apiBaseUrl: "http://172.16.23.54:9888/mnr",
-
+  //------------------------------------------------------------------------------------------------//
+  //apiBaseUrl: "https://localhost:7252/mnr",
+  apiBaseUrl: "http://172.16.23.54:9886/mnr",
 
   DMSUrl: "http://172.16.23.54:8030/DMS/EmptyGateIn/GetContainerListForMNR",
 
@@ -22,24 +20,22 @@ export const environment = {
 
   EntraUserAPIUrl: "http://172.16.22.100:9091/umn/v1/",
 
-    logoutUrl: "https://uedevapi.logstarerp.com/api/Auth/logout",
+  logoutUrl: "https://uedevapi.logstarerp.com/api/Auth/logout",
 
-    homeUrl: "http://172.16.22.100:9293/apppallet",
+  homeUrl: "http://172.16.22.100:9293/apppallet",
 
-    azureStorageBaseUrl: "https://mnrblbstg01.blob.core.windows.net",
-    azureStorageConnectionString:
-      "https://mnrblbstg01.blob.core.windows.net/?sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",
-    azureStorageContainerName: "images-1",
-    sasToken:
-      "sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",
-  
-      encryption: {
-        aesGcmKey: "h/1pJMEzA3h+0mVtBa3qgWMr6c3GMOLpNyrN4nFwJvE=",
-        aesCbcKey: "U0ZVWXpGb3BaeE9IVHhmWA==",
-        aesCbcIV: "aHVudGVyM3Byb2pfSXY=",
-      },
+  azureStorageBaseUrl: "https://mnrblbstg01.blob.core.windows.net",
+  azureStorageConnectionString:
+    "https://mnrblbstg01.blob.core.windows.net/?sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",
+  azureStorageContainerName: "images-1",
+  sasToken:
+    "sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",
 
-    //------------------------------------------------------------------------------------------------//
+  encryption: {
+    aesGcmKey: "h/1pJMEzA3h+0mVtBa3qgWMr6c3GMOLpNyrN4nFwJvE=",
+    aesCbcKey: "U0ZVWXpGb3BaeE9IVHhmWA==",
+    aesCbcIV: "aHVudGVyM3Byb2pfSXY=",
+  },
 
-  };
-  
+  //------------------------------------------------------------------------------------------------//
+};
