@@ -35,7 +35,12 @@ interface RepairContract {
 @Component({
   selector: "app-repair-contract",
   standalone: true,
-  imports: [NzIconModule, CommonModule, ReactiveFormsModule, StatusMessageComponent],
+  imports: [
+    NzIconModule,
+    CommonModule,
+    ReactiveFormsModule,
+    StatusMessageComponent,
+  ],
   templateUrl: "./repair-contract.component.html",
   styleUrl: "./repair-contract.component.css",
 })
@@ -62,7 +67,7 @@ export class RepairContractComponent {
   private readonly fb = inject(FormBuilder);
   private readonly location = inject(Location);
 
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.initForm();
@@ -154,7 +159,9 @@ export class RepairContractComponent {
       this.form.patchValue({ file: file.name });
       const fileName = file.name.toLowerCase();
       const validExtension = fileName.endsWith(".xlsx");
-      const validMimeType = file.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+      const validMimeType =
+        file.type ===
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
       if (validExtension && validMimeType) {
         this.selectedFileName = file.name;
@@ -223,7 +230,7 @@ export class RepairContractComponent {
           },
           error: (error: any) => {
             const message =
-              error?.error?.description || "Parts Contract Not Uploaded.";
+              error?.error?.description || "Repair Contract Not Uploaded.";
             this.sharedService2.setStatusMessage(message, "error");
             this.router.navigate(["masters/contract"]);
           },
@@ -251,6 +258,9 @@ export class RepairContractComponent {
 
   downloadTemplate(): void {
     // Download Excel template from assets
-    downloadFileFromAssets('files/Repair Contract Template.xlsx', 'RepairContractTemplate.xlsx');
+    downloadFileFromAssets(
+      "files/Repair Contract Template.xlsx",
+      "RepairContractTemplate.xlsx"
+    );
   }
 }

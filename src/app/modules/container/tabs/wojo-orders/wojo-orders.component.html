@@ -42,10 +42,16 @@
   (dataSent)="onWorkOrderData($event)"
   (submitted)="completeStep()"
 ></app-work-order>
-<app-job-order-list *ngIf="selectedOrderType === 'job'"></app-job-order-list>
+<app-job-order-list
+  *ngIf="selectedOrderType === 'job'"
+  (totalChange)="onTotalJoChange($event)"
+></app-job-order-list>
 
 <ng-container *ngIf="selectedOrderType === 'job' && updateJobOrderFlag">
-  <app-job-order-list [showReassignPanel]="reAssignFlag"></app-job-order-list>
+  <app-job-order-list
+    [showReassignPanel]="reAssignFlag"
+    (totalChange)="onTotalJoChange($event)"
+  ></app-job-order-list>
   <!-- <app-job-order-reassign></app-job-order-reassign> -->
 </ng-container>
 <app-status-message
@@ -94,10 +100,14 @@
       <button
         class="btn-add text-white"
         *ngIf="!this.containerService.WoJobStatus"
+        [disabled]="selectedCount !== totalJobOrders"
         (click)="updateJobOrder()"
       >
         Update Job Order
       </button>
+      <small *ngIf="selectedCount !== totalJobOrders" class="text-red-500">
+        Select all ({{ selectedCount }} / {{ totalJobOrders }})
+      </small>
     </div>
   </ng-container>
 </div>

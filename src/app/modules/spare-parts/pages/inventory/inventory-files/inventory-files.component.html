@@ -87,7 +87,7 @@
         type="submit"
         class="btn-add"
         (click)="onSubmit()"
-        [disabled]="!inventoryForm.valid"
+        [disabled]="!inventoryForm.valid || isSubmitting"
       >
         Upload
       </button>

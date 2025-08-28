@@ -29,7 +29,7 @@ export class InventoryFilesComponent {
   sharedService2 = inject(SharedDataService2);
   sharedService = inject(SharedDataService);
   invalidFileType: boolean = false;
-
+  isSubmitting = false;
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
@@ -96,25 +96,58 @@ export class InventoryFilesComponent {
   }
 
   onSubmit(): void {
-    if (!this.inventoryForm.valid || !this.fileUploaded) return;
+    if (!this.inventoryForm.valid || !this.fileUploaded) {
+      this.sharedService2.setStatusMessage(
+        !this.fileUploaded
+          ? "Please select a file to upload."
+          : "Please fill required fields.",
+        "error"
+      );
+      return;
+    }
 
-    const formData = new FormData();
-    formData.append("files", this.fileUploaded);
-    formData.append("Remark", this.inventoryForm.get("remark")?.value);
+    this.isSubmitting = true;
 
-    this.sparesService.uploadInventory(formData).subscribe({
+    // derive these the same way you do elsewhere
+    const siteId = 4; // or from state
+    const user = JSON.parse(localStorage.getItem("UserDetails") || "{}");
+    const createdBy = Number(user?.ID) || 0;
+
+    const remark = this.inventoryForm.get("remark")?.value ?? "";
+
+    const fd = new FormData();
+    // MUST be 'files' to bind to IFormFile files
+    fd.append("files", this.fileUploaded);
+
+    // All non-files must be strings
+    fd.append("IsMasterUpload", String(false)); // or true if this is a master upload
+    fd.append("SiteID", String(siteId));
+    fd.append("CreatedBy", String(createdBy));
+    fd.append("Remark", String(remark));
+
+    this.sparesService.uploadInventory(fd).subscribe({
       next: (response: any) => {
-        const messageObj = response?.messages?.[0];
-        const isSuccess = messageObj?.type === "SUCCESS";
-        let finalMessage = "";
+        const msg = response?.messages?.[0];
+        const isSuccess = msg?.type?.toUpperCase?.() === "SUCCESS";
 
-        if (messageObj?.description) {
+        let finalMessage = "";
+        if (msg?.description) {
           try {
-            const parsed = JSON.parse(messageObj.description);
-            finalMessage = parsed.map((item: any) => item.Message).join("\n");
+            const parsed = JSON.parse(msg.description);
+            finalMessage = Array.isArray(parsed)
+              ? parsed
+                  .map(
+                    (x: any) => x?.Message ?? x?.message ?? JSON.stringify(x)
+                  )
+                  .join("\n")
+              : parsed?.Message ?? parsed?.message ?? msg.description;
           } catch {
-            finalMessage = messageObj.description;
+            finalMessage = msg.description;
           }
+        } else {
+          finalMessage = isSuccess
+            ? "Inventory uploaded successfully."
+            : response?.description ?? "Upload completed with warnings.";
         }
 
         this.sharedService2.setStatusMessage(
@@ -123,26 +156,36 @@ export class InventoryFilesComponent {
         );
 
         if (isSuccess) {
-          this.onReset();
-          this.sharedService2.triggerRefresh();
-          this.sparesService.getInventoryList();
+          this.onReset?.(); // if you have a reset method
+          this.inventoryForm.reset();
+          this.fileUploaded = null as any;
+          this.sharedService2.triggerRefresh?.();
+          this.sparesService.getInventoryList?.();
         }
       },
       error: (error) => {
-        const messageObj = error?.error?.messages?.[0];
-        let errorMessage = "";
-
-        if (messageObj?.description) {
+        const msg = error?.error?.messages?.[0];
+        let errText = "";
+        if (msg?.description) {
           try {
-            const parsed = JSON.parse(messageObj.description);
-            errorMessage = parsed.map((item: any) => item.Message).join("\n");
+            const parsed = JSON.parse(msg.description);
+            errText = Array.isArray(parsed)
+              ? parsed
+                  .map(
+                    (x: any) => x?.Message ?? x?.message ?? JSON.stringify(x)
+                  )
+                  .join("\n")
+              : parsed?.Message ?? parsed?.message ?? msg.description;
           } catch {
-            errorMessage = messageObj.description;
+            errText = msg.description;
           }
+        } else {
+          errText = error?.error?.description ?? "Upload failed.";
         }
-
-        this.sharedService2.setStatusMessage(errorMessage, "error");
-        this.onReset();
+        this.sharedService2.setStatusMessage(errText, "error");
+      },
+      complete: () => {
+        this.isSubmitting = false;
       },
     });
   }

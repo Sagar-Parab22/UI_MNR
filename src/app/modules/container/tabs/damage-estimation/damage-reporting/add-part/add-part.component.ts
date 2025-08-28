@@ -51,20 +51,20 @@ export interface RepairSetItem {
   templateUrl: "./add-part.component.html",
   styleUrl: "./add-part.component.css",
 })
-
-
 export class AddPartComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) { }
+      constructor(public injector: Injector) {}
     }
   )
-  implements OnInit, OnDestroy {
+  implements OnInit, OnDestroy
+{
   @Input() partIndex!: number;
   @Output() partData = new EventEmitter<any>();
   @Output() onRemovePart = new EventEmitter<number>(); // New output for removing parts
   @Output() allPartsData = new EventEmitter<any>(); // New output for all parts combined
   @Input() itemData!: RepairSetItem;
+  @Input() readOnly: boolean = false;
 
   private destroy$ = new Subject<void>();
   PartCodeList: PartTypeData[] = [];
@@ -97,16 +97,15 @@ export class AddPartComponent
   }
 
   ngOnInit(): void {
-
     this.partCodeServ.getData().subscribe((res) => {
-      this.partsCodeArray = res
+      this.partsCodeArray = res;
     });
 
-  //  console.log('partsCodeArray', this.partsCodeArray)
+    //  console.log('partsCodeArray', this.partsCodeArray)
 
     this.getSharedData();
 
-    console.log('item data..', this.itemData)
+    console.log("item data..", this.itemData);
 
     this.getSharedData();
     this.getPartCode();
@@ -114,8 +113,6 @@ export class AddPartComponent
     this.initForm();
     // this.setupFormSubscription();
   }
-
-
 
   private initForm() {
     this.partForm = this.fb.group({
@@ -254,13 +251,13 @@ export class AddPartComponent
   }
 
   onPartNoSelected(selected: any) {
-    const selectedPartNo = selected?.partNo || ''; // assuming selected object has `partNo`
+    const selectedPartNo = selected?.partNo || ""; // assuming selected object has `partNo`
 
     if (this.partsCodeArray.includes(selectedPartNo)) {
-      this.errorMsg = 'This part is already used.';
-      this.partForm.get('partNo')?.reset(); // reset the select control
+      this.errorMsg = "This part is already used.";
+      this.partForm.get("partNo")?.reset(); // reset the select control
     } else {
-      this.errorMsg = ''; // clear error if new
+      this.errorMsg = ""; // clear error if new
       // optionally: add to `allParts` if needed
     }
   }
@@ -269,7 +266,6 @@ export class AddPartComponent
     this.onPartNoSelected(selectedItem);
     this.itemData.PartNo = selectedItem?.partId.toString();
     this.checkPartMapped();
-
 
     this.isLoading = true;
     this.errorMessage = "";
@@ -325,18 +321,18 @@ export class AddPartComponent
     this.errorMsg = "";
     this.addPartService.getMappedStockPart(this.itemData).subscribe({
       next: (res: any) => {
-        console.log('Response:', res);
+        console.log("Response:", res);
         if (res.type === "ERROR") {
           this.errorMsg = "Map partcodes to inventory partnumbers";
-          this.partForm.get('partNo')?.reset();
+          this.partForm.get("partNo")?.reset();
         }
       },
       error: (err) => {
-        console.error('Error:', err);
-      }
-    })
+        console.error("Error:", err);
+      },
+    });
 
-    return true
+    return true;
   }
 
   // Auto-save part data whenever form changes

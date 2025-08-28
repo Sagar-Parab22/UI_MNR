@@ -1,5 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { Component, Injector, Input, ViewChild, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  Injector,
+  Input,
+  ViewChild,
+  OnInit,
+  OnDestroy,
+  EventEmitter,
+  Output,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { JobOrderComponent } from "../job-order.component";
@@ -31,7 +40,7 @@ export class JobOrderListComponent extends LoggerHolderMixin(
   index!: number;
   jo = { show: false };
   @ViewChild("childRef") childComponent!: JobOrderComponent;
-
+  @Output() totalChange = new EventEmitter<number>();
   estimateId: number;
 
   toggleWorkOrder(): void {
@@ -50,10 +59,9 @@ export class JobOrderListComponent extends LoggerHolderMixin(
     this.route.queryParams
       .pipe(takeUntil(this.destroy$))
       .subscribe((params: any) => {
-        this.estimateId = params['id'];
+        this.estimateId = params["id"];
+        this.getJobOrderData();
       });
-
-      this.getJobOrderData();
   }
 
   getJobOrderData() {
@@ -62,12 +70,11 @@ export class JobOrderListComponent extends LoggerHolderMixin(
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          this.jobOrder = data;
-
-          console.log("job order data", this.jobOrder);
-
+          this.jobOrder = Array.isArray(data) ? data : [];
+          this.totalChange.emit(this.jobOrder.length); // << emit here
         },
         error: (error) => {
+          this.totalChange.emit(0); // << keep parent consistent
           this.logger?.error(
             "Error occured ",
             error,

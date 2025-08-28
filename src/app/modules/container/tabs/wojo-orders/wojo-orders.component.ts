@@ -70,7 +70,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   statusMessage: any;
   statusType: any;
   userCrtBy: any;
-
+  totalJobOrders = 0;
+  selectedCount = 0;
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
@@ -99,6 +100,10 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
     this.getForeManData();
     this.IsEstimateApproved();
+
+    this.sharedData.data$.pipe(takeUntil(this.destroy$)).subscribe((arr) => {
+      this.selectedCount = Array.isArray(arr) ? arr.length : 0;
+    });
   }
 
   print() {
@@ -107,21 +112,35 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.confirmationMessage = "Do you want to print the Job Order?";
   }
 
+  onTotalJoChange(total: number) {
+    this.totalJobOrders = total ?? 0;
+    // Optional: if total becomes 0, also clear selected count
+    if (!total) this.selectedCount = 0;
+  }
+
+  switchToJob() {
+    this.selectedOrderType = "job";
+    this.onTotalJoChange(0); // let UI show (0/0) until data loads
+  }
+
   updateJobOrder(): void {
+    if (
+      this.selectedCount !== this.totalJobOrders ||
+      this.totalJobOrders === 0
+    ) {
+      this.sharedService2.setStatusMessage(
+        "Please select all job orders before updating.",
+        "error"
+      );
+      return;
+    }
+
+    // your existing pipeline — only tweak: remove the `every(job => job.isChecked)` (it’s redundant now)
     this.sharedData.data$
       .pipe(
         take(1),
         filter((value) => Array.isArray(value) && value.length > 0),
         mergeMap((jobOrders) => {
-          const allSelected = jobOrders.every((job: any) => job.isChecked);
-          if (!allSelected) {
-            // ❌ Show error using status message
-            this.sharedService2.setStatusMessage(
-              "Please select all job orders before updating.",
-              "error"
-            );
-            return of(null); // stop execution
-          }
           const records = jobOrders.map(({ index, ...rest }: any) => rest);
 
           return from(records).pipe(
@@ -140,7 +159,6 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                     "Do you want to print the Job Order?";
                   this.confirmationAction = "printAfterUpdate";
                   this.pendingConfirmation = true;
-                  // this.submitted.emit();
 
                   this.confirmationCallback = (confirmed: boolean) => {
                     if (!confirmed) {
@@ -152,15 +170,9 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                           userId: Number(this.userCrtBy),
                           siteId: 4,
                         })
-                        .subscribe({
-                          next: (data) => {
-                            console.log("data", data);
-                          },
-                        });
+                        .subscribe();
                     }
                   };
-
-                  // this.submitted.emit();
                 }),
                 catchError((error) => {
                   this.logger?.error(

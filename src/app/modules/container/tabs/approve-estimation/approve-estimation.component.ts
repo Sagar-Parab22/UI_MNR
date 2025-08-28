@@ -110,6 +110,14 @@ export class ApproveEstimationComponent
     this.activatedRoute.queryParams.subscribe((params: any) => {
       const containerId = params["id"];
       this.EstimationID = containerId;
+
+      // === Restore approved state so buttons stay hidden after refresh ===
+      const storeKey = `est-approved-${this.EstimationID}`;
+      const stored = localStorage.getItem(storeKey);
+      if (stored === "true") {
+        this.containerService.approveStatus = true;
+      }
+      // ===================================================================
     });
 
     const userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
@@ -167,6 +175,11 @@ export class ApproveEstimationComponent
         const message = response.description || "Deleted Successfully.";
         const type = response.type === "ERROR" ? "error" : "error";
         this.sharedService2.setStatusMessage(message, type);
+
+        // Clear persisted approved state (so buttons can reappear for new/other estimates)
+        localStorage.removeItem(`est-approved-${this.EstimationID}`);
+        this.containerService.approveStatus = false;
+
         this.route.navigate(["/container"]);
       },
       error: (error) => {
@@ -193,6 +206,11 @@ export class ApproveEstimationComponent
         const message = "Marked as Not Repair.";
         this.sharedService2.setStatusMessage(message, "success");
         this.pendingDoNotRepair = false;
+
+        // Clear persisted approved state
+        localStorage.removeItem(`est-approved-${this.EstimationID}`);
+        this.containerService.approveStatus = false;
+
         this.route.navigate(["/container"]);
       },
       error: (error) => {
@@ -237,29 +255,6 @@ export class ApproveEstimationComponent
     this.confirmationAction = null;
   }
 
-  // doNotRepair() {
-  //   const estiamteDto: EstimateHeaderDto = {
-  //     estimateId: this.EstimationID,
-  //     containerNo: this.estimationData?.ContainerNo || "",
-  //     estimateStatus: "N",
-  //     flag: "N",
-  //     siteID: 5,
-  //     isActive: true,
-  //   };
-
-  //   this.approvalService.updateStatus(estiamteDto).subscribe({
-  //     next: (data) => {},
-  //     error: (error) => {
-  //       this.logger?.error(
-  //         "error",
-  //         error,
-  //         this.constructor.name,
-  //         "doNotRepair"
-  //       );
-  //     },
-  //   });
-  // }
-
   emailApprove() {
     this.route.navigate(["/container/email-approve"], {
       queryParams: { estimateId: this.EstimationID },
@@ -284,6 +279,11 @@ export class ApproveEstimationComponent
         const type = response.type === "ERROR" ? "error" : "success";
         this.sharedService2.setStatusMessage(message, type);
         this.goBack.emit();
+
+        // Clear persisted approved state on re-estimate
+        localStorage.removeItem(`est-approved-${this.EstimationID}`);
+        this.containerService.approveStatus = false;
+
         this.containerService
           .addScreenEstimateStatus({
             estimateId: this.EstimationID,
@@ -300,9 +300,6 @@ export class ApproveEstimationComponent
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";
         this.sharedService2.setStatusMessage(message, "error");
-        // this.route.navigate(["/container/view"], {
-        //   queryParams: { id: this.EstimationID },
-        // });
       },
     });
   }
@@ -342,6 +339,12 @@ export class ApproveEstimationComponent
 
         this.statusType = "success";
         this.statusMessages = msg || "Estimation is Approved.";
+
+        // === Hide buttons now and keep them hidden across refresh ===
+        this.containerService.approveStatus = true;
+        localStorage.setItem(`est-approved-${this.EstimationID}`, "true");
+        // ============================================================
+
         this.submitted.emit();
 
         this.containerService

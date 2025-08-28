@@ -160,7 +160,8 @@
       </button>
       <button
         class="btn-add"
-        *ngIf="!this.containerService.approveStatus"
+        *ngIf="!containerService.approveStatus"
+        [disabled]="isApproving"
         (click)="approve()"
       >
         Approve
