@@ -36,7 +36,7 @@ export interface EstimateJob {
   AssignedTo: string | null; // e.g., null
   CurrencyName: string; // e.g., "EURO"
   Description: string; // e.g., "Periodic Preventative Maintenance Service"
-  EstimateDetailId: number; 
+  EstimateDetailId: number;
   JobOrder: string; // e.g., "ESXXROM250512361X.01-JO001"
   LabourHours: number; // e.g., 1.5
   LabourValue: number; // e.g., 45
@@ -102,6 +102,8 @@ export interface Estimate {
   OperatorId: number;
   ISOSizeTypeId: number;
   ModeCodeDescription: string;
+  ApprovedByName: string | null;
+  EstimationSentByName: string | null;
 }
 
 export interface RepairItem {
@@ -175,7 +177,7 @@ export interface JobOrderDetail {
   RIDCode: string;
   RecycledFluid: number;
   RegeneratedFluid: number;
-  Remark: any ;
+  Remark: any;
   RepairOfLeak: string;
   SMQuantitySlipNo: string;
   SellingPrice: number;
@@ -187,4 +189,6 @@ export interface JobOrderDetail {
   UnblockQuantity: number;
   Wastedestinationfacility: string;
   IsEditable: boolean;
+  ApprovedByName: string;
+  EstimationSentByName: string;
 }

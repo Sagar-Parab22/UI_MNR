@@ -1,55 +1,80 @@
 <form [formGroup]="WorkOrderForm">
-  <app-status-message [message]="statusMessage" [type]="statusType"></app-status-message>
+  <app-status-message
+    [message]="statusMessage"
+    [type]="statusType"
+  ></app-status-message>
 
-<!-- Work Order Header -->
-<div class="border-b border-border-grey pb-2 mb-4">
-  <h2 class="text-700-title">
-    Work Order ID - <span>{{workJobOrderService.workOrder?.Number || ''}}</span>
-  </h2>
-  <p class="text-400">Updated on - {{workJobOrderService.workOrder?.ApprovedTime || ''}}</p>
-</div>
+  <!-- Work Order Header -->
+  <div class="border-b border-border-grey pb-2 mb-4">
+    <h2 class="text-700-title">
+      Work Order ID -
+      <span>{{ workJobOrderService.workOrder?.Number || "" }}</span>
+    </h2>
+    <p class="text-400">
+      Updated on - {{ workJobOrderService.workOrder?.ApprovedTime || "" }}
+    </p>
+  </div>
 
-<!-- Work Order Info Grid -->
-<div
-  class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-4 gap-x-8 text-sm"
->
-  <div>
-    <p class="text-400">Estimation ID</p>
-    <p class="text-700">{{ workJobOrderService.workOrder?.EstimateID || ''}}</p>
-  </div>
-  <div>
-    <p class="text-400">Estimate Created Date</p>
-    <p class="text-700">{{workJobOrderService.workOrder?.EstimateCreatedDate || ''}}</p>
-  </div>
-  <div>
-    <p class="text-400">Estimation Completed On</p>
-    <p class="text-700">{{ workJobOrderService.workOrder?.EstimateCompletedOn || ''}}</p>
-  </div>
-  <div>
-    <p class="text-400">Estimation Status</p>
-    <p class="text-700">{{ workJobOrderService.workOrder?.EstimateStatus || ''}}</p>
-  </div>
-  <div>
-    <p class="text-400">Estimation Sent On</p>
-    <p class="text-700">{{ workJobOrderService.workOrder?.ApprovedTime || ''}}</p>
-  </div>
-  <div>
-    <p class="text-400">Estimation Sent By</p>
-    <p class="text-700">{{ workJobOrderService.workOrder?.EstimateSendBy || ''}}</p>
-  </div>
-  <div>
-    <p class="text-400">Approval Updated On</p>
-    <p class="text-700">{{ workJobOrderService.workOrder?.ApprovedTime || ''}}</p>
-  </div>
-  <div>
-    <p class="text-400">Approval Updated By</p>
-    <p class="text-700">{{ workJobOrderService.workOrder?.ApprovedBy || '' }}</p>
+  <!-- Work Order Info Grid -->
+  <div
+    class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-4 gap-x-8 text-sm"
+  >
+    <div>
+      <p class="text-400">Estimation ID</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.EstimateID || "" }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Estimate Created Date</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.EstimateCreatedDate || "" }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Estimation Completed On</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.EstimateCompletedOn || "" }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Estimation Status</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.EstimateStatus || "" }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Estimation Sent On</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.ApprovedTime || "" }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Estimation Sent By</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.EstimationSentByName || "" }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Approval Updated On</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.ApprovedTime || "" }}
+      </p>
+    </div>
+    <div>
+      <p class="text-400">Approval Updated By</p>
+      <p class="text-700">
+        {{ workJobOrderService.workOrder?.ApprovedByName || "" }}
+      </p>
       <!-- Assuming there's an "ApprovedBy" field -->
+    </div>
   </div>
-</div>
 
-<div class="py-2"></div>
-<div class="border border-border-grey overflow-x-auto" *ngIf="(repairItem ?? []).length > 0">
+  <div class="py-2"></div>
+  <div
+    class="border border-border-grey overflow-x-auto"
+    *ngIf="(repairItem ?? []).length > 0"
+  >
     <h3 class="bg-bg-gray px-4 py-2 text-700-title">Repair Materials</h3>
 
     <!-- Materials Table -->
@@ -69,75 +94,132 @@
         </tr>
       </thead>
       <tbody formArrayName="repairItems">
-        <tr *ngFor="let item of repairItem; let i = index; trackBy: trackByIndex" class="border-b border-border-grey text-400" [formGroupName]="i">
-          <td class="px-3 py-2 whitespace-nowrap">{{ item.Mode }} - {{ item.Code }}</td>
+        <tr
+          *ngFor="let item of repairItem; let i = index; trackBy: trackByIndex"
+          class="border-b border-border-grey text-400"
+          [formGroupName]="i"
+        >
+          <td class="px-3 py-2 whitespace-nowrap">
+            {{ item.Mode }} - {{ item.Code }}
+          </td>
           <td class="px-3 py-2">{{ item.Description }}</td>
           <td class="px-3 py-2">{{ item.PartCode }}</td>
           <td class="px-3 py-2">{{ item.PartDescription }}</td>
           <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
           <td class="px-3 py-2">{{ item.MaxQty }}</td>
           <td class="px-3 py-2">
-              <input type="number"
+            <input
+              type="number"
               formControlName="IssuanceQuantity"
               [disabled]="!item.IsEditable"
               (input)="validateValue(item, i)"
-             class="w-16 border rounded px-1 py-0.5" />
-              <div *ngIf="getRepairItemControl(i, 'IssuanceQuantity')?.touched && getRepairItemControl(i, 'IssuanceQuantity')?.invalid" class="text-red-500 text-xs mt-1">
-                <span *ngIf="getRepairItemControl(i, 'IssuanceQuantity')?.errors?.['min']">Quantity must be 0 or greater</span>
-              </div>
-          </td> 
+              class="w-16 border rounded px-1 py-0.5"
+            />
+            <div
+              *ngIf="
+                getRepairItemControl(i, 'IssuanceQuantity')?.touched &&
+                getRepairItemControl(i, 'IssuanceQuantity')?.invalid
+              "
+              class="text-red-500 text-xs mt-1"
+            >
+              <span
+                *ngIf="getRepairItemControl(i, 'IssuanceQuantity')?.errors?.['min']"
+                >Quantity must be 0 or greater</span
+              >
+            </div>
+          </td>
           <td class="px-3 py-2">{{ item.ConsumedQuantity }}</td>
           <td class="px-3 py-2 whitespace-nowrap">
-            <textarea class="w-full border rounded px-2 py-1 text-sm"
-                rows="1"
-                formControlName="IssuanceRemark"
-                [disabled]="!item.IsEditable">
+            <textarea
+              class="w-full border rounded px-2 py-1 text-sm"
+              rows="1"
+              formControlName="IssuanceRemark"
+              [disabled]="!item.IsEditable"
+            >
             </textarea>
           </td>
           <td class="px-3 py-2 text-center" *ngIf="item.ID != null">
-            <button type="button" (click)="toggleEdit(item, i)"class="p-1 bg-transparent border-none cursor-pointer">
-            <nz-icon [nzType]="item.IsEditable ? 'check' : 'edit'"nzTheme="outline" class="text-text-blue"></nz-icon>
+            <button
+              type="button"
+              (click)="toggleEdit(item, i)"
+              class="p-1 bg-transparent border-none cursor-pointer"
+            >
+              <nz-icon
+                [nzType]="item.IsEditable ? 'check' : 'edit'"
+                nzTheme="outline"
+                class="text-text-blue"
+              ></nz-icon>
             </button>
           </td>
         </tr>
       </tbody>
-      </table>
-</div>
-<div class="p-4 grid md:grid-cols-4 gap-2">
-  <div>
-    <p class="text-400">Assign the Work Order to Foreman <span class="text-red-500">*</span></p>
-    <select
-      formControlName="selectedForemanId"
-      class="textbox-250 text-400"
-      (change)="onForemanChange($event)"
-    >
-      <option value="">Select</option>
-      <option *ngFor="let foreman of workJobOrderService.foremanData" [value]="foreman.Id">
-        {{ foreman.FullName }}
-      </option>
-    </select>
-    <div
-    *ngIf="
-      WorkOrderForm.get('selectedForemanId')?.errors &&
-      WorkOrderForm.get('selectedForemanId')?.touched
-    "
-    class="text-red-500 text-sm mt-1"
-  >
-    <span *ngIf="WorkOrderForm.get('selectedForemanId')?.errors?.['required']"
-      >Assign the Work Order to Foreman is required</span
-    >
-    </div>
+    </table>
   </div>
+  <div class="p-4 grid md:grid-cols-4 gap-2">
+    <div>
+      <p class="text-400">
+        Assign the Work Order to Foreman <span class="text-red-500">*</span>
+      </p>
+      <select
+        formControlName="selectedForemanId"
+        class="textbox-250 text-400"
+        (change)="onForemanChange($event)"
+      >
+        <option value="">Select</option>
+        <option
+          *ngFor="let foreman of workJobOrderService.foremanData"
+          [value]="foreman.Id"
+        >
+          {{ foreman.FullName }}
+        </option>
+      </select>
+      <div
+        *ngIf="
+          WorkOrderForm.get('selectedForemanId')?.errors &&
+          WorkOrderForm.get('selectedForemanId')?.touched
+        "
+        class="text-red-500 text-sm mt-1"
+      >
+        <span
+          *ngIf="WorkOrderForm.get('selectedForemanId')?.errors?.['required']"
+          >Assign the Work Order to Foreman is required</span
+        >
+      </div>
+    </div>
   </div>
   <div *ngIf="pendingConfirmation" class="delete">
     <span>{{ confirmationMessage }}</span>
     <div class="flex gap-2">
-      <button class="ml-4 bg-bg-grey px-3 py-1 rounded" (click)="confirmAction()">Yes</button>
-      <button class="ml-4 bg-text-blue text-white px-3 py-1 rounded" (click)="cancelAction()">No</button>
+      <button
+        class="ml-4 bg-bg-grey px-3 py-1 rounded"
+        (click)="confirmAction()"
+      >
+        Yes
+      </button>
+      <button
+        class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
+        (click)="cancelAction()"
+      >
+        No
+      </button>
     </div>
   </div>
-<div class="flex justify-end gap-2">
-  <button type="button" class="btn-warning" *ngIf="!containerService.WoJobStatus" (click)="showDeleteConfirmation()">Delete Work Order</button>
-  <button type="button" class="btn-add text-white" *ngIf="!containerService.WoJobStatus" (click)="updateWorkOrderData()">Update Work Order</button>
-</div>
+  <div class="flex justify-end gap-2">
+    <button
+      type="button"
+      class="btn-warning"
+      *ngIf="!containerService.WoJobStatus"
+      (click)="showDeleteConfirmation()"
+    >
+      Delete Work Order
+    </button>
+    <button
+      type="button"
+      class="btn-add text-white"
+      *ngIf="!containerService.WoJobStatus"
+      (click)="updateWorkOrderData()"
+    >
+      Update Work Order
+    </button>
+  </div>
 </form>
