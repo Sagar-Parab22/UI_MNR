@@ -21,6 +21,7 @@ import { getAuditFields } from "../../../../shared/utils/form.utils";
 import { VendorFormItem } from "../../models/vendor/vendor.interface";
 import { UppercaseDirective } from "../../../../shared/directives/uppercase.directive";
 import { VendorDataService } from "../../services/vendor-data.service";
+import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
 
 // Update CombinedData interface to match API
 interface ApiCombinedData {
@@ -63,7 +64,7 @@ export class AddInventoryComponent implements OnInit {
   inventoryForm!: FormGroup;
   vendorForms: VendorFormItem[] = [];
   vendorData: VendorData[] = [];
- // vendorStockData: VendorFormItem[] = [];
+  // vendorStockData: VendorFormItem[] = [];
   isEditMode = false;
   inventoryId: string | null = null;
   operationType: string;
@@ -73,6 +74,7 @@ export class AddInventoryComponent implements OnInit {
   isSubmitting = false;
 
   SparesService = inject(SparesService);
+  sharedService2 = inject(SharedDataService2);
   InventoryService = inject(InventoryService);
   vendorDataService = inject(VendorDataService);
   router = inject(Router);
@@ -81,40 +83,46 @@ export class AddInventoryComponent implements OnInit {
   partVendorData: any;
   userID: number = 4;
   stockInventoryID: number = 0;
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     // localStorage.clear();
-    this.vendorDataService.vendorStock$.subscribe(vendorStockData => {
-
+    this.vendorDataService.vendorStock$.subscribe((vendorStockData) => {
       this.partVendorData = {
         ID: 0,
-        mnrtSparePartStockInventories: vendorStockData
-      }
-      console.log('Save Object', this.partVendorData);
+        mnrtSparePartStockInventories: vendorStockData,
+      };
+      console.log("Save Object", this.partVendorData);
     });
 
-    this.route.queryParamMap.subscribe(params => {
-      const idParam = params.get('id');
+    this.route.queryParamMap.subscribe((params) => {
+      const idParam = params.get("id");
       this.stockInventoryID = idParam ? +idParam : 0; // convert to number safely
-      console.log('ID from query param:', this.stockInventoryID);
+      console.log("ID from query param:", this.stockInventoryID);
       this.isEditMode = this.stockInventoryID > 0;
-
     });
 
-   // const isEditMode = this.route.snapshot.params["id"] ? false : true;
+    // const isEditMode = this.route.snapshot.params["id"] ? false : true;
     this.initializeForm(this.isEditMode);
-    this.disableGasType()
+    this.disableGasType();
     // Load existing value
-    this.getSparePartsData()
+    this.getSparePartsData();
     // Load existing value
     this.loadVendorData();
     this.getGasTypeList();
-    this.getVendorsData()
+    this.getVendorsData();
 
-    console.log('isEditMode', this.isEditMode);
+    this.sharedService2.statusMessage$.subscribe(
+      (msg) => (this.statusMessage = msg)
+    );
+    this.sharedService2.statusType$.subscribe(
+      (type) => (this.statusType = type)
+    );
 
+    console.log("isEditMode", this.isEditMode);
   }
 
   getVendorsData() {
@@ -143,7 +151,7 @@ export class AddInventoryComponent implements OnInit {
   loadVendorData() {
     // Load vendor data
     this.InventoryService.currentVendorsData.subscribe((vendors) => {
-     // console.log("Received vendor data:", vendors);
+      // console.log("Received vendor data:", vendors);
       this.vendorData = vendors;
     });
   }
@@ -226,15 +234,24 @@ export class AddInventoryComponent implements OnInit {
     }
     //console.log('inventory form', this.stockInventoryID);
     if (this.inventoryForm.valid) {
-      console.log('inventory form', this.inventoryForm.value);
+      console.log("inventory form", this.inventoryForm.value);
 
-      this.SparesService.addParts(this.inventoryForm.value, this.userID).subscribe({
-        next: (response) => {
+      this.SparesService.addParts(
+        this.inventoryForm.value,
+        this.userID
+      ).subscribe({
+        next: (response: any) => {
           if (response?.ID) {
             this.saveVendors(Number(response.ID));
+            const message =
+              response.description || "Inventory added successfully.";
+            const type = response.type === "ERROR" ? "error" : "success";
+            this.sharedService2.setStatusMessage(message, type);
           }
         },
         error: (error) => {
+          const message = error?.error?.description || "Something went wrong.";
+          this.sharedService2.setStatusMessage(message, "error");
         },
       });
     }
@@ -265,7 +282,6 @@ export class AddInventoryComponent implements OnInit {
 
     console.log("vendor data in save vendors", this.partVendorData);
     this.SparesService.addVendor(this.partVendorData).subscribe({
-
       next: (response) => {
         this.isSubmitting = false;
         this.router.navigate(["/spares/inventory"]);
@@ -334,8 +350,6 @@ export class AddInventoryComponent implements OnInit {
   //   this.message;
   //   this.router.navigate(["/spares/inventory"]);
   // }
-
-
 
   // markFormGroupTouched(formGroup: FormGroup | FormArray) {
   //   Object.keys(formGroup.controls).forEach((key) => {
