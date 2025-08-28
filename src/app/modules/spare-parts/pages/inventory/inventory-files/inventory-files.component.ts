@@ -118,9 +118,7 @@ export class InventoryFilesComponent {
     const fd = new FormData();
     // MUST be 'files' to bind to IFormFile files
     fd.append("files", this.fileUploaded);
-
-    // All non-files must be strings
-    fd.append("IsMasterUpload", String(false)); // or true if this is a master upload
+    fd.append("IsMasterUpload", String(false));
     fd.append("SiteID", String(siteId));
     fd.append("CreatedBy", String(createdBy));
     fd.append("Remark", String(remark));

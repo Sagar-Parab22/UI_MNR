@@ -1,5 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, Input, Output, SimpleChanges } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  SimpleChanges,
+} from "@angular/core";
 
 @Component({
   selector: "app-status-message",
@@ -27,7 +33,7 @@ export class StatusMessageComponent {
   }
 
   clearMessage() {
-   // this.message = null;
-   this.messageCleared.emit(); 
+    this.message = null;
+    this.messageCleared.emit();
   }
 }

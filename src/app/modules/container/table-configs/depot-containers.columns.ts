@@ -13,5 +13,5 @@ export const LIST_DEPOT_CONTAINERS_COLUMNS: TableColumnSort[] = [
   { field: "EstimateStatus", label: "Estimation Status", isSortable: true },
   { field: "ConditionCode", label: "Condition ", isSortable: true },
   { field: "QualityCode", label: "Quality ", isSortable: true },
-  { field: "wojoStatus", label: "WOJO Status", isSortable: true },
+  { field: "AssignedTo", label: "WOJO Status", isSortable: true },
 ];

@@ -450,11 +450,11 @@ export class MastersService {
     const formData = new FormData();
 
     Object.keys(contractBody).forEach((key) => {
-      formData.append(`model.${key}`, contractBody[key]);
+      formData.append(`model.model.${key}`, contractBody[key]);
     });
 
     if (file) {
-      formData.append("file", file, file.name);
+      formData.append("model.file", file, file.name);
     }
 
     return this.baseApiService.postFile(
@@ -500,11 +500,11 @@ export class MastersService {
     const formData = new FormData();
 
     Object.keys(contractBody).forEach((key) => {
-      formData.append(`model.${key}`, contractBody[key]);
+      formData.append(`model.model.${key}`, contractBody[key]);
     });
 
     if (file) {
-      formData.append("file", file, file.name);
+      formData.append("model.file", file, file.name);
     }
 
     return this.baseApiService.postFile(
@@ -520,11 +520,11 @@ export class MastersService {
     const formData = new FormData();
 
     Object.keys(contractBody).forEach((key) => {
-      formData.append(`model.${key}`, contractBody[key]);
+      formData.append(`model.model.${key}`, contractBody[key]);
     });
 
     if (file) {
-      formData.append("file", file, file.name);
+      formData.append("model.file", file, file.name);
     }
 
     return this.baseApiService.postFile(
