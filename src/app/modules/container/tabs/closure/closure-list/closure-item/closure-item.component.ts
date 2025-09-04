@@ -32,29 +32,49 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 import { formatToDateTimeLocal } from "../../../../../../shared/utils/convertToDate";
 import { ContainerService } from "../../../../services/container.service";
+import { RepairItemsTableComponent } from "../../../wojo-orders/job-order/repair-items-table/repair-items-table.component";
+import { JobOrderDetail } from "../../../wojo-orders/models/model.interface";
+import { WorkJobOrderService } from "../../../../services/wojo.service";
 
 @Component({
   selector: "app-closure-item",
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, FormsModule],
+  imports: [ReactiveFormsModule, CommonModule, FormsModule, RepairItemsTableComponent],
   templateUrl: "./closure-item.component.html",
   styleUrl: "./closure-item.component.css",
 })
 export class ClosureItemComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) {}
+      constructor(public injector: Injector) { }
     }
   )
-  implements OnDestroy, OnInit
-{
+  implements OnDestroy, OnInit {
+  repairItemList: JobOrderDetail[] = [];
+
   @Input() index!: number;
-  @Input() pendingJobOrder:any
+  @Input() pendingJobOrder: any
   private destroy$ = new Subject<void>();
   private activatedRoute = inject(ActivatedRoute);
   private route = inject(Router);
   jobOrderData: EstimateDetails;
-  pendingJobOrderCompletionList: JobOrder;
+  pendingJobOrderCompletionList: JobOrder = {
+    AssignedOn: '',
+    AssignedTo: '',
+    Code: '',
+    ID: 0,
+    JONumber: '',
+    JOStatus: '',
+    LabourCharges: 0,
+    LabourHours: 0,
+    MaterialCharges: 0,
+    ModeCode: '',
+    Qty: 0,
+    Responsible: '',
+    StaffId: 0,
+    TotalCharges: 0
+
+  };
   reassignJobOrderList: any;
   timeSheet: JobOrderTimeEntry[] = [];
   ClosureForm!: FormGroup;
@@ -85,6 +105,7 @@ export class ClosureItemComponent
     private closureSharedService: ClosureSharedService,
     public sharedService2: SharedDataService2,
     public containerService: ContainerService,
+    private orderService: WorkJobOrderService,
     private router: Router
   ) {
     super(inject);
@@ -119,10 +140,12 @@ export class ClosureItemComponent
     );
     this.fillAllJobOrders();
     const user = localStorage.getItem("UserDetails");
-    if(user){
+    if (user) {
       const userData = JSON.parse(user);
       this.userName = userData.DisplayName;
     }
+
+    this.getSpDetails()
   }
 
   fillAllJobOrders(): void {
@@ -135,8 +158,8 @@ export class ClosureItemComponent
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.jobOrderData = data[this.index];
-           // this.getPendingJobOrderCompletionList(this.EstimateID, 4);
-           // this.EstimateID = this.EstimateID;
+            // this.getPendingJobOrderCompletionList(this.EstimateID, 4);
+            // this.EstimateID = this.EstimateID;
             this.EstimateDetailID = this.jobOrderData.ID;
             this.ClosureForm.patchValue({
               // startTime: this.convertToDateTimeLocal(
@@ -149,7 +172,7 @@ export class ClosureItemComponent
             //   this.jobOrderData.CrtDate || ""
             // ));
             // console.log("endTime",this.getCurrentDateTimeLocal());
-            
+
 
             this.minDateTime = this.convertToDateTimeLocal(
               this.jobOrderData.CrtDate || ""
@@ -222,7 +245,7 @@ export class ClosureItemComponent
             //   formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn)
             // );
 
-         //   console.log("closure form",this.ClosureForm.value)
+            //   console.log("closure form",this.ClosureForm.value)
 
             // this.ClosureForm.patchValue({
             //   startTime:
@@ -289,20 +312,20 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          if ( data.length > 0) {
+          if (data.length > 0) {
 
-          this.timeSheet = data;
-          const lastItem = this.timeSheet[this.timeSheet.length - 1];
-          this.ClosureForm.patchValue({
-            startTime: this.convertToDateTimeLocal(lastItem?.ToTime),
-          });
-          this.minDateTime = this.convertToDateTimeLocal(lastItem?.ToTime);
-          this.previousStartTime = this.ClosureForm.get("startTime")?.value;
+            this.timeSheet = data;
+            const lastItem = this.timeSheet[this.timeSheet.length - 1];
+            this.ClosureForm.patchValue({
+              startTime: this.convertToDateTimeLocal(lastItem?.ToTime),
+            });
+            this.minDateTime = this.convertToDateTimeLocal(lastItem?.ToTime);
+            this.previousStartTime = this.ClosureForm.get("startTime")?.value;
 
-          this.timesheetCount = this.timeSheet.length;
-          if (this.timesheetCount > 0) this.isCompleting = false;
-          else this.isCompleting = true;
-        }
+            this.timesheetCount = this.timeSheet.length;
+            if (this.timesheetCount > 0) this.isCompleting = false;
+            else this.isCompleting = true;
+          }
         },
         error: (error) => {
           this.logger?.error(
@@ -577,6 +600,25 @@ export class ClosureItemComponent
 
     this.calculateDuration();
   }
+
+  getSpDetails(): void {
+    this.orderService
+      .getSpDetails(this.EstimateID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            this.repairItemList = data   
+              .map((item) => ({
+                ...item,
+                IsEditable: false,
+              }));
+          }
+        },
+        error: (error) => { },
+      });
+  }
+
 
   showDeletePrompt(): void {
     this.pendingDeleteRow = true;
