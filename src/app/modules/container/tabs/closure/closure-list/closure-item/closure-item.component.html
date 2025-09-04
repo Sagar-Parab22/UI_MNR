@@ -112,19 +112,16 @@
           />
         </div>
         <div
-          *ngIf="
-            ClosureForm.get('endTime')?.invalid &&
-            ClosureForm.get('endTime')?.touched
-          "
-          class="text-sm text-red-600 mt-1"
-        >
-          Valid end date and time are required
-        </div>
-        <div
           *ngIf="ClosureForm.get('endTime')?.errors?.['maxTime']"
           class="text-red-500 text-sm mt-1"
         >
           End Time cannot be in the future.
+        </div>
+        <div
+          *ngIf="ClosureForm.get('endTime')?.errors?.['beforeStart']"
+          class="text-red-500 text-sm mt-1"
+        >
+          End Time cannot be before Start Time.
         </div>
       </div>
 

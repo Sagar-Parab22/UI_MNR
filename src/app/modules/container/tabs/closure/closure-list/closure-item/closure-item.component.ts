@@ -49,7 +49,7 @@ export class ClosureItemComponent
   implements OnDestroy, OnInit
 {
   @Input() index!: number;
-  @Input() pendingJobOrder:any
+  @Input() pendingJobOrder: any;
   private destroy$ = new Subject<void>();
   private activatedRoute = inject(ActivatedRoute);
   private route = inject(Router);
@@ -91,7 +91,7 @@ export class ClosureItemComponent
   }
 
   ngOnInit(): void {
-    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    const userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.userCrtBy = userDetails.ID;
     this.activatedRoute.queryParams.subscribe((params: any) => {
       const containerId = params["id"];
@@ -111,6 +111,9 @@ export class ClosureItemComponent
       }
     );
 
+    this.minDateTime = this.getCurrentDateTimeLocal();
+    this.maxDateTime = this.getCurrentDateTimeLocal();
+
     this.ClosureForm.get("startTime")?.valueChanges.subscribe(() =>
       this.calculateDuration()
     );
@@ -119,7 +122,7 @@ export class ClosureItemComponent
     );
     this.fillAllJobOrders();
     const user = localStorage.getItem("UserDetails");
-    if(user){
+    if (user) {
       const userData = JSON.parse(user);
       this.userName = userData.DisplayName;
     }
@@ -135,21 +138,15 @@ export class ClosureItemComponent
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.jobOrderData = data[this.index];
-           // this.getPendingJobOrderCompletionList(this.EstimateID, 4);
-           // this.EstimateID = this.EstimateID;
+            // this.getPendingJobOrderCompletionList(this.EstimateID, 4);
+            // this.EstimateID = this.EstimateID;
             this.EstimateDetailID = this.jobOrderData.ID;
-            this.ClosureForm.patchValue({
-              // startTime: this.convertToDateTimeLocal(
-              //   this.jobOrderData.CrtDate || ""
-              // ),
-              endTime: this.getCurrentDateTimeLocal(),
-            });
+            this.previousEndTime = this.ClosureForm.get("endTime")?.value;
 
             // console.log("this.jobOrderData.CrtDate",this.convertToDateTimeLocal(
             //   this.jobOrderData.CrtDate || ""
             // ));
             // console.log("endTime",this.getCurrentDateTimeLocal());
-            
 
             this.minDateTime = this.convertToDateTimeLocal(
               this.jobOrderData.CrtDate || ""
@@ -170,7 +167,9 @@ export class ClosureItemComponent
             );
 
             this.ClosureForm.get("startTime")?.setValue(
-              formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn)
+              formatToDateTimeLocal(
+                this.pendingJobOrderCompletionList?.AssignedOn
+              )
             );
 
             // console.log("closure form",formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn))
@@ -187,6 +186,7 @@ export class ClosureItemComponent
               this.EstimateDetailID
             );
           }
+          this.computeMinStartDateTime();
         },
         error: (error) => {
           this.logger?.error(
@@ -199,13 +199,46 @@ export class ClosureItemComponent
       });
   }
 
+  private computeMinStartDateTime(): void {
+    const anchors: (string | undefined)[] = [
+      this.pendingJobOrderCompletionList?.AssignedOn, // "Updated on"
+      this.timeSheet?.length
+        ? this.timeSheet[this.timeSheet.length - 1]?.ToTime
+        : undefined, // last timesheet end
+      this.jobOrderData?.CrtDate, // created on
+    ];
+
+    const validDates = anchors
+      .filter(Boolean)
+      .map((v) => new Date(v as string))
+      .filter((d) => !isNaN(d.getTime()));
+
+    // If none, fall back to created date or leave as-is
+    if (!validDates.length) return;
+
+    const latestMs = Math.max(...validDates.map((d) => d.getTime()));
+    const latest = new Date(latestMs);
+
+    // This becomes your [min] for start/end inputs
+    this.minDateTime = this.convertToDateTimeLocal(latest.toISOString());
+
+    // Ensure startTime is NOT before min; do NOT push it to "now"
+    const startControl = this.ClosureForm.get("startTime");
+    const current = startControl?.value ? new Date(startControl.value) : null;
+    if (!current || current.getTime() < latestMs) {
+      startControl?.setValue(this.minDateTime, { emitEvent: false });
+    }
+
+    this.previousStartTime =
+      this.ClosureForm.get("startTime")?.value || this.minDateTime;
+  }
+
   getPendingJobOrderCompletionList(estimateID: number, siteID: number): void {
     this.clouserService
       .getCompleteJobOrderList(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-
           //console.log("getPendingJobOrderCompletionList data",data);
 
           if (Array.isArray(data) && data.length > 0) {
@@ -222,7 +255,7 @@ export class ClosureItemComponent
             //   formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn)
             // );
 
-         //   console.log("closure form",this.ClosureForm.value)
+            //   console.log("closure form",this.ClosureForm.value)
 
             // this.ClosureForm.patchValue({
             //   startTime:
@@ -289,20 +322,21 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          if ( data.length > 0) {
-
-          this.timeSheet = data;
-          const lastItem = this.timeSheet[this.timeSheet.length - 1];
-          this.ClosureForm.patchValue({
-            startTime: this.convertToDateTimeLocal(lastItem?.ToTime),
-          });
-          this.minDateTime = this.convertToDateTimeLocal(lastItem?.ToTime);
-          this.previousStartTime = this.ClosureForm.get("startTime")?.value;
-
-          this.timesheetCount = this.timeSheet.length;
-          if (this.timesheetCount > 0) this.isCompleting = false;
-          else this.isCompleting = true;
-        }
+          if (data.length > 0) {
+            this.timeSheet = data;
+            const lastItem = this.timeSheet[this.timeSheet.length - 1];
+            this.ClosureForm.patchValue({
+              startTime: this.convertToDateTimeLocal(lastItem?.ToTime),
+            });
+            this.minDateTime = this.convertToDateTimeLocal(lastItem?.ToTime);
+            this.maxDateTime = this.getCurrentDateTimeLocal();
+            this.previousStartTime = this.ClosureForm.get("startTime")?.value;
+            this.previousEndTime = this.ClosureForm.get("endTime")?.value;
+            this.timesheetCount = this.timeSheet.length;
+            if (this.timesheetCount > 0) this.isCompleting = false;
+            else this.isCompleting = true;
+          }
+          this.computeMinStartDateTime();
         },
         error: (error) => {
           this.logger?.error(
@@ -313,6 +347,32 @@ export class ClosureItemComponent
           );
         },
       });
+  }
+
+  canInsert(): boolean {
+    if (!this.ClosureForm.valid) return false;
+
+    const start = this.ClosureForm.get("startTime")?.value;
+    const end = this.ClosureForm.get("endTime")?.value;
+    if (!start || !end) return false;
+
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+    const min = new Date(this.minDateTime);
+    const max = new Date(this.maxDateTime);
+
+    if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) return false;
+
+    // start before min → invalid
+    if (startDate < min) return false;
+
+    // end before start → invalid
+    if (endDate < startDate) return false;
+
+    // end after now → invalid
+    if (endDate > max) return false;
+
+    return true;
   }
 
   setData() {
@@ -477,16 +537,18 @@ export class ClosureItemComponent
           const type = response.type === "ERROR" ? "error" : "success";
           this.sharedService2.setStatusMessage(message, type);
           this.route.navigate(["/container"]);
-          this.containerService.addScreenEstimateStatus({
-            estimateId: this.EstimateID,
-            screenName: 'Closure',
-            userId: Number(this.userCrtBy),
-            siteId: 4,
-          }).subscribe({
-            next: (data) => {
-              console.log('data', data);
-            },
-          });
+          this.containerService
+            .addScreenEstimateStatus({
+              estimateId: this.EstimateID,
+              screenName: "Closure",
+              userId: Number(this.userCrtBy),
+              siteId: 4,
+            })
+            .subscribe({
+              next: (data) => {
+                console.log("data", data);
+              },
+            });
         },
         error: (error) => {
           const message =
@@ -525,37 +587,48 @@ export class ClosureItemComponent
   validateStartTime(): void {
     const startControl = this.ClosureForm.get("startTime");
     const endControl = this.ClosureForm.get("endTime");
-
     if (!startControl?.value) return;
+
+    // Ensure min is defined
+    if (!this.minDateTime) this.minDateTime = this.getCurrentDateTimeLocal();
 
     const start = new Date(startControl.value);
     const min = new Date(this.minDateTime);
 
     startControl.setErrors(null);
 
+    if (isNaN(start.getTime()) || isNaN(min.getTime())) return;
+
     if (start.getTime() < min.getTime()) {
-      startControl.setValue(this.previousStartTime);
+      if (this.previousStartTime) {
+        startControl.setValue(this.previousStartTime, { emitEvent: false });
+      }
       startControl.setErrors({ minTime: true });
       return;
     }
 
     if (endControl?.value) {
       const end = new Date(endControl.value);
-      if (start.getTime() > end.getTime()) {
-        startControl.setValue(this.previousStartTime);
+      if (!isNaN(end.getTime()) && start.getTime() > end.getTime()) {
+        if (this.previousStartTime) {
+          startControl.setValue(this.previousStartTime, { emitEvent: false });
+        }
         startControl.setErrors({ afterEnd: true });
         return;
       }
     }
 
+    // Valid → remember as previous
+    this.previousStartTime = startControl.value;
     this.calculateDuration();
   }
 
   validateEndTime(): void {
     const endControl = this.ClosureForm.get("endTime");
     const startControl = this.ClosureForm.get("startTime");
-
     if (!endControl?.value || !startControl?.value) return;
+
+    this.maxDateTime = this.getCurrentDateTimeLocal();
 
     const end = new Date(endControl.value);
     const start = new Date(startControl.value);
@@ -564,17 +637,18 @@ export class ClosureItemComponent
     endControl.setErrors(null);
 
     if (end.getTime() > max.getTime()) {
-      endControl.setValue(this.previousEndTime);
       endControl.setErrors({ maxTime: true });
+      endControl.markAsTouched();
       return;
     }
 
     if (end.getTime() < start.getTime()) {
-      endControl.setValue(this.previousEndTime);
       endControl.setErrors({ beforeStart: true });
+      endControl.markAsTouched();
       return;
     }
 
+    this.previousEndTime = endControl.value;
     this.calculateDuration();
   }
 

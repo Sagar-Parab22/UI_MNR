@@ -343,7 +343,7 @@ export class EditContainerComponent implements OnInit {
         DriverLSCNo: formValue.DriverLSCNo,
         MFgCode: String(this.manufacturerCode),
         GeoId: 4,
-        CrtBy: this.userCrtBy,
+        CrtBy: this.userCrtBy.toString(),
         IsStandAlone: "false",
         // Add any other required fields from form
       };
