@@ -192,3 +192,18 @@ export interface JobOrderDetail {
   ApprovedByName: string;
   EstimationSentByName: string;
 }
+
+export interface JobRepairItem {
+  ID?: number | null;
+  Mode: string;
+  Code: string;
+  Description: string;
+  PartCode: string;
+  PartDescription: string;
+  IsRefrigerant: boolean | string;
+  MaxQty: number;
+  IssuanceQuantity: number;
+  ConsumedQuantity: number;
+  IssuanceRemark: string;
+  IsEditable: boolean;
+}
