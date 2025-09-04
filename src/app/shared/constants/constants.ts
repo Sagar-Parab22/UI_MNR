@@ -173,7 +173,7 @@ export const API_URLS = {
     PART_CONTRACT_LIST: "part-code/part-list",
     PART_CONTRACT: "part-code/part-contract",
     PARTCONTRACT_CODE_LIST: "part-code/contract-code",
-    PARTCONTRACT_CODE: "part-code/contract-by-id",
+    PARTCONTRACT_CODE: "hour-code/contract-by-id",
 
     HOUR_CONTRACT_LIST: "hour-code/hr-list",
     HOUR_CONTRACT: "hour-code/hour-contract",

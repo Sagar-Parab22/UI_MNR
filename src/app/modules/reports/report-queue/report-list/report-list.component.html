@@ -1,9 +1,14 @@
 <!-- Title and Actions -->
 <form [formGroup]="filterForm">
   <div class="w-full border border-border-grey p-4 bg-white">
-    <div class="flex items-center justify-between border-b border-border-grey mb-4">
+    <div
+      class="flex items-center justify-between border-b border-border-grey mb-4"
+    >
       <span class="text-700-title py-2">Report List</span>
-      <button class="ml-auto btn-add whitespace-nowrap" (click)="addNewReport()">
+      <button
+        class="ml-auto btn-add whitespace-nowrap"
+        (click)="addNewReport()"
+      >
         + New Report
       </button>
     </div>
@@ -11,11 +16,20 @@
     <!-- Filters -->
     <div class="flex justify-between flex-wrap items-center gap-4 mb-4">
       <div class="flex flex-wrap items-center gap-4">
-        <input type="search" placeholder="Search" formControlName="searchTerm" class="textbox-150 text-400 mb-0" />
+        <input
+          type="search"
+          placeholder="Search"
+          formControlName="searchTerm"
+          class="textbox-150 text-400 mb-0"
+        />
 
         <div class="flex items-center gap-2">
           <label class="text-400 mb-0">Report Type</label>
-          <select class="textbox-150 text-400 mb-0" formControlName="reportType" (change)="onReportChange($event)">
+          <select
+            class="textbox-150 text-400 mb-0"
+            formControlName="reportType"
+            (change)="onReportChange($event)"
+          >
             <option value="All">All</option>
             <option *ngFor="let type of reportTypes" [value]="type.Name">
               {{ type.Name }}
@@ -27,7 +41,11 @@
       <!-- Right Side: Export Button -->
       <div>
         <button (click)="exportToExcel()" class="flex items-center gap-2">
-          <nz-icon nzType="file-excel" class="text-btn-excel text-text-green" nzTheme="fill"></nz-icon>
+          <nz-icon
+            nzType="file-excel"
+            class="text-btn-excel text-text-green"
+            nzTheme="fill"
+          ></nz-icon>
           <span class="text-400 mb-0 text-text-blue text-center">
             Export List to Excel
           </span>
@@ -37,10 +55,16 @@
 
     <!-- Records per Page -->
     <div class="border-y border-border-grey py-2 mb-2">
-      <app-records-per-page [totalRecords]="rows.length"
-        (pageSizeChange)="onPageSizeChanged($event)"></app-records-per-page>
+      <app-records-per-page
+        [totalRecords]="rows.length"
+        (pageSizeChange)="onPageSizeChanged($event)"
+      ></app-records-per-page>
     </div>
-    <app-status-message [message]="statusMessage" [type]="statusType" [color]="statusType"></app-status-message>
+    <app-status-message
+      [message]="statusMessage"
+      [type]="statusType"
+      [color]="statusType"
+    ></app-status-message>
 
     <!-- Table -->
     <div class="w-full overflow-x-auto">
@@ -59,31 +83,45 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of pagedRows; let i = index" class="border border-border-grey even:bg-table-row">
+          <tr
+            *ngFor="let row of pagedRows; let i = index"
+            class="border border-border-grey even:bg-table-row"
+          >
             <!-- <td class="px-2 py-2">{{ row.ID }}</td> -->
             <td class="px-2 py-2">
-              <a [routerLink]="['/reports/add']" 
-              [queryParams]="{ reportId: row.ID }" class="text-blue-600 hover:underline">
-              {{ row.ReportName }}
-            </a>
+              <a
+                [routerLink]="['/reports/add']"
+                [queryParams]="{ reportId: row.ID }"
+                class="text-blue-600 hover:underline"
+              >
+                {{ row.ReportQueueName }}
+              </a>
               <!-- {{ row.ReportQueueName }} -->
             </td>
             <td class="px-2 py-2">{{ row.ReportName }}</td>
             <td class="px-2 py-2">{{ row.ReportType }}</td>
             <td class="px-2 py-2">{{ row.ReportFiletype }}</td>
             <td class="px-2 py-2">{{ row.NoOfDownload }}</td>
-            <td class="px-2 py-2">{{ '4'}}</td>
+            <td class="px-2 py-2">{{ "4" }}</td>
             <td class="px-2 py-2">
-              {{ row.CrtDate| date : "dd MMM yyyy HH:mm" }}
+              {{ row.CrtDate | date : "dd MMM yyyy HH:mm" }}
             </td>
             <td class="px-2 py-2 text-center">
               <div class="flex justify-center gap-2">
-                <button *ngIf="row.Status == 'Complete'" class="text-text-blue" (click)="downloadReport(row)">
+                <button
+                  *ngIf="row.Status == 'Complete'"
+                  class="text-text-blue"
+                  (click)="downloadReport(row)"
+                >
                   <!-- <nz-icon nzType="download" nzTheme="outline"></nz-icon> -->
-                  <i class="fas fa-download text-text-blue cursor-pointer text-lg hover:text-text-blue-800"></i>
+                  <i
+                    class="fas fa-download text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
+                  ></i>
                 </button>
-                <span *ngIf="row.Status !== 'Complete'"
-                  class="text-xs bg-red-100 text-red-700 px-3 py-0.5 rounded-full font-semibold shadow-sm border border-red-200">
+                <span
+                  *ngIf="row.Status !== 'Complete'"
+                  class="text-xs bg-red-100 text-red-700 px-3 py-0.5 rounded-full font-semibold shadow-sm border border-red-200"
+                >
                   Data not Found
                 </span>
                 <!-- <button class="text-text-red" (click)="deleteReport(row)">
@@ -99,7 +137,11 @@
     </div>
 
     <!-- Pagination -->
-    <app-pagination [total]="rows.length" [pageSize]="pageSize" [currentPage]="currentPage"
-      (pageChange)="onPageChanged($event)"></app-pagination>
+    <app-pagination
+      [total]="rows.length"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChanged($event)"
+    ></app-pagination>
   </div>
 </form>

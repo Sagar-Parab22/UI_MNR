@@ -4,7 +4,7 @@ export const environment = {
 
   //------------------------------------------------------------------------------------------------//
   //apiBaseUrl: "https://localhost:7252/mnr",
-  apiBaseUrl: "http://172.16.23.54:9886/mnr",
+  apiBaseUrl: "http://172.16.23.54:9884/mnr",
 
   DMSUrl: "http://172.16.23.54:8030/DMS/EmptyGateIn/GetContainerListForMNR",
 

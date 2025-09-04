@@ -69,7 +69,7 @@ export class EditContainerComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const userDetails = JSON.parse(localStorage.getItem('UserDetails') || '{}');
+    const userDetails = JSON.parse(localStorage.getItem("UserDetails") || "{}");
     this.userCrtBy = userDetails.ID;
     this.initForm();
     this.getEstimateType();
@@ -174,10 +174,10 @@ export class EditContainerComponent implements OnInit {
       DepotSzTy: [""],
       PhysicalInFlw: [""],
       CSCPlateNo: [""],
-      DamageId: [""],
-      DamageCode: ["", Validators.required],
-      QualityId: [""],
-      QualityCode: ["", Validators.required],
+      DamageId: ["", Validators.required],
+      DamageCode: [""],
+      QualityId: ["", Validators.required],
+      QualityCode: [""],
       ManfMonthYr: [null],
       ContPayLoad: [""],
       ContTareWt: [""],
@@ -297,10 +297,10 @@ export class EditContainerComponent implements OnInit {
               containerData.PhysicalInFlw
             ),
             CSCPlateNo: containerData.CSCPlateNo,
-            QualityId: containerData.QualityId?.toString(),
-            QualityCode: containerData.QualityCode,
-            DamageId: containerData.DamageId?.toString(),
-            DamageCode: containerData.DamageCode,
+            // QualityId: containerData.QualityId?.toString(),
+            // QualityCode: containerData.QualityCode,
+            // DamageId: containerData.DamageId?.toString(),
+            // DamageCode: containerData.DamageCode,
             ManfMonthYr: containerData.ManfMonthYr,
             ContPayLoad: containerData.ContPayLoad,
             ContTareWt: containerData.ContTareWt,

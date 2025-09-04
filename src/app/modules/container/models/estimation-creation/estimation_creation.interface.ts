@@ -9,6 +9,8 @@ export interface EstimateTransactionDto {
   SzTypeId?: string;
   DamageId?: string;
   QualityId?: string;
+  QualityCode?: string;
+  DamageCode?: string;
   EIRNo?: string;
   PhysicalInFlw?: any;
   CSCPlateNo?: string;
