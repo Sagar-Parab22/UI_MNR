@@ -67,6 +67,9 @@ export class RepairItemsTableComponent implements OnInit {
   onQuantityChange(item: JobOrderDetail) {
     this.quantityChange.emit(item);
   }
+  onIssuanceQuantityChange(item: JobOrderDetail) {
+    this.quantityChange.emit(item);
+  }
 
   onRemarkChange(item: JobOrderDetail, value: string) {
     this.remarkChange.emit({ item, value });
@@ -76,7 +79,6 @@ export class RepairItemsTableComponent implements OnInit {
     // this.toggleEditAction.emit(item);
     item.IsEditable = !item.IsEditable;
 
-    ;
     if (!item.IsEditable) {
 
       if (!this.validateValue(item)) {
@@ -133,27 +135,37 @@ export class RepairItemsTableComponent implements OnInit {
           },
         });
     }
-
-
   }
 
   validateValue(item: JobOrderDetail): boolean {
     if (!item) return false;
-
     // Ensure IssuanceQuantity is a number
     const consumedQty = Number(item.ConsumedQuantity) || 0;
 
     const issuanceQty = Number(item.IssuanceQuantity) || 0;
-    // const reservedQty = Number(item.MaxQty) || 0;
+    const reservedQty = Number(item.MaxQty) || 0;
 
     if (issuanceQty >= consumedQty) {
       item.ConsumedQuantity = consumedQty;
     } else {
+      item.IssuanceQuantity = item.MaxQty;
+      item.ConsumedQuantity= item.IssuanceQuantity
       this.statusMessage = "Consumed quantity cannot be greater than Issuance quantity";
+      this.statusType = "error";
+      return false;
+    }
+
+    if (reservedQty >= issuanceQty) {
+      item.IssuanceQuantity = issuanceQty;
+    } else {
+      item.IssuanceQuantity = item.MaxQty;
+      item.ConsumedQuantity= item.IssuanceQuantity
+      this.statusMessage = "Issuance quantity cannot be greater than Reserved quantity";
       this.statusType = "error";
       return false;
 
     }
+
     if (consumedQty < 0) {
       this.statusMessage = "Consumed quantity cannot be less than 0";
       this.statusType = "error";

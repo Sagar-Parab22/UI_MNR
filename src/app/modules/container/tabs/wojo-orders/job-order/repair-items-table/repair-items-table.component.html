@@ -1,4 +1,5 @@
-<app-status-message [message]="statusMessage" [type]="statusType" (messageCleared)="statusMessage = null"></app-status-message>
+<app-status-message [message]="statusMessage" [type]="statusType"
+    (messageCleared)="statusMessage = null"></app-status-message>
 <table class="w-full text-left mt-2">
     <thead class="bg-purple-800 text-700 text-white">
         <tr>
@@ -23,21 +24,14 @@
             <td class="px-3 py-2">{{ item.IsRefrigerant }}</td>
             <td class="px-3 py-2">{{ item.MaxQty }}</td>
             <td class="px-3 py-2">
-                {{ item.IssuanceQuantity }}
-                <!-- <input
-          type="number"
-          [(ngModel)]="item.IssuanceQuantity"
-          [disabled]="!item.IsEditable"
-          (ngModelChange)="onQuantityChange(item)"
-          class="w-16 border rounded px-1 py-0.5"
-          [ngModelOptions]="{ standalone: true }"
-          min="0"
-        /> -->
+                <input type="number" [(ngModel)]="item.IssuanceQuantity" [disabled]="!item.IsEditable"
+                    (ngModelChange)="onIssuanceQuantityChange(item)" class="w-16 border rounded px-1 py-0.5"
+                    [ngModelOptions]="{ standalone: true }" min="0" [max]="item.MaxQty" />
             </td>
             <td class="px-3 py-2">
                 <input type="number" [(ngModel)]="item.ConsumedQuantity" [disabled]="!item.IsEditable"
                     (ngModelChange)="onQuantityChange(item)" class="w-16 border rounded px-1 py-0.5"
-                    [ngModelOptions]="{ standalone: true }" min="0" />
+                    [ngModelOptions]="{ standalone: true }" min="0" [max]="item.IssuanceQuantity" />
 
             </td>
             <td class="px-3 py-2 whitespace-nowrap">
