@@ -108,6 +108,9 @@
             },
             "qa": {
               "buildTarget": "MnRUI_Proj:build:qa"
+            },
+            "uat": {
+              "buildTarget": "MnRUI_Proj:build:uat"
             }
           },
           "defaultConfiguration": "dev"
