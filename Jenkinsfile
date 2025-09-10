@@ -41,7 +41,7 @@ pipeline {
         stage('Build Project') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
-                    sh 'ng build --configuration=prod'
+                    sh 'ng build --configuration=uat'
                     sh 'ls -la dist'
                 }
             }
