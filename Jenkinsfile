@@ -1,4 +1,3 @@
-// Jenkinsfile for the 'mnr' web application UI
 pipeline {
     agent any
 
@@ -7,6 +6,8 @@ pipeline {
         STORAGE_ACCOUNT_NAME = 'jeddahuatstgaccmnr'
         NODEJS_TOOL_NAME = 'NodeJS_20'
         AZURE_SUBSCRIPTION_ID = 'f3f1f643-38c1-4aee-b02d-b57cf182e0ab'
+        WEB_APP_DIST_PATH = 'dist/mnr/browser'
+        AZURE_CONTAINER_NAME = '$web'
     }
 
     triggers {
@@ -64,23 +65,24 @@ pipeline {
 
         stage('Upload to Azure Blob Storage') {
             steps {
-                script {
-                    // This variable is no longer needed since each app has its own storage account
-                    // def appName = 'mnr'
+                withCredentials([
+                    string(credentialsId: 'UAT_AZURE_CLIENT_ID', variable: 'AZURE_CLIENT_ID'),
+                    string(credentialsId: 'UAT_AZURE_CLIENT_SECRET', variable: 'AZURE_CLIENT_SECRET'),
+                    string(credentialsId: 'UAT_AZURE_TENANT_ID', variable: 'AZURE_TENANT_ID')
+                ]) {
+                    sh """
+                        echo "Logging into Azure..."
+                        az login --service-principal -u \$AZURE_CLIENT_ID -p \$AZURE_CLIENT_SECRET --tenant \$AZURE_TENANT_ID
 
-                    // The source path for the built files, corrected based on the project name.
-                    def sourcePath = "./dist/mnr/browser"
-                    def storageUrl = "https://${env.STORAGE_ACCOUNT_NAME}.blob.core.windows.net/\$web/"
+                        echo "Cleaning previous deployment from container..."
+                        az storage blob delete-batch --source \$AZURE_CONTAINER_NAME --account-name \$STORAGE_ACCOUNT_NAME --subscription \$AZURE_SUBSCRIPTION_ID --auth-mode login
 
-                    // Use `withCredentials` to securely access the dedicated SAS token.
-                    withCredentials([string(credentialsId: 'azure-blob-sas-token-mnr', variable: 'AZURE_SAS_TOKEN')]) {
-                        echo "☁️ Uploading build to Azure Blob Static Website..."
+                        echo "Syncing Angular app files to Azure Blob Storage..."
+                        cd \$WEB_APP_DIST_PATH
+                        az storage blob upload-batch --overwrite --account-name \$STORAGE_ACCOUNT_NAME --destination \$AZURE_CONTAINER_NAME --source . --auth-mode login
 
-                        // The destination path now points to the root of the $web container.
-                        sh "azcopy copy '${sourcePath}' '${storageUrl}?${env.AZURE_SAS_TOKEN}' --recursive"
-
-                        echo "✅ Successfully uploaded to Azure Blob Storage."
-                    }
+                        echo "Deployment complete!"
+                    """
                 }
             }
         }
