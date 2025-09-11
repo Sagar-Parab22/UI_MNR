@@ -8,8 +8,6 @@ pipeline {
         AZURE_SUBSCRIPTION_ID = 'f3f1f643-38c1-4aee-b02d-b57cf182e0ab'
         WEB_APP_DIST_PATH = 'dist/mnr'
         AZURE_CONTAINER_NAME = '$web'
-        WEB_APP_CONFIG = 'uat'
-        ANGULAR_PROJECT_NAME = 'MNRUI'
     }
 
     triggers {
@@ -43,7 +41,8 @@ pipeline {
         stage('Build Project') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
-                    sh "ng build ${ANGULAR_PROJECT_NAME} --configuration=${WEB_APP_CONFIG}"
+                    sh 'cat angular.json'
+                    sh "ng build --project=MNRUI --configuration=uat"
                     sh 'ls -la dist'
                 }
             }
