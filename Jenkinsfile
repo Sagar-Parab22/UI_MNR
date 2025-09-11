@@ -13,11 +13,10 @@ pipeline {
     triggers {
         githubPush()
     }
-
     stages {
         stage('Checkout Code') {
             steps {
-                git branch: 'main', credentialsId: 'github-credentials', url: 'https://github.com/envecon-software/MnR_UI.git'
+                git branch: 'new-branch', credentialsId: 'github-credentials', url: 'https://github.com/envecon-software/MnR_UI.git'
             }
         }
 
