@@ -9,6 +9,7 @@ pipeline {
         WEB_APP_DIST_PATH = 'dist/mnr'
         AZURE_CONTAINER_NAME = '$web'
         WEB_APP_CONFIG = 'uat'
+        ANGULAR_PROJECT_NAME = 'MNRUI'
     }
 
     triggers {
@@ -42,7 +43,7 @@ pipeline {
         stage('Build Project') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
-                    sh "ng build --configuration=${WEB_APP_CONFIG}"
+                    sh "ng build ${ANGULAR_PROJECT_NAME} --configuration=${WEB_APP_CONFIG}"
                     sh 'ls -la dist'
                 }
             }
