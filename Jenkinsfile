@@ -6,8 +6,9 @@ pipeline {
         STORAGE_ACCOUNT_NAME = 'jeddahuatstgaccmnr'
         NODEJS_TOOL_NAME = 'NodeJS_20'
         AZURE_SUBSCRIPTION_ID = 'f3f1f643-38c1-4aee-b02d-b57cf182e0ab'
-        WEB_APP_DIST_PATH = 'dist/mnr/browser'
+        WEB_APP_DIST_PATH = 'dist/mnr'
         AZURE_CONTAINER_NAME = '$web'
+        WEB_APP_CONFIG = 'uat'
     }
 
     triggers {
@@ -41,7 +42,7 @@ pipeline {
         stage('Build Project') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
-                    sh 'ng build --configuration=uat'
+                    sh "ng build --configuration=${WEB_APP_CONFIG}"
                     sh 'ls -la dist'
                 }
             }
