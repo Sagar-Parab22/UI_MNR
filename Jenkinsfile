@@ -16,7 +16,8 @@ pipeline {
     stages {
         stage('Checkout Code') {
             steps {
-                git branch: 'new-branch', credentialsId: 'github-credentials', url: 'https://github.com/envecon-software/MnR_UI.git'
+                echo 'Checking out the project from Git...'
+                checkout scm
             }
         }
 
