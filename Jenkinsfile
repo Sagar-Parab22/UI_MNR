@@ -9,7 +9,7 @@ pipeline {
         WEB_APP_DIST_PATH = 'dist/mnr'
         AZURE_CONTAINER_NAME = '$web'
         WEB_APP_CONFIG = 'uat'
-        ANGULAR_PROJECT_NAME = 'MnRUI_Proj'
+        ANGULAR_PROJECT_NAME = 'MNRUI'
     }
 
     triggers {
