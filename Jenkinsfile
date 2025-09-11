@@ -6,7 +6,7 @@ pipeline {
         STORAGE_ACCOUNT_NAME = 'jeddahuatstgaccmnr'
         NODEJS_TOOL_NAME = 'NodeJS_20'
         AZURE_SUBSCRIPTION_ID = 'f3f1f643-38c1-4aee-b02d-b57cf182e0ab'
-        WEB_APP_DIST_PATH = 'dist/mnr'
+        WEB_APP_DIST_PATH = 'dist/mnr/browser'
         AZURE_CONTAINER_NAME = '$web'
     }
 
