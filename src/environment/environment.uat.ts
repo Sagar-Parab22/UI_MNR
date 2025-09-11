@@ -1,7 +1,7 @@
 export const environment = {
   //Build = ng build --configuration=uat
   // UAT file//
-  displayName: "UAT",
+  displayName: "uat",
   production: false,
 
   apiBaseUrl: "https://cma-jeddah-uat.logstarerp.com/mnrapi/mnr",
