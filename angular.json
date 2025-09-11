@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "MnRUI_Proj": {
+    "MNRUI": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -103,13 +103,13 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "prod": {
-              "buildTarget": "MnRUI_Proj:build:prod"
+              "buildTarget": "MNRUI:build:prod"
             },
             "dev": {
-              "buildTarget": "MnRUI_Proj:build:dev"
+              "buildTarget": "MNRUI:build:dev"
             },
             "qa": {
-              "buildTarget": "MnRUI_Proj:build:qa"
+              "buildTarget": "MNRUI:build:qa"
             },
             "uat": {
               "buildTarget": "MNRUI:build:uat"
