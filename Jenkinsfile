@@ -8,18 +8,15 @@ pipeline {
         AZURE_SUBSCRIPTION_ID = 'f3f1f643-38c1-4aee-b02d-b57cf182e0ab'
         WEB_APP_DIST_PATH = 'dist/mnr'
         AZURE_CONTAINER_NAME = '$web'
-        WEB_APP_CONFIG = 'uat'
-        ANGULAR_PROJECT_NAME = 'MNRUI'
     }
 
     triggers {
         githubPush()
     }
-
     stages {
         stage('Checkout Code') {
             steps {
-                git branch: 'main', credentialsId: 'github-credentials', url: 'https://github.com/envecon-software/MnR_UI.git'
+                git branch: 'new-branch', credentialsId: 'github-credentials', url: 'https://github.com/envecon-software/MnR_UI.git'
             }
         }
 
@@ -43,7 +40,8 @@ pipeline {
         stage('Build Project') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
-                    sh "ng build ${ANGULAR_PROJECT_NAME} --configuration=${WEB_APP_CONFIG}"
+                    sh "ng build --configuration=uat"
+                    sh 'cat angular.json'
                     sh 'ls -la dist'
                 }
             }
