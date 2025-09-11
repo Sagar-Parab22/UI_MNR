@@ -41,8 +41,8 @@ pipeline {
         stage('Build Project') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
-                    sh "ng build --project=MNRUI --configuration=uat",
-                    sh 'cat angular.json'
+                    sh "ng build --configuration=uat",
+                    sh 'cat angular.json',
                     sh 'ls -la dist'
                 }
             }
