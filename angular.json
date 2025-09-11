@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "MNRUI": {
+    "MnRUI_Proj": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -84,11 +84,9 @@
               ]
             },
             "uat": {
-              "optimization": true,
-              "extractLicenses": true,
-              "sourceMap": false,
-              "namedChunks": true,
-              "outputHashing": "all",
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
               "fileReplacements": [
                 {
                   "replace": "src/environment/environment.ts",
@@ -103,16 +101,16 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "prod": {
-              "buildTarget": "MNRUI:build:prod"
+              "buildTarget": "MnRUI_Proj:build:prod"
             },
             "dev": {
-              "buildTarget": "MNRUI:build:dev"
+              "buildTarget": "MnRUI_Proj:build:dev"
             },
             "qa": {
-              "buildTarget": "MNRUI:build:qa"
+              "buildTarget": "MnRUI_Proj:build:qa"
             },
             "uat": {
-              "buildTarget": "MNRUI:build:uat"
+              "buildTarget": "MnRUI_Proj:build:uat"
             }
           },
           "defaultConfiguration": "dev"
