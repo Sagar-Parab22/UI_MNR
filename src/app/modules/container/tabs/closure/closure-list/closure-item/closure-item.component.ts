@@ -35,23 +35,31 @@ import { ContainerService } from "../../../../services/container.service";
 import { RepairItemsTableComponent } from "../../../wojo-orders/job-order/repair-items-table/repair-items-table.component";
 import { JobOrderDetail } from "../../../wojo-orders/models/model.interface";
 import { WorkJobOrderService } from "../../../../services/wojo.service";
+import { JobOrderReassignComponent } from "../../../wojo-orders/job-order/job-order-reassign/job-order-reassign.component";
 
 @Component({
   selector: "app-closure-item",
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, FormsModule, RepairItemsTableComponent],
+  imports: [
+    ReactiveFormsModule,
+    CommonModule,
+    FormsModule,
+    RepairItemsTableComponent,
+    JobOrderReassignComponent,
+  ],
   templateUrl: "./closure-item.component.html",
   styleUrl: "./closure-item.component.css",
 })
 export class ClosureItemComponent
   extends LoggerHolderMixin(
     class {
-      constructor(public injector: Injector) { }
+      constructor(public injector: Injector) {}
     }
   )
-  implements OnDestroy, OnInit {
+  implements OnDestroy, OnInit
+{
   repairItemList: JobOrderDetail[] = [];
-
+  JobOrder: any;
   @Input() index!: number;
   @Input() pendingJobOrder: any;
   private destroy$ = new Subject<void>();
@@ -59,23 +67,24 @@ export class ClosureItemComponent
   private route = inject(Router);
   jobOrderData: EstimateDetails;
   pendingJobOrderCompletionList: JobOrder = {
-    AssignedOn: '',
-    AssignedTo: '',
-    Code: '',
+    AssignedOn: "",
+    AssignedTo: "",
+    Code: "",
     ID: 0,
-    JONumber: '',
-    JOStatus: '',
+    JONumber: "",
+    JOStatus: "",
     LabourCharges: 0,
     LabourHours: 0,
     MaterialCharges: 0,
-    ModeCode: '',
+    ModeCode: "",
     Qty: 0,
-    Responsible: '',
+    Responsible: "",
     StaffId: 0,
-    TotalCharges: 0
-
+    TotalCharges: 0,
+    JobOrder: "",
   };
   reassignJobOrderList: any;
+  reassignFlag: boolean = false;
   timeSheet: JobOrderTimeEntry[] = [];
   ClosureForm!: FormGroup;
   check: boolean;
@@ -126,6 +135,7 @@ export class ClosureItemComponent
         timeSpent: ["", [this.timeFormatValidator()]],
         JoNumber: [""],
         AssignedTo: [""],
+        JobOrder: [""],
       },
       {
         validators: [this.dateTimeRangeValidator("startTime", "endTime")],
@@ -148,7 +158,7 @@ export class ClosureItemComponent
       this.userName = userData.DisplayName;
     }
 
-    this.getSpDetails()
+    this.getSpDetails();
   }
 
   fillAllJobOrders(): void {
@@ -682,17 +692,32 @@ export class ClosureItemComponent
       .subscribe({
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
-            this.repairItemList = data   
-              .map((item) => ({
-                ...item,
-                IsEditable: false,
-              }));
+            this.repairItemList = data.map((item) => ({
+              ...item,
+              IsEditable: false,
+            }));
           }
         },
-        error: (error) => { },
+        error: (error) => {},
       });
   }
 
+  onReAssignCheckboxChange(event: Event): void {
+    const isChecked = (event.target as HTMLInputElement).checked;
+    this.reassignFlag = isChecked;
+  }
+
+  onReassignClose(): void {
+    this.reassignFlag = false;
+  }
+
+  openReassignPanel() {
+    this.reassignFlag = true;
+    // ensure JobOrder value is available if child expects it through some field
+    this.JobOrder =
+      this.ClosureForm.get("JoNumber")?.value ||
+      this.pendingJobOrderCompletionList?.JobOrder;
+  }
 
   showDeletePrompt(): void {
     this.pendingDeleteRow = true;

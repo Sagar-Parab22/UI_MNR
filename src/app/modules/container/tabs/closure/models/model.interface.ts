@@ -60,6 +60,7 @@ export interface JobOrder {
   Responsible: string;
   StaffId: number;
   TotalCharges: number;
+  JobOrder: string;
 }
 
 export interface EstimateDetailDto {

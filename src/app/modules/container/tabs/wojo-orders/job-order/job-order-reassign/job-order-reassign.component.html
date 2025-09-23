@@ -1,32 +1,54 @@
 <div class="space-y-2" *ngIf="showReassignPanel">
- 
   <!-- Re-Assign Panel -->
-  <div class="border p-4 rounded relative" style="border-color: #3799f5; background-color: #ecf6ff">
+  <div
+    class="border p-4 rounded relative"
+    style="border-color: #3799f5; background-color: #ecf6ff"
+  >
     <!-- Close -->
-    <button class="absolute top-1 right-2 text-white bg-black p-1" (click)="hideReassignPanel()">
-      <nz-icon nzType="close-circle" nzTheme="fill" />
+    <button
+      (click)="hideReassignPanel()"
+      class="absolute top-1 right-2 text-xl text-red-500 hover:text-red-700 font-bold focus:outline-none"
+    >
+      x
     </button>
- 
-    <div class="p-4 grid md:grid-cols-4 gap-2">
+
+    <div class="p-4 grid md:grid-cols-3 gap-2">
       <div>
-        <p class="text-400">Assign the Work Order to Foreman -</p>
-        <select class="textbox-180 text-400" (change)="onForemanChange($event)" [value]="selectedForemanId">
+        <p class="text-400">Assign the Work Order to Foreman</p>
+        <select
+          class="textbox-180 text-400"
+          (change)="onForemanChange($event)"
+          [value]="selectedForemanId"
+        >
           <option value="">Select</option>
           <option *ngFor="let foreman of ForemanData" [value]="foreman.Id">
             {{ foreman.FullName }}
           </option>
         </select>
       </div>
+
       <div>
         <p class="text-400">Remarks (if any)</p>
-        <textarea rows="3" class="w-full border border-gray-300 rounded px-3 py-1"></textarea>
+        <input
+          type="text"
+          class="w-full border border-gray-300 rounded px-3 py-1"
+          [(ngModel)]="remarks"
+          name="remarks"
+          placeholder="Remarks"
+        />
       </div>
-      <div class="flex justify-center items-center py-auto col-start-3 col-span-1">
-        <button class="btn-cancel" (click)="reassignJobOrders()">
+
+      <div
+        class="flex justify-center items-center py-auto col-start-3 col-span-1 mt-5"
+      >
+        <button
+          class="btn-cancel"
+          (click)="reassignJobOrders()"
+          [disabled]="!canReassign()"
+        >
           Re-Assign
         </button>
       </div>
     </div>
   </div>
 </div>
-  
