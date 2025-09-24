@@ -12,6 +12,8 @@ import { LIST_LOCATION_COLUMNS } from "../../../../table-configs/list-location.c
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { map, takeUntil } from "rxjs/operators";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-list-location",
@@ -22,6 +24,7 @@ import { ExcelExportService } from "../../../../../../shared/components/export-e
     ReactiveFormsModule,
     SortIconComponent,
     SortableTableComponent,
+    StatusMessageComponent,
   ],
   templateUrl: "./list-location.component.html",
   styleUrls: ["./list-location.component.css"],
@@ -42,7 +45,10 @@ export class ListLocationComponent {
   masterService = inject(MastersService);
   fb: FormBuilder = inject(FormBuilder);
   sharedService = inject(SharedDataService);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
   @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
+  sharedService2 = inject(SharedDataService2);
 
   private readonly destroy$ = new Subject<void>();
   constructor(
@@ -66,14 +72,21 @@ export class ListLocationComponent {
       this.getLocation();
     });
 
-    this.sharedService.successMessage$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((message) => {
-        if (message) {
-          this.successMessage = message;
-          setTimeout(() => this.sharedService.clearSuccessMessage(), 3000);
-        }
-      });
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null);
+        }, 3000);
+      }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
 
     this.locationData$.subscribe((data) => {
       this.filteredRows = data;
@@ -108,6 +121,7 @@ export class ListLocationComponent {
 
   deleteRow(row: any): void {
     this.pendingDeleteRow = row;
+    this.statusType = "error";
 
     setTimeout(() => {
       if (this.deleteMessageRef && this.deleteMessageRef.nativeElement) {
@@ -137,34 +151,43 @@ export class ListLocationComponent {
       //   return locations;
       // })
 
-
       map((locations) => {
-        let filteredLocations = locations.filter((loc) => loc.IsActive === true);
-        this.locationData$ = of(filteredLocations)
+        let filteredLocations = locations.filter(
+          (loc) => loc.IsActive === true
+        );
+        this.locationData$ = of(filteredLocations);
       })
     );
   }
 
   private listenToFormChanges(): void {
-    this.searchForm.valueChanges.subscribe((values) => {;
-    });
+    this.searchForm.valueChanges.subscribe((values) => {});
   }
 
   promptDelete(row: any): void {
-    this.pendingDeleteCode = row.currencyCode; // adjust if key is different
+    this.pendingDeleteCode = row.locationCode;
     this.pendingDeleteId = row.ID;
   }
 
   confirmDelete(): void {
     if (this.pendingDeleteRow?.ID) {
       this.masterService.deleteLocation(this.pendingDeleteRow.ID).subscribe({
-        next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+        next: (response: any) => {
+          const message =
+            response.description || "Location Code Deleted Successfully.";
+          const type = response.type === "ERROR" ? "error" : "error";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.getLocation();
           this.clearDeletePrompt();
         },
         error: (err) => {
           console.error("Delete failed:", err);
+          const errMsg = "Delete failed. Please try again.";
+          this.statusMessage = errMsg;
+          this.statusType = "error";
+
           this.clearDeletePrompt();
         },
       });

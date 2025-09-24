@@ -142,6 +142,25 @@ export class LayoutComponent implements OnInit {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.setMenuBasedOnRoute(event.urlAfterRedirects);
+
+        // Defensive: explicitly hide sidebar for dashboard route so stale UI cannot appear
+        const url = event.urlAfterRedirects || event.url;
+        if (
+          url === "/dashboard" ||
+          url.startsWith("/dashboard/") ||
+          url.endsWith("/dashboard")
+        ) {
+          // Force hide sidebar on dashboard
+          this.activeTopMenu = null;
+          this.activeSubTab = null;
+          this.showSidebar = false;
+          // Also remove persisted menu state that could cause rehydration of wrong sidebar
+          localStorage.removeItem("activeMenuState");
+          // Nothing else changed; we still persist other safe keys
+        } else {
+          // For non-dashboard routes ensure showSidebar reflects activeTopMenu
+          this.showSidebar = !!this.activeTopMenu?.Items?.length;
+        }
       });
   }
 
@@ -181,7 +200,12 @@ export class LayoutComponent implements OnInit {
         }
       }
     }
+
+    // Ensure persisted state corresponds to computed state
     this.storeMenuState();
+
+    // Ensure UI immediately reflects computed state
+    this.showSidebar = !!this.activeTopMenu?.Items?.length;
   }
 
   private storeMenuState() {
@@ -310,9 +334,7 @@ export class LayoutComponent implements OnInit {
     this.activeDropdown = null;
   }
 
-  getSite() {
-
-  }
+  getSite() {}
 
   showMasthead() {
     this.isHidden = false;
@@ -333,10 +355,37 @@ export class LayoutComponent implements OnInit {
   }
 
   goHome() {
-    window.location.href = environment.homeUrl;
+    // ---- SAFELY clear only UI/menu-related persisted keys ----
+    const uiKeysToRemove = [
+      "activeMenuState",
+      "showSidebar",
+      "uiState",
+      // Add other UI keys here if you know them, e.g. 'sidebarState'
+    ];
+    uiKeysToRemove.forEach((k) => localStorage.removeItem(k));
+
+    // Reset in-memory state immediately so UI updates before navigation
+    this.activeTopMenu = null;
+    this.activeSubTab = null;
+    this.showSidebar = false;
+
+    // Navigate to home. If environment.homeUrl looks like an internal route path, use router.
+    try {
+      const home = environment.homeUrl || "/dashboard";
+      if (home.startsWith("/")) {
+        this.router.navigate([home], { replaceUrl: true });
+      } else {
+        // fallback to full redirect for external urls
+        window.location.href = home;
+      }
+    } catch (err) {
+      // Fallback navigation in case router navigation fails
+      window.location.href = environment.homeUrl || "/dashboard";
+    }
   }
 
   logout() {
+    // If you truly want to clear everything on logout, keep localStorage.clear()
     localStorage.clear();
     window.location.href = environment.logoutUrl;
   }

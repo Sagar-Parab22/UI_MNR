@@ -13,6 +13,8 @@ import { SortableTableComponent } from "../../../../../../shared/components/sort
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { ComponentResponse } from "../../../../models/component-code/list-component.interface";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-list-component",
@@ -23,6 +25,7 @@ import { ExcelExportService } from "../../../../../../shared/components/export-e
     ReactiveFormsModule,
     SortIconComponent,
     SortableTableComponent,
+    StatusMessageComponent,
   ],
   templateUrl: "./list-component.component.html",
   styleUrl: "./list-component.component.css",
@@ -45,6 +48,9 @@ export class ListComponentComponent {
   deleteMessage: string | null = null;
   filteredRows: any[] = [];
   @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   constructor(
     private router: Router,
@@ -67,13 +73,20 @@ export class ListComponentComponent {
       this.getComponent();
     });
 
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
 
-      // Auto-clear after 5 seconds
       if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null);
+        }, 3000);
       }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
     });
 
     this.componentData$.subscribe((data) => {
@@ -107,8 +120,13 @@ export class ListComponentComponent {
   confirmDelete(): void {
     if (this.pendingDeleteRow?.ID) {
       this.masterService.deleteComponent(this.pendingDeleteRow.ID).subscribe({
-        next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+        next: (response: any) => {
+          const message =
+            response.description || "Component Code Deleted Successfully.";
+          const type = response.type === "ERROR" ? "error" : "error";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.getComponent();
           this.clearDeletePrompt();
         },
@@ -162,8 +180,7 @@ export class ListComponentComponent {
   }
 
   private listenToFormChanges(): void {
-    this.searchForm.valueChanges.subscribe((values) => {
-    });
+    this.searchForm.valueChanges.subscribe((values) => {});
   }
 
   exportToExcel(): void {

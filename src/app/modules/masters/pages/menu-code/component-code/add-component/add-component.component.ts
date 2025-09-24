@@ -15,6 +15,7 @@ import { getAuditFields } from "../../../../../../shared/utils/form.utils";
 import { ActivatedRoute, Router } from "@angular/router";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-add-component",
@@ -40,6 +41,9 @@ export class AddComponentComponent {
   componentId: string;
   operationType: string;
   componentData: any;
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   constructor(private fb: FormBuilder, private router: Router) {}
 
@@ -95,9 +99,12 @@ export class AddComponentComponent {
           if (response.messages && response.messages.length > 0) {
             const message = response.messages[0];
             if (message.description) {
-              this.sharedService.setSuccessMessage(
-                "Component Code Added successfully."
-              );
+              const message =
+                response.description || "Location Code Added Successfully.";
+              const type = response.type === "SUCCESS" ? "success" : "success";
+              this.sharedService2.setStatusMessage(message, type);
+              this.statusMessage = message;
+              this.statusType = type;
               this.componentForm.reset();
             }
             if (message.code) {
@@ -118,13 +125,15 @@ export class AddComponentComponent {
       });
     } else {
       this.masterService.updateComponent(this.componentForm.value).subscribe({
-        next: (response) => {
-          this.sharedService.triggerRefresh();
+        next: (response: any) => {
+          const message =
+            response.description || "Location Code Updated Successfully.";
+          const type = response.type === "SUCCESS" ? "success" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.isSubmitting = false;
           this.componentForm.reset();
-          this.sharedService.setSuccessMessage(
-            "Component Code updated successfully."
-          );
           this.router.navigate(["masters/menu-code"]);
         },
         error: (error) => {

@@ -18,6 +18,7 @@ import { Location } from "@angular/common";
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from "rxjs";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-add-location",
@@ -46,6 +47,9 @@ export class AddLocationComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   locationId: string;
   operationType: string = "Add";
@@ -201,10 +205,13 @@ export class AddLocationComponent {
     this.isSubmitting = true;
     if (this.operationType == "Add") {
       this.masterService.addLocation(this.locationForm.value).subscribe({
-        next: () => {
-          this.sharedService.setSuccessMessage(
-            "Location Code Added successfully."
-          );
+        next: (response: any) => {
+          const message =
+            response.description || "Location Code Added Successfully.";
+          const type = response.type === "SUCCESS" ? "success" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.locationForm.reset();
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
@@ -228,13 +235,15 @@ export class AddLocationComponent {
         prevRepairIds: this.locationData?.repairIds || [],
       };
       this.masterService.updateLocation(editPayload).subscribe({
-        next: () => {
-          this.sharedService.triggerRefresh();
+        next: (response: any) => {
+          const message =
+            response.description || "Location Code Updated Successfully.";
+          const type = response.type === "SUCCESS" ? "success" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.isSubmitting = false;
           this.locationForm.reset();
-          this.sharedService.setSuccessMessage(
-            "Location Code Updated successfully."
-          );
           this.navigateToLocationList();
         },
         error: (error) => {
@@ -274,9 +283,8 @@ export class AddLocationComponent {
   }
 
   private navigateToLocationList(): void {
-    // Navigate back to the location list with active tab set to Location Code (index 1)
-    this.router.navigate(["/masters/menu-code"], { 
-      queryParams: { activeTab: 1 } 
+    this.router.navigate(["/masters/menu-code"], {
+      queryParams: { activeTab: 1 },
     });
   }
 

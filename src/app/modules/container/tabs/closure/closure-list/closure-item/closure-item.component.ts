@@ -142,8 +142,30 @@ export class ClosureItemComponent
       }
     );
 
-    this.minDateTime = this.getCurrentDateTimeLocal();
-    this.maxDateTime = this.getCurrentDateTimeLocal();
+    // --- ensure current local date/time defaults are set if inputs are empty ---
+    const nowLocal = this.getCurrentDateTimeLocal();
+    // set min/max initially to now (they may be adjusted later by data)
+    this.minDateTime = nowLocal;
+    this.maxDateTime = nowLocal;
+
+    // Only set defaults when the form controls have no value (so later flows can override)
+    const startControl = this.ClosureForm.get("startTime");
+    const endControl = this.ClosureForm.get("endTime");
+
+    if (!startControl?.value) {
+      startControl?.setValue(nowLocal, { emitEvent: false });
+      this.previousStartTime = nowLocal;
+    } else {
+      this.previousStartTime = startControl.value;
+    }
+
+    if (!endControl?.value) {
+      endControl?.setValue(nowLocal, { emitEvent: false });
+      this.previousEndTime = nowLocal;
+    } else {
+      this.previousEndTime = endControl.value;
+    }
+    // -------------------------------------------------------------------------
 
     this.ClosureForm.get("startTime")?.valueChanges.subscribe(() =>
       this.calculateDuration()

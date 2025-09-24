@@ -128,17 +128,12 @@
         </tr>
       </tbody>
     </table> -->
-      <div *ngIf="successMessage" class="add">
-        <span
-          >{{ successMessage }} <a class="underline cursor-pointer"></a
-        ></span>
-        <button
-          (click)="successMessage = null"
-          class="ml-4 font-bold text-lg leading-none"
-        >
-          ✖
-        </button>
-      </div>
+
+      <app-status-message
+        [message]="statusMessage"
+        [type]="statusType"
+      ></app-status-message>
+
       <div *ngIf="pendingDeleteRow" class="delete" #deleteMessage>
         <span
           >Do you want to InActive
