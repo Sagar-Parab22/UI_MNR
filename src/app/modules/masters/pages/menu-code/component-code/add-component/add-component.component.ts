@@ -100,7 +100,7 @@ export class AddComponentComponent {
             const message = response.messages[0];
             if (message.description) {
               const message =
-                response.description || "Location Code Added Successfully.";
+                response.description || "Component Code Added Successfully.";
               const type = response.type === "SUCCESS" ? "success" : "success";
               this.sharedService2.setStatusMessage(message, type);
               this.statusMessage = message;
@@ -127,7 +127,7 @@ export class AddComponentComponent {
       this.masterService.updateComponent(this.componentForm.value).subscribe({
         next: (response: any) => {
           const message =
-            response.description || "Location Code Updated Successfully.";
+            response.description || "Component Code Updated Successfully.";
           const type = response.type === "SUCCESS" ? "success" : "success";
           this.sharedService2.setStatusMessage(message, type);
           this.statusMessage = message;
