@@ -131,6 +131,12 @@ export class InventoryDebitComponent implements OnInit {
     return this.sortDirection === "asc" ? "▼" : "▲";
   }
 
+  blockInvalidKeys(event: KeyboardEvent): void {
+    if (["-", "+", "e", "E", ".", ","].includes(event.key)) {
+      event.preventDefault();
+    }
+  }
+
   applyFilter(searchTerm: string): void {
     searchTerm = searchTerm.toLowerCase();
 

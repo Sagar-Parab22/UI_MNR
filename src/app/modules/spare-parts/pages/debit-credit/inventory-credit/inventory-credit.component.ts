@@ -181,6 +181,12 @@ export class InventoryCreditComponent implements OnInit {
     this.pagedRows = this.rows.slice(startIndex, endIndex);
   }
 
+  blockInvalidKeys(event: KeyboardEvent): void {
+    if (["-", "+", "e", "E", ".", ","].includes(event.key)) {
+      event.preventDefault();
+    }
+  }
+
   editRow(index: number): void {
     this.editingIndex = index;
   }

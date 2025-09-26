@@ -114,7 +114,10 @@ export class JobOrderComponent
       Qty: [0, [Validators.required, Validators.min(0)]],
       TotalValue: [0, [Validators.required, Validators.min(0)]],
       selectedForemanId: ["", [Validators.required]],
-      IssuanceQuantity: [0, [Validators.min(0)]],
+      IssuanceQuantity: [
+        this.jobOrder?.IssuanceQuantity || 0,
+        [Validators.min(0)],
+      ],
       IssuanceRemark: [""],
       IsEditable: [false],
     });
@@ -466,9 +469,29 @@ export class JobOrderComponent
     }
   }
 
-  onQuantityChange(item: JobOrderDetail): void {
+  onQuantityChange(item: JobOrderDetail, event: Event): void {
+    // Guard clause if item is not valid
     if (!item) return;
-    this.validateValue(item);
+
+    // Get the input element and its current value
+    const inputElement = event.target as HTMLInputElement;
+    let currentValue = Number(inputElement.value);
+
+    // Define max and min values for clarity
+    const reservedQty = Number(item.MaxQty) || 0;
+    const minQty = 0;
+
+    // Validate the value
+    if (currentValue > reservedQty) {
+      currentValue = reservedQty; // Cap the value at the max
+    } else if (currentValue < minQty) {
+      currentValue = minQty; // Ensure the value is not negative
+    }
+
+    // Update both the model and the input's display value
+    // This is the key to preventing the invalid number (e.g., 49) from appearing
+    item.IssuanceQuantity = currentValue;
+    inputElement.value = currentValue.toString();
   }
 
   onRemarkChange(item: JobOrderDetail, event: Event): void {

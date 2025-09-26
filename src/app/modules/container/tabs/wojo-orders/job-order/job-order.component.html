@@ -121,7 +121,7 @@
                 type="number"
                 [(ngModel)]="item.IssuanceQuantity"
                 [disabled]="!item.IsEditable"
-                (ngModelChange)="onQuantityChange(item)"
+                (input)="onQuantityChange(item, $event)"
                 class="w-16 border rounded px-1 py-0.5"
                 [ngModelOptions]="{ standalone: true }"
                 min="0"

@@ -90,12 +90,12 @@ export class ModeCodeSetsComponent {
 
     if (this.operationType == "Add") {
       this.masterService.addModeCodeSet(this.repairForm.value).subscribe({
-        next: (response) => {
+        next: (response: any) => {
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.repairForm.reset();
           this.sharedService.setSuccessMessage(
-            "Mode Code Set Code added successfully."
+            response.description || "Mode Code Set Code added successfully."
           );
           this.router.navigate([
             "masters/repair-material/mode-code-sets/add-component",
@@ -108,12 +108,12 @@ export class ModeCodeSetsComponent {
       });
     } else {
       this.masterService.updateModeCodeSet(this.repairForm.value).subscribe({
-        next: (response) => {
+        next: (response: any) => {
           this.sharedService.triggerRefresh();
           this.isSubmitting = false;
           this.repairForm.reset();
           this.sharedService.setSuccessMessage(
-            "Mode Code Set updated successfully."
+            response.description || "Mode Code Set updated successfully."
           );
           this.router.navigate([
             "masters/repair-material/mode-code-sets/add-component",

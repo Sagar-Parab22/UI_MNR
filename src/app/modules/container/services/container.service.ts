@@ -28,8 +28,8 @@ export class ContainerService {
   private containerDataSubject = new BehaviorSubject<any>(null);
   containerData$ = this.containerDataSubject.asObservable();
   private destroy$ = new Subject<void>();
-  approveStatus:boolean = false;
-  WoJobStatus:boolean = false;
+  approveStatus: boolean = false;
+  WoJobStatus: boolean = false;
   EstimationID: any;
 
   constructor(
@@ -39,23 +39,23 @@ export class ContainerService {
 
   getDepotContainer(): Observable<any[]> {
     const params = new HttpParams()
-      .set("GeoId", "87")
-      .set("Row", "0")
-      .set("ContainerNo", "0");
+      .set("GeoId", "1")
+      .set("Row", "50")
+      .set("ContainerNo", "");
     return this.http.get<any[]>(`${this.apiUrl}`, { params });
   }
 
   getContainerDetailsByNumber(containerno: string): Observable<any> {
     const params = new HttpParams()
       .set("containerno", containerno)
-      .set("GeoId", "87")
+      .set("GeoId", "1")
       .set("Row", "0");
     return this.http.get(`${this.apiUrl}`, { params });
   }
 
   searchContainers(query: string): Observable<any[]> {
     const params = new HttpParams()
-      .set("GeoId", "87")
+      .set("GeoId", "1")
       .set("Row", "0")
       .set("ContainerNo", query);
     return this.http.get<any[]>(`${this.apiUrl}`, { params });
@@ -102,7 +102,7 @@ export class ContainerService {
   //   });
   // }
 
-  getEstimateApproveStatus(estimateID:number): Observable<any> {
+  getEstimateApproveStatus(estimateID: number): Observable<any> {
     return this.baseApiService.getWithHeaders(
       API_URLS.ESTIMATION_APPROVAL.ESTIMATE_APPROVE_STATUS,
       { SiteID: "4", EstimateID: estimateID.toString() }
@@ -174,10 +174,9 @@ export class ContainerService {
     const headers = new HttpHeaders({
       SiteID: "4",
     });
-    return this.baseApiService.getHeaders(
-      API_URLS.EST_CREATE.ESTIMATIONS,
-      { headers }
-    );
+    return this.baseApiService.getHeaders(API_URLS.EST_CREATE.ESTIMATIONS, {
+      headers,
+    });
   }
 
   getEstimateType(): Observable<any[]> {
@@ -209,8 +208,11 @@ export class ContainerService {
     );
   }
 
-  getCurrency(): Observable<any>  {
-    return this.baseApiService.getWithHeaders(API_URLS.ESTIMATION_CREATION.CURRENCY_LIST,{SiteID: "4",isPart:'0'})
+  getCurrency(): Observable<any> {
+    return this.baseApiService.getWithHeaders(
+      API_URLS.ESTIMATION_CREATION.CURRENCY_LIST,
+      { SiteID: "4", isPart: "0" }
+    );
   }
 
   getByContainerData(): Observable<any> {
@@ -234,13 +236,12 @@ export class ContainerService {
     const headers = new HttpHeaders({
       SiteID: "4",
       EstimateID: this.EstimationID.toString(),
-      IsStandAlone: isStandAlone?.toString(),  // ✅ Convert boolean to string
+      IsStandAlone: isStandAlone?.toString(), // ✅ Convert boolean to string
     });
-  
-    return this.baseApiService.getHeaders(
-      API_URLS.EST_CREATE.DEPOT_CONTAINER,
-      { headers }
-    );
+
+    return this.baseApiService.getHeaders(API_URLS.EST_CREATE.DEPOT_CONTAINER, {
+      headers,
+    });
   }
 
   addDepotContainer(payload: any): Observable<any[]> {
@@ -275,19 +276,19 @@ export class ContainerService {
     });
   }
 
-  IsEstimateApproved(estimateID:number){
+  IsEstimateApproved(estimateID: number) {
     this.getEstimateApproveStatus(estimateID).subscribe((res: any) => {
       if (res && res.length > 0) {
-        if(res[0].Status=== 'A'){
+        if (res[0].Status === "A") {
           this.approveStatus = true;
         }
-        if(res[0].Status=== 'N'){
+        if (res[0].Status === "N") {
           this.approveStatus = false;
         }
-        if(res[0].JobOrderStatus === 'P'){
+        if (res[0].JobOrderStatus === "P") {
           this.WoJobStatus = true;
         }
-       // this.damageReportingType = res.Type;
+        // this.damageReportingType = res.Type;
       }
     });
   }
@@ -295,18 +296,25 @@ export class ContainerService {
   addScreenEstimateStatus(payload: any): Observable<any> {
     const headers = new HttpHeaders({
       "Content-Type": "application/json",
-      "SiteID": payload.siteId.toString(),
-      "EstimateID": payload.estimateId.toString(),
-      "ScreenName": payload.screenName || "",
-      "UserID": payload.userId.toString(),
+      SiteID: payload.siteId.toString(),
+      EstimateID: payload.estimateId.toString(),
+      ScreenName: payload.screenName || "",
+      UserID: payload.userId.toString(),
     });
-    return this.baseApiService.posts(API_URLS.EST_CREATE.SCREEN_ESTIMATE_STATUS, payload, { headers });
+    return this.baseApiService.posts(
+      API_URLS.EST_CREATE.SCREEN_ESTIMATE_STATUS,
+      payload,
+      { headers }
+    );
   }
 
-  getScreenEstimateStatus(estimateid:any): Observable<any> {
+  getScreenEstimateStatus(estimateid: any): Observable<any> {
     const headers = new HttpHeaders({
-      "EstimateID": estimateid,
+      EstimateID: estimateid,
     });
-    return this.baseApiService.getHeaders(API_URLS.EST_CREATE.SCREEN_ESTIMATE_STATUS_ID, { headers });
+    return this.baseApiService.getHeaders(
+      API_URLS.EST_CREATE.SCREEN_ESTIMATE_STATUS_ID,
+      { headers }
+    );
   }
 }

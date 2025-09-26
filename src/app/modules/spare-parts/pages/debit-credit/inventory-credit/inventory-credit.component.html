@@ -216,8 +216,10 @@
             *ngIf="editingIndex === i"
             type="number"
             min="0"
+            step="1"
             [(ngModel)]="row.enterCreditQty"
-            class="border border-border-grey w-[50px]"
+            (keydown)="blockInvalidKeys($event)"
+            class="w-full border border-border-grey w-[50px]"
           />
           <span *ngIf="editingIndex !== i">{{ row.enterCreditQty }}</span>
         </td>
