@@ -16,6 +16,12 @@
     </button>
   </div>
 </div>
+
+<app-status-message
+  [message]="statusMessage"
+  [type]="statusType"
+></app-status-message>
+
 <form [formGroup]="ClosureForm" class="space-y-6">
   <!-- Card Container -->
   <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 mb-4">

@@ -5,38 +5,39 @@ import { API_URLS } from "../../../shared/constants/constants";
 import { BaseApiService } from "../../../shared/service/base-api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { takeUntil } from "rxjs";
-import { Estimate, JobOrderDetail } from "../tabs/wojo-orders/models/model.interface";
+import {
+  Estimate,
+  JobOrderDetail,
+} from "../tabs/wojo-orders/models/model.interface";
 import { SharedDataService2 } from "../../../shared/service/shared-data2.service";
+import { ContainerService } from "./container.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class WorkJobOrderService {
-
-
   private destroy$ = new Subject<void>();
-
 
   EstimationID: number = 0;
   siteID: number = 4;
+  userCrtBy: any;
 
   workOrder: Estimate | null = null;
   foremanData: any[] = [];
   repairItem: JobOrderDetail[] = [];
 
-
   constructor(
     private baseApiService: BaseApiService,
     private route: ActivatedRoute,
     private sharedService2: SharedDataService2,
-    private router: Router,
+    private containerService: ContainerService,
+    private router: Router
   ) {}
 
   getPendingWorkOrderDetails(
     estimateID: number,
     siteID: number
   ): Observable<any> {
-     ;
     const headers = new HttpHeaders({
       SiteID: siteID.toString(),
       EstimateID: estimateID.toString(),
@@ -51,7 +52,6 @@ export class WorkJobOrderService {
   }
 
   getJobOrder(estimateID: number, siteID: number): Observable<any> {
-     ;
     const headers = new HttpHeaders({
       SiteID: siteID.toString(),
       EstimateID: estimateID.toString(),
@@ -83,7 +83,6 @@ export class WorkJobOrderService {
       "Content-Type": "application/json",
       SiteID: "4",
     });
-     ;
     return this.baseApiService.posts(
       API_URLS.WORKJOBORDER.UPDATE_JOBORDER,
       joborderBody,
@@ -122,8 +121,6 @@ export class WorkJobOrderService {
     headersObj["MFgId"] = "0";
     headersObj["ISOSizeTypeId"] = data.ISOSizeTypeId.toString();
     headersObj["OperatorId"] = data.OperatorId.toString();
-     ;
-
     return this.baseApiService.getWithHeaders(
       API_URLS.ESTIMATION_CREATION.REPAIR_SETITEM_DETAILS,
       headersObj
@@ -140,19 +137,17 @@ export class WorkJobOrderService {
       headersObj
     );
   }
- 
- reAssignJobOrder(data: any): Observable<any> {
+
+  reAssignJobOrder(data: any): Observable<any> {
     return this.baseApiService.posts(
       API_URLS.WORKJOBORDER.REASSIGNWORKORDER,
       data
     );
   }
 
-
-
   //// All Work Order Details ///
 
-  getWorkOrderData(){
+  getWorkOrderData() {
     this.route.queryParams.subscribe((params: any) => {
       const containerId = params["id"];
       this.EstimationID = containerId;
@@ -165,16 +160,13 @@ export class WorkJobOrderService {
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.workOrder = data[0];
- 
+
             this.getRepairSetItemDetail();
           }
         },
-        error: (error) => {
-          
-        },
+        error: (error) => {},
       });
   }
-
 
   getRepairSetItemDetail() {
     const data = {
@@ -195,29 +187,22 @@ export class WorkJobOrderService {
           //     IsEditable: false,
           //   }));
         },
-        error: () => {
-
-        },
+        error: () => {},
       });
   }
 
-
-  getJobOrderData(){
+  getJobOrderData() {
     this.getStaffDetails(this.siteID)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
           this.foremanData = data;
         },
-        error: (error) => {
-         
-        },
+        error: (error) => {},
       });
-
   }
 
-
-  getSpDetailsData(){
+  getSpDetailsData() {
     const EstiamteID: number = this.EstimationID;
 
     this.getSpDetails(EstiamteID)
@@ -231,33 +216,47 @@ export class WorkJobOrderService {
             }));
           }
         },
-        error: () => {
-        
-        },
+        error: () => {},
       });
-
   }
 
-  deleteWorkOrderData(){
+  deleteWorkOrderData() {
     const EstiamteID = this.EstimationID;
+
     this.deleteWorkOrder(EstiamteID, this.siteID).subscribe({
       next: (response) => {
+        console.log("✅ Work Order Deleted:", response);
+
         const message =
           response.description || "Work Order Deleted Successfully.";
-        const type = response.type === "ERROR" ? "error" : "error";
-        this.sharedService2.setStatusMessage(message, type);
-        this.router.navigate(["/container"]);
+        this.sharedService2.setStatusMessage(message, "success");
+
+        // Prepare payload
+        const payload = {
+          siteId: this.siteID,
+          estimateId: EstiamteID,
+          screenName: "DamageReporting",
+          userId: this.userCrtBy ?? 0,
+        };
+
+        console.log("🔹 Calling addScreenEstimateStatus", payload);
+
+        // 🔹 Chain API call properly
+        this.containerService.addScreenEstimateStatus(payload).subscribe({
+          next: (res) => {
+            this.router.navigate(["/container"]);
+          },
+          error: (err) => {
+            this.router.navigate(["/container"]);
+          },
+        });
       },
       error: (error) => {
         const message = error?.error?.description || "Something went wrong.";
         this.sharedService2.setStatusMessage(message, "error");
-        this.router.navigate(["/container"]);
       },
     });
   }
 
-
-
   //// All Job Order Details ///
- 
 }

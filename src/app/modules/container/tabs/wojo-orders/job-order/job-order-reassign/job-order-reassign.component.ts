@@ -9,6 +9,7 @@ import {
   SimpleChanges,
   Output,
   EventEmitter,
+  inject,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { NzIconModule } from "ng-zorro-antd/icon";
@@ -19,11 +20,13 @@ import { WorkJobOrderService } from "../../../../services/wojo.service";
 import { ForemanData } from "../../models/model.interface";
 import { ReassignService } from "../../../../services/reassign.service";
 import { ActivatedRoute } from "@angular/router";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-job-order-reassign",
   standalone: true,
-  imports: [FormsModule, CommonModule, NzIconModule],
+  imports: [FormsModule, CommonModule, NzIconModule, StatusMessageComponent],
   templateUrl: "./job-order-reassign.component.html",
   styleUrl: "./job-order-reassign.component.css",
 })
@@ -49,6 +52,9 @@ export class JobOrderReassignComponent
   // normalized work values
   jobOrderNo: string | null = null;
   remarks: string = "";
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   constructor(
     public inject: Injector,
@@ -190,10 +196,10 @@ export class JobOrderReassignComponent
 
   ReasssignJobOrder() {
     const data = {
-      EstimateId: this.EstimateID,
+      EstimateId: Number(this.EstimateID),
       JONo: this.jobOrderNo,
-      EstimateDtlID: this.selectedForemanId,
-      StaffId: this.selectedForemanId,
+      EstimateDtlID: Number(this.selectedForemanId),
+      StaffId: Number(this.selectedForemanId),
       Remarks: this.remarks || null,
     };
 
@@ -201,11 +207,33 @@ export class JobOrderReassignComponent
       .reAssignJobOrder(data)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (_resp: any) => {
-          // optional: inform user / close panel
-          this.hideReassignPanel();
+        next: (response: any) => {
+          // Handle array or object both gracefully
+          const msg =
+            Array.isArray(response.messages) && response.messages.length > 0
+              ? response.messages[0]
+              : response.messages || response;
+
+          const message =
+            msg.description || "Job Order Reassigned Successfully.";
+          const type =
+            msg.type?.toUpperCase() === "SUCCESS" ? "success" : "error";
+
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
+
+          // Only hide panel if success
+          if (type === "success") {
+            this.hideReassignPanel();
+          }
         },
-        error: (error: Error) => {
+        error: (error: any) => {
+          const errMsg =
+            error?.error?.description ||
+            "Something went wrong while reassigning.";
+          this.sharedService2.setStatusMessage(errMsg, "error");
+
           this.logger?.error(
             "error",
             error,

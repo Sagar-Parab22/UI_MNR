@@ -53,8 +53,8 @@ export class ClouserService {
   ): Observable<any> {
     const headers = new HttpHeaders({
       SiteID: siteID.toString(),
-      EstimateDtlID: EstimateDtlID?.toString(),
-      StaffId: StaffId.toString(),
+      EstimateDtlID: EstimateDtlID,
+      StaffId: StaffId,
       JONo: JONo,
     });
 

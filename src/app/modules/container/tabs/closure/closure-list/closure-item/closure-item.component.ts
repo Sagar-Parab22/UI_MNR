@@ -36,6 +36,7 @@ import { RepairItemsTableComponent } from "../../../wojo-orders/job-order/repair
 import { JobOrderDetail } from "../../../wojo-orders/models/model.interface";
 import { WorkJobOrderService } from "../../../../services/wojo.service";
 import { JobOrderReassignComponent } from "../../../wojo-orders/job-order/job-order-reassign/job-order-reassign.component";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-closure-item",
@@ -46,6 +47,7 @@ import { JobOrderReassignComponent } from "../../../wojo-orders/job-order/job-or
     FormsModule,
     RepairItemsTableComponent,
     JobOrderReassignComponent,
+    StatusMessageComponent,
   ],
   templateUrl: "./closure-item.component.html",
   styleUrl: "./closure-item.component.css",
@@ -97,7 +99,7 @@ export class ClosureItemComponent
   EstimateID: number;
   pendingDeleteRow: any = null;
   @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
-  statusMessage: string = "";
+  statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
   timesheetCount: number;
   isCompleting: boolean;
@@ -179,6 +181,22 @@ export class ClosureItemComponent
       const userData = JSON.parse(user);
       this.userName = userData.DisplayName;
     }
+
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null);
+        }, 3000);
+      }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
 
     this.getSpDetails();
   }
