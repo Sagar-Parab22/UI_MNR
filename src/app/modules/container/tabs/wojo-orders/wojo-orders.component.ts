@@ -173,6 +173,18 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
                         .subscribe();
                     }
                   };
+                  this.containerService
+                    .addScreenEstimateStatus({
+                      estimateId: this.estimateId,
+                      screenName: "Closure",
+                      userId: Number(this.userCrtBy),
+                      siteId: 4,
+                    })
+                    .subscribe({
+                      next: (data) => {
+                        console.log("data", data);
+                      },
+                    });
                 }),
                 catchError((error) => {
                   this.logger?.error(

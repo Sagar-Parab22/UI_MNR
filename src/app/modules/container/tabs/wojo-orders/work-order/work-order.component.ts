@@ -409,6 +409,18 @@ export class WorkOrderComponent
             this.act.completeStep();
           }
         };
+        this.containerService
+          .addScreenEstimateStatus({
+            estimateId: this.estimateId,
+            screenName: "Closure",
+            userId: Number(this.userCrtBy),
+            siteId: 4,
+          })
+          .subscribe({
+            next: (data) => {
+              console.log("data", data);
+            },
+          });
       },
       error: (error) => {
         this.logger?.error(
