@@ -133,7 +133,10 @@
           End Time cannot be in the future.
         </div>
         <div
-          *ngIf="ClosureForm.get('endTime')?.errors?.['beforeStart']"
+          *ngIf="
+            ClosureForm.hasError('beforeStart') &&
+            ClosureForm.get('endTime')?.touched
+          "
           class="text-red-500 text-sm mt-1"
         >
           End Time cannot be before Start Time.
@@ -176,6 +179,7 @@
       [showReassignPanel]="reassignFlag"
       [JobOrder]="ClosureForm.get('JoNumber')?.value"
       (close)="onReassignClose()"
+      (reassignSuccess)="onReassignSuccess($event)"
     ></app-job-order-reassign>
 
     <app-repair-items-table

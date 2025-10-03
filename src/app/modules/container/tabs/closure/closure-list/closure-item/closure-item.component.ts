@@ -108,6 +108,7 @@ export class ClosureItemComponent
   startTimeInterval: any;
   userName: string = "";
   userCrtBy: string;
+  staffList: any[] = [];
 
   constructor(
     public inject: Injector,
@@ -134,9 +135,10 @@ export class ClosureItemComponent
       {
         startTime: [""],
         endTime: [""],
-        timeSpent: ["", [this.timeFormatValidator()]],
+        timeSpent: [""],
         JoNumber: [""],
         AssignedTo: [""],
+        AssignedToID: [null],
         JobOrder: [""],
       },
       {
@@ -199,6 +201,8 @@ export class ClosureItemComponent
     });
 
     this.getSpDetails();
+
+    this.getStaffDetails();
   }
 
   fillAllJobOrders(): void {
@@ -274,11 +278,11 @@ export class ClosureItemComponent
 
   private computeMinStartDateTime(): void {
     const anchors: (string | undefined)[] = [
-      this.pendingJobOrderCompletionList?.AssignedOn, // "Updated on"
+      this.pendingJobOrderCompletionList?.AssignedOn,
       this.timeSheet?.length
         ? this.timeSheet[this.timeSheet.length - 1]?.ToTime
-        : undefined, // last timesheet end
-      this.jobOrderData?.CrtDate, // created on
+        : undefined,
+      this.jobOrderData?.CrtDate,
     ];
 
     const validDates = anchors
@@ -286,16 +290,13 @@ export class ClosureItemComponent
       .map((v) => new Date(v as string))
       .filter((d) => !isNaN(d.getTime()));
 
-    // If none, fall back to created date or leave as-is
     if (!validDates.length) return;
 
     const latestMs = Math.max(...validDates.map((d) => d.getTime()));
     const latest = new Date(latestMs);
 
-    // This becomes your [min] for start/end inputs
     this.minDateTime = this.convertToDateTimeLocal(latest.toISOString());
 
-    // Ensure startTime is NOT before min; do NOT push it to "now"
     const startControl = this.ClosureForm.get("startTime");
     const current = startControl?.value ? new Date(startControl.value) : null;
     if (!current || current.getTime() < latestMs) {
@@ -395,20 +396,27 @@ export class ClosureItemComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          if (data.length > 0) {
+          if (Array.isArray(data) && data.length > 0) {
             this.timeSheet = data;
-            const lastItem = this.timeSheet[this.timeSheet.length - 1];
+            const lastItem = data[data.length - 1];
+
             this.ClosureForm.patchValue({
               startTime: this.convertToDateTimeLocal(lastItem?.ToTime),
             });
+
             this.minDateTime = this.convertToDateTimeLocal(lastItem?.ToTime);
             this.maxDateTime = this.getCurrentDateTimeLocal();
+
             this.previousStartTime = this.ClosureForm.get("startTime")?.value;
             this.previousEndTime = this.ClosureForm.get("endTime")?.value;
-            this.timesheetCount = this.timeSheet.length;
-            if (this.timesheetCount > 0) this.isCompleting = false;
-            else this.isCompleting = true;
+
+            this.timesheetCount = data.length;
+            this.isCompleting = this.timesheetCount === 0;
+          } else {
+            this.timesheetCount = 0;
+            this.isCompleting = true;
           }
+
           this.computeMinStartDateTime();
         },
         error: (error) => {
@@ -573,6 +581,38 @@ export class ClosureItemComponent
       });
   }
 
+  private resetTimesheetUIForNewAssignee(anchorISO?: string) {
+    // 1) clear table + counters
+    this.timeSheet = [];
+    this.timesheetCount = 0;
+    this.isCompleting = true;
+
+    // 2) recompute bounds
+    const anchor =
+      anchorISO ||
+      this.pendingJobOrderCompletionList?.AssignedOn ||
+      this.jobOrderData?.CrtDate ||
+      new Date().toISOString();
+
+    this.minDateTime = this.convertToDateTimeLocal(anchor);
+    this.maxDateTime = this.getCurrentDateTimeLocal();
+
+    // 3) reset form fields
+    this.ClosureForm.patchValue(
+      {
+        startTime: this.minDateTime,
+        endTime: this.getCurrentDateTimeLocal(),
+        timeSpent: "",
+      },
+      { emitEvent: false }
+    );
+
+    // 4) reset “previous” trackers to keep validation stable
+    this.previousStartTime =
+      this.ClosureForm.get("startTime")?.value || this.minDateTime;
+    this.previousEndTime = this.ClosureForm.get("endTime")?.value || null;
+  }
+
   dateTimeRangeValidator(startKey: string, endKey: string): ValidatorFn {
     return (group: AbstractControl): ValidationErrors | null => {
       const start = group.get(startKey)?.value;
@@ -583,13 +623,8 @@ export class ClosureItemComponent
       const startDate = new Date(start);
       const endDate = new Date(end);
 
-      if (endDate < startDate) {
-        group.get(endKey)?.setErrors({ invalidRange: true });
-        return { invalidRange: true };
-      } else {
-        group.get(endKey)?.setErrors(null);
-        return null;
-      }
+      // Only return a group-level error; do not call setErrors on controls here.
+      return endDate < startDate ? { beforeStart: true } : null;
     };
   }
 
@@ -707,22 +742,30 @@ export class ClosureItemComponent
     const start = new Date(startControl.value);
     const max = new Date(this.maxDateTime);
 
-    endControl.setErrors(null);
+    const prev = endControl.errors ?? {};
 
-    if (end.getTime() > max.getTime()) {
-      endControl.setErrors({ maxTime: true });
-      endControl.markAsTouched();
-      return;
+    const nextErrors: ValidationErrors = {};
+    if (end.getTime() > max.getTime()) nextErrors["maxTime"] = true;
+    if (end.getTime() < start.getTime()) nextErrors["beforeStart"] = true;
+
+    // If we have any errors, set them; otherwise clear.
+    Object.keys(nextErrors).length
+      ? endControl.setErrors({ ...prev, ...nextErrors })
+      : endControl.setErrors(null);
+
+    endControl.markAsTouched();
+    if (!endControl.errors) {
+      this.previousEndTime = endControl.value;
+      this.calculateDuration();
     }
+  }
 
-    if (end.getTime() < start.getTime()) {
-      endControl.setErrors({ beforeStart: true });
-      endControl.markAsTouched();
-      return;
-    }
-
-    this.previousEndTime = endControl.value;
-    this.calculateDuration();
+  getStaffDetails(): void {
+    this.orderService.getStaffDetails(4).subscribe({
+      next: (data) => {
+        this.staffList = data;
+      },
+    });
   }
 
   getSpDetails(): void {
@@ -753,10 +796,55 @@ export class ClosureItemComponent
 
   openReassignPanel() {
     this.reassignFlag = true;
-    // ensure JobOrder value is available if child expects it through some field
-    this.JobOrder =
-      this.ClosureForm.get("JoNumber")?.value ||
-      this.pendingJobOrderCompletionList?.JobOrder;
+  }
+
+  onReassignSuccess(newStaffId: number): void {
+    const idNum = Number(newStaffId);
+    const oldStaffId = Number(this.pendingJobOrderCompletionList?.StaffId);
+
+    const setForm = (list: any[]) => {
+      const assigned = list.find((s) => Number(s.Id) === idNum);
+      this.ClosureForm.patchValue({
+        AssignedToID: idNum,
+        AssignedTo: assigned?.FullName ?? "",
+      });
+    };
+
+    const afterStaffListReady = () => {
+      // If staff changed → update local owner and clear the UI only
+      if (idNum && idNum !== oldStaffId) {
+        this.pendingJobOrderCompletionList.StaffId = idNum;
+
+        // Pure UI reset (no server calls)
+        this.resetTimesheetUIForNewAssignee(
+          this.pendingJobOrderCompletionList?.AssignedOn ||
+            this.jobOrderData?.CrtDate
+        );
+
+        // Optional: message so user knows UI cleared
+        this.sharedService2.setStatusMessage(
+          "Reassigned. Past timesheet hidden for the new assignee.",
+          "success"
+        );
+      }
+
+      // close panel
+      this.reassignFlag = false;
+    };
+
+    if (this.staffList?.length) {
+      setForm(this.staffList);
+      afterStaffListReady();
+    } else {
+      this.orderService.getStaffDetails(4).subscribe({
+        next: (data: any[]) => {
+          this.staffList = Array.isArray(data) ? data : [];
+          setForm(this.staffList);
+          afterStaffListReady();
+        },
+        error: () => afterStaffListReady(), // still proceed locally
+      });
+    }
   }
 
   showDeletePrompt(): void {

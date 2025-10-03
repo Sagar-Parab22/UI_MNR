@@ -138,6 +138,16 @@ export class WorkJobOrderService {
     );
   }
 
+  getReassignStaffName(estimateId: number): Observable<any> {
+    debugger;
+    const headersObj: { [key: string]: string } = {};
+    headersObj["estimateId"] = estimateId.toString();
+    return this.baseApiService.getWithHeaders(
+      API_URLS.CLOUSER.GETREASSIGNSTAFFNAME,
+      headersObj
+    );
+  }
+
   reAssignJobOrder(data: any): Observable<any> {
     return this.baseApiService.posts(
       API_URLS.WORKJOBORDER.REASSIGNWORKORDER,

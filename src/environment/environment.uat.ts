@@ -10,6 +10,7 @@ export const environment = {
 
   DMSUrl:
     "https://cmajeddahuatdp.logstarerp.com/DMS/EmptyGateIn/GetContainerListForMNR",
+  GeoId: "1",
 
   apiVersion: "v1",
 

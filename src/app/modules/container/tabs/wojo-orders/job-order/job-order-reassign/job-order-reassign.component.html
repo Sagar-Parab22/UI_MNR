@@ -19,6 +19,7 @@
           class="textbox-180 text-400"
           (change)="onForemanChange($event)"
           [value]="selectedForemanId"
+          name="foreman"
         >
           <option value="">Select</option>
           <option *ngFor="let foreman of ForemanData" [value]="foreman.Id">

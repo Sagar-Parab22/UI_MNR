@@ -78,7 +78,7 @@ export class ReportListComponent implements OnInit {
 
     this.filterForm.valueChanges.subscribe(() => this.applyFilter());
 
-    this.applyFilter(); // apply initially
+    this.applyFilter();
     this.updatePagedRows();
     this.getReportTypes();
 
@@ -168,6 +168,8 @@ export class ReportListComponent implements OnInit {
       visibleColumnKeys.forEach((key) => {
         filteredRow[columnLabels[key]] = row[key];
       });
+      console.log(`Nm filteredData`, filteredRow);
+
       return filteredRow;
     });
 

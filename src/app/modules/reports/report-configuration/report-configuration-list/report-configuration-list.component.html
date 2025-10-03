@@ -25,7 +25,7 @@
         />
 
         <div class="flex items-center gap-2">
-          <label class="text-400 mb-0">Report Type</label>
+          <label class="text-400 mb-0">Report Name</label>
           <select
             class="textbox-150 text-400 mb-0"
             formControlName="reportType"
@@ -82,10 +82,15 @@
             class="border border-border-grey even:bg-table-row"
           >
             <!-- <td class="px-2 py-2">{{ row.ID }}</td> -->
-            <td class="px-2 py-2"><a [routerLink]="['/reports/addConfig']" 
-              [queryParams]="{ reportId: row.ID }" class="text-blue-600 hover:underline">
-              {{ row.Name }}
-            </a></td>
+            <td class="px-2 py-2">
+              <a
+                [routerLink]="['/reports/addConfig']"
+                [queryParams]="{ reportId: row.ID }"
+                class="text-blue-600 hover:underline"
+              >
+                {{ row.Name }}
+              </a>
+            </td>
             <td class="px-2 py-2">{{ row.ReportType }}</td>
             <td class="px-2 py-2">{{ row.CrtByTokenID }}</td>
             <td class="px-2 py-2">

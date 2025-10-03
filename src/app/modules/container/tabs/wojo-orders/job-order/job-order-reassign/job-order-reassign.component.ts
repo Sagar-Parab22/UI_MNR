@@ -22,6 +22,8 @@ import { ReassignService } from "../../../../services/reassign.service";
 import { ActivatedRoute } from "@angular/router";
 import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
 import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
+import { ClosureSharedService } from "../../../closure/services/sharedService.service";
+import { ClouserService } from "../../../../services/clouser.service";
 
 @Component({
   selector: "app-job-order-reassign",
@@ -41,6 +43,7 @@ export class JobOrderReassignComponent
   @Input() showReassignPanel: boolean = false;
   @Input() JobOrder: any;
   @Output() close = new EventEmitter<void>();
+  @Output() reassignSuccess = new EventEmitter<number>();
 
   private destroy$ = new Subject<void>();
   ForemanData: ForemanData[] = [];
@@ -55,11 +58,12 @@ export class JobOrderReassignComponent
   sharedService2 = inject(SharedDataService2);
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
-
+  jobOrderId: number;
   constructor(
     public inject: Injector,
     private reassignService: ReassignService,
     private workjoborderService: WorkJobOrderService,
+    private closuerService: ClouserService,
     private route: ActivatedRoute
   ) {
     super(inject);
@@ -78,8 +82,8 @@ export class JobOrderReassignComponent
 
     this.getForeManData();
     this.getDamageType();
+    this.getJobOrderList(this.EstimateID, 4);
 
-    // initial normalize of JobOrder if passed before ngOnChanges fires
     this.normalizeJobOrderInput();
   }
 
@@ -189,16 +193,26 @@ export class JobOrderReassignComponent
     this.selectedForemanId = selectElement.value;
   }
 
-  // helper to check if we can reassign (used to disable button)
   canReassign(): boolean {
     return !!this.selectedForemanId && !!this.jobOrderNo;
+  }
+
+  getJobOrderList(estimateID: number, siteID: number) {
+    this.closuerService
+      .getCompleteJobOrderList(estimateID, siteID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((res: any) => {
+        if (res && res.length > 0) {
+          this.jobOrderId = res[0].ID;
+        }
+      });
   }
 
   ReasssignJobOrder() {
     const data = {
       EstimateId: Number(this.EstimateID),
       JONo: this.jobOrderNo,
-      EstimateDtlID: Number(this.selectedForemanId),
+      EstimateDtlID: Number(this.jobOrderId),
       StaffId: Number(this.selectedForemanId),
       Remarks: this.remarks || null,
     };
@@ -208,7 +222,6 @@ export class JobOrderReassignComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response: any) => {
-          // Handle array or object both gracefully
           const msg =
             Array.isArray(response.messages) && response.messages.length > 0
               ? response.messages[0]
@@ -225,6 +238,7 @@ export class JobOrderReassignComponent
 
           // Only hide panel if success
           if (type === "success") {
+            this.reassignSuccess.emit(Number(this.selectedForemanId));
             this.hideReassignPanel();
           }
         },

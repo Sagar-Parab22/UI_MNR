@@ -311,6 +311,7 @@ export const API_URLS = {
     TIMESHEET_LIST: "pending-job-order-completion/timesheet-list",
     COMPLETEJOBOREDER: "pending-job-order-completion/complete-job-order",
     INSERTTIMESHEET: "pending-job-order-completion/insert-timesheet",
+    GETREASSIGNSTAFFNAME: "pending-job-order-completion/assigned-staff-name",
   },
 
   LOGS: {

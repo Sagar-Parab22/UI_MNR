@@ -22,7 +22,6 @@ import { ActivatedRoute } from "@angular/router";
   providedIn: "root",
 })
 export class ContainerService {
-  private apiUrl = environment.DMSUrl;
   http = inject(HttpClient);
   ContainerNo: string;
   private containerDataSubject = new BehaviorSubject<any>(null);
@@ -39,26 +38,26 @@ export class ContainerService {
 
   getDepotContainer(): Observable<any[]> {
     const params = new HttpParams()
-      .set("GeoId", "1")
+      .set("GeoId", environment.GeoId)
       .set("Row", "50")
       .set("ContainerNo", "");
-    return this.http.get<any[]>(`${this.apiUrl}`, { params });
+    return this.http.get<any[]>(`${environment.DMSUrl}`, { params });
   }
 
   getContainerDetailsByNumber(containerno: string): Observable<any> {
     const params = new HttpParams()
       .set("containerno", containerno)
-      .set("GeoId", "1")
+      .set("GeoId", environment.GeoId)
       .set("Row", "0");
-    return this.http.get(`${this.apiUrl}`, { params });
+    return this.http.get<any>(`${environment.DMSUrl}`, { params });
   }
 
   searchContainers(query: string): Observable<any[]> {
     const params = new HttpParams()
-      .set("GeoId", "1")
+      .set("GeoId", environment.GeoId)
       .set("Row", "0")
       .set("ContainerNo", query);
-    return this.http.get<any[]>(`${this.apiUrl}`, { params });
+    return this.http.get<any[]>(`${environment.DMSUrl}`, { params });
   }
 
   // getContainerById(ContainerNo: any): Observable<any> {
