@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'Built-In Node'
+    }
 
     environment {
         AZURE_CREDENTIALS_ID = 'UAT-azure-Jenkins-SP'
