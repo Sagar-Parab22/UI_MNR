@@ -93,31 +93,52 @@
             </ng-template>
           </td>
         </ng-container>
-        <td *ngIf="showActions">
-          <div class="flex justify-center items-center gap-2">
-            <button *ngIf="canEdit" (click)="handleEdit(row)" class="p-1">
-              <i
-                class="fa-regular fa-pen-to-square text-blue-600 cursor-pointer text-lg hover:text-blue-800"
-              ></i>
-            </button>
+        <td
+          *ngIf="showActions"
+          class="px-2 py-2 text-center flex items-center justify-center"
+        >
+          <ng-container *ngIf="canDelete; else toggleActions">
+            <div class="flex justify-center items-center gap-2">
+              <button *ngIf="canEdit" (click)="handleEdit(row)" class="p-1">
+                <i
+                  class="fa-regular fa-pen-to-square text-blue-600 cursor-pointer text-lg hover:text-blue-800"
+                ></i>
+              </button>
+              <button (click)="handleDelete(row)" class="p-1">
+                <i
+                  class="fa-solid fa-trash text-red-600 cursor-pointer text-lg hover:text-red-800"
+                ></i>
+              </button>
+            </div>
+          </ng-container>
 
-            <!-- <nz-icon
-                nzType="edit"
-                nzTheme="outline"
-                class="text-text-blue"
-              ></nz-icon> -->
-
-            <!-- <nz-icon
-                nzType="delete"
-                nzTheme="outline"
-                class="text-text-red"
-              ></nz-icon> -->
-            <button *ngIf="canDelete" (click)="handleDelete(row)" class="p-1">
-              <i
-                class="fa-solid fa-trash text-red-600 cursor-pointer text-lg hover:text-red-800"
-              ></i>
-            </button>
-          </div>
+          <!-- Toggle Switch -->
+          <ng-template #toggleActions>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only"
+                [checked]="row.IsActive"
+                (click)="onToggleClick(row, $event)"
+              />
+              <!-- Slim track -->
+              <span
+                class="block w-9 h-4 rounded-full border transition-colors duration-300"
+                [ngClass]="
+                  row.IsActive
+                    ? 'bg-green-600 border-green-700'
+                    : 'bg-red-700 border-red-800'
+                "
+              ></span>
+              <!-- Knob centered vertically and touching edge -->
+              <span
+                class="absolute top-[2px] left-[2px] h-3 w-3 rounded-full bg-gray-200 shadow-md transition-transform duration-300"
+                [style.transform]="
+                  row.IsActive ? 'translateX(20px)' : 'translateX(0)'
+                "
+              ></span>
+            </label>
+          </ng-template>
         </td>
       </tr>
     </tbody>

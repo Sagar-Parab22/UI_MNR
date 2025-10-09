@@ -46,9 +46,9 @@ export class SortableTableComponent<T> implements OnChanges {
   @Input() canDelete?: boolean;
   @Input() showActions: boolean = true;
   @Input() searchValue: any;
+  @Output() togglerow = new EventEmitter<any>();
 
   @Output() linkClick = new EventEmitter<any>();
-
   @Output() editRow = new EventEmitter<T>();
   @Output() deleteRow = new EventEmitter<T>();
 
@@ -60,15 +60,9 @@ export class SortableTableComponent<T> implements OnChanges {
   ngOnChanges(): void {
     this.data$.subscribe((data) => {
       this.rawData = [...data];
-
-      //this.tableDataSubject.next(this.rawData);
       this.updateView();
     });
   }
-
-  // get rawDataLength(): number {
-  //   return this.rawData.length;
-  // }
 
   private _searchTerm: string = "";
 
@@ -83,6 +77,24 @@ export class SortableTableComponent<T> implements OnChanges {
   }
   get searchTerm(): string {
     return this._searchTerm;
+  }
+
+  onToggleChange(row: any, event: Event): void {
+    const input = event.target as HTMLInputElement; // ✅ type cast in TS file
+    const checked = input.checked;
+    this.onToggleActive(row, checked);
+  }
+
+  onToggleActive(row: any, value: boolean): void {
+    const prev = row.IsActive;
+    row.IsActive = value;
+    this.togglerow.emit({ row, value });
+  }
+
+  onToggleClick(row: any, event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.togglerow.emit({ row, originalEvent: event });
   }
 
   sort(column: string) {

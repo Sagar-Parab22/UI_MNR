@@ -109,6 +109,7 @@ export class WorkOrderComponent
     this.getWorkOrderData();
     this.getForeManData();
     this.getSpDetails();
+    console.log("this.repairItem getspdetails:", this.repairItem);
 
     this.sharedService2.statusMessage$
       .pipe(takeUntil(this.destroy$))
@@ -215,6 +216,8 @@ export class WorkOrderComponent
   populateRepairItemsFormArray(): void {
     const repairItemsArray = this.WorkOrderForm.get("repairItems") as FormArray;
     repairItemsArray.clear();
+    console.log("this.repairItem:", this.repairItem);
+    console.log("this.repairItemsArray:", this.repairItemsArray);
     this.repairItem.forEach((item, index) => {
       const control = this.createRepairItemFormGroup(item);
       repairItemsArray.push(control);
@@ -227,6 +230,8 @@ export class WorkOrderComponent
         control.get("IssuanceRemark")?.enable();
       }
     });
+
+    console.log("repairItemsArray  populate :", repairItemsArray);
   }
 
   getRepairItemControl(index: number, controlName: string) {
@@ -239,14 +244,14 @@ export class WorkOrderComponent
   }
 
   syncFormDataWithRepairItems(): void {
-    const repairItemsArray = this.WorkOrderForm.get("repairItems") as FormArray;
-    this.repairItem.forEach((item, index) => {
-      if (repairItemsArray.at(index)) {
-        const formGroup = repairItemsArray.at(index) as FormGroup;
-        item.IssuanceQuantity = formGroup.get("IssuanceQuantity")?.value || 0;
-        item.IssuanceRemark = formGroup.get("IssuanceRemark")?.value || "";
-      }
-    });
+    // const repairItemsArray = this.WorkOrderForm.get("repairItems") as FormArray;
+    // this.repairItem.forEach((item, index) => {
+    //   if (repairItemsArray.at(index)) {
+    //     const formGroup = repairItemsArray.at(index) as FormGroup;
+    //     item.IssuanceQuantity = formGroup.get("IssuanceQuantity")?.value || 0;
+    //     item.IssuanceRemark = formGroup.get("IssuanceRemark")?.value || "";
+    //   }
+    // });
   }
 
   validateValue(item: any, index?: number): void {
@@ -462,6 +467,7 @@ export class WorkOrderComponent
               ...item,
               IsEditable: false,
             }));
+            console.log("this.repairItem spdetails:", this.repairItem);
             this.populateRepairItemsFormArray();
           }
         },

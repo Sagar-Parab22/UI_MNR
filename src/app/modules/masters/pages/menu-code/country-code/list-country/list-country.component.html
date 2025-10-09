@@ -116,21 +116,26 @@
           ✖
         </button>
       </div>
-      <div *ngIf="pendingDeleteRow" class="delete">
-        <span
-          >Do you want to InActive
-          <strong>{{ pendingDeleteRow?.Code }}</strong> Country Code?</span
-        >
+      <div *ngIf="pendingToggleRow" class="delete">
+        <span>
+          Do you want to set
+          <strong>{{
+            pendingToggleRow?.Code || pendingToggleRow?.Code
+          }}</strong>
+          to
+          <strong>{{ desiredToggleValue ? "Active" : "InActive" }}</strong
+          >?
+        </span>
         <div class="flex gap-2">
           <button
             class="ml-4 bg-bg-grey px-3 py-1 rounded"
-            (click)="confirmDelete()"
+            (click)="confirmToggle()"
           >
             Yes
           </button>
           <button
             class="ml-4 bg-text-blue text-white px-3 py-1 rounded"
-            (click)="cancelDelete()"
+            (click)="cancelToggle()"
           >
             No
           </button>
@@ -139,8 +144,8 @@
       <app-sortable-table
         [data$]="countryData$"
         [columns]="columns"
-        [canDelete]="canDeleteRow"
-        (deleteRow)="deleteRow($event)"
+        [canDelete]="false"
+        (togglerow)="onToggleRow($event)"
         [searchTerm]="searchForm.get('search')?.value"
       ></app-sortable-table>
     </div>

@@ -143,12 +143,15 @@ export class MastersService {
       });
   }
 
-  deleteCurrency(id?: string | number): Observable<CurrencyResponse[]> {
-    let headersObj: { [key: string]: string } = {};
-    if (id !== undefined && id !== null) {
-      const encodedId = btoa(id.toString());
-      headersObj["CurrencyID"] = encodedId;
-    }
+  deleteCurrency(
+    id: string | number,
+    isActive: boolean
+  ): Observable<CurrencyResponse[]> {
+    const headersObj: Record<string, string> = {
+      CurrencyID: btoa(id.toString()),
+      IsActive: String(!!isActive), // must be "true"/"false"
+    };
+
     return this.baseApiService.deleteWithHeaders<CurrencyResponse[]>(
       API_URLS.CURRENCY.CURRENCY,
       headersObj
@@ -177,15 +180,17 @@ export class MastersService {
       });
   }
 
-  deleteCountry(id?: string | number): Observable<CityResponse[]> {
-    let headersObj: { [key: string]: string } = {};
-    if (id !== undefined && id !== null) {
-      const encodedId = btoa(id.toString());
-      headersObj["CountryID"] = encodedId;
-    }
+  deleteCountry(
+    id: string | number,
+    isActive: boolean
+  ): Observable<CityResponse[]> {
+    const headers: Record<string, string> = {
+      CountryID: btoa(id.toString()),
+      IsActive: String(!!isActive), // "true"/"false"
+    };
     return this.baseApiService.deleteWithHeaders<CityResponse[]>(
       API_URLS.COUNTRY.COUNTRY,
-      headersObj
+      headers
     );
   }
 
@@ -205,12 +210,15 @@ export class MastersService {
     });
   }
 
-  deleteCity(id?: string | number): Observable<CityResponse[]> {
-    let headersObj: { [key: string]: string } = {};
-    if (id !== undefined && id !== null) {
-      const encodedId = btoa(id.toString());
-      headersObj["CityID"] = encodedId;
-    }
+  deleteCity(
+    id: string | number,
+    isActive: boolean
+  ): Observable<CityResponse[]> {
+    const headersObj: Record<string, string> = {
+      CityID: btoa(id.toString()),
+      IsActive: String(!!isActive), // "true" or "false"
+    };
+
     return this.baseApiService.deleteWithHeaders<CityResponse[]>(
       API_URLS.CITY.CITY,
       headersObj

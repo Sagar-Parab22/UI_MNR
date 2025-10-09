@@ -43,6 +43,8 @@ export class ListCurrencyComponent {
   sharedService = inject(SharedDataService);
   fb: FormBuilder = inject(FormBuilder);
   filteredRows: any[] = [];
+  pendingToggleRow: any = null;
+  desiredToggleValue = false;
 
   constructor(private excelExportService: ExcelExportService) {}
 
@@ -76,37 +78,43 @@ export class ListCurrencyComponent {
     this.getCurrency();
   }
 
-  promptDelete(row: any): void {
-    this.pendingDeleteCode = row.Code; // adjust if key is different
-    this.pendingDeleteId = row.ID;
+  onToggleRow(evt: { row: any; originalEvent?: Event }): void {
+    const row = evt?.row ?? evt;
+    this.pendingToggleRow = row;
+    this.desiredToggleValue = !row?.IsActive;
   }
 
-  confirmDelete(): void {
-    if (this.pendingDeleteRow?.ID) {
-      this.masterService.deleteCurrency(this.pendingDeleteRow.ID).subscribe({
-        next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
-          this.getCurrency();
-          this.clearDeletePrompt();
-        },
-        error: (err) => {
-          console.error("Delete failed:", err);
-          this.clearDeletePrompt();
-        },
-      });
+  confirmToggle(): void {
+    if (this.pendingToggleRow?.ID) {
+      this.masterService
+        .deleteCurrency(this.pendingToggleRow.ID, this.desiredToggleValue)
+        .subscribe({
+          next: () => {
+            this.sharedService.setSuccessMessage(
+              `${
+                this.pendingToggleRow.Code ?? this.pendingToggleRow.Code
+              } set to ${
+                this.desiredToggleValue ? "Active" : "InActive"
+              } successfully.`
+            );
+            this.getCurrency();
+            this.clearTogglePrompt();
+          },
+          error: (err) => {
+            console.error("Toggle failed:", err);
+            this.clearTogglePrompt();
+          },
+        });
     }
   }
 
-  cancelDelete(): void {
-    this.clearDeletePrompt();
+  cancelToggle(): void {
+    this.clearTogglePrompt();
   }
 
-  private clearDeletePrompt(): void {
-    this.pendingDeleteRow = null;
-  }
-
-  deleteRow(row: any): void {
-    this.pendingDeleteRow = row;
+  private clearTogglePrompt(): void {
+    this.pendingToggleRow = null;
+    this.desiredToggleValue = false;
   }
 
   // deleteRow(row: any): void {

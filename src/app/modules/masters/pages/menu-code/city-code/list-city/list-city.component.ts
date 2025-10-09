@@ -42,10 +42,9 @@ export class ListCityComponent {
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
   successMessage: string | null = null;
-  pendingDeleteCode: string | null = null;
-  pendingDeleteId: string | number | null = null;
-  pendingDeleteRow: any = null;
-  deleteMessage: string | null = null;
+
+  pendingToggleRow: any = null;
+  desiredToggleValue = false;
 
   constructor(private excelExportService: ExcelExportService) {}
 
@@ -58,23 +57,14 @@ export class ListCityComponent {
     this.sharedService.refresh$.subscribe(() => {
       this.getCity();
     });
+
     this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
-
-      // Auto-clear after 5 seconds
-      if (message) {
+      if (message)
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
-      }
     });
 
-    this.cityData$.subscribe((data) => {
-      this.filteredRows = data;
-    });
-  }
-
-  promptDelete(row: any): void {
-    this.pendingDeleteCode = row.CountryId;
-    this.pendingDeleteId = row.ID;
+    this.cityData$.subscribe((data) => (this.filteredRows = data));
   }
 
   onStatusChange(event: Event): void {
@@ -83,43 +73,50 @@ export class ListCityComponent {
     this.getCity();
   }
 
-  confirmDelete(): void {
-    if (this.pendingDeleteRow?.ID) {
-      this.masterService.deleteCity(this.pendingDeleteRow.ID).subscribe({
+  onToggleRow(evt: { row: any; originalEvent?: Event }): void {
+    const row = evt?.row ?? evt;
+    this.pendingToggleRow = row;
+    this.desiredToggleValue = !row?.IsActive;
+  }
+
+  confirmToggle(): void {
+    if (!this.pendingToggleRow?.ID) return;
+    this.masterService
+      .deleteCity(this.pendingToggleRow.ID, this.desiredToggleValue)
+      .subscribe({
         next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.CountryId} deleted successfully.`;
+          this.sharedService.setSuccessMessage(
+            `${
+              this.pendingToggleRow.Code ?? this.pendingToggleRow.Code
+            } set to ${
+              this.desiredToggleValue ? "Active" : "InActive"
+            } successfully.`
+          );
           this.getCity();
-          this.clearDeletePrompt();
+          this.clearTogglePrompt();
         },
         error: (err) => {
-          console.error("Delete failed:", err);
-          this.clearDeletePrompt();
+          console.error("Toggle failed:", err);
+          this.clearTogglePrompt();
         },
       });
-    }
   }
 
-  cancelDelete(): void {
-    this.clearDeletePrompt();
+  cancelToggle(): void {
+    this.clearTogglePrompt();
   }
 
-  private clearDeletePrompt(): void {
-    this.pendingDeleteRow = null;
-  }
-
-  deleteRow(row: any): void {
-    this.pendingDeleteRow = row;
+  private clearTogglePrompt(): void {
+    this.pendingToggleRow = null;
+    this.desiredToggleValue = false;
   }
 
   getCity() {
     const status = this.searchForm.get("status")?.value;
     this.cityData$ = this.masterService.getCityList().pipe(
       map((components: CityResponse[]) => {
-        if (status === "Active") {
-          return components.filter((comp) => comp.IsActive);
-        } else if (status === "InActive") {
-          return components.filter((comp) => !comp.IsActive);
-        }
+        if (status === "Active") return components.filter((c) => c.IsActive);
+        if (status === "InActive") return components.filter((c) => !c.IsActive);
         return components;
       })
     );
@@ -134,12 +131,11 @@ export class ListCityComponent {
       },
       {}
     );
-
     const filteredData = (this.filteredRows || []).map((row: any) => {
       const filteredRow: any = {};
-      visibleColumnKeys.forEach((key) => {
-        filteredRow[columnLabels[key]] = row[key];
-      });
+      visibleColumnKeys.forEach(
+        (key) => (filteredRow[columnLabels[key]] = row[key])
+      );
       return filteredRow;
     });
 

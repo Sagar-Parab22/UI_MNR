@@ -43,6 +43,8 @@ export class ListCountryComponent {
   sharedService = inject(SharedDataService);
   fb: FormBuilder = inject(FormBuilder);
   filteredRows: any[] = [];
+  pendingToggleRow: any = null;
+  desiredToggleValue = false;
 
   constructor(private excelExportService: ExcelExportService) {}
 
@@ -89,37 +91,39 @@ export class ListCountryComponent {
   //     });
   // }
 
-  promptDelete(row: any): void {
-    this.pendingDeleteCode = row.Code; // adjust if key is different
-    this.pendingDeleteId = row.ID;
+  onToggleRow(evt: { row: any; originalEvent?: Event }): void {
+    const row = evt?.row ?? evt;
+    this.pendingToggleRow = row;
+    this.desiredToggleValue = !row?.IsActive;
   }
 
-  confirmDelete(): void {
-    if (this.pendingDeleteRow?.ID) {
-      this.masterService.deleteCountry(this.pendingDeleteRow.ID).subscribe({
-        next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
-          this.getCountry();
-          this.clearDeletePrompt();
-        },
-        error: (err) => {
-          console.error("Delete failed:", err);
-          this.clearDeletePrompt();
-        },
-      });
+  confirmToggle(): void {
+    if (this.pendingToggleRow?.ID) {
+      this.masterService
+        .deleteCountry(this.pendingToggleRow.ID, this.desiredToggleValue)
+        .subscribe({
+          next: () => {
+            this.deleteMessage = `${this.pendingToggleRow.Code} set to ${
+              this.desiredToggleValue ? "Active" : "InActive"
+            } successfully.`;
+            this.getCountry();
+            this.clearTogglePrompt();
+          },
+          error: (err) => {
+            console.error("Toggle failed:", err);
+            this.clearTogglePrompt();
+          },
+        });
     }
   }
 
-  cancelDelete(): void {
-    this.clearDeletePrompt();
+  cancelToggle(): void {
+    this.clearTogglePrompt();
   }
 
-  private clearDeletePrompt(): void {
-    this.pendingDeleteRow = null;
-  }
-
-  deleteRow(row: any): void {
-    this.pendingDeleteRow = row;
+  private clearTogglePrompt(): void {
+    this.pendingToggleRow = null;
+    this.desiredToggleValue = false;
   }
 
   getCountry() {
