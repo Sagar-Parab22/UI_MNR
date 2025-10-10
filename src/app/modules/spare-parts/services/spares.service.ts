@@ -129,10 +129,10 @@ export class SparesService {
     );
   }
 
-  uploadSparePart(id: string | number) {
+  uploadSparePart(id: string | number, isApproval: boolean = true) {
     const headers = new HttpHeaders({
       ID: id.toString(),
-      IsApproval: "true",
+      IsApproval: isApproval.toString(),
     });
     return this.http.get("spare-part/upload", { headers });
   }
@@ -176,10 +176,10 @@ export class SparesService {
       { headers }
     );
   }
-  getInventoryListById(id: string | number): Observable<any> {
+  getInventoryListById(id: string | number, isApproval: boolean = false): Observable<any> {
     const headersObj = {
       ID: id.toString(),
-      IsApproval: "false",
+      IsApproval: isApproval.toString(),
     };
     return this.baseApiService.getWithHeaders(
       API_URLS.SPAREPARTS_INVENTORY_FILES.VIEWINVENTORY,

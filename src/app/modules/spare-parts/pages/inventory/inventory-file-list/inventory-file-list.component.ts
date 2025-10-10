@@ -127,7 +127,7 @@ export class InventoryFileListComponent implements OnInit {
         this.sparePartsList$.next(formatted);
       },
       error: (err) => {
-        console.error("Error loading inventory list:", err);
+        // Error loading inventory list - handled silently
         this.sparePartsList$.next([]);
       },
     });
@@ -139,7 +139,9 @@ export class InventoryFileListComponent implements OnInit {
       return;
     }
 
-    this.sparesService.uploadSparePart(row.id).subscribe({
+    // Determine if this is an approved item based on status
+    const isApproved = row.status === 'Approved';
+    this.sparesService.uploadSparePart(row.id, isApproved).subscribe({
       next: (response) => {
         // Navigate to po-view page with the file ID
         this.router.navigate(["/spares/inventory/po-view"], {
@@ -147,7 +149,7 @@ export class InventoryFileListComponent implements OnInit {
         });
       },
       error: (error) => {
-        console.error("Upload failed:", error);
+        // Upload failed - handled silently
       },
     });
   }

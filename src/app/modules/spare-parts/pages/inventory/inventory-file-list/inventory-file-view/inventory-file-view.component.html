@@ -4,13 +4,37 @@
     >Spare Parts Inventory Files</a
   >
   <span class="text-text-grey"> &gt;&gt; </span>
-  <span>SparePartStockList (1).xlsx</span>
+  <span>{{ fileData?.FileName || 'SparePartStockList (1).xlsx' }}</span>
 </div>
 
 <!-- File name -->
 <div class="w-full border border-border-grey p-4 bg-white text-400">
   <div class="py-2 text-700-title" *ngIf="isTableView">
-    SparePartStockList (1).xlsx
+    {{ fileData?.FileName || 'SparePartStockList (1).xlsx' }}
+  </div>
+
+  <!-- Header Information -->
+  <div class="grid grid-cols-4 gap-4 mb-6" *ngIf="fileData">
+    <div>
+      <label class="block font-medium mb-1">GR Number</label>
+      <p>{{ fileData?.GRNumber }}</p>
+    </div>
+    <div>
+      <label class="block font-medium mb-1">Status</label>
+      <span class="text-yellow-500 font-medium">{{ fileData?.Status }}</span>
+    </div>
+    <div>
+      <label class="block font-medium mb-1">PO Number</label>
+      <p>{{ fileData?.PONumber }}</p>
+    </div>
+    <div>
+      <label class="block font-medium mb-1">Approved/Rejected By</label>
+      <span>{{ fileData?.Approver }}</span>
+    </div>
+    <div class="col-span-2">
+      <label class="block font-medium mb-1">Remark</label>
+      <p class="text-red-600">{{ fileData?.Remark }}</p>
+    </div>
   </div>
 
   <!-- Data Table -->

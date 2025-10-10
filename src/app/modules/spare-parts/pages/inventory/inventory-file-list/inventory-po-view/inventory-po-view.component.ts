@@ -30,33 +30,46 @@ export class InventoryPoViewComponent {
       this.fileId = params["id"];
 
       if (this.fileId) {
-        // Get file metadata
-        this.spare.getInventoryLists().subscribe({
+        // First, try to get data for approved items
+        this.spare.uploadSparePart(this.fileId, true).subscribe({
           next: (data: any) => {
-            const matched = data.find(
-              (item: any) => item.id === Number(this.fileId)
-            );
-            if (matched) {
-              this.fileData = matched;
+            if (data && data.length > 0) {
+              // This is an approved item - data contains both header and line items
+              this.fileData = data[0]; // Header information
+              this.partList = data;    // Line items (same data contains both)
+            } else {
+              // Try to get data for uploaded items
+              this.spare.uploadSparePart(this.fileId, false).subscribe({
+                next: (uploadedData: any) => {
+                  if (uploadedData && uploadedData.length > 0) {
+                    // This is an uploaded item - data contains both header and line items
+                    this.fileData = uploadedData[0]; // Header information
+                    this.partList = uploadedData;    // Line items (same data contains both)
+                  } else {
+                    // No data found for ID
+                  }
+                },
+                error: (err) => {
+                  // Error fetching uploaded item data - handled silently
+                }
+              });
             }
           },
           error: (error: any) => {
-            console.error("Error fetching inventory file list:", error);
-          },
-        });
-
-        // Get the uploaded spare part data
-        this.spare.uploadSparePart(this.fileId).subscribe({
-          next: (response: any) => {
-            if (Array.isArray(response)) {
-              this.partList = response;
-            } else if (response && typeof response === "object") {
-              this.partList = [response];
-            }
-          },
-          error: (err) => {
-            console.error("Error fetching spare part data:", err);
-          },
+            // Error fetching approved item data - trying fallback
+            // If approved item fails, try uploaded item
+            this.spare.uploadSparePart(this.fileId, false).subscribe({
+              next: (uploadedData: any) => {
+                if (uploadedData && uploadedData.length > 0) {
+                  this.fileData = uploadedData[0]; // Header information
+                  this.partList = uploadedData;    // Line items (same data contains both)
+                }
+              },
+              error: (err) => {
+                // Error fetching uploaded item data (fallback) - handled silently
+              }
+            });
+          }
         });
       }
     });
