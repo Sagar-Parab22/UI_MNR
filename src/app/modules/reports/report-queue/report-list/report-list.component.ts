@@ -71,16 +71,10 @@ export class ReportListComponent implements OnInit {
       this.applyFilter(value);
     });
 
-    this.populateReportList();
-
-    this.rows = [...this.originalRows];
-    this.filteredRows = [...this.originalRows];
-
     this.filterForm.valueChanges.subscribe(() => this.applyFilter());
 
-    this.applyFilter();
-    this.updatePagedRows();
     this.getReportTypes();
+    this.populateReportList();
 
     this.sharedService2.statusMessage$.subscribe((message) => {
       this.statusMessage = message;
@@ -109,10 +103,11 @@ export class ReportListComponent implements OnInit {
       .getReportList()
       .subscribe((response: ReportQueueItem[]) => {
         console.log(response);
-        this.pagedRows = response;
         this.rows = response;
         this.originalRows = [...this.rows];
         this.filteredRows = [...this.rows];
+        this.currentPage = 1; // Reset to first page when new data arrives
+        this.updatePagedRows(); // Update pagination with new data
         this.applyFilter();
       });
   }
@@ -228,15 +223,11 @@ export class ReportListComponent implements OnInit {
 
   fetchReportTypes() {
     const reportTypes = this.filterForm.get("reportType")?.value;
-    let filterData = this.originalRows;
     if (reportTypes && reportTypes !== "All" && reportTypes !== "") {
-      filterData = this.originalRows.filter((item) => {
-        return (
-          (item.ReportName ?? "").toString().toLowerCase().trim() ===
-          reportTypes.toString().toLowerCase().trim()
-        );
-      });
+      this.filterForm.get("reportType")?.setValue(reportTypes);
+      this.applyFilter(); // Re-apply filters to update the display
+    } else {
+      this.applyFilter(); // Re-apply filters for "All" case
     }
-    this.pagedRows = filterData;
   }
 }
