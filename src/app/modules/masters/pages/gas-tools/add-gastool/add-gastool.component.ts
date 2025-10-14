@@ -60,8 +60,8 @@ export class AddGastoolComponent {
       ControlDate: ["", Validators.required],
       DateOfPurchase: ["", Validators.required],
       IsActive: [true],
-      CrtByTokenID: [UserUtil.getUserDetailID()],
-      MdByTokenID: [UserUtil.getUserDetailID()],
+      // CrtByTokenID: [UserUtil.getUserDetailID()],
+      //MdByTokenID: [UserUtil.getUserDetailID()],
       ...getAuditFields(this.fb, isEditMode ? "edit" : "create").controls,
     });
 

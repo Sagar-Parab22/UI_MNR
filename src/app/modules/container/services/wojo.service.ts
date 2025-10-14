@@ -241,17 +241,12 @@ export class WorkJobOrderService {
           response.description || "Work Order Deleted Successfully.";
         this.sharedService2.setStatusMessage(message, "success");
 
-        // Prepare payload
         const payload = {
           siteId: this.siteID,
           estimateId: EstiamteID,
-          screenName: "DamageReporting",
+          screenName: "WorkJobOrder",
           userId: this.userCrtBy ?? 0,
         };
-
-        console.log("🔹 Calling addScreenEstimateStatus", payload);
-
-        // 🔹 Chain API call properly
         this.containerService.addScreenEstimateStatus(payload).subscribe({
           next: (res) => {
             this.router.navigate(["/container"]);

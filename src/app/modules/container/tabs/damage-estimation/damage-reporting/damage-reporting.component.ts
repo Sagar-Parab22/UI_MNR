@@ -224,7 +224,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     });
 
     this.IsEstimateApproved();
-    this.getScreenEstimateStatus();
+    //this.getScreenEstimateStatus();
   }
 
   IsEstimateApproved() {

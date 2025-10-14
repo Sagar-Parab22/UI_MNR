@@ -36,7 +36,7 @@ export class InventoryPoViewComponent {
             if (data && data.length > 0) {
               // This is an approved item - data contains both header and line items
               this.fileData = data[0]; // Header information
-              this.partList = data;    // Line items (same data contains both)
+              this.partList = data; // Line items (same data contains both)
             } else {
               // Try to get data for uploaded items
               this.spare.uploadSparePart(this.fileId, false).subscribe({
@@ -44,14 +44,14 @@ export class InventoryPoViewComponent {
                   if (uploadedData && uploadedData.length > 0) {
                     // This is an uploaded item - data contains both header and line items
                     this.fileData = uploadedData[0]; // Header information
-                    this.partList = uploadedData;    // Line items (same data contains both)
+                    this.partList = uploadedData; // Line items (same data contains both)
                   } else {
                     // No data found for ID
                   }
                 },
                 error: (err) => {
                   // Error fetching uploaded item data - handled silently
-                }
+                },
               });
             }
           },
@@ -62,14 +62,14 @@ export class InventoryPoViewComponent {
               next: (uploadedData: any) => {
                 if (uploadedData && uploadedData.length > 0) {
                   this.fileData = uploadedData[0]; // Header information
-                  this.partList = uploadedData;    // Line items (same data contains both)
+                  this.partList = uploadedData; // Line items (same data contains both)
                 }
               },
               error: (err) => {
                 // Error fetching uploaded item data (fallback) - handled silently
-              }
+              },
             });
-          }
+          },
         });
       }
     });
@@ -85,7 +85,7 @@ export class InventoryPoViewComponent {
   }
 
   onApprove(): void {
-    if (!this.fileData?.id) return;
+    if (!this.fileData?.ID) return;
 
     const payload = {
       ID: this.fileData.id,

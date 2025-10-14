@@ -72,6 +72,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   userCrtBy: any;
   totalJobOrders = 0;
   selectedCount = 0;
+  isSubmitted = false;
+
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   updateJobOrderFlagChange(event: boolean) {
     this.updateJobOrderFlag = event;
@@ -104,6 +106,8 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
     this.sharedData.data$.pipe(takeUntil(this.destroy$)).subscribe((arr) => {
       this.selectedCount = Array.isArray(arr) ? arr.length : 0;
     });
+
+    //this.getScreenEstimateStatus();
   }
 
   print() {
@@ -202,6 +206,34 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
       )
       .subscribe({
         complete: () => this.logger?.info("All job orders processed"),
+      });
+  }
+
+  getScreenEstimateStatus() {
+    if (!this.EstimateID) return;
+
+    this.containerService
+      .getScreenEstimateStatus(this.EstimateID)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          const status = (
+            data?.DashboardStatus ??
+            data?.Status ??
+            data?.status ??
+            (Array.isArray(data) && data[0]?.DashboardStatus) ??
+            (Array.isArray(data) && data[0]?.Status) ??
+            (Array.isArray(data) && data[0]?.status) ??
+            ""
+          )
+            .toString()
+            .toUpperCase();
+
+          this.isSubmitted = status === "C";
+        },
+        error: () => {
+          this.isSubmitted = false;
+        },
       });
   }
 
