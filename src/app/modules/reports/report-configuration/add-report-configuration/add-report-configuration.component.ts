@@ -14,7 +14,10 @@ import {
 } from "../../../../shared/components/sortable-table/sortable-table.component";
 import { LIST_DEPOT_CONTAINERS_COLUMNS } from "../../../container/table-configs/depot-containers.columns";
 import { Observable, of } from "rxjs";
-import { LIST_REPORT_CONFIGURATION_COLUMNS } from "../../table-configs/report.columns";
+import {
+  LIST_REPORT_CONFIGURATION_COLUMNS,
+  LIST_REPORT_CONFIGURATION_PARAMETERS_COLUMNS,
+} from "../../table-configs/report.columns";
 import { ReportsService } from "../../services/reports.service";
 import { getAuditFields } from "../../../../shared/utils/form.utils";
 import {
@@ -43,7 +46,7 @@ export class AddReportConfigurationComponent {
   fileTypes: string[] = ["PDF", "XLSX", "DOCX"];
   queryName = "";
   queries: any[] = [];
-  columns: TableColumnSort[] = LIST_REPORT_CONFIGURATION_COLUMNS;
+  columns: TableColumnSort[] = LIST_REPORT_CONFIGURATION_PARAMETERS_COLUMNS;
   reportConfigData$ = new Observable<any>();
   queryNameList: ReportQueryName[] = [];
   mnrmReportParameters: any[] = [];
@@ -146,10 +149,10 @@ export class AddReportConfigurationComponent {
       sourceQuery: [""],
       queryName: [""],
       paramID: [0],
-      labelName: [""],
-      fieldName: [""],
-      fieldType: [""],
-      isMandatory: [false],
+      labelName: ["", Validators.required],
+      fieldName: ["", Validators.required],
+      fieldType: ["", Validators.required],
+      isMandatory: [false, Validators.required],
       isActive: [true],
       mnrmReportQueries: this.fb.array([]),
     });

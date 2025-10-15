@@ -182,7 +182,12 @@
       ></textarea>
     </div>
     <div class="flex justify-end mt-1 mb-1">
-      <button type="button" class="btn-cancel" (click)="addParameter()">
+      <button
+        type="button"
+        class="btn-cancel"
+        (click)="addParameter()"
+        [disabled]="reportForm.invalid || isSubmitting"
+      >
         {{ paramterBtnText }}
       </button>
     </div>
@@ -194,7 +199,7 @@
             pendingDeleteRow?.Code ||
             pendingDeleteRow?.ParameterFieldName
         }}</strong>
-        Component Code?
+        Parameter?
       </span>
       <div class="flex gap-2">
         <button

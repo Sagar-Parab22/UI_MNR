@@ -17,3 +17,14 @@ export const LIST_REPORT_CONFIGURATION_COLUMNS: TableColumnSort[] = [
   { field: "CrtDate", label: "Created On", isSortable: true },
   { field: "RdlFilePath", label: "	RDL File Path", isSortable: true },
 ];
+
+export const LIST_REPORT_CONFIGURATION_PARAMETERS_COLUMNS: TableColumnSort[] = [
+  { field: "Label", label: "Label Name", isSortable: true },
+  {
+    field: "ParameterFieldName",
+    label: "Parameter Field Name",
+    isSortable: true,
+  },
+  { field: "Type", label: "Field Type", isSortable: true },
+  { field: "IsMandatory", label: "Is Mandatory?", isSortable: true },
+];
