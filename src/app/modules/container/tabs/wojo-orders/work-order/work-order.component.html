@@ -208,7 +208,7 @@
     <button
       type="button"
       class="btn-warning"
-      *ngIf="!this.containerService.WoJobStatus"
+      *ngIf="DashboardStatus === 'W'"
       (click)="showDeleteConfirmation()"
     >
       Delete Work Order
@@ -216,7 +216,7 @@
     <button
       type="button"
       class="btn-add text-white"
-      *ngIf="!this.containerService.WoJobStatus"
+      *ngIf="DashboardStatus === 'W'"
       (click)="updateWorkOrderData()"
     >
       Update Work Order

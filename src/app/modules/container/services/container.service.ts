@@ -285,9 +285,13 @@ export class ContainerService {
         if (res[0].Status === "N") {
           this.approveStatus = false;
         }
+        if (res[0].JobOrderStatus === "C") {
+          this.WoJobStatus = false;
+        }
         if (res[0].JobOrderStatus === "P") {
           this.WoJobStatus = true;
         }
+
         // this.damageReportingType = res.Type;
       }
     });

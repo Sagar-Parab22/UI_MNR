@@ -73,7 +73,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   totalJobOrders = 0;
   selectedCount = 0;
   isSubmitted = false;
-  estimateStatus: any = "";
+  DashboardStatus: any = "";
 
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   updateJobOrderFlagChange(event: boolean) {
@@ -103,7 +103,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
 
     this.containerService.getScreenEstimateStatus(this.estimateId).subscribe({
       next: (res) => {
-        this.estimateStatus = res;
+        this.DashboardStatus = (res?.DashboardStatus || res || "").trim();
       },
       error: (err) => console.error(err),
     });
