@@ -122,7 +122,7 @@ export class ReportListComponent implements OnInit {
         val?.toString().toLowerCase().includes(searchTerm)
       );
       const matchesType =
-        reportType === "All" ? true : row.ReportType === reportType;
+        reportType === "All" ? true : row.ReportName === reportType;
       return matchesSearch && matchesType;
     });
 
