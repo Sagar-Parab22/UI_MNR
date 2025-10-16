@@ -73,7 +73,7 @@ export class WojoOrdersComponent extends LoggerHolderMixin(
   totalJobOrders = 0;
   selectedCount = 0;
   isSubmitted = false;
-  estimateStatus: string = "";
+  estimateStatus: any = "";
 
   confirmationCallback: ((confirmed: boolean) => void) | null = null;
   updateJobOrderFlagChange(event: boolean) {

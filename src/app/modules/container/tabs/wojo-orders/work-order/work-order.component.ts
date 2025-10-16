@@ -82,7 +82,7 @@ export class WorkOrderComponent
   private sharedService2 = inject(SharedDataService2);
   consumedIssuance: ConsumedIssuance[] = [];
   userCrtBy: any;
-  estimateStatus: string = "";
+  estimateStatus: any = "";
 
   constructor(
     public inject: Injector,

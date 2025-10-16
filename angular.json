@@ -59,7 +59,8 @@
                   "maximumError": "1MB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+               "outputPath": "dist/mnr/Demo"
             },
             "dev": {
               "optimization": false,
@@ -81,7 +82,8 @@
                   "replace": "src/environment/environment.ts",
                   "with": "src/environment/environment.qa.ts"
                 }
-              ]
+              ],
+               "outputPath": "dist/mnr/qa"
             },
             "uat": {
               "optimization": false,
@@ -92,7 +94,8 @@
                   "replace": "src/environment/environment.ts",
                   "with": "src/environment/environment.uat.ts"
                 }
-              ]
+              ],
+               "outputPath": "dist/mnr/uat"
             },
             "vapt": {
               "optimization": false,
@@ -103,7 +106,8 @@
                   "replace": "src/environment/environment.ts",
                   "with": "src/environment/environment.vapt.ts"
                 }
-              ]
+              ],
+              "outputPath": "dist/mnr/vapt"
             }
           },
           "defaultConfiguration": "prod"
