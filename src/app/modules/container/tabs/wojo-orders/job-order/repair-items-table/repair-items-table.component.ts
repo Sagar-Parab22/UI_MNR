@@ -48,25 +48,21 @@ export class RepairItemsTableComponent implements OnInit {
       return [];
     }
 
-    // if (this.filterIndex === null) return this.repairItemList;
-    // return this.repairItemList.filter((_, idx) => idx === this.filterIndex);
+    console.log("group by repialist:", this.repairItemList);
 
-    const grouped = this.repairItemList.reduce((acc, item) => {
-      const key = item.EstimateDetailID;
-      if (!acc[key]) acc[key] = [];
-      acc[key].push(item);
-      return acc;
-    }, {} as Record<number, typeof this.repairItemList>);
-
-    // convert to array of groups
+    const grouped = this.repairItemList
+      .filter((item) => item.JobOrderStatus === "P")
+      .reduce((acc, item) => {
+        const key = item.EstimateDetailID;
+        if (!acc[key]) acc[key] = [];
+        acc[key].push(item);
+        return acc;
+      }, {} as Record<number, typeof this.repairItemList>);
     const groupedArray = Object.values(grouped);
-
-    // if index not set, return all groups
     if (this.filterIndex === null) return groupedArray.flat();
-
-    // else return only that group
     return groupedArray[this.filterIndex] || [];
   }
+
   onQuantityChange(item: JobOrderDetail) {
     this.quantityChange.emit(item);
   }

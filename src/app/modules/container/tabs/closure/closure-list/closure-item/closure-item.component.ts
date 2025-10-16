@@ -201,6 +201,7 @@ export class ClosureItemComponent
     });
 
     this.getSpDetails();
+    // this.getPendingJobOrderCompletionList(this.EstimateID, 4);
 
     this.getStaffDetails();
   }
@@ -324,6 +325,13 @@ export class ClosureItemComponent
             this.ClosureForm.get("AssignedTo")?.setValue(
               this.pendingJobOrderCompletionList.AssignedTo
             );
+
+            //Added on 15/10/2025
+            //this.repairItemList = data[this.index].RepairItemList || [];
+            this.repairItemList = data.map((item) => ({
+              ...item,
+              IsEditable: false,
+            }));
 
             // this.ClosureForm.get("startTime")?.setValue(
             //   formatToDateTimeLocal(this.pendingJobOrderCompletionList?.AssignedOn)

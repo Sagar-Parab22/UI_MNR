@@ -7,9 +7,12 @@
         [disabled]="step.status === 'disabled'"
         class="h-[40px] px-6 py-2 text-400-title transition-all duration-150 mr-[5px] mb-0 rounded-tl-lg rounded-tr-lg"
         [ngClass]="{
-          'bg-white text-black border border-b-0 border-[#0083FD] -mb-[1px]': currentStep === i,
-          'bg-[#3799F5] text-white hover:text-white': currentStep !== i && step.status !== 'disabled',
-          'bg-blue-100 text-gray-400 border border-blue-100 cursor-not-allowed': step.status === 'disabled'
+          'bg-white text-black border border-b-0 border-[#0083FD] -mb-[1px]':
+            currentStep === i,
+          'bg-[#3799F5] text-white hover:text-white':
+            currentStep !== i && step.status !== 'disabled',
+          'bg-blue-100 text-gray-400 border border-blue-100 cursor-not-allowed':
+            step.status === 'disabled'
         }"
       >
         {{ step.label }}
@@ -18,11 +21,23 @@
   </div>
 
   <!-- Tabs Content Area -->
-  <div class="p-4 border border-border-grey bg-white shadow-sm -mt-[1px] rounded-b-md">
+  <div
+    class="p-4 border border-border-grey bg-white shadow-sm -mt-[1px] rounded-b-md"
+  >
     <ng-container [ngSwitch]="currentStep">
-      <app-damage-reporting *ngSwitchCase="0" (submitted)="completeStep()"></app-damage-reporting>
-      <app-approve-estimation *ngSwitchCase="1" (submitted)="completeStep()" (goBack)="prevStep()"></app-approve-estimation>  
-        <app-wojo-orders *ngSwitchCase="2" (submitted)="completeStep()"></app-wojo-orders>
+      <app-damage-reporting
+        *ngSwitchCase="0"
+        (submitted)="completeStep()"
+      ></app-damage-reporting>
+      <app-approve-estimation
+        *ngSwitchCase="1"
+        (submitted)="completeStep()"
+        (goBack)="prevStep()"
+      ></app-approve-estimation>
+      <app-wojo-orders
+        *ngSwitchCase="2"
+        (submitted)="completeStep()"
+      ></app-wojo-orders>
       <app-closure *ngSwitchCase="3" (submitted)="completeStep()"></app-closure>
     </ng-container>
   </div>

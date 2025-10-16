@@ -120,6 +120,7 @@ export interface RepairItem {
 }
 
 export interface JobOrderDetail {
+  JobOrderStatus?: string;
   ADRIRIDName: string;
   AssignedTo: number | null;
   AsteCase: string;

@@ -82,6 +82,7 @@ export class WorkOrderComponent
   private sharedService2 = inject(SharedDataService2);
   consumedIssuance: ConsumedIssuance[] = [];
   userCrtBy: any;
+  estimateStatus: string = "";
 
   constructor(
     public inject: Injector,
@@ -104,6 +105,13 @@ export class WorkOrderComponent
       .subscribe((params) => {
         this.estimateId = params["id"];
       });
+
+    this.containerService.getScreenEstimateStatus(this.estimateId).subscribe({
+      next: (res) => {
+        this.estimateStatus = res;
+      },
+      error: (err) => console.error(err),
+    });
 
     this.initializeForm();
     this.getWorkOrderData();

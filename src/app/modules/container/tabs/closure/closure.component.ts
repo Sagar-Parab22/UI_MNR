@@ -1,4 +1,12 @@
-import { Component, EventEmitter, Injector, OnDestroy, OnInit, Output, inject } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Injector,
+  OnDestroy,
+  OnInit,
+  Output,
+  inject,
+} from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { LoggerHolderMixin } from "../../../../shared/mixins/Logger.mixin";
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -52,13 +60,13 @@ export class ClosureComponent
   }
 
   getPendingJobOrderCompletionList(): void {
+    debugger;
     this.activatedRoute.queryParams.subscribe((params: any) => {
       const containerId = params["id"];
       this.EstimateID = containerId;
     });
-    const estimateID = this.EstimateID;
+    const estimateID = Number(this.EstimateID);
     const siteID = 4;
-     ;
     this.clouserService
       .getCompleteJobOrderList(estimateID, siteID)
       .pipe(takeUntil(this.destroy$))

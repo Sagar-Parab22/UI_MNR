@@ -30,6 +30,7 @@ export class ContainerService {
   approveStatus: boolean = false;
   WoJobStatus: boolean = false;
   EstimationID: any;
+  estimateStatus: string = "";
 
   constructor(
     private baseApiService: BaseApiService,

@@ -98,15 +98,13 @@ export class TabsComponent implements OnInit {
       this.router.navigate(["/container"]);
     }
   }
-
   getScreenEstimateStatus() {
-    debugger;
     this.containerService
       .getScreenEstimateStatus(this.EstimationID)
       .subscribe((data) => {
         console.log("data", data);
 
-        const codeFromBackend = data?.DashboardStatus; // e.g., 'W'
+        const codeFromBackend = data?.DashboardStatus; // e.g., 'C'
         const stepIndex = this.steps.findIndex(
           (step) => step.code === codeFromBackend
         );
@@ -114,12 +112,13 @@ export class TabsComponent implements OnInit {
         if (stepIndex !== -1) {
           this.currentStep = stepIndex;
 
-          // Mark previous steps as completed or active
           for (let i = 0; i < this.steps.length; i++) {
             if (i < stepIndex) {
               this.steps[i].status = "completed";
-            } else if (i === stepIndex) {
-              this.steps[i].status = "active";
+            }
+            // 👇 KEY CHANGE:
+            else if (i === stepIndex) {
+              this.steps[i].status = "disabled"; // disable current tab
             } else {
               this.steps[i].status = "disabled";
             }
