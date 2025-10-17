@@ -58,8 +58,6 @@ export class TabsComponent implements OnInit {
       this.EstimationID = params["id"];
       this.getScreenEstimateStatus();
     });
-
-    console.log("EstimationID", this.EstimationID);
   }
 
   goToStep(index: number) {
@@ -98,31 +96,26 @@ export class TabsComponent implements OnInit {
       this.router.navigate(["/container"]);
     }
   }
+  private setStatusesForIndex(stepIndex: number) {
+    for (let i = 0; i < this.steps.length; i++) {
+      if (i < stepIndex) this.steps[i].status = "completed";
+      else if (i === stepIndex) this.steps[i].status = "active";
+      else this.steps[i].status = "disabled";
+    }
+    this.currentStep = stepIndex;
+  }
+
   getScreenEstimateStatus() {
     this.containerService
       .getScreenEstimateStatus(this.EstimationID)
       .subscribe((data) => {
-        console.log("data", data);
-
-        const codeFromBackend = data?.DashboardStatus; // e.g., 'C'
+        const codeFromBackend = data?.DashboardStatus;
         const stepIndex = this.steps.findIndex(
           (step) => step.code === codeFromBackend
         );
-
         if (stepIndex !== -1) {
-          this.currentStep = stepIndex;
-
-          for (let i = 0; i < this.steps.length; i++) {
-            if (i < stepIndex) {
-              this.steps[i].status = "completed";
-            }
-            // 👇 KEY CHANGE:
-            else if (i === stepIndex) {
-              this.steps[i].status = "disabled"; // disable current tab
-            } else {
-              this.steps[i].status = "disabled";
-            }
-          }
+          // NOTE: make the backend's current step 'active' (not disabled)
+          this.setStatusesForIndex(stepIndex);
         }
       });
   }

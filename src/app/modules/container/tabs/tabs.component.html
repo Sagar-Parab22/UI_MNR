@@ -4,7 +4,6 @@
     <ng-container *ngFor="let step of steps; let i = index">
       <button
         (click)="goToStep(i)"
-        [disabled]="step.status === 'disabled'"
         class="h-[40px] px-6 py-2 text-400-title transition-all duration-150 mr-[5px] mb-0 rounded-tl-lg rounded-tr-lg"
         [ngClass]="{
           'bg-white text-black border border-b-0 border-[#0083FD] -mb-[1px]':
