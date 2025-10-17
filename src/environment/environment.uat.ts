@@ -24,7 +24,7 @@ export const environment = {
 
   EntraUserAPIUrl: "https://cma-jeddah-uat.logstarerp.com/umapi/umn/v1/",
 
-  logoutUrl: "https://cma-jeddah-uat.logstarerp.com/ueapi/api/Auth/logout",
+  logoutUrl: "https://cmajeddahuatueapi.logstarerp.com/api/Auth/logout",
   homeUrl: "https://cmajeddahuatue.logstarerp.com/apppallet",
 
   //------------------------------------------------------------------------------------------------//
