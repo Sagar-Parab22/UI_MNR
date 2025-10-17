@@ -85,13 +85,13 @@ export class InventoryPoViewComponent {
   }
 
   onApprove(): void {
-    if (!this.fileData?.ID) return;
+    if (!this.fileData?.UploadID) return;
 
     const payload = {
-      ID: this.fileData.id,
+      ID: this.fileData.UploadID,
       IsApproval: true,
       Type: "A",
-      Remark: this.fileData.remark || "",
+      Remark: this.fileData.Remark || "",
     };
 
     this.spare.inventoryStatusUpdate(payload).subscribe({
@@ -113,13 +113,13 @@ export class InventoryPoViewComponent {
   }
 
   onReject(): void {
-    if (!this.fileData?.id) return;
+    if (!this.fileData?.UploadID) return;
 
     const payload = {
-      ID: this.fileData.id,
+      ID: this.fileData.UploadID,
       IsApproval: false,
       Type: "R",
-      Remark: this.fileData.remark || "",
+      Remark: this.fileData.Remark || "",
     };
 
     this.spare.inventoryStatusUpdate(payload).subscribe({

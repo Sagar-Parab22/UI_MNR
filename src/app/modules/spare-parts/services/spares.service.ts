@@ -15,6 +15,7 @@ import {
   NewInventoryDataResponse,
 } from "../models/newMapping/newMapping.interface";
 import { VendorFormItem } from "../models/vendor/vendor.interface";
+import { UserUtil } from "../../../shared/utils/userDetails.utils";
 
 @Injectable({
   providedIn: "root",
@@ -318,9 +319,15 @@ export class SparesService {
   }
 
   inventoryStatusUpdate(body: any): Observable<any> {
-    return this.baseApiService.post(
+    const userID = UserUtil.getUserDetailID();
+    const headers = new HttpHeaders({
+      'UserID': userID?.toString() || '0'
+    });
+    
+    return this.baseApiService.posts(
       API_URLS.SPAREPARTS_INVENTORY_FILES.UPLOAD_CHANGE_INVENTORY,
-      body
+      body,
+      { headers }
     );
   }
 

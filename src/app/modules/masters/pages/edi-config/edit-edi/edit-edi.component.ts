@@ -69,8 +69,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
             this.ediData = data;
             this.comId = this.ediData.CommunicationID;
             this.operatorForm.patchValue(data);
-            this.onCommunicationTypeChange(this.comId);
-            console.log(this.ediData);
+            if (this.comId) {
+              this.onCommunicationTypeChange(this.comId);
+            }
           },
           (error) => {
             console.error("Error fetching component data:", error);
@@ -96,7 +97,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       OperatorType: ["", Validators.required],
       EmptyType: ["", Validators.required],
       EDIType: ["", Validators.required],
-      EDITypeID: ["", Validators.required],
+      EDITypeID: [1, Validators.required],
       GeoCode: ["", Validators.required],
       CommunicationID: ["", Validators.required],
       ToAddress: ["", [Validators.email]],
@@ -168,8 +169,12 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     });
   }
 
-  onCommunicationTypeChange(event: Event): void {
-    const selectedValue = (event.target as HTMLSelectElement).value;
+  onCommunicationTypeChange(event: Event | string): void {
+    if (event === undefined || event === null) {
+      console.warn('onCommunicationTypeChange called with undefined/null value');
+      return;
+    }
+    const selectedValue = typeof event === 'string' ? event : (event.target as HTMLSelectElement).value;
     this.comId = selectedValue;
 
     this.communicationVisibility = {
@@ -338,7 +343,12 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       ToAddress: this.emailRecipients.join(","), // Convert array to comma-separated string
       CommunicationID:
         parseInt(this.operatorForm.get("CommunicationID")?.value) || 0,
-      EDITypeID: 3,
+      EDITypeID: (() => {
+        const formValue = this.operatorForm.get("EDITypeID")?.value;
+        const dataValue = this.ediData?.EDITypeID;
+        const finalValue = formValue || dataValue || 1;
+        return finalValue;
+      })(),
       IsActive: true,
       CrtByTokenID: UserUtil.getUserDetailID(),
       CrtDate: new Date().toISOString(),
