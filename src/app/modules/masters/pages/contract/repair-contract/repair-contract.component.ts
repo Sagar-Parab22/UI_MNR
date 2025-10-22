@@ -84,10 +84,10 @@ export class RepairContractComponent {
         ValidUntil: ["", Validators.required],
         SiteID: ["4"],
         CrtByTokenID: [UserUtil.getUserDetailID()],
+      },
+      {
+        validators: this.dateTimeRangeValidator,
       }
-      // {
-      //   validators: this.dateTimeRangeValidator,
-      // }
     );
     this.validFrom = this.dateTimeUtils.getCurrentDateTimeLocal();
   }

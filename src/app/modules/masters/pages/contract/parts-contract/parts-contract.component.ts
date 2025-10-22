@@ -89,10 +89,10 @@ export class PartsContractComponent {
         OperatorId: [""],
         CrtByTokenID: [UserUtil.getUserDetailID()],
         files: [""],
+      },
+      {
+        validators: this.dateTimeRangeValidator,
       }
-      // {
-      //   validators: this.dateTimeRangeValidator,
-      // }
     );
     this.validFrom = this.dateTimeUtils.getCurrentDateTimeLocal();
   }
@@ -266,6 +266,9 @@ export class PartsContractComponent {
   }
 
   downloadTemplate(): void {
-    downloadFileFromAssets('files/Part Contract Template.xlsx', 'PartContractTemplate.xlsx');
+    downloadFileFromAssets(
+      "files/Part Contract Template.xlsx",
+      "PartContractTemplate.xlsx"
+    );
   }
 }

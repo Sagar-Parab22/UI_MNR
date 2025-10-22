@@ -52,7 +52,7 @@ export class HoursContractComponent {
     private location: Location,
     private fb: FormBuilder,
     private router: Router
-  ) { }
+  ) {}
 
   contractCodeList: any[] = [];
 
@@ -75,24 +75,25 @@ export class HoursContractComponent {
         OperatorId: [""],
         CrtByTokenID: [UserUtil.getUserDetailID()],
         files: [""],
+      },
+      {
+        validators: this.dateTimeRangeValidator,
       }
-      // {
-      //   // validators: this.dateTimeRangeValidator,
-      // }
     );
+    this.validFrom = this.dateTimeUtils.getCurrentDateTimeLocal();
   }
 
-  // dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
-  //   const startDate = new Date(control.get("ValidFrom")?.value);
-  //   const endDate = new Date(control.get("ValidUntil")?.value);
+  dateTimeRangeValidator(control: AbstractControl): ValidationErrors | null {
+    const startDate = new Date(control.get("ValidFrom")?.value);
+    const endDate = new Date(control.get("ValidUntil")?.value);
 
-  //   if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
-  //     if (endDate <= startDate) {
-  //       return { dateTimeRange: true };
-  //     }
-  //   }
-  //   return null;
-  // }
+    if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
+      if (endDate <= startDate) {
+        return { dateTimeRange: true };
+      }
+    }
+    return null;
+  }
 
   goBack(event: Event): void {
     event.preventDefault();
@@ -217,6 +218,9 @@ export class HoursContractComponent {
 
   downloadTemplate(): void {
     // Download Excel template from assets
-    downloadFileFromAssets('files/Hours Contract Template.xlsx', 'HoursContractTemplate.xlsx');
+    downloadFileFromAssets(
+      "files/Hours Contract Template.xlsx",
+      "HoursContractTemplate.xlsx"
+    );
   }
 }
