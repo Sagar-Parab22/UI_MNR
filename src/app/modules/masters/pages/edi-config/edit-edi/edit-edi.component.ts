@@ -42,9 +42,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     sftpKeyPath: false,
     sftpHost: false,
     toAddress: true,
-    ccAddress: true,
-    bccAddress: true,
-    subject: true,
   };
 
   rows: EdiResponse[] = [];
@@ -104,9 +101,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       GeoCode: ["", Validators.required],
       CommunicationID: ["", Validators.required],
       ToAddress: ["", [Validators.email]],
-      ccAddress: ["", [Validators.email]],
-      bccAddress: ["", [Validators.email]],
-      Subject: [""],
       Frequency: ["", Validators.required],
       FTPPath: [""],
       SFTPKeyPath: [""],
@@ -118,55 +112,37 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       FrequencyDesc: [""],
       FrequencyCode: [""],
       OperatorPool: [""],
-      UNB: [""],
       A1: [""],
       A2: [""],
       A3: [""],
       A4: [""],
       A5: [""],
-      UNH: [""],
-      DTM: [""],
       B1: [""],
-      RFF: [""],
       C1: [""],
-      ACA: [""],
-      LBR: [""],
-      G1NAD: [""],
       D1: [""],
       D2: [""],
-      G2NAD: [""],
       E1: [""],
       E2: [""],
-      ECI: [""],
-      EQF: [""],
-      DAM: [""],
-      COS: [""],
-      CTO: [""],
-      TMA: [""],
-      UNT: [""],
-      BUNZ: [false],
-      BUNT: [false],
-      BUNB: [false],
-      BECI: [false],
-      BEQF: [false],
-      BDAM: [false],
-      BCOS: [false],
-      BCTO: [false],
-      BTMA: [false],
-      BG2NAD: [false],
-      BG1NAD: [false],
-      BACA: [false],
-      BLBR: [false],
-      BRFF: [false],
-      BRFF1: [false],
-      RFF1: [""],
+      UNZ: [true],
+      UNT: [true],
+      UNB: [true],
+      ECI: [true],
+      EQF: [true],
+      DAM: [true],
+      COS: [true],
+      CTO: [true],
+      TMA: [true],
+      G2NAD: [true],
+      G1NAD: [true],
+      ACA: [true],
+      LBR: [true],
+      RFF: [true],
+      RFF1: [true],
       Z1: [""],
-      BCUI: [false],
-      CUI: [""],
+      CUI: [false],
       Z2: [""],
-      UNZ: [""],
-      BUNH: [false],
-      BDTM: [false],
+      UNH: [true],
+      DTM: [true],
       EDILogID: [0],
       Email: [""],
       SiteCode: [""],
@@ -191,9 +167,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       sftpKeyPath: false,
       sftpHost: false,
       toAddress: false,
-      ccAddress: false,
-      bccAddress: false,
-      subject: false,
     };
 
     switch (selectedValue) {
@@ -202,9 +175,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
         break;
       case "1741": // EMAIL
         this.communicationVisibility.toAddress = true;
-        this.communicationVisibility.ccAddress = true;
-        this.communicationVisibility.bccAddress = true;
-        this.communicationVisibility.subject = true;
         break;
       case "1742": // ALL
         this.communicationVisibility = {
@@ -212,9 +182,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
           sftpKeyPath: true,
           sftpHost: true,
           toAddress: true,
-          ccAddress: true,
-          bccAddress: true,
-          subject: true,
         };
         break;
       case "1744": // SFTP
@@ -284,9 +251,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
             SFTPKeyPath: firstRow.SFTPKeyPath || "",
             SFTPHostKey: firstRow.SFTPHostKey || "",
             ToAddress: firstRow.ToAddress || "",
-            CCAddress: firstRow.CCAddress || "",
-            BCCAddress: firstRow.BCCAddress || "",
-            Subject: firstRow.Subject || "",
           });
 
           // Add email recipients if any

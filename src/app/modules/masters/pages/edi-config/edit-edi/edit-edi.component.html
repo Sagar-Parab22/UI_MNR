@@ -7,6 +7,7 @@
   &gt;&gt;
   <span>MAERSK </span>
 </div>
+
 <form
   [formGroup]="operatorForm"
   class="w-full border border-border-grey p-4 bg-white"
@@ -50,16 +51,13 @@
   </div>
 
   <!-- Next row -->
-  <!-- Row 1: Operator Geo Code, Communication Type, To Address -->
-  <!-- Grid: 2 columns for left side, 1 tall column for right side (To Address) -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
-    <!-- Left side: 2 columns in 2 rows -->
     <div class="col-span-4 grid grid-cols-4 gap-4">
-      <!-- Row 1 -->
       <div>
         <label class="text-400 block">Operator Geo Code Translation</label>
         <input type="text" formControlName="GeoCode" class="textbox-180" />
       </div>
+
       <div>
         <label class="text-400 block">Communication Type</label>
         <select
@@ -73,8 +71,7 @@
         </select>
       </div>
 
-      <!-- Row 2 -->
-      <!-- Right side: Full-height To Address -->
+      <!-- Right side: Full-height To Address (visible based on communicationVisibility) -->
       <div
         class="flex flex-col justify-between"
         *ngIf="communicationVisibility.toAddress"
@@ -89,14 +86,6 @@
               (keydown)="onEmailKeyDown($event)"
               class="textbox-180"
             />
-            <!-- <button
-            nz-button
-            nzType="primary"
-            [disabled]="!operatorForm.get('ToAddress')?.valid"
-            (click)="addEmail()"
-          >
-            Add
-          </button> -->
           </div>
 
           <ng-container *ngIf="operatorForm.get('ToAddress') as ToAddress">
@@ -130,132 +119,17 @@
         </div>
       </div>
 
-      <div
-        class="flex flex-col justify-between"
-        *ngIf="communicationVisibility.ccAddress"
-      >
-        <div>
-          <label class="text-400 block">CC Address</label>
-          <div class="flex gap-2">
-            <input
-              nz-input
-              formControlName="ccAddress"
-              placeholder="Enter email address"
-              (keydown)="onEmailKeyDown($event)"
-              class="textbox-180"
-            />
-            <!-- <button
-            nz-button
-            nzType="primary"
-            [disabled]="!operatorForm.get('ToAddress')?.valid"
-            (click)="addEmail()"
-          >
-            Add
-          </button> -->
-          </div>
-
-          <ng-container *ngIf="operatorForm.get('ccAddress') as ccAddress">
-            <div
-              *ngIf="ccAddress.invalid && ccAddress.dirty"
-              class="text-red-500 text-sm mt-1"
-            >
-              Please enter a valid email address
-            </div>
-          </ng-container>
-        </div>
-
-        <div class="mt-2">
-          <div
-            *ngFor="let email of emailRecipients; let i = index"
-            class="flex items-center gap-2"
-          >
-            <a
-              href="mailto:{{ email }}"
-              class="text-blue-600 hover:underline"
-              >{{ email }}</a
-            >
-            <i
-              nz-icon
-              nzType="close"
-              nzTheme="outline"
-              class="text-red-600 cursor-pointer"
-              (click)="removeEmail(i)"
-            ></i>
-          </div>
-        </div>
-      </div>
-
-      <div
-        class="flex flex-col justify-between"
-        *ngIf="communicationVisibility.bccAddress"
-      >
-        <div>
-          <label class="text-400 block">BCC Address</label>
-          <div class="flex gap-2">
-            <input
-              nz-input
-              formControlName="bccAddress"
-              placeholder="Enter email address"
-              (keydown)="onEmailKeyDown($event)"
-              class="textbox-180"
-            />
-            <!-- <button
-            nz-button
-            nzType="primary"
-            [disabled]="!operatorForm.get('ToAddress')?.valid"
-            (click)="addEmail()"
-          >
-            Add
-          </button> -->
-          </div>
-
-          <ng-container *ngIf="operatorForm.get('bccAddress') as bccAddress">
-            <div
-              *ngIf="bccAddress.invalid && bccAddress.dirty"
-              class="text-red-500 text-sm mt-1"
-            >
-              Please enter a valid email address
-            </div>
-          </ng-container>
-        </div>
-
-        <div class="mt-2">
-          <div
-            *ngFor="let email of emailRecipients; let i = index"
-            class="flex items-center gap-2"
-          >
-            <a
-              href="mailto:{{ email }}"
-              class="text-blue-600 hover:underline"
-              >{{ email }}</a
-            >
-            <i
-              nz-icon
-              nzType="close"
-              nzTheme="outline"
-              class="text-red-600 cursor-pointer"
-              (click)="removeEmail(i)"
-            ></i>
-          </div>
-        </div>
-      </div>
-
-      <div *ngIf="communicationVisibility.subject">
-        <p class="text-400">Subject</p>
-        <p>
-          <input type="text" class="textbox-180" formControlName="Subject" />
-        </p>
-      </div>
-
       <!-- FTP/SFTP Path -->
       <div *ngIf="communicationVisibility.ftpPath">
-        <label class="text-400 block">FTP Path</label>
+        <label class="text-400 block">FTP/SFTP Path</label>
         <input type="text" formControlName="FTPPath" class="textbox-180" />
       </div>
+
       <div *ngIf="communicationVisibility.sftpKeyPath">
         <label class="text-400 block">SFTP Key Path</label>
         <input type="text" formControlName="SFTPKeyPath" class="textbox-180" />
       </div>
+
       <div *ngIf="communicationVisibility.sftpHost">
         <label class="text-400 block">SFTP Host Key</label>
         <input type="text" formControlName="SFTPHostKey" class="textbox-180" />
@@ -269,12 +143,194 @@
           </option>
         </select>
       </div>
+
       <div>
         <label class="text-400 block">EDI Rule Status</label>
         <select formControlName="Status" class="textbox-180 text-400 block">
           <option>Active</option>
           <option>InActive</option>
         </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inserted EDI details table (converted from CSHTML) -->
+  <!-- Horizontal EDI structure -->
+  <div class="mb-4 edi-horizontal-wrapper overflow-auto">
+    <div class="edi-grid">
+      <!-- UNB -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>UNB</label>
+          <input type="checkbox" formControlName="UNB" [attr.disabled]="true" />
+        </div>
+        <div class="edi-body">
+          <label>A1</label>
+          <input type="text" formControlName="A1" maxlength="25" />
+          <label>A2</label>
+          <input type="text" formControlName="A2" maxlength="25" />
+          <label>A3</label>
+          <input type="text" formControlName="A3" maxlength="25" />
+          <label>A4</label>
+          <input type="text" formControlName="A4" maxlength="25" />
+        </div>
+      </div>
+
+      <!-- UNH -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>UNH</label>
+          <input type="checkbox" formControlName="UNH" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>DTM</label>
+          <input type="checkbox" formControlName="DTM" [attr.disabled]="true" />
+        </div>
+        <div class="edi-body">
+          <label>B1</label>
+          <input type="text" formControlName="B1" maxlength="25" />
+        </div>
+      </div>
+
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>RFF</label>
+          <input type="checkbox" formControlName="RFF" [attr.disabled]="true" />
+        </div>
+        <div class="edi-body">
+          <label>C1</label>
+          <input type="text" formControlName="C1" maxlength="25" />
+        </div>
+      </div>
+
+      <!-- RFF1 -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>RFF1</label>
+          <input
+            type="checkbox"
+            formControlName="RFF1"
+            [attr.disabled]="true"
+          />
+        </div>
+        <div class="edi-body">
+          <label>Z1</label>
+          <input type="text" formControlName="Z1" maxlength="25" />
+        </div>
+      </div>
+
+      <!-- ACA -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>ACA</label>
+          <input type="checkbox" formControlName="ACA" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>LBR</label>
+          <input type="checkbox" formControlName="LBR" [attr.disabled]="true" />
+        </div>
+      </div>
+
+      <!-- NAD1 -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>NAD1</label>
+          <input
+            type="checkbox"
+            formControlName="G1NAD"
+            [attr.disabled]="true"
+          />
+        </div>
+        <div class="edi-body">
+          <label>D1</label>
+          <input type="text" formControlName="D1" maxlength="25" />
+          <label>D2</label>
+          <input type="text" formControlName="D2" maxlength="25" />
+        </div>
+      </div>
+
+      <!-- NAD2 -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>NAD2</label>
+          <input
+            type="checkbox"
+            formControlName="G2NAD"
+            [attr.disabled]="true"
+          />
+        </div>
+        <div class="edi-body">
+          <label>E1</label>
+          <input type="text" formControlName="E1" maxlength="25" />
+          <label>E2</label>
+          <input type="text" formControlName="E2" maxlength="25" />
+        </div>
+      </div>
+
+      <!-- EQF -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>EQF</label>
+          <input type="checkbox" formControlName="EQF" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>ECI</label>
+          <input type="checkbox" formControlName="ECI" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>CUI</label>
+          <input type="checkbox" formControlName="CUI" />
+        </div>
+        <div class="edi-body">
+          <label>Z2</label>
+          <input type="text" formControlName="Z2" maxlength="25" />
+        </div>
+      </div>
+
+      <!-- DAM -->
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>DAM</label>
+          <input type="checkbox" formControlName="DAM" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>COS</label>
+          <input type="checkbox" formControlName="COS" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>CTO</label>
+          <input type="checkbox" formControlName="CTO" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>TMA</label>
+          <input type="checkbox" formControlName="TMA" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>UNT</label>
+          <input type="checkbox" formControlName="UNT" [attr.disabled]="true" />
+        </div>
+      </div>
+      <div class="edi-col">
+        <div class="edi-header bg-blue-900 text-white">
+          <label>UNZ</label>
+          <input type="checkbox" formControlName="UNZ" [attr.disabled]="true" />
+        </div>
       </div>
     </div>
   </div>

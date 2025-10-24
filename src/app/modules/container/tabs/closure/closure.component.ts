@@ -60,7 +60,6 @@ export class ClosureComponent
   }
 
   getPendingJobOrderCompletionList(): void {
-    debugger;
     this.activatedRoute.queryParams.subscribe((params: any) => {
       const containerId = params["id"];
       this.EstimateID = containerId;

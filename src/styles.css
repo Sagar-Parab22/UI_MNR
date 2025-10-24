@@ -84,6 +84,69 @@
     @apply px-4 py-2 relative inline-flex items-center justify-between border border-delete-border bg-delete text-400 ;
 
   }
+
+  .edi-horizontal-wrapper {
+  padding: 1rem 0;
+}
+
+.edi-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(180px, auto);
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.edi-col {
+  border: 1px solid #000;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.edi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-weight: 600;
+  background-color: #000080;
+  color: white;
+}
+
+.edi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  background-color: #f2f7fa;
+}
+
+.edi-body label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.edi-body input[type="text"] {
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+
+.edi-body input[type="checkbox"] {
+  margin-left: 4px;
+}
+
+.bg-blue-900 {
+  background-color: #000080;
+}
+
   
   
 }
