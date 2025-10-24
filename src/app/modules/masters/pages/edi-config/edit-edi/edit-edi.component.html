@@ -54,7 +54,7 @@
   <!-- Grid: 2 columns for left side, 1 tall column for right side (To Address) -->
   <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
     <!-- Left side: 2 columns in 2 rows -->
-    <div class="col-span-2 grid grid-cols-2 gap-4">
+    <div class="col-span-4 grid grid-cols-4 gap-4">
       <!-- Row 1 -->
       <div>
         <label class="text-400 block">Operator Geo Code Translation</label>
@@ -74,6 +74,193 @@
       </div>
 
       <!-- Row 2 -->
+      <!-- Right side: Full-height To Address -->
+      <div
+        class="flex flex-col justify-between"
+        *ngIf="communicationVisibility.toAddress"
+      >
+        <div>
+          <label class="text-400 block">To Address</label>
+          <div class="flex gap-2">
+            <input
+              nz-input
+              formControlName="ToAddress"
+              placeholder="Enter email address"
+              (keydown)="onEmailKeyDown($event)"
+              class="textbox-180"
+            />
+            <!-- <button
+            nz-button
+            nzType="primary"
+            [disabled]="!operatorForm.get('ToAddress')?.valid"
+            (click)="addEmail()"
+          >
+            Add
+          </button> -->
+          </div>
+
+          <ng-container *ngIf="operatorForm.get('ToAddress') as ToAddress">
+            <div
+              *ngIf="ToAddress.invalid && ToAddress.dirty"
+              class="text-red-500 text-sm mt-1"
+            >
+              Please enter a valid email address
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="mt-2">
+          <div
+            *ngFor="let email of emailRecipients; let i = index"
+            class="flex items-center gap-2"
+          >
+            <a
+              href="mailto:{{ email }}"
+              class="text-blue-600 hover:underline"
+              >{{ email }}</a
+            >
+            <i
+              nz-icon
+              nzType="close"
+              nzTheme="outline"
+              class="text-red-600 cursor-pointer"
+              (click)="removeEmail(i)"
+            ></i>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col justify-between"
+        *ngIf="communicationVisibility.ccAddress"
+      >
+        <div>
+          <label class="text-400 block">CC Address</label>
+          <div class="flex gap-2">
+            <input
+              nz-input
+              formControlName="ccAddress"
+              placeholder="Enter email address"
+              (keydown)="onEmailKeyDown($event)"
+              class="textbox-180"
+            />
+            <!-- <button
+            nz-button
+            nzType="primary"
+            [disabled]="!operatorForm.get('ToAddress')?.valid"
+            (click)="addEmail()"
+          >
+            Add
+          </button> -->
+          </div>
+
+          <ng-container *ngIf="operatorForm.get('ccAddress') as ccAddress">
+            <div
+              *ngIf="ccAddress.invalid && ccAddress.dirty"
+              class="text-red-500 text-sm mt-1"
+            >
+              Please enter a valid email address
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="mt-2">
+          <div
+            *ngFor="let email of emailRecipients; let i = index"
+            class="flex items-center gap-2"
+          >
+            <a
+              href="mailto:{{ email }}"
+              class="text-blue-600 hover:underline"
+              >{{ email }}</a
+            >
+            <i
+              nz-icon
+              nzType="close"
+              nzTheme="outline"
+              class="text-red-600 cursor-pointer"
+              (click)="removeEmail(i)"
+            ></i>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col justify-between"
+        *ngIf="communicationVisibility.bccAddress"
+      >
+        <div>
+          <label class="text-400 block">BCC Address</label>
+          <div class="flex gap-2">
+            <input
+              nz-input
+              formControlName="bccAddress"
+              placeholder="Enter email address"
+              (keydown)="onEmailKeyDown($event)"
+              class="textbox-180"
+            />
+            <!-- <button
+            nz-button
+            nzType="primary"
+            [disabled]="!operatorForm.get('ToAddress')?.valid"
+            (click)="addEmail()"
+          >
+            Add
+          </button> -->
+          </div>
+
+          <ng-container *ngIf="operatorForm.get('bccAddress') as bccAddress">
+            <div
+              *ngIf="bccAddress.invalid && bccAddress.dirty"
+              class="text-red-500 text-sm mt-1"
+            >
+              Please enter a valid email address
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="mt-2">
+          <div
+            *ngFor="let email of emailRecipients; let i = index"
+            class="flex items-center gap-2"
+          >
+            <a
+              href="mailto:{{ email }}"
+              class="text-blue-600 hover:underline"
+              >{{ email }}</a
+            >
+            <i
+              nz-icon
+              nzType="close"
+              nzTheme="outline"
+              class="text-red-600 cursor-pointer"
+              (click)="removeEmail(i)"
+            ></i>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="communicationVisibility.subject">
+        <p class="text-400">Subject</p>
+        <p>
+          <input type="text" class="textbox-180" formControlName="Subject" />
+        </p>
+      </div>
+
+      <!-- FTP/SFTP Path -->
+      <div *ngIf="communicationVisibility.ftpPath">
+        <label class="text-400 block">FTP Path</label>
+        <input type="text" formControlName="FTPPath" class="textbox-180" />
+      </div>
+      <div *ngIf="communicationVisibility.sftpKeyPath">
+        <label class="text-400 block">SFTP Key Path</label>
+        <input type="text" formControlName="SFTPKeyPath" class="textbox-180" />
+      </div>
+      <div *ngIf="communicationVisibility.sftpHost">
+        <label class="text-400 block">SFTP Host Key</label>
+        <input type="text" formControlName="SFTPHostKey" class="textbox-180" />
+      </div>
+
       <div>
         <label class="text-400 block">Frequency</label>
         <select formControlName="Frequency" class="textbox-180 text-400 block">
@@ -89,74 +276,6 @@
           <option>InActive</option>
         </select>
       </div>
-    </div>
-
-    <!-- Right side: Full-height To Address -->
-    <div
-      class="flex flex-col justify-between"
-      *ngIf="communicationVisibility.toAddress"
-    >
-      <div>
-        <label class="text-400 block">To Address</label>
-        <div class="flex gap-2">
-          <input
-            nz-input
-            formControlName="ToAddress"
-            placeholder="Enter email address"
-            (keydown)="onEmailKeyDown($event)"
-            class="textbox-180"
-          />
-          <!-- <button
-            nz-button
-            nzType="primary"
-            [disabled]="!operatorForm.get('ToAddress')?.valid"
-            (click)="addEmail()"
-          >
-            Add
-          </button> -->
-        </div>
-
-        <ng-container *ngIf="operatorForm.get('ToAddress') as ToAddress">
-          <div
-            *ngIf="ToAddress.invalid && ToAddress.dirty"
-            class="text-red-500 text-sm mt-1"
-          >
-            Please enter a valid email address
-          </div>
-        </ng-container>
-      </div>
-
-      <div class="mt-2">
-        <div
-          *ngFor="let email of emailRecipients; let i = index"
-          class="flex items-center gap-2"
-        >
-          <a href="mailto:{{ email }}" class="text-blue-600 hover:underline">{{
-            email
-          }}</a>
-          <i
-            nz-icon
-            nzType="close"
-            nzTheme="outline"
-            class="text-red-600 cursor-pointer"
-            (click)="removeEmail(i)"
-          ></i>
-        </div>
-      </div>
-    </div>
-
-    <!-- FTP/SFTP Path -->
-    <div *ngIf="communicationVisibility.ftpPath">
-      <label class="text-400 block">FTP Path</label>
-      <input type="text" formControlName="FTPPath" class="textbox-180" />
-    </div>
-    <div *ngIf="communicationVisibility.sftpKeyPath">
-      <label class="text-400 block">SFTP Key Path</label>
-      <input type="text" formControlName="SFTPKeyPath" class="textbox-180" />
-    </div>
-    <div *ngIf="communicationVisibility.sftpHost">
-      <label class="text-400 block">SFTP Host Key</label>
-      <input type="text" formControlName="SFTPHostKey" class="textbox-180" />
     </div>
   </div>
 

@@ -8,6 +8,9 @@ export interface EdiResponse {
   FTPPath: string;
   SiteTranslation: string;
   ToAddress: string[];
+  CCAddress: string[];
+  BCCAddress: string[];
+  Subject: string;
   CommunicationID: number;
   EDITypeID: number;
   IsActive: boolean;

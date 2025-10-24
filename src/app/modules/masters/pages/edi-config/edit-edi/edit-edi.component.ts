@@ -38,10 +38,13 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   comId: any;
 
   communicationVisibility = {
-    ftpPath: true,
+    ftpPath: false,
     sftpKeyPath: false,
     sftpHost: false,
-    toAddress: false,
+    toAddress: true,
+    ccAddress: true,
+    bccAddress: true,
+    subject: true,
   };
 
   rows: EdiResponse[] = [];
@@ -101,6 +104,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       GeoCode: ["", Validators.required],
       CommunicationID: ["", Validators.required],
       ToAddress: ["", [Validators.email]],
+      ccAddress: ["", [Validators.email]],
+      bccAddress: ["", [Validators.email]],
+      Subject: [""],
       Frequency: ["", Validators.required],
       FTPPath: [""],
       SFTPKeyPath: [""],
@@ -170,11 +176,14 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   onCommunicationTypeChange(event: Event | string): void {
-    if (event === undefined || event === null) {
-      console.warn('onCommunicationTypeChange called with undefined/null value');
-      return;
-    }
-    const selectedValue = typeof event === 'string' ? event : (event.target as HTMLSelectElement).value;
+    // if (event === undefined || event === null) {
+    //   // console.warn('onCommunicationTypeChange called with undefined/null value');
+    //   return;
+    // }
+    const selectedValue =
+      typeof event === "string"
+        ? event
+        : (event.target as HTMLSelectElement).value;
     this.comId = selectedValue;
 
     this.communicationVisibility = {
@@ -182,6 +191,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       sftpKeyPath: false,
       sftpHost: false,
       toAddress: false,
+      ccAddress: false,
+      bccAddress: false,
+      subject: false,
     };
 
     switch (selectedValue) {
@@ -190,6 +202,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
         break;
       case "1741": // EMAIL
         this.communicationVisibility.toAddress = true;
+        this.communicationVisibility.ccAddress = true;
+        this.communicationVisibility.bccAddress = true;
+        this.communicationVisibility.subject = true;
         break;
       case "1742": // ALL
         this.communicationVisibility = {
@@ -197,6 +212,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
           sftpKeyPath: true,
           sftpHost: true,
           toAddress: true,
+          ccAddress: true,
+          bccAddress: true,
+          subject: true,
         };
         break;
       case "1744": // SFTP
@@ -266,6 +284,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
             SFTPKeyPath: firstRow.SFTPKeyPath || "",
             SFTPHostKey: firstRow.SFTPHostKey || "",
             ToAddress: firstRow.ToAddress || "",
+            CCAddress: firstRow.CCAddress || "",
+            BCCAddress: firstRow.BCCAddress || "",
+            Subject: firstRow.Subject || "",
           });
 
           // Add email recipients if any
