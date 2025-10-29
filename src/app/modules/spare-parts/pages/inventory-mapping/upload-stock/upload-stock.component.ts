@@ -131,14 +131,22 @@ export class UploadStockComponent implements OnInit {
     this.loading = false;
     this.SparesService.uploadStock(formData).subscribe({
       next: (response: any) => {
-        const message = response.description || "Update completed.";
-        const type = response.type === "ERROR" ? "error" : "success";
-        this.sharedService2.setStatusMessage(message, type);
-        this.onReset();
+        if (response.messages[0].type === "SUCCESS") {
+          const message =
+            response.messages[0].description || "Update completed.";
+          this.sharedService2.setStatusMessage(message, "success");
+          this.router.navigate(["/spares/mapping"]);
+        } else {
+          const message =
+            response.messages[0].description || "Something went wrong.";
+          this.sharedService2.setStatusMessage(message, "error");
+        }
       },
       error: (error) => {
-        const message = error?.error?.description || "Something went wrong.";
-        this.sharedService2.setStatusMessage(message, "error");
+        this.sharedService2.setStatusMessage(
+          "A critical server error occurred.",
+          "error"
+        );
       },
     });
   }
@@ -148,7 +156,10 @@ export class UploadStockComponent implements OnInit {
   }
 
   downloadTemplate(): void {
-    downloadFileFromAssets('files/Upload Stock Template.xlsx', 'UploadStockTemplate.xlsx');
+    downloadFileFromAssets(
+      "files/Upload Stock Template.xlsx",
+      "UploadStockTemplate.xlsx"
+    );
   }
 
   onReset(): void {

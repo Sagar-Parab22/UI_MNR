@@ -1,5 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { Component, ElementRef, inject, Injector, ViewChild } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  ViewChild,
+} from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { Router } from "@angular/router";
 import { SparesService } from "../../services/spares.service";
@@ -12,7 +18,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../shared/components/export-excel/export-excel.service";
 import { LoaderComponent } from "../../../../shared/components/loader/loader.component";
 import { SharedDataService2 } from "../../../../shared/service/shared-data2.service";
-import { StatusMessageComponent } from '../../../../shared/components/status-message/status-message.component';
+import { StatusMessageComponent } from "../../../../shared/components/status-message/status-message.component";
 
 @LogClass()
 @Component({
@@ -25,7 +31,7 @@ import { StatusMessageComponent } from '../../../../shared/components/status-mes
     PaginationComponent,
     ReactiveFormsModule,
     LoaderComponent,
-    StatusMessageComponent
+    StatusMessageComponent,
   ],
   templateUrl: "./inventory-mapping.component.html",
   styleUrl: "./inventory-mapping.component.css",
@@ -49,8 +55,8 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   originalRows: any[] = [];
   filteredRows: any[] = [];
   loading = false;
-  statusMessage: string = '';
-  statusType: 'success' | 'error' = 'success';
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
   pendingDeleteRow: any = null;
   @ViewChild("deleteMessage") deleteMessageRef!: ElementRef;
 
@@ -90,6 +96,22 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
+    });
+
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null); // Clear it from service too
+        }, 3000);
+      }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
     });
 
     this.searchForm.get("search")!.valueChanges.subscribe((value) => {
@@ -134,18 +156,25 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
 
   confirmDelete(): void {
     if (this.pendingDeleteRow?.ID) {
-      this.sparesService.deleteInventoryMapping(this.pendingDeleteRow.ID).subscribe({
-        next: (response) => {
-          this.statusMessage = response?.messages[0].description || "Inventory mapping deleted successfully."; 
-          this.statusType = response?.response?.messages[0].type === "ERROR" ? "error" : "success";
-          this.loadInventoryMappings();
-          this.clearDeletePrompt();
-        },
-        error: (err) => {
-          console.error("Delete failed:", err);
-          this.clearDeletePrompt();
-        },
-      });
+      this.sparesService
+        .deleteInventoryMapping(this.pendingDeleteRow.ID)
+        .subscribe({
+          next: (response) => {
+            this.statusMessage =
+              response?.messages[0].description ||
+              "Inventory mapping deleted successfully.";
+            this.statusType =
+              response?.response?.messages[0].type === "ERROR"
+                ? "error"
+                : "success";
+            this.loadInventoryMappings();
+            this.clearDeletePrompt();
+          },
+          error: (err) => {
+            console.error("Delete failed:", err);
+            this.clearDeletePrompt();
+          },
+        });
     }
   }
 
@@ -244,7 +273,7 @@ export class InventoryMappingComponent extends LoggerHolderMixin(
   }
 
   deleteRow(index: number) {
-    this.pendingDeleteRow = this.tableData.find(row => row.ID === index);
+    this.pendingDeleteRow = this.tableData.find((row) => row.ID === index);
 
     setTimeout(() => {
       if (this.deleteMessageRef && this.deleteMessageRef.nativeElement) {
