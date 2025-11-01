@@ -143,6 +143,7 @@
               type="button"
               (click)="toggleEdit(item, i)"
               class="p-1 bg-transparent border-none cursor-pointer"
+              *ngIf="DashboardStatus === 'W'"
             >
               <nz-icon
                 [nzType]="item.IsEditable ? 'check' : 'edit'"
