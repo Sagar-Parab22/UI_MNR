@@ -14,6 +14,7 @@ export interface EdiResponse {
   CommunicationID: number;
   EDITypeID: number;
   IsActive: boolean;
+  Isactive: boolean;
   CrtByTokenID: number;
   CrtDate: string;
   MdByTokenID: number | null;

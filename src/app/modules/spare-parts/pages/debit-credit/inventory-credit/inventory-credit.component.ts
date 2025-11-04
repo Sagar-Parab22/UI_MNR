@@ -191,8 +191,10 @@ export class InventoryCreditComponent implements OnInit {
     this.editingIndex = index;
   }
 
-  saveRow(index: number): void {
-    const updatedRow = this.rows[index];
+  saveRow(pageIndex: number): void {
+    // compute index in the full rows array
+    const globalIndex = (this.currentPage - 1) * this.pageSize + pageIndex;
+    const updatedRow = this.rows[globalIndex];
 
     const creditBody: Credit = {
       Id: updatedRow.ID,
@@ -211,6 +213,7 @@ export class InventoryCreditComponent implements OnInit {
           updatedRow.ClosingQuantity += creditBody.Quantity;
           updatedRow.AvailableQuantity += creditBody.Quantity;
           this.editingIndex = null;
+          this.updatePagedRows();
         }
 
         this.sharedService2.setStatusMessage(message, type);

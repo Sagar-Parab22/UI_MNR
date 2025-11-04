@@ -109,7 +109,7 @@ export class ClosureItemComponent
   userName: string = "";
   userCrtBy: string;
   staffList: any[] = [];
-
+  private timeRefreshInterval: any;
   constructor(
     public inject: Injector,
     private fb: FormBuilder,
@@ -204,6 +204,21 @@ export class ClosureItemComponent
     // this.getPendingJobOrderCompletionList(this.EstimateID, 4);
 
     this.getStaffDetails();
+
+    this.timeRefreshInterval = setInterval(() => {
+      const now = this.getCurrentDateTimeLocal();
+      this.maxDateTime = now;
+      const endControl = this.ClosureForm.get("endTime");
+
+      if (endControl) {
+        const currentValue = endControl.value;
+        if (!currentValue || currentValue === this.previousEndTime) {
+          endControl.setValue(now, { emitEvent: true });
+          this.previousEndTime = now; // Update the tracker
+        }
+        this.validateEndTime();
+      }
+    }, 1000);
   }
 
   fillAllJobOrders(): void {
@@ -477,6 +492,7 @@ export class ClosureItemComponent
   }
 
   ngOnDestroy(): void {
+    clearInterval(this.timeRefreshInterval);
     this.destroy$.next();
     this.destroy$.complete();
   }

@@ -16,6 +16,7 @@ import { SharedDataService } from "../../../../../shared/service/shared-data.ser
 import { finalize, takeUntil } from "rxjs/operators";
 import { pipe, Subject } from "rxjs";
 import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-edit-edi",
@@ -36,6 +37,9 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   operationType: string;
   ediData: any;
   comId: any;
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   communicationVisibility = {
     ftpPath: false,
@@ -88,7 +92,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   get emailRecipientsFormArray(): FormArray {
-    return this.operatorForm.get("ToAddress") as FormArray;
+    return this.operatorForm.get("emailRecipientsArray") as FormArray;
   }
 
   private initializeForm(): void {
@@ -101,11 +105,12 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       GeoCode: ["", Validators.required],
       CommunicationID: ["", Validators.required],
       ToAddress: ["", [Validators.email]],
+      emailRecipientsArray: this.fb.array([]),
       Frequency: ["", Validators.required],
       FTPPath: [""],
       SFTPKeyPath: [""],
       SFTPHostKey: [""],
-      Status: ["", Validators.required],
+      IsActive: [0, Validators.required],
       SiteID: [4],
       OperatorID: [101],
       SiteTranslation: [""],
@@ -147,7 +152,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       Email: [""],
       SiteCode: [""],
       Operator: [""],
-      IsactiveNX: [true],
+      IsActiveNX: [true],
     });
   }
 
@@ -218,6 +223,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   getEdi(): void {
+    debugger;
     this.masterService.getedi(this.ediID).subscribe({
       next: (response: any) => {
         if (Array.isArray(response)) {
@@ -234,8 +240,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
           while (this.emailRecipientsFormArray.length) {
             this.emailRecipientsFormArray.removeAt(0);
           }
-
-          // Patch form values
           this.operatorForm.patchValue({
             OperatorType: firstRow.OperatorType || "",
             OperatorPool: firstRow.OperatorPool || "",
@@ -246,16 +250,20 @@ export class EditEdiComponent implements OnInit, OnDestroy {
             GeoCode: firstRow.GeoCode || "",
             CommunicationID: firstRow.CommunicationID || "",
             Frequency: firstRow.Frequency || "",
-            Status: firstRow.Status || "",
+            IsActive: firstRow.IsActive || "",
             FTPPath: firstRow.FTPPath || "",
             SFTPKeyPath: firstRow.SFTPKeyPath || "",
             SFTPHostKey: firstRow.SFTPHostKey || "",
-            ToAddress: firstRow.ToAddress || "",
+            ToAddress: "",
           });
 
-          // Add email recipients if any
-          if (firstRow.ToAddress && Array.isArray(firstRow.ToAddress)) {
-            firstRow.ToAddress.forEach((email) => {
+          if (firstRow.ToAddress) {
+            const emailsFromApi = String(firstRow.ToAddress)
+              .split(/[\s,]+/)
+              .map((email: string) => email.trim())
+              .filter((email: string) => email.length > 0);
+
+            emailsFromApi.forEach((email: string) => {
               this.addEmailToFormArray(email);
             });
           }
@@ -272,16 +280,38 @@ export class EditEdiComponent implements OnInit, OnDestroy {
     this.emailRecipients = this.emailRecipientsFormArray.value;
   }
 
+  // Updated addEmail():
   addEmail(): void {
-    const email = this.operatorForm.get("ToAddress")?.value?.trim();
+    const input = this.operatorForm.get("ToAddress")?.value;
+    if (!input) {
+      return;
+    }
 
-    if (
-      email &&
-      this.operatorForm.get("ToAddress")?.valid &&
-      !this.emailRecipients.includes(email)
-    ) {
-      this.addEmailToFormArray(email);
-      this.operatorForm.get("ToAddress")?.reset();
+    // Split input by comma or whitespace, filter empty strings
+    const emails: string[] = input
+      .split(/[\s,]+/)
+      .map((email: string) => email.trim())
+      .filter((email: string) => email.length > 0);
+
+    const toAddressControl = this.operatorForm.get("ToAddress");
+    let allValid = true;
+
+    // Simple regex for client-side validation check
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    emails.forEach((email) => {
+      if (emailRegex.test(email) && !this.emailRecipients.includes(email)) {
+        this.addEmailToFormArray(email);
+      } else if (!emailRegex.test(email)) {
+        allValid = false;
+      }
+    });
+
+    if (allValid) {
+      toAddressControl?.reset();
+      toAddressControl?.setErrors(null);
+    } else {
+      toAddressControl?.markAsDirty();
     }
   }
 
@@ -334,12 +364,11 @@ export class EditEdiComponent implements OnInit, OnDestroy {
         const finalValue = formValue || dataValue || 1;
         return finalValue;
       })(),
-      IsActive: true,
       CrtByTokenID: UserUtil.getUserDetailID(),
       CrtDate: new Date().toISOString(),
       MdByTokenID: null,
       MdDate: null,
-      IsactiveNX: true,
+      IsActiveNX: true,
       FrequencyDesc: this.operatorForm.get("Frequency")?.value || "",
       EDIType: this.operatorForm.get("EDIType")?.value || "",
       SiteCodeTranslation: "SCT001",
@@ -402,7 +431,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       Email: this.emailRecipients[0] || "",
       SiteCode: "SITE123",
       Operator: this.operatorForm.get("OperatorName")?.value || "",
-      Status: this.operatorForm.get("Status")?.value || "Active",
+      IsActive: this.operatorForm.get("IsActive")?.value,
       GeoCode: this.operatorForm.get("GeoCode")?.value || "",
       EmptyType: this.operatorForm.get("EmptyType")?.value || "",
     };
@@ -411,10 +440,14 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       .updateEdi(formData)
       .pipe(finalize(() => (this.isSubmitting = false)))
       .subscribe({
-        next: (response) => {
-          this.sharedService.triggerRefresh();
+        next: (response: any) => {
+          const message =
+            response.description || "Edi Code Updated Successfully.";
+          const type = response.type === "SUCCESS" ? "success" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.onReset();
-          this.sharedService.setSuccessMessage("Edi updated successfully.");
           this.router.navigate(["masters/edi-configuration"]);
         },
         error: (error) => {

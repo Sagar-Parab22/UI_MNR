@@ -182,8 +182,9 @@ export class InventoryDebitComponent implements OnInit {
     this.editingIndex = index;
   }
 
-  saveRow(index: number): void {
-    const updatedRow = this.rows[index];
+  saveRow(pageIndex: number): void {
+    const globalIndex = (this.currentPage - 1) * this.pageSize + pageIndex;
+    const updatedRow = this.rows[globalIndex];
 
     if (updatedRow.enterDebitQty > updatedRow.AvailableQuantity) {
       this.sharedService2.setStatusMessage(
@@ -210,6 +211,7 @@ export class InventoryDebitComponent implements OnInit {
           updatedRow.AvailableQuantity -= debitBody.Quantity;
           updatedRow.ConsumedQuantity += debitBody.Quantity;
           this.editingIndex = null;
+          this.updatePagedRows();
         }
 
         this.sharedService2.setStatusMessage(message, type);

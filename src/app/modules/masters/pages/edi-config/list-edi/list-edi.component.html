@@ -6,6 +6,11 @@
     <div class="text-700-title py-2">Operator & EDI Set-Up List</div>
   </div>
 
+  <app-status-message
+    [message]="statusMessage"
+    [type]="statusType"
+  ></app-status-message>
+
   <form [formGroup]="operatorForm">
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
       <div class="flex items-center gap-2">
@@ -101,14 +106,14 @@
             {{ row.GeoCode }}
           </td>
           <td class="px-2 py-2 text-text-green text-center w-[15%]">
-            <!-- {{ row.isactive ? 'Active' : 'InActive' }} -->
+            {{ row.IsActive ? "Active" : "InActive" }}
           </td>
           <td class="px-2 py-2 text-center align-middle">
             <div class="flex justify-center items-center gap-2">
               <button (click)="editRow(row)" class="p-1">
                 <i
-                class="fa-solid fa-pen-to-square text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
-              ></i>
+                  class="fa-solid fa-pen-to-square text-text-blue cursor-pointer text-lg hover:text-text-blue-800"
+                ></i>
               </button>
               <!-- <button (click)="deleteRow(row)" class="p-1">
                 <nz-icon

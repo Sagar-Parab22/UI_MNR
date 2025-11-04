@@ -9,6 +9,8 @@ import { SortIconComponent } from "../../../../../shared/components/sort-icon/so
 import { SortableTableComponent } from "../../../../../shared/components/sortable-table/sortable-table.component";
 import { LIST_EDI_COLUMNS } from "../../../table-configs/list-edi.columns";
 import { EdiResponse } from "../../../models/edi/edi.interface";
+import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-list-edi",
@@ -20,6 +22,7 @@ import { EdiResponse } from "../../../models/edi/edi.interface";
     SortableTableComponent,
     ReactiveFormsModule,
     RouterModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./list-edi.component.html",
   styleUrl: "./list-edi.component.css",
@@ -32,6 +35,9 @@ export class ListEdiComponent implements OnInit {
   columns: TableColumnSort[] = LIST_EDI_COLUMNS;
   showText: boolean = false;
   selectedOperator: string = "";
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
+  sharedService2 = inject(SharedDataService2);
 
   public masterService = inject(MastersService);
   public fb = inject(FormBuilder);
@@ -40,6 +46,22 @@ export class ListEdiComponent implements OnInit {
   ngOnInit(): void {
     this.initializeForm();
     this.masterService.getOperatorList("4"); // load operators
+
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
+
+      if (message) {
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null);
+        }, 3000);
+      }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
+    });
   }
 
   private initializeForm(): void {
