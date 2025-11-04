@@ -194,7 +194,7 @@ export class JobOrderReassignComponent
   }
 
   canReassign(): boolean {
-    return !!this.selectedForemanId && !!this.jobOrderNo;
+    return !!this.selectedForemanId && !!this.remarks;
   }
 
   getJobOrderList(estimateID: number, siteID: number) {

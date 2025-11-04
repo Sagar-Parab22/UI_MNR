@@ -440,7 +440,8 @@ export class ClosureItemComponent
 
   canInsert(): boolean {
     if (!this.ClosureForm.valid) return false;
-
+    const timeSpent = this.ClosureForm.get("timeSpent")?.value;
+    if (timeSpent === "00:00") return false;
     const start = this.ClosureForm.get("startTime")?.value;
     const end = this.ClosureForm.get("endTime")?.value;
     if (!start || !end) return false;
