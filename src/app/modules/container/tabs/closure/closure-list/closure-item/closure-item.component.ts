@@ -109,6 +109,7 @@ export class ClosureItemComponent
   userName: string = "";
   userCrtBy: string;
   staffList: any[] = [];
+  userSetTime: boolean = false;
   private timeRefreshInterval: any;
   constructor(
     public inject: Injector,
@@ -212,13 +213,27 @@ export class ClosureItemComponent
 
       if (endControl) {
         const currentValue = endControl.value;
-        if (!currentValue || currentValue === this.previousEndTime) {
+        if (!currentValue || !this.userSetTime) {
           endControl.setValue(now, { emitEvent: true });
-          this.previousEndTime = now; // Update the tracker
+          this.previousEndTime = now;
         }
+
         this.validateEndTime();
       }
     }, 1000);
+  }
+
+  // --- NEW METHOD IN ClosureItemComponent ---
+  onEndTimeChange(event: Event): void {
+    // Check if the value is different from the last system-set time (optional check)
+    const endControl = this.ClosureForm.get("endTime");
+
+    if (endControl?.value) {
+      this.userSetTime = true;
+    }
+
+    // validation logic will run via valueChanges subscription,
+    // but this flag ensures the interval stops overwriting it.
   }
 
   fillAllJobOrders(): void {
@@ -594,6 +609,7 @@ export class ClosureItemComponent
             this.pendingJobOrderCompletionList.JONumber,
             this.EstimateDetailID
           );
+          this.userSetTime = false;
         },
         error: (error) => {
           this.logger?.error(
@@ -777,7 +793,6 @@ export class ClosureItemComponent
     Object.keys(nextErrors).length
       ? endControl.setErrors({ ...prev, ...nextErrors })
       : endControl.setErrors(null);
-
     endControl.markAsTouched();
     if (!endControl.errors) {
       this.previousEndTime = endControl.value;
