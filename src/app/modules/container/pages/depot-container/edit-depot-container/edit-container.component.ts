@@ -22,6 +22,7 @@ import {
   distinctUntilChanged,
   switchMap,
   takeUntil,
+  tap,
 } from "rxjs/operators";
 import { DamageReportingService } from "../../../tabs/damage-estimation/damage-reporting/service/damage-reporting.service";
 import { of, Subject } from "rxjs";
@@ -60,6 +61,7 @@ export class EditContainerComponent implements OnInit {
   conditionCodeList: ConditionCode[] = [];
   manufacturerCode: number | undefined = 0;
   userCrtBy: string;
+  containerDataLoadedFor: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -87,15 +89,22 @@ export class EditContainerComponent implements OnInit {
     this.editForm
       .get("ContainerNo")
       ?.valueChanges.pipe(
+        tap((currentValue: string) => {
+          if (currentValue !== this.containerDataLoadedFor) {
+            this.resetFetchedContainerData();
+          }
+        }),
         debounceTime(300),
         distinctUntilChanged(),
         switchMap((text: string) => {
-          if (text.trim().length < 2) {
+          const query = text ? text.trim() : "";
+          if (query.length < 2) {
             this.containerList = [];
-            return of([]);
+            return of([]); // Return an empty observable to stop the flow
           }
-          return this.containerService.searchContainers(text);
-        })
+          return this.containerService.searchContainers(query);
+        }),
+        takeUntil(this.destroy$)
       )
       .subscribe({
         next: (containers) => {
@@ -277,10 +286,38 @@ export class EditContainerComponent implements OnInit {
     return parsedDate.toISOString().slice(0, 16); // yyyy-MM-ddTHH:mm
   }
 
+  resetFetchedContainerData(): void {
+    this.editForm.patchValue({
+      OPSSizeType: null,
+      DepotSzTy: null,
+      PhysicalInFlw: null,
+      CSCPlateNo: null,
+      // Don't reset DamageId/QualityId as they are user-selected required fields
+      // DamageId: null,
+      // QualityId: null,
+      ManfMonthYr: null,
+      ContPayLoad: null,
+      ContTareWt: null,
+      ACEPNo: null,
+      TranspName: null,
+      TruckNo: null,
+      DriverName: null,
+      DriverLSCNo: null,
+      OperatorCodeName: null,
+      // EstimateType is a user-selected required field, so we might not reset it
+      // EstimateType: null,
+    });
+    // Clear the tracking flag
+    this.containerDataLoadedFor = null;
+  }
+
   fillContainerNo(container: any): void {
     if (!container?.ContainerNo) return;
 
     this.containerList = []; // Hide suggestions
+
+    // Call reset before fetching to ensure a clean slate if something goes wrong
+    this.resetFetchedContainerData();
 
     this.containerService
       .getContainerDetailsByNumber(container.ContainerNo)
@@ -290,7 +327,7 @@ export class EditContainerComponent implements OnInit {
           if (!containerData) return;
 
           this.editForm.patchValue({
-            ContainerNo: containerData.ContainerNo,
+            ContainerNo: containerData.ContainerNo, // Re-patch the value in case of format differences
             OPSSizeType: containerData.ISOSizeType,
             DepotSzTy: containerData.DepotSzTy,
             PhysicalInFlw: this.formatToDateTimeLocal(
@@ -298,9 +335,7 @@ export class EditContainerComponent implements OnInit {
             ),
             CSCPlateNo: containerData.CSCPlateNo,
             // QualityId: containerData.QualityId?.toString(),
-            // QualityCode: containerData.QualityCode,
             // DamageId: containerData.DamageId?.toString(),
-            // DamageCode: containerData.DamageCode,
             ManfMonthYr: containerData.ManfMonthYr,
             ContPayLoad: containerData.ContPayLoad,
             ContTareWt: containerData.ContTareWt,
@@ -310,11 +345,25 @@ export class EditContainerComponent implements OnInit {
             DriverName: containerData.DriverName,
             DriverLSCNo: containerData.DriverLSCNo,
             OperatorCodeName: containerData.OperatorCodeName,
+            // Note: EstimateType is likely meant to be selected by the user for the new estimate,
+            // but if it's derived from container data, it should be patched.
+            // Based on the code, it seems user-selected, but I'll patch it if present.
             EstimateType: containerData.EstimateType,
           });
+
+          // Set the flag to track which container's data is currently loaded
+          this.containerDataLoadedFor = containerData.ContainerNo;
+
+          // Trigger manufacturer change to apply required validation for EstimateType B or U
+          if (containerData.EstimateType) {
+            this.onEstimateTypeChange({
+              target: { value: containerData.EstimateType },
+            } as any);
+          }
         },
         error: (err) => {
           console.error("Failed to load container details:", err);
+          this.resetFetchedContainerData(); // Reset on error
         },
       });
   }
