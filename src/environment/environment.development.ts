@@ -5,9 +5,10 @@ export const environment = {
   //------------------------------------------------------------------------------------------------//
   apiBaseUrl: "https://localhost:7252/mnr",
   // apiBaseUrl: "http://172.16.23.54:9884/mnr",
+  // apiBaseUrl: "https://cmajeddahuat.logstarerp.com/mnrapi/mnr",
 
   DMSUrl: "http://172.16.23.54:8030/DMS/EmptyGateIn/GetContainerListForMNR",
-  GeoId: "87",
+  GeoId: "1",
 
   apiVersion: "v1",
 
