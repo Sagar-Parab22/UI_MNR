@@ -53,10 +53,10 @@ export const environment = {
 
   azureStorageBaseUrl: "https://jeddahuatstgaccmnr.blob.core.windows.net",
   azureStorageConnectionString:
-    "https://jeddahuatstgaccmnr.blob.core.windows.net/dmg-images?sp=racwdli&st=2025-09-25T10:37:22Z&se=2026-09-24T18:52:22Z&sv=2024-11-04&sr=c&sig=dJz62GBrmecPF6oHAf4Q6jjgj9DNjVO%2FmZmYqauOod4%3D",
-  azureStorageContainerName: "dmg-images",
+    "https://jeddahuatstgaccmnr.blob.core.windows.net/documents?sp=racwdli&st=2025-11-14T09:38:20Z&se=2025-11-14T17:35:20Z&sv=2024-11-04&sr=c&sig=idSiVoYe5QX%2FkcRZxQrzmSIf%2FLfOmIs1E1%2FHwDZczoI%3D",
+  azureStorageContainerName: "documents",
   sasToken:
-    "sp=racwdli&st=2025-09-25T10:37:22Z&se=2026-09-24T18:52:22Z&sv=2024-11-04&sr=c&sig=dJz62GBrmecPF6oHAf4Q6jjgj9DNjVO%2FmZmYqauOod4%3D",
+    "sp=racwdli&st=2025-11-14T09:38:20Z&se=2025-11-14T17:35:20Z&sv=2024-11-04&sr=c&sig=idSiVoYe5QX%2FkcRZxQrzmSIf%2FLfOmIs1E1%2FHwDZczoI%3D",
 
   //------------------------------------------------------------------------------------------------//
 
