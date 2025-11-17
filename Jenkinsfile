@@ -8,6 +8,11 @@ pipeline {
         AZURE_SUBSCRIPTION_ID = 'f3f1f643-38c1-4aee-b02d-b57cf182e0ab'
         WEB_APP_DIST_PATH = 'dist/mnr/browser'
         AZURE_CONTAINER_NAME = '$web'
+
+        // npm global/cache directories under Jenkins home
+        NPM_CONFIG_PREFIX = '/home/jenkins/.npm-global'
+        NPM_CONFIG_CACHE  = '/home/jenkins/.npm-cache'
+        PATH = "/home/jenkins/.npm-global/bin:${env.PATH}"
     }
 
     triggers {
@@ -27,6 +32,7 @@ pipeline {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
                     sh '''
+                        mkdir -p $NPM_CONFIG_PREFIX $NPM_CONFIG_CACHE
                         echo "Installing local Angular CLI..."
                         npm install @angular/cli@18 --legacy-peer-deps
 
