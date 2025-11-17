@@ -8,7 +8,7 @@ pipeline {
         STORAGE_ACCOUNT_NAME = 'jeddahuatstgaccmnr'
         NODEJS_TOOL_NAME = 'NodeJS_20'
         AZURE_SUBSCRIPTION_ID = 'f3f1f643-38c1-4aee-b02d-b57cf182e0ab'
-        WEB_APP_DIST_PATH = 'dist/mnr/uat'   // final build output folder
+        WEB_APP_DIST_PATH = 'dist/mnr/browser'
         AZURE_CONTAINER_NAME = '$web'
     }
 
@@ -91,8 +91,7 @@ EOF
                     az storage blob upload-batch \
                         --account-name \$STORAGE_ACCOUNT_NAME \
                         --destination \$AZURE_CONTAINER_NAME \
-                        --source \$WEB_APP_DIST_PATH \
-                        --pattern "*" \
+                        --source \$WEB_APP_DIST_PATH/* \
                         --overwrite \
                         --auth-mode login
 
