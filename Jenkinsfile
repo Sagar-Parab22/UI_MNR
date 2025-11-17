@@ -2,7 +2,7 @@ pipeline {
     agent {
         label 'Linux'
     }
- 
+
     environment {
         AZURE_CREDENTIALS_ID = 'UAT-azure-Jenkins-SP'
         STORAGE_ACCOUNT_NAME = 'jeddahuatstgaccmnr'
@@ -11,10 +11,11 @@ pipeline {
         WEB_APP_DIST_PATH = 'dist/mnr/browser'
         AZURE_CONTAINER_NAME = '$web'
     }
- 
+
     triggers {
         githubPush()
     }
+
     stages {
         stage('Checkout Code') {
             steps {
@@ -22,7 +23,7 @@ pipeline {
                 checkout scm
             }
         }
- 
+
         stage('Prepare Environment & Install Global CLI') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
@@ -30,7 +31,7 @@ pipeline {
                 }
             }
         }
- 
+
         stage('Install Project Dependencies') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
@@ -39,7 +40,7 @@ pipeline {
                 }
             }
         }
- 
+
         stage('Build Project') {
             steps {
                 nodejs(NODEJS_TOOL_NAME) {
@@ -48,23 +49,30 @@ pipeline {
                 }
             }
         }
- 
+
         stage('Install Azure CLI') {
             steps {
                 sh '''
-                    if ! command -v az &> /dev/null
-                    then
-                        echo "Azure CLI not found. Attempting installation for RHEL/CentOS..."
-                        sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
-                        echo "[azure-cli]\\nname=Azure CLI\\nbaseurl=https://packages.microsoft.com/yumrepos/azure-cli\\nenabled=1\\ngpgcheck=1\\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc%22 | sudo tee /etc/yum.repos.d/azure-cli.repo
-                        sudo yum install -y azure-cli
-                    else
-                        echo "Azure CLI already installed."
-                    fi
+                if ! command -v az &> /dev/null
+                then
+                    echo "Azure CLI not found. Installing..."
+                    sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+                    sudo tee /etc/yum.repos.d/azure-cli.repo > /dev/null <<EOF
+[azure-cli]
+name=Azure CLI
+baseurl=https://packages.microsoft.com/yumrepos/azure-cli
+enabled=1
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+EOF
+                    sudo yum install -y azure-cli
+                else
+                    echo "Azure CLI already installed."
+                fi
                 '''
             }
         }
- 
+
         stage('Upload to Azure Blob Storage') {
             steps {
                 withCredentials([
@@ -73,23 +81,23 @@ pipeline {
                     string(credentialsId: 'UAT_AZURE_TENANT_ID', variable: 'AZURE_TENANT_ID')
                 ]) {
                     sh """
-                        echo "Logging into Azure..."
-                        az login --service-principal -u \$AZURE_CLIENT_ID -p \$AZURE_CLIENT_SECRET --tenant \$AZURE_TENANT_ID
- 
-                        echo "Cleaning previous deployment from container..."
-                        az storage blob delete-batch --source \$AZURE_CONTAINER_NAME --account-name \$STORAGE_ACCOUNT_NAME --subscription \$AZURE_SUBSCRIPTION_ID --auth-mode login
- 
-                        echo "Syncing Angular app files to Azure Blob Storage..."
-                        cd \$WEB_APP_DIST_PATH
-                        az storage blob upload-batch --overwrite --account-name \$STORAGE_ACCOUNT_NAME --destination \$AZURE_CONTAINER_NAME --source . --auth-mode login
- 
-                        echo "Deployment complete!"
+                    echo "Logging into Azure..."
+                    az login --service-principal -u \$AZURE_CLIENT_ID -p \$AZURE_CLIENT_SECRET --tenant \$AZURE_TENANT_ID
+
+                    echo "Cleaning previous deployment from container..."
+                    az storage blob delete-batch --source \$AZURE_CONTAINER_NAME --account-name \$STORAGE_ACCOUNT_NAME --subscription \$AZURE_SUBSCRIPTION_ID --auth-mode login
+
+                    echo "Syncing Angular app files to Azure Blob Storage..."
+                    cd \$WEB_APP_DIST_PATH
+                    az storage blob upload-batch --overwrite --account-name \$STORAGE_ACCOUNT_NAME --destination \$AZURE_CONTAINER_NAME --source . --auth-mode login
+
+                    echo "Deployment complete!"
                     """
                 }
             }
         }
     }
- 
+
     post {
         always {
             cleanWs()
