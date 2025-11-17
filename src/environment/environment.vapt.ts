@@ -11,6 +11,8 @@ export const environment = {
   DMSUrl:
     "https://dpvapt.logstarerp.com/DMS/EmptyGateIn/GetContainerListForMNR",
 
+  GeoId: "1",
+
   apiVersion: "v1",
 
   EntraUserUrl: "https://userentryvapt.logstarerp.com",

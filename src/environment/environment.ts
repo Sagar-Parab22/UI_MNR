@@ -9,7 +9,7 @@ export const environment = {
   apiBaseUrl: "http://172.16.22.188:6690/mnr",
 
   DMSUrl: "http://172.16.22.188:8030/DMS/EmptyGateIn/GetContainerListForMNR",
-  GeoId: "87",
+  GeoId: "1",
 
   apiVersion: "v1",
 
@@ -26,12 +26,12 @@ export const environment = {
   logoutUrl: "https://userentryapidemo.logstarerp.com/api/Auth/logout",
   homeUrl: "https://userentrydemo.logstarerp.com/apppallet",
 
-  azureStorageBaseUrl: "https://mnrblbstg01.blob.core.windows.net",
+  azureStorageBaseUrl: "https://jeddahuatstgaccmnr.blob.core.windows.net",
   azureStorageConnectionString:
-    "https://mnrblbstg01.blob.core.windows.net/?sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",
-  azureStorageContainerName: "images-1",
+    "https://jeddahuatstgaccmnr.blob.core.windows.net/demo-images?sp=racwdli&st=2025-11-14T09:38:20Z&se=2025-11-14T17:35:20Z&sv=2024-11-04&sr=c&sig=idSiVoYe5QX%2FkcRZxQrzmSIf%2FLfOmIs1E1%2FHwDZczoI%3D",
+  azureStorageContainerName: "demo-images",
   sasToken:
-    "sp=racwdli&st=2025-06-24T11:11:23Z&se=2025-09-29T19:11:23Z&sv=2024-11-04&sr=c&sig=5OuCnqQwwfKYlIgBqvOa5AHLgLUEhHqJTWxpr1LWIL4%3D",
+    "sp=racwdli&st=2025-11-14T09:38:20Z&se=2025-11-14T17:35:20Z&sv=2024-11-04&sr=c&sig=idSiVoYe5QX%2FkcRZxQrzmSIf%2FLfOmIs1E1%2FHwDZczoI%3D",
 
   encryption: {
     aesGcmKey: "h/1pJMEzA3h+0mVtBa3qgWMr6c3GMOLpNyrN4nFwJvE=",

@@ -84,6 +84,18 @@
                 }
               ],
                "outputPath": "dist/mnr/qa"
+            }, 
+            "mysql_qa": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environment/environment.ts",
+                  "with": "src/environment/environment.mysql_qa.ts"
+                }
+              ],
+               "outputPath": "dist/mnr/mysql_qa"
             },
             "uat": {
               "optimization": false,
@@ -120,6 +132,9 @@
             },
             "dev": {
               "buildTarget": "MnRUI_Proj:build:dev"
+            },
+            "mysql_qa": {
+              "buildTarget": "MnRUI_Proj:build:mysql_qa"
             },
             "qa": {
               "buildTarget": "MnRUI_Proj:build:qa"
