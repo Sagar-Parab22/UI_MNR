@@ -24,6 +24,7 @@ import { UppercaseDirective } from "../../../../../shared/directives/uppercase.d
 import { DamageReportingService } from "../../../tabs/damage-estimation/damage-reporting/service/damage-reporting.service";
 import { SharedDataService2 } from "../../../../../shared/service/shared-data2.service";
 import { SearchableDropdownComponent } from "../../../../../shared/components/searchable-dropdown/searchable-dropdown.component";
+import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 @Component({
   selector: "app-add-container",
   standalone: true,
@@ -82,6 +83,7 @@ export class AddContainerComponent
     this.getYearOfManufacture();
     this.getManufactureName();
     this.setCurrentDateTime();
+   
   }
 
   private initForm(): void {
@@ -106,7 +108,7 @@ export class AddContainerComponent
       DriverName: [""], // DriverName
       DriverLSCNo: [""], // Driver's Licence Number
       GeoId: [4], //
-      CrtBy: [""], // Added for completeness
+      CrtBy:[UserUtil.getUserDetailID()?.toString()], // Added for completeness
       PhysicalInFlw: [""],
       MFgCode: [""],
       EIRNo: [""],
