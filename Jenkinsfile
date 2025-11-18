@@ -87,11 +87,11 @@ EOF
                     echo "Cleaning previous deployment from container..."
                     az storage blob delete-batch --source \$AZURE_CONTAINER_NAME --account-name \$STORAGE_ACCOUNT_NAME --subscription \$AZURE_SUBSCRIPTION_ID --auth-mode login
 
-                    echo "Syncing Angular app files to Azure Blob Storage..."
+                    echo "Uploading browser content (all files + subfolders)..."
                     az storage blob upload-batch \
                         --account-name \$STORAGE_ACCOUNT_NAME \
                         --destination \$AZURE_CONTAINER_NAME \
-                        --source \$WEB_APP_DIST_PATH/* \
+                        --source \$WEB_APP_DIST_PATH \
                         --overwrite \
                         --auth-mode login
 
