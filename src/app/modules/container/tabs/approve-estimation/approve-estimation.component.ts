@@ -270,7 +270,7 @@ export class ApproveEstimationComponent
       siteID: 4,
       isActive: true,
       approvedBy: this.estimationForm.get("ApproveBy")?.value,
-      CrtBy: Number(this.userCrtBy),
+      CrtBy: Number(UserUtil.getUserDetailID()),
     };
 
     this.approvalService.updateStatus(estiamteDto).subscribe({
