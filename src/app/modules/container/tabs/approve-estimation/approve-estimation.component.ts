@@ -269,7 +269,8 @@ export class ApproveEstimationComponent
       flag: "R",
       siteID: 4,
       isActive: true,
-      approvedBy: this.estimationForm.get("ApproveBy")?.value,
+      approvedBy: UserUtil.getUserDetailID()?.toString(),
+      //approvedBy:this.estimationForm.get("ApproveBy")?.value,
       CrtBy: Number(UserUtil.getUserDetailID()),
     };
 
