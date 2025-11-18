@@ -110,6 +110,9 @@ export class StaffListComponent {
       this.masterService.deleteStaff(this.pendingDeleteRow.Id).subscribe({
         next: () => {
           this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
+          setTimeout(() => {
+            this.deleteMessage = null;
+          }, 5000);
           this.getStaffList();
           this.clearDeletePrompt();
         },

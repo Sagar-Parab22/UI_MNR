@@ -127,7 +127,7 @@ export class CodeCostListComponent implements OnInit {
     if (this.pendingDeleteRow?.Id) {
       this.masterService.deleteCodeCost(this.pendingDeleteRow.Id).subscribe({
         next: () => {
-          this.deleteMessage = `${this.pendingDeleteRow.Code} deleted successfully.`;
+          this.deleteMessage = `${this.pendingDeleteRow.Code} Inactive successfully.`;
           this.getCodeCost();
           this.clearDeletePrompt();
         },

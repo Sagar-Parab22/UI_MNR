@@ -136,6 +136,15 @@
           ✖
         </button>
       </div>
+      <div *ngIf="deleteMessage" class="delete">
+        <span>{{ deleteMessage }}</span>
+        <button
+          (click)="deleteMessage = null"
+          class="ml-4 font-bold text-lg leading-none"
+        >
+          ✖
+        </button>
+      </div>
       <div *ngIf="pendingDeleteRow" class="delete">
         <span
           >Do you want to InActive

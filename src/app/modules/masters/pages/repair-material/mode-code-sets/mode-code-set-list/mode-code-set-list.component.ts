@@ -63,7 +63,6 @@ export class ModeCodeSetListComponent {
     this.sharedService.successMessage$.subscribe((message) => {
       this.successMessage = message;
 
-      // Auto-clear after 5 seconds
       if (message) {
         setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
       }
@@ -97,7 +96,10 @@ export class ModeCodeSetListComponent {
         .deleteModeCodeList(this.pendingDeleteRow.ID)
         .subscribe({
           next: () => {
-            this.deleteMessage = `${this.pendingDeleteRow.currencyCode} deleted successfully.`;
+            this.deleteMessage = `${this.pendingDeleteRow.Code} Inactive successfully.`;
+            setTimeout(() => {
+              this.deleteMessage = null;
+            }, 5000);
             this.getModeCodeSet();
             this.clearDeletePrompt();
           },
