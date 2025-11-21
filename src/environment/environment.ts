@@ -8,7 +8,7 @@ export const environment = {
 
   apiBaseUrl: "http://172.16.22.188:6690/mnr",
 
-  DMSUrl: "http://172.16.22.188:8030/DMS/EmptyGateIn/GetContainerListForMNR",
+  DMSUrl: "http://172.16.22.188:9097/DMS/EmptyGateIn/GetContainerListForMNR",
   GeoId: "1",
 
   apiVersion: "v1",
@@ -28,10 +28,10 @@ export const environment = {
 
   azureStorageBaseUrl: "https://jeddahuatstgaccmnr.blob.core.windows.net",
   azureStorageConnectionString:
-    "https://jeddahuatstgaccmnr.blob.core.windows.net/demo-images?sp=racwdli&st=2025-11-14T09:38:20Z&se=2025-11-14T17:35:20Z&sv=2024-11-04&sr=c&sig=idSiVoYe5QX%2FkcRZxQrzmSIf%2FLfOmIs1E1%2FHwDZczoI%3D",
+    "https://jeddahuatstgaccmnr.blob.core.windows.net/?sp=racwdli&st=2025-11-18T07:06:10Z&se=2026-11-18T15:21:10Z&sv=2024-11-04&sr=c&sig=ALf5qV7obRyKfRKYwQGQiMa5tntBTDxzcSd5A7%2FRbrE%3D",
   azureStorageContainerName: "demo-images",
   sasToken:
-    "sp=racwdli&st=2025-11-14T09:38:20Z&se=2025-11-14T17:35:20Z&sv=2024-11-04&sr=c&sig=idSiVoYe5QX%2FkcRZxQrzmSIf%2FLfOmIs1E1%2FHwDZczoI%3D",
+    "sp=racwdli&st=2025-11-18T07:06:10Z&se=2026-11-18T15:21:10Z&sv=2024-11-04&sr=c&sig=ALf5qV7obRyKfRKYwQGQiMa5tntBTDxzcSd5A7%2FRbrE%3D",
 
   encryption: {
     aesGcmKey: "h/1pJMEzA3h+0mVtBa3qgWMr6c3GMOLpNyrN4nFwJvE=",

@@ -132,35 +132,55 @@
     <div class="flex gap-2 ml-auto">
       <button
         class="btn-warning"
-        *ngIf="!this.containerService.approveStatus"
+        *ngIf="
+          !this.containerService.approveStatus &&
+          EstimationStatus !== 'D' &&
+          EstimationStatus !== 'X'
+        "
         (click)="showDeleteConfirmation()"
       >
         Delete
       </button>
       <button
         class="btn-warning"
-        *ngIf="!this.containerService.approveStatus"
+        *ngIf="
+          !this.containerService.approveStatus &&
+          EstimationStatus !== 'D' &&
+          EstimationStatus !== 'X'
+        "
         (click)="doNotRepair()"
       >
         Do Not Repair
       </button>
       <button
         class="btn-cancel"
-        *ngIf="!this.containerService.approveStatus"
+        *ngIf="
+          !this.containerService.approveStatus &&
+          EstimationStatus !== 'D' &&
+          EstimationStatus !== 'X'
+        "
         (click)="emailApprove()"
       >
         Email Approve
       </button>
       <button
         class="btn-cancel"
-        *ngIf="!this.containerService.approveStatus"
+        *ngIf="
+          !this.containerService.approveStatus &&
+          EstimationStatus !== 'D' &&
+          EstimationStatus !== 'X'
+        "
         (click)="reEstimate()"
       >
         Re-Estimate
       </button>
       <button
         class="btn-add"
-        *ngIf="!containerService.approveStatus"
+        *ngIf="
+          !this.containerService.approveStatus &&
+          EstimationStatus !== 'D' &&
+          EstimationStatus !== 'X'
+        "
         [disabled]="isApproving"
         (click)="approve()"
       >

@@ -254,7 +254,7 @@
             >
               <input
                 type="number"
-                name="MaterialRate"
+                [name]="'MaterialRate' + i"
                 [(ngModel)]="repair.MaterialRate"
                 (ngModelChange)="onValueChange(i)"
                 (keydown)="manualChangeFlag = true"
@@ -266,7 +266,7 @@
             >
               <input
                 type="number"
-                name="LabourHrs"
+                [name]="'LabourHrs' + i"
                 [(ngModel)]="repair.LabourHrs"
                 (ngModelChange)="onValueChange(i)"
                 (keydown)="manualChangeFlag = true"

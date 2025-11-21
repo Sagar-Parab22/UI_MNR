@@ -444,32 +444,43 @@
     <div class="flex justify-between pt-4 border-t border-gray-200">
       <div class="space-x-3">
         <!-- Hide these when submitted/approved -->
-        <button
-          class="btn-cancel"
-          (click)="onReset()"
-          *ngIf="!containerService.approveStatus && !isSubmitted"
+        <ng-container
+          *ngIf="
+            EstimationStatus !== 'Deleted' &&
+            EstimationStatus !== 'Do Not Repair' &&
+            !containerService.approveStatus &&
+            !isSubmitted
+          "
         >
-          Reset
-        </button>
+          <button class="btn-cancel" (click)="onReset()">Reset</button>
+        </ng-container>
 
         <!-- PRINT is always visible; enabled if submitted OR isPrintEnabled -->
         <button
           class="btn-cancel"
           (click)="downloadEstimate()"
           [disabled]="!canPrint"
+          *ngIf="
+            EstimationStatus !== 'Deleted' &&
+            EstimationStatus !== 'Do Not Repair'
+          "
           print
           btn
         >
           Print
         </button>
-
-        <button
-          class="btn-warning"
-          *ngIf="!containerService.approveStatus && !isSubmitted"
-          (click)="showDeleteConfirmation()"
+        <ng-container
+          *ngIf="
+            EstimationStatus !== 'Deleted' &&
+            EstimationStatus !== 'Do Not Repair' &&
+            !containerService.approveStatus &&
+            !isSubmitted
+          "
         >
-          Delete
-        </button>
+          <button class="btn-warning" (click)="showDeleteConfirmation()">
+            Delete
+          </button>
+        </ng-container>
       </div>
 
       <div class="space-x-3">
@@ -477,24 +488,31 @@
         <button class="btn-cancel" (click)="onCancel()">Cancel</button>
 
         <!-- Hide Save/Submit when submitted/approved -->
-        <button
-          type="submit"
-          *ngIf="!containerService.approveStatus && !isSubmitted"
-          (click)="submit('U')"
-          [disabled]="estimationListRef?.hasInvalidQuantity()"
-          class="btn-add w-[75px]"
+        <ng-container
+          *ngIf="
+            EstimationStatus !== 'Deleted' &&
+            EstimationStatus !== 'Do Not Repair' &&
+            !containerService.approveStatus &&
+            !isSubmitted
+          "
         >
-          Save
-        </button>
+          <button
+            type="submit"
+            (click)="submit('U')"
+            [disabled]="estimationListRef?.hasInvalidQuantity()"
+            class="btn-add w-[75px]"
+          >
+            Save
+          </button>
 
-        <button
-          *ngIf="!containerService.approveStatus && !isSubmitted"
-          (click)="submit('C')"
-          [disabled]="estimationListRef?.hasInvalidQuantity()"
-          class="btn-add bg-[#09ADD2] w-[75px]"
-        >
-          Submit
-        </button>
+          <button
+            (click)="submit('C')"
+            [disabled]="estimationListRef?.hasInvalidQuantity()"
+            class="btn-add bg-[#09ADD2] w-[75px]"
+          >
+            Submit
+          </button>
+        </ng-container>
       </div>
     </div>
 

@@ -95,6 +95,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
   damageForm: FormGroup;
   pendingDelete = false;
   estimateDoneBy: any[] = [];
+  EstimationStatus: string = "";
   damageReportingMax: number = 0;
   pendingEstimationNewData: any;
   isDuplicateRepairModeCode: boolean = false;
@@ -224,7 +225,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
     });
 
     this.IsEstimateApproved();
-    //this.getScreenEstimateStatus();
+    this.getScreenEstimateStatus();
   }
 
   IsEstimateApproved() {
@@ -668,6 +669,7 @@ export class DamageReportingComponent implements OnDestroy, OnInit {
       .subscribe({
         next: (data: any) => {
           this.containerData = data[0];
+          this.EstimationStatus = this.containerData?.["EstimateStatus"];
           this.estimationCompletionData =
             this.containerData?.["PendingEstimationCompletion"] || [];
 

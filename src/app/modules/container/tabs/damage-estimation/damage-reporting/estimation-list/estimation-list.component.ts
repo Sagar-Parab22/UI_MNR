@@ -183,6 +183,7 @@ export class EstimationListComponent
   }
 
   onValueChange(index: number): void {
+    debugger;
     // this.valueChangeFlag = true;
 
     const row = this.estimationPartsArray[index];
@@ -194,12 +195,6 @@ export class EstimationListComponent
     row.MaterialValue = qty * matRate;
     row.LabourValue = labourHrs * labourRate;
     row.TotalValue = row.MaterialValue + row.LabourValue;
-
-    //console.log('row', row);
-
-    // console.log('estimationPartsArray', this.estimationPartsArray);
-
-    // console.log('updated estimationPartsArray', this.estimationPartsArray);
     this.generateFinalPayload(this.estimationPartsArray);
   }
 
@@ -520,7 +515,6 @@ export class EstimationListComponent
         .subscribe({
           next: (data: any) => {
             this.containerData = data[0];
-
             // Extract estimation data
             this.estimationCompletionData =
               this.containerData?.["PendingEstimationCompletion"] || [];

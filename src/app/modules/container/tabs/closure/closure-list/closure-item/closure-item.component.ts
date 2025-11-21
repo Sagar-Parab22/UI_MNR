@@ -185,17 +185,18 @@ export class ClosureItemComponent
       this.userName = userData.DisplayName;
     }
 
-    this.sharedService2.statusMessage$.subscribe((message) => {
-      this.statusMessage = message;
+    this.sharedService2.statusMessage$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((message) => {
+        this.statusMessage = message;
 
-      if (message) {
-        // Auto-clear the message after 3 seconds
-        setTimeout(() => {
-          this.statusMessage = null;
-          this.sharedService2.setStatusMessage(null);
-        }, 3000);
-      }
-    });
+        if (message) {
+          setTimeout(() => {
+            this.statusMessage = null;
+            this.sharedService2.setStatusMessage(null);
+          }, 3000);
+        }
+      });
 
     this.sharedService2.statusType$.subscribe((type) => {
       this.statusType = type;
@@ -714,6 +715,7 @@ export class ClosureItemComponent
       StaffId: this.pendingJobOrderCompletionList.StaffId,
       EstimateDtlID: this.EstimateDetailID,
       EstimateId: this.EstimateID,
+      remark: "",
     };
 
     this.clouserService

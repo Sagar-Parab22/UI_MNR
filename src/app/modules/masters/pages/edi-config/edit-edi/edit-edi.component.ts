@@ -110,7 +110,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       FTPPath: [""],
       SFTPKeyPath: [""],
       SFTPHostKey: [""],
-      IsActive: [0, Validators.required],
+      IsActive: [true, Validators.required],
       SiteID: [4],
       OperatorID: [101],
       SiteTranslation: [""],
@@ -223,7 +223,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
   }
 
   getEdi(): void {
-    debugger;
     this.masterService.getedi(this.ediID).subscribe({
       next: (response: any) => {
         if (Array.isArray(response)) {
@@ -250,7 +249,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
             GeoCode: firstRow.GeoCode || "",
             CommunicationID: firstRow.CommunicationID || "",
             Frequency: firstRow.Frequency || "",
-            IsActive: firstRow.IsActive || "",
+            IsActive: firstRow.IsActive || true,
             FTPPath: firstRow.FTPPath || "",
             SFTPKeyPath: firstRow.SFTPKeyPath || "",
             SFTPHostKey: firstRow.SFTPHostKey || "",

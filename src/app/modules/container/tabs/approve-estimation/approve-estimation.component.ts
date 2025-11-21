@@ -66,6 +66,7 @@ export class ApproveEstimationComponent
   userCrtBy: any;
   estimateDoneBy: any[] = [];
   isApproving = false;
+  EstimationStatus: any;
 
   constructor(
     public inject: Injector,
@@ -129,6 +130,7 @@ export class ApproveEstimationComponent
         next: (data) => {
           if (Array.isArray(data) && data.length > 0) {
             this.estimationData = data[0];
+            this.EstimationStatus = this.estimationData?.["EstimateStatus"];
             this.estimationData &&
               this.estimationForm.patchValue(this.estimationData);
           }
