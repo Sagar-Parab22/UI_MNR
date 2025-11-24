@@ -12,6 +12,7 @@ import { MastersService } from "../../../../services/masters.service";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
 import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
+import { CountryResponse } from "../../../../models/country-code/country.interface";
 
 @Component({
   selector: "app-add-city",
@@ -35,6 +36,7 @@ export class AddCityComponent {
   statusMessage: string | null = null;
   statusType: "success" | "error" = "success";
   error: string | null = null;
+  countryList: CountryResponse[] = [];
 
   constructor(private fb: FormBuilder) {}
 
@@ -48,7 +50,18 @@ export class AddCityComponent {
       IsActive: [true],
       CrtByTokenID: [UserUtil.getUserDetailID()],
     });
+
     this.masterService.getcountryList();
+    this.masterService.getCountryList().subscribe({
+      next: (response: CountryResponse[]) => {
+        this.countryList = response;
+      },
+      error: (error) => {},
+    });
+    this.cityForm
+      .get("CountryId")
+      ?.valueChanges.subscribe(() => this.checkCode());
+    this.cityForm.get("Code")?.valueChanges.subscribe(() => this.checkCode());
   }
 
   toggleForm(): void {
@@ -56,9 +69,6 @@ export class AddCityComponent {
   }
 
   onSubmit(): void {
-    if (this.cityForm.invalid) {
-      return;
-    }
     this.isSubmitting = true;
     this.masterService.addCity(this.cityForm.value).subscribe({
       next: (response: any) => {
@@ -78,19 +88,64 @@ export class AddCityComponent {
     });
   }
 
-  checkCode(event: any): void {
-    let code = event.target.value;
-    if (!code) return;
+  isUniqueCombination(arr: any[], newItem: any): boolean {
+    const selectedCountry: any = this.countryList.find(
+      (x: any) => x.ID === Number(newItem.CountryId)
+    );
 
-    this.masterService.viewCity().subscribe({
+    const CountryCode = selectedCountry?.Code || selectedCountry?.code;
+    const code = newItem.Code;
+
+    if (!CountryCode || !code) {
+      return true;
+    }
+
+    const isUnique = !arr.some((existingCity: any) => {
+      const dbCountryCode =
+        existingCity.CountryCode || existingCity.countryCode || "";
+      const dbCityCode = existingCity.Code || existingCity.code || "";
+
+      return (
+        dbCountryCode.toString().toLowerCase() ===
+          CountryCode.toString().toLowerCase() &&
+        dbCityCode.toString().toLowerCase() === code.toString().toLowerCase()
+      );
+    });
+    return isUnique;
+  }
+
+  checkCode(): void {
+    this.cityForm.get("CountryId")?.setErrors(null);
+    this.cityForm.get("Code")?.setErrors(null);
+    this.error = null;
+
+    const countryId = this.cityForm.get("CountryId")?.value;
+    const code = this.cityForm.get("Code")?.value;
+    if (
+      this.cityForm.get("CountryId")?.hasError("required") ||
+      this.cityForm.get("Code")?.hasError("required")
+    ) {
+      return;
+    }
+
+    if (!countryId || !code) {
+      return;
+    }
+
+    this.masterService.getCityList().subscribe({
       next: (response: any) => {
-        const location = response.find(
-          (loc: any) => loc.Code.toLowerCase() === code.toLowerCase()
+        // response is the existing city list
+        const isUnique = this.isUniqueCombination(
+          response,
+          this.cityForm.value
         );
-        if (location) {
+        if (!isUnique) {
+          this.cityForm.get("CountryId")?.setErrors({ duplicate: true });
           this.cityForm.get("Code")?.setErrors({ duplicate: true });
-          this.error = "This code already exists";
+          this.error =
+            "This combination of Country Code and City Code already exists.";
         } else {
+          this.cityForm.get("CountryId")?.setErrors(null);
           this.cityForm.get("Code")?.setErrors(null);
           this.error = null;
         }
@@ -112,15 +167,13 @@ export class AddCityComponent {
     const currentValue = input.value;
 
     const isAlpha = /^[a-zA-Z\s]+$/.test(char);
-    const isSpace = char === " ";
+    const isSpace = char === " "; // Prevent non-alpha and non-space
 
-    // Prevent non-alpha and non-space
     if (!isAlpha && !isSpace) {
       event.preventDefault();
       return;
-    }
+    } // Prevent multiple spaces in a row
 
-    // Prevent multiple spaces in a row
     if (isSpace && currentValue.endsWith(" ")) {
       event.preventDefault();
     }

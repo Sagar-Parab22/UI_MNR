@@ -16,7 +16,9 @@
   <form [formGroup]="containerForm" class="grid grid-cols-4 gap-4 p-2">
     <!-- Row 1 -->
     <div>
-      <label class="block text-400">Operator Code/Name <span class="text-red-500">*</span></label>
+      <label class="block text-400"
+        >Operator Code/Name <span class="text-red-500">*</span></label
+      >
       <select
         formControlName="OperatorId"
         class="textbox-180 text-400"
@@ -29,7 +31,9 @@
       </select>
     </div>
     <div>
-      <label class="block text-400">Estimate Type <span class="text-red-500">*</span></label>
+      <label class="block text-400"
+        >Estimate Type <span class="text-red-500">*</span></label
+      >
       <select
         formControlName="EstimateType"
         class="textbox-180 text-400"
@@ -47,8 +51,10 @@
         Required field
       </div> -->
     </div>
-    <div *ngIf="estimateType=='U' || estimateType=='B'">
-      <label class="block text-400">Manufacturer <span class="text-red-500">*</span></label>
+    <div *ngIf="estimateType == 'U' || estimateType == 'B'">
+      <label class="block text-400"
+        >Manufacturer <span class="text-red-500">*</span></label
+      >
       <select
         formControlName="MFgCode"
         class="textbox-180 text-400"
@@ -67,7 +73,9 @@
       </div> -->
     </div>
     <div>
-      <label class="block text-400">Container Number/ID <span class="text-red-500">*</span></label>
+      <label class="block text-400"
+        >Container Number/ID <span class="text-red-500">*</span></label
+      >
       <input
         type="text"
         maxlength="11"
@@ -78,11 +86,14 @@
         (input)="onContainerNumberChange()"
       />
       <div *ngIf="containerNoError">
-        <small class="text-red-500">{{ containerNoError }}</small></div>
+        <small class="text-red-500">{{ containerNoError }}</small>
+      </div>
     </div>
-    <div style="width: 80%;">
-      <label class="block text-400">Depot Size/Type <span class="text-red-500">*</span></label>
-      <app-searchable-dropdown 
+    <div style="width: 80%">
+      <label class="block text-400"
+        >Depot Size/Type <span class="text-red-500">*</span></label
+      >
+      <app-searchable-dropdown
         [items]="isoSizeTypeOptions"
         [labelField]="'OperatorSizeType'"
         [valueField]="'Id'"
@@ -91,9 +102,11 @@
         (selectionChange)="onDepotSizeChange($event)"
       ></app-searchable-dropdown>
     </div>
-    <div style="width: 80%;" >
-      <label class="block text-400">Container ISO Size/Type <span class="text-red-500">*</span></label>
-      <app-searchable-dropdown 
+    <div style="width: 80%">
+      <label class="block text-400"
+        >Container ISO Size/Type <span class="text-red-500">*</span></label
+      >
+      <app-searchable-dropdown
         [items]="isoSizeList"
         [labelField]="'ISOSzType'"
         [valueField]="'Id'"
@@ -104,7 +117,9 @@
 
     <!-- Row 2 -->
     <div>
-      <label class="block text-400">Quality Code <span class="text-red-500">*</span></label>
+      <label class="block text-400"
+        >Quality Code <span class="text-red-500">*</span></label
+      >
       <select formControlName="QualityId" class="textbox-180 text-400">
         <option value="">Select</option>
         <option *ngFor="let option of qualityCodeList" [value]="option.ID">
@@ -119,7 +134,9 @@
       </div> -->
     </div>
     <div>
-      <label class="block text-400">Condition Code <span class="text-red-500">*</span></label>
+      <label class="block text-400"
+        >Condition Code <span class="text-red-500">*</span></label
+      >
       <select formControlName="DamageId" class="textbox-180 text-400">
         <option value="">Select</option>
         <option
@@ -129,6 +146,20 @@
           {{ option.DamageCode }}
         </option>
       </select>
+      <div
+        *ngIf="
+          containerForm.get('DamageId')?.errors &&
+          containerForm.get('DamageId')?.touched
+        "
+        class="text-red-500 text-sm mt-1"
+      >
+        <span *ngIf="containerForm.get('DamageId')?.errors?.['required']">
+          Condition Code is required
+        </span>
+        <span *ngIf="containerForm.get('DamageId')?.errors?.['mustBeDamage']">
+          Condition Code should be "DMG/DAMAGE" when Quality Code is "Damage".
+        </span>
+      </div>
       <!-- <div *ngIf="isFieldInvalid('DamageId')" class="text-red-500 text-sm mt-1">
         Required field
       </div> -->
@@ -158,15 +189,8 @@
 
     <div>
       <label class="block text-400">EIR Number</label>
-      <input
-        type="text"
-        formControlName="EIRNo"
-        class="textbox-180 text-400"
-      />
-      <div
-        *ngIf="isFieldInvalid('EIRNo')"
-        class="text-red-500 text-sm mt-1"
-      >
+      <input type="text" formControlName="EIRNo" class="textbox-180 text-400" />
+      <div *ngIf="isFieldInvalid('EIRNo')" class="text-red-500 text-sm mt-1">
         Invalid format
       </div>
     </div>

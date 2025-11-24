@@ -2,12 +2,11 @@
   class="w-full border border-border-grey p-4 bg-white"
   [formGroup]="cityForm"
 >
-  <!-- Header -->
   <div
     class="flex items-center justify-between border-b border-border-grey mb-4"
   >
-    <!-- Header with title and dropdown toggle -->
     <h2 class="text-700-title">Add City Code</h2>
+
     <button (click)="toggleForm()" class="p-2 rounded hover:bg-gray-200">
       <nz-icon
         [nzType]="showForm ? 'up-circle' : 'down-circle'"
@@ -17,17 +16,17 @@
     </button>
   </div>
 
-  <!-- Form content -->
   <div *ngIf="showForm">
-    <!-- First Row -->
     <div class="flex flex-row">
       <div class="w-[25%] pr-2">
-        <label class="text-400 block"
-          >Country Code + Country Name
-          <span class="text-text-red">*</span></label
-        >
-        <select formControlName="CountryId" class="textbox-180 text-400">
+        <label class="text-400 block">
+          Country Code + Country Name
+          <span class="text-text-red">*</span>
+        </label>
+
+        <select formControlName="CountryId" class="textbox-180 text-400 mb-1">
           <option value="">-- Select Country --</option>
+
           <option
             *ngFor="let country of masterService.countryList"
             [value]="country.ID"
@@ -35,57 +34,68 @@
             {{ country.Name }}
           </option>
         </select>
+
         <div
           *ngIf="
-            cityForm.get('CountryId')?.invalid &&
-            cityForm.get('CountryId')?.touched
+            cityForm.get('CountryId')?.touched &&
+            cityForm.get('CountryId')?.invalid
           "
-          class="text-red-500 text-sm"
+          class="text-red-500 text-sm mt-1"
         >
-          Country Code + Country Name is required.
+          <div *ngIf="cityForm.get('CountryId')?.errors">
+            <span *ngIf="cityForm.get('CountryId')?.errors?.['required']">
+              Country Code + Country Name is required
+            </span>
+
+            <span *ngIf="cityForm.get('CountryId')?.errors?.['duplicate']">
+              This Country + City Code already exists.
+            </span>
+          </div>
         </div>
       </div>
+
       <div class="w-[25%] pr-2">
         <label class="text-400 block"
           >City Code <span class="text-text-red">*</span></label
         >
+
         <input
           type="text"
-          (keyup)="checkCode($event)"
-          class="textbox-180"
+          class="textbox-180 mb-1"
           formControlName="Code"
           (keypress)="allowOnlyAlphabets($event)"
           appUppercase
         />
+
         <div
-          *ngIf="cityForm.get('Code')?.invalid && cityForm.get('Code')?.touched"
-          class="text-red-500 text-sm"
+          *ngIf="cityForm.get('Code')?.touched && cityForm.get('Code')?.invalid"
+          class="text-red-500 text-sm mt-1"
         >
-          <div
-            *ngIf="
-              cityForm.get('Code')?.errors && cityForm.get('Code')?.touched
-            "
-            class="text-red-500 text-sm mt-1"
-          >
-            <span *ngIf="cityForm.get('Code')?.errors?.['required']"
-              >Code is required</span
-            >
-            <span *ngIf="cityForm.get('Code')?.errors?.['duplicate']"
-              >This code already exists</span
-            >
+          <div *ngIf="cityForm.get('Code')?.errors">
+            <span *ngIf="cityForm.get('Code')?.errors?.['required']">
+              Code is required
+            </span>
+
+            <span *ngIf="cityForm.get('Code')?.errors?.['duplicate']">
+              This City Code already exists.
+            </span>
           </div>
         </div>
       </div>
+
       <div class="w-[25%] pr-2">
         <label class="text-400 block"
           >City Name <span class="text-text-red">*</span></label
         >
+
         <input type="text" class="textbox-180" formControlName="Name" />
         <div
-          *ngIf="cityForm.get('Name')?.invalid && cityForm.get('Name')?.touched"
+          *ngIf="cityForm.get('Name')?.touched && cityForm.get('Name')?.invalid"
           class="text-red-500 text-sm"
         >
-          City Name is required.
+          <span *ngIf="cityForm.get('Name')?.errors?.['required']"
+            >City Name is required.</span
+          >
         </div>
       </div>
     </div>
@@ -94,13 +104,13 @@
       class="flex items-center justify-between border-b border-gray-300 mb-4 mt-4"
     ></div>
 
-    <!-- Footer Buttons -->
     <div class="flex justify-between gap-2">
       <button type="button" class="btn-cancel" (click)="onReset()">
         Reset
       </button>
+
       <button
-        type="button"
+        type="submit"
         class="btn-add"
         (click)="onSubmit()"
         [disabled]="cityForm.invalid || isSubmitting"

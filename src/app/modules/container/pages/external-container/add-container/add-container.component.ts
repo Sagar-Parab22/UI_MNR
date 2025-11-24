@@ -259,15 +259,6 @@ export class AddContainerComponent
     }
   }
 
-  mustBeDamageValidator(
-    control: AbstractControl
-  ): { [key: string]: any } | null {
-    if (control.value && Number(control.value) !== this.damageConditionId) {
-      return { mustBeDamage: true };
-    }
-    return null;
-  }
-
   setupConditionalConditionCode(): void {
     const qualityControl = this.containerForm.get("QualityId");
     const conditionControl = this.containerForm.get("DamageId");
@@ -286,20 +277,40 @@ export class AddContainerComponent
       .subscribe((qualityId) => {
         const isDamageSelected = Number(qualityId) === this.damageQualityId;
 
+        // Start with the required validator
         let newValidators = [Validators.required];
 
         if (isDamageSelected) {
+          // 1. Automatically set Condition Code to DMG/DAMAGE
           conditionControl.setValue(this.damageConditionId, {
             emitEvent: false,
           });
+
+          // 2. ADD THE CUSTOM VALIDATOR to enforce the value
           newValidators.push(this.mustBeDamageValidator.bind(this));
-          conditionControl.disable({ emitEvent: false });
+
+          // 3. IMPORTANT: Re-enable the control (or ensure it's enabled)
+          // Since you removed disable(), we ensure it's treated as enabled by the form
+          conditionControl.enable({ emitEvent: false });
         } else {
+          // If Quality Code is NOT Damage, revert to default validators and ensure it's enabled
           conditionControl.enable({ emitEvent: false });
         }
+
+        // Apply the new validators and run validation check immediately
         conditionControl.setValidators(newValidators);
         conditionControl.updateValueAndValidity();
       });
+  }
+
+  mustBeDamageValidator(
+    control: AbstractControl
+  ): { [key: string]: any } | null {
+    // Checks if the value is anything other than the required DMG/DAMAGE ID
+    if (control.value && Number(control.value) !== this.damageConditionId) {
+      return { mustBeDamage: true }; // Custom error key
+    }
+    return null;
   }
 
   setCurrentDateTime(): void {
