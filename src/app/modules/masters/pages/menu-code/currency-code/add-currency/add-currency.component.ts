@@ -11,6 +11,7 @@ import { MastersService } from "../../../../services/masters.service";
 import { SharedDataService } from "../../../../../../shared/service/shared-data.service";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-add-currency",
@@ -30,6 +31,9 @@ export class AddCurrencyComponent {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
   error: string | null = null;
 
   constructor(private fb: FormBuilder) {}
@@ -81,13 +85,16 @@ export class AddCurrencyComponent {
   onSubmit(): void {
     if (this.currencyForm.valid) {
       this.masterService.addCurrency(this.currencyForm.value).subscribe({
-        next: (response) => {
-          this.sharedService.triggerRefresh();
+        next: (response: any) => {
+          const message =
+            response.description || "Currency Code Added Successfully.";
+          const type = response.type === "SUCCESS" ? "success" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.isSubmitting = false;
+          this.sharedService.triggerRefresh();
           this.currencyForm.reset();
-          this.sharedService.setSuccessMessage(
-            "Currency Code added successfully."
-          );
         },
       });
     } else {

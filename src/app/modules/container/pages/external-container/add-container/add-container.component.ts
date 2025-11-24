@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, OnInit, OnDestroy, Injector } from "@angular/core";
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
@@ -28,7 +29,12 @@ import { UserUtil } from "../../../../../shared/utils/userDetails.utils";
 @Component({
   selector: "app-add-container",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, UppercaseDirective, SearchableDropdownComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    UppercaseDirective,
+    SearchableDropdownComponent,
+  ],
   templateUrl: "./add-container.component.html",
   styleUrl: "./add-container.component.css",
 })
@@ -47,10 +53,16 @@ export class AddContainerComponent
   isoSizeTypeOptions: IsoSizeType[] = [];
   estimateTypeOptions: EstimateType[] = [];
   isoSizeList: IsoSizeTypeList[] = [];
-  qualityCodeList: QualityCode[] = [];
-  conditionCodeList: ConditionCode[] = [];
+  qualityCode: string[] = ["Damage", "Estimated"];
+  damageCode: string[] = ["TOK", "DMG"];
   yearOfManufactureList: string[] = [];
   operatorCodeList: operatorCode[] = [];
+  damageQualityId: number | undefined;
+  damageConditionId: number | undefined;
+  qualityListLoaded = false;
+  conditionListLoaded = false;
+  qualityCodeList: QualityCode[] = [];
+  conditionCodeList: ConditionCode[] = [];
 
   private containerService = inject(ContainerService);
   private filterNames: string[] = ["Estimated", "Damage"];
@@ -83,7 +95,6 @@ export class AddContainerComponent
     this.getYearOfManufacture();
     this.getManufactureName();
     this.setCurrentDateTime();
-   
   }
 
   private initForm(): void {
@@ -108,7 +119,7 @@ export class AddContainerComponent
       DriverName: [""], // DriverName
       DriverLSCNo: [""], // Driver's Licence Number
       GeoId: [4], //
-      CrtBy:[UserUtil.getUserDetailID()?.toString()], // Added for completeness
+      CrtBy: [UserUtil.getUserDetailID()?.toString()], // Added for completeness
       PhysicalInFlw: [""],
       MFgCode: [""],
       EIRNo: [""],
@@ -198,12 +209,21 @@ export class AddContainerComponent
       .subscribe({
         next: (data: any[]) => {
           const filteredNames = data.filter((item) =>
-            this.filterNames.includes(item.Name)
+            this.qualityCode.includes(item.Name)
           );
           this.qualityCodeList = filteredNames;
+          const damageOption = filteredNames.find(
+            (item) => item.Name === "Damage"
+          );
+          if (damageOption) {
+            this.damageQualityId = damageOption.ID;
+          }
+
+          this.qualityListLoaded = true;
+          this.checkListsLoaded();
         },
         error: (error) => {
-          this.logger?.error(error);
+          this.qualityListLoaded = true;
         },
       });
   }
@@ -213,12 +233,72 @@ export class AddContainerComponent
       .getConditionCode()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (data) => {
+        next: (data: ConditionCode[]) => {
           this.conditionCodeList = data;
+          const damageOption = data.find(
+            (item) => item.DamageCode === "DMG/DAMAGE"
+          );
+          if (damageOption) {
+            this.damageConditionId = damageOption.DMDamageId;
+          }
+
+          this.conditionListLoaded = true;
+          this.checkListsLoaded();
         },
         error: (error) => {
-          this.logger?.error(error);
+          this.conditionListLoaded = true;
         },
+      });
+  }
+
+  checkListsLoaded(): void {
+    if (this.qualityListLoaded && this.conditionListLoaded) {
+      if (this.damageQualityId && this.damageConditionId) {
+        this.setupConditionalConditionCode();
+      }
+    }
+  }
+
+  mustBeDamageValidator(
+    control: AbstractControl
+  ): { [key: string]: any } | null {
+    if (control.value && Number(control.value) !== this.damageConditionId) {
+      return { mustBeDamage: true };
+    }
+    return null;
+  }
+
+  setupConditionalConditionCode(): void {
+    const qualityControl = this.containerForm.get("QualityId");
+    const conditionControl = this.containerForm.get("DamageId");
+
+    if (
+      !qualityControl ||
+      !conditionControl ||
+      !this.damageQualityId ||
+      !this.damageConditionId
+    ) {
+      return;
+    }
+
+    qualityControl.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((qualityId) => {
+        const isDamageSelected = Number(qualityId) === this.damageQualityId;
+
+        let newValidators = [Validators.required];
+
+        if (isDamageSelected) {
+          conditionControl.setValue(this.damageConditionId, {
+            emitEvent: false,
+          });
+          newValidators.push(this.mustBeDamageValidator.bind(this));
+          conditionControl.disable({ emitEvent: false });
+        } else {
+          conditionControl.enable({ emitEvent: false });
+        }
+        conditionControl.setValidators(newValidators);
+        conditionControl.updateValueAndValidity();
       });
   }
 
@@ -264,7 +344,6 @@ export class AddContainerComponent
       });
   }
   onEstimateTypeChange(event: Event): void {
-     ;
     const selectedEstimateType = (event.target as HTMLSelectElement).value;
 
     const estimateCode = this.estimateTypeOptions.find(
@@ -272,7 +351,6 @@ export class AddContainerComponent
     )?.Code;
     this.estimateType = estimateCode;
     const MfgName = this.containerForm.get("MFgCode");
-     ;
     if (this.estimateType == "B" || this.estimateType == "U") {
       if (MfgName) {
         MfgName.setValidators(Validators.required);
@@ -292,9 +370,7 @@ export class AddContainerComponent
     //  this.EstimateType = this.estimateTypeOptions.filter(a=>a.Id== Number(selectedEstimateType))[0].Code;
   }
 
-  
-
-   onManufacturerChange(event: Event): void {
+  onManufacturerChange(event: Event): void {
     const selectedManufacturer = (event.target as HTMLSelectElement).value;
     const manufacturer = this.ManufactureName.find(
       (option: any) => option.Id === Number(selectedManufacturer)
@@ -335,14 +411,14 @@ export class AddContainerComponent
             response.description || "External Container Added Successfully.";
           const type = response.type === "ERROR" ? "error" : "success";
           this.sharedService2.setStatusMessage(message, type);
-          this.isSubmitting=false;
+          this.isSubmitting = false;
           this.router.navigate(["/container"]);
         },
         error: (error) => {
           const message = error?.error?.description || "Something went wrong.";
           this.sharedService2.setStatusMessage(message, "error");
           this.router.navigate(["/container"]);
-          this.isSubmitting=false;
+          this.isSubmitting = false;
         },
       });
     } else {

@@ -122,7 +122,7 @@ export class ListComponentComponent {
       this.masterService.deleteComponent(this.pendingDeleteRow.ID).subscribe({
         next: (response: any) => {
           const message =
-            response.description || "Component Code Deleted Successfully.";
+            response.description || "Component Code InActive Successfully.";
           const type = response.type === "ERROR" ? "error" : "error";
           this.sharedService2.setStatusMessage(message, type);
           this.statusMessage = message;

@@ -35,7 +35,7 @@
 <!-- Filter Row -->
 <form [formGroup]="filterForm">
   <div
-    *ngIf="!loading && !error  && !tableViewEnabled"
+    *ngIf="!loading && !error && !tableViewEnabled"
     class="flex justify-between flex-wrap items-center gap-4 py-2 border-t border-border-grey"
   >
     <div class="flex flex-wrap items-center gap-4">
@@ -100,11 +100,11 @@
 
   <div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
     <div *ngIf="pendingActivateRow" class="add">
-      <span>Do you want to Activate <strong></strong></span>
+      <span> Do you want to Activate </span>
       <div class="flex gap-2">
         <button
           class="ml-4 bg-bg-grey px-3 py-1 rounded"
-          (click)="confirmDelete()"
+          (click)="confirmActivate()"
         >
           Yes
         </button>
@@ -116,12 +116,9 @@
         </button>
       </div>
     </div>
-  </div>
 
-  <!-- Table View -->
-  <div *ngIf="!tableViewEnabled && !loading && !error" class="overflow-x-auto">
     <div *ngIf="pendingDeleteRow" class="delete">
-      <span>Do you want to InActive <strong></strong></span>
+      <span> Do you want to InActivate </span>
       <div class="flex gap-2">
         <button
           class="ml-4 bg-bg-grey px-3 py-1 rounded"

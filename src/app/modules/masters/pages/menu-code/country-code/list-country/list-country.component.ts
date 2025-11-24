@@ -12,6 +12,8 @@ import { SharedDataService } from "../../../../../../shared/service/shared-data.
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
 import { CountryResponse } from "../../../../models/country-code/country.interface";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-list-country",
@@ -23,6 +25,7 @@ import { CountryResponse } from "../../../../models/country-code/country.interfa
     SortableTableComponent,
     PaginationComponent,
     ReactiveFormsModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./list-country.component.html",
   styleUrl: "./list-country.component.css",
@@ -45,6 +48,9 @@ export class ListCountryComponent {
   filteredRows: any[] = [];
   pendingToggleRow: any = null;
   desiredToggleValue = false;
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   constructor(private excelExportService: ExcelExportService) {}
 
@@ -59,13 +65,20 @@ export class ListCountryComponent {
       this.getCountry();
     });
 
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
 
-      // Auto-clear after 5 seconds
       if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null);
+        }, 3000);
       }
+    });
+
+    this.sharedService2.statusType$.subscribe((type) => {
+      this.statusType = type;
     });
 
     this.countryData$.subscribe((data) => {
@@ -98,25 +111,46 @@ export class ListCountryComponent {
   }
 
   confirmToggle(): void {
-    if (this.pendingToggleRow?.ID) {
-      this.masterService
-        .deleteCountry(this.pendingToggleRow.ID, this.desiredToggleValue)
-        .subscribe({
-          next: () => {
-            this.deleteMessage = `${this.pendingToggleRow.Code} set to ${
-              this.desiredToggleValue ? "Active" : "InActive"
-            } successfully.`;
-            this.getCountry();
-            this.clearTogglePrompt();
-          },
-          error: (err) => {
-            console.error("Toggle failed:", err);
-            this.clearTogglePrompt();
-          },
-        });
-    }
-  }
+    if (!this.pendingToggleRow?.ID) return;
 
+    this.masterService
+      .deleteCountry(this.pendingToggleRow.ID, this.desiredToggleValue)
+      .subscribe({
+        next: (response: any) => {
+          let message = response.description || "";
+          let type: "success" | "error" = "success";
+          if (response.type === "ERROR") {
+            message =
+              response.description || "Country status toggle operation failed.";
+            type = "error";
+          } else {
+            const statusText = this.desiredToggleValue ? "Active" : "InActive";
+            const code = this.pendingToggleRow.Code ?? "Country";
+            message = `${code} set to ${statusText} successfully.`;
+            if (this.desiredToggleValue) {
+              type = "success";
+            } else {
+              type = "error";
+            }
+          }
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
+          this.getCountry();
+          this.clearTogglePrompt();
+        },
+        error: (err) => {
+          const errorMessage =
+            err?.error?.description ||
+            "A network error occurred during the Country status toggle operation.";
+          this.sharedService2.setStatusMessage(errorMessage, "error");
+          this.statusMessage = errorMessage;
+          this.statusType = "error";
+
+          this.clearTogglePrompt();
+        },
+      });
+  }
   cancelToggle(): void {
     this.clearTogglePrompt();
   }

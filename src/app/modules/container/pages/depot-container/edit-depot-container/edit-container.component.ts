@@ -316,6 +316,13 @@ export class EditContainerComponent implements OnInit {
 
     this.containerList = []; // Hide suggestions
 
+    this.containerNoValue = ""; // also clear whatever flag your *ngIf checks
+
+    // Patch the input WITHOUT triggering valueChanges / (input) handlers
+    this.editForm
+      .get("ContainerNo")
+      ?.setValue(container.ContainerNo, { emitEvent: false });
+
     // Call reset before fetching to ensure a clean slate if something goes wrong
     this.resetFetchedContainerData();
 

@@ -1,5 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { Component, ElementRef, inject, Input, OnInit, ViewChild } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  inject,
+  Input,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
 import { NzIconModule } from "ng-zorro-antd/icon";
 import { ContainerService } from "../../../../services/container.service";
 import { ImageViewerComponent } from "../../../../../../shared/components/image-viewer/image-viewer.component";
@@ -13,7 +20,12 @@ import { generateBlobImageUrls } from "../../../../../../shared/utils/blobImageU
 @Component({
   selector: "app-upload-image",
   standalone: true,
-  imports: [CommonModule, NzIconModule, ImageViewerComponent, StatusMessageComponent],
+  imports: [
+    CommonModule,
+    NzIconModule,
+    ImageViewerComponent,
+    StatusMessageComponent,
+  ],
   templateUrl: "./upload-image.component.html",
   styleUrl: "./upload-image.component.css",
 })
@@ -27,17 +39,17 @@ export class UploadImageComponent implements OnInit {
   @Input() containerData!: any;
   showViewer = false;
   statusMessage: string | null = null;
-  statusType: 'success' | 'error' = 'success';
+  statusType: "success" | "error" = "success";
   uploadedImageUrl: string[] = [];
   retrieveImageFileName: string[] = [];
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
   baseBlobUrl = environment.azureStorageBaseUrl;
   containerName = environment.azureStorageContainerName;
   sasToken = environment.sasToken;
 
-  private blobService = inject(AzureStorageService)
+  private blobService = inject(AzureStorageService);
 
-  constructor(private containerService: ContainerService) { }
+  constructor(private containerService: ContainerService) {}
 
   ngOnInit() {
     // Initialize component
@@ -61,21 +73,20 @@ export class UploadImageComponent implements OnInit {
   }
 
   async onUpload() {
-
     for (const file of this.selectedFiles) {
-      const url = await this.blobService.uploadFile(file)
+      const url = await this.blobService.uploadFile(file);
       this.uploadedImageUrl.push(url); // Add the URL to the array
-      const fileName = getFileNameFromBlobUrl(url)
-      console.log('Uploaded File URL:', url);
+      const fileName = getFileNameFromBlobUrl(url);
+      console.log("Uploaded File URL:", url);
       this.containerService
         .uploadImage(fileName, this.containerData.ID)
         .subscribe({
           next: (response: any) => {
             this.handleSuccess();
-           // this.clearFileInput();
+            // this.clearFileInput();
           },
           error: (err: any) => {
-            this.handleError()
+            this.handleError();
           },
         });
     }
@@ -84,16 +95,16 @@ export class UploadImageComponent implements OnInit {
     this.clearFileInput();
   }
   handleSuccess() {
-    this.statusMessage = 'Upload successful';
-    this.statusType = 'success';
+    this.statusMessage = "Upload successful";
+    this.statusType = "success";
   }
   handleError() {
-    this.statusMessage = 'Something went wrong';
-    this.statusType = 'error';
+    this.statusMessage = "Something went wrong";
+    this.statusType = "error";
   }
 
   clearFileInput(): void {
-    this.fileInput.nativeElement.value = '';
+    this.fileInput.nativeElement.value = "";
   }
 
   getImageOfDamageContainer(): void {
@@ -102,20 +113,22 @@ export class UploadImageComponent implements OnInit {
       .getImageOfDamageContainer(this.containerData.ID)
       .subscribe(
         (response: any) => {
-           
-          if( response.length === 0) {
-            this.statusMessage= 'No image found for this container';
-            this.statusType = 'error';
-            return
+          if (response.length === 0) {
+            this.statusMessage = "No image found for this container";
+            this.statusType = "error";
+            return;
           }
           if (this.uploadedImageUrl.length !== 0) {
-            this.imageOfDamageContainer = this.uploadedImageUrl
-          }
-          else{
-            const imageUrls = generateBlobImageUrls(response[0].BPhoto, this.baseBlobUrl, this.containerName, this.sasToken);
+            this.imageOfDamageContainer = this.uploadedImageUrl;
+          } else {
+            const imageUrls = generateBlobImageUrls(
+              response[0].BPhoto,
+              this.baseBlobUrl,
+              this.containerName,
+              this.sasToken
+            );
             this.imageOfDamageContainer = imageUrls;
           }
-
 
           // const base64Data ='https://mnrblbstg01.blob.core.windows.net/images-1/1749115174081-email_html.png?sp=racwdli&st=2025-06-05T05:48:43Z&se=2025-06-11T13:48:43Z&skoid=94ae65c6-fe29-4fb2-8641-0c12af2f346d&sktid=3ed9ad82-5a8b-43cf-9b4a-d0dc6b3d34ae&skt=2025-06-05T05:48:43Z&ske=2025-06-11T13:48:43Z&sks=b&skv=2024-11-04&sip=203.192.238.228&sv=2024-11-04&sr=c&sig=ZxPU6rQBWwj7J4We0R9grxpC%2BA6EXYyWk8p1YO%2FtBH4%3D' //response[0]?.BPhoto;
 

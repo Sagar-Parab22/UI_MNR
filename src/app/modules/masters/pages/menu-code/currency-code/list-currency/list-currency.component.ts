@@ -12,6 +12,8 @@ import { SharedDataService } from "../../../../../../shared/service/shared-data.
 import { FormBuilder, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { ExcelExportService } from "../../../../../../shared/components/export-excel/export-excel.service";
 import { CurrencyResponse } from "../../../../models/currency/currency.interface";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
+import { StatusMessageComponent } from "../../../../../../shared/components/status-message/status-message.component";
 
 @Component({
   selector: "app-list-currency",
@@ -23,6 +25,7 @@ import { CurrencyResponse } from "../../../../models/currency/currency.interface
     SortableTableComponent,
     PaginationComponent,
     ReactiveFormsModule,
+    StatusMessageComponent,
   ],
   templateUrl: "./list-currency.component.html",
   styleUrl: "./list-currency.component.css",
@@ -45,6 +48,9 @@ export class ListCurrencyComponent {
   filteredRows: any[] = [];
   pendingToggleRow: any = null;
   desiredToggleValue = false;
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
 
   constructor(private excelExportService: ExcelExportService) {}
 
@@ -58,12 +64,15 @@ export class ListCurrencyComponent {
       this.getCurrency();
     });
 
-    this.sharedService.successMessage$.subscribe((message) => {
-      this.successMessage = message;
+    this.sharedService2.statusMessage$.subscribe((message) => {
+      this.statusMessage = message;
 
-      // Auto-clear after 5 seconds
       if (message) {
-        setTimeout(() => this.sharedService.clearSuccessMessage(), 5000);
+        // Auto-clear the message after 3 seconds
+        setTimeout(() => {
+          this.statusMessage = null;
+          this.sharedService2.setStatusMessage(null);
+        }, 3000);
       }
     });
 
@@ -89,19 +98,44 @@ export class ListCurrencyComponent {
       this.masterService
         .deleteCurrency(this.pendingToggleRow.ID, this.desiredToggleValue)
         .subscribe({
-          next: () => {
-            this.sharedService.setSuccessMessage(
-              `${
-                this.pendingToggleRow.Code ?? this.pendingToggleRow.Code
-              } set to ${
-                this.desiredToggleValue ? "Active" : "InActive"
-              } successfully.`
-            );
+          next: (response: any) => {
+            let message = response.description || "";
+            let type: "success" | "error" = "success";
+
+            if (response.type === "ERROR") {
+              message = response.description || "Toggle operation failed.";
+              type = "error";
+            } else {
+              const statusText = this.desiredToggleValue
+                ? "Active"
+                : "InActive";
+              const code = this.pendingToggleRow.Code ?? "Item";
+
+              message = `${code} set to ${statusText} successfully.`;
+
+              if (this.desiredToggleValue) {
+                type = "success";
+              } else {
+                type = "error";
+              }
+            }
+
+            this.sharedService.setSuccessMessage(message);
+            this.sharedService2.setStatusMessage(message, type);
+            this.statusMessage = message;
+            this.statusType = type;
+
             this.getCurrency();
             this.clearTogglePrompt();
           },
           error: (err) => {
-            console.error("Toggle failed:", err);
+            // Handle HTTP/Network errors
+            const errorMessage =
+              err?.error?.description ||
+              "A network error occurred during the toggle operation.";
+            this.sharedService2.setStatusMessage(errorMessage, "error");
+            this.statusMessage = errorMessage;
+            this.statusType = "error";
             this.clearTogglePrompt();
           },
         });

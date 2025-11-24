@@ -15,6 +15,7 @@ import { SharedDataService } from "../../../../../../shared/service/shared-data.
 import { Router } from "@angular/router";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-add-country",
@@ -36,6 +37,9 @@ export class AddCountryComponent implements OnInit {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
   error: string | null = null;
 
   constructor(private fb: FormBuilder, private router: Router) {}
@@ -98,13 +102,17 @@ export class AddCountryComponent implements OnInit {
     if (this.countryForm.valid) {
       this.isSubmitting = true; // ✅ Add this line
       this.masterService.addCountry(this.countryForm.value).subscribe({
-        next: (response) => {
+        next: (response: any) => {
           this.sharedService.triggerRefresh();
+          const message =
+            response.description || "Country Code Added Successfully.";
+          const type = response.type === "SUCCESS" ? "success" : "success";
+          this.sharedService2.setStatusMessage(message, type);
+          this.statusMessage = message;
+          this.statusType = type;
           this.isSubmitting = false;
+          this.sharedService.triggerRefresh();
           this.countryForm.reset();
-          this.sharedService.setSuccessMessage(
-            "Country Code added successfully."
-          );
         },
         error: (err) => {
           console.error("Error adding country:", err);

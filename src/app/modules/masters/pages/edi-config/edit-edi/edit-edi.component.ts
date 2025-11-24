@@ -235,7 +235,6 @@ export class EditEdiComponent implements OnInit, OnDestroy {
 
         const firstRow = this.rows[0];
         if (firstRow) {
-          // Clear existing email recipients
           while (this.emailRecipientsFormArray.length) {
             this.emailRecipientsFormArray.removeAt(0);
           }
@@ -249,7 +248,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
             GeoCode: firstRow.GeoCode || "",
             CommunicationID: firstRow.CommunicationID || "",
             Frequency: firstRow.Frequency || "",
-            IsActive: firstRow.IsActive || true,
+            IsActive: firstRow.IsActive,
             FTPPath: firstRow.FTPPath || "",
             SFTPKeyPath: firstRow.SFTPKeyPath || "",
             SFTPHostKey: firstRow.SFTPHostKey || "",
@@ -340,13 +339,20 @@ export class EditEdiComponent implements OnInit, OnDestroy {
 
   onSubmit(): void {
     this.isSubmitting = true;
-
     const currentToAddress = this.operatorForm.get("ToAddress")?.value?.trim();
     if (currentToAddress && this.operatorForm.get("ToAddress")?.valid) {
       this.emailRecipients.push(currentToAddress);
     }
+    const isActiveFormValue = this.operatorForm.get("IsActive")?.value;
+    let isActiveBoolean: boolean;
 
-    // Format the data according to the backend requirements
+    // Convert the form value to a strict boolean primitive:
+    // If the value is the string "true" or the boolean true, it's true. Otherwise, it's false.
+    if (isActiveFormValue === true || isActiveFormValue === "true") {
+      isActiveBoolean = true;
+    } else {
+      isActiveBoolean = false;
+    }
     const formData = {
       ID: 1,
       SiteID: 4,
@@ -430,7 +436,7 @@ export class EditEdiComponent implements OnInit, OnDestroy {
       Email: this.emailRecipients[0] || "",
       SiteCode: "SITE123",
       Operator: this.operatorForm.get("OperatorName")?.value || "",
-      IsActive: this.operatorForm.get("IsActive")?.value,
+      IsActive: isActiveBoolean,
       GeoCode: this.operatorForm.get("GeoCode")?.value || "",
       EmptyType: this.operatorForm.get("EmptyType")?.value || "",
     };

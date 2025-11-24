@@ -11,6 +11,7 @@ import { SharedDataService } from "../../../../../../shared/service/shared-data.
 import { MastersService } from "../../../../services/masters.service";
 import { UppercaseDirective } from "../../../../../../shared/directives/uppercase.directive";
 import { UserUtil } from "../../../../../../shared/utils/userDetails.utils";
+import { SharedDataService2 } from "../../../../../../shared/service/shared-data2.service";
 
 @Component({
   selector: "app-add-city",
@@ -30,6 +31,9 @@ export class AddCityComponent {
   isSubmitting: boolean = false;
   masterService = inject(MastersService);
   sharedService = inject(SharedDataService);
+  sharedService2 = inject(SharedDataService2);
+  statusMessage: string | null = null;
+  statusType: "success" | "error" = "success";
   error: string | null = null;
 
   constructor(private fb: FormBuilder) {}
@@ -57,11 +61,15 @@ export class AddCityComponent {
     }
     this.isSubmitting = true;
     this.masterService.addCity(this.cityForm.value).subscribe({
-      next: (response) => {
+      next: (response: any) => {
         this.sharedService.triggerRefresh();
+        const message = response.description || "City Code Added Successfully.";
+        const type = response.type === "SUCCESS" ? "success" : "success";
+        this.sharedService2.setStatusMessage(message, type);
+        this.statusMessage = message;
+        this.statusType = type;
         this.isSubmitting = false;
         this.cityForm.reset();
-        this.sharedService.setSuccessMessage("City Code added successfully.");
       },
       error: (error) => {
         console.error("Error adding component:", error);

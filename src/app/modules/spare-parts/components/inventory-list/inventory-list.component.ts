@@ -64,11 +64,13 @@ export class InventoryListComponent implements OnInit {
   ActiveStatus: Observable<SparePart[]>;
   canEditRow = true;
   canDeleteRow = true;
+
   pendingDeleteRow: SparePart | null = null;
   pendingActivateRow: boolean = false;
   deleteMessage: string | null = null;
   pendingDeleteCode: string | null = null;
   pendingDeleteId: number | null = null;
+
   fb: FormBuilder = inject(FormBuilder);
   sharedService2 = inject(SharedDataService2);
   filteredRows: any[] = [];
@@ -78,6 +80,7 @@ export class InventoryListComponent implements OnInit {
   private readonly sparesService = inject(SparesService);
   private readonly router = inject(Router);
   constructor(private excelExportService: ExcelExportService) {}
+
   ngOnInit(): void {
     this.loadSpareParts();
     this.filterForm = this.fb.group({
@@ -88,7 +91,6 @@ export class InventoryListComponent implements OnInit {
       this.statusMessage = message;
 
       if (message) {
-        // Auto-clear the message after 3 seconds
         setTimeout(() => {
           this.statusMessage = null;
           this.sharedService2.setStatusMessage(null); // Clear it from service too
@@ -127,13 +129,11 @@ export class InventoryListComponent implements OnInit {
   }
 
   cancelDelete(): void {
-    this.clearDeletePrompt();
+    this.clearTogglePrompt();
   }
 
   cancelActivate(): void {
-    this.pendingActivateRow = false;
-    this.pendingDeleteId = null;
-    this.deleteMessage = null;
+    this.clearTogglePrompt();
   }
 
   private clearDeletePrompt(): void {
@@ -141,6 +141,10 @@ export class InventoryListComponent implements OnInit {
     this.pendingDeleteId = null;
     this.deleteMessage = null;
     this.pendingActivateRow = false;
+  }
+
+  private clearTogglePrompt(): void {
+    this.clearDeletePrompt();
   }
 
   deleteRow(row: SparePart): void {
@@ -154,38 +158,75 @@ export class InventoryListComponent implements OnInit {
     this.pendingDeleteId = row.ID;
   }
 
+  // --- CONSOLIDATED TOGGLE ACTION (REPLACING confirmDelete AND confirmActivate) ---
   confirmDelete(): void {
-    if (this.pendingDeleteId) {
-      this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
-        next: () => {
-          this.deleteMessage = "Inventory deleted successfully.";
-          this.loadSpareParts();
-          this.clearDeletePrompt();
-        },
-        error: (err) => {
-          console.error("Delete failed:", err);
-          this.error = "Failed to delete inventory.";
-          this.clearDeletePrompt();
-        },
-      });
-    }
+    if (!this.pendingDeleteId) return;
+    this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
+      next: (response: any) => {
+        let message: string;
+        let type: "success" | "error" = "error";
+        if (response.type === "ERROR") {
+          message = response.description || "Inventory InActivation Failed.";
+          type = "error";
+        } else {
+          message = "Inventory InActivated Successfully.";
+          type = "error";
+        }
+        this.sharedService2.setStatusMessage(message, type);
+        this.statusMessage = message;
+        this.statusType = type;
+        this.error = null;
+        this.loadSpareParts();
+        this.clearDeletePrompt();
+      },
+      error: (err) => {
+        console.error("Inactivation failed:", err);
+        const errorMessage =
+          err?.error?.description ||
+          "Failed to inactivate inventory. Please try again.";
+        this.error = errorMessage;
+        this.sharedService2.setStatusMessage(errorMessage, "error");
+        this.clearDeletePrompt();
+      },
+    });
+  }
+
+  confirmActivate(): void {
+    if (!this.pendingDeleteId) return;
+    this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
+      next: (response: any) => {
+        let message: string;
+        let type: "success" | "error" = "success";
+
+        if (response.type === "ERROR") {
+          message = response.description || "Inventory Activation Failed.";
+          type = "error";
+        } else {
+          message = "Inventory Activated successfully.";
+          type = "success";
+        }
+        this.sharedService2.setStatusMessage(message, type);
+        this.statusMessage = message;
+        this.statusType = type;
+        this.error = null;
+        this.loadSpareParts();
+        this.clearDeletePrompt();
+      },
+      error: (err) => {
+        console.error("Activation failed:", err);
+        const errorMessage =
+          err?.error?.description ||
+          "Failed to activate inventory. Please try again.";
+        this.error = errorMessage;
+        this.sharedService2.setStatusMessage(errorMessage, "error");
+        this.clearDeletePrompt();
+      },
+    });
   }
 
   goToPartView(partNo: string): void {
     this.router.navigate(["spares/inventory/edit", partNo]);
   }
-
-  // editPart(part: SparePart): void {
-  //
-  //   if(part.IsActive == false){
-  //   this.pendingActivateRow = true;
-  //     this.confirmActivate();
-  //   }else if(part.IsActive == true){
-  //     this.router.navigate(['spares/inventory/add'], {
-  //       queryParams: { id: part.ID }
-  //     });
-  //   }
-  // }
 
   editPart(part: SparePart): void {
     if (!part.IsActive) {
@@ -196,23 +237,6 @@ export class InventoryListComponent implements OnInit {
     this.router.navigate(["spares/inventory/add"], {
       queryParams: { id: part.ID },
     });
-  }
-
-  confirmActivate(): void {
-    if (this.pendingDeleteId) {
-      this.sparesService.deleteStockInventory(this.pendingDeleteId).subscribe({
-        next: () => {
-          this.deleteMessage = "Inventory activated successfully.";
-          this.loadSpareParts();
-          this.clearDeletePrompt(); // ✅ Use this instead of cancelActivate
-        },
-        error: (err) => {
-          console.error("Activation failed:", err);
-          this.error = "Failed to activate inventory.";
-          this.clearDeletePrompt(); // ✅ Consistent cleanup
-        },
-      });
-    }
   }
 
   // confirmActivate(): void {
